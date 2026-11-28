@@ -1,0 +1,133 @@
+#include "common.h"
+
+extern u16 D_80048238[];
+extern s8 D_80048338[];
+extern s8 D_80048340[];
+extern s8 D_80048348[];
+extern u8 D_80048350[];
+extern u8 D_800484E4[];
+extern f64 D_80055C90;
+extern f64 D_80055C98;
+extern f64 D_80055CA0;
+extern f64 D_80055CA8;
+extern s32 D_80076280[];
+extern s32 D_80076338;
+extern u8 D_8009ED20[];
+extern char D_800A1200[];
+extern char D_800A1208[];
+extern s8 D_800A84F0[];
+extern s16 D_800A8968;
+extern s8 D_8016B9D0[];
+
+s32 func_8000367C(s32, s16, s32, s32, s32);
+s16 func_80003734(s32);
+void func_8000E670(f32 *, f32 *, f32 *);
+s16 func_800147DC(f32, f32);
+void func_80017568(s16);
+void func_80018480(s8, s8, s8, s8);
+u8 func_8001A948(s16);
+void func_8001B018(u32);
+void func_8001B080(s32);
+void func_80027A50(s32, s16);
+f32 sqrtf(f32);
+
+void func_80017780(s16 arg0, s16 arg1) {
+    f32 sp18;
+    f32 sp1C;
+    f32 sp20;
+    s16 s0;
+    s16 s1;
+    s16 s2;
+    s16 s7;
+    s32 v;
+    u8 t;
+
+    if (arg1 >= 0x100) {
+        arg1 -= 0x100;
+        if ((D_8009ED20[arg0] != 0) & ((u16)arg1 < 0x39)) {
+            t = D_80048350[arg1];
+            if (t != 0) {
+                func_80018480(D_8016B9D0[arg0 * 4 + 3], D_80048348[t], D_80048338[t], D_80048340[t]);
+            }
+        }
+        if (func_800147DC(*(f32 *)(D_800A1200 + arg0 * 0xB24), *(f32 *)(D_800A1208 + arg0 * 0xB24)) == 0) {
+            if ((arg1 == 6) | (arg1 == 0xD)) {
+                arg1 = 0;
+            } else if ((u16)(arg1 - 0x18) < 6) {
+                arg1 = (-(arg1 >= 0x1C) & 9) | 8;
+            }
+        } else if ((u16)(arg1 - 0x18) < 6) {
+            func_8001B018((u16)(arg1 - 0x18));
+        }
+        if ((u16)(arg1 - 0x45) < 0x14) {
+            func_80017568(arg1);
+            arg1 = 0;
+        }
+        if ((u16)arg1 < 0x7F) {
+            s1 = D_80048238[arg1];
+        } else {
+            s1 = -1;
+        }
+        if ((u16)(arg1 - 0x21) < 2) {
+            if (func_80003734(D_80076280[s1]) == 1) {
+                s1 = -1;
+            }
+        }
+    } else {
+        s1 = arg1;
+    }
+    if (s1 == 0x2E) {
+        if (func_80003734(D_80076338) == 1) {
+            s1 = -1;
+        }
+    }
+    if (s1 >= 0xAB) {
+        if (func_8001A948(arg0) & 0xFF) {
+            s1 = -1;
+        }
+    }
+    if ((s32)((u16)s1 << 16) >= 0) {
+        s7 = 0;
+        if (D_800A8968 >= 0x14) {
+            s7 = (s8)D_800484E4[D_800A8968];
+        }
+        if (s1 == 0x15) {
+            s2 = 0x80;
+        } else {
+            func_8000E670(&sp18, &sp1C, &sp20);
+            sp18 = sp18 - *(f32 *)(D_800A1200 + arg0 * 0xB24);
+            sp20 = sp20 + *(f32 *)(D_800A1208 + arg0 * 0xB24);
+            s2 = (s32)((D_80055CA0 - ((sqrtf(sp18 * sp18 + sp20 * sp20) - D_80055C90) * D_80055C98)) * D_80055CA8) + 0x60;
+            if (s2 > 0x80) {
+                s2 = 0x80;
+            }
+        }
+        if (s1 < 0xB5) {
+            if (s1 == 0x21) {
+                if (func_8001A948(arg0) & 0xFF) {
+                    s1 = 0x23;
+                }
+            }
+            s0 = s1;
+            v = func_8000367C(s0, s2, 0x80, 0, -1);
+            D_80076280[s0] = v;
+            if (s7 != 0) {
+                func_80027A50(v, s7);
+            }
+            if (s0 == 0x20 && D_800A84F0[arg0] < 0x14) {
+                s1 = 0xB4;
+                if (!(func_8001A948(arg0) & 0xFF)) {
+                    s1 = 0xB3;
+                }
+                s0 = s1;
+                D_80076280[s0] = func_8000367C(s0, s2, 0x80, 0, -1);
+                if (s7 != 0) {
+                    func_80027A50(D_80076280[s0], s7);
+                }
+            }
+        }
+        if ((u16)(s1 - 0x26) < 2) {
+            func_8001B080(0x14);
+        }
+    }
+}

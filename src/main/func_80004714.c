@@ -1,0 +1,33 @@
+#include "common.h"
+
+s16 func_80004534(s16);
+s16 func_8000461C(s16, s16, s16);
+extern u32 D_80062C24;
+extern s16 D_80062CA8;
+extern s16 D_80062CAA;
+extern s16 D_80062CC4;
+extern s16 D_80062CD0;
+
+s16 func_80004714(s16 arg0) {
+    s32 res = -1;
+    s16 n;
+    s16 cur;
+    s16 i;
+
+    n = (D_80062C24 + 0x77) / 120;
+    D_80062CD0 = n;
+    cur = func_8000461C(0, 0x2000, arg0);
+    D_80062CC4 = cur;
+    if (cur != res) {
+        for (i = 1; i < n; i++) {
+            cur = func_8000461C(i, cur, arg0);
+            if (cur == -1) break;
+        }
+        if (cur != -1) {
+            D_80062CA8 = cur;
+            D_80062CAA = 0x4000;
+            res = func_80004534(arg0);
+        }
+    }
+    return res;
+}

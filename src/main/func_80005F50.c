@@ -1,0 +1,36 @@
+#include "common.h"
+
+extern s16 D_80063550;
+extern s16 D_80063552;
+
+int func_80005F50(u8 *buf, int unused, u64 val, int n, int flag) {
+    s16 room;
+    s16 i;
+    u64 mask;
+    if (flag == 0) {
+        D_80063550 = 0;
+        D_80063552 = 0;
+        return 0;
+    }
+    while (n > 0) {
+        room = 8 - (u16)D_80063552;
+        if (n + D_80063552 < 9) {
+            buf[D_80063550] |= val << (room - n);
+            D_80063552 = (u16)D_80063552 + n;
+            n = 0;
+        } else {
+            buf[D_80063550] |= val >> (n - room);
+            n -= room;
+            D_80063552 = (u16)D_80063552 + room;
+            mask = 0;
+            for (i = 0; i < n; i++) mask = (mask << 1) | 1;
+            val &= mask;
+        }
+        if (D_80063552 >= 8) {
+            D_80063552 = D_80063552 - 8;
+            D_80063550 = (u16)D_80063550 + 1;
+        }
+    }
+    if (D_80063552 == 0) return D_80063550;
+    return D_80063550 + 1;
+}

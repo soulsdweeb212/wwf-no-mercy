@@ -1,0 +1,36 @@
+#include "common.h"
+
+typedef struct B { u8 pad0[0x10C]; s32 v10C; u8 pad1[0x298-0x110]; s32 v298; } B;
+typedef struct A { u8 pad0[0x18]; s32 state; u8 pad1[4]; s32 v20; s32 v24; u8 pad2[0xB2-0x28]; s16 v_b2; u8 pad3[0x10C-0xB4]; s32 v10C; u8 pad4[0x298-0x110]; s32 v298; } A;
+typedef struct O { u8 pad[0x2C]; A *a; B *b; } O;
+extern s32 func_8012CA7C();
+extern s32 func_8012E0DC();
+extern s32 func_8012E13C();
+extern s32 func_8012E294();
+extern s32 func_8012F660();
+extern s32 func_8012F848();
+
+void func_800EAAE4(O *o) {
+    s32 v;
+    s32 t;
+    func_8012CA7C(o->a, o->b, 0, 0);
+    switch (o->a->state) {
+    case 0:
+        if (func_8012E0DC(func_8012E294(o->a->v24, o->b->v10C)) < 0x400) {
+            v = func_8012E13C(o->a->v24, 0x800);
+        } else {
+            v = o->a->v24;
+        }
+        o->b->v298 = v;
+        t = func_8012E294(o->b->v298, o->b->v10C);
+        func_8012F848(o->a, (-(t >= 0) & 0x3111) | 0x3110, 3);
+        o->a->v298 = func_8012E294(o->a->v24, o->a->v10C) / 6;
+        o->a->v_b2 = 0;
+        o->a->state++;
+    case 1:
+        if (++o->a->v_b2 < 7) {
+            o->a->v10C = func_8012E13C(o->a->v10C, o->a->v298);
+        }
+        func_8012F660(o, 0);
+    }
+}

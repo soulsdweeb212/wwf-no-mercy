@@ -1,0 +1,135 @@
+#include "common.h"
+
+typedef struct Tex {
+    char pad0[6];
+    u8 unk6;
+    u8 unk7;
+    u8 data[1];
+} Tex;
+typedef struct Spr {
+    char pad0[8];
+    s16 unk8;
+    s16 unkA;
+    char padC[0x14];
+    Tex *unk20;
+    u8 *unk24;
+} Spr;
+typedef struct FileInfo {
+    s32 unk0;
+    s32 unk4;
+    s32 size;
+    s32 unkC;
+} FileInfo;
+extern u16 D_80047EB0;
+Tex *func_800007D4(s32);
+void func_8000093C(void *);
+void func_80003BD0(FileInfo *, u16);
+void func_80003C94(FileInfo *, u16, void *);
+void func_8000C674(void *, u16);
+
+void func_8000CAF8(Spr *spr, s16 tex, s16 pal, u8 off, u8 n, s8 a, s8 b) {
+    FileInfo info;
+    FileInfo sp20;
+    FileInfo sp30;
+    Tex *buf1;
+    u16 *buf2;
+    s16 w, h;
+    s16 h2;
+    s16 rows;
+    s16 height;
+    u32 x, y;
+    u8 *d;
+    u8 *s;
+    u8 v;
+    s8 c2;
+    s8 a2;
+    s32 limit;
+
+    a2 = a;
+    if (b < 0) {
+        b = 0;
+    }
+    c2 = b;
+    if (tex != 0 && pal != 0) {
+        func_80003BD0(&info, tex);
+        buf1 = func_800007D4(info.size);
+        func_80003C94(&sp20, tex, buf1);
+        func_80003BD0(&info, pal);
+        buf2 = (u16 *)func_800007D4(info.size);
+        func_80003C94(&sp30, pal, buf2);
+        w = 1 << buf1->unk6;
+        h = 1 << buf1->unk7;
+        h2 = h;
+        if (w == spr->unk8 && a <= spr->unkA) {
+            height = spr->unkA;
+            if (b == 0) {
+                rows = a;
+                if (rows < 0) {
+                    rows = -rows;
+                }
+                rows = height - rows;
+                if (h < rows) {
+                    rows = h2;
+                }
+            } else {
+                rows = height - b;
+                if (rows < 0) {
+                    rows = 0;
+                }
+            }
+            d = spr->unk20->data;
+            s = buf1->data;
+            if (c2 == 0) {
+                if (a2 >= 0) {
+                    d += a2 * w;
+                } else {
+                    s -= a2 * (w / 2);
+                }
+            } else {
+                s += c2 * (w / 2);
+                d += c2 * w;
+            }
+            for (y = 0; y < rows; y++) {
+                for (x = 0; x < w / 2; x++) {
+                    v = *s >> 4;
+                    if (v > n - 1) {
+                        v = n - 1;
+                    }
+                    if (buf2[v] != 0) {
+                        *d = v + off;
+                    }
+                    d++;
+                    v = *s & 0xF;
+                    if (v > n - 1) {
+                        v = n - 1;
+                    }
+                    if (buf2[v] != 0) {
+                        *d = v + off;
+                    }
+                    d++;
+                    s++;
+                }
+            }
+            n *= 2;
+            s = (u8 *)buf2;
+            d = spr->unk24 + off * 2;
+            if (info.size < n) {
+                n = info.size;
+            }
+            limit = 0x200 - off * 2;
+            rows = limit;
+            if (n < limit) {
+                rows = n;
+            }
+            for (x = 0; x < rows; x++) {
+                *d++ = *s++;
+            }
+            d = spr->unk24 + off * 2;
+            if (D_80047EB0 == 1) {
+                func_8000C674(d, rows / 2);
+            }
+        }
+        func_8000093C(buf2);
+        func_8000093C(buf1);
+    }
+}

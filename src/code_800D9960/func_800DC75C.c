@@ -1,0 +1,22 @@
+#include "common.h"
+
+extern void func_8000CA18(void *, s16, s16);
+extern void func_80010800(s32, s32);
+extern void func_800DC5A8(void *, void *);
+extern s32 func_800DC52C(void *);
+typedef struct { u32 a; u32 b; } G;
+
+void func_800DC75C(void *arg0, void *arg1) {
+    G *g;
+    G *h;
+    s32 c;
+    u16 a = *(u16 *)((s8 *)arg1 + 4);
+    func_8000CA18(arg0, a + 1, a);
+    c = func_800DC52C(arg0);
+    func_800DC5A8(arg0, arg1);
+    func_80010800(*(s32 *)((s8 *)arg0 + 0x24), c & 0xFF);
+    g = *(G **)((s8 *)arg0 + 0x18);
+    { G *_g = g++; _g->a = 0xE200001C; _g->b = 0x504240; }
+    { G *_g = g++; _g->a = 0xFC121824; _g->b = 0xFF33FFFF; }
+    { G *_g = g++; _g->a = 0xE3000A01; _g->b = 0; }
+}

@@ -1,0 +1,91 @@
+#include "common.h"
+
+typedef struct Gfx {
+    u32 w0;
+    u32 w1;
+} Gfx;
+typedef struct Tex {
+    u8 *unk0;
+    u32 unk4;
+} Tex;
+typedef struct Fx {
+    Gfx dl[3][0x40];
+    u8 frame;
+    u8 type;
+    u8 idx;
+    s8 timer;
+    char pad604[4];
+} Fx;
+typedef struct S8C {
+    u8 unk0;
+    char pad1[2];
+    s8 unk3;
+    char pad4[0x88];
+} S8C;
+typedef struct SDC {
+    char pad0[0xDC];
+} SDC;
+#define GFX(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (b); }
+extern u16 D_80047EB0;
+extern u8 D_80052CB4[];
+extern u8 D_80052CBC[];
+extern u8 D_80052CC4[];
+extern u8 D_80052CCC[];
+extern u8 D_80052CD4[];
+extern u8 D_80052CDC[];
+extern SDC D_80084630[];
+extern Fx D_80085720[];
+extern s32 D_80088158;
+extern Tex D_80088198[];
+extern S8C D_800A9C70[];
+Gfx *func_80023250(Tex *, Gfx *, u16);
+void func_80023598(SDC *, s32 *, Gfx *, s32);
+u32 func_80034AE0(s32 *);
+
+void func_8002365C(s16 n) {
+    u16 frame;
+    u16 type;
+    u8 idx;
+    Gfx *gfx;
+    SDC *fx;
+
+    D_80085720[n].timer--;
+    if (D_80085720[n].timer < 0) {
+        frame = D_80085720[n].frame;
+        idx = D_80085720[n].idx;
+        gfx = D_80085720[n].dl[frame];
+        type = D_80085720[n].type;
+        fx = &D_80084630[n];
+        if (idx < D_80052CB4[type]) {
+            if (D_80047EB0 == 1) {
+                if (type == 6) {
+                    GFX(gfx++, 0xFA000000, 0xFFFFFF7F);
+                } else {
+                    GFX(gfx++, 0xFA000000, 0x7F7F7F7F);
+                }
+            } else {
+                GFX(gfx++, 0xFA000000,
+                    (D_80052CC4[type] << 24) | (D_80052CCC[type] << 16) | (D_80052CD4[type] << 8) | D_80052CDC[type]);
+            }
+            gfx = func_80023250(&D_80088198[idx + D_80052CBC[type]], gfx, type);
+            GFX(gfx++, 0xD9DFFFFB, 0);
+            GFX(gfx++, 0xE3001001, 0xC000);
+            GFX(gfx++, 0x01004008, func_80034AE0(&D_80088158));
+            GFX(gfx++, 0x06000204, 0x40206);
+            GFX(gfx++, 0xE7000000, 0);
+            GFX(gfx++, 0xD9FFFFFF, 0x200004);
+            GFX(gfx++, 0xE2001E01, 0);
+            GFX(gfx++, 0xE3001001, 0x8000);
+            GFX(gfx++, 0xDF000000, 0);
+            D_80085720[n].idx++;
+        } else {
+            D_800A9C70[n].unk0 = 1;
+            D_800A9C70[n].unk3 = -1;
+            GFX(gfx, 0xDF000000, 0);
+        }
+        func_80023598(fx, &D_80088158, D_80085720[n].dl[frame], 4);
+        D_80085720[n].timer = 1;
+        frame++;
+        D_80085720[n].frame = frame % 3;
+    }
+}

@@ -1,0 +1,39 @@
+#include "common.h"
+
+typedef struct S88
+{
+  s32 a;
+  u16 n;
+  u16 i;
+  s32 b;
+  u16 m;
+  u16 j;
+} S88;
+s32 func_800007D4(s32);
+inline u8 *inline_fn(s32 arg0)
+{
+  return (u8 *) func_800007D4((arg0 & 0xFFFF) * 16);
+}
+
+s32 func_80010980(S88 *p, s32 cnt)
+{
+  u8 *r;
+  s32 t = cnt;
+  u16 idx;
+  if (p != NULL)
+  {
+    idx = p->i;
+    r = (u8 *) p->a;
+    r = r + (idx * 16);
+    idx += t;
+    p->i = idx;
+    r = (p->n >= idx) ? (r) : (0);
+  }
+  else
+  {
+    r = inline_fn(t);
+  }
+  return (s32) r;
+}
+
+void func_80010800(u16 *p, u8 mode);

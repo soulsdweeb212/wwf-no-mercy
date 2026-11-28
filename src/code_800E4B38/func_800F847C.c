@@ -1,0 +1,39 @@
+#include "common.h"
+
+typedef struct { s32 a; s32 b; } S847C;
+f32 func_800FD5FC(s32, void *);
+u32 func_8012E1E4(void *, void *);
+f32 func_80131C40(s32, s32);
+extern f64 D_8014F208;
+extern f64 D_8014F210;
+extern char D_80159674[];
+extern s32 D_8016B8E8;
+extern char D_8016B9C0[];
+
+s32 func_800F847C(S847C *arg0) {
+    f32 fs2;
+    f32 fs0;
+    f32 fv0;
+    f64 fs1;
+    f64 fv1;
+    s32 s2;
+    u32 v0;
+
+    fs2 = func_80131C40(D_8016B8E8, 8);
+    fs1 = D_8014F208;
+    fs0 = fs2 * 7.0f + fs1;
+    v0 = func_8012E1E4(D_80159674, D_8016B9C0);
+    s2 = ((s32)((v0 >> 31) + v0) >> 1) ^ 2;
+    fv0 = func_800FD5FC(s2, D_80159674);
+    if (fs0 < fv0) {
+        fv1 = fv0;
+        if (fv1 < D_8014F210) {
+            if (arg0 != NULL) {
+                arg0->a = s2;
+                arg0->b = (s8)((fv1 - fs1) / fs2);
+            }
+            return 1;
+        }
+    }
+    return 0;
+}

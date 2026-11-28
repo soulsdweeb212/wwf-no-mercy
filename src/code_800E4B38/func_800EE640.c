@@ -1,0 +1,17 @@
+#include "common.h"
+
+typedef struct { s16 f; u8 pad[0x356]; } E;
+typedef struct { u16 f; u8 pad[0x356]; } G;
+extern E D_80159A30[];
+extern G D_80159A12[];
+
+u16 func_800EE640(void) {
+    s32 r = 0;
+    s32 i;
+    for (i = 0; i < 4; i++) {
+        if (D_80159A30[i].f != -1 && (D_80159A12[i].f & 0x400)) {
+            r |= 1 << i;
+        }
+    }
+    return r;
+}

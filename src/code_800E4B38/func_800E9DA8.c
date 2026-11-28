@@ -1,0 +1,41 @@
+#include "common.h"
+
+typedef struct { u8 pad0[0x18]; s32 state; u8 pad1[0x60]; s32 flags; u8 pad2[0x22]; s16 hp; u8 pad3[2]; s16 id; } E9Inner;
+typedef struct { u8 pad[0x2C]; E9Inner *p; s32 q; } E9Outer;
+s32 func_800EC990(void *, s32, s32);
+s32 func_8012CA7C(void *, s32, s32, s32);
+s32 func_8012F660(void *, s32);
+s32 func_8012F848(void *, s32, s32);
+s32 func_80134420(void *, s32, s32);
+s32 func_801356A4(void *, s32);
+s32 func_801426CC(void *, s32);
+s32 func_80142E24(s32);
+
+void func_800E9DA8(E9Outer *arg0) {
+    s32 v;
+    s32 a1;
+    func_8012CA7C(arg0->p, arg0->q, 0, 0);
+    switch (arg0->p->state) {
+    case 0:
+        v = func_80142E24(arg0->q) * 8;
+        a1 = v + 0x308B;
+        if (arg0->p->flags & 0x1000) {
+            a1 = v + 0x308F;
+        }
+        func_8012F848(arg0->p, a1, 2);
+        func_80134420(arg0->p, arg0->q, 0);
+        func_800EC990(arg0->p, arg0->q, 1);
+        arg0->p->state++;
+    case 1:
+        func_801356A4(arg0->p, 0);
+        if (arg0->p->hp <= 0) {
+            func_801426CC(arg0->p, arg0->q);
+            func_8012F848(arg0->p, arg0->p->id + 2, 0);
+            arg0->p->state++;
+        }
+        break;
+    case 2:
+        func_8012F660(arg0, 0);
+        break;
+    }
+}

@@ -1,0 +1,35 @@
+#include "common.h"
+
+typedef struct { u32 w0; u32 w1; } Gfx;
+typedef struct { s32 f0; u16 f4; } In;
+extern s16 D_80043610;
+extern Gfx *D_8005D8E0[];
+extern s32 D_800BD94C;
+extern char D_1000010;
+extern s32 func_80034AE0(s32);
+#define GW(a, b, c) { Gfx *_g = (a); _g->w0 = (b); _g->w1 = (c); }
+Gfx *func_80002BB4(In *arg0, s16 arg1) {
+    Gfx *g;
+    u32 i;
+    g = D_8005D8E0[D_80043610];
+    GW(g++, 0xDB060000, 0);
+    GW(g++, 0xDB060004, func_80034AE0(D_800BD94C));
+    GW(g++, 0xDB0E0000, arg0->f4);
+    GW(g++, 0xDE000000, (u32)&D_1000010);
+    if (arg1 != 0) {
+        GW(g++, 0xFF1001DF, arg0->f0 - 0x80000000);
+        GW(g++, 0xE3000A01, 0x300000);
+        GW(g++, 0xE200001C, 0);
+        GW(g++, 0xF7000000, 0x10001);
+        for (i = 0; i < 0x50; i++) {
+            GW(g++, 0xF677C000 | (((i + 1) * 3 - 1) & 0x3FF) << 2, ((i * 3) & 0x3FF) << 2);
+        }
+        GW(g++, 0xE7000000, 0);
+    }
+    GW(g++, 0xD7000002, -1);
+    GW(g++, 0xD9C0F9FA, 0);
+    GW(g++, 0xD9FFFFFF, 0x200404);
+    GW(g++, 0xE3000A01, 0);
+    GW(g++, 0xE3001001, 0x8000);
+    return g;
+}

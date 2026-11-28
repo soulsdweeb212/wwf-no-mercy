@@ -1,0 +1,73 @@
+#include "common.h"
+
+typedef struct Inner {
+    char pad0[0x18];
+    s32 state;
+    char pad1c[0x7C - 0x1C];
+    s32 flags;
+    char pad80[0x310 - 0x80];
+    struct { char p[0x20]; s32 f; } *p310;
+} Inner;
+typedef struct Outer {
+    s32 u0;
+    s32 u4;
+    char pad8[0x2C - 8];
+    Inner *p2C;
+    s32 u30;
+} Outer;
+s32 func_80130878(Inner *, s32);
+void func_800EBBB4(Inner *);
+void func_800EC698(Inner *, s32, s32);
+s32 func_8012253C(Inner *);
+void func_8012C00C(Inner *, f32);
+void func_8012C244(Outer *, s32, s32, s32);
+void func_8012C928(Inner *, f32, s32, s32);
+void func_8012CA7C(Inner *, s32, s32, s32);
+s32 func_8012DFF4(Inner *);
+void func_8012F660(Outer *, s32);
+void func_8012F848(Inner *, s32, s32);
+
+void func_800E9A54(Outer *arg0, s32 arg1, s32 a2) {
+    s32 s1;
+    f32 f;
+    Inner *p = arg0->p2C;
+
+    switch (p->state) {
+    case 0:
+        if (p->flags & 0x3FE) {
+            s1 = arg0->u4;
+            if (p->flags & 2) a2 = 0xBB;
+            if (p->flags & 4) a2 = 0xBD;
+            if (p->flags & 8) a2 = 0xBF;
+            if (p->flags & 0x10) a2 = 0xC1;
+            if (p->flags & 0x20) a2 = 0xC3;
+            if (p->flags & 0x40) a2 = 0xC5;
+            if (p->flags & 0x80) a2 = 0xC7;
+            if (p->flags & 0x100) a2 = 0xC9;
+            if (arg0->p2C->flags & 0x200) a2 = 0xCB;
+        } else {
+            s1 = arg0->u0;
+            if (p->flags & 1) {
+                a2 = (func_8012DFF4(p) % 2) + 0xB7;
+            } else {
+                a2 = (-(func_8012253C(p) != 0) & 0xB5) | 0xB4;
+            }
+        }
+        func_800EC698(arg0->p2C, s1, a2);
+        func_800EBBB4(arg0->p2C);
+        func_8012F848(arg0->p2C, func_80130878(arg0->p2C, 0), 2);
+        arg0->p2C->state = arg0->p2C->state + 1;
+        break;
+    case 1:
+        if (p->p310->f & 0x01000000) {
+            f = 4.0f;
+            func_8012C00C(p, f);
+            func_8012C928(arg0->p2C, f, 0, 0xFFFFE);
+        } else {
+            func_8012C244(arg0, 0x65, 3, 2);
+            func_8012CA7C(arg0->p2C, arg0->u30, 0, 0);
+        }
+        func_8012F660(arg0, 0x2480);
+        break;
+    }
+}

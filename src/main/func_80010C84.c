@@ -1,0 +1,24 @@
+#include "common.h"
+
+typedef struct { u8 pad0[2]; s8 n; u8 pad3[0x11]; s16 *p; } S;
+extern s32 D_80047EB8;
+extern s16 *D_80069EF0[4];
+extern s16 *D_80069F00[4];
+
+void func_80010C84(s16 arg0, S *arg1, f32 arg2) {
+    s16 *dst, *a, *b;
+    u32 i, j;
+    s32 pad[2];
+    if (D_80047EB8 == 0) {
+        dst = arg1->p;
+        a = D_80069EF0[arg0];
+        b = D_80069F00[arg0];
+        for (i = 0; i < arg1->n; i++) {
+            for (j = 0; j < 3; j++) {
+                s16 t = a[j];
+                dst[j] = t + (b[j] - t) * arg2;
+            }
+            dst += 8; a += 8; b += 8;
+        }
+    }
+}

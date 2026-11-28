@@ -1,0 +1,48 @@
+#include "common.h"
+
+typedef struct { char x[0xDC]; } A;
+typedef struct { char x[0x34]; } B;
+extern s16 D_80052334[];
+extern int D_80052354[];
+extern s16 D_800523CC[];
+extern u16 D_80052738[], D_800527CC[];
+extern int D_8007D88C;
+extern char D_8007D890[];
+extern int D_8007E944;
+extern char D_8007E948[];
+extern A D_8007EC60[], D_80082D40[];
+extern B D_800820D0[], D_80083500[], D_80083800[], D_80083C98[];
+extern int D_800837B8[], D_80083C58[];
+extern s16 D_80083FDE;
+extern void func_8000D3F8();
+extern void func_800105B4();
+extern void func_8002173C();
+
+void func_80020940(void) {
+    u32 i;
+    func_800105B4(D_8007D890, D_8007D88C, D_80052334[D_80083FDE]);
+    D_8007D88C = 0;
+    if (D_80052354[D_80083FDE] != 0) {
+        func_800105B4(D_8007E948, D_8007E944, D_800523CC[D_80083FDE]);
+        D_8007E944 = 0;
+    }
+    for (i = 0; i < 0x3D; i++) {
+        func_8000D3F8(&D_8007EC60[i], &D_800820D0[i]);
+    }
+    for (i = 0; i < 9; i++) {
+        func_8000D3F8(&D_80082D40[i], &D_80083500[i]);
+    }
+    if (D_80052738[D_80083FDE] != 0) {
+        for (i = 0; i < D_80052738[D_80083FDE]; i++) {
+            func_800105B4(&D_80083800[i], D_800837B8[i], 1);
+            D_800837B8[i] = 0;
+        }
+    }
+    if (D_800527CC[D_80083FDE] != 0) {
+        for (i = 0; i < D_800527CC[D_80083FDE]; i++) {
+            func_800105B4(&D_80083C98[i], D_80083C58[i], 1);
+            D_80083C58[i] = 0;
+        }
+    }
+    func_8002173C(0);
+}

@@ -1,0 +1,28 @@
+#include "common.h"
+
+s8 *func_80007F94(u8 *, s32);
+s32 func_8000A888(s16, s16);
+s16 func_80013F8C(s16);
+s16 func_80013FA4(s16);
+s32 func_800E1658(s32, s32, u8);
+s32 func_800E175C(u8);
+extern u8 D_801532D0[];
+struct E { s32 a; s32 b; };
+extern struct E D_80155B30[];
+
+void func_800E1830(s16 arg0) {
+    s32 w;
+    u8 *p;
+
+    if (func_80013F8C(arg0) > 0) {
+        *func_80007F94(D_801532D0, func_8000A888(func_80013F8C(arg0), func_80013FA4(arg0))) = 0;
+        w = 0;
+        for (p = D_801532D0; *p != 0; p++) {
+            w += func_800E175C(*p);
+        }
+        w = 0x34 - w / 2;
+        for (p = D_801532D0; *p != 0; p++) {
+            w = func_800E1658(D_80155B30[arg0].a, w, *p);
+        }
+    }
+}

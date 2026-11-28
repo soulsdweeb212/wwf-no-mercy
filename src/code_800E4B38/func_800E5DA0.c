@@ -1,0 +1,51 @@
+#include "common.h"
+
+typedef struct O {
+    u8 pad0[0x18];
+    s32 state;
+    u8 pad1c[0x10];
+    struct O *p2C;
+    u8 pad30[0x52];
+    u16 f82;
+    s16 f84;
+    u8 pad86[0x18];
+    s16 f9E;
+    u8 padA0[0x49];
+    u8 fE9;
+    u8 padEA[9];
+    u8 fF3;
+} O;
+void func_8001A6AC(s16);
+void func_800EB5E0(O *, s32);
+void func_80120560(O *);
+void func_8012F83C(O *);
+void func_8012F848(O *, s32, s32);
+s32 func_80130364(O *, s32, s32);
+extern u8 D_8016B598;
+
+void func_800E5DA0(O *arg0) {
+    s32 s = arg0->p2C->state;
+    switch (s) {
+    case 0:
+        func_8012F83C(arg0->p2C);
+        func_8012F848(arg0->p2C, (arg0->p2C->f82 & 2) ? 0x2DE1 : func_80130364(arg0, 7, 0), 0);
+        if (arg0->p2C->fF3 & 2) {
+            func_8001A6AC(arg0->p2C->f9E);
+        }
+        arg0->p2C->state++;
+        break;
+    case 1:
+        if (D_8016B598 & 1) {
+            func_80120560(arg0->p2C);
+            if (arg0->p2C->fE9 & 4) {
+                func_8012F848(arg0->p2C, 0x329F, 2);
+                func_800EB5E0(arg0->p2C, 0x1B);
+                arg0->p2C->f84 = 4;
+                arg0->p2C->state = s;
+            } else {
+                func_800EB5E0(arg0->p2C, 1);
+            }
+        }
+        break;
+    }
+}

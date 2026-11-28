@@ -1,0 +1,28 @@
+#include "common.h"
+
+typedef struct { char pad[0x24]; float f; } F;
+typedef struct E { char p0[4]; struct E *u4; char p1[0xC]; F *u14; u8 u18; char p2[0xDC - 0x19]; } E;
+typedef struct { char p[0x34]; } G;
+extern u8 D_8004804C[];
+extern u8 D_80048060[];
+void func_8000C548(void *, void *, int, float, float, float);
+void func_8000C58C(void *, void *, int, int, int, int, void *);
+void func_8000CA58(void *, int, int);
+void func_8000EE30(void *, int);
+void func_80015388(E *arg0, G *arg1) {
+    u32 i;
+    func_8000C548(arg0, arg1, 4, 0.0f, 0.0f, 0.0f);
+    arg0->u4 = arg0 + D_80048060[0];
+    for (i = 1; i < 0x14; i++) {
+        func_8000C548(&arg0[i], &arg1[i], 4, 0.0f, 0.0f, 0.0f);
+        if (D_8004804C[i] == 0) {
+            arg0[i].u18 = 0x80;
+        } else {
+            func_8000C58C(&arg0[i], &arg1[i], 0, 0x10EC, 0, 0, &arg0[i + 0] + D_80048060[i]);
+            func_8000CA58(&arg1[i], 0x10ED, 0x10F4);
+            func_8000EE30(&arg1[i], 0xB0);
+            arg0[i].u14->f = 50.0f;
+        }
+    }
+    *(int *)((char *)arg0 + 0x105C) = 0;
+}

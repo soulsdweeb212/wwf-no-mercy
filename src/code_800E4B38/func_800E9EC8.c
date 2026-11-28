@@ -1,0 +1,28 @@
+#include "common.h"
+
+typedef struct B { char p0[0x18]; int state; char p1[0x86]; short s1; char p2[2]; short s2; } B;
+typedef struct A { char p0[0x2C]; B *b; B *c; } A;
+extern void func_800EBBB4(B *);
+extern void func_8012CA7C(B *, B *, int, int);
+extern void func_8012F660(A *, int);
+extern void func_8012F848(B *, int, int);
+
+void func_800E9EC8(A *a) {
+    func_8012CA7C(a->b, a->c, 0, 0);
+    switch (a->b->state) {
+    case 0:
+        func_800EBBB4(a->b);
+        func_8012F848(a->b, a->c->s2 - 1, 2);
+        a->b->state++;
+        break;
+    case 1:
+        if (a->b->s1 <= 0) {
+            func_8012F848(a->b, a->b->s2 + 2, 0);
+            a->b->state++;
+        }
+        break;
+    case 2:
+        func_8012F660(a, 0x248);
+        break;
+    }
+}

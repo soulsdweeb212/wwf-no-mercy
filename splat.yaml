@@ -1,0 +1,72 @@
+name: Wwf No Mercy (North America)
+sha1: 91cee3d096f4a76644d8b35b9aead6448909abd1
+options:
+  disassemble_all: true
+  auto_decompile_empty_functions: false
+  basename: wwfnomercy
+  target_path: baserom.z64
+  elf_path: build/wwfnomercy.elf
+  base_path: .
+  platform: n64
+  compiler: KMC
+  ld_script_path: wwfnomercy.ld
+  ld_dependencies: true
+  find_file_boundaries: true
+  header_encoding: ASCII
+  o_as_suffix: true
+  use_legacy_include_asm: false
+  mips_abi_float_regs: o32
+  symbol_addrs_path: [symbol_addrs.txt]
+  reloc_addrs_path: [reloc_addrs.txt]
+  extensions_path: tools/splat_ext
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+segments:
+- {name: header, type: header, start: 0}
+- {name: ipl3, type: bin, start: 64}
+- name: entry
+  type: code
+  start: 4096
+  vram: 2147484672
+  subsegments:
+  - [4096, hasm]
+- name: main
+  type: code
+  start: 4192
+  vram: 2147484768
+  follows_vram: entry
+  bss_size: 422640
+  subsegments:
+  - [4192, c, main]
+  - [266608, data]
+  - {type: bss, vram: 2147837552}
+- {type: bin, start: 356976, follows_vram: main}
+- name: code_8004F2D0
+  type: code
+  start: 763216
+  vram: 2147807952
+  subsegments:
+  - [763216, c, code_8004F2D0]
+- {type: bin, start: 981776}
+- name: code_800D9960
+  type: code
+  start: 1330144
+  vram: 2148374880
+  subsegments:
+  - [1330144, c, code_800D9960]
+- {type: bin, start: 1351776}
+- name: code_800DFDCC
+  type: code
+  start: 1355852
+  vram: 2148400588
+  subsegments:
+  - [1355852, c, code_800DFDCC]
+- {type: bin, start: 1370928}
+- name: code_800E4B38
+  type: code
+  start: 1375672
+  vram: 2148420408
+  subsegments:
+  - [1375672, c, code_800E4B38]
+- {type: bin, start: 1767664}
+- [33554432]

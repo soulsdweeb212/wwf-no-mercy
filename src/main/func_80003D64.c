@@ -1,0 +1,80 @@
+#include "common.h"
+
+void func_80003D64(int *arg0, u8 *dst)
+{
+  int len = *arg0;
+  u8 *src = ((u8 *) arg0) + 4;
+  int pos = 0x1000;
+  u16 flags;
+  int k;
+  int i;
+  int t;
+  volatile int pad;
+  if (len < 0x1000)
+  {
+    pos = len;
+  }
+  flags = 0;
+  if (pos > 0)
+  {
+    i = 0;
+    do
+    {
+      dst[i] = 0;
+      i++;
+    }
+    while (i < pos);
+    flags = 0;
+  }
+  pos = 0;
+  if (len > 0)
+  {
+    do
+    {
+      int off;
+      int lo;
+      if (!((flags >>= 1) & 0x100))
+      {
+        flags = (*(src++)) | 0xFF00;
+      }
+      if (flags & 1)
+      {
+        dst[pos] = *(src++);
+        pos++;
+      }
+      else
+      {
+        lo = *(src++);
+        t = *src;
+        off = lo | ((t & 0xF0) << 4);
+        t = (t & 0xF) + 2;
+        off = off + 0x12;
+        off = (off & 0xFFF) - (pos & 0xFFF);
+        src++;
+        if (off >= 0)
+        {
+          off -= 0x1000;
+        }
+        k = 0;
+        if (k <= t)
+        {
+          do
+          {
+            int q = pos + off;
+            if (q >= 0)
+            {
+              dst[pos] = dst[q];
+            }
+            else
+            {
+              dst[pos] = 0;
+            }
+            pos++;
+            k++;
+          } while (k <= t);
+        }
+      }
+    }
+    while (pos < len);
+  }
+}

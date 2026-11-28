@@ -1,0 +1,90 @@
+#include "common.h"
+
+typedef struct Pft {
+    union { long long ll; double ld; } v;
+    char *s;
+    s32 n0, nz0, n1, nz1, n2, nz2, prec, width;
+    u32 nchar;
+    u32 flags;
+    char qual;
+} Pft;
+extern char D_80056480[], D_800564A0[], D_80054B40[], D_80054B64[];
+extern s32 D_80056488[];
+char *strchr(const char *, s32);
+void _Putfld(Pft *, char **, char, char *);
+
+#define ISDIGIT(c) ((u8)((c) - '0') < 10)
+#define ATOI(dst, src) \
+    for (dst = 0; ISDIGIT(*src); src++) { if (dst < 999) dst = dst * 10 + *src - '0'; }
+#define PUT(str, n) \
+    if ((n) > 0) { \
+        if ((arg = (*pfn)(arg, str, n)) != 0) x.nchar += (n); \
+        else return x.nchar; \
+    }
+#define PAD(str, n) \
+    if ((n) > 0) { \
+        s32 i, j = (n); \
+        for (; j > 0; j -= i) { \
+            i = 32 < (u32)j ? 32 : j; \
+            PUT(str, i); \
+        } \
+    }
+
+s32 _Printf(char *(*pfn)(char *, const char *, s32), char *arg, const char *fmt, char *ap) {
+    Pft x;
+    char ac[32];
+
+    x.nchar = 0;
+    for (;;) {
+        const char *s;
+        char c;
+        const char *t;
+
+        s = fmt;
+        for (c = *s; c != 0 && c != '%';) c = *++s;
+        PUT(fmt, s - fmt);
+        if (c == 0) return x.nchar;
+        s++;
+        x.flags = 0;
+        for (; (t = strchr(D_80056480, *s)) != 0; s++)
+            x.flags |= D_80056488[t - D_80056480];
+        if (*s == '*') {
+            s32 *q = (s32 *)(((s32)ap + 3) & ~3);
+            ap = (char *)(q + 1);
+            x.width = *q;
+            if (x.width < 0) {
+                x.width = -x.width;
+                x.flags |= 4;
+            }
+            s++;
+        } else {
+            ATOI(x.width, s);
+        }
+        if (*s != '.') {
+            x.prec = -1;
+        } else if (*++s == '*') {
+            s32 *q = (s32 *)(((s32)ap + 3) & ~3);
+            ap = (char *)(q + 1);
+            x.prec = *q;
+            s++;
+        } else {
+            ATOI(x.prec, s);
+        }
+        x.qual = strchr(D_800564A0, *s) ? *s++ : 0;
+        if (x.qual == 'l' && *s == 'l') {
+            x.qual = 'L';
+            s++;
+        }
+        _Putfld(&x, &ap, *s, ac);
+        x.width -= x.n0 + x.nz0 + x.n1 + x.nz1 + x.n2 + x.nz2;
+        if (!(x.flags & 4)) PAD(D_80054B40, x.width);
+        PUT(ac, x.n0);
+        PAD(D_80054B64, x.nz0);
+        PUT(x.s, x.n1);
+        PAD(D_80054B64, x.nz1);
+        PUT(x.s + x.n1, x.n2);
+        PAD(D_80054B64, x.nz2);
+        if (x.flags & 4) PAD(D_80054B40, x.width);
+        fmt = s + 1;
+    }
+}

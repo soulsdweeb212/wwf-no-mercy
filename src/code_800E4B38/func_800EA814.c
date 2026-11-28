@@ -1,0 +1,40 @@
+#include "common.h"
+
+typedef struct V4 { int v[4]; } V4;
+typedef struct V2 { int v[2]; } V2;
+typedef struct Inner {
+    char p0[0x18]; int state;
+    char p1[0x8A - 0x1C]; u16 flags;
+    char p2[0xFC - 0x8C]; V4 a; V2 a2;
+    char p3[0x2A0 - 0x114]; V4 b; V2 b2;
+} Inner;
+typedef struct Obj {
+    char p0[0x2C]; Inner *in;
+    char p1[0x38 - 0x30]; int x38; int x3C;
+} Obj;
+extern int func_80130878(int, int);
+extern void func_800EBBB4(Inner *);
+extern void func_800EE1E4(Inner *);
+extern void func_8012CA7C(Inner *, int, int, int);
+extern void func_8012F660(Obj *, int);
+extern void func_8012F848(Inner *, int, int);
+
+void func_800EA814(Obj *arg0) {
+    Inner *p;
+    arg0->in->flags |= 0x2000;
+    switch (arg0->in->state) {
+    case 0:
+        func_8012F848(arg0->in, func_80130878(arg0->x38, 2), 0);
+        func_800EBBB4(arg0->in);
+        p = arg0->in;
+        p->b = p->a;
+        p->b2 = p->a2;
+        arg0->in->state++;
+        break;
+    case 1:
+        func_8012CA7C(arg0->in, arg0->x38, arg0->x3C, 0);
+        func_800EE1E4(arg0->in);
+        func_8012F660(arg0, 0x7A00);
+        break;
+    }
+}

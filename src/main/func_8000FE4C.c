@@ -1,0 +1,45 @@
+#include "common.h"
+
+typedef struct { u32 w0, w1; } Gfx;
+void *func_800007D4(s32);
+void func_8000161C(void *);
+void func_80001684(void *, s32);
+
+void func_8000FE4C(void *arg0, u8 r, u8 g, u8 b, u8 a) {
+    Gfx *gp;
+    Gfx *p0, *p1, *p2, *p3, *p4, *e0, *e1;
+    u32 *w;
+    u32 i;
+    u32 cr = r, cg = g, cb = b, ca = a;
+    if (*(Gfx **)((u8 *)arg0 + 0x10) == NULL) {
+        *(void **)((u8 *)arg0 + 0x10) = func_800007D4(0x300);
+        func_80001684(arg0, 0);
+        func_8000161C(arg0);
+        *(f32 *)(*(u8 **)((u8 *)arg0 + 0x14) + 0x24) = -60000.0f;
+        *((u8 *)arg0 + 0x19) = 1;
+    }
+    gp = *(Gfx **)((u8 *)arg0 + 0x10);
+    p0 = gp++;
+    p1 = gp++;
+    p2 = gp++;
+    p3 = gp++;
+    p4 = gp++;
+    w = (u32 *)gp - 1;
+    p0->w0 = 0xE7000000; p0->w1 = 0;
+    p1->w0 = 0xFA000000; p1->w1 = (cr << 24) | (cg << 16) | (cb << 8) | ca;
+    p2->w0 = 0xE200001C; p2->w1 = 0x504240;
+    p3->w0 = 0xFCFFFFFF; p3->w1 = 0xFFFDF6FB;
+    p4->w0 = 0xE3000A01; p4->w1 = 0;
+    i = 0;
+    do {
+        w += 2;
+        gp++;
+        w[-1] = (((i + 1) << 4) & 0xFF0) | 0xF677C000;
+        w[0] = (i << 4) & 0xFF0;
+        i++;
+    } while (i < 0x3C);
+    e0 = gp++;
+    e1 = gp++;
+    e0->w0 = 0xE7000000; e0->w1 = 0;
+    e1->w0 = 0xDF000000; e1->w1 = 0;
+}

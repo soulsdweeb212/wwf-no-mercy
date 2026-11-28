@@ -1,0 +1,25 @@
+#include "common.h"
+
+typedef struct P { char p0[0x48]; int st; char pa[4]; short s50; char p1[0x30]; unsigned short f82; } P;
+typedef struct Q { char p0[0x2E4]; struct { char p0[0x38]; int flags; } *q; } Q;
+extern P *D_8015A6F0;
+extern Q *D_8016B8E8;
+extern void func_800FCEB4(int, P *, int, int);
+
+int func_800F9D70(int arg0) {
+    int a0, a2, a3;
+    switch (arg0) {
+    case 0: a2 = 0x3C; a3 = 0x4000; a0 = 0x5C; break;
+    case 1: a2 = 0x2D; a3 = 0x2000; a0 = 0x5B; break;
+    case 2: a2 = 0x1E; a3 = 0x40000; a0 = 0x43; break;
+    default: return 0;
+    }
+    if (D_8015A6F0->f82 & 1) {
+        if (D_8015A6F0->st == 0xF && a2 < D_8015A6F0->s50 && (D_8016B8E8->q->flags & a3)) {
+            func_800FCEB4(a0, D_8015A6F0, a2, a3);
+            return 1;
+        }
+        return 0;
+    }
+    return 0;
+}

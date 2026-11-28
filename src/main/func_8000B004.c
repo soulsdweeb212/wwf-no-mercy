@@ -1,0 +1,69 @@
+#include "common.h"
+
+typedef struct 
+{
+  u16 a;
+  u16 b;
+} Pair;
+typedef struct 
+{
+  Pair p[9];
+  s16 n;
+  char name[18];
+} Ent;
+typedef struct 
+{
+  u8 *list;
+  s32 id;
+} Src;
+typedef struct 
+{
+  Pair *pp;
+  s32 x[3];
+} Tab;
+extern Ent D_800A9990[12];
+extern Src D_80047784[12];
+extern Tab D_80047124[];
+extern u16 D_8004709C[10];
+extern u16 *D_80047EA4;
+extern char D_80069798[10][17];
+void bzero(void *, s32);
+void func_8000AFD4(void *, s32);
+void func_80007F94(void *, s32);
+void func_8000B004(void)
+{
+  s32 k;
+  Src *s = D_80047784;
+  Ent *e = D_800A9990;
+  s32 j;
+  Pair *q;
+  u16 *base;
+  bzero(D_800A9990, 0x2A0);
+  for (k = 0; k < 12; k++, s++, e++)
+  {
+    func_8000AFD4(e->name, s->id);
+    for (j = 0, q = e->p; j < 9; j++)
+    {
+      if (s->list[j] == 0)
+      {
+        break;
+      }
+      q->b = D_80047124[s->list[j]].pp->b;
+      q->a = D_80047124[s->list[j]].pp->a;
+      q++;
+    }
+
+    e->n = j;
+    for (; j < 9; j++)
+    {
+      e->p[j].b = 0;
+      e->p[j].a = 0;
+    }
+  }
+  base = D_80047EA4;
+  for (k = 0; k < 10; k++)
+  {
+    func_80007F94(D_80069798[k], ((s32) D_80047EA4) + base[D_8004709C[k]]);
+  }
+
+}
