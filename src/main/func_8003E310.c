@@ -17,10 +17,3 @@ s32 func_8003E310(s32 arg0) {
 }
 
 /* Return the cached PI handle value when the handle is open. */
-s32 func_80027950(void) {
-    s32 c = D_80037600;
-    if (c != 0) {
-        return D_80037608;
-    }
-    return c;
-}

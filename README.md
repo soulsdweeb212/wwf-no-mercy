@@ -6,8 +6,17 @@ A matching decompilation of WWF No Mercy for the Nintendo 64, started with [deco
 
 ## Build
 
-1. Put your own copy of the game here as `baserom.z64` (it is in `.gitignore`; never commit it).
-2. `python3 build.py` (it uses decompdecomp's period compiler and assembler, so decompdecomp must be installed).
+1. Put your own copy of the game here as `baserom.z64` (it is in `.gitignore`; never commit it). The tree matches the copy
+   with SHA-1 `91cee3d096f4a76644d8b35b9aead6448909abd1`.
+2. `python3 build.py`. It uses decompdecomp's pinned period compiler (KMC GCC 2.7.2), its binutils and its Python
+   packages (`decompnet`), so decompdecomp must be installed. The system `python3` does not have those packages, so
+   `build.py` re-runs itself under decompdecomp's own Python. It finds that Python from the `decomp` command (the first
+   line of `~/.local/bin/decomp`, or the `python` it launches) and, if `decomp` isn't on `PATH`, from the
+   `uv tool install` location `~/.local/share/uv/tools/decompnet/bin/python`. If neither exists it stops with "install
+   decompdecomp first".
+
+If `build.py` can't find decompdecomp's Python, run it with that interpreter directly, for example
+`~/.local/share/uv/tools/decompnet/bin/python build.py`.
 
 ## Layout
 

@@ -7,14 +7,7 @@ extern s32 D_80076558[];
 extern s32 func_8000367C(s32, s32, s32, s32, s32);
 extern void func_80027778(s32, s32);
 
-s32 func_800173C0(s32 a) {
-    s32 r = 0;
-    s16 v = ((u16)(a - 0x401) < 0x2C) ? D_80047B8C[(s16)a] : a;
-    if (v >= 0 && v < 0xB5) {
-        r = func_8000367C(v, 0x80, 0x80, 1, -1);
-    }
-    return r;
-}
+s32 func_800173C0(s32 a);
 
 void func_800176E8(void) {
     u32 i;

@@ -15,7 +15,7 @@ extern char *D_8007B7D0;
 extern s32 D_8007B898;
 extern char D_8007B8A0[];
 extern s16 D_8007D798;
-inline char *inline_fn(char *arg0)
+static inline char *inline_fn(char *arg0)
 {
   return arg0 - 0xDC;
 }

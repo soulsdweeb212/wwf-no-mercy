@@ -5,32 +5,11 @@ extern u16 D_80159A1C[];
 extern u16 D_80159A12[];
 extern s16 D_801451BC[];
 
-u16 func_800EE594(void) {
-    int o = 0, i, r = 0;
-    for (i = 0; i < 4; i++) {
-        if (*(s16 *)((char *)D_80159A30 + o) != -1) r |= 1 << i;
-        o += 0x358;
-    }
-    return r;
-}
+u16 func_800EE594(void);
 
-u16 func_800EE5D8(void) {
-    int o = 0, i, r = 0;
-    for (i = 0; i < 4; i++) {
-        if (*(s16 *)((char *)D_80159A30 + o) != -1 && (*(u16 *)((char *)D_80159A1C + o) & 0x800)) r |= 1 << i;
-        o += 0x358;
-    }
-    return r;
-}
+u16 func_800EE5D8(void);
 
-u16 func_800EE640(void) {
-    int o = 0, i, r = 0;
-    for (i = 0; i < 4; i++) {
-        if (*(s16 *)((char *)D_80159A30 + o) != -1 && (*(u16 *)((char *)D_80159A12 + o) & 0x400)) r |= 1 << i;
-        o += 0x358;
-    }
-    return r;
-}
+u16 func_800EE640(void);
 
 s16 func_800EE4D4(u8 *p) {
     int v;

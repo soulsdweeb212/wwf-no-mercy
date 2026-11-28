@@ -1,31 +1,7 @@
 #include "common.h"
 
 typedef struct { s16 a; u8 b[2]; } E4;
-void func_80018808(u8 *arg0, E4 *arg1, s16 *arg2, s8 *arg3) {
-    s32 i;
-    u8 *p;
-    if (arg1 != NULL) {
-        if (arg2 != NULL) {
-            if (*arg3 != 0) {
-                do {
-                    if (*arg2 != 0) {
-                        arg1->a = *arg2;
-                        p = (u8 *)arg1;
-                        for (i = 0; i < 2; i++) {
-                            p[i + 2] = arg0[i + 1];
-                        }
-                        arg3++;
-                    } else {
-                        arg1->a = 0;
-                        arg3++;
-                    }
-                    arg2++;
-                    arg1++;
-                } while (*arg3 != 0);
-            }
-        }
-    }
-}
+void func_80018808(u8 *arg0, E4 *arg1, s16 *arg2, s8 *arg3);
 
 typedef struct Msg { struct Msg *next; s32 f4; s16 f8; u16 fA; s32 fC; s32 f10; } Msg;
 typedef struct Gl { char pad[0x1C]; s32 f1C; } Gl;

@@ -19,6 +19,3 @@ void func_8000B530(s32 a, s32 b) {
 }
 
 /* Returns the variant-b record address (0x19 bytes in) for id a. */
-s32 func_8002AD34(s32 a, s32 b) {
-    return func_8000B4B8(func_8000AE78(a), b) + 0x19;
-}

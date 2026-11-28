@@ -34,30 +34,3 @@ s32 func_800266E4(BS *s, u32 val, s32 n) {
     }
 }
 
-s32 func_800276F8(s32 arg0) {
-    s32 pad[2];
-    s32 r = 0, i = 0;
-    Ent *e = D_8008D28C;
-    if (D_8008D284 > 0) {
-        do {
-            if (e->f4 != 0) {
-                if (e->f78 != 0) {
-                    if (!(arg0 & 1)) { i++; goto next; }
-                    goto inc;
-                } else {
-                    if (arg0 & 2) {
-inc:
-                        r++;
-                    }
-                    goto adv;
-                }
-            } else {
-adv:
-                i++;
-            }
-next:
-            e++;
-        } while (i < D_8008D284);
-    }
-    return r;
-}

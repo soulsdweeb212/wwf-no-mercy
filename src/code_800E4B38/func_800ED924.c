@@ -13,34 +13,4 @@ s32 func_800ED924(u8 *arg0) {
     return 0;
 }
 
-s32 func_800ED954(u8 *arg0) {
-    u16 t;
-    if ((D_80097EC0 & 0x4000) && (D_800A9950 & 0x400) && (arg0[0xE9] & 0x10) && (*(u16 *)(arg0 + 0x82) & 4)) {
-        return 0;
-    }
-    t = *(u16 *)(arg0 + 0x94);
-    if (t & 0x41) {
-        return (t & 2) != 0;
-    }
-    return 1;
-}
 
-s32 func_800ED844(s32 a) {
-    s32 o = a * 0x358;
-    s32 r = 0;
-    switch (*(s32 *)(D_80159990 + o + 0x14)) {
-    case 0x64:
-        r = 4;
-        break;
-    case 0x55:
-        if (*(s32 *)(D_80159990 + o + 0x78) & 4) r = 1;
-        break;
-    case 0x4A:
-        r = 2;
-        break;
-    case 7:
-        if (*(u16 *)(D_80159990 + o + 0x8C) & 0x10) r = 0x10;
-        break;
-    }
-    return r;
-}

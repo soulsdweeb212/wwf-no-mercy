@@ -10,7 +10,7 @@ typedef struct S88
   u16 j;
 } S88;
 s32 func_800007D4(s32);
-inline u8 *inline_fn(s32 arg0)
+static inline u8 *inline_fn(s32 arg0)
 {
   return (u8 *) func_800007D4((arg0 & 0xFFFF) * 8);
 }

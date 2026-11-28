@@ -32,7 +32,7 @@ extern void func_8012C928(B *, f32, s32, s32);
 extern void func_8012F848(B *, s32, s32);
 extern void func_8012F660(A *, s32);
 extern void func_80112074(void *, B *);
-inline u16 inline_fn(B *arg0)
+static inline u16 inline_fn(B *arg0)
 {
   return arg0->f84;
 }

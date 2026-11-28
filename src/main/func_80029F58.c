@@ -12,21 +12,4 @@ u8 *func_80029F58(S *a, u8 *p) {
     return p;
 }
 
-u8 *func_80029F6C(S *a, u8 *p) {
-    int hi = *p++;
-    s16 v = (hi << 8) | *p++;
-    a->h_b4 = 0;
-    a->h_b2 = v;
-    return p;
-}
 
-u8 *func_8002A000(S *a, u8 *p) {
-    float t;
-    a->b6 = *p++;
-    a->d5 = *p;
-    t = D_80055F28 / (float)a->d5;
-    p++;
-    a->fdc = t;
-    a->f20 = -(float)*p / D_80055F30;
-    return p + 1;
-}

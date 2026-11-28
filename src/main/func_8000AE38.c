@@ -20,9 +20,3 @@ s32 func_8000AE38(u32 a) {
     return r;
 }
 
-s32 func_8000AA24(void) {
-    if (D_80047E90 != 0) {
-        return func_8000A9A8(func_8000A958());
-    }
-    return D_80097FE1[func_8000A690() * 0x114];
-}

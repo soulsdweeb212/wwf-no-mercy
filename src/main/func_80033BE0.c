@@ -9,20 +9,7 @@ typedef struct {
 
 /* Bump-allocate (arg3 * arg4) bytes, rounded up to 16, from the region described by
  * arg2; returns the block, or NULL when it does not fit. */
-void *func_800202B0(void *arg0, void *arg1, NwAllocHdr *arg2, s32 arg3, s32 arg4) {
-    u32 size;
-    u32 total;
-    void *ret;
-
-    size = (arg3 * arg4 + 0xF) & ~0xF;
-    total = arg2->f0 + arg2->f8;
-    ret = NULL;
-    if (total >= arg2->f4 + size) {
-        ret = (void *)arg2->f4;
-        arg2->f4 += size;
-    }
-    return ret;
-}
+void *func_800202B0(void *arg0, void *arg1, NwAllocHdr *arg2, s32 arg3, s32 arg4);
 
 /* Copy arg2 bytes from arg0 to arg1. */
 void func_80033BE0(u8 *arg0, u8 *arg1, s32 arg2) {

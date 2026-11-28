@@ -16,22 +16,4 @@ s32 func_8000A9A8(u32 a) {
     return a == 0x27 ? 0x38 : 0;
 }
 
-u8 *func_8000A900(void) {
-    u8 *p;
-    if (D_80047E90 != 0) {
-        p = func_8000B530() + 0x31;
-    } else {
-        p = D_800980DC + func_8000A690() * 0x114;
-    }
-    return p;
-}
 
-u8 *func_8000A888(void) {
-    u8 *p;
-    if (D_80047E90 != 0) {
-        p = func_8000B530() + 0x15;
-    } else {
-        p = D_800980D1 + func_8000A690() * 0x114;
-    }
-    return p;
-}

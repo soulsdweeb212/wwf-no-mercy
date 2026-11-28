@@ -8,37 +8,9 @@ extern Msg *func_8002E648();
 extern s32 func_8002E774();
 extern void func_8002C4E8();
 
-void func_8002E1F0(Obj *o) {
-    Msg *m;
-    s32 t;
-    if (o->p8 != 0) {
-        m = func_8002E648();
-        if (m != 0) {
-            t = D_80053414->f1C + *(s32 *)(o->p8 + 0x88);
-            m->f8 = 0xF;
-            m->next = 0;
-            m->f4 = t;
-            func_8002C4E8(o->p8, 3, m);
-        }
-    }
-}
+void func_8002E1F0(Obj *o);
 
-void func_8002E160(Obj *o, s32 a) {
-    Msg *m;
-    s32 t;
-    if (o->p8 != 0) {
-        m = func_8002E648();
-        if (m != 0) {
-            t = D_80053414->f1C + *(s32 *)(o->p8 + 0x88);
-            m->f8 = 0xE;
-            m->fC = a;
-            m->next = 0;
-            m->f4 = t;
-            m->fA = o->f1A;
-            func_8002C4E8(o->p8, 3, m);
-        }
-    }
-}
+void func_8002E160(Obj *o, s32 a);
 
 void func_8002E0B0(Obj *o, s16 a, s32 b) {
     Msg *m;

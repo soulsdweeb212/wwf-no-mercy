@@ -27,21 +27,3 @@ s32 func_800024F8(P *p) {
 
 void func_80001918(s32, s32, u8 *);
 
-void func_80001A04(void) {
-    u8 buf[4];
-    u32 i;
-    u32 j;
-    buf[2] = 0x80;
-    buf[1] = 0x80;
-    buf[0] = 0x80;
-    buf[3] = 0xFF;
-    i = 0;
-    do {
-        j = 0;
-        do {
-            func_80001918(j & 0xFF, i & 0xFF, buf);
-            j++;
-        } while (j < 2);
-        i++;
-    } while (i < 4);
-}

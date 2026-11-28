@@ -8,26 +8,11 @@ extern s32 D_80047EB8;
 extern s32 D_80069EF0[2][4];
 extern void func_8000093C(s32);
 
-void func_80011528(s16 a, s8 b) {
-    D_8006A268[a] = D_80047FE8[b];
-}
+void func_80011528(s16 a, s8 b);
 
-f32 func_80011270(f32 x) {
-    if (x >= 0.0) {
-        while (x > D_80055BA0) {
-            x = x - D_80055BA8;
-        }
-    } else if (x <= D_80055BB0) {
-        while (x <= D_80055BB0) {
-            x = x + D_80055BB8;
-        }
-    }
-    return x;
-}
+f32 func_80011270(f32 x);
 
-u8 *func_80011D30(s16 i) {
-    return D_8006A224 + i * 0x24 + 0xFFF98D7C + 0x14;
-}
+u8 *func_80011D30(s16 i);
 
 void func_80010BD8(void) {
     u32 i;

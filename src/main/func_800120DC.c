@@ -29,38 +29,5 @@ void func_800120DC(s16 a) {
 extern char D_80069F00[];
 #define B(a) (D_80069F00 + (a) * 192)
 
-void func_80012A8C(s16 a, s16 b) {
-    s32 sp[4];
-    func_80003BD0(sp, (u16)b);
-    *(s32 *)(B(a) + 0x30) = sp[0] + 4;
-    *(s32 *)(B(a) + 0x34) = sp[2] - 4;
-    func_80011340(a, 1);
-    *(s16 *)(B(a) + 0x24) = b;
-    func_80012B24(a);
-}
 
-void func_80012B24(s16 a) {
-    s32 t;
-    if (*(s32 *)(B(a) + 0x34) != 0) {
-        func_80011340(a, 0);
-        return;
-    }
-    if (*(u8 *)(B(a) + 0x23) != 0) {
-        t = *(u8 *)(B(a) + 0x22) ^ 1;
-        func_80036CD0(D_80069F78 + a * 192 + t * 24, 0, 1);
-        *(u8 *)(B(a) + 0x22) = t;
-        *(u8 *)(B(a) + 0x23) = 0;
-    }
-}
 
-char *func_800109E8(Pool *p, s32 n) {
-    char *r;
-    if (p != NULL) {
-        r = p->buf + p->cur * 8;
-        p->cur += n;
-        if (p->max < p->cur) r = NULL;
-    } else {
-        r = (char *)func_800007D4((u16)n << 3);
-    }
-    return r;
-}

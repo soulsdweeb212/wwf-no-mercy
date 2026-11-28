@@ -4,17 +4,7 @@ void func_80003C94(s32 *, s32, void *);
 extern u16 D_80045980[];
 extern u8 D_80065E60[];
 
-s32 func_80009654(s32 a0, s32 a1) {
-    s32 m = 1;
-    s32 n;
-    for (n = a0 / 10; n > 0; n /= 10) {
-        m *= 10;
-    }
-    if ((a1 & 0x8C0) == 0x80 && m == 1) {
-        m = 10;
-    }
-    return m;
-}
+s32 func_80009654(s32 a0, s32 a1);
 
 void func_8000A470(s32 a0) {
     s32 sp10[4];

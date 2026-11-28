@@ -25,17 +25,3 @@ void func_800E93D8(void *arg0) {
     func_8012CA7C(F(arg0, void *, 0x2C), F(arg0, void *, 0x30), 0, 0);
 }
 
-void func_800E9480(void *arg0) {
-    switch (F(F(arg0, void *, 0x2C), s32, 0x18)) {
-    case 0:
-        func_8012F848(F(arg0, void *, 0x2C), func_80130878(F(arg0, void *, 0x30), 1), 2);
-        func_80134420(F(arg0, void *, 0x2C), F(arg0, void *, 0x30), 0);
-        F(F(arg0, void *, 0x2C), s32, 0x18) = F(F(arg0, void *, 0x2C), s32, 0x18) + 1;
-    case 1:
-        func_801356A4(F(arg0, void *, 0x2C), 0);
-        func_800EE1E4(F(arg0, void *, 0x2C));
-        func_8012F660(arg0, 0x1A00);
-        break;
-    }
-    func_8012CA7C(F(arg0, void *, 0x2C), F(arg0, void *, 0x30), 0, 0);
-}

@@ -26,13 +26,3 @@ s16 func_80004B7C(s16 a, s16 b, s16 c) {
     return r;
 }
 
-s16 func_80002FA4(s32 a, s16 b, s16 c) {
-    s32 sp10;
-    s32 t;
-    s16 r;
-    sp10 = func_80002BB4(a, c == 0);
-    t = *D_80061D40[c];
-    r = func_800028B4(&sp10, b, c);
-    func_80002DE4(a, sp10, r >= D_800619B4, (s16)t);
-    return r;
-}

@@ -1,35 +1,11 @@
 #include "common.h"
 
 extern u8 D_800A8BD4[];
-s32 func_8001A948(s16 arg0) {
-    if (D_800A8BD4[arg0 * 0x270] & 0x10) return 0;
-    return 1;
-}
+s32 func_8001A948(s16 arg0);
 
 typedef struct { u32 w0, w1; } G;
 extern u16 D_80047EB2;
-void func_8001AEE0(G *arg0) {
-    G *g = arg0;
-    G *p;
-    p = g++;
-    p->w0 = 0xE200001C;
-    p->w1 = 0x504240;
-    if (D_80047EB2 == 0) {
-        p = g++;
-        p->w0 = 0xFCFFC3FF;
-        p->w1 = 0xFF84FE7F;
-        p = g++;
-        p->w0 = 0xE3000A01;
-        p->w1 = 0;
-    } else {
-        p = g++;
-        p->w0 = 0xFCFFC2A3;
-        p->w1 = 0xF00CFE3F;
-        p = g++;
-        p->w0 = 0xE3000A01;
-        p->w1 = 0x100000;
-    }
-}
+void func_8001AEE0(G *arg0);
 
 struct E { u8 p0[2]; s16 x; u8 p1[11]; u8 y; };
 struct V { u8 pad[2]; s8 n; u8 pad2[0x11]; struct E *e; };

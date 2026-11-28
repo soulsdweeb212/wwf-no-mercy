@@ -14,7 +14,7 @@ void func_80038AC0(void *, s32, s32, s32);
 void func_8001B190(s32 n);
 void func_8001B1D8(s32 n);
 void func_8001B0B8(void);
-inline f32 inline_fn(f32 arg0)
+static inline f32 inline_fn(f32 arg0)
 {
   return arg0;
 }

@@ -14,25 +14,9 @@ extern f32 D_8007D784;
 extern f32 D_8007D788;
 void func_80038AC0(void *, s32, s32, s32);
 
-void func_8001B190(s32 n) {
-    u32 i = 0;
-    u8 *p = D_8007B098 + n * 0x294;
-    do {
-        i += 1;
-        *p &= 0x7F;
-        p += 0xDC;
-    } while (i < 3U);
-}
+void func_8001B190(s32 n);
 
-void func_8001B1D8(s32 n) {
-    u32 i = 0;
-    u8 *p = D_8007B098 + n * 0x294;
-    do {
-        i += 1;
-        *p |= 0x80;
-        p += 0xDC;
-    } while (i < 3U);
-}
+void func_8001B1D8(s32 n);
 
 void func_8001B0B8(void) {
     u8 *q;
@@ -58,13 +42,3 @@ void func_8001B0B8(void) {
     D_8007D78C = 0;
 }
 
-void func_8001B018(s32 arg0) {
-    f32 *p;
-    f32 x, y;
-    p = (f32 *)(D_80050890 + (((u32)(arg0 & 0xFFFF) >> 1) * 4));
-    x = *p;
-    D_8007D780 = x;
-    y = (f32)((f64)*p * D_80055D10);
-    D_8007D784 = y;
-    D_8007D788 = (f32)((f64)(x - y) * D_80055D18);
-}

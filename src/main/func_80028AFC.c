@@ -40,17 +40,6 @@ extern s32 D_8008D504;
 extern s32 D_8008D508;
 extern s32 D_8008D50C;
 
-s32 func_8002B880(s32 a0, s32 a1, u32 a2, s32 a3) {
-    s32 v1;
-    s32 v0;
-    v1 = ((((u32)(a0 * a1 + a2 - 1) / a2) / 184) + 1) * 184;
-    D_8008D500 = v1;
-    D_8008D504 = v1 - 184;
-    D_8008D508 = v1 + 184;
-    v0 = (u32)(v1 * a3) / 100;
-    D_8008D50C = v0;
-    return v1 + (v0 + 184);
-}
 
 void func_8002CD88(s32);
 
@@ -69,33 +58,6 @@ typedef struct R {
     s32 a84;
 } R;
 
-s32 func_8002C4E8(R *r, s32 op, s32 *arg) {
-    switch (op) {
-    case 9:
-        r->a84 = 1;
-        break;
-    case 3:
-        if (r->a80 == NULL) {
-            r->a7C = arg;
-        } else {
-            *r->a80 = (s32)arg;
-        }
-        r->a80 = arg;
-        break;
-    case 4:
-        r->a78 = 1;
-        r->a84 = 0;
-        r->a5A = 1;
-        r->a74 = 0;
-        r->a4C = 0;
-        r->a50 = 1;
-        r->a48 = 0;
-    default:
-        func_8002CD88(op);
-        break;
-    }
-    return 0;
-}
 
 typedef struct N {
     struct N *next;
@@ -116,26 +78,3 @@ extern M *D_80053414;
 void func_80033AFC(void *, void *);
 void func_80033B1C(void *, void *);
 
-s32 func_8002DE18(void **out, s16 key) {
-    s32 found = 0;
-    void *s = D_80053414->a14;
-    N *n;
-    if (s != NULL || (s = D_80053414->a4) != NULL) {
-        *out = s;
-        func_80033B1C(s, out);
-        func_80033AFC(s, (u8 *)D_80053414 + 0xC);
-        return 0;
-    }
-    n = D_80053414->aC;
-    if (n != NULL) {
-        do {
-            if (key >= n->info->v && n->busy == 0) {
-                *out = n;
-                found = 1;
-                key = n->info->v;
-            }
-            n = n->next;
-        } while (n != NULL);
-    }
-    return found;
-}

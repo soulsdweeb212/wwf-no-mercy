@@ -13,48 +13,9 @@ s32 func_800007D4(s32);
 void func_80001684(void *, s32);
 void func_8000161C(void *);
 
-s32 func_80010980(S88 *p, s32 cnt) {
-    s32 r;
-    u16 idx;
-    if (p != NULL) {
-        idx = p->i;
-        r = p->a + idx * 16;
-        idx += cnt;
-        p->i = idx;
-        r = (p->n >= idx) ? r : 0;
-    } else {
-        r = func_800007D4((cnt & 0xFFFF) * 16);
-    }
-    return r;
-}
+s32 func_80010980(S88 *p, s32 cnt);
 
-void func_80010800(u16 *p, u8 mode) {
-    u32 i;
-    for (i = 0; i < 16; i++) {
-        u32 v;
-        u32 hi;
-        u32 lo;
-        switch (mode) {
-        case 1:
-            v = *p >> 3;
-            break;
-        case 0:
-            v = *p >> 8;
-            break;
-        default:
-            v = *p << 2;
-            break;
-        }
-        lo = v & 0xF8;
-        hi = lo;
-        if ((u16)lo) {
-            hi = lo + 7;
-            lo = 0xFF - (((0xFF - lo) * (0xFF - lo) & 0xFFFF) >> 8);
-        }
-        *p = lo | (hi << 8);
-        p += 1;
-    }
-}
+void func_80010800(u16 *p, u8 mode);
 
 typedef struct A2 {
     u8 pad[2];

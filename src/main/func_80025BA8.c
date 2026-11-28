@@ -12,15 +12,7 @@ extern struct W D_80088748[];
 u8 func_800D9AB0(s32, s16, s32);
 void func_800105B4(void *, s32, s32);
 
-s32 func_80025C48(s32 a) {
-    s32 i;
-    for (i = 0; i < 12; i++) {
-        if (a == D_80052D18[i]) {
-            return (D_8009FDEA & (1 << i)) == 0;
-        }
-    }
-    return 1;
-}
+s32 func_80025C48(s32 a);
 
 void func_80025BA8(void) {
     s32 n = 0;
@@ -37,20 +29,4 @@ void func_80025BA8(void) {
     }
 }
 
-void func_80025B4C(void) {
-    func_800105B4(D_80085510, D_80084E54, 4);
-    D_80084E54 = 0;
-    func_800105B4(D_80088FF8, D_8008902C, 1);
-    D_8008902C = 0;
-}
 
-void func_80025EA4(s16 a, s16 b) {
-    if (b != (s8)D_80088F11[a][0]) {
-        if (b != -1) {
-            *D_80088748[a].p &= ~0x80;
-        } else {
-            *D_80088748[a].p |= 0x80;
-        }
-        D_80088F11[a][0] = b;
-    }
-}

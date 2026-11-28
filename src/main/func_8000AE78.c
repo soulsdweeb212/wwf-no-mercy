@@ -9,30 +9,11 @@ extern E80047124 D_80047124[];
 
 s32 func_8000AE78();
 
-void func_8000AFD4(s32 a, s32 i) {
-    func_80007F94(a, D_80047EA4 + ((u16 *)D_80047EA4)[i]);
-}
+void func_8000AFD4(s32 a, s32 i);
 
-s32 func_8000AF68(void) {
-    s32 c = func_8000AE78();
-    s32 i = 0;
-    u8 *p = D_800477E8;
-    while (*p != 0) {
-        if (c == *p++) return i + 1;
-        i++;
-    }
-    return 0;
-}
+s32 func_8000AF68(void);
 
-s32 func_8000AF08(void) {
-    s32 c = func_8000AE78();
-    u8 *p = D_800477E4;
-    while (*p != 0) {
-        if (c == p[0]) return p[1] + 1;
-        p += 2;
-    }
-    return 0;
-}
+s32 func_8000AF08(void);
 
 s32 func_8000AE78(s32 a) {
     s32 i;

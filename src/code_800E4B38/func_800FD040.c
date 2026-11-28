@@ -8,33 +8,11 @@ extern T618 *D_80159618;
 extern s32 func_8012DFF4();
 extern void func_800FCEB4(s32);
 
-void func_800FCEB4(s32 arg0) {
-    T6F0 *p = D_8015A6F0;
-    p->a = arg0;
-    p->b = 0;
-    p->c = 0;
-    p->flags &= 0xFC;
-    p->d = D_80159618->v;
-    D_8015A6F0->flags |= 1;
-}
+void func_800FCEB4(s32 arg0);
 
-void func_800FCEFC(s32 arg0) {
-    T6F0 *p = D_8015A6F0;
-    p->a = arg0;
-    p->b = 0;
-    p->c = 0;
-    p->flags &= 0xFC;
-    p->d = D_80159618->v;
-    D_8015A6F0->flags |= 2;
-}
+void func_800FCEFC(s32 arg0);
 
-void func_800FCFA4(Ent *e) {
-    s32 n = func_8012DFF4();
-    while (e->key != -1 && e->key < n) e++;
-    func_800FCEB4(e->val);
-    D_8015A6F0->flags &= 0xFC;
-    D_8015A6F0->flags |= e->z;
-}
+void func_800FCFA4(Ent *e);
 
 void func_800FD040(Ent *e) {
     s32 n;

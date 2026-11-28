@@ -9,15 +9,7 @@ s32 func_8010EEE8(void *, s32, s32);
 s32 func_8012F660(void *, s32);
 s32 func_8012F848(void *, s32, s32);
 
-void func_8010A9F4(void) {
-    u8 *p = D_8015A6F0;
-    if (*(s32 *)(p + 0x24) == 0xD && (*(s32 *)(D_8016B8E8 + 0x78) & 0x80)) {
-        *(s16 *)(p + 0xE) = *(s32 *)p == 0x6F ? 4 : 8;
-        *(s16 *)(p + 0xC) = *(s16 *)(p + 0xE);
-        return;
-    }
-    func_800FCEB4(0);
-}
+void func_8010A9F4(void);
 
 void func_8010EC90(u8 *a) {
     u8 *s = *(u8 **)(a + 0x2C);

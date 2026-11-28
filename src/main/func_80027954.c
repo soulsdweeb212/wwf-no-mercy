@@ -19,48 +19,11 @@ extern s32 D_8008D2C4, D_8008D2C8, D_8008D2CC;
 extern u8 *D_8008D2D0;
 void func_8002B80C(void *, s32, s32);
 
-s32 func_80027D6C(s32 arg0) {
-    s32 i;
-    Ent *e;
-    if (arg0 == 0) return 0;
-    e = D_8008D28C;
-    for (i = 0; i < D_8008D284; ) {
-        if (e->owner == arg0) {
-            P *p = e->a;
-            if (p == 0) p = e->b;
-            return p->f8;
-        }
-        i++;
-        e++;
-    }
-    return 0;
-}
+s32 func_80027D6C(s32 arg0);
 
-s32 func_80027DD0(s32 arg0) {
-    s32 i;
-    Ent *e;
-    if (arg0 == 0) return 0;
-    e = D_8008D28C;
-    for (i = 0; i < D_8008D284; ) {
-        if (e->owner == arg0) {
-            if (e->a == 0) return e->b->f14;
-            return e->a->f20;
-        }
-        i++;
-        e++;
-    }
-    return 0;
-}
+s32 func_80027DD0(s32 arg0);
 
-s32 func_80027F38(s32 arg0) {
-    s32 next = (D_8008D2C8 + 1) % D_8008D2CC;
-    if (next != D_8008D2C4) {
-        func_8002B80C(D_8008D2D0 + D_8008D2C8 * 8, arg0, 8);
-        D_8008D2C8 = next;
-        return 1;
-    }
-    return 0;
-}
+s32 func_80027F38(s32 arg0);
 
 s32 func_80027954(s32 arg0, f32 arg1) {
     s32 i, n;

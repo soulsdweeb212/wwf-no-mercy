@@ -15,23 +15,7 @@ extern s32 D_8008D2C4, D_8008D2C8, D_8008D2CC;
 extern u8 *D_8008D2D0;
 void func_8002B80C(void *, s32, s32);
 
-s32 func_80027DD0(s32 arg0) {
-    s32 i;
-    Ent *e;
-    P *p;
-    if (arg0 == 0) return 0;
-    e = D_8008D28C;
-    for (i = 0; i < D_8008D284; ) {
-        if (e->owner == arg0) {
-            p = e->a;
-            if (p != 0) return p->f20;
-            return e->b->f14;
-        }
-        i++;
-        e++;
-    }
-    return 0;
-}
+s32 func_80027DD0(s32 arg0);
 
 s32 func_80027F38(s32 arg0) {
     s32 next = (D_8008D2C8 + 1) % D_8008D2CC;

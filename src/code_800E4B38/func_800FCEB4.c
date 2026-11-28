@@ -18,15 +18,3 @@ void func_800FCEB4(s32 arg0) {
     D_8015A6F0->flags |= 1;
 }
 
-void func_800FCEFC(s32 arg0) {
-    T6F0 *p = D_8015A6F0;
-    T618 *q = D_80159618;
-    s32 t;
-    p->a = arg0;
-    p->b = 0;
-    p->c = 0;
-    t = q->v;
-    p->flags &= 0xFC;
-    p->d = t;
-    D_8015A6F0->flags |= 2;
-}

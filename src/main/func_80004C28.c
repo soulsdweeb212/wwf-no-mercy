@@ -37,28 +37,4 @@ s32 func_80004C28(s32 a, s32 b) {
     return r;
 }
 
-s16 func_80004B7C(s16 a, s16 b, s16 c) {
-    s16 r;
-    s16 n = c;
-    r = func_80004148(a);
-    if (r != -1) {
-        if (c >= 0x79) {
-            n = 0x78;
-        }
-        if (n > 0) {
-            bcopy(&D_80062DB0, D_80062C20 + b * 0x78, n);
-        }
-    }
-    return r;
-}
 
-s16 func_80002FA4(s32 a, s16 b, s16 c) {
-    s32 sp10;
-    s32 t;
-    s16 r;
-    sp10 = func_80002BB4(c == 0);
-    t = *D_80061D40[c];
-    r = func_800028B4(&sp10, b, c);
-    func_80002DE4(a, sp10, r >= D_800619B4, (s16)t);
-    return r;
-}

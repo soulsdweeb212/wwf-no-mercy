@@ -33,10 +33,3 @@ s32 func_80027DD0(s32 arg0) {
     return 0;
 }
 
-s32 func_80027F38(s32 arg0) {
-    s32 next = (D_8008D2C8 + 1) % D_8008D2CC;
-    if (next == D_8008D2C4) return 0;
-    func_8002B80C(D_8008D2D0 + D_8008D2C8 * 8, arg0, 8);
-    D_8008D2C8 = next;
-    return 1;
-}

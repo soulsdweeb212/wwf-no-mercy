@@ -19,35 +19,9 @@ typedef struct Ent {
 extern s32 D_8008D284;
 extern Ent *D_8008D28C;
 
-s32 func_8002782C(s32 arg0) {
-    s32 i, n, cnt;
-    Ent *e;
-    if (arg0 == 0) return 0;
-    n = 0;
-    cnt = D_8008D284;
-    e = D_8008D28C;
-    for (i = 0; i < cnt; i++) {
-        n += e->owner == arg0;
-        e++;
-    }
-    return n;
-}
+s32 func_8002782C(s32 arg0);
 
-s32 func_80027884(s32 arg0, s16 arg1) {
-    s32 i, n;
-    Ent *e;
-    if (arg0 == 0) return 0;
-    n = 0;
-    e = D_8008D28C;
-    for (i = 0; i < D_8008D284; i++) {
-        if (e->owner == arg0) {
-            e->h9E = arg1;
-            n++;
-        }
-        e++;
-    }
-    return n;
-}
+s32 func_80027884(s32 arg0, s16 arg1);
 
 s32 func_80027778(s32 arg0, s32 arg1) {
     s32 i, n, t;
@@ -74,19 +48,3 @@ s32 func_80027778(s32 arg0, s32 arg1) {
     return n;
 }
 
-s32 func_800278E4(s32 arg0, s16 arg1) {
-    s32 i, n;
-    Ent *e;
-    if (arg0 == 0) return 0;
-    n = 0;
-    e = D_8008D28C;
-    for (i = 0; i < D_8008D284; i++) {
-        if (e->owner == arg0) {
-            n++;
-            e->hB0 = arg1;
-            e->bBE = 0xFF;
-        }
-        e++;
-    }
-    return n;
-}

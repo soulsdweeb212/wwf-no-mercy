@@ -5,16 +5,7 @@ extern s16 D_80158F12;
 extern char D_80158F18[];
 extern u32 *D_80158F2C;
 
-s32 func_800E57F8(u8 a, u8 b, u8 c, u8 d) {
-    if (d >= D_80158F12) {
-        D_80158F12 = 0;
-        *D_80158F2C |= 0x80;
-        return 0;
-    }
-    D_80158F12 = D_80158F12 - d;
-    func_8000FE4C(D_80158F18, a, b, c, (u8)D_80158F12);
-    return 1;
-}
+s32 func_800E57F8(u8 a, u8 b, u8 c, u8 d);
 
 typedef struct B { u8 pad[0xA4]; s16 a4; u8 pad2[0xF0 - 0xA6]; u8 f0; u8 pad3[0x2F8 - 0xF1]; u8 f2f8; } B;
 typedef struct A { s32 x; u8 pad[0x28]; B *p2c; B *p30; } A;
@@ -43,5 +34,3 @@ void func_800E9534(A *arg0) {
     }
 }
 
-void func_800E4B60(void) {
-}

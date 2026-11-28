@@ -7,20 +7,7 @@ extern u8 *D_800A9958;
 s32 func_8002AA90();
 s32 func_800331A4();
 
-s32 func_8002AD88(void) {
-    P2 **p = D_80053124;
-    s32 m;
-    s32 v;
-    m = 0;
-    if (*p != 0) {
-        do {
-            v = (*p)->a;
-            if (m < v) m = v;
-            p++;
-        } while (*p != 0);
-    }
-    return m;
-}
+s32 func_8002AD88(void);
 
 s32 func_8002AE10(s32 i) {
     u8 *r;

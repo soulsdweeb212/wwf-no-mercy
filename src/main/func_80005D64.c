@@ -8,19 +8,10 @@ extern s8 D_800484F8[];
 extern s8 D_80063544[];
 
 /* Absolute value of x. */
-f32 func_80003CF0(f32 x) {
-    if (x >= 0.0) {
-        return x;
-    }
-    return -x;
-}
+f32 func_80003CF0(f32 x);
 
 /* Mark slot i active. */
-void func_8000439C(s16 i) {
-    if (D_8006353C[i] == 0) {
-        D_8006353C[i] = 1;
-    }
-}
+void func_8000439C(s16 i);
 
 /* Deactivate slot i and invalidate its cached value. */
 void func_80005D64(s16 i) {
@@ -31,11 +22,3 @@ void func_80005D64(s16 i) {
 }
 
 /* Initialize the four slots with the given kind byte. */
-void func_8000440C(s8 arg0) {
-    u32 i;
-    for (i = 0; i < 4; i++) {
-        D_8006353C[i] = 0;
-        D_800484F8[i] = arg0;
-        D_80063544[i] = -1;
-    }
-}
