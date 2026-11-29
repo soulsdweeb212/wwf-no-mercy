@@ -1,7 +1,7 @@
 # WWF No Mercy (decompilation)
 
 A matching decompilation of WWF No Mercy for the Nintendo 64, started with [decompdecomp](https://github.com/n-delic/decompdecomp).
-1599 of 3468 functions are C that compiles to exactly the original code (33.5% of the code by size); the rest are still assembly.
+1655 of 3468 functions are C that compiles to exactly the original code (34.3% of the code by size); the rest are still assembly.
 `build.py` rebuilds the game from this tree and checks it against your original, byte for byte.
 
 ## Build
@@ -65,12 +65,8 @@ The game's code and data belong to their rights holder: keep this tree to yourse
 share it.
 
 ## Notes
-- `func_8002BA50`: kept as assembly, its own data isn't laid out like the game's
-- `func_8002D550`: kept as assembly, its own data isn't laid out like the game's
-- `func_80030994`: kept as assembly, its own data isn't laid out like the game's
-- `func_800331B8`: kept as assembly, its own data isn't laid out like the game's
-- `func_800F1EA4`: kept as assembly, its own data isn't laid out like the game's
-- `func_80102C4C`: kept as assembly, its own data isn't laid out like the game's
+- `func_800F1EA4`: kept as assembly, the case values of its switches are not the game's yet
+- `func_80102C4C`: kept as assembly, the case values of its switches are not the game's yet
 - `func_80120D98`: kept as assembly. Its C gives the same code only while its switch sends the wrong case values to
   the bodies; with the game's own case values the compiler picks other registers.
 - A source file can hold several functions that follow one another: give each the same `"c"` in `build.json`, and the
