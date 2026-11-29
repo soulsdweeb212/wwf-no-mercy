@@ -409,6 +409,8 @@ def check(name: str, record: bool = True) -> bool:
         for m in re.finditer(r"dlabel (\w+)\s*\n\s*/\*\s*(?:[0-9A-F]+\s+)?([0-9A-F]{8})", text):
             found.append(Symbol(m.group(1), int(m.group(2), 16), 0, "data"))
     table = SymbolTable(found)
+    for sym in found:  # (overlays share addresses: every name of an address must resolve, not only the last)
+        table.alias(sym)
     big = B["big_endian"]
     rf = split.parse_function(ROOT / fn["asm"], fn["seg"], big)
     target = match.target_from_split(rf, table.resolve, big, B.get("gp") or 0)

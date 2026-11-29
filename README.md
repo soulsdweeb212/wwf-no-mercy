@@ -1,7 +1,7 @@
 # WWF No Mercy (decompilation)
 
 A matching decompilation of WWF No Mercy for the Nintendo 64, started with [decompdecomp](https://github.com/n-delic/decompdecomp).
-1655 of 3468 functions are C that compiles to exactly the original code (34.3% of the code by size); the rest are still assembly.
+1783 of 3468 functions are C that compiles to exactly the original code (35.1% of the code by size); the rest are still assembly.
 `build.py` rebuilds the game from this tree and checks it against your original, byte for byte.
 
 ## Build

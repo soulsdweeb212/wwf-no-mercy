@@ -1,0 +1,18 @@
+#include "common.h"
+
+void func_800E4BA4_ovl1(void);
+void func_800E4BC8_ovl1(void);
+s32 func_800E51EC_ovl1(u8 *);
+extern u8 *D_800F613C;
+extern s32 D_80104BC8;
+extern s32 D_80104BDC;
+
+s32 func_800E522C_ovl1(s32 arg0) {
+    func_800E4BA4_ovl1();
+    if (arg0 < 0 || arg0 >= D_80104BDC) {
+        return -1;
+    }
+    D_80104BC8 = func_800E51EC_ovl1(D_800F613C + arg0 * 0x50);
+    func_800E4BC8_ovl1();
+    return D_80104BC8;
+}

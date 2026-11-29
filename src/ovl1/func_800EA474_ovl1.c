@@ -1,0 +1,12 @@
+#include "common.h"
+
+s32 func_800DD5A4_ovl1(s32, s32, s32, s32, s32);
+s32 func_800DD614_ovl1(s32, s32, s32, s32, s32);
+s32 func_8010AD64_ovl3(s32);
+
+void func_800EA474_ovl1(void) {
+    func_800DD5A4_ovl1(0xF664, 0xF0, 0x50, 0x8030, 0xC22);
+    func_800DD614_ovl1(func_8010AD64_ovl3(0), 0xF0, 0x78, 0x8030, 0xC22);
+    func_800DD5A4_ovl1(0xF665, 0xF0, 0x96, 0x8030, 0xC22);
+    func_800DD614_ovl1(func_8010AD64_ovl3(1), 0xF0, 0xB4, 0x8030, 0xC22);
+}
