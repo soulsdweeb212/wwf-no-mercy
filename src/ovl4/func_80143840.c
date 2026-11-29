@@ -1,0 +1,29 @@
+#include "common.h"
+
+typedef struct { u8 p[0x18]; s32 st; u8 q[0x88]; s16 h; } Q;
+typedef struct { u8 p[0x2C]; Q *q; } A;
+void func_80141880(Q *, s32);
+void func_8012F660(void *, s32);
+void func_8012F848(Q *, s32, s32);
+void func_80134420(Q *, s32, s32);
+s32 func_801356A4(Q *, s32);
+s32 func_80142E24(void);
+void func_80143840(A *a) {
+    switch (a->q->st) {
+    case 0:
+        func_8012F848(a->q, func_80142E24() + 0x30AD, 2);
+        func_80134420(a->q, 0, 0);
+        a->q->st++;
+    case 1:
+        if (func_801356A4(a->q, 0) != 0) {
+            a->q->st++;
+        }
+        return;
+    case 2:
+        if (a->q->h == 10) {
+            func_80141880(a->q, 2);
+        }
+        func_8012F660(a, 0);
+        break;
+    }
+}

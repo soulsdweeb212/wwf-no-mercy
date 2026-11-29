@@ -108,6 +108,7 @@ def first_address(path: Path) -> tuple[int | None, int | None]:
 def write_build(config: dict) -> None:
     old = json.loads((ROOT / "build.json").read_text(encoding="utf-8"))
     own = {f["name"]: f["own"] for f in old["functions"] if f.get("own")}
+    shared = {f["name"]: f["c"] for f in old["functions"] if f.get("c")}  # (a source can hold several functions)
     image = (ROOT / old["image"]).read_bytes()
     raw = [s for s in config["segments"]]
     starts = [s[0] if isinstance(s, list) else s["start"] for s in raw]
@@ -126,6 +127,8 @@ def write_build(config: dict) -> None:
             continue
         fn = {"name": path.stem, "seg": path.parent.name, "vram": vram, "rom": rom, "asm": path.relative_to(ROOT).as_posix()}
         c = f"src/{fn['seg']}/{fn['name']}.c"
+        if not (ROOT / c).exists() and (ROOT / shared.get(fn["name"], c)).exists():
+            c = shared[fn["name"]]
         if (ROOT / c).exists():
             fn |= {"c": c, "own": own.get(fn["name"], {})}
         functions.append(fn)

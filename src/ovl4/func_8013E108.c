@@ -1,0 +1,64 @@
+#include "common.h"
+
+typedef struct {
+    u8 p0[0x10]; s32 unk10;
+    u8 p14[0x82 - 0x14]; u16 unk82;
+    u8 p84[0x9E - 0x84]; s16 unk9E;
+    u8 pA0[0x10C - 0xA0]; s32 unk10C;
+    u8 p110[0x298 - 0x110]; s32 unk298;
+} Obj;
+typedef struct {
+    u8 p0[0x80]; u16 unk80; u16 unk82;
+    u8 p84[0x9E - 0x84]; s16 unk9E;
+    u8 pA0[0x358 - 0xA0];
+} Slot;
+typedef struct {
+    u8 p0[0x20]; u16 unk20;
+    u8 p22[0x2C - 0x22]; Obj *unk2C;
+} Arg;
+extern u8 D_8014D234[];
+extern Slot D_80159990[];
+extern s32 func_80132F28(u16);
+extern s32 func_8012BF50(Obj *, void *, s32);
+extern s32 func_8012EA9C(void *, void *);
+extern s32 func_8012E294(s32, s32);
+extern s32 func_8012E0DC(s32);
+extern void func_800EB6D4(Obj *, s32);
+extern void func_80141880(Obj *, s32);
+
+s32 func_8013E108(Arg *arg0) {
+    s32 i;
+    s32 t;
+    Slot *p;
+    Slot *base;
+
+    if (!(arg0->unk20 & 4)) {
+        return 0;
+    }
+    if (arg0->unk2C->unk82 & 0x400) {
+        return 0;
+    }
+    t = func_80132F28(arg0->unk20);
+    if (t == 0) {
+        arg0->unk2C->unk298 = arg0->unk2C->unk10C;
+    } else {
+        arg0->unk2C->unk298 = *(s32 *)(D_8014D234 + t * 4);
+    }
+    base = D_80159990;
+    for (i = 0; i < 4; i++) {
+        if (i == arg0->unk2C->unk9E) continue;
+        if (i == arg0->unk2C->unk10) continue;
+        p = &base[i];
+        if (!(arg0->unk2C->unk82 & p->unk82 & 0x3C5)) continue;
+        if (!(p->unk80 & 8)) continue;
+        if (func_8012BF50(arg0->unk2C, (u8 *)arg0->unk2C + 0x288, -1) != p->unk9E) continue;
+        if (func_8012E0DC(func_8012E294(func_8012EA9C((u8 *)arg0->unk2C + 0x120, (u8 *)p + 0x120), arg0->unk2C->unk298)) < 0x38E) goto found;
+    }
+    func_800EB6D4(arg0->unk2C, 3);
+    return 1;
+found:
+    arg0->unk2C->unk10 = base[i].unk9E;
+    func_800EB6D4(arg0->unk2C, 0x9E);
+    func_80141880(arg0->unk2C, 0);
+    return 1;
+}

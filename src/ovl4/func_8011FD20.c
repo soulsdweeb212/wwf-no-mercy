@@ -1,0 +1,23 @@
+#include "common.h"
+
+extern void func_800EBA84(s32, s32, s32, s32);
+extern void func_8012C0A0(s32, f32);
+extern s32 func_8012C928(s32, f32, s32, s32);
+extern void func_8012EAC4(s32, f32, f32 *);
+extern s32 func_8012ED34(f32, f32);
+extern void func_8012F848(s32, s32, s32);
+extern s32 func_80130364(void *, s32, s32);
+extern void func_80131BD0(s32, f32 *);
+extern f32 func_80131C40(s32, s32);
+
+u16 func_8011FD20(u8 *arg0, s32 arg1) {
+    f32 v[3];
+    f32 f;
+    f = func_80131C40(*(s32 *)(arg0 + 0x2C), 2);
+    func_800EBA84(*(s32 *)(arg0 + 0x2C), arg1, 0x155, 0);
+    func_8012EAC4(arg1, f, v);
+    func_80131BD0(*(s32 *)(arg0 + 0x2C), v);
+    func_8012F848(*(s32 *)(arg0 + 0x2C), func_80130364(arg0, 0, func_8012ED34(v[0], v[2])), 3);
+    func_8012C0A0(*(s32 *)(arg0 + 0x2C), 2.0f);
+    return func_8012C928(*(s32 *)(arg0 + 0x2C), 1.0f, 0, 2);
+}

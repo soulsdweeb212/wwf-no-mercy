@@ -1,0 +1,30 @@
+#include "common.h"
+
+s32 func_8012C928(void *, s32, s32, s32);
+s32 func_8012F660(void *, s32);
+s32 func_8012F848(void *, s32, s32);
+void func_80140000(s32);
+typedef struct { u8 f0; u8 pad[0x8B]; } A;
+typedef struct { s32 a, b, c, d; u8 pad[0x10]; s16 e; u8 pad2[0x92]; } B;
+extern A D_800A9C70[];
+extern B D_8016AE10[];
+
+void func_801439C0(u8 *a) {
+    s32 id;
+
+    func_8012C928(*(void **)(a + 0x2C), 0x40800000, 0, 0xFFFFE);
+    switch (*(s8 *)(*(u8 **)(a + 0x2C) + 0x331)) {
+    case 0:
+        id = 0x30AA;
+        break;
+    case 2:
+        id = 0x30AB;
+        break;
+    default:
+        id = 0x30AC;
+        break;
+    }
+    func_8012F848(*(void **)(a + 0x2C), id, 3);
+    func_8012F660(a, 0);
+}
+

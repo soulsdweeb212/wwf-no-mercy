@@ -1,0 +1,81 @@
+#include "common.h"
+
+typedef struct W {
+    char pad0[0x78];
+    s32 unk78;
+    char pad7C[4];
+    u16 unk80;
+    u16 unk82;
+    char pad84[2];
+    u16 unk86;
+    char pad88[0x16];
+    s16 unk9E;
+    char padA0[0x4F];
+    u8 unkEF;
+    char padF0[0xC];
+    s32 unkFC;
+    char pad100[0xC];
+    s32 unk10C;
+} W;
+typedef struct A {
+    char pad0[0x2C];
+    W *unk2C;
+    W *unk30;
+} A;
+void func_800EBBF4(W *, s32 *);
+void func_800EC698(W *, s32, s32);
+s32 func_80130878(W *, s32);
+s32 func_80125F5C(A *);
+s32 func_8012E0DC(s32);
+s32 func_8012E294(s32, s32);
+void func_8012F848(W *, s32, s32);
+
+void func_80125D44(A *arg0) {
+    s32 anim;
+    s32 base;
+    s32 flags;
+
+    if (arg0->unk2C->unk82 & 2) {
+        arg0->unk2C->unk78 |= 0x20;
+        func_800EBBF4(arg0->unk2C, &arg0->unk2C->unkFC);
+        func_8012F848(arg0->unk2C, (arg0->unk2C->unk78 & 4) ? 0x2E7F : 0x2E7E, 2);
+        return;
+    }
+    if ((arg0->unk30->unk80 & 0x20) && (arg0->unk2C->unk82 & arg0->unk30->unk82 & 0x3C5)) {
+        if (arg0->unk30->unk86 & 0x220) {
+            arg0->unk2C->unk78 |= 8;
+            if (arg0->unk2C->unk78 & 0x400000) {
+                func_800EC698(arg0->unk2C, arg0->unk2C->unk9E, 0x5E);
+                base = func_80130878(arg0->unk2C, 0);
+                func_8012F848(arg0->unk2C, base, 3);
+                return;
+            }
+            if (arg0->unk2C->unk78 & 4) {
+                anim = (arg0->unk30->unk86 & 0x40) ? 0x5C : 0x58;
+            } else {
+                anim = (arg0->unk30->unk86 & 0x40) ? 0x5A : 0x56;
+            }
+            func_800EC698(arg0->unk2C, arg0->unk2C->unk9E, anim);
+            base = func_80130878(arg0->unk2C, 0);
+            func_8012F848(arg0->unk2C, base, 3);
+            return;
+        }
+        if (!(arg0->unk30->unkEF & 1)
+            && func_8012E0DC(func_8012E294(arg0->unk2C->unk10C, arg0->unk30->unk10C)) >= 0x71D) {
+            arg0->unk2C->unk78 |= 8;
+            anim = (arg0->unk2C->unk78 & 4) ? 0x58 : 0x56;
+            func_800EC698(arg0->unk2C, arg0->unk2C->unk9E, anim);
+            base = func_80130878(arg0->unk2C, 0);
+            func_8012F848(arg0->unk2C, base, 3);
+            return;
+        }
+    }
+    if (func_80125F5C(arg0)) {
+        func_8012F848(arg0->unk2C, 0x2E7D, 3);
+        return;
+    }
+    flags = arg0->unk2C->unk78;
+    base = (flags & 1) ? 0x2E78 : 0x2E74;
+    flags &= 4;
+    func_8012F848(arg0->unk2C, base + (flags != 0), 3);
+}

@@ -1,0 +1,24 @@
+#include "common.h"
+
+extern s32 func_8012E13C(s32, s32, void *);
+extern s16 D_8014DAC0[];
+
+s32 func_801301F4(u8 *arg0, s32 *arg1) {
+    s16 v;
+    s16 *p = D_8014DAC0;
+    for (;; p++) {
+        v = *p;
+        if (v == 0) {
+            if (arg1 != NULL) {
+                *arg1 = *(s32 *)(arg0 + 0x10C);
+            }
+            return 0;
+        }
+        if (*(s16 *)(arg0 + 0xA6) == v) {
+            if (arg1 != NULL) {
+                *arg1 = func_8012E13C(*(s32 *)(arg0 + 0x10C), *(s32 *)(arg0 + 0x2E8), arg0);
+            }
+            return 1;
+        }
+    }
+}

@@ -1,0 +1,287 @@
+#include "common.h"
+
+typedef struct R
+{
+  char pad0[0x20];
+  u32 unk20;
+} R;
+typedef struct P
+{
+  char pad0[0x308];
+  s16 unk308;
+  char pad30A[6];
+  R *unk310;
+} P;
+typedef struct O
+{
+  char pad0[0x18];
+  s32 unk18;
+  char pad1C[0x44];
+  s32 unk60;
+  char pad64[0xC];
+  u32 unk70;
+  u32 unk74;
+  char pad78[0xA];
+  u16 unk82;
+  char pad84[6];
+  u16 unk8A;
+  u16 unk8C;
+  char pad8E[0x10];
+  s16 unk9E;
+  char padA0[4];
+  s16 unkA4;
+  s16 unkA6;
+  char padA8[0x44];
+  u8 unkEC;
+  char padED[0x1F];
+  s32 unk10C;
+  char pad110[0x1DC];
+  u8 unk2EC;
+  char pad2ED[0x44];
+  s8 unk331;
+  char pad332[5];
+  s8 unk337;
+  char pad338[0x10];
+  void *unk348;
+} O;
+typedef struct A
+{
+  char pad0[0x2C];
+  O *unk2C;
+  char pad30[8];
+  P *unk38;
+} A;
+extern s32 D_8014D1E8[];
+extern f64 D_80150E50;
+extern s32 D_80097EC0;
+void func_80112074(P *);
+s32 func_80130170(O *);
+s32 func_801250C4(void);
+s32 func_801128C8(O *, s32, s32);
+s32 func_800EE4D4(void *);
+void func_80017780(s32, s32);
+void func_800EBBF4(O *, void *);
+void func_800EB6D4(O *, s32);
+void func_8012F848(O *, s32, s32);
+void func_8012F660(A *, s32);
+void func_8012C00C(O *, f32);
+s32 func_8012C928(O *, f32, s32, s32);
+s32 func_8012E040(s32);
+s32 func_801202F4(O *);
+void func_80124AE4(A *a)
+{
+  int new_var;
+  u32 v1;
+  O *top = a->unk2C;
+  switch (top->unk18)
+  {
+    case 0:
+      if (!(top->unk74 & 0x80000))
+    {
+      func_80112074(a->unk38);
+    }
+      if (a->unk2C->unk70 & 0x800)
+    {
+      switch (a->unk38->unk308)
+      {
+        case 0x107:
+        case 0x10C:
+        case 0x10F:
+        case 0x110:
+        case 0x111:
+        case 0x113:
+        case 0x116:
+        case 0x117:
+        case 0x118:
+        case 0x119:
+          a->unk2C;
+        case 0x3D:
+        case 0x4B:
+        case 0x100:
+        case 0x101:
+          a->unk2C->unk74 |= 0x20000;
+          if (a->unk38->unk310->unk20 & 0x40)
+        {
+          new_var = 0x3152;
+          a->unk2C->unk74 |= 0x400000;
+        }
+        else
+        {
+          new_var = 0x3115;
+          a->unk2C->unk74 |= 0x100000;
+        }
+          break;
+        case 0x109:
+        case 0x10A:
+          new_var = 0x3152;
+          a->unk2C->unk74 |= 0x420000;
+          break;
+        case 0x105:
+        case 0x106:
+        case 0x108:
+        case 0x10D:
+        case 0x112:
+          goto hit;
+      }
+      if ((a->unk2C->unk82 & 1) && func_8012E040(100))
+      {
+        hit:
+        a->unk2C->unk74 |= 0x190000;
+        func_800EB6D4(a->unk2C, 0x35);
+        return;
+      }
+      func_8012F848(a->unk2C, new_var + ((a->unk2C->unk74 >> 25) & 1), 3);
+    }
+    else
+    {
+      O *p;
+      if (a->unk2C->unk74 & 0x40000)
+      {
+        switch (a->unk2C->unk331)
+        {
+          case 1:
+            new_var = 0x30F5;
+            break;
+          case 2:
+            new_var = 0x30F7;
+            break;
+          case 3:
+            new_var = 0x30F9;
+            break;
+          case 4:
+            new_var = 0x311F;
+            break;
+          case 5:
+            new_var = 0x30FB;
+            break;
+          case 0: case 6: default:
+            new_var = 0x30F3;
+            break;
+        }
+      }
+      p = a->unk2C;
+      if (p->unk74 & 0x20040)
+      {
+        new_var = func_801250C4();
+        p = a->unk2C;
+      }
+      v1 = p->unk74;
+      if (v1 & 0x8000)
+      {
+        new_var = (p->unk337 * 2) + 0x3134;
+      }
+      if (v1 & 0x80)
+      {
+        new_var = p->unk337 + 0x3154;
+      }
+      if (v1 & 0x20)
+      {
+        new_var = 0x2F20;
+      }
+      if (v1 & 4)
+      {
+        new_var = 0x2F20;
+        if (v1 & 8)
+        {
+          if (v1 & 0x2000000)
+          {
+            p->unk74 = v1 & 0xFDFFFFFF;
+          }
+          else
+          {
+            p->unk74 = v1 | 0x2000000;
+          }
+        }
+      }
+      if (a->unk2C->unk74 & 0x10)
+      {
+        new_var = (func_801128C8(a->unk2C, 0, 0x10)) ? (0x2F20) : (0x2F1E);
+      }
+      if (a->unk2C->unk74 & 1)
+      {
+        new_var = (func_801128C8(a->unk2C, 0, 0x11)) ? (0x2F30) : (0x2F2F);
+      }
+      v1 = a->unk2C->unk74;
+      if (v1 & 2)
+      {
+        new_var = 0x2F30;
+      }
+      if (v1 & 0x100)
+      {
+        new_var = 0x3155;
+      }
+      if (v1 & 0x8000000)
+      {
+        new_var = 0x3244;
+        func_80017780(a->unk2C->unk9E, (s16) func_800EE4D4(a->unk2C->unk348));
+      }
+      v1 = a->unk2C->unk74;
+      if (v1 & 0x200)
+      {
+        a->unk2C->unk10C = D_8014D1E8[a->unk2C->unk60];
+        func_800EBBF4(a->unk2C, ((u8 *) a->unk2C) + 0xFC);
+        func_8012F848(a->unk2C, 0x326B, 2);
+      }
+      else
+      {
+        if (v1 & 0x1C00)
+        {
+          func_800EB6D4(a->unk2C, 0x70);
+          return;
+        }
+        if (!(v1 & 0x201C3))
+        {
+          new_var += (v1 >> 25) & 1;
+        }
+        if (v1 & 0x13)
+        {
+          func_8012F848(a->unk2C, new_var, 2);
+        }
+        else
+        {
+          func_8012F848(a->unk2C, new_var, 3);
+        }
+      }
+    }
+      a->unk2C->unk18 = a->unk2C->unk18 + 1;
+      break;
+    case 1:
+      if (func_80130170(top))
+      {
+        top = a->unk2C;
+        if (top->unkA4 >= (s32) (top->unk2EC * D_80150E50))
+        {
+          top->unk8A |= 0x2000;
+        }
+      }
+      if (a->unk2C->unkA6 == 0x2F2F)
+      {
+        a->unk2C->unkEC |= 8;
+      }
+      if (((u16) (a->unk2C->unkA6 - 0x2F1E)) < 2)
+      {
+        a->unk2C->unkEC |= 1;
+      }
+      if ((((u16) (a->unk2C->unkA6 - 0x311F)) < 2) || (((u16) (a->unk2C->unkA6 - 0x3136)) < 2))
+      {
+        a->unk2C->unk8C |= 0x20;
+      }
+      if (!(a->unk2C->unk74 & 0x13))
+      {
+        func_8012C00C(a->unk2C, 4.0f);
+        if (!(a->unk2C->unk74 & 0x13))
+        {
+          if ((u16)func_8012C928(a->unk2C, 2.0f, 0, 0xFFFFE) != 0)
+          {
+            if ((a->unk2C->unk82 & 1) && (a->unk2C->unk74 & 0x281C0) && (a->unk2C->unkA4 < 5) && !(D_80097EC0 & 0x10000) && func_801202F4(a->unk2C))
+            {
+              func_800EB6D4(a->unk2C, 0x70);
+              return;
+            }
+          }
+        }
+      }
+      func_8012F660(a, 0x200);
+      break;
+  }
+}

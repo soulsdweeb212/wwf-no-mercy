@@ -1,0 +1,50 @@
+#include "common.h"
+
+typedef struct 
+{
+  char p0[0x24];
+  s16 id;
+  u16 f26;
+} Inner;
+typedef struct 
+{
+  char p0[0x82];
+  u16 flags;
+  char p1[0x88];
+  int v10C;
+  char p2[0x238];
+  Inner *i348;
+} Obj;
+typedef struct 
+{
+  char p0[0x2C];
+  Obj *a;
+  Obj *b;
+} Arg;
+s32 func_8012D58C(Obj *, void *);
+void func_8012EAC4(int, f32, void *);
+s32 func_80125F5C(Arg *arg0)
+{
+  char sp10[16];
+  if (arg0->a->flags & 4)
+  {
+    func_8012EAC4(arg0->a->v10C, 80.0f, sp10);
+    if (func_8012D58C(arg0->a, sp10) & 0xFFFF)
+    {
+      if (arg0->b->flags & 1)
+      {
+        if (arg0->a->i348->f26 & 0x10)
+          return 1;
+      }
+      if ((arg0->b->flags & 0x40) && (u16)(arg0->a->i348->id - 0x19) < 3)
+        return 1;
+      if ((arg0->b->flags & 0x80) && arg0->a->i348->id == 0xA6)
+        return 1;
+      if ((arg0->b->flags & 0x100) && (u16)(arg0->a->i348->id - 0x9C) < 4)
+        return 1;
+      if ((arg0->b->flags & 0x200) && (u16)(arg0->a->i348->id - 0xC4) < 4)
+        return 1;
+    }
+  }
+  return 0;
+}

@@ -1,0 +1,42 @@
+#include "common.h"
+
+void func_800EC698(void *, s16, s32);
+s32 func_800EC7D8(void *, void *, s32);
+void func_800EC990(void *, void *, s32);
+#define F(p, t, o) (*(t *)((char *)(p) + (o)))
+s32 func_80128F5C(void *a0, void *a1, s32 a2) {
+    s32 v;
+    u8 f = F(a1, u8, 0xF0);
+    if (f & 4) {
+        if (F(F(a0, void *, 0x310), s32, 0x20) & 1) {
+            v = F(a0, s32, 0x78);
+            if (v & 0x800) {
+                if (v & 0x80) {
+                    a2 = 0xA2;
+                    if (!(F(F(a1, void *, 0x2E4), s32, 0x34) & 0x1000)) {
+                        if (v & 4) {
+                            a2 = 0x55;
+                            F(a1, s32, 0x78) = 4;
+                        } else {
+                            a2 = 0x54;
+                        }
+                    }
+                    goto b16;
+                }
+b10:
+                F(a1, u8, 0xF0) = f | 2;
+                func_800EC698(a1, F(a0, s16, 0x9E), func_800EC7D8(a0, a1, 0));
+                return 0;
+            }
+            if (v & 0x100) goto b10;
+            if (v & 0x200) a2 = 0x94;
+            if (v & 0x400) a2 = 0x98;
+b16:
+            func_800EC698(a1, F(a1, s16, 0x9E), a2);
+            func_800EC990(a1, a0, 1);
+            return 1;
+        }
+        return 0;
+    }
+    return 0;
+}

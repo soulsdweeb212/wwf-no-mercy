@@ -1,0 +1,39 @@
+#include "common.h"
+
+typedef struct { f32 x, y, z; } Vec;
+typedef struct { s32 f0; u8 pad4[0x18]; u16 f1C; u8 pad1E[0x22]; f32 f3C; f32 f40; u8 pad44[0x6C]; } Ent;
+extern Ent D_8016AE18[];
+extern Ent D_8016AE30[];
+extern Ent D_8016AE54[];
+extern Ent D_8016AE58[];
+extern f64 D_80151EB0, D_80151EB8;
+f32 func_8012EA74(void *, void *);
+s32 func_8012F050(Vec *, Vec *, void *, s32, s32, s32);
+void func_80143B94(s32, void *);
+s32 func_80144098(Vec *arg0, f32 arg1) {
+    u8 buf[0x60];
+    Vec a, b;
+    s32 i;
+    f32 t;
+    a = *arg0;
+    b = *arg0;
+    a.y = a.y + D_80151EB0;
+    b.y = b.y - D_80151EB8;
+    for (i = 0; i < 7; i++) {
+        if (D_8016AE18[i].f0 == -1) {
+            u16 fl = *(u16 *)&D_8016AE30[i];
+            if (fl & 4) {
+                if (!(fl & 0x4000)) {
+                    func_80143B94(i, buf);
+                    if (func_8012F050(&a, &b, buf, 0, 0, 0)) return i;
+                    if (func_8012F050(&b, &a, buf, 0, 0, 0)) return i;
+                    if (func_8012EA74(arg0, &D_8016AE54[i]) < arg1) {
+                        t = *(f32 *)&D_8016AE58[i];
+                        if (b.y < t && t < a.y) return i;
+                    }
+                }
+            }
+        }
+    }
+    return -1;
+}

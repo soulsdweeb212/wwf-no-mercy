@@ -1,0 +1,18 @@
+#include "common.h"
+
+void func_8012ECA0(s32, s32, f32 *);
+void func_8012ED34(f32, f32);
+f32 func_8012EF14(void *);
+f32 func_8012E0F0(f32);
+extern char D_8014D19C;
+extern f64 D_80151108;
+extern f64 D_80151110;
+
+void func_8012EA9C(s32 a, s32 b) {
+    f32 v[4];
+    func_8012ECA0(a, b, v);
+    func_8012ED34(v[0], v[2]);
+}
+
+
+
