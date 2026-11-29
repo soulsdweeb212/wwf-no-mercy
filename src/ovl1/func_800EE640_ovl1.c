@@ -1,0 +1,196 @@
+#include "common.h"
+
+typedef struct {
+    u8 pad0[6];
+    u16 unk6;
+    u8 pad8[2];
+    u8 unkA;
+    u8 padB;
+    u8 unkC;
+    u8 unkD;
+    u8 unkE;
+} S54;
+
+typedef struct {
+    u16 unk0[4];
+    u8 unk8;
+    u8 unk9;
+} E58;
+
+typedef struct {
+    u8 pad0[0x10];
+    u8 unk10;
+    u8 unk11;
+    u8 pad12[0x1E];
+    u16 unk30;
+    u16 unk32;
+    u8 pad34[0x20];
+    S54 *unk54;
+    E58 unk58[10];
+} S80097EC0;
+
+typedef struct {
+    u8 pad0[0x104];
+    s32 unk104;
+} S800A9478;
+
+typedef struct {
+    u8 unk0;
+    u8 unk1;
+    u8 pad2[10];
+} E800FBE72;
+
+void func_80135728_ovl3(s32);
+void func_800E2BC0_ovl1(s32);
+void func_800EC554_ovl1(s32, s32);
+u8 func_800EE3C4_ovl1(u8, s32);
+s32 func_800EE3EC_ovl1(s32);
+s32 func_800EE4FC_ovl1(s32);
+extern s32 D_800457AC;
+extern S80097EC0 D_80097EC0;
+extern u8 D_8009ED20[];
+extern u8 D_800A10F1;
+extern s32 D_800A4038[];
+extern s32 D_800A6028[];
+extern s32 D_800A8958[];
+extern S800A9478 D_800A9478;
+extern s32 D_800AA070[];
+extern s32 D_800AA084;
+extern u16 D_800BD4D0[];
+extern u8 D_800BD5A0;
+extern u8 D_800BD5A2[];
+extern u8 D_800F8D98[];
+extern E800FBE72 D_800FBE72[];
+extern u16 D_801064C4;
+
+void func_800EE640_ovl1(void) {
+
+    E58 *p = &D_80097EC0.unk58[D_80097EC0.unk10 - 1];
+    s32 tag = 0;
+    s32 flags = 0;
+    s32 i;
+    s32 j;
+    s32 n;
+
+    p->unk0[0] = p->unk0[1] = p->unk0[2] = p->unk0[3] = 0;
+    switch (D_80097EC0.unk54->unkD) {
+    case 4:
+        flags |= 0x10;
+        break;
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+        flags |= 0x40;
+        break;
+    case 10:
+    case 11:
+    case 12:
+        flags |= 0x80;
+        break;
+    case 17:
+        flags |= 0x100;
+        break;
+    case 14:
+    case 15:
+    case 18:
+    case 19:
+        tag = -1;
+        break;
+    }
+    switch (D_80097EC0.unk54->unkD) {
+    case 0:
+    case 5:
+    case 10:
+    case 14:
+    case 15:
+    case 17:
+        flags |= 1;
+        break;
+    case 1:
+    case 6:
+        flags |= 2;
+        break;
+    case 2:
+    case 7:
+    case 11:
+        flags |= 4;
+        break;
+    case 3:
+    case 8:
+    case 12:
+    case 16:
+    case 18:
+    case 19:
+        flags |= 8;
+        break;
+    case 9:
+    case 13:
+        flags |= 0x200;
+        break;
+    }
+    D_800A9478.unk104 = flags;
+    n = D_800F8D98[D_80097EC0.unk54->unkD];
+    p->unk8 = D_80097EC0.unk54->unkD;
+    D_800A4038[0] = D_800A4038[1] = D_800A4038[2] = D_800A4038[3] = -1;
+    D_8009ED20[4] = D_8009ED20[5] = D_8009ED20[6] = D_8009ED20[7] = 0;
+    for (i = 0; i < 0x65; i++) {
+        D_800BD4D0[i] = 0xFFFF;
+    }
+    if (n >= 5) {
+        n = func_800EE3EC_ovl1(D_80097EC0.unk54->unk6);
+    } else {
+        i = D_80097EC0.unk54->unk6;
+        for (j = 0; j < n; j++, i++) {
+            func_800EC554_ovl1(i, j);
+            if ((tag != 0) & (j >= 2)) {
+                D_800AA070[j] = func_800EE4FC_ovl1((&D_800FBE72[i])->unk1);
+            }
+        }
+    }
+    D_800457AC = n;
+    for (i = 0; i < 4; i++) {
+        if (D_800A4038[i] <= 0) {
+            D_800A4038[i] = D_800A8958[i] = D_800A6028[i] = -1;
+        }
+        p->unk0[i] = (D_800A4038[i & 3] & 0xFFF) | (D_800A8958[i & 3] << 12);
+    }
+    for (i = 0; i < n; i++) {
+        if (D_800BD4D0[i] == 0) {
+            D_800BD4D0[i] = 0xFFFF;
+        }
+    }
+    for (; i < 0x65; i++) {
+        D_800BD4D0[i] = 0xFFFF;
+    }
+    D_800BD5A2[0] = D_800BD5A2[1] = D_800BD5A2[2] = D_800BD5A2[3] = 0;
+    D_800AA084 = (D_80097EC0.unk54->unkC & 0xF) - 1;
+    if (D_800AA084 >= 0) {
+        if (D_80097EC0.unk11 == 7) {
+            if (D_800A9478.unk104 & 2) {
+                D_800BD5A2[2] = D_800AA084 + 1;
+                D_800BD5A2[3] = D_800AA084 + 1;
+            } else {
+                D_800BD5A2[1] = D_800AA084 + 1;
+            }
+        } else {
+            for (i = 0; i < 4; i++) {
+                if (D_800A4038[i] == D_80097EC0.unk30 || (D_80097EC0.unk11 == 1 && D_800A4038[i] == D_80097EC0.unk32)) {
+                    D_800BD5A2[i] = D_800AA084 + 1;
+                }
+            }
+        }
+    }
+    D_800BD5A0 = D_80097EC0.unk54->unkA & 0xF;
+    D_800A10F1 = func_800EE3C4_ovl1(D_800BD5A0, (D_80097EC0.unk54->unkA >> 4) & 7);
+    if (D_80097EC0.unk54->unkA & 0x80) {
+        D_801064C4 = 1;
+    } else {
+        D_801064C4 = 0;
+    }
+    if (tag != 0) {
+        D_801064C4 |= 2;
+    }
+    func_800E2BC0_ovl1(D_80097EC0.unk54->unkE);
+    func_80135728_ovl3(0);
+}

@@ -1,0 +1,109 @@
+#include "common.h"
+
+typedef struct {
+    u8 pad0[0x254];
+    f32 unk254;
+    f32 unk258;
+    f32 unk25C;
+    s32 unk260;
+    s16 unk264;
+    s16 unk266;
+    u16 unk268;
+    s16 unk26A;
+    s16 unk26C;
+    u16 unk26E;
+    u8 pad270[0x82];
+    s16 unk2F2;
+    s16 unk2F4;
+    s16 unk2F6;
+    s16 unk2F8;
+    s16 unk2FA;
+    s16 unk2FC;
+    u8 pad2FE[3];
+    s8 unk301;
+    u8 pad302[2];
+    u16 unk304;
+    s32 unk308;
+    s16 unk30C;
+    s16 unk30E;
+    u8 unk310;
+    u8 unk311;
+    s16 unk312;
+    s16 unk314;
+    s16 unk316;
+} Ent;
+
+typedef struct {
+    u8 pad0[0x1810];
+} S80091CC0;
+
+void func_80001AA4(S80091CC0 *, s32 *, u8, u8);
+s16 func_80011A54(s16);
+void func_80012130(s16, s16, s16, f32 *, s32, s32, s32, s32);
+void func_80014494(s16, f32, f32);
+void func_80014E44(s16, s32);
+void func_80014F5C(s16);
+f32 func_80034EF0(f32);
+f32 func_80036460(f32);
+void func_800E2784_ovl1(s32 *, f32, f32, f32);
+s16 func_800E609C_ovl1(Ent *, s16);
+extern S80091CC0 D_80091CC0[];
+extern s32 D_801056E0;
+extern u8 D_801056E8;
+extern Ent *D_80106128;
+extern s32 D_8010649C[];
+extern u8 D_80106680;
+
+void func_800E6274_ovl1(s32 arg0, s32 arg1) {
+    Ent *p = &D_80106128[arg0];
+    f32 y;
+    f32 a;
+
+    p->unk260 &= 0xFFF;
+    func_80014E44(arg0, *(u16 *)((u8 *)p + 0x30A));
+    if (p->unk308 == 0x80) {
+        return;
+    }
+    p->unk2F4 = func_800E609C_ovl1(p, p->unk2F2);
+    p->unk2FA = func_80011A54(p->unk2F4);
+    if (p->unk2FA < p->unk2F6) {
+        p->unk2F6 = 0;
+        p->unk2F8 = 0;
+    }
+    func_80012130(arg0, p->unk2F4, p->unk2F6, &p->unk254, 0, p->unk301, 0, 0);
+    if (p->unk308 == 4) {
+        func_80014F5C(arg0);
+        if (p->unk25C > 550.0f) {
+            func_80014494(arg0, 90.0f, p->unk258);
+        } else {
+            func_80014494(arg0, 90.0f, 0.0f);
+        }
+    } else {
+        if (D_801056E0 == -4 || D_801056E0 == -3) {
+            y = 0.0f;
+            func_80014494(arg0, y, y);
+        } else if (D_801056E0 == -6) {
+            func_80014494(arg0, p->unk258, p->unk258);
+        } else {
+            y = -1000.0f;
+            func_80014494(arg0, y, y);
+        }
+    }
+    p->unk2F8 = ++p->unk2F6;
+    if (p->unk30C != 0) {
+        if (!(p->unk26A & 0x8000)) {
+            a = (arg1 & 0xFF) * 0.024543671875;
+            func_80034EF0(a);
+            func_80036460(a);
+            func_800E2784_ovl1(D_8010649C, 250.0f, 1000.0f, -1000.0f);
+            D_801056E8 = 0xFF;
+            D_80106680 = 0x80;
+        } else {
+            func_800E2784_ovl1(D_8010649C, p->unk312, p->unk314, p->unk316);
+            D_801056E8 = p->unk310;
+            D_80106680 = p->unk311;
+        }
+        func_80001AA4(&D_80091CC0[arg0], D_8010649C, D_801056E8, D_80106680);
+        p->unk30C = 0;
+    }
+}

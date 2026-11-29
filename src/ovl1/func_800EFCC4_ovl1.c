@@ -1,0 +1,92 @@
+#include "common.h"
+
+typedef struct {
+    u32 w0;
+    u32 w1;
+} Gfx;
+
+typedef struct {
+    s32 unk0;
+    void *unk4;
+    s32 unk8;
+    s16 unkC;
+    s16 unkE;
+    s16 unk10;
+} Img;
+
+#define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
+#define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))
+#define gImmp1(pkt, c, p0) { Gfx *_g = (Gfx *)(pkt); _g->w0 = _SHIFTL(c, 24, 8); _g->w1 = (u32)(p0); }
+#define gSPTextureRectangle(pkt, xl, yl, xh, yh, tile, s, t, dsdx, dtdy) { \
+    Gfx *_g = (Gfx *)(pkt); \
+    _g->w0 = (_SHIFTL(0xE4, 24, 8) | _SHIFTL(xh, 12, 12) | _SHIFTL(yh, 0, 12)); \
+    _g->w1 = (_SHIFTL(tile, 24, 3) | _SHIFTL(xl, 12, 12) | _SHIFTL(yl, 0, 12)); \
+    gImmp1(pkt, 0xE1, (_SHIFTL(s, 16, 16) | _SHIFTL(t, 0, 16))); \
+    gImmp1(pkt, 0xF1, (_SHIFTL(dsdx, 16, 16) | _SHIFTL(dtdy, 0, 16))); }
+
+s32 func_80007FF8(s32);
+s32 func_8000805C(s32);
+void func_800DACD8_ovl1(Gfx **, void *, s32, s32, s32, s32, s32, s32, s32);
+Img *func_800DF3BC_ovl1(s32, s32);
+Img *func_800E0E04_ovl1(Gfx **, void *, s32);
+extern u8 D_80103800[];
+
+void func_800EFCC4_ovl1(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    Img *img[4];
+    s32 str[4];
+    Gfx *g;
+    Img *p;
+    s32 max;
+    s32 n;
+    s32 i;
+    s32 k;
+    s32 a;
+    s32 h;
+    s32 y;
+    s32 d;
+
+    g = *arg0;
+    n = func_8000805C(arg1);
+    max = 0;
+    str[0] = arg1;
+    for (i = 0; i < n; i++) {
+        if (i != 0) {
+            str[i] = func_80007FF8(str[i - 1]);
+        }
+        img[i] = func_800DF3BC_ovl1(str[i], 0x8031);
+        if (img[i] == NULL) {
+            return;
+        }
+        if (max < img[i]->unkC) {
+            max = img[i]->unkC;
+        }
+    }
+    if (arg5 != 0) {
+        arg2 -= max / 2;
+    }
+    a = arg4 & 0xF0;
+    if (a != 0) {
+        k = arg4 & 3;
+        p = img[k];
+        h = p->unkE * (a + 0x100) / 256;
+        {
+            s32 b = arg3 + k * 24;
+            s32 t = h / 2 - 12;
+
+            y = b - t;
+        }
+        GW(g++, 0xFA000000, (0xF0 - a) & 0xFF);
+        func_800DACD8_ovl1(&g, p->unk4, 0, arg2, y, p->unkC, p->unkE, p->unk10, h);
+    } else {
+        for (i = 0, y = arg3; i < n; y += 24, i++) {
+            if (arg4 >= 0 || arg4 == ~i) {
+                func_800DACD8_ovl1(&g, img[i]->unk4, 0, arg2, y, img[i]->unkC, img[i]->unkE, img[i]->unk10, img[i]->unkE);
+            }
+        }
+        p = func_800E0E04_ovl1(&g, D_80103800, 0x8030);
+        if (p != NULL) {
+            gSPTextureRectangle(g++, (arg2 - 0x18) << 2, (arg3 + arg4 * 24) << 2, (arg2 - 0x18 + p->unkC) << 2, (arg3 + arg4 * 24 + p->unkE) << 2, 0, 0, 0, 0x400, 0x400);
+        }
+    }
+    *arg0 = g;
+}

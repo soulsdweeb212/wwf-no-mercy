@@ -1,0 +1,67 @@
+#include "common.h"
+
+typedef struct {
+    u16 unk0;
+    u8 unk2;
+    u8 unk3;
+    u8 unk4;
+    u8 unk5;
+    u16 unk6;
+} Item;
+
+typedef struct {
+    Item unk0[6];
+    u16 unk30;
+    u16 unk32;
+} Src;
+
+typedef struct {
+    u8 unk0[4];
+    u8 unk4;
+    u8 unk5;
+} Packed;
+
+typedef struct {
+    Packed unk0[6];
+    u8 unk24;
+    u8 unk25;
+} Dst;
+
+typedef struct {
+    u8 pad0[0x68];
+    Src unk68[7];
+} S800A3E48;
+
+void bzero(void *, s32);
+u16 func_80008350(u8, Packed *, s32 *);
+s32 func_800E35E4_ovl1(s32);
+extern S800A3E48 D_800A3E48;
+extern u8 D_800F5E48[];
+extern u8 *D_800F6134;
+
+void func_800E3664_ovl1(void) {
+    Src *src = D_800A3E48.unk68;
+    Dst *dst = (Dst *)(D_800F6134 + 0x7018);
+    Packed *p;
+    Item *q;
+    s32 bit;
+    s32 i;
+    s32 j;
+
+    bzero(src, 0x16C);
+    for (i = 0; i < 7; i++, src++, dst++) {
+        src->unk30 = dst->unk24 & 0x7F;
+        src->unk32 = func_800E35E4_ovl1(i);
+        p = dst->unk0;
+        q = src->unk0;
+        for (j = 0; j < 6; j++, q++, p++) {
+            q->unk0 = p->unk4 | (p->unk5 << 8);
+            bit = 0;
+            q->unk2 = func_80008350(D_800F5E48[0], p, &bit);
+            q->unk4 = func_80008350(D_800F5E48[1], p, &bit);
+            q->unk3 = func_80008350(D_800F5E48[2], p, &bit);
+            q->unk5 = func_80008350(D_800F5E48[3], p, &bit);
+            q->unk6 = func_80008350(D_800F5E48[4], p, &bit);
+        }
+    }
+}

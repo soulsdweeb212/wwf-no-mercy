@@ -1,0 +1,70 @@
+#include "common.h"
+
+typedef struct {
+    u16 unk0;
+    u8 unk2;
+    u8 unk3;
+    u8 unk4;
+    u8 unk5;
+    u16 unk6;
+} Item;
+
+typedef struct {
+    Item unk0[6];
+    u16 unk30;
+    u16 unk32;
+} Src;
+
+typedef struct {
+    u8 pad0[0x68];
+    Src unk68[7];
+} S800A3E48;
+
+typedef struct {
+    u16 unk0;
+    u16 unk2;
+} E800F6370;
+
+s32 func_8000A830(s32, s32);
+s32 func_8000AE38(s32);
+s32 func_8003D7C0(s32);
+void func_800E3664_ovl1(void);
+void func_800E665C_ovl1(s32, u16, s32, u16, s32);
+extern S800A3E48 D_800A3E48;
+extern u16 D_800F6370[];
+
+void func_800E66E4_ovl1(s32 arg0) {
+    Item *p;
+    s32 i;
+    s32 a;
+    s32 b;
+    s32 x;
+    s32 y;
+    s32 bad;
+
+    func_800E3664_ovl1();
+    for (i = 0; i < 7; i++) {
+        p = D_800A3E48.unk68[i].unk0;
+        if (arg0 != 0) {
+            if (p->unk2 == 0) {
+                func_800E665C_ovl1(i, D_800F6370[i * 2], 0, D_800F6370[i * 2 + 1], 0);
+            }
+        } else {
+            bad = 0;
+            a = func_8000AE38(p->unk2);
+            b = func_8000AE38(p->unk3);
+            x = p->unk4;
+            y = p->unk5;
+            if (i == 1) {
+                if (func_8003D7C0(func_8000A830(a, x)) == 0 || func_8003D7C0(func_8000A830(b, y)) == 0) {
+                    bad = 1;
+                }
+            } else if (func_8003D7C0(func_8000A830(a, x)) == 0) {
+                bad = 1;
+            }
+            if (bad != 0) {
+                func_800E665C_ovl1(i, D_800F6370[i * 2], 0, D_800F6370[i * 2 + 1], 0);
+            }
+        }
+    }
+}

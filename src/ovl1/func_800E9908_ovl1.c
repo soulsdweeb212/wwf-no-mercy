@@ -1,0 +1,25 @@
+#include "common.h"
+
+s32 func_800E845C_ovl1(s32, s32);
+s32 func_800E84CC_ovl1(s32);
+s32 func_800E8608_ovl1(s32, s32);
+extern s32 D_801056A8;
+extern s32 D_801056AC;
+extern s32 D_80105814;
+extern s32 D_801066DC;
+
+s32 func_800E9908_ovl1(s32 arg0) {
+    s32 r;
+
+    r = func_800E84CC_ovl1(arg0);
+    D_801066DC = r & 0xFF00;
+    D_80105814 = func_800E8608_ovl1(-1, arg0);
+    if ((r & 0x400) && arg0 == (arg0 / 10) * 10) {
+        D_801056A8 = func_800E845C_ovl1(-1, arg0 + 2);
+        D_801056AC = func_800E845C_ovl1(-1, arg0 + 3);
+    } else {
+        D_801056A8 = func_800E845C_ovl1(-1, arg0);
+        D_801056AC = func_800E845C_ovl1(-1, arg0 + 1);
+    }
+    return r;
+}

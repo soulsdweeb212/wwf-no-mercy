@@ -1,0 +1,13 @@
+#include "common.h"
+
+void func_800E9EBC_ovl1(s32, s32, u16);
+extern s32 D_8009ED0C[];
+extern s32 D_800A9358[];
+extern s32 D_800A93C8[];
+extern u16 D_800F8B90[];
+
+void func_800EA1F4_ovl1(void) {
+    s32 n = D_800A93C8[0x14] >> 1;
+
+    func_800E9EBC_ovl1(D_8009ED0C[3] + 0x80, (D_800A9358[0x1B] != -1) ? 0xF65F : 0xF65E, D_800F8B90[n & 3]);
+}

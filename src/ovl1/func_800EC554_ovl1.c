@@ -1,0 +1,73 @@
+#include "common.h"
+
+typedef struct {
+    u8 pad0[0xB];
+    u8 unkB;
+} S54;
+
+typedef struct {
+    u8 pad0[0x11];
+    u8 unk11;
+    u8 pad12[0x1A];
+    u16 unk2C;
+    u16 unk2E;
+    u16 unk30;
+    u16 unk32;
+    u8 pad34[0x20];
+    S54 *unk54;
+} S80097EC0;
+
+typedef struct {
+    u8 pad0[0x104];
+    s32 unk104;
+} S800A9478;
+
+typedef struct {
+    u16 unk0[4];
+    u16 unk8;
+    u16 unkA;
+} E800FBE68;
+
+s32 func_800EC354_ovl1(s32, s32, s32, u8, s32);
+extern S80097EC0 D_80097EC0;
+extern S800A9478 D_800A9478;
+extern E800FBE68 D_800FBE68[];
+
+void func_800EC554_ovl1(s32 arg0, s32 arg1) {
+    s32 arr[4];
+    E800FBE68 *p = &D_800FBE68[arg0];
+    s32 i;
+    s32 j;
+    s32 flag;
+    u16 x;
+
+    arr[1] = arr[2] = arr[3] = 0xFFF;
+    arr[0] = D_80097EC0.unk2C;
+    if (D_80097EC0.unk11 == 1) {
+        arr[2] = D_80097EC0.unk2E;
+        arr[3] = D_80097EC0.unk32;
+    }
+    if (D_80097EC0.unk11 < 7) {
+        arr[1] = D_80097EC0.unk30;
+    }
+    flag = 0;
+    x = p->unk0[0];
+    if (x & 0x8000) {
+        i = 0;
+        if (x == 0x8000 || (x == 0x8001 && (((D_800A9478.unk104 & 0xA) != 0) & (arg1 == 1)))) {
+            flag = 1;
+        }
+    } else {
+        for (i = 0; i < 4; i++) {
+            for (j = 0; j < 4; j++) {
+                if ((p->unk0[i] & 0xFFF) == arr[j]) {
+                    break;
+                }
+            }
+            if (j == 4) {
+                break;
+            }
+        }
+    }
+    func_800EC354_ovl1(arg1, p->unk0[i], flag, D_80097EC0.unk54->unkB, p->unkA);
+}

@@ -1,0 +1,60 @@
+#include "common.h"
+
+typedef struct {
+    u32 w0;
+    u32 w1;
+} Gfx;
+
+typedef struct {
+    s32 unk0;
+    void *unk4;
+    s32 unk8;
+    s16 unkC;
+    s16 unkE;
+    s16 unk10;
+} Img;
+
+#define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
+
+void func_8000A3B8(Gfx **);
+void func_800DB9E8_ovl1(Gfx **, void *, s32, s32, s32, s32, s32, s32, s32, s32);
+Img *func_800DF3BC_ovl1(s32, s32);
+extern u8 D_F3748[];
+extern u8 D_F3780[];
+extern u8 D_F37B0[];
+
+void func_800DCB14_ovl1(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    Gfx *g = *arg0;
+    Img *p;
+    s32 w;
+    s32 h;
+    s32 dw;
+    s32 dh;
+
+    if (arg1 >= 0) {
+        arg1 |= 0xC0000000;
+    }
+    p = func_800DF3BC_ovl1(arg1, arg5);
+    if (p != NULL) {
+        GW(g++, 0xDE000000, D_F3780);
+        GW(g++, 0xDE000000, D_F3748);
+        func_8000A3B8(&g);
+        w = p->unk10;
+        h = p->unkE;
+        if (w >= 0x196) {
+            h = h * 0x195 / w;
+            w = 0x195;
+        }
+        dw = w * arg4 / 255;
+        dh = h * arg4 / 255;
+        if (arg6 < dw) {
+            dw = arg6;
+        }
+        if (arg7 < dh) {
+            dh = arg7;
+        }
+        func_800DB9E8_ovl1(&g, p->unk4, 0, arg2 - dw / 2, arg3 - dh / 2, p->unk10, p->unkE, dw, dh, p->unkC);
+        GW(g++, 0xDE000000, D_F37B0);
+        *arg0 = g;
+    }
+}

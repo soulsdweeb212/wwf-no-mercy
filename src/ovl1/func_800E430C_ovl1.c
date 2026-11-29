@@ -1,0 +1,33 @@
+#include "common.h"
+
+void bzero(void *, s32);
+void func_80008468(u8 *, u8 *, s32);
+void func_800E2838_ovl1(u8 *, u8 *);
+void func_800E3F64_ovl1(u8 *, u8 *);
+extern u8 D_800BD4D0[];
+extern u8 *D_800F6134;
+
+void func_800E430C_ovl1(u8 *arg0) {
+    u8 *base;
+    u8 *s;
+    u8 *d;
+    s32 i;
+
+    base = D_800F6134;
+    bzero(arg0, 0x36);
+    d = D_800BD4D0 + 0xD8;
+    bzero(d, 0x1FE);
+    func_80008468(arg0, base + 0x6E60, 0x14);
+    func_80008468(arg0 + 0x16, base + 0x6E72, 0x14);
+    arg0[0x2C] = base[0x6F56];
+    arg0[0x2D] = base[0x6F57];
+    arg0[0x2E] = base[0x6F58];
+    s = base + 0x6E84;
+    for (i = 0; i < 0xF; i++) {
+        *d = *s;
+        func_800E2838_ovl1(s + 0xA, d + 0xF);
+        func_800E3F64_ovl1(s + 1, d);
+        s += 0xE;
+        d += 0x22;
+    }
+}

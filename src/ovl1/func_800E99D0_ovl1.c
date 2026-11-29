@@ -1,0 +1,89 @@
+#include "common.h"
+
+typedef struct {
+    s16 x;
+    s16 y;
+    s16 z;
+    s16 w;
+} Quad;
+
+typedef struct {
+    Quad cur;
+    Quad next;
+} Corner;
+
+s32 func_800E9908_ovl1(void);
+extern s32 D_80105814;
+extern Corner D_80105B18[3];
+extern s16 D_80105B48;
+extern s16 D_80105B4A;
+extern s16 D_80105B4C;
+extern s32 D_80106450;
+extern s32 D_80106620[];
+extern s32 D_80106690;
+extern s32 D_801066DC;
+
+void func_800E99D0_ovl1(void) {
+    s32 flags = func_800E9908_ovl1();
+    s32 r;
+    s32 i;
+
+    if (flags & 0x1000) {
+        D_80105814 |= 0x01000000;
+    }
+    if (flags & 0x4000) {
+        D_80105B48 = 0xC8;
+        D_80105B4C = -0x200;
+    } else {
+        D_80105B48 = 0x28;
+        D_80105B4C = -0x280;
+    }
+    if (flags & 0x2000) {
+        D_80105B4A = 0;
+    } else {
+        D_80105B4A = 0x40;
+    }
+    r = flags & 0xFF;
+    D_80106450 = r;
+    D_80105B18[0].next.x = D_80105B18[1].next.x = D_80105B18[2].next.x = 0;
+    D_80105B18[0].next.y = D_80105B18[1].next.y = D_80105B18[2].next.y = 0;
+    D_80105B18[1].next.z = D_80105B18[2].next.z = -r;
+    D_80105B18[0].next.z = r;
+    D_80105B18[0].next.w = -0x400;
+    D_80106690 = 0x400;
+    D_80105B18[1].next.w = 0x400;
+
+    if (flags & 0x800) {
+        if (D_801066DC & 0x100) {
+            D_80105B18[2].next.w = -0x400;
+        } else {
+            D_80105B18[2].next.w = 0x400;
+        }
+        if (D_801066DC & 0x200) {
+            D_80105B18[0].next.z = r;
+            D_80105B18[1].next.z = -r;
+            D_80105B18[2].next.z = 0;
+        } else {
+            D_80105B18[0].next.w = -0x2AB;
+            D_80105B18[1].next.w = -0x555;
+            D_80105B18[0].next.x = 0x32;
+            D_80105B18[1].next.x = -0x32;
+            D_80105B18[1].next.z = D_80106450;
+            D_80105B18[2].next.z = -D_80106450;
+        }
+    } else {
+        if (D_801066DC & 0x200) {
+            D_80105B18[0].next.w = 0x400;
+        }
+        if (D_801066DC & 0x100) {
+            D_80105B18[1].next.w = -0x400;
+        }
+    }
+    for (i = 0; i < 3; i++) {
+        D_80105B18[i].cur.w = D_80105B18[i].next.w;
+        D_80105B18[i].cur.x = D_80105B18[i].next.x;
+        D_80105B18[i].cur.y = D_80105B18[i].next.y;
+        D_80105B18[i].cur.z = D_80105B18[i].next.z;
+        D_80106620[i] = -2;
+    }
+}

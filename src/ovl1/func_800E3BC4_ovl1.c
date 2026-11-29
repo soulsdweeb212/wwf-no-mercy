@@ -1,0 +1,37 @@
+#include "common.h"
+
+typedef struct {
+    u8 unk0;
+    u8 unk1;
+    s8 unk2;
+    u8 pad3;
+    s16 unk4;
+    s8 unk6;
+    s8 unk7;
+} Unk800A84F8;
+
+s32 func_80008350(u8, s32, s32 *);
+extern Unk800A84F8 D_800A84F8[];
+extern u8 D_800F5E1C[];
+
+void func_800E3BC4_ovl1(s32 arg0) {
+    Unk800A84F8 *p = D_800A84F8;
+    s32 sp10;
+    s32 i;
+
+    for (i = 0; i < 16; i++, p++) {
+        sp10 = 0;
+        p->unk6 = func_80008350(D_800F5E1C[0], arg0 + i * 5, &sp10);
+        p->unk7 = func_80008350(D_800F5E1C[1], arg0 + i * 5, &sp10);
+        p->unk0 = func_80008350(D_800F5E1C[2], arg0 + i * 5, &sp10);
+        p->unk1 = func_80008350(D_800F5E1C[3], arg0 + i * 5, &sp10);
+        p->unk2 = func_80008350(D_800F5E1C[4], arg0 + i * 5, &sp10);
+        p->unk4 = func_80008350(D_800F5E1C[5], arg0 + i * 5, &sp10);
+        if (p->unk6 == 0x1F) {
+            p->unk6 = -1;
+        }
+        if (p->unk7 == 0x1F) {
+            p->unk7 = -1;
+        }
+    }
+}

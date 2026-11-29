@@ -1,0 +1,38 @@
+#include "common.h"
+
+typedef struct {
+    s32 unk0;
+    s16 unk4;
+    u16 unk6;
+    s32 unk8;
+} Unk8010581C;
+
+s32 func_800DD2C8_ovl1(s32, s32);
+extern Unk8010581C *D_8010581C;
+
+s32 func_800DD328_ovl1(s32 arg0, s32 arg1) {
+    Unk8010581C *e;
+    s32 i;
+
+    for (i = 0, e = D_8010581C; i < 0x60; i++, e++) {
+        if (e->unk0 == arg0 && (e->unk6 & ~7) == (arg1 & ~7)) {
+            e->unk6 = arg1;
+            e->unk4 += func_800DD2C8_ovl1(arg1 & 0xFFFF, 0x20);
+            if (e->unk4 >= 0xFF) {
+                e->unk4 = 0xFF;
+            }
+            e->unk8 = 1;
+            return -1;
+        }
+    }
+    for (i = 0, e = D_8010581C; i < 0x60; i++, e++) {
+        if (e->unk0 == 0) {
+            e->unk0 = arg0;
+            e->unk6 = arg1;
+            e->unk8 = 1;
+            e->unk4 = func_800DD2C8_ovl1(e->unk6, 0x20);
+            return -1;
+        }
+    }
+    return 0;
+}

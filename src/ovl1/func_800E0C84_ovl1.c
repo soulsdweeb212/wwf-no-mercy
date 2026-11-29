@@ -1,0 +1,45 @@
+#include "common.h"
+
+typedef struct {
+    u32 w0;
+    u32 w1;
+} Gfx;
+
+typedef struct {
+    s32 unk0;
+    u16 unk4;
+    u16 unk6;
+    u8 unk8;
+} Tex;
+
+#define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
+
+Tex *func_800E0680_ovl1(s32, s32 *, s32 *);
+
+s32 func_800E0C84_ovl1(Gfx **arg0, s32 arg1) {
+    Gfx *g = *arg0;
+    s32 x;
+    s32 y;
+    Tex *t = func_800E0680_ovl1(arg1, &x, &y);
+
+    if (t == NULL) {
+        return 0;
+    }
+    if (t->unk8 == 8) {
+        GW(g++, 0xFD100000, y - 0x80000000);
+        GW(g++, 0xE8000000, 0);
+        GW(g++, 0xF5000100, 0x07000000);
+        GW(g++, 0xE6000000, 0);
+        GW(g++, 0xF0000000, 0x073FC000);
+        GW(g++, 0xE7000000, 0);
+    } else {
+        GW(g++, 0xFD100000, y - 0x80000000);
+        GW(g++, 0xE8000000, 0);
+        GW(g++, 0xF5000100, 0x07000000);
+        GW(g++, 0xE6000000, 0);
+        GW(g++, 0xF0000000, 0x0703C000);
+        GW(g++, 0xE7000000, 0);
+    }
+    *arg0 = g;
+    return x;
+}

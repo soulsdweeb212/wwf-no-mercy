@@ -1,0 +1,85 @@
+#include "common.h"
+
+typedef struct {
+    u8 pad0[0x264];
+    s16 unk264;
+    s16 unk266;
+    u16 unk268;
+    u16 unk26A;
+    s16 unk26C;
+    u8 pad26E[0xAA];
+} Ent;
+
+typedef struct {
+    u16 unk0;
+    u8 unk2;
+    u8 unk3;
+    u8 unk4;
+    u8 unk5;
+    u8 pad6[0x2E];
+} Src;
+
+typedef struct {
+    u8 pad0[0x68];
+    Src unk68[7];
+} S800A3E48;
+
+s32 func_8000AD94(s16, s32);
+s32 func_8000AE38(s32);
+void func_80025C98(s16, s16, s16);
+extern s8 D_80091CB5[];
+extern u8 D_80097EB8[];
+extern u8 D_80097FD8;
+extern S800A3E48 D_800A3E48;
+extern u16 D_800A9984[];
+extern s32 D_800AA084;
+extern Ent *D_80106128;
+
+void func_800E6824_ovl1(s32 arg0) {
+    Ent *p = &D_80106128[arg0];
+    s32 found;
+    s32 k;
+    s32 i;
+
+    if (D_80097FD8 == 3) {
+        found = 0;
+        k = D_800AA084;
+        for (i = 0; i < 4; i++) {
+            if (D_80091CB5[i] != -1) {
+                k = -1;
+                if (D_800A9984[i] == p->unk264 && D_80097EB8[i] == p->unk26C) {
+                    k = D_80091CB5[i];
+                    found = 1;
+                    break;
+                }
+            }
+        }
+        if (k == -1) {
+            func_80025C98(arg0, arg0, -1);
+            return;
+        }
+        if (k == 1) {
+            if (func_8000AE38(D_800A3E48.unk68[D_800AA084].unk2) == p->unk264 && D_800A3E48.unk68[D_800AA084].unk4 == p->unk26C) {
+                found = 1;
+            } else if (func_8000AE38(D_800A3E48.unk68[D_800AA084].unk3) == p->unk264 && D_800A3E48.unk68[D_800AA084].unk5 == p->unk26C) {
+                found = 1;
+            }
+        } else {
+            if (func_8000AE38(D_800A3E48.unk68[D_800AA084].unk2) == p->unk264 && D_800A3E48.unk68[D_800AA084].unk4 == p->unk26C) {
+                found = 1;
+            }
+        }
+        if (found != 0) {
+            if (k == 0) {
+                if (p->unk264 == 2) {
+                    k = 7;
+                } else if (func_8000AD94(p->unk264, 0x29) != 0) {
+                    k = 8;
+                }
+            }
+            func_80025C98(arg0, arg0, k);
+        } else {
+            func_80025C98(arg0, arg0, -1);
+        }
+    }
+}
