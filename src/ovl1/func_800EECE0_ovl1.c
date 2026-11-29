@@ -1,0 +1,70 @@
+#include "common.h"
+
+typedef struct {
+    u8 pad0[0xC];
+    u8 unkC;
+    u8 padD[2];
+    u8 unkF;
+} Unk54;
+
+typedef struct {
+    u8 pad0[0x13];
+    u8 unk13;
+    u8 pad14[4];
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    u16 unk24;
+    u8 pad26[2];
+    u16 unk28;
+    u8 pad2A[0x2A];
+    Unk54 *unk54;
+} Unk80097EC0;
+
+typedef struct {
+    u8 unk0;
+    u8 unk1;
+    u16 unk2;
+    u16 unk4;
+    u16 unk6;
+} Unk800EE1F0;
+
+void func_800D9A10_ovl1(u8);
+void func_800E2C44_ovl1(void);
+void func_800EBC40_ovl1(s32, s32, s32, s32);
+void func_800EDFBC_ovl1(void);
+Unk800EE1F0 *func_800EE1F0_ovl1(void);
+extern Unk80097EC0 D_80097EC0;
+extern u8 D_800F8DAC[];
+extern s32 D_80104C20;
+extern s16 D_801066D8;
+
+s32 func_800EECE0_ovl1(void) {
+    Unk800EE1F0 *p = func_800EE1F0_ovl1();
+    s32 ret;
+    u16 t;
+
+    if (D_80097EC0.unk54->unkC != 0) {
+        func_800EDFBC_ovl1();
+    }
+    if (p->unk1 != 0) {
+        func_800D9A10_ovl1(D_800F8DAC[p->unk1]);
+        func_800E2C44_ovl1();
+    }
+    if (p->unk4 != 0) {
+        func_800EBC40_ovl1(-1, -1, 1, -1);
+        D_80097EC0.unk24 = p->unk4;
+        t = p->unk6;
+        D_80104C20 = 0;
+        D_80097EC0.unk20 = D_80097EC0.unk18;
+        D_80097EC0.unk28 = t;
+        D_80097EC0.unk1C = p->unk2 * (10 - D_80097EC0.unk13 * (D_80097EC0.unk54->unkF >> 4)) / 10;
+        ret = 7;
+    } else if (D_80097EC0.unk13 < (D_80097EC0.unk54->unkF & 0xF)) {
+        D_801066D8 = 0;
+        ret = 6;
+    } else {
+        ret = 10;
+    }
+    return ret;
+}

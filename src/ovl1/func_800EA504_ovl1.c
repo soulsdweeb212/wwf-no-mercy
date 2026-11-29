@@ -1,0 +1,25 @@
+#include "common.h"
+
+u8 *func_80007FF8(u8 *);
+void func_800DD5A4_ovl1(u8 *, s32, s32, s32, s32);
+u8 *func_800DD740_ovl1(s32);
+extern s32 D_8009ED18;
+
+void func_800EA504_ovl1(s32 arg0, s32 arg1, s32 arg2) {
+    s32 n = arg2;
+    u8 *s = func_800DD740_ovl1(arg0);
+
+    if (s != NULL) {
+        while (*s != 0) {
+            if (D_8009ED18 < n) {
+                break;
+            }
+            if (*s != 0xA) {
+                func_800DD5A4_ovl1(s, arg1 + 0x30, arg2 * 0xE + 0x2A, 0x31, 4);
+                n++;
+            }
+            s = func_80007FF8(s);
+            arg2++;
+        }
+    }
+}

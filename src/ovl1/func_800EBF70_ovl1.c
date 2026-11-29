@@ -1,0 +1,28 @@
+#include "common.h"
+
+typedef struct {
+    u16 unk0;
+    u16 unk2;
+    u16 unk4;
+} Unk800F8BD4;
+
+extern u16 D_80097EEC;
+extern u16 D_80097EEE;
+extern Unk800F8BD4 D_800F8BD4[];
+
+u16 func_800EBF70_ovl1(s32 arg0) {
+    Unk800F8BD4 *p = &D_800F8BD4[arg0];
+    u16 v0 = p->unk0;
+    u16 a = D_80097EEC;
+    u16 b = D_80097EEE;
+    u16 v1;
+
+    if ((v0 & 0xFFF) != a && (v0 & 0xFFF) != b) {
+        return v0;
+    }
+    v1 = p->unk2;
+    if ((v1 & 0xFFF) != a && (v1 & 0xFFF) != b) {
+        return v1;
+    }
+    return p->unk4;
+}

@@ -1,0 +1,22 @@
+#include "common.h"
+
+void func_800082A8(u16, u8, s32, s32 *);
+u16 func_80008350(u8, s32, s32 *);
+extern u8 D_800F6390[];
+
+void func_800E79C0_ovl1(u16 *arg0, s32 arg1, s32 arg2) {
+    s32 sp10;
+    s32 i;
+    u16 *q;
+
+    q = arg0;
+    sp10 = 0;
+    for (i = 0; i < 0x36; i++) {
+        if (arg2 != 0) {
+            func_800082A8(*q, D_800F6390[i], arg1, &sp10);
+        } else {
+            *q = func_80008350(D_800F6390[i], arg1, &sp10);
+        }
+        q++;
+    }
+}

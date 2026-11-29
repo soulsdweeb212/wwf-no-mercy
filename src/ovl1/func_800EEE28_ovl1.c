@@ -1,0 +1,76 @@
+#include "common.h"
+
+typedef struct {
+    u8 pad0[0x10];
+    u8 unk10;
+    u8 pad11[3];
+    u16 unk14;
+    u16 unk16;
+    u8 pad18[0xC];
+    u16 unk24;
+    u8 pad26[0x96];
+    u8 unkBC[10];
+} Unk80097EC0;
+
+void func_8000A470(s32);
+void func_800EBB68_ovl1(s32);
+void func_800EC6B4_ovl1(void);
+void func_800EC9EC_ovl1(void);
+s32 func_800ECC00_ovl1(u16);
+void func_800ED130_ovl1(u16);
+void func_800EE640_ovl1(void);
+s32 func_800EEB0C_ovl1(void);
+s32 func_800EEBAC_ovl1(void);
+s32 func_800EECE0_ovl1(void);
+void func_80133FBC_ovl3(void);
+extern Unk80097EC0 D_80097EC0;
+extern s32 D_800A10EC;
+
+s32 func_800EEE28_ovl1(void) {
+    s32 state = D_80097EC0.unk16;
+    s32 ret = 0x17;
+    s32 t;
+
+    func_800EC9EC_ovl1();
+    switch (D_80097EC0.unk16) {
+        case 0:
+            state = 0;
+            func_800ED130_ovl1(D_80097EC0.unk14);
+            break;
+        case 4:
+            D_80097EC0.unk16 = 5;
+            if (func_800EEB0C_ovl1() == 0) {
+                ret = 0x15;
+                func_800EE640_ovl1();
+                func_80133FBC_ovl3();
+            } else {
+                state = func_800EECE0_ovl1();
+            }
+            break;
+        case 5:
+            state = 2;
+            if (D_800A10EC != 0) {
+                state = func_800EECE0_ovl1();
+            }
+            break;
+        case 9:
+            if (D_80097EC0.unk24 == 0xFFFF) {
+                state = 0xB;
+                D_80097EC0.unkBC[D_80097EC0.unk10 - 1] = (func_800ECC00_ovl1(D_80097EC0.unk14) & 0xF) << 4;
+                ret = func_800EEBAC_ovl1();
+            } else {
+                t = func_800ECC00_ovl1(D_80097EC0.unk14);
+                D_80097EC0.unkBC[D_80097EC0.unk10 - 1] = ((t & 0xF) << 4) | (func_800ECC00_ovl1(D_80097EC0.unk24) & 0xF);
+                state = 2;
+                func_800ED130_ovl1(D_80097EC0.unk24);
+                D_80097EC0.unk10++;
+            }
+            break;
+    }
+    if (ret == 0x17) {
+        func_800EC6B4_ovl1();
+        func_800EBB68_ovl1(state);
+        func_8000A470(6);
+    }
+    return ret;
+}

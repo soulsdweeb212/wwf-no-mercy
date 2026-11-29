@@ -1,0 +1,31 @@
+#include "common.h"
+
+s32 func_800EBE94_ovl1(u16, s32, s32);
+extern u16 D_800F8C04[];
+
+u16 func_800EBEF8_ovl1(s32 arg0, s32 arg1) {
+    u16 *pk = D_800F8C04;
+    u16 *pv;
+    s32 key = arg0 & 0xFFF;
+
+    if (key == 0x704) {
+        arg0 &= 0x1FFF;
+    } else {
+        arg0 = key;
+    }
+    pv = pk + 1;
+    while (1) {
+        if (*pk == 0) {
+            if (func_800EBE94_ovl1(*pv, arg1, key) == 0) {
+                return pv[2];
+            }
+            break;
+        }
+        if (*pk == arg0) {
+            break;
+        }
+        pk += 2;
+        pv += 2;
+    }
+    return *pv;
+}

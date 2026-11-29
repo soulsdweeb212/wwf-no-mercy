@@ -1,0 +1,29 @@
+#include "common.h"
+
+typedef struct {
+    u8 pad0[0x11];
+    u8 unk11;
+    u8 pad12[0x1A];
+    u16 unk2C;
+    u16 unk2E;
+    u8 pad30[0xC];
+    s8 unk3C;
+    s8 unk3D;
+} Unk80097EC0;
+
+void func_800D9A10_ovl1(u8);
+void func_800E2C44_ovl1(void);
+void func_800E665C_ovl1(s32, u16, s32, u16, s32);
+s32 func_800ECEC8_ovl1(u8);
+extern Unk80097EC0 D_80097EC0;
+extern u8 D_800F8DBC[];
+
+void func_800ED210_ovl1(void) {
+    s32 pad[8];
+
+    if (func_800ECEC8_ovl1(D_80097EC0.unk11) == 0) {
+        func_800D9A10_ovl1(D_800F8DBC[D_80097EC0.unk11]);
+        func_800E2C44_ovl1();
+    }
+    func_800E665C_ovl1(D_80097EC0.unk11, D_80097EC0.unk2C, D_80097EC0.unk3C, D_80097EC0.unk2E, D_80097EC0.unk3D);
+}
