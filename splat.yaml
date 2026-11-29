@@ -26,47 +26,66 @@ segments:
 - {name: ipl3, type: bin, start: 64}
 - name: entry
   type: code
-  start: 4096
-  vram: 2147484672
+  start: 0x1000
+  vram: 0x80000400
   subsegments:
-  - [4096, hasm]
+  - [0x1000, hasm]
 - name: main
   type: code
-  start: 4192
-  vram: 2147484768
+  start: 0x1060
+  vram: 0x80000460
   follows_vram: entry
-  bss_size: 422640
+  bss_size: 0x672F0
   subsegments:
-  - [4192, c, main]
-  - [266608, data]
-  - {type: bss, vram: 2147837552}
-- {type: bin, start: 356976, follows_vram: main}
-- name: code_8004F2D0
+  - [0x1060, c, main]
+  - [0x40F80, bin, rsp_40F80]
+  - [0x41170, data]
+  - {type: bss, vram: 0x80056670}
+- {name: dl_57270, type: bin, start: 0x57270}
+- name: ovl1
   type: code
-  start: 763216
-  vram: 2147807952
+  start: 0x57310
+  vram: 0x800D9960
+  bss_size: 0x2F00
+  exclusive_ram_id: slotA
   subsegments:
-  - [763216, c, code_8004F2D0]
-- {type: bin, start: 981776}
-- name: code_800D9960
+  - [0x57310, c, ovl1]
+  - [0x702F0, bin, ovl1_data]
+- name: ovl2
   type: code
-  start: 1330144
-  vram: 2148374880
+  start: 0x81210
+  vram: 0x80106760
+  bss_size: 0x394F0
+  exclusive_ram_id: slotB
   subsegments:
-  - [1330144, c, code_800D9960]
-- {type: bin, start: 1351776}
-- name: code_800DFDCC
+  - [0x81210, c, ovl2]
+  - [0x99680, bin, ovl2_data]
+- name: ovl3
   type: code
-  start: 1355852
-  vram: 2148400588
+  start: 0xAE390
+  vram: 0x80106760
+  bss_size: 0x63E0
+  exclusive_ram_id: slotB
   subsegments:
-  - [1355852, c, code_800DFDCC]
-- {type: bin, start: 1370928}
-- name: code_800E4B38
+  - [0xAE390, c, ovl3]
+  - [0xEFB10, bin, ovl3_data]
+- name: ovl5
   type: code
-  start: 1375672
-  vram: 2148420408
+  start: 0xFD250
+  vram: 0x80106760
+  bss_size: 0x1F940
+  exclusive_ram_id: slotB
   subsegments:
-  - [1375672, c, code_800E4B38]
-- {type: bin, start: 1767664}
-- [33554432]
+  - [0xFD250, c, ovl5]
+  - [0x13DBA0, bin, ovl5_data]
+- name: ovl4
+  type: code
+  start: 0x144BE0
+  vram: 0x800D9960
+  bss_size: 0x19B20
+  exclusive_ram_id: slotB
+  subsegments:
+  - [0x144BE0, c, ovl4]
+  - [0x1AF8F0, bin, ovl4_data]
+- {type: bin, start: 0x1BD150}
+- [0x2000000]

@@ -1,7 +1,7 @@
 # WWF No Mercy (decompilation)
 
 A matching decompilation of WWF No Mercy for the Nintendo 64, started with [decompdecomp](https://github.com/n-delic/decompdecomp).
-1361 of 1622 functions are C that compiles to exactly the original code; the rest are still assembly.
+1360 of 3468 functions are C that compiles to exactly the original code (28.7% of the code by size); the rest are still assembly.
 `build.py` rebuilds the game from this tree and checks it against your original, byte for byte.
 
 ## Build
@@ -18,11 +18,38 @@ A matching decompilation of WWF No Mercy for the Nintendo 64, started with [deco
 If `build.py` can't find decompdecomp's Python, run it with that interpreter directly, for example
 `~/.local/share/uv/tools/decompnet/bin/python build.py`.
 
+## The game's parts
+
+The game is a main program plus five overlays: blocks of code and data that it loads from the cartridge when it needs
+them. Its own table of them is at ROM offset 0x539A0. Overlays share memory, so two functions in different overlays
+can have the same address:
+
+| Part | ROM | Loads at | Functions |
+| :-- | :-- | :-- | --: |
+| main | 0x001060-0x057270 | 0x80000460 | 966 |
+| overlay 1 | 0x057310-0x081210 | 0x800D9960 | 404 |
+| overlay 2 | 0x081210-0x0AE390 | 0x80106760 | 214 |
+| overlay 3 | 0x0AE390-0x0FD250 | 0x80106760 | 657 |
+| overlay 5 | 0x0FD250-0x144BE0 | 0x80106760 | 327 |
+| overlay 4 | 0x144BE0-0x1BD150 | 0x800D9960 | 900 |
+
+Overlay 1 is loaded together with overlay 2, 3 or 5; overlay 4 is large and takes the place of both. A function in
+main or overlay 4 is named `func_<address>`. In the other overlays the name ends in `_ovl<N>`
+(`func_80112920_ovl3`), so that no two functions share a name. Each overlay's data is still kept as one binary block.
+
+`splat.yaml` holds this map. After changing it, run `python3 tools/make_map.py` (with decompdecomp's Python, as for
+`build.py`): it runs splat and rewrites the overlay lines of `symbol_addrs.txt`, `build.json` and `objdiff.json`.
+Then `python3 build.py` must say *identical* again.
+
+`python3 tools/check_rodata.py`, run after a build, checks what *identical* cannot: the jump tables and constants
+that the compiler makes for a C function. It must report 0 not found. When it lists a function, its `switch` sends
+some value to the wrong body: `python3 tools/relabel_switch.py NAME` renumbers the cases from the game's own table.
+
 ## Layout
 
 | Path | What it is |
 | :-- | :-- |
-| `src/<segment>/<function>.c` | Decompiled functions, one per file, each matching the original. |
+| `src/<part>/<function>.c` (`main`, `ovl1` to `ovl5`) | Decompiled functions, one per file, each matching the original. |
 | `asm/nonmatchings/` | Assembly of every function (the target for the decompiled ones). |
 | `asm/data/`, `asm/*.s`, `assets/` | Data, start-up code and binary parts, still as assembly or binary. |
 | `include/common.h` | Types, structs and prototypes worked out so far. |

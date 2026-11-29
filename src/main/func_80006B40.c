@@ -37,8 +37,8 @@ void func_80006B40(u16 *p, u8 *out) {
         case 16: l.f4C |= D_80045790[(s16)*p]; break;
         case 17: B(b2C);
         case 18: B(b1E);
-        case 19: B(b20);
-        case 20: B(b21);
+        case 20: B(b20);
+        case 19: B(b21);
         case 21: B(b22);
         case 22: B(b23);
         case 23: B(b24);
