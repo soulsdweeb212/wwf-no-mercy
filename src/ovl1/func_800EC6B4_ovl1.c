@@ -1,0 +1,41 @@
+#include "common.h"
+
+s32 func_800ECC00_ovl1(u16);
+extern u16 D_80097ED4;
+extern u8 D_801059F0;
+extern s16 D_80105B58;
+extern s16 D_80106144;
+extern u8 D_80106374[];
+
+void func_800EC6B4_ovl1(void) {
+    s32 v = func_800ECC00_ovl1(D_80097ED4);
+    s32 row = v >> 4;
+    s32 col = v & 0xF;
+    u8 n = D_80106374[row];
+    s32 x = 0;
+    s32 y;
+    s32 lim;
+
+    if (n >= 6) {
+        s32 w = col * 2 + 1;
+
+        x = (w - n) * 16;
+        lim = (n - 6) * 16;
+        if (x < -lim) {
+            x = -lim;
+        }
+        if (x > lim) {
+            x = lim;
+        }
+    }
+    y = (row << 5) - 0x40;
+    if (y < 0) {
+        y = 0;
+    }
+    lim = (D_801059F0 << 5) - 0x90;
+    if (y > lim) {
+        y = lim;
+    }
+    D_80105B58 = x;
+    D_80106144 = y;
+}
