@@ -1,0 +1,71 @@
+#include "common.h"
+
+typedef struct {
+    u32 w0;
+    u32 w1;
+} Gfx;
+
+typedef struct {
+    u8 pad0[0xEC];
+    s16 unkEC;
+} Unk8011209C;
+
+#define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
+
+u32 func_80034AE0(u8 *);
+void func_8000A3B8(Gfx **);
+s32 func_800E0E04_ovl1(Gfx **, u8 *, s32);
+void func_80111F74_ovl2(u8 *, s32, s32);
+extern u8 D_8012E560[][0x40];
+extern u8 D_8014B678[];
+
+void func_8011209C_ovl2(Gfx **arg0, Unk8011209C *arg1) {
+    Gfx *g = *arg0;
+    u8 *m = D_8012E560[0];
+    s32 x;
+    s32 s0;
+    s32 s1;
+    s32 i;
+    s32 j;
+    u8 *buf;
+    s32 k;
+    s32 t;
+
+    func_8000A3B8(&g);
+    GW(g++, 0xE3000C00, 0x80000);
+    GW(g++, 0xFC127E24, 0xFFFFF3F9);
+    buf = D_8014B678;
+    for (j = 0; j < 2; j++) {
+        if (j == 0) {
+            x = 0x14D - (arg1->unkEC >> 7);
+            s0 = 0x100 - ((arg1->unkEC * 2) & 0xFF);
+            s1 = s0 + 0x1100;
+        } else {
+            x = (arg1->unkEC >> 7) + 0x13;
+            s1 = (arg1->unkEC * 2) & 0xFF;
+            s0 = s1 + 0x1100;
+        }
+        for (i = 0; i < 12; i++, x += 0x13, m += 0x40) {
+            if (i < 6) {
+                t = arg1->unkEC;
+                k = t & 0x3F;
+            } else {
+                k = (arg1->unkEC + 0x20) & 0x3F;
+            }
+            func_80111F74_ovl2(buf, k, x);
+            if (func_800E0E04_ovl1(&g, buf, 0x80004000) != 0) {
+                GW(g++, 0x01004008, func_80034AE0(m));
+                GW(g++, 0x02140000, (s0 << 16) | 0x200);
+                GW(g++, 0x02140002, (s1 << 16) | 0x200);
+                GW(g++, 0x02140004, s0 << 16);
+                GW(g++, 0x02140006, s1 << 16);
+                if (j == 0) {
+                    GW(g++, 0x07040602, 0x40200);
+                } else {
+                    GW(g++, 0x07000206, 0x604);
+                }
+            }
+        }
+    }
+    *arg0 = g;
+}

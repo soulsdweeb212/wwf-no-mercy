@@ -13,7 +13,8 @@ with an `exclusive_ram_id`; this script then:
     overlay name that isn't scoped). Overlay 4's functions keep the plain name func_<address>; the other overlays'
     get `_ovl<N>` on the end, so that no two functions share a name. Lines that are not plain automatic names
     (a function someone renamed) are kept as they are;
- 3. runs splat again with those names, and gives labels that two overlays both define a scoped name too;
+ 3. runs splat again with those names, and gives labels that two overlays both define a scoped name too (as
+    `type:label`: without a type splat takes the address for the start of a function and cuts the function in two);
  4. writes build.json: the segments, every function (with its C file when src/<segment>/<name>.c exists, keeping
     the `own` data addresses already recorded), and the address of every name the code uses but no file defines.
 
@@ -91,7 +92,7 @@ def write_symbols(config: dict) -> None:
     twice = {n: w for n, w in where.items() if len(w) > 1}
     if twice:  # 3. a label two overlays both define
         for name, places in sorted(twice.items()):
-            lines += [f"{name}_{seg} = 0x{vram:08X}; // rom:0x{rom:X} segment:{seg}" for seg, rom, vram in places]
+            lines += [f"{name}_{seg} = 0x{vram:08X}; // type:label rom:0x{rom:X} segment:{seg}" for seg, rom, vram in places]
         path.write_text("\n".join(lines) + "\n", encoding="utf-8")
         splat()
 
@@ -197,6 +198,9 @@ def write_build(config: dict) -> None:
     for name, addr in old["symbols"].items():  # names given by hand earlier (not the automatic kind)
         if name not in defined and not AUTO.match(name) and not name.startswith(".L"):
             absolute.setdefault(name, addr)
+    for line in (ROOT / "symbol_addrs.txt").read_text(encoding="utf-8").splitlines():
+        if (m := SCOPED.match(line)) and "type:label" in line:  # (splat's label is local to one function's object)
+            absolute[m.group(1)] = int(m.group(2), 16)
     for f in functions:  # automatic names that C uses and nothing defines: the address is in the name
         if "c" in f:
             for word in set(re.findall(r"\b[A-Za-z]\w*_[0-9A-Fa-f]{1,8}\b", (ROOT / f["c"]).read_text(encoding="utf-8"))):

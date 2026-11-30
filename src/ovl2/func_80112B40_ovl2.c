@@ -1,0 +1,137 @@
+#include "common.h"
+
+typedef struct {
+    u32 w0;
+    u32 w1;
+} Gfx;
+
+typedef struct {
+    u16 unk0;
+    u16 unk2;
+    u16 unk4;
+    u16 unk6;
+    u16 unk8;
+    u16 unkA;
+} Anim;
+
+typedef struct {
+    u8 pad0[0xDC];
+    Anim *unkDC;
+    s16 unkE0;
+    s16 unkE2;
+    u16 unkE4;
+    s16 unkE6;
+    u8 padE8[4];
+    u16 unkEC;
+    s16 unkEE;
+} Unk80112B40;
+
+#define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
+#define VXY(x, y) (((u32)((y) << 18) >> 16) | ((x) << 18))
+#define VST(s, t) (((u32)((t) << 21) >> 16) | ((s) << 21))
+
+#define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+#define gDPWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (b); }
+#define gDPSetTextureImage(pkt, f, s, w, i) gDPWords(pkt, _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w)-1, 0, 12), (u32)(i))
+#define gDPNoParam(pkt, c) gDPWords(pkt, _SHIFTL(c, 24, 8), 0)
+#define gDPSetTile(pkt, fmt, siz, line, tmem, tile, palette, cmt, maskt, shiftt, cms, masks, shifts) \
+    gDPWords(pkt, _SHIFTL(0xF5, 24, 8) | _SHIFTL(fmt, 21, 3) | _SHIFTL(siz, 19, 2) | _SHIFTL(line, 9, 9) | _SHIFTL(tmem, 0, 9), \
+        _SHIFTL(tile, 24, 3) | _SHIFTL(palette, 20, 4) | _SHIFTL(cmt, 18, 2) | _SHIFTL(maskt, 14, 4) | _SHIFTL(shiftt, 10, 4) | \
+        _SHIFTL(cms, 8, 2) | _SHIFTL(masks, 4, 4) | _SHIFTL(shifts, 0, 4))
+#define gDPLoadTLUTCmd(pkt, tile, count) gDPWords(pkt, _SHIFTL(0xF0, 24, 8), _SHIFTL(tile, 24, 3) | _SHIFTL(count, 14, 10))
+#define gDPLoadBlock(pkt, tile, uls, ult, lrs, dxt) gDPWords(pkt, _SHIFTL(0xF3, 24, 8) | _SHIFTL(uls, 12, 12) | _SHIFTL(ult, 0, 12), \
+    _SHIFTL(tile, 24, 3) | _SHIFTL((MIN(lrs, 2047)), 12, 12) | _SHIFTL(dxt, 0, 12))
+#define gDPSetTileSize(pkt, t, uls, ult, lrs, lrt) gDPWords(pkt, _SHIFTL(0xF2, 24, 8) | _SHIFTL(uls, 12, 12) | _SHIFTL(ult, 0, 12), \
+    _SHIFTL(t, 24, 3) | _SHIFTL(lrs, 12, 12) | _SHIFTL(lrt, 0, 12))
+#define TXL2WORDS(txls, b_txl) MAX(1, ((txls) * (b_txl) / 8))
+#define CALC_DXT(width, b_txl) (((1 << 11) + TXL2WORDS(width, b_txl) - 1) / TXL2WORDS(width, b_txl))
+#define TXL2WORDS_4b(txls) MAX(1, ((txls) / 16))
+#define CALC_DXT_4b(width) (((1 << 11) + TXL2WORDS_4b(width) - 1) / TXL2WORDS_4b(width))
+
+#define gDPLoadTLUT(pkt, count, dram) { \
+    gDPSetTextureImage(pkt, 0, 2, 1, dram); \
+    gDPNoParam(pkt, 0xE8); \
+    gDPSetTile(pkt, 0, 0, 0, 256, 7, 0, 0, 0, 0, 0, 0, 0); \
+    gDPNoParam(pkt, 0xE6); \
+    gDPLoadTLUTCmd(pkt, 7, count); \
+    gDPNoParam(pkt, 0xE7); \
+}
+
+#define gDPLoadTextureBlock_8b(pkt, timg, fmt, width, height, pal, cms, cmt, masks, maskt, shifts, shiftt) { \
+    gDPSetTextureImage(pkt, fmt, 2, 1, timg); \
+    gDPSetTile(pkt, fmt, 2, 0, 0, 7, 0, cmt, maskt, shiftt, cms, masks, shifts); \
+    gDPNoParam(pkt, 0xE6); \
+    gDPLoadBlock(pkt, 7, 0, 0, (((width) * (height) + 1) >> 1) - 1, CALC_DXT(width, 1)); \
+    gDPNoParam(pkt, 0xE7); \
+    gDPSetTile(pkt, fmt, 1, (((width) * 1) + 7) >> 3, 0, 0, pal, cmt, maskt, shiftt, cms, masks, shifts); \
+    gDPSetTileSize(pkt, 0, 0, 0, ((width) - 1) << 2, ((height) - 1) << 2); \
+}
+
+#define gDPLoadTextureBlock_4b(pkt, timg, fmt, width, height, pal, cms, cmt, masks, maskt, shifts, shiftt) { \
+    gDPSetTextureImage(pkt, fmt, 2, 1, timg); \
+    gDPSetTile(pkt, fmt, 2, 0, 0, 7, 0, cmt, maskt, shiftt, cms, masks, shifts); \
+    gDPNoParam(pkt, 0xE6); \
+    gDPLoadBlock(pkt, 7, 0, 0, (((width) * (height) + 3) >> 2) - 1, CALC_DXT_4b(width)); \
+    gDPNoParam(pkt, 0xE7); \
+    gDPSetTile(pkt, fmt, 0, ((((width) >> 1) + 7) >> 3), 0, 0, pal, cmt, maskt, shiftt, cms, masks, shifts); \
+    gDPSetTileSize(pkt, 0, 0, 0, ((width) - 1) << 2, ((height) - 1) << 2); \
+}
+
+void func_80112960_ovl2(Gfx **, s32, s32, s32, s32, s32, s32, s32);
+u8 *func_80110820_ovl2(s32);
+extern u8 D_12E2A8[];
+extern u8 D_12E360[];
+extern u8 D_131398[];
+extern u8 D_F36C8[];
+extern u8 D_F3748[];
+extern u8 D_F3780[];
+
+void func_80112B40_ovl2(Gfx **arg0, Unk80112B40 *arg1) {
+    s32 pad[8];
+    Gfx *g = *arg0;
+    u8 *tex = func_80110820_ovl2(arg1->unkDC->unk0);
+    s32 r;
+    s32 gr;
+    s32 b;
+    s32 n;
+    s32 w;
+    s32 h;
+    s32 i;
+
+    if (tex != NULL) {
+        if (arg1->unkDC->unkA & 0x2000) {
+            r = gr = b = 0;
+        } else if (arg1->unkDC->unkA & 0x4000) {
+            r = 0xFF;
+            gr = b = 0;
+        } else {
+            r = gr = b = 0xFF;
+        }
+        GW(g++, 0xDE000000, D_F36C8);
+        GW(g++, 0xDE000000, D_F3780);
+        GW(g++, 0xDE000000, D_F3748);
+        GW(g++, 0xDE000000, D_131398);
+        GW(g++, 0xDE000000, D_12E2A8);
+        GW(g++, 0xFB000000, (r << 24) | (gr << 16) | (b << 8) | 0xFF);
+        gDPLoadTextureBlock_4b(g++, tex + 0x80000030, 2, arg1->unkDC->unk2, arg1->unkDC->unk4, 0, 0, 0, 0, 0, 0, 0);
+        n = arg1->unkEC & 0xFFF;
+        if (arg1->unkEC & 0x4000) {
+            h = arg1->unkDC->unk8 * arg1->unkE4 / 512;
+        } else {
+            w = arg1->unkDC->unk6 * arg1->unkE4 / 512;
+        }
+        for (i = 4; i >= 0; i--) {
+            GW(g++, 0xFA000000, (r << 24) | (gr << 16) | (b << 8) | (((u32)(0xFF - i * 32) & 0xFF) << 0));
+            if (arg1->unkEC & 0x4000) {
+                w = (arg1->unkDC->unk6 + n * i / 16) * arg1->unkE4 / 256;
+            } else {
+                h = (arg1->unkDC->unk8 + n * i / 16) * arg1->unkE4 / 256;
+            }
+            func_80112960_ovl2(&g, arg1->unkE0, arg1->unkE2, arg1->unkEE, w, h, arg1->unkDC->unk2, arg1->unkDC->unk4);
+        }
+        GW(g++, 0xDE000000, D_12E360);
+        *arg0 = g;
+    }
+}

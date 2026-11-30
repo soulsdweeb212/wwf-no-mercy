@@ -1,0 +1,82 @@
+#include "common.h"
+
+typedef struct {
+    u8 unk0;
+    u8 pad1[0x1B];
+} Unk8013046C;
+
+void func_80015D2C(s32);
+void func_800E1DA8_ovl1(s32, s32);
+extern s32 D_8009ED1C;
+extern s32 D_800A10B0;
+extern s32 D_801056EC;
+extern s32 D_80106518;
+extern Unk8013046C D_8013046C[];
+extern s32 D_8014B6A0;
+extern s32 D_8014B6A4;
+extern s32 D_8014B6A8;
+extern s32 D_8014B6AC;
+extern s32 D_8014B6B0;
+extern s16 D_8014B728;
+extern s16 D_8014B72A;
+extern s16 D_8014B72C;
+extern s16 D_8014B72E;
+extern s32 D_8015C8D8;
+extern s16 D_8015C8E0;
+extern s32 D_8015C8E4;
+extern s32 D_8015C904;
+extern s32 D_8015CCC8;
+extern s16 D_8015CCD4;
+extern s32 D_8015CCE0;
+extern s32 D_8015CCE8;
+extern s32 D_8015CCF0;
+extern s32 D_8015CCF8;
+extern s32 D_8015CD10;
+extern s32 D_8015CD44;
+extern s16 D_8015CD78;
+extern s32 D_8015CD8C;
+extern Unk8013046C *D_8016CDB8;
+
+void func_801178A0_ovl2(void) {
+    D_8009ED1C = 0;
+    D_8015C8E4 = 0;
+    D_8015C8D8 = 0;
+    D_8015CCC8 = 0;
+    D_8015CD44 = 0;
+    D_8014B6A0 = D_8014B6A8 = 0;
+    D_8015CCE8 = 0;
+    D_8015CD10 = 0;
+    D_8015C904 = 0;
+    D_8015CCE0 = 0;
+    D_8014B6A4 = -1;
+    if (D_800A10B0 & 4) {
+        while (TRUE) {
+            D_8016CDB8 = &D_8013046C[D_8014B6A0];
+            if (D_8016CDB8->unk0 == 0x81) {
+                break;
+            }
+            D_8014B6A0++;
+        }
+        D_8014B6A8 = D_8014B6A0;
+        D_8014B6A4 = 0;
+        D_8015CCF0 = 0;
+    } else {
+        D_8016CDB8 = D_8013046C;
+        D_8015CCF0 = 0;
+    }
+    D_8015CCF8 = 0;
+    D_80106518 = -1;
+    func_800E1DA8_ovl1(0x101, 0x101);
+    D_801056EC = 1;
+    D_8015C8E0 = 0xFF;
+    D_8014B72C = -1;
+    D_8015CD8C = 0;
+    D_8014B728 = 0;
+    D_8015CD78 = 0;
+    D_8015CCD4 = 0;
+    D_8014B6B0 = 0;
+    D_8014B6AC = 0;
+    D_8014B72A = 0;
+    D_8014B72E = 10;
+    func_80015D2C(1);
+}

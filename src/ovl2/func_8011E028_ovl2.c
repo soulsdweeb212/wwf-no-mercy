@@ -1,0 +1,75 @@
+#include "common.h"
+
+typedef struct {
+    u32 w0;
+    u32 w1;
+} Gfx;
+
+#define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
+
+typedef struct {
+    void *unk0;
+    u8 pad4[0xD8];
+} Unk80105B90;
+
+void func_80035D50(f32 (*)[4], f32, f32, f32, f32, f32, f32, f32);
+void func_800DE424_ovl1(Gfx **, s32, s16 *);
+void func_8011B83C_ovl2(s32, s32, s32);
+void func_8011DAFC_ovl2(s32, s32);
+void func_8011DCD8_ovl2(s32);
+extern u8 D_800F3840[];
+extern u8 D_800F3DA0[];
+extern s32 D_800F5510;
+extern f32 D_801055DC[4][4];
+extern s16 D_801056D4[4];
+extern Unk80105B90 D_80105B90[3];
+extern s32 D_8010612C;
+extern s32 D_80132DC0;
+extern s32 D_8014E634;
+extern Gfx *D_8014E638;
+extern u8 D_8014E640[][0x1000];
+
+void func_8011E028_ovl2(s32 arg0) {
+    u8 *dl;
+    Unk80105B90 *p;
+    s32 i;
+
+    D_8014E638 = (Gfx *)D_8014E640[D_80132DC0];
+    if (D_8014E634 >= 0) {
+        func_8011DAFC_ovl2(D_8010612C, arg0);
+    }
+    func_80035D50(D_801055DC, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f);
+    if (D_800F5510 != 0) {
+        func_8011DCD8_ovl2(arg0);
+    }
+    func_8011B83C_ovl2(D_80132DC0, D_8010612C / 2 + 0x80, 0);
+    dl = D_800F3DA0;
+    if (D_8014E634 < -1) {
+        dl = D_800F3840;
+    }
+    for (i = 0; i < 3; i++) {
+        p = &D_80105B90[i];
+        if (i == 0) {
+            p->unk0 = D_8014E638;
+            func_800DE424_ovl1(&D_8014E638, 0xFF, D_801056D4);
+            GW(D_8014E638++, 0xDE000000, dl);
+            GW(D_8014E638++, 0xDF000000, 0);
+        } else {
+            p->unk0 = dl;
+        }
+    }
+    D_801056D4[3] = 0;
+    if (D_801056D4[0] > 0x80) {
+        D_801056D4[3] += D_801056D4[0] - 0x80;
+    }
+    if (D_801056D4[1] > 0x80) {
+        D_801056D4[3] += D_801056D4[1] - 0x80;
+    }
+    if (D_801056D4[2] > 0x80) {
+        D_801056D4[3] += D_801056D4[2] - 0x80;
+    }
+    if (D_801056D4[3] != 0) {
+        D_801056D4[3] = (s16)(D_801056D4[3] * 2) / 3;
+    }
+    D_80132DC0 ^= 1;
+}

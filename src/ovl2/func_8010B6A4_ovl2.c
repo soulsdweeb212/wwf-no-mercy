@@ -1,0 +1,20 @@
+#include "common.h"
+
+extern s32 D_800A872C;
+extern s32 D_80104CFC;
+
+void func_8010B6A4_ovl2(void) {
+    switch (D_800A872C) {
+    case 0x3: case 0x4: case 0x5: case 0x6: case 0x7:
+    case 0x9: case 0xA: case 0xB: case 0xC: case 0xD:
+    case 0xF: case 0x10: case 0x11: case 0x12: case 0x13:
+    case 0x15: case 0x16: case 0x17: case 0x18: case 0x19:
+    case 0x1A: case 0x1B: case 0x1C: case 0x1F:
+    case 0x20: case 0x21: case 0x22:
+        D_80104CFC = 5;
+        break;
+    default:
+        D_80104CFC = 0;
+        break;
+    }
+}

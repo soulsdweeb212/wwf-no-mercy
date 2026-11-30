@@ -1,0 +1,254 @@
+#include "common.h"
+
+typedef struct {
+    u32 w0;
+    u32 w1;
+} Gfx;
+
+typedef struct {
+    u16 unk0;
+    u16 unk2;
+    u16 unk4;
+    u16 unk6;
+    u16 unk8;
+    u16 unkA;
+} Anim;
+
+typedef struct {
+    u8 pad0[0x24];
+    f32 unk24;
+} Sub;
+
+typedef struct {
+    s32 unk0;
+    u8 *unk4;
+    s32 unk8;
+    s16 unkC;
+    s16 unkE;
+} Img;
+
+typedef struct {
+    u8 pad0[0x10];
+    Gfx *unk10;
+    Sub *unk14;
+    u8 unk18;
+    u8 pad19[3];
+    f32 unk1C[4][4];
+    u8 pad5C[0x80];
+    Anim *unkDC;
+    s16 unkE0;
+    s16 unkE2;
+    u16 unkE4;
+    s16 unkE6;
+    u8 unkE8;
+    u8 unkE9;
+    u16 unkEA;
+    u16 unkEC;
+    s16 unkEE;
+} Node;
+
+#define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
+#define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+#define gDPWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (b); }
+#define gDPSetTextureImage(pkt, f, s, w, i) gDPWords(pkt, _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w)-1, 0, 12), (u32)(i))
+#define gDPNoParam(pkt, c) gDPWords(pkt, _SHIFTL(c, 24, 8), 0)
+#define gDPSetTile(pkt, fmt, siz, line, tmem, tile, palette, cmt, maskt, shiftt, cms, masks, shifts) \
+    gDPWords(pkt, _SHIFTL(0xF5, 24, 8) | _SHIFTL(fmt, 21, 3) | _SHIFTL(siz, 19, 2) | _SHIFTL(line, 9, 9) | _SHIFTL(tmem, 0, 9), \
+        _SHIFTL(tile, 24, 3) | _SHIFTL(palette, 20, 4) | _SHIFTL(cmt, 18, 2) | _SHIFTL(maskt, 14, 4) | _SHIFTL(shiftt, 10, 4) | \
+        _SHIFTL(cms, 8, 2) | _SHIFTL(masks, 4, 4) | _SHIFTL(shifts, 0, 4))
+#define gDPLoadTLUTCmd(pkt, tile, count) gDPWords(pkt, _SHIFTL(0xF0, 24, 8), _SHIFTL(tile, 24, 3) | _SHIFTL(count, 14, 10))
+#define gDPLoadBlock(pkt, tile, uls, ult, lrs, dxt) gDPWords(pkt, _SHIFTL(0xF3, 24, 8) | _SHIFTL(uls, 12, 12) | _SHIFTL(ult, 0, 12), \
+    _SHIFTL(tile, 24, 3) | _SHIFTL((MIN(lrs, 2047)), 12, 12) | _SHIFTL(dxt, 0, 12))
+#define gDPSetTileSize(pkt, t, uls, ult, lrs, lrt) gDPWords(pkt, _SHIFTL(0xF2, 24, 8) | _SHIFTL(uls, 12, 12) | _SHIFTL(ult, 0, 12), \
+    _SHIFTL(t, 24, 3) | _SHIFTL(lrs, 12, 12) | _SHIFTL(lrt, 0, 12))
+#define TXL2WORDS(txls, b_txl) MAX(1, ((txls) * (b_txl) / 8))
+#define CALC_DXT(width, b_txl) (((1 << 11) + TXL2WORDS(width, b_txl) - 1) / TXL2WORDS(width, b_txl))
+#define TXL2WORDS_4b(txls) MAX(1, ((txls) / 16))
+#define CALC_DXT_4b(width) (((1 << 11) + TXL2WORDS_4b(width) - 1) / TXL2WORDS_4b(width))
+
+#define gDPLoadTLUT(pkt, count, dram) { \
+    gDPSetTextureImage(pkt, 0, 2, 1, dram); \
+    gDPNoParam(pkt, 0xE8); \
+    gDPSetTile(pkt, 0, 0, 0, 256, 7, 0, 0, 0, 0, 0, 0, 0); \
+    gDPNoParam(pkt, 0xE6); \
+    gDPLoadTLUTCmd(pkt, 7, count); \
+    gDPNoParam(pkt, 0xE7); \
+}
+
+#define gDPLoadTextureBlock_8b(pkt, timg, fmt, width, height, pal, cms, cmt, masks, maskt, shifts, shiftt) { \
+    gDPSetTextureImage(pkt, fmt, 2, 1, timg); \
+    gDPSetTile(pkt, fmt, 2, 0, 0, 7, 0, cmt, maskt, shiftt, cms, masks, shifts); \
+    gDPNoParam(pkt, 0xE6); \
+    gDPLoadBlock(pkt, 7, 0, 0, (((width) * (height) + 1) >> 1) - 1, CALC_DXT(width, 1)); \
+    gDPNoParam(pkt, 0xE7); \
+    gDPSetTile(pkt, fmt, 1, (((width) * 1) + 7) >> 3, 0, 0, pal, cmt, maskt, shiftt, cms, masks, shifts); \
+    gDPSetTileSize(pkt, 0, 0, 0, ((width) - 1) << 2, ((height) - 1) << 2); \
+}
+
+#define gDPLoadTextureBlock_4b(pkt, timg, fmt, width, height, pal, cms, cmt, masks, maskt, shifts, shiftt) { \
+    gDPSetTextureImage(pkt, fmt, 2, 1, timg); \
+    gDPSetTile(pkt, fmt, 2, 0, 0, 7, 0, cmt, maskt, shiftt, cms, masks, shifts); \
+    gDPNoParam(pkt, 0xE6); \
+    gDPLoadBlock(pkt, 7, 0, 0, (((width) * (height) + 3) >> 2) - 1, CALC_DXT_4b(width)); \
+    gDPNoParam(pkt, 0xE7); \
+    gDPSetTile(pkt, fmt, 0, ((((width) >> 1) + 7) >> 3), 0, 0, pal, cmt, maskt, shiftt, cms, masks, shifts); \
+    gDPSetTileSize(pkt, 0, 0, 0, ((width) - 1) << 2, ((height) - 1) << 2); \
+}
+
+void func_8000A3B8(Gfx **);
+void func_80035D50(f32 (*)[4], f32, f32, f32, f32, f32, f32, f32);
+void func_800DACD8_ovl1(Gfx **, u8 *, s32, s32, s32, s32, s32, s32, s32);
+void func_800DB2A4_ovl1(Gfx **, u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void func_800DB9E8_ovl1(Gfx **, u8 *, s32, s32, s32, s32, s32, s32, s32, s32);
+Img *func_800DF3BC_ovl1(s32, s32);
+void func_800E20C4_ovl1(f32 (*)[4]);
+s32 func_801108A8_ovl2(s32, u8 **, u8 **);
+void func_80116394_ovl2(Gfx **, Node *, s32);
+void func_80116ADC_ovl2(Gfx **, Node *);
+extern u8 D_12E2A8[];
+extern u8 D_12E360[];
+extern u8 D_12ECAC[];
+extern u8 D_131398[];
+extern s32 D_8012ED20[];
+extern u8 D_800F3DA0[];
+extern u8 D_F36C8[];
+extern u8 D_F3748[];
+extern u8 D_F3780[];
+extern u8 D_F37B0[];
+
+void func_80116F40_ovl2(Gfx **arg0, Node *arg1) {
+    Gfx *g = *arg0;
+    u8 *img;
+    u8 *pal;
+    Img *p;
+    s32 flags = 0;
+    s32 a;
+    s32 w;
+    s32 h;
+    s32 sw;
+    s32 sh;
+    s32 siz;
+
+    arg1->unk10 = g;
+    if (!(arg1->unkE8 & 0x30)) {
+        arg1->unk18 |= 0x80;
+        GW(g++, 0xDF000000, 0);
+        return;
+    }
+    if (arg1->unkDC->unkA & 0x80) {
+        func_80035D50(arg1->unk1C, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f);
+    } else {
+        func_800E20C4_ovl1(arg1->unk1C);
+    }
+    if (arg1->unkE8 & 0x10) {
+        arg1->unk18 = 0;
+        arg1->unk14->unk24 = arg1->unkE9 * -100 + 30000;
+    } else {
+        arg1->unk18 = 5;
+        arg1->unk14->unk24 = arg1->unkE9 * -100 - 30000;
+    }
+    GW(g++, 0xDE000000, D_F36C8);
+    GW(g++, 0xE2001E01, 0);
+    GW(g++, 0xE200001C, 0x5041C8);
+    GW(g++, 0xE3001201, 0x2000);
+    if (arg1->unkDC->unkA & 0x1F) {
+        func_80116394_ovl2(&g, arg1, 1);
+    }
+    a = (arg1->unkEA < 0x100) ? arg1->unkEA : 0xFF;
+    if (arg1->unkDC->unkA & 0x1000) {
+        p = func_800DF3BC_ovl1(D_8012ED20[arg1->unkDC->unk0], 0x8000);
+        if (p == NULL) {
+            a = 0;
+        } else {
+            img = p->unk4;
+        }
+    } else if (func_801108A8_ovl2(arg1->unkDC->unk0, &img, &pal) == 0) {
+        a = 0;
+    }
+    if (!(arg1->unkDC->unkA & 0x8000) && a != 0) {
+        if (arg1->unkDC->unkA & 0x1000) {
+            w = p->unkC * arg1->unkE4 / 256;
+            h = p->unkE * arg1->unkE4 / 256;
+            sw = p->unkC;
+            sh = p->unkE;
+        } else {
+            w = arg1->unkDC->unk6 * arg1->unkE4 / 256;
+            h = arg1->unkDC->unk8 * arg1->unkE4 / 256;
+            sw = arg1->unkDC->unk2;
+            sh = arg1->unkDC->unk4;
+        }
+        if (arg1->unkDC->unkA & 0x800) {
+            flags |= 0x800;
+        } else if (arg1->unkDC->unkA & 0x400) {
+            if (arg1->unkEE != 0) {
+                flags |= 0x400;
+            } else {
+                s32 t;
+
+                if (arg1->unkDC->unkA & 0x1000) {
+                    w = p->unkC * arg1->unkE4 / 256 * 480 / 320;
+                } else {
+                    w = arg1->unkDC->unk6 * arg1->unkE4 / 256 * 480 / 320;
+                }
+
+            }
+        } else if (w == arg1->unkDC->unk2 && h == arg1->unkDC->unk4) {
+            flags |= 0x800;
+        }
+        if (flags & 0x800) {
+            GW(g++, 0xDE000000, D_F37B0);
+        } else {
+            GW(g++, 0xDE000000, D_F3780);
+            GW(g++, 0xDE000000, D_F3748);
+        }
+        if (arg1->unkDC->unkA & 0x2000) {
+            GW(g++, 0xDE000000, D_131398);
+            GW(g++, 0xDE000000, D_12E2A8);
+            if (arg1->unkDC->unkA & 0x4000) {
+                GW(g++, 0xFB000000, 0xFF0000FF);
+                GW(g++, 0xFA000000, 0xFF000000 | (a & 0xFF));
+            } else {
+                GW(g++, 0xFB000000, 0xFFFFFFFF);
+                GW(g++, 0xFA000000, 0xFFFFFF00 | (a & 0xFF));
+            }
+            siz = 0;
+        } else {
+            GW(g++, 0xFB000000, 0);
+            GW(g++, 0xFA000000, a & 0xFF);
+            if (arg1->unkDC->unkA & 0x1000) {
+                func_8000A3B8(&g);
+                siz = 0;
+            } else if (arg1->unkE8 & 0x80) {
+                gDPLoadTLUT(g++, 15, D_12ECAC);
+                siz = 0;
+            } else if (arg1->unkDC->unkA & 0x4000) {
+                gDPLoadTLUT(g++, 255, pal - 0x80000000);
+                siz = 1;
+            } else {
+                gDPLoadTLUT(g++, 15, pal - 0x80000000);
+                siz = 0;
+            }
+        }
+        if (flags & 0x800) {
+            func_800DACD8_ovl1(&g, img, siz, arg1->unkE0 - w / 2, arg1->unkE2 - h / 2, sw, sh, sw, sh);
+        } else if (flags & 0x400) {
+            func_800DB2A4_ovl1(&g, img, siz, arg1->unkE0, arg1->unkE2, sw - 1, sh - 1, w, h, sw, arg1->unkEE);
+        } else {
+            func_800DB9E8_ovl1(&g, img, siz, arg1->unkE0 - w / 2, arg1->unkE2 - h / 2, sw - 1, sh - 1, w, h, sw);
+        }
+        if (arg1->unkDC->unkA & 0x2000) {
+            GW(g++, 0xDE000000, D_12E360);
+        }
+    }
+    if (arg1->unkDC->unkA & 0x1F) {
+        func_80116394_ovl2(&g, arg1, 0);
+    }
+    if (arg1->unkDC->unkA & 0x300) {
+        func_80116ADC_ovl2(&g, arg1);
+    }
+    GW(g++, 0xDE000000, D_800F3DA0);
+    GW(g++, 0xDF000000, 0);
+    *arg0 = g;
+}

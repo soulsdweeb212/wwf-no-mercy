@@ -1,0 +1,69 @@
+#include "common.h"
+
+typedef struct {
+    u32 w0;
+    u32 w1;
+} Gfx;
+
+typedef struct Img Img;
+
+#define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
+
+void func_8000A3B8(Gfx **);
+s32 func_8000A8E0(s32, s32);
+s32 func_8003D7C0(s32);
+s32 func_800DD740_ovl1(s32);
+Img *func_800DF3BC_ovl1(s32, s32);
+void func_80107AD0_ovl2(Gfx **, Img *, s32, s32, s32, s32);
+s32 func_80107C08_ovl2(s32, s32);
+s32 func_8010CAFC_ovl2(s32);
+s32 func_8010CB10_ovl2(s32);
+extern s32 D_800AA084;
+extern s32 D_80106260;
+extern u8 D_80125150[];
+extern u16 D_801254F0[];
+
+void func_80107D84_ovl2(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    Gfx *g = *arg0;
+    s32 a;
+    s32 b;
+    s32 r;
+    s32 k;
+
+    GW(g++, 0xFA000000, arg3 & 0xFF);
+    GW(g++, 0xDE000000, D_80125150);
+    func_8000A3B8(&g);
+    if (arg5 != 0) {
+        if (arg7 & 0x100) {
+            func_80107AD0_ovl2(&g, func_800DF3BC_ovl1(arg5, arg6 | 0x8000), arg1, arg2 + 0xC, 0xA0, 0xB);
+        } else {
+            func_80107AD0_ovl2(&g, func_800DF3BC_ovl1(arg5, arg6 | 0x8000), arg1, arg2 + 8, 0xA0, 0x10);
+            arg2 += 2;
+        }
+        func_80107AD0_ovl2(&g, func_800DF3BC_ovl1(arg4, arg6 | 0x8000), arg1, arg2 - 3, 0xA0, 0x10);
+    } else if (arg7 & 0x200) {
+        func_80107AD0_ovl2(&g, func_800DF3BC_ovl1(func_800DD740_ovl1(0xF0EF), arg6 | 0x8000), arg1, arg2 - 10, 0x8C, 0xA);
+        func_80107AD0_ovl2(&g, func_800DF3BC_ovl1(arg4, arg6 | 0x8000), arg1, arg2 + 10, 0xA0, 0x10);
+    } else {
+        func_80107AD0_ovl2(&g, func_800DF3BC_ovl1(arg4, arg6 | 0x8000), arg1, arg2 + 5, 0xA0, 0x10);
+    }
+    k = D_80106260 >> 8;
+    a = func_8010CAFC_ovl2(k);
+    b = func_8010CB10_ovl2(k);
+    if (!(arg7 & 0x200)) {
+        if (D_800AA084 >= 0) {
+            s32 m = func_80107C08_ovl2(a, b);
+
+            if (m >= 0) {
+                func_80107AD0_ovl2(&g, func_800DF3BC_ovl1(func_800DD740_ovl1(D_801254F0[m]), arg6 | 0x8000), arg1, arg2 - 0x10, 0xA0, 0xB);
+            }
+        } else {
+            r = func_8000A8E0(a, b);
+            if (func_8003D7C0(r) != 0) {
+                func_80107AD0_ovl2(&g, func_800DF3BC_ovl1(r, arg6 | 0x8000), arg1, arg2 - 0xE, 0xA0, 0xB);
+            }
+        }
+    }
+    GW(g++, 0xE7000000, 0);
+    *arg0 = g;
+}

@@ -3,7 +3,7 @@
 A matching decompilation of WWF No Mercy for the Nintendo 64: C source that the game's own compiler (KMC GCC 2.7.2)
 turns back into exactly the original machine code.
 
-2025 of 3468 functions are C so far (58.4% of them, 41.1% of the code by size); the rest are still assembly.
+2219 of 3466 functions are C so far (64.0% of them, 47.4% of the code by size); the rest are still assembly.
 `build.py` rebuilds the game from this tree and checks it against your original, byte for byte.
 
 The project was started with [decompdecomp](https://github.com/n-delic/decompdecomp), which split the game and
@@ -43,8 +43,8 @@ under another's addresses and cuts functions in pieces. The map below comes from
 | :-- | :-- | :-- | --: | --: |
 | main | 0x001060-0x057270 | 0x80000460 | 966 | 919 |
 | overlay 1 | 0x057310-0x081210 | 0x800D9960 | 404 | 404 |
-| overlay 2 | 0x081210-0x0AE390 | 0x80106760 | 214 | 7 |
-| overlay 3 | 0x0AE390-0x0FD250 | 0x80106760 | 657 | 7 |
+| overlay 2 | 0x081210-0x0AE390 | 0x80106760 | 213 | 201 |
+| overlay 3 | 0x0AE390-0x0FD250 | 0x80106760 | 656 | 7 |
 | overlay 5 | 0x0FD250-0x144BE0 | 0x80106760 | 327 | 4 |
 | overlay 4 | 0x144BE0-0x1BD150 | 0x800D9960 | 900 | 684 |
 

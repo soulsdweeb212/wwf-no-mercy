@@ -1,0 +1,36 @@
+#include "common.h"
+
+void func_800DD5A4_ovl1(s32, s32, s32, s32, s32);
+void func_80108970_ovl2(s32, s32, s32);
+s32 func_801089B4_ovl2(s32);
+extern s32 D_800A957C;
+extern s32 D_80104CD8[];
+extern s32 D_801056E0;
+extern s32 D_801064B0;
+extern s32 D_801064B4;
+extern s32 D_801064B8;
+extern s32 D_801064BC;
+extern s32 D_80106688[];
+
+void func_8010B130_ovl2(s32 arg0, s32 arg1) {
+    s32 c = 0x8030;
+
+    if (arg1 != 0) {
+        c |= 0x8430;
+    }
+    D_801056E0 = D_801064B0 = D_801064B4 = D_801064B8 = D_801064BC = -8;
+    func_800DD5A4_ovl1(0xF5E2, 0xF0, 0x14, 0x8030, 0x802);
+    func_80108970_ovl2(0, 0, arg0);
+    D_80104CD8[0] = 0x31CA;
+    if (D_800A957C & 2) {
+        func_80108970_ovl2(1, 1, arg0);
+        D_80106688[0] = 0x1A;
+        D_80106688[1] = 0x1B;
+        D_80104CD8[1] = 0x31CB;
+        func_800DD5A4_ovl1(func_801089B4_ovl2(0), 0xF0, 0xAA, c, 0x802);
+        func_800DD5A4_ovl1(func_801089B4_ovl2(1), 0xF0, 0xC2, c, 0x802);
+    } else {
+        func_800DD5A4_ovl1(func_801089B4_ovl2(0), 0xF0, 0xB6, c, 0x802);
+        D_80106688[0] = 0x19;
+    }
+}

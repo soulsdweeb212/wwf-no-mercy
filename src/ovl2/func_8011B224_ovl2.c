@@ -1,0 +1,87 @@
+#include "common.h"
+
+typedef struct {
+    u32 w0;
+    u32 w1;
+} Gfx;
+
+typedef struct {
+    u8 pad0[0x24];
+    f32 unk24;
+} Light;
+
+typedef struct Slot {
+    s32 unk0;
+    s32 unk4;
+    struct Slot *unk8;
+    u8 *unkC;
+    u8 *unk10;
+    Light *unk14;
+    u8 unk18;
+    u8 pad19[0xC7];
+    Gfx unkE0[8];
+    Gfx unk120[8];
+    s16 unk160;
+    s16 unk162;
+    s16 unk164;
+    s16 unk166;
+    s16 unk168;
+    s16 unk16A;
+    s16 unk16C;
+    s16 unk16E;
+    s16 unk170;
+    s16 unk172;
+    f32 unk174;
+} Slot;
+
+#define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
+
+void func_800015B4(Slot *, s32, f32, f32, f32);
+void func_8000161C(Slot *);
+void func_80001684(Slot *, s32);
+void bcopy(void *, void *, s32);
+extern u8 D_800F3DA0[];
+extern Slot D_80105B80;
+extern u8 D_80131230[];
+extern u8 D_1312F0[];
+extern Slot D_8014B730[32];
+extern u8 D_801525C0[4][0x40];
+
+void func_8011B224_ovl2(s32 arg0) {
+    f32 m[4][4];
+    Slot *p;
+    s32 i;
+
+    for (i = 0, p = D_8014B730; i < 32; i++, p++) {
+        func_800015B4(p, 6, 0.0f, 0.0f, 0.0f);
+        p->unkC = D_80131230;
+        p->unk10 = D_800F3DA0;
+        func_80001684(p, 1);
+        func_8000161C(p);
+        p->unk18 |= 0x80;
+        p->unk0 = arg0;
+        if (i < 31) {
+            p->unk8 = p + 1;
+        } else {
+            p->unk8 = &D_80105B80;
+        }
+        p->unk14->unk24 = -256.0f;
+        GW(&p->unkE0[0], 0xE7000000, 0);
+        GW(&p->unkE0[1], 0xFA000000, 0);
+        GW(&p->unkE0[2], 0x01004008, D_801525C0[i & 2]);
+        GW(&p->unkE0[3], 0xDE000000, D_1312F0);
+        GW(&p->unkE0[4], 0xDF000000, 0);
+        GW(&p->unk120[0], 0xE7000000, 0);
+        GW(&p->unk120[1], 0xFA000000, 0);
+        GW(&p->unk120[2], 0x01004008, D_801525C0[(i & 2) + 1]);
+        GW(&p->unk120[3], 0xDE000000, D_1312F0);
+        GW(&p->unk120[4], 0xDF000000, 0);
+        p->unk160 = -1;
+        p->unk170 = 0;
+        p->unk162 = 0;
+        p->unk166 = 0;
+    }
+    for (i = 0; i < 4; i++) {
+        bcopy(D_80131230, D_801525C0[i], 0x40);
+    }
+}

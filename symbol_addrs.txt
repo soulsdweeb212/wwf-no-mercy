@@ -3467,5 +3467,5 @@ func_80144098 = 0x80144098; // type:func rom:0x1AF318 segment:ovl4
 func_80144260 = 0x80144260; // type:func rom:0x1AF4E0 segment:ovl4
 func_801442F8 = 0x801442F8; // type:func rom:0x1AF578 segment:ovl4
 func_801445F8 = 0x801445F8; // type:func rom:0x1AF878 segment:ovl4
-D_8010C494_ovl2 = 0x8010C494; // rom:0x86F44 segment:ovl2
-D_8010C494_ovl3 = 0x8010C494; // rom:0xB40C4 segment:ovl3
+D_8010C494_ovl2 = 0x8010C494; // type:label rom:0x86F44 segment:ovl2
+D_8010C494_ovl3 = 0x8010C494; // type:label rom:0xB40C4 segment:ovl3

@@ -1,0 +1,127 @@
+#include "common.h"
+
+typedef struct {
+    u8 pad0[0x24];
+    f32 unk24;
+} Light;
+
+typedef struct {
+    u32 unk0;
+    u8 *unk4;
+    u16 unk8;
+    u16 unkA;
+    u32 unkC;
+} Model;
+
+typedef struct {
+    u8 unk0;
+    u8 unk1;
+    u8 unk2;
+    u8 unk3;
+} Info;
+
+typedef struct {
+    u16 x;
+    u16 y;
+    u16 z;
+    s16 end;
+} Pos;
+
+typedef struct Node {
+    s32 unk0;
+    s32 unk4;
+    struct Node *unk8;
+    u8 *unkC;
+    u8 *unk10;
+    Light *unk14;
+    u8 unk18;
+    u8 unk19;
+    u8 unk1A;
+    s8 unk1B;
+    f32 unk1C[4][4];
+    u8 pad5C[0x80];
+} Node;
+
+typedef struct {
+    Info *unk0;
+    Model *unk4;
+    Node unk8;
+    s16 unkE4;
+    s16 unkE6;
+    s16 unkE8;
+    s16 unkEA;
+    s16 unkEC;
+    s8 unkEE;
+    s8 unkEF;
+    u8 padF0[4];
+} Spr;
+
+typedef struct {
+    Pos *unk0;
+    Info **unk4;
+} Unk80132CC0;
+
+void func_80001684(Node *, s32);
+s32 func_80036110(void);
+void func_80035D50(f32 (*)[4], f32, f32, f32, f32, f32, f32, f32);
+extern u8 D_800F3DA0[];
+extern Model D_801318A0[];
+extern s16 D_801525B4;
+extern s16 D_801525BA;
+
+s32 func_8011D05C_ovl2(Unk80132CC0 *arg0, Spr *arg1, s32 arg2, s32 arg3) {
+    s32 n = 0;
+    Pos *q = arg0->unk0;
+    Info *t = arg0->unk4[arg2];
+    Node *node;
+
+    while (q->end == 0) {
+        arg1->unk0 = t;
+        arg1->unk4 = &D_801318A0[t->unk0];
+        if (t->unk2 & 0x20) {
+            arg1->unkEC = -1;
+        } else {
+            arg1->unkEC = 0;
+        }
+        arg1->unkEF = func_80036110() % 8;
+        arg1->unk8.unk1A = 0;
+        node = &arg1->unk8;
+        if (t->unk0 != 0) {
+            arg1->unk8.unkC = arg1->unk4->unk4;
+            arg1->unk8.unk1B = arg1->unk4->unk8;
+            arg1->unk8.unk10 = D_800F3DA0;
+            if (t->unk2 & 0x20) {
+                arg1->unk8.unk14->unk24 = 0.0f;
+            } else {
+                arg1->unk8.unk14->unk24 = -32768.0f;
+            }
+            if (t->unk2 == 7 && D_801525BA < t->unk1) {
+                D_801525BA = t->unk1;
+            }
+            arg1->unkE4 = q->x;
+            if (arg3 != 0) {
+                arg1->unkE6 = 0;
+            } else {
+                arg1->unkE6 = q->y;
+            }
+            arg1->unkE8 = q->z + arg3;
+            func_80035D50(node->unk1C, 0.0f, 0.0f, 0.0f, 1.0f, arg1->unkE4, arg1->unkE6, arg1->unkE8);
+            node->unk18 &= 0x7F;
+        } else {
+            arg1->unk8.unk10 = D_800F3DA0;
+            arg1->unk8.unk18 = 0x80;
+        }
+        func_80001684(node, node->unk1B);
+        node->unk8 = &arg1[1].unk8;
+        t++;
+        q++;
+        n++;
+        arg1++;
+        D_801525B4++;
+        if (D_801525B4 >= 0x20) {
+            node->unk8 = NULL;
+            break;
+        }
+    }
+    return n;
+}
