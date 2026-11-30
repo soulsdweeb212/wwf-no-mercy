@@ -1,0 +1,33 @@
+#include "common.h"
+
+s32 func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
+s32 func_80145754_ovl5();
+
+typedef struct {
+    s8 x;
+    s8 y;
+    s8 z;
+} Vec3b;
+
+typedef struct {
+    char pad0[0x2E8];
+    Vec3b unk2E8;
+} Man;
+
+typedef struct {
+    char pad0[0x4BC];
+    Man *unk4BC;
+    s32 unk4C0;
+    s32 unk4C4;
+} Scene;
+
+extern Vec3b D_80150408;
+extern s32 D_801056DC;
+
+void func_80115164_ovl5(Scene *arg0) {
+    func_801409D4_ovl5(1, 0xC, 0, 0x80, 0, 1);
+    func_80145754_ovl5();
+    arg0->unk4C4 = 0x80;
+    arg0->unk4BC->unk2E8 = D_80150408;
+    D_801056DC = 0;
+}

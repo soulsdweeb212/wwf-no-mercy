@@ -1,0 +1,32 @@
+#include "common.h"
+
+typedef struct {
+    u8 pad0[0x2F2];
+    s16 unk2F2;
+    u8 pad2F4[2];
+    s16 unk2F6;
+    u8 pad2F8[0x20];
+} Man;
+typedef struct {
+    u8 pad0[0x4BC];
+    Man *unk4BC;
+} Scene;
+s16 func_80011A54(s16);
+extern s16 D_8015075C[];
+extern u8 D_80150768;
+
+u8 func_8012C6BC_ovl5(Scene *arg0, s32 arg1) {
+    s32 skip;
+    s32 frame;
+
+    if (D_8015075C[0] == 0x1C) {
+        return 0;
+    }
+    skip = D_80150768 != 0;
+    D_80150768 = 0;
+    if (D_8015075C[arg1] == 1 && arg0->unk4BC[arg1].unk2F6 >= 10) {
+        return 1;
+    }
+    frame = arg0->unk4BC[arg1].unk2F6;
+    return frame >= func_80011A54(arg0->unk4BC[arg1].unk2F2) - skip;
+}

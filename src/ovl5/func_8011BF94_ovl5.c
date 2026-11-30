@@ -1,0 +1,155 @@
+#include "common.h"
+
+typedef struct {
+    char pad0[0x4DC];
+    s32 unk4DC;
+    s16 unk4E0[1];
+} Scene;
+
+typedef struct {
+    s32 count;
+    s32 rows;
+    s32 x;
+    s32 y;
+    s32 width;
+    s32 height;
+    s32 cur;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
+    void *arg;
+    s32 (*draw)(s32, s32, Scene *);
+} List;   /* 0x34, copied to D_8016D8A0 by func_80145060_ovl5 */
+
+extern s16 D_80147950[];
+extern s32 D_8015031C;
+extern u8 *D_8015044C;
+extern u8 *D_80150450;
+extern u8 *D_80150454;
+extern s32 D_8016DA2C;
+u8 *func_801084CC_ovl5(s32);
+u8 *func_8011BBD0_ovl5(s32, s32, s32, u8, u8 *, s32, s16 *);
+s32 func_8011C328_ovl5(s32, s32, Scene *);
+s32 func_800D9DE8_ovl1(s32, s16, s16 *);
+void func_80145060_ovl5(List *);
+
+void func_8011BF94_ovl5(s32 arg0, s32 arg1, s32 arg2, u8 arg3, Scene *arg4) {
+    List list;
+    u8 name[0x20];
+    u8 item[0x20];
+    u8 *p;
+    s32 i;
+    s32 j;
+    s32 n;
+    s32 f1;
+    s32 cur;
+    s32 f2;
+    s32 hidden;
+    s32 before;
+    s32 count;
+    u8 id;
+    u8 found;
+
+    p = func_801084CC_ovl5(D_80147950[arg0]) + 10;
+    for (i = 0; i < arg1; i++) {
+        while (*p++ != 0) {
+        }
+        n = *p;
+        p += 3;
+        for (j = 0; j < n; j++) {
+            p++;
+            while (*p != 0) {
+                p++;
+            }
+            p += 3;
+        }
+    }
+    bcopy(p, name, func_8003D7C0(p) + 1);
+    while (*p != 0) {
+        p++;
+    }
+    p++;
+    n = *p++;
+    f1 = *p++;
+    f2 = *p++;
+    cur = -1;
+    if (arg2 < 0) {
+        cur = 0;
+    } else {
+        for (i = 0; i < n; i++) {
+            id = *p++;
+            while (*p++ != 0) {
+            }
+            cur += (*p & arg3) != 0;
+            p += 2;
+            if (id == arg2) {
+                break;
+            }
+        }
+    }
+    if (cur != -1) {
+        arg4->unk4DC = func_800D9DE8_ovl1(4, D_8015031C - 4, arg4->unk4E0);
+        count = f2;
+        if (arg3 == 1) {
+            count = f1;
+        }
+        hidden = 0;
+        before = 0;
+        for (i = 0; i < count; i++) {
+            func_8011BBD0_ovl5(arg0, arg1, i, arg3, item, 0, NULL);
+            found = 0;
+            for (j = 0; j < arg4->unk4DC; j++) {
+                if (item[0] == arg4->unk4E0[j]) {
+                    found = 1;
+                    break;
+                }
+            }
+            for (j = 0; j < 0x16 && !found; j++) {
+                if (D_8015044C[j] == 0) {
+                    break;
+                }
+                if (D_8015044C[j] == item[1]) {
+                    found = 1;
+                }
+            }
+            for (j = 0; j < 0x16 && !found; j++) {
+                if (D_80150450[j] == 0) {
+                    break;
+                }
+                if (D_80150450[j] == item[1]) {
+                    found = 1;
+                }
+            }
+            for (j = 0; j < 0x16 && !found; j++) {
+                if (D_80150454[j] == 0) {
+                    break;
+                }
+                if (D_80150454[j] == item[1]) {
+                    found = 1;
+                }
+            }
+            if (found) {
+                hidden++;
+                before += i < cur;
+            }
+        }
+        count -= hidden;
+        cur -= before;
+        list.count = count;
+        list.rows = 5;
+        list.x = 0x96;
+        list.y = 0x69;
+        list.width = 0x50;
+        list.height = 0x10;
+        list.unk1C = 0xCC;
+        list.unk24 = 8;
+        list.unk20 = 0;
+        list.unk28 = 0;
+        list.cur = cur;
+        list.draw = func_8011C328_ovl5;
+        list.arg = arg4;
+        func_80145060_ovl5(&list);
+        D_8016DA2C = 5;
+    }
+}

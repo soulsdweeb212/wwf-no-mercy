@@ -1,0 +1,136 @@
+#include "common.h"
+
+typedef struct {
+    s8 id;
+    u8 unk1;
+    s16 count;
+    s16 ids[9];
+} Team; /* 0x16 bytes */
+
+typedef struct { s32 unk0; s32 unk4; } Page;
+
+typedef struct {
+    s8 pad0[0xE];
+    u16 trig;
+    s8 pad10[8];
+    Page *page;
+    s8 pad1C[0xE0];
+    s32 unkFC;
+    s8 pad100[0x158];
+    s32 unk258;
+    s32 unk25C;
+    s32 unk260;
+} Scene;
+
+void func_800E30B8_ovl1(void);
+void func_80108548_ovl5(s16, u32);
+void func_8011E900_ovl5(s32, s32);
+s32 func_801214C8_ovl5(Team *, u8, u8);
+void func_80121A6C_ovl5(Scene *, s32, s32);
+void func_80121B5C_ovl5(s32, s32 *, s32 *, s32, Team *);
+void func_80121BD0_ovl5(u8);
+void func_801221C4_ovl5(s32, Team *, u8, s32);
+void func_80122660_ovl5(s32, s32, s32, Team *, u8, s32);
+void func_80122C40_ovl5(s32, s32, s32, Team *, s32, u8);
+void func_80123074_ovl5(s32, u8, u8, s32);
+extern s32 D_801504FC;
+extern s32 D_80150500;
+extern s32 D_80150504;
+extern Team D_80150508[];
+extern u8 D_80150610;
+extern s32 D_80150614;
+extern s32 D_80150618;
+extern s32 D_8015061C;
+extern s32 D_80150620;
+extern s32 D_80150640;
+extern s32 *D_80150644;
+extern s32 D_80150648;
+extern s32 D_8016DA2C;
+
+s32 func_80120550_ovl5(Scene *arg0) {
+    s32 i;
+
+    if (D_80150620 == 2) {
+        D_80150644 = &arg0->unkFC;
+        D_80150648 = 0;
+        D_80150640 = 3;
+        return 0;
+    }
+    if (arg0->trig & 0x8000) {
+        func_80108548_ovl5(0x402, 0x80);
+        switch (D_80150620) {
+        case 0:
+            func_80121BD0_ovl5(0);
+            func_80123074_ovl5(arg0->page->unk0, D_80150610, 0, -1);
+            D_8016DA2C = 0xF;
+            for (i = 0; i < 9; i++) {
+                func_80122660_ovl5(i, 0, D_80150500, D_80150508, D_80150610, 4);
+            }
+            func_801221C4_ovl5(D_80150500, D_80150508, D_80150610, 4);
+            D_80150610 ^= 1;
+            func_8011E900_ovl5(arg0->unk258, arg0->unk25C);
+            D_80150504 = func_801214C8_ovl5(D_80150508, 1, 0);
+            func_80121B5C_ovl5(arg0->unk258, &D_80150500, &arg0->page->unk0, D_80150504, D_80150508);
+            D_801504FC = (D_80150508 + D_80150500)->count;
+            if (arg0->page->unk0 >= D_801504FC) {
+                arg0->page->unk0 = D_801504FC - 1;
+            }
+            for (i = 0; i < 9; i++) {
+                func_80122660_ovl5(i, 0, D_80150500, D_80150508, D_80150610, 2);
+            }
+            func_801221C4_ovl5(D_80150500, D_80150508, D_80150610, 2);
+            D_80150614 = (D_80150508 + D_80150500)->id;
+            D_80150618 = arg0->unk258;
+            D_8015061C = arg0->unk25C;
+            D_80150620 = 1;
+            func_80122C40_ovl5(arg0->page->unk0, arg0->unk25C, D_80150500, D_80150508, 1, 1);
+            break;
+        case 1:
+            func_80121BD0_ovl5(1);
+            func_80123074_ovl5(arg0->page->unk0, D_80150610, 0, -1);
+            D_8016DA2C = 0xF;
+            D_80150620 = 2;
+            D_8016DA2C = 0xF;
+            break;
+        }
+        return 1;
+    }
+    if (arg0->trig & 0x4000) {
+        func_80108548_ovl5(0x403, 0x80);
+        switch (D_80150620) {
+        case 0:
+            func_800E30B8_ovl1();
+            D_80150644 = 0;
+            D_80150640 = 3;
+            D_80150648 = arg0->page->unk4;
+            break;
+        case 1:
+            for (i = 0; i < 9; i++) {
+                func_80122660_ovl5(i, 0, D_80150500, D_80150508, D_80150610, 4);
+            }
+            func_801221C4_ovl5(D_80150500, D_80150508, D_80150610, 4);
+            D_80150610 ^= 1;
+            func_8011E900_ovl5(-1, -1);
+            D_80150504 = func_801214C8_ovl5(D_80150508, 0, 0);
+            arg0->unk258 = D_80150618;
+            arg0->unk25C = 0;
+            func_80121A6C_ovl5(arg0, arg0->unk258, 0);
+            func_80121B5C_ovl5(arg0->unk258, &D_80150500, &arg0->page->unk0, D_80150504, D_80150508);
+            D_801504FC = (D_80150508 + D_80150500)->count;
+            if (arg0->page->unk0 >= D_801504FC) {
+                arg0->page->unk0 = D_801504FC - 1;
+            }
+            D_8016DA2C = 10;
+            arg0->unk260 = 10;
+            for (i = 0; i < 9; i++) {
+                func_80122660_ovl5(i, 0, D_80150500, D_80150508, D_80150610, 2);
+            }
+            func_801221C4_ovl5(D_80150500, D_80150508, D_80150610, 2);
+            D_80150620 = 0;
+            func_80122C40_ovl5(-1, 0, 0, NULL, 2, 0);
+            break;
+        }
+        return 0;
+    }
+    return 1;
+}

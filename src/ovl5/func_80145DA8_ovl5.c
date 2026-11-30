@@ -1,0 +1,96 @@
+#include "common.h"
+
+typedef struct {
+    s32 n;
+    f32 x, y, unkC, unk10;
+} Arg;
+
+typedef struct {
+    /* 0x00 */ s32 count;
+    /* 0x04 */ s32 rows;
+    /* 0x08 */ s32 x;
+    /* 0x0C */ s32 y;
+    /* 0x10 */ s32 width;
+    /* 0x14 */ s32 rowHeight;
+    /* 0x18 */ s32 first;
+    /* 0x1C */ s32 barX;
+    /* 0x20 */ s32 barY;
+    /* 0x24 */ s32 barWidth;
+    /* 0x28 */ s32 barHeight;
+    /* 0x2C */ void *arg;
+    /* 0x30 */ s32 (*draw)(s32, s32, void *);
+} List;
+
+extern List D_8016D8A0;
+extern s32 D_8016D8D4;
+extern s32 D_8016D8D8;
+extern s32 D_8016D8DC;
+extern s32 D_8016D8E0;
+extern s32 D_8016D8E4;
+extern u8 D_8016D8E9[];
+
+s32 func_801409D4_ovl5();
+
+/* One entry up: scrolls the row objects down when the cursor gets to the first row. */
+void func_80145DA8_ovl5(void) {
+    Arg arg;
+    s32 row, n, last, i;
+    u8 k;
+
+    if (D_8016D8D4 > 0) {
+        row = D_8016D8D4 - D_8016D8D8;
+        n = D_8016D8A0.rows - D_8016D8E0;
+        if (row < n + 1) {
+            row += D_8016D8E0;
+        } else {
+            row -= n + 1;
+        }
+        func_801409D4_ovl5(2, row, 0x23, 0, D_8016D8E9[row], 1);
+        D_8016D8E4 = 4;
+        D_8016D8D4--;
+        k = 0;
+        while (D_8016D8D4 < D_8016D8D8 + 1) {
+            if (D_8016D8D8 <= 0) {
+                break;
+            }
+            D_8016D8D8--;
+            D_8016D8DC--;
+            k++;
+            D_8016D8E0--;
+            if (D_8016D8E0 < 0) {
+                D_8016D8E0 = D_8016D8A0.rows;
+            }
+            last = D_8016D8E0 - 1;
+            if (last < 0) {
+                last = D_8016D8A0.rows;
+            }
+            D_8016D8E9[D_8016D8E0] = D_8016D8A0.draw(D_8016D8E0, D_8016D8D8, D_8016D8A0.arg);
+            func_801409D4_ovl5(2, last, 0xF, 2, 0, 1);
+            arg.x = D_8016D8A0.x;
+            arg.y = D_8016D8A0.y - (f32)D_8016D8A0.rowHeight * k;
+            func_801409D4_ovl5(2, D_8016D8E0, 4, (s32)arg.x, (s32)arg.y, 1);
+            func_801409D4_ovl5(2, D_8016D8E0, 0x10, 2, 0, 1);
+            arg.n = 4;
+            arg.x = 0.0f;
+            arg.y = (f32)D_8016D8A0.rowHeight * k;
+            for (i = D_8016D8E0; i <= D_8016D8A0.rows; i++) {
+                func_801409D4_ovl5(2, i, 0x23, 0, D_8016D8E9[i], 1);
+                func_801409D4_ovl5(2, i, 0xC, &arg, 0, 1);
+            }
+            if (last < D_8016D8E0) {
+                for (i = 0; i <= last; i++) {
+                    func_801409D4_ovl5(2, i, 0x23, 0, D_8016D8E9[i], 1);
+                    func_801409D4_ovl5(2, i, 0xC, &arg, 0, 1);
+                }
+            }
+        }
+        row = D_8016D8D4 - D_8016D8D8;
+        n = D_8016D8A0.rows - D_8016D8E0;
+        if (row < n + 1) {
+            row += D_8016D8E0;
+        } else {
+            row -= n + 1;
+        }
+        func_801409D4_ovl5(2, row, 0x23, 1, D_8016D8E9[row], 1);
+    }
+}
