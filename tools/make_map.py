@@ -187,7 +187,10 @@ def write_build(config: dict) -> None:
                               | {"end": end, "vram": vram + tail["start"] - start, "overlay": overlay})
 
     defined = set(names)
+    replaced = {f["asm"] for f in functions if "c" in f}  # (their assembly is not linked, so the labels in it are gone)
     for path in (ROOT / "asm").glob("**/*.s"):
+        if path.relative_to(ROOT).as_posix() in replaced:
+            continue
         defined.update(next(x for x in m.groups() if x)
                        for m in DEFINES.finditer(path.read_text(encoding="utf-8", errors="replace")))
     absolute: dict[str, int] = {}

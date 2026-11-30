@@ -14289,17 +14289,19 @@
       "name": "ovl3/func_80108550_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_80108550_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_80108550_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_80108550_ovl3.o"
     },
     {
       "name": "ovl3/func_80108574_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_80108574_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_80108574_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_80108574_ovl3.o"
     },
     {
       "name": "ovl3/func_80108630_ovl3",
@@ -14313,9 +14315,10 @@
       "name": "ovl3/func_80108664_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_80108664_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_80108664_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_80108664_ovl3.o"
     },
     {
       "name": "ovl3/func_8010869C_ovl3",
@@ -14353,17 +14356,19 @@
       "name": "ovl3/func_80108B10_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_80108B10_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_80108B10_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_80108B10_ovl3.o"
     },
     {
       "name": "ovl3/func_80108BB0_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_80108BB0_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_80108BB0_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_80108BB0_ovl3.o"
     },
     {
       "name": "ovl3/func_80108BF8_ovl3",
@@ -14385,41 +14390,46 @@
       "name": "ovl3/func_801091F0_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_801091F0_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_801091F0_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_801091F0_ovl3.o"
     },
     {
       "name": "ovl3/func_801091FC_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_801091FC_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_801091FC_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_801091FC_ovl3.o"
     },
     {
       "name": "ovl3/func_80109238_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_80109238_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_80109238_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_80109238_ovl3.o"
     },
     {
       "name": "ovl3/func_80109264_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_80109264_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_80109264_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_80109264_ovl3.o"
     },
     {
       "name": "ovl3/func_801092CC_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_801092CC_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_801092CC_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_801092CC_ovl3.o"
     },
     {
       "name": "ovl3/func_80109324_ovl3",
@@ -14505,9 +14515,10 @@
       "name": "ovl3/func_8010A05C_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8010A05C_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8010A05C_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8010A05C_ovl3.o"
     },
     {
       "name": "ovl3/func_8010A070_ovl3",
@@ -14562,9 +14573,10 @@
       "name": "ovl3/func_8010A894_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8010A894_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8010A894_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8010A894_ovl3.o"
     },
     {
       "name": "ovl3/func_8010A89C_ovl3",
@@ -14578,9 +14590,10 @@
       "name": "ovl3/func_8010A908_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8010A908_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8010A908_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8010A908_ovl3.o"
     },
     {
       "name": "ovl3/func_8010A960_ovl3",
@@ -14602,137 +14615,154 @@
       "name": "ovl3/func_8010ABA0_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8010ABA0_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8010ABA0_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8010ABA0_ovl3.o"
     },
     {
       "name": "ovl3/func_8010ABD8_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8010ABD8_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8010ABD8_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8010ABD8_ovl3.o"
     },
     {
       "name": "ovl3/func_8010AC00_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8010AC00_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8010AC00_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8010AC00_ovl3.o"
     },
     {
       "name": "ovl3/func_8010AC34_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8010AC34_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8010AC34_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8010AC34_ovl3.o"
     },
     {
       "name": "ovl3/func_8010AC5C_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8010AC5C_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8010AC5C_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8010AC5C_ovl3.o"
     },
     {
       "name": "ovl3/func_8010AC98_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8010AC98_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8010AC98_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8010AC98_ovl3.o"
     },
     {
       "name": "ovl3/func_8010ACD4_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8010ACD4_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8010ACD4_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8010ACD4_ovl3.o"
     },
     {
       "name": "ovl3/func_8010AD10_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8010AD10_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8010AD10_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8010AD10_ovl3.o"
     },
     {
       "name": "ovl3/func_8010AD2C_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8010AD2C_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8010AD2C_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8010AD2C_ovl3.o"
     },
     {
       "name": "ovl3/func_8010AD64_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8010AD64_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8010AD64_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8010AD64_ovl3.o"
     },
     {
       "name": "ovl3/func_8010ADC4_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8010ADC4_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8010ADC4_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8010ADC4_ovl3.o"
     },
     {
       "name": "ovl3/func_8010ADF4_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8010ADF4_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8010ADF4_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8010ADF4_ovl3.o"
     },
     {
       "name": "ovl3/func_8010AE24_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8010AE24_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8010AE24_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8010AE24_ovl3.o"
     },
     {
       "name": "ovl3/func_8010AE38_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8010AE38_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8010AE38_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8010AE38_ovl3.o"
     },
     {
       "name": "ovl3/func_8010AE4C_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8010AE4C_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8010AE4C_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8010AE4C_ovl3.o"
     },
     {
       "name": "ovl3/func_8010AE88_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8010AE88_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8010AE88_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8010AE88_ovl3.o"
     },
     {
       "name": "ovl3/func_8010AEC4_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8010AEC4_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8010AEC4_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8010AEC4_ovl3.o"
     },
     {
       "name": "ovl3/func_8010AED8_ovl3",
@@ -14762,9 +14792,10 @@
       "name": "ovl3/func_8010B1C8_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8010B1C8_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8010B1C8_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8010B1C8_ovl3.o"
     },
     {
       "name": "ovl3/func_8010B254_ovl3",
@@ -14778,17 +14809,19 @@
       "name": "ovl3/func_8010B428_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8010B428_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8010B428_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8010B428_ovl3.o"
     },
     {
       "name": "ovl3/func_8010B468_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8010B468_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8010B468_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8010B468_ovl3.o"
     },
     {
       "name": "ovl3/func_8010B4A0_ovl3",
@@ -14802,9 +14835,10 @@
       "name": "ovl3/func_8010B5A8_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8010B5A8_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8010B5A8_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8010B5A8_ovl3.o"
     },
     {
       "name": "ovl3/func_8010B5D4_ovl3",
@@ -14819,9 +14853,10 @@
       "name": "ovl3/func_8010B63C_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8010B63C_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8010B63C_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8010B63C_ovl3.o"
     },
     {
       "name": "ovl3/func_8010B66C_ovl3",
@@ -14835,9 +14870,10 @@
       "name": "ovl3/func_8010BDF0_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8010BDF0_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8010BDF0_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8010BDF0_ovl3.o"
     },
     {
       "name": "ovl3/func_8010BE34_ovl3",
@@ -14851,9 +14887,10 @@
       "name": "ovl3/func_8010BF14_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8010BF14_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8010BF14_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8010BF14_ovl3.o"
     },
     {
       "name": "ovl3/func_8010BF54_ovl3",
@@ -14867,9 +14904,10 @@
       "name": "ovl3/func_8010C650_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8010C650_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8010C650_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8010C650_ovl3.o"
     },
     {
       "name": "ovl3/func_8010C71C_ovl3",
@@ -14883,17 +14921,19 @@
       "name": "ovl3/func_8010C85C_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8010C85C_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8010C85C_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8010C85C_ovl3.o"
     },
     {
       "name": "ovl3/func_8010C8D4_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8010C8D4_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8010C8D4_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8010C8D4_ovl3.o"
     },
     {
       "name": "ovl3/func_8010C928_ovl3",
@@ -14923,9 +14963,10 @@
       "name": "ovl3/func_8010D3B0_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8010D3B0_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8010D3B0_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8010D3B0_ovl3.o"
     },
     {
       "name": "ovl3/func_8010D44C_ovl3",
@@ -14955,17 +14996,19 @@
       "name": "ovl3/func_8010F0A8_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8010F0A8_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8010F0A8_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8010F0A8_ovl3.o"
     },
     {
       "name": "ovl3/func_8010F170_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8010F170_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8010F170_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8010F170_ovl3.o"
     },
     {
       "name": "ovl3/func_8010F194_ovl3",
@@ -14995,9 +15038,10 @@
       "name": "ovl3/func_8010F558_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8010F558_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8010F558_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8010F558_ovl3.o"
     },
     {
       "name": "ovl3/func_8010F5A0_ovl3",
@@ -15011,9 +15055,10 @@
       "name": "ovl3/func_8010F688_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8010F688_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8010F688_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8010F688_ovl3.o"
     },
     {
       "name": "ovl3/func_8010F6CC_ovl3",
@@ -15059,9 +15104,10 @@
       "name": "ovl3/func_801100B4_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_801100B4_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_801100B4_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_801100B4_ovl3.o"
     },
     {
       "name": "ovl3/func_80110254_ovl3",
@@ -15147,9 +15193,10 @@
       "name": "ovl3/func_8011290C_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8011290C_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8011290C_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8011290C_ovl3.o"
     },
     {
       "name": "ovl3/func_80112920_ovl3",
@@ -15236,9 +15283,10 @@
       "name": "ovl3/func_80112DD8_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_80112DD8_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_80112DD8_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_80112DD8_ovl3.o"
     },
     {
       "name": "ovl3/func_80112EB4_ovl3",
@@ -15268,9 +15316,10 @@
       "name": "ovl3/func_80112FF4_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_80112FF4_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_80112FF4_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_80112FF4_ovl3.o"
     },
     {
       "name": "ovl3/func_80113064_ovl3",
@@ -15284,9 +15333,10 @@
       "name": "ovl3/func_801130B8_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_801130B8_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_801130B8_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_801130B8_ovl3.o"
     },
     {
       "name": "ovl3/func_80113124_ovl3",
@@ -15300,9 +15350,10 @@
       "name": "ovl3/func_801131CC_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_801131CC_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_801131CC_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_801131CC_ovl3.o"
     },
     {
       "name": "ovl3/func_80113238_ovl3",
@@ -15332,9 +15383,10 @@
       "name": "ovl3/func_801133F4_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_801133F4_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_801133F4_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_801133F4_ovl3.o"
     },
     {
       "name": "ovl3/func_8011345C_ovl3",
@@ -15364,33 +15416,37 @@
       "name": "ovl3/func_80113568_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_80113568_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_80113568_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_80113568_ovl3.o"
     },
     {
       "name": "ovl3/func_80113574_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_80113574_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_80113574_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_80113574_ovl3.o"
     },
     {
       "name": "ovl3/func_8011357C_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8011357C_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8011357C_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8011357C_ovl3.o"
     },
     {
       "name": "ovl3/func_80113584_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_80113584_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_80113584_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_80113584_ovl3.o"
     },
     {
       "name": "ovl3/func_80113590_ovl3",
@@ -15444,17 +15500,19 @@
       "name": "ovl3/func_80113D90_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_80113D90_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_80113D90_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_80113D90_ovl3.o"
     },
     {
       "name": "ovl3/func_80113D98_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_80113D98_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_80113D98_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_80113D98_ovl3.o"
     },
     {
       "name": "ovl3/func_80113DB4_ovl3",
@@ -15612,17 +15670,19 @@
       "name": "ovl3/func_8011733C_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8011733C_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8011733C_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8011733C_ovl3.o"
     },
     {
       "name": "ovl3/func_80117344_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_80117344_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_80117344_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_80117344_ovl3.o"
     },
     {
       "name": "ovl3/func_8011750C_ovl3",
@@ -15668,9 +15728,10 @@
       "name": "ovl3/func_80118064_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_80118064_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_80118064_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_80118064_ovl3.o"
     },
     {
       "name": "ovl3/func_80118070_ovl3",
@@ -15684,9 +15745,10 @@
       "name": "ovl3/func_80118424_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_80118424_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_80118424_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_80118424_ovl3.o"
     },
     {
       "name": "ovl3/func_8011846C_ovl3",
@@ -15764,25 +15826,28 @@
       "name": "ovl3/func_8011AB80_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8011AB80_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8011AB80_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8011AB80_ovl3.o"
     },
     {
       "name": "ovl3/func_8011ABBC_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8011ABBC_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8011ABBC_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8011ABBC_ovl3.o"
     },
     {
       "name": "ovl3/func_8011AC08_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8011AC08_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8011AC08_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8011AC08_ovl3.o"
     },
     {
       "name": "ovl3/func_8011AC58_ovl3",
@@ -15844,177 +15909,199 @@
       "name": "ovl3/func_8011BD60_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8011BD60_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8011BD60_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8011BD60_ovl3.o"
     },
     {
       "name": "ovl3/func_8011BD90_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8011BD90_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8011BD90_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8011BD90_ovl3.o"
     },
     {
       "name": "ovl3/func_8011BDC4_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8011BDC4_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8011BDC4_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8011BDC4_ovl3.o"
     },
     {
       "name": "ovl3/func_8011BE40_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8011BE40_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8011BE40_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8011BE40_ovl3.o"
     },
     {
       "name": "ovl3/func_8011BE64_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8011BE64_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8011BE64_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8011BE64_ovl3.o"
     },
     {
       "name": "ovl3/func_8011BEE4_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8011BEE4_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8011BEE4_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8011BEE4_ovl3.o"
     },
     {
       "name": "ovl3/func_8011BF68_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8011BF68_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8011BF68_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8011BF68_ovl3.o"
     },
     {
       "name": "ovl3/func_8011BF8C_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8011BF8C_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8011BF8C_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8011BF8C_ovl3.o"
     },
     {
       "name": "ovl3/func_8011C004_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8011C004_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8011C004_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8011C004_ovl3.o"
     },
     {
       "name": "ovl3/func_8011C084_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8011C084_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8011C084_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8011C084_ovl3.o"
     },
     {
       "name": "ovl3/func_8011C104_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8011C104_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8011C104_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8011C104_ovl3.o"
     },
     {
       "name": "ovl3/func_8011C128_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8011C128_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8011C128_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8011C128_ovl3.o"
     },
     {
       "name": "ovl3/func_8011C1AC_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8011C1AC_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8011C1AC_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8011C1AC_ovl3.o"
     },
     {
       "name": "ovl3/func_8011C1D8_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8011C1D8_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8011C1D8_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8011C1D8_ovl3.o"
     },
     {
       "name": "ovl3/func_8011C1FC_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8011C1FC_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8011C1FC_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8011C1FC_ovl3.o"
     },
     {
       "name": "ovl3/func_8011C244_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8011C244_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8011C244_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8011C244_ovl3.o"
     },
     {
       "name": "ovl3/func_8011C2CC_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8011C2CC_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8011C2CC_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8011C2CC_ovl3.o"
     },
     {
       "name": "ovl3/func_8011C39C_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8011C39C_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8011C39C_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8011C39C_ovl3.o"
     },
     {
       "name": "ovl3/func_8011C3D8_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8011C3D8_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8011C3D8_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8011C3D8_ovl3.o"
     },
     {
       "name": "ovl3/func_8011C49C_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8011C49C_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8011C49C_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8011C49C_ovl3.o"
     },
     {
       "name": "ovl3/func_8011C524_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8011C524_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8011C524_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8011C524_ovl3.o"
     },
     {
       "name": "ovl3/func_8011C5B0_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8011C5B0_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8011C5B0_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8011C5B0_ovl3.o"
     },
     {
       "name": "ovl3/func_8011C5D4_ovl3",
@@ -16380,9 +16467,10 @@
       "name": "ovl3/func_80122ABC_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_80122ABC_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_80122ABC_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_80122ABC_ovl3.o"
     },
     {
       "name": "ovl3/func_80122B40_ovl3",
@@ -16468,17 +16556,19 @@
       "name": "ovl3/func_80124688_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_80124688_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_80124688_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_80124688_ovl3.o"
     },
     {
       "name": "ovl3/func_80124690_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_80124690_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_80124690_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_80124690_ovl3.o"
     },
     {
       "name": "ovl3/func_80124698_ovl3",
@@ -16604,9 +16694,10 @@
       "name": "ovl3/func_80127120_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_80127120_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_80127120_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_80127120_ovl3.o"
     },
     {
       "name": "ovl3/func_80127274_ovl3",
@@ -16900,9 +16991,10 @@
       "name": "ovl3/func_8012CEE0_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8012CEE0_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8012CEE0_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8012CEE0_ovl3.o"
     },
     {
       "name": "ovl3/func_8012CEE8_ovl3",
@@ -17020,9 +17112,10 @@
       "name": "ovl3/func_8012E2D0_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8012E2D0_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8012E2D0_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8012E2D0_ovl3.o"
     },
     {
       "name": "ovl3/func_8012E2F4_ovl3",
@@ -17220,17 +17313,19 @@
       "name": "ovl3/func_801300F8_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_801300F8_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_801300F8_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_801300F8_ovl3.o"
     },
     {
       "name": "ovl3/func_80130124_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_80130124_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_80130124_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_80130124_ovl3.o"
     },
     {
       "name": "ovl3/func_80130150_ovl3",
@@ -17276,9 +17371,10 @@
       "name": "ovl3/func_80130814_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_80130814_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_80130814_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_80130814_ovl3.o"
     },
     {
       "name": "ovl3/func_80130888_ovl3",
@@ -17348,9 +17444,10 @@
       "name": "ovl3/func_801312C4_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_801312C4_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_801312C4_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_801312C4_ovl3.o"
     },
     {
       "name": "ovl3/func_801312CC_ovl3",
@@ -17460,9 +17557,10 @@
       "name": "ovl3/func_80133120_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_80133120_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_80133120_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_80133120_ovl3.o"
     },
     {
       "name": "ovl3/func_80133170_ovl3",
@@ -17476,9 +17574,10 @@
       "name": "ovl3/func_80133270_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_80133270_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_80133270_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_80133270_ovl3.o"
     },
     {
       "name": "ovl3/func_80133308_ovl3",
@@ -17581,9 +17680,10 @@
       "name": "ovl3/func_80133FD8_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_80133FD8_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_80133FD8_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_80133FD8_ovl3.o"
     },
     {
       "name": "ovl3/func_80133FE0_ovl3",
@@ -17637,9 +17737,10 @@
       "name": "ovl3/func_8013437C_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8013437C_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8013437C_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8013437C_ovl3.o"
     },
     {
       "name": "ovl3/func_801343D4_ovl3",
@@ -17669,9 +17770,10 @@
       "name": "ovl3/func_8013471C_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8013471C_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8013471C_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8013471C_ovl3.o"
     },
     {
       "name": "ovl3/func_80134760_ovl3",
@@ -17725,9 +17827,10 @@
       "name": "ovl3/func_80135178_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_80135178_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_80135178_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_80135178_ovl3.o"
     },
     {
       "name": "ovl3/func_80135180_ovl3",
@@ -17773,9 +17876,10 @@
       "name": "ovl3/func_80135E74_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_80135E74_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_80135E74_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_80135E74_ovl3.o"
     },
     {
       "name": "ovl3/func_80135E7C_ovl3",
@@ -17869,9 +17973,10 @@
       "name": "ovl3/func_80137198_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_80137198_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_80137198_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_80137198_ovl3.o"
     },
     {
       "name": "ovl3/func_801371EC_ovl3",
@@ -18133,9 +18238,10 @@
       "name": "ovl3/func_80139DCC_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_80139DCC_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_80139DCC_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_80139DCC_ovl3.o"
     },
     {
       "name": "ovl3/func_80139E1C_ovl3",
@@ -18213,9 +18319,10 @@
       "name": "ovl3/func_8013B09C_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8013B09C_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8013B09C_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8013B09C_ovl3.o"
     },
     {
       "name": "ovl3/func_8013B0A4_ovl3",
@@ -18253,9 +18360,10 @@
       "name": "ovl3/func_8013B44C_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8013B44C_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8013B44C_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8013B44C_ovl3.o"
     },
     {
       "name": "ovl3/func_8013B478_ovl3",
@@ -18269,9 +18377,10 @@
       "name": "ovl3/func_8013B57C_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8013B57C_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8013B57C_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8013B57C_ovl3.o"
     },
     {
       "name": "ovl3/func_8013B584_ovl3",
@@ -18309,9 +18418,10 @@
       "name": "ovl3/func_8013BA38_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8013BA38_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8013BA38_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8013BA38_ovl3.o"
     },
     {
       "name": "ovl3/func_8013BABC_ovl3",
@@ -18397,9 +18507,10 @@
       "name": "ovl3/func_8013C98C_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8013C98C_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8013C98C_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8013C98C_ovl3.o"
     },
     {
       "name": "ovl3/func_8013CAE4_ovl3",
@@ -18413,9 +18524,10 @@
       "name": "ovl3/func_8013CC1C_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8013CC1C_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8013CC1C_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8013CC1C_ovl3.o"
     },
     {
       "name": "ovl3/func_8013CC3C_ovl3",
@@ -18429,9 +18541,10 @@
       "name": "ovl3/func_8013CD50_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8013CD50_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8013CD50_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8013CD50_ovl3.o"
     },
     {
       "name": "ovl3/func_8013CDC0_ovl3",
@@ -18597,9 +18710,10 @@
       "name": "ovl3/func_8013E924_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8013E924_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8013E924_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8013E924_ovl3.o"
     },
     {
       "name": "ovl3/func_8013E9B4_ovl3",
@@ -18645,9 +18759,10 @@
       "name": "ovl3/func_8013ED40_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8013ED40_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8013ED40_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8013ED40_ovl3.o"
     },
     {
       "name": "ovl3/func_8013EDB0_ovl3",
@@ -18757,9 +18872,10 @@
       "name": "ovl3/func_8014056C_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_8014056C_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_8014056C_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_8014056C_ovl3.o"
     },
     {
       "name": "ovl3/func_80140590_ovl3",
@@ -18805,9 +18921,10 @@
       "name": "ovl3/func_80140D08_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_80140D08_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_80140D08_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_80140D08_ovl3.o"
     },
     {
       "name": "ovl3/func_80140D98_ovl3",
@@ -18861,9 +18978,10 @@
       "name": "ovl3/func_801415C0_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_801415C0_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_801415C0_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_801415C0_ovl3.o"
     },
     {
       "name": "ovl3/func_80141608_ovl3",
@@ -18933,9 +19051,10 @@
       "name": "ovl3/func_80141B30_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_80141B30_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_80141B30_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_80141B30_ovl3.o"
     },
     {
       "name": "ovl3/func_80141B58_ovl3",
@@ -18973,9 +19092,10 @@
       "name": "ovl3/func_80141EA4_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_80141EA4_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_80141EA4_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_80141EA4_ovl3.o"
     },
     {
       "name": "ovl3/func_80141ECC_ovl3",
@@ -18989,9 +19109,10 @@
       "name": "ovl3/func_80141F04_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_80141F04_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_80141F04_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_80141F04_ovl3.o"
     },
     {
       "name": "ovl3/func_80141F34_ovl3",
@@ -19045,9 +19166,10 @@
       "name": "ovl3/func_801425B0_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_801425B0_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_801425B0_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_801425B0_ovl3.o"
     },
     {
       "name": "ovl3/func_801425B8_ovl3",
@@ -19061,9 +19183,10 @@
       "name": "ovl3/func_801426D8_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_801426D8_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_801426D8_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_801426D8_ovl3.o"
     },
     {
       "name": "ovl3/func_80142700_ovl3",
@@ -19205,9 +19328,10 @@
       "name": "ovl3/func_80144FE0_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_80144FE0_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_80144FE0_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_80144FE0_ovl3.o"
     },
     {
       "name": "ovl3/func_80144FF0_ovl3",
@@ -19237,17 +19361,19 @@
       "name": "ovl3/func_801453D4_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_801453D4_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_801453D4_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_801453D4_ovl3.o"
     },
     {
       "name": "ovl3/func_801454E0_ovl3",
       "target_path": "build/asm/nonmatchings/ovl3/func_801454E0_ovl3.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ovl3/func_801454E0_ovl3.c"
+      },
+      "base_path": "build/src/ovl3/func_801454E0_ovl3.o"
     },
     {
       "name": "ovl3/func_80145504_ovl3",
