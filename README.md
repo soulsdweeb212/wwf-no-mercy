@@ -3,7 +3,7 @@
 A matching decompilation of WWF No Mercy for the Nintendo 64: C source that the game's own compiler (KMC GCC 2.7.2)
 turns back into exactly the original machine code.
 
-3242 of 3466 functions are C so far (93.5% of them, 86.0% of the code by size); the rest are still assembly.
+3419 of 3466 functions are C so far (98.6% of them, 98.8% of the code by size); the rest are still assembly.
 `build.py` rebuilds the game from this tree and checks it against your original, byte for byte.
 
 The project was started with [decompdecomp](https://github.com/n-delic/decompdecomp), which split the game and
@@ -46,7 +46,7 @@ under another's addresses and cuts functions in pieces. The map below comes from
 | overlay 2 | 0x081210-0x0AE390 | 0x80106760 | 213 | 213 |
 | overlay 3 | 0x0AE390-0x0FD250 | 0x80106760 | 656 | 656 |
 | overlay 5 | 0x0FD250-0x144BE0 | 0x80106760 | 327 | 327 |
-| overlay 4 | 0x144BE0-0x1BD150 | 0x800D9960 | 900 | 723 |
+| overlay 4 | 0x144BE0-0x1BD150 | 0x800D9960 | 900 | 900 |
 
 There are two memory slots. Overlay 1 sits in the first (0x800D9960) and is loaded together with one of overlays 2,
 3 or 5, which share the second (0x80106760). Overlay 4 is large and takes the place of both.
@@ -123,10 +123,6 @@ The game's code and data belong to their rights holder: keep this tree to yourse
 share it.
 
 ## Notes
-- `func_800F1EA4`: kept as assembly, the case values of its switches are not the game's yet
-- `func_80102C4C`: kept as assembly, the case values of its switches are not the game's yet
-- `func_80120D98`: kept as assembly. Its C gives the same code only while its switch sends the wrong case values to
-  the bodies; with the game's own case values the compiler picks other registers.
 - A source file can hold several functions that follow one another: give each the same `"c"` in `build.json`, and the
   object is placed once, at the first function's address. `src/ovl4/func_8012ECD4.c` also holds `func_8012ED0C`:
   compiled apart, the assembler pads the first `mul.s` of `func_8012ED0C` with a `nop` the game does not have.

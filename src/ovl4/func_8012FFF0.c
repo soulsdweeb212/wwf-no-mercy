@@ -1,25 +1,23 @@
 #include "common.h"
 
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct Man {
+    char pad0[0xE2];
+    u8 unkE2;
+    char padE3[0x29];
+    s32 unk10C;
+    char pad110[0x1D8];
+    s32 unk2E8;
+    char pad2EC[3];
+    u8 unk2EF;
+} Man;
 
-s32 func_8012E13C(s32, s32);                        /* extern */
-M2C_UNK func_80130038(void *);                      /* extern */
-M2C_UNK func_80130180(void *);                      /* extern */
+s32 func_8012E13C(s32, s32);
+void func_80130038(Man *);
+s32 func_80130180(Man *);
 
-void func_8012FFF0(void *arg0) {
-    M2C_FIELD(arg0, u8 *, 0xE2) = (u8) M2C_FIELD(arg0, u8 *, 0x2EF);
-    M2C_FIELD(arg0, s32 *, 0x10C) = func_8012E13C(M2C_FIELD(arg0, s32 *, 0x10C), M2C_FIELD(arg0, s32 *, 0x2E8));
-    func_80130180(arg0);
-    func_80130038(arg0);
+void func_8012FFF0(Man *man) {
+    man->unkE2 = man->unk2EF;
+    man->unk10C = func_8012E13C(man->unk10C, man->unk2E8);
+    func_80130180(man);
+    func_80130038(man);
 }

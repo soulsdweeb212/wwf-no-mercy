@@ -1,64 +1,99 @@
 #include "common.h"
 
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct Vec3 { f32 x, y, z; } Vec3;
+typedef struct Anim { char pad0[0x20]; s32 unk20; } Anim;
+typedef struct Man {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    char pad10[4];
+    s32 unk14;
+    s32 unk18;
+    char pad1C[8];
+    s32 unk24;
+    char pad28[8];
+    s32 unk30;
+    s32 unk34;
+    char pad38[0x28];
+    s32 unk60;
+    s32 unk64;
+    char pad68[8];
+    s32 unk70;
+    s32 unk74;
+    s32 unk78;
+    char pad7C[4];
+    u16 unk80;
+    u16 unk82;
+    u16 unk84;
+    u16 unk86;
+    u16 unk88;
+    u16 unk8A;
+    char pad8C[0x12];
+    s16 unk9E;
+    char padA0[2];
+    s16 unkA2;
+    s16 unkA4;
+    char padA6[4];
+    s16 unkAA;
+    char padAC[0x20];
+    s16 unkCC;
+    char padCE[0x15];
+    u8 unkE3;
+    char padE4[8];
+    u8 unkEC;
+    char padED[0xA];
+    u8 unkF7;
+    char padF8[0x14];
+    s32 unk10C;
+    char pad110[0x1E1];
+    u8 unk2F1;
+    char pad2F2[0x1E];
+    Anim *unk310;
+    char pad314[0x44];
+} Man;                          /* 0x358 */
+typedef struct Task {
+    s32 unk0;
+    char pad4[0x28];
+    Man *unk2C;
+    Man *unk30;
+} Task;
 
-M2C_UNK func_800EC880(void *, M2C_UNK);             /* extern */
-s32 func_8012069C(void *, M2C_UNK, M2C_UNK);        /* extern */
-M2C_UNK func_80121330(void *, s32, M2C_UNK);        /* extern */
-M2C_UNK func_80122B18(void *);                      /* extern */
-M2C_UNK func_8012F660(void *, M2C_UNK);             /* extern */
-M2C_UNK func_8012F848(void *, s32, M2C_UNK);        /* extern */
-s32 func_80142E24(void *);                          /* extern */
+s32 func_80142E24(Man *);
+void func_8012F848(Man *, s32, s32);
+void func_800EC880(Man *, s32);
+s32 func_8012069C(Man *, s32, s32);
+void func_80121330(Man *, s32, u32);
+void func_80122B18(Man *);
+s32 func_8012F660(Task *, s32);
 
-void func_80123FDC(void *arg0) {
-    M2C_UNK var_s1;
-    s32 temp_a1;
-    s32 temp_v0;
-    s32 temp_v1;
-    s32 var_a2;
-    void *temp_a0;
-    void *temp_v1_2;
-    void *temp_v1_3;
+void func_80123FDC(Task *task) {
+    s32 anim;
+    s32 sound;
+    s32 hit;
 
-    temp_a0 = M2C_FIELD(arg0, void **, 0x2C);
-    temp_v1 = M2C_FIELD(temp_a0, s32 *, 0x18);
-    switch (temp_v1) {                              /* irregular */
+    switch (task->unk2C->unk18) {
     case 0:
-        temp_a1 = func_80142E24(temp_a0) * 5;
-        var_a2 = temp_a1 + 0x30CA;
-        if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x14) == 0x27) {
-            var_a2 = temp_a1 + 0x30CB;
-            var_s1 = 0x6C;
+        anim = func_80142E24(task->unk2C) * 5 + 0x30CA;
+        if (task->unk2C->unk14 == 0x27) {
+            anim++;
+            sound = 0x6C;
         } else {
-            var_s1 = 0x6B;
+            sound = 0x6B;
         }
-        func_8012F848(M2C_FIELD(arg0, void **, 0x2C), var_a2, 3);
-        func_800EC880(M2C_FIELD(arg0, void **, 0x2C), var_s1);
-        temp_v1_2 = M2C_FIELD(arg0, void **, 0x2C);
-        M2C_FIELD(temp_v1_2, s32 *, 0x18) = (s32) (M2C_FIELD(temp_v1_2, s32 *, 0x18) + 1);
-        return;
+        func_8012F848(task->unk2C, anim, 3);
+        func_800EC880(task->unk2C, sound);
+        task->unk2C->unk18++;
+        break;
     case 1:
-        temp_v0 = func_8012069C(temp_a0, 0, 3);
-        if (temp_v0 != -1) {
-            temp_v1_3 = M2C_FIELD(arg0, void **, 0x2C);
-            M2C_FIELD(temp_v1_3, s32 *, 0x18) = (s32) (M2C_FIELD(temp_v1_3, s32 *, 0x18) + 1);
-            func_80121330(M2C_FIELD(arg0, void **, 0x2C), temp_v0, 0x200);
+        hit = func_8012069C(task->unk2C, 0, 3);
+        if (hit != -1) {
+            task->unk2C->unk18++;
+            func_80121330(task->unk2C, hit, 0x200);
         }
-        /* fallthrough */
     case 2:
-        func_80122B18(M2C_FIELD(arg0, void **, 0x2C));
-        func_8012F660(arg0, 0);
-        return;
+        func_80122B18(task->unk2C);
+        func_8012F660(task, 0);
+        break;
     }
 }
