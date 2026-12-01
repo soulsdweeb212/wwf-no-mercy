@@ -3,7 +3,9 @@
 A matching decompilation of WWF No Mercy for the Nintendo 64: C source that the game's own compiler (KMC GCC 2.7.2)
 turns back into exactly the original machine code.
 
-3419 of 3466 functions are C so far (98.6% of them, 98.8% of the code by size); the rest are still assembly.
+All 3466 functions build from C files: the main program and the five overlays. 3426 of them (98.8%, 99.5% of the code
+by size) are C that the compiler turns into exactly the original code. The other 40 were written in assembly in the
+original; their files hold those instructions in an `asm()` block (see Notes).
 `build.py` rebuilds the game from this tree and checks it against your original, byte for byte.
 
 The project was started with [decompdecomp](https://github.com/n-delic/decompdecomp), which split the game and
@@ -41,7 +43,7 @@ under another's addresses and cuts functions in pieces. The map below comes from
 
 | Part | ROM | Loads at | Functions | In C |
 | :-- | :-- | :-- | --: | --: |
-| main | 0x001060-0x057270 | 0x80000460 | 966 | 919 |
+| main | 0x001060-0x057270 | 0x80000460 | 966 | 926, and 40 in `asm()` |
 | overlay 1 | 0x057310-0x081210 | 0x800D9960 | 404 | 404 |
 | overlay 2 | 0x081210-0x0AE390 | 0x80106760 | 213 | 213 |
 | overlay 3 | 0x0AE390-0x0FD250 | 0x80106760 | 656 | 656 |
@@ -88,7 +90,7 @@ The flags start at 0, so overlay 2 comes first at power-on. The menus (overlay 3
 **How a computer-controlled wrestler works.** `func_800F03F0` fills in what the brain knows (the distance and angle to
 the opponent, the distance to each corner, both wrestlers' states) and then calls one of the routines in the table
 `D_80145A10` (145 entries). The routine answers with button presses: `func_8010838C`, for example, walks toward the
-opponent by pressing the directional pad. `func_80118368` (still assembly) copies those presses to the place where the
+opponent by pressing the directional pad. `func_80118368` copies those presses to the place where the
 match code looks for the controller. `func_800FCEB4` starts another routine, and timers return a brain that is stuck
 to routine 0.
 
@@ -116,13 +118,30 @@ some value to the wrong body: `python3 tools/relabel_switch.py NAME` renumbers t
 | `objdiff.json` | Per-function units for [objdiff](https://github.com/encounter/objdiff) (`python3 build.py targets` makes their targets). |
 
 To match a function: write it in C under `src/<part>/`, run `python3 tools/make_map.py` so that `build.json` lists
-it, then `python3 build.py`. When it says *identical*, the function matches. This is the base for ports and mods: once
-everything is C, the game can be rebuilt, changed and moved to other platforms.
+it, then `python3 build.py`. When it says *identical*, the function matches. This is the base for ports and mods: the game
+can be rebuilt and changed. A port to another platform needs its own version of the 40 hand-written routines.
 
 The game's code and data belong to their rights holder: keep this tree to yourself unless you have the right to
 share it.
 
 ## Notes
+- **The 40 hand-written routines.** They are all in main: the exception handler and thread switching, the coprocessor,
+  cache and TLB access, `bcopy`, `bzero` and `bcmp`, libultra's matrix routines and the compiler's 64-bit arithmetic
+  helpers. They were written in assembly in the original, so there is no C to get back. Each file explains what the
+  routine does, who calls it and what is inferred, and has two versions: under `#else`, the original instructions in an
+  `asm()` block, which is what the build uses; under `#ifdef NON_MATCHING`, a C version for reading. The build never
+  defines `NON_MATCHING`. Each C version was run against the game's own instructions in an interpreter, with random and
+  edge-case inputs, and no test found a difference; nothing was run on a console, and a file says so where its C version
+  has limits. Where an instruction has no C form (coprocessor, cache, TLB) the C version uses one-line inline assembly.
+  Ten of the C versions also compile to the original bytes, but eight need that inline assembly and two need variables
+  pinned to registers. To count real C, leave these 40 out (`grep -l '^asm(' src/main/*.c` lists them).
+- Some of the 40 have oddities, which the C versions keep. `func_8003FDF8` (64-bit division) gives a quotient one too
+  small when the dividend is the divisor shifted left; `func_80040190` (float to 64-bit integer, never called) uses
+  whatever is left in a register for very large values; `func_80040280` (64-bit integer to float) cuts off instead of
+  rounding; and one path of `__osDisableInt`, which looks unreachable, seems to read from the wrong address.
+- `func_80026BE0` (libultra's `osDriveRomInit`) was compiled with IDO 5.3, not KMC GCC: the register moves and delay
+  slots in the ROM are ones KMC GCC cannot make. `sqrtf` needs `-ffast-math`. `build.json`'s `compiler_ranges` gives
+  those two functions their own compiler or flags; everything else uses KMC GCC 2.7.2.
 - A source file can hold several functions that follow one another: give each the same `"c"` in `build.json`, and the
   object is placed once, at the first function's address. `src/ovl4/func_8012ECD4.c` also holds `func_8012ED0C`:
   compiled apart, the assembler pads the first `mul.s` of `func_8012ED0C` with a `nop` the game does not have.
