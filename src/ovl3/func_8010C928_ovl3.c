@@ -1,0 +1,154 @@
+#include "common.h"
+
+typedef struct {
+    u8 pad0[0x48];
+    s16 unk48;
+    u16 unk4A;
+    u8 pad4C[8];
+    s16 unk54;
+    u8 pad56[0xC];
+    u16 unk62;
+    u8 pad64[0x24];
+} Part;
+
+typedef struct {
+    u8 pad0[4];
+    s16 unk4;
+    u8 pad6[0xE];
+    Part *unk14;
+    u8 pad18[0x120];
+} Menu;
+
+typedef struct {
+    u8 pad0[0x101];
+    s8 unk101;
+    u8 pad102[2];
+    s32 unk104;
+    u16 unk108;
+    s16 unk10A;
+    u8 pad10C[8];
+    s16 unk114;
+} Game;
+
+typedef struct {
+    u8 pad0[0x23C];
+    s32 unk23C;
+} S800A84F0;
+
+extern s16 D_800457A4;
+extern s32 D_800457AC;
+extern S800A84F0 D_800A84F0;
+extern Game D_800A9478;
+extern s32 D_800BD948; /* D_800BD930 + 0x18 */
+extern s32 D_801064B0;
+extern s32 D_801064B4;
+extern s32 D_801064B8;
+extern s32 D_801064BC;
+extern s32 D_80147F20;
+extern Menu D_80158360[];
+extern s16 D_801581C0;
+extern s32 D_8015B9E4;
+void func_800E5A44_ovl1(s32);
+s32 func_800ED28C_ovl1(void);
+s32 func_801091F0_ovl3(void);
+s32 func_8010ABA0_ovl3(void);
+s32 func_8010B1C8_ovl3(s32);
+s32 func_8012E2F4_ovl3(s32);
+s32 func_80130718_ovl3(void);
+void func_801337A8_ovl3(s32);
+void func_80135728_ovl3(s32);
+s32 func_80136784_ovl3(s32);
+s32 func_8013ABD0_ovl3(void);
+
+s32 func_8010C928_ovl3(void) {
+    s32 r;
+    s32 n;
+    Part *p;
+    s32 side;
+    Part *q;
+    s32 next;
+    s32 ok;
+    s32 count;
+
+    n = func_8010ABA0_ovl3();
+    r = -1;
+    count = D_800BD948;
+    p = &D_80158360[D_800457A4].unk14[D_80158360[D_800457A4].unk4];
+    side = D_8015B9E4;
+    p->unk54 = 0xFF;
+    p->unk48 = 0;
+    q = &D_80158360[38].unk14[9];
+    D_800BD948 = count + 1;
+    switch (func_801091F0_ovl3()) {
+    case 12:
+        func_800E5A44_ovl1(p->unk62);
+        r = func_800ED28C_ovl1();
+        break;
+    case 1:
+        if (n >= D_800A9478.unk10A) {
+            func_80135728_ovl3(1);
+            func_80136784_ovl3(0);
+            D_800457AC = D_800A9478.unk114;
+            if ((D_800A9478.unk104 & 0x60000) || D_800457AC == 4) {
+                r = 0x19;
+            } else {
+                r = func_8012E2F4_ovl3(1);
+            }
+        }
+        break;
+    case 7:
+        if (n != 0) {
+            func_80135728_ovl3(1);
+            func_80136784_ovl3(0);
+            r = 0x2A;
+        }
+        break;
+    case 3:
+        if (n >= D_800A9478.unk10A) {
+            q->unk4A |= 2;
+            r = func_80130718_ovl3();
+        }
+        break;
+    case 2:
+        if (n >= D_800A9478.unk10A) {
+            func_801337A8_ovl3(0);
+            func_80135728_ovl3(1);
+            func_80136784_ovl3(0);
+            D_800A84F0.unk23C = 0x74;
+            D_801581C0 = func_8013ABD0_ovl3();
+        }
+        break;
+    case 8:
+        ok = 0;
+        if (D_800A9478.unk101 == 1) {
+            ok = n == 2;
+        } else if (n == 1) {
+            ok = 1;
+        }
+        if (ok) {
+            r = func_800ED28C_ovl1();
+        }
+        break;
+    default:
+        if (n >= D_800A9478.unk10A) {
+            func_80135728_ovl3(1);
+            func_80136784_ovl3(0);
+            r = 0x19;
+        }
+        break;
+    }
+    if (r < 0) {
+        next = func_8010B1C8_ovl3(D_800BD948);
+        D_8015B9E4 = next;
+        if (side != next) {
+            D_80147F20 = 0;
+            D_801064B0 = D_801064B4 = D_801064B8 = D_801064BC = -1;
+            r = (D_800457A4 == 0x1A) ? 0x1B : 0x1A;
+        } else {
+            r = D_800457A4;
+        }
+    } else {
+        D_801064B0 = D_801064B4 = D_801064B8 = D_801064BC = -1;
+    }
+    return r;
+}

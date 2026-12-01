@@ -1,0 +1,78 @@
+#include "common.h"
+
+typedef struct {
+    u16 unk0;
+    u8 pad2[0x36];
+} Stable; /* 0x38 */
+
+typedef struct {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+    s16 unk8;
+} Ent; /* 0xA */
+
+extern Stable D_800A99B4[];
+extern u8 *D_800F6130;
+extern Ent *D_800F612C;
+
+s32 func_8000AEC8(s32, s32);
+s32 func_8000AEE8(s32, s32);
+s32 func_80137160_ovl3(s32);
+
+/* fills D_800F6130 with the known wrestlers, sorted by the arg0'th key (and the ones before it) */
+s32 func_8013C5B0_ovl3(s32 arg0) {
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 n;
+    s32 x;
+    s32 y;
+    Ent *a;
+    Ent *b;
+
+    for (k = 0; k < 4; k++) {
+        if (k == 0) {
+            n = 0;
+            for (i = 0; i < 12; i++) {
+                for (j = 0; j < D_800A99B4[i].unk0; j++) {
+                    if (func_80137160_ovl3(func_8000AEC8(i, j)) != 0) {
+                        D_800F6130[n++] = func_8000AEE8(i, j);
+                    }
+                }
+            }
+        } else {
+            for (i = n - 2; i >= 0; i--) {
+                a = &D_800F612C[D_800F6130[i]];
+                for (j = n - 1; j > i; j--) {
+                    b = &D_800F612C[D_800F6130[j]];
+                    switch (k) {
+                    case 1:
+                        x = a->unk6;
+                        y = b->unk6;
+                        break;
+                    case 2:
+                        x = a->unk0;
+                        y = b->unk0;
+                        break;
+                    case 3:
+                        x = a->unk8;
+                        y = b->unk8;
+                        break;
+                    }
+                    if (x < y) {
+                        x = D_800F6130[j];
+                        D_800F6130[j] = D_800F6130[i];
+                        D_800F6130[i] = x;
+                        a = &D_800F612C[D_800F6130[i]];
+                    }
+                }
+            }
+        }
+        if (k == arg0) {
+            break;
+        }
+    }
+    return n;
+}

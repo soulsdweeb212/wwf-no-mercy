@@ -1,0 +1,60 @@
+#include "common.h"
+
+typedef struct {
+    u32 w0;
+    u32 w1;
+} Gfx;
+
+#define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
+
+typedef struct {
+    s16 x, y, z;
+    u16 flag;
+    s16 s, t;
+    u8 r, g, b, a;
+} Vtx;
+
+typedef struct {
+    s32 min;
+    s32 max;
+} Range;
+
+typedef struct {
+    Range y;
+    Range x;
+} Box;
+
+extern Vtx *D_80158328;
+extern u8 D_8014FCC8[];
+u32 func_80034AE0(void *);
+void func_800DAC40_ovl1(s32, Range *, Range *);
+void func_8011BF68_ovl3(Vtx *, s32, s32, s32, s32);
+
+void func_8011E83C_ovl3(Gfx **arg0, Box *arg1, s32 arg2) {
+    s32 pos[2][4];
+    Gfx *g;
+    s32 i;
+    s32 j;
+
+    g = *arg0;
+    arg1->y.min -= 4;
+    arg1->y.max += 4;
+    arg1->x.min -= 4;
+    arg1->x.max += 4;
+    func_800DAC40_ovl1(arg2, &arg1->x, &arg1->y);
+    pos[0][0] = arg1->x.min;
+    pos[0][1] = arg1->x.min + 12;
+    pos[0][2] = arg1->x.max - 12;
+    pos[0][3] = arg1->x.max;
+    pos[1][0] = arg1->y.min;
+    pos[1][1] = arg1->y.min + 12;
+    pos[1][2] = arg1->y.max - 12;
+    pos[1][3] = arg1->y.max;
+    GW(g++, 0x01010020, func_80034AE0(D_80158328));
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 4; j++) {
+            func_8011BF68_ovl3(D_80158328++, pos[0][j], pos[1][i], D_8014FCC8[j], D_8014FCC8[i]);
+        }
+    }
+    *arg0 = g;
+}

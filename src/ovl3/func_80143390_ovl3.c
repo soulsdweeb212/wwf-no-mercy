@@ -1,0 +1,123 @@
+#include "common.h"
+
+typedef struct {
+    s16 unk0;
+    s16 unk2;
+    u16 unk4;
+    u8 unk6[4];
+    u8 padA[4];
+    u8 unkE;
+    u8 unkF;
+} ItemDef;
+
+typedef struct {
+    u8 pad0[0x40];
+    f32 unk40;
+    f32 unk44;
+    s16 unk48;
+    u16 unk4A;
+    s8 unk4C;
+    s8 unk4D;
+    s8 unk4E;
+    s8 unk4F;
+    s16 unk50;
+    u8 pad52[4];
+    u8 unk56;
+    u8 pad57[3];
+    u16 unk5A;
+    u16 unk5C;
+    u16 unk5E;
+    u16 unk60;
+    u16 unk62;
+    ItemDef *unk64;
+    s32 unk68;
+    u8 pad6C[8];
+    s16 unk74;
+    s16 unk76;
+    s16 unk78;
+    s16 unk7A;
+    s16 unk7C;
+    u8 pad7E[0xA];
+} Part;
+
+typedef struct {
+    s32 unk0;
+    s16 unk4;
+    s16 unk6;
+    s16 unk8;
+    u16 unkA;
+    s16 unkC;
+    s16 unkE;
+    s32 unk10;
+    Part *unk14;
+    u8 pad18[0x120];
+} Menu;
+
+void func_800E875C_ovl1(void);
+void func_800E76D0_ovl1(u16, u16);
+s16 func_800E7F70_ovl1(s32);
+void func_80141284_ovl3(Part *, s32, s32);
+s32 func_80140590_ovl3(void);
+extern Menu D_8015ACD0;
+extern u16 *D_801064A8;
+extern u16 *D_8015B924;
+extern u16 *D_80158334;
+extern u8 *D_80105B64;
+
+void func_80143390_ovl3(void) {
+    Menu *m = &D_8015ACD0;
+    Part *p = D_8015ACD0.unk14;
+    u16 *dst = D_801064A8;
+    u16 *src = D_8015B924;
+    s32 i;
+
+    p[6].unk4A |= 1;
+    p[8].unk4A |= 1;
+    p[7].unk4A |= 1;
+    for (i = 0; i < 0xB0; i++) {
+        *dst++ = *src++;
+    }
+    func_800E875C_ovl1();
+    func_800E76D0_ovl1(D_80158334[0], D_80158334[6]);
+    if (m->unkA != 0) {
+        for (i = 0; i < 6; i++) {
+            p[i].unk4A |= 1;
+            p[i].unk40 = p[i].unk64->unk0;
+            p[i].unk44 = p[i].unk64->unk2;
+        }
+        p[9].unk4A |= 1;
+        p[10].unk4A |= 1;
+        p += 7;
+        p->unk60 = 0x5A00;
+        p->unk62 = 0x20;
+        p->unk76 = func_800E7F70_ovl1(0x20);
+        for (i = 0; i < p->unk76; i++) {
+            if (D_80105B64[i] == (m->unkA & 0x3FFF)) {
+                break;
+            }
+        }
+        func_80141284_ovl3(p, 6, (i < p->unk76) ? i : 0);
+        p->unk4A &= 0xFFDC;
+        p->unk40 = p->unk64->unk0;
+        p->unk44 = p->unk64->unk2;
+        p->unk5C = p->unk64->unk4;
+        D_8015ACD0.unk4 = 7;
+    } else {
+        for (i = 0; i < 6; i++) {
+            p[i].unk4A &= 0xFFFC;
+            p[i].unk40 = p[i].unk64->unk0;
+            p[i].unk44 = p[i].unk64->unk2;
+        }
+        D_8015ACD0.unk4 = 0;
+        p[9].unk4A &= 0xFFF0;
+        if (func_80140590_ovl3() != 0) {
+            p[9].unk60 = 0x63F;
+            p[9].unk40 = (p[9].unk64->unk0 + p[10].unk64->unk0) / 2;
+            p[10].unk4A |= 1;
+        } else {
+            p[9].unk60 = 0x642;
+            p[9].unk40 = p[9].unk64->unk0;
+            p[10].unk4A &= 0xFFF0;
+        }
+    }
+}

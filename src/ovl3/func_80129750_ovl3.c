@@ -1,0 +1,51 @@
+#include "common.h"
+
+typedef struct {
+    s16 x;
+    s16 y;
+    s16 z;
+    u16 flag;
+} Pos;
+
+typedef struct {
+    s32 unk0;
+    Pos *unk4;
+} Sub;
+
+typedef struct {
+    u8 pad0[0x68];
+    Sub *unk68;
+} Part;
+
+typedef struct {
+    s8 unk0;
+    s8 unk1;
+    s8 unk2;
+} Info;
+
+extern u16 *D_8010642C;
+extern u16 *D_80106678;
+extern u8 D_8014E1C4[];
+
+s32 func_800E83A0_ovl1(s32, s32);
+Info *func_800E859C_ovl1(s32, s32);
+void func_80129144_ovl3(s32 *, Pos *, s32, s32, s32, s32, s32);
+s32 func_801293BC_ovl3(Info *);
+s32 func_801293F4_ovl3(s32);
+
+void func_80129750_ovl3(s32 *arg0, Part *arg1, s32 arg2, s32 arg3, s32 arg4) {
+    s32 g;
+    Pos *p;
+    Info *info;
+
+    g = *arg0;
+    p = arg1->unk68->unk4;
+    info = func_800E859C_ovl1(-1, D_80106678[arg2]);
+    func_80129144_ovl3(&g, p + 5, 1, D_8010642C[arg2] | 0x40000000, 0x18, arg3, arg4);
+    func_80129144_ovl3(&g, p + 6, 1, func_800E83A0_ovl1(-1, D_80106678[arg2]), 0x100, arg3, arg4);
+    func_80129144_ovl3(&g, p + 10, 1, func_801293BC_ovl3(info), 8, arg3, arg4);
+    func_80129144_ovl3(&g, p + 7, 1, func_801293F4_ovl3(info->unk0), 8, arg3, arg4);
+    func_80129144_ovl3(&g, p + 8, 1, (info->unk2 != 0) ? (s32)D_8014E1C4 : 0, 8, arg3, arg4 | 0x402);
+    func_80129144_ovl3(&g, p + 9, 1, (info->unk1 != 0) ? (s32)D_8014E1C4 : 0, 8, arg3, arg4 | 0x102);
+    *arg0 = g;
+}

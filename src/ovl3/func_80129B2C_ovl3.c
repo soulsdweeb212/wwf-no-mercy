@@ -1,0 +1,72 @@
+#include "common.h"
+
+typedef struct {
+    u32 w0;
+    u32 w1;
+} Gfx;
+
+typedef struct {
+    s32 min;
+    s32 max;
+} Range;
+
+typedef struct {
+    s16 x;
+    s16 y;
+    s16 z;
+    u16 flag;
+} Pos;
+
+typedef struct {
+    s32 unk0;
+    Pos *unk4;
+} Sub;
+
+typedef struct {
+    u8 pad0[0x56];
+    u8 unk56;
+    u8 pad57[9];
+    u16 unk60;
+    u8 pad62[6];
+    Sub *unk68;
+    u8 pad6C[8];
+    s16 unk74;
+    s16 unk76;
+} Part;
+
+#define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
+
+void func_8011BD60_ovl3(Gfx *, s32, s32);
+void func_8011E2B4_ovl3(Gfx **, s32, s32, s32, Range *, Range *);
+
+void func_80129B2C_ovl3(Gfx **arg0, Part *arg1, s32 arg2) {
+    Range x;
+    Range y;
+    Gfx *g;
+    Pos *p;
+
+    g = *arg0;
+    p = arg1->unk68->unk4;
+    x.min = p[16].x;
+    y.min = p[16].y;
+    x.max = p[19].x;
+    y.max = y.min + arg2;
+    GW(g++, 0xE7000000, 0);
+    GW(g++, 0xFC5196A3, 0x112CFE7F);
+    GW(g++, 0xE3001001, 0x8000);
+    func_8011BD60_ovl3(g++, 0, arg1->unk56);
+    switch (arg1->unk60 & 0xFF00) {
+    case 0x5900:
+        x.min -= 0x1C;
+        x.max -= 0x1C;
+        func_8011E2B4_ovl3(&g, arg1->unk74, 8, arg1->unk76, &x, &y);
+        break;
+    case 0x5A00:
+        func_8011E2B4_ovl3(&g, arg1->unk74, 6, arg1->unk76, &x, &y);
+        break;
+    case 0x5B00:
+        func_8011E2B4_ovl3(&g, arg1->unk74, 9, arg1->unk76, &x, &y);
+        break;
+    }
+    *arg0 = g;
+}

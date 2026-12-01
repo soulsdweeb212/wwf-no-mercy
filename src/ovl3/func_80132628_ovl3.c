@@ -1,0 +1,38 @@
+#include "common.h"
+
+typedef struct {
+    u8 unk0;
+    s8 unk1;
+    u8 unk2;
+} Out;
+
+extern s8 D_80158298;
+extern u8 D_80158155;
+extern u8 D_80158158;
+extern u8 D_80158159;
+extern Out *D_8015B928;
+s32 func_801091F0_ovl3(void);
+void func_80134140_ovl3(s32);
+void func_800E43DC_ovl1(s32);
+
+void func_80132628_ovl3(void) {
+    if (D_80158298 >= 0) {
+        switch (func_801091F0_ovl3()) {
+        case 0:
+        case 1:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+            func_80134140_ovl3(1);
+            D_8015B928->unk0 = D_80158155;
+            D_8015B928->unk2 = D_80158159;
+            D_8015B928->unk1 = D_80158158;
+            if (D_8015B928->unk1 < -1) {
+                D_8015B928->unk1 = -1;
+            }
+            func_800E43DC_ovl1(D_80158298);
+            break;
+        }
+    }
+}

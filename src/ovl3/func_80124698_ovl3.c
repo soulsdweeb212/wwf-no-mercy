@@ -1,0 +1,100 @@
+#include "common.h"
+
+typedef struct {
+    u32 w0;
+    u32 w1;
+} Gfx;
+
+typedef struct {
+    s32 min;
+    s32 max;
+} Range;
+
+typedef struct {
+    s16 x;
+    s16 y;
+    s16 z;
+    u16 flag;
+} Pos;
+
+typedef struct {
+    s32 unk0;
+    Pos *unk4;
+} Sub;
+
+typedef struct {
+    u8 pad0[0x54];
+    s16 unk54;
+    u8 unk56;
+    u8 unk57;
+    u8 pad58[8];
+    u16 unk60;
+    u8 pad62[6];
+    Sub *unk68;
+    u8 pad6C[0x1C];
+} Part;
+
+typedef struct {
+    s32 unk0;
+    u16 unk4;
+    u16 unk6;
+    u8 unk8;
+} Tex;
+
+#define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
+
+typedef struct {
+    u8 pad0[4];
+    s16 unk4;
+    u8 pad6[0xE];
+    Part *unk14;
+    u8 pad18[0x120];
+} Menu;
+
+extern u16 D_80148044[];
+extern u16 D_80148058[];
+extern Menu D_80158978;
+
+void func_800DABC0_ovl1(s32, Range *, Range *);
+Tex *func_800E06D8_ovl1(Gfx **, s32);
+void func_8011C5D4_ovl3(Gfx **, Pos *, Tex *, Range *, Range *, s32, s32);
+void func_80122FBC_ovl3(Gfx **, Part *, Pos *);
+
+void func_80124698_ovl3(Gfx **arg0, Part *arg1, s32 arg2) {
+    Range x;
+    Range y;
+    Gfx *g;
+    Pos *p;
+    s32 i;
+    s32 n;
+
+    g = *arg0;
+    p = arg1->unk68->unk4;
+    GW(g++, 0xFC5196A3, 0x112CFE7F);
+    if (arg1->unk60 == 0x650A) {
+        GW(g++, 0xFA000000, arg1->unk56);
+        n = D_80158978.unk4;
+        n = D_80158978.unk14[n].unk60 & 0xF;
+        for (i = 0; i < 6; i++) {
+            func_800DABC0_ovl1(arg1->unk54, &x, &y);
+            func_8011C5D4_ovl3(&g, p, func_800E06D8_ovl1(&g, D_80148058[n * 6 + i]), &x, &y, 1, 0);
+            GW(g++, 0x07000206, 0x604);
+            p += 2;
+        }
+    } else {
+        s32 dark;
+
+        if (arg1->unk57 != 0) {
+            GW(g++, 0xFA000000, arg1->unk56);
+        } else {
+            func_80122FBC_ovl3(&g, arg1, p);
+            GW(g++, 0xFA000000, arg1->unk56 | 0x6FFF00);
+        }
+        dark = arg1->unk57 == 0;
+        func_800DABC0_ovl1(arg1->unk54, &x, &y);
+        func_8011C5D4_ovl3(&g, p, func_800E06D8_ovl1(&g, D_80148044[arg2]), &x, &y, 1, dark);
+        GW(g++, 0x07000206, 0x604);
+    }
+    GW(g++, 0xE7000000, 0);
+    *arg0 = g;
+}

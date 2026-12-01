@@ -1,0 +1,64 @@
+#include "common.h"
+
+typedef struct {
+    s16 x;
+    s16 y;
+    s16 z;
+    u16 flag;
+} Pos;
+
+typedef struct {
+    s32 unk0;
+    Pos *unk4;
+} Sub;
+
+typedef struct {
+    u8 pad0[0x54];
+    s16 unk54;
+    u8 pad56[0x12];
+    Sub *unk68;
+} Part;
+
+typedef struct {
+    u8 pad0[0x10];
+    s16 unk10;
+} Tex;
+
+Tex *func_800DF3BC_ovl1(s32, s32);
+void func_800DAC40_ovl1(s32, s32 *, s32 *);
+s32 func_8011CD58_ovl3(Tex *, s32 *, s32);
+void func_8011CE80_ovl3(s32 *, Tex *, s32 *, s32 *, s32, s32);
+
+void func_8012A4E4_ovl3(s32 *arg0, Part *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    s32 x[4];
+    s32 y[4];
+    s32 g;
+    Tex *t;
+    Pos *p;
+
+    g = *arg0;
+    p = arg1->unk68->unk4;
+    t = func_800DF3BC_ovl1(arg3, arg6 & 0xFFFE);
+    if (t != NULL) {
+        x[0] = p[0].x;
+        y[0] = p[0].y + arg2;
+        x[1] = p[1].x;
+        y[1] = p[1].y + arg2;
+        func_8011CE80_ovl3(&g, t, x, y, 0, 0x50);
+    }
+    if (arg5 & 0x100) {
+        arg6 |= 0x8000;
+    }
+    t = func_800DF3BC_ovl1(arg4, arg6 & 0xFFFE);
+    if (t != NULL) {
+        x[0] = p[4].x;
+        y[0] = p[4].y + arg2;
+        x[1] = p[5].x;
+        y[1] = p[5].y + arg2;
+        if (arg6 & 1) {
+            func_800DAC40_ovl1(arg1->unk54, x, y);
+        }
+        func_8011CE80_ovl3(&g, t, x, y, 0, func_8011CD58_ovl3(t, x, arg5 & 0xFF));
+    }
+    *arg0 = g;
+}

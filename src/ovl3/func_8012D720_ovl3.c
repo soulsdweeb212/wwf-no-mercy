@@ -1,0 +1,151 @@
+#include "common.h"
+
+typedef struct {
+    s16 unk0;
+    s16 unk2;
+    u8 pad4[0xA];
+    u8 unkE;
+    u8 unkF;
+} ItemDef;
+
+typedef struct {
+    u8 pad0[0x40];
+    f32 unk40;
+    f32 unk44;
+    s16 unk48;
+    u16 unk4A;
+    s8 unk4C;
+    s8 unk4D;
+    s8 unk4E;
+    s8 unk4F;
+    s16 unk50;
+    u8 pad52[4];
+    u8 unk56;
+    u8 pad57[3];
+    u16 unk5A;
+    u16 unk5C;
+    u16 unk5E;
+    u16 unk60;
+    u16 unk62;
+    ItemDef *unk64;
+    s32 unk68;
+    u8 pad6C[8];
+    s16 unk74;
+    s16 unk76;
+    u8 pad78[0x10];
+} Part;
+
+typedef struct {
+    s32 unk0;
+    s16 unk4;
+    s16 unk6;
+    s16 unk8;
+    u16 unkA;
+    s16 unkC;
+    s16 unkE;
+    s32 unk10;
+    Part *unk14;
+    u8 pad18[0x120];
+} Menu;
+
+typedef struct {
+    u16 unk0;
+    u8 unk2;
+    u8 unk3;
+    u8 pad4[8];
+} Slot;
+
+typedef struct {
+    u8 pad0[0x100];
+    s8 unk100;
+    u8 pad101[3];
+    s32 unk104;
+    s16 unk108;
+    s16 unk10A;
+    s16 unk10C;
+    s16 unk10E;
+    s16 unk110;
+    s16 unk112;
+    s16 unk114;
+    s16 unk116;
+    s16 unk118;
+    u8 pad11A[0xE];
+    Slot unk128[50];
+    u8 unk380[16];
+    u8 unk390[16];
+} Game;
+
+extern Game D_800A9478;
+
+extern Menu D_80158BE8;
+extern u16 D_8014FDB0[];
+extern s8 D_8014FE28[];
+extern s8 D_8014FE08[];
+extern s8 D_8014FE24[];
+extern s8 D_8014FE2C[];
+extern s8 D_8014FE10[];
+extern s8 D_8014FE14[];
+extern s8 D_8014FE1C[];
+extern s8 D_8014FE40[];
+extern s8 D_80158154;
+
+s32 func_801091F0_ovl3(void);
+
+void func_8012D720_ovl3(void) {
+    Menu *m = &D_80158BE8;
+    Part *p = m->unk14;
+    s8 *tab;
+    s32 i;
+
+    D_800A9478.unk104 &= ~0x3FF;
+    switch (func_801091F0_ovl3()) {
+    case 15:
+        tab = D_8014FE28;
+        break;
+    case 0:
+        tab = D_8014FE08;
+        break;
+    case 1:
+        tab = D_8014FE24;
+        break;
+    case 2:
+        tab = D_8014FE2C;
+        break;
+    case 4:
+        tab = D_8014FE10;
+        break;
+    case 5:
+    case 6:
+        tab = D_8014FE14;
+        break;
+    case 3:
+        tab = D_8014FE1C;
+        break;
+    default:
+        tab = D_8014FE40;
+        break;
+    }
+    for (i = 0; tab[i] >= 0; i++, p++) {
+        p->unk60 = D_8014FDB0[tab[i] * 2];
+        p->unk5A = D_8014FDB0[tab[i] * 2 + 1];
+        if (func_801091F0_ovl3() == 2) {
+            if (i < 6) {
+                p->unk40 = -85.0f;
+            }
+        } else {
+            p->unk40 = 0;
+        }
+        p->unk4A &= 0xFFF0;
+    }
+    if (m->unk4 >= i) {
+        m->unk4 = 0;
+    }
+    for (; i < 17; i++, p++) {
+        p->unk4A |= 1;
+    }
+    if (D_80158154 >= 0) {
+        D_80158BE8.unk4 = D_80158154;
+    } else {
+        D_80158BE8.unk4 = 0;
+    }
+}

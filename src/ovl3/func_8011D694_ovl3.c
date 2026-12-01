@@ -1,0 +1,48 @@
+#include "common.h"
+
+typedef struct {
+    u32 w0;
+    u32 w1;
+} Gfx;
+
+#define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
+#define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
+#define TRI(v0, v1, v2) (_SHIFTL((v0) * 2, 16, 8) | _SHIFTL((v1) * 2, 8, 8) | _SHIFTL((v2) * 2, 0, 8))
+#define gSP1Quadrangle(pkt, v0, v1, v2, v3) GW(pkt, _SHIFTL(7, 24, 8) | TRI(v0, v1, v2), TRI(v0, v2, v3))
+#define gSPVertex(pkt, v, n, v0) GW(pkt, _SHIFTL(1, 24, 8) | _SHIFTL(n, 12, 8) | _SHIFTL((v0) + (n), 1, 7), v)
+
+typedef struct {
+    s16 x, y, z;
+    u16 flag;
+    s16 s, t;
+    u8 r, g, b, a;
+} Vtx;
+
+typedef struct {
+    u8 pad0[0x56];
+    u8 unk56;
+} Obj;
+
+extern Vtx *D_80158328;
+u32 func_80034AE0(void *);
+void func_8011BD60_ovl3(Gfx *, s32, s32);
+void func_8011C128_ovl3(Vtx *, s32, s32, s32, s32, s32, s32);
+
+void func_8011D694_ovl3(Gfx **arg0, Obj *arg1, s32 *arg2, s32 *arg3, s32 arg4, s32 arg5) {
+    Gfx *g;
+
+    g = *arg0;
+    GW(g++, 0xE7000000, 0);
+    func_8011BD60_ovl3(g++, 0, arg1->unk56 * 0x60 / 256);
+    GW(g++, 0xFC51FEA3, 0x44FE773B);
+    gSPVertex(g++, func_80034AE0(D_80158328), 4, arg4);
+    func_8011C128_ovl3(D_80158328++, arg2[0], arg3[0], arg2[1], arg3[1], 0, 0xFF);
+    D_80158328 += 3;
+    gSP1Quadrangle(g++, arg4, arg4 + 1, arg4 + 3, arg4 + 2);
+    GW(g++, 0xE7000000, 0);
+    GW(g++, 0xFC5196A3, 0x112CFE7F);
+    if (arg5 != 0) {
+        func_8011BD60_ovl3(g++, 0, arg1->unk56);
+    }
+    *arg0 = g;
+}

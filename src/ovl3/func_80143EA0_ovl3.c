@@ -1,0 +1,152 @@
+#include "common.h"
+
+typedef struct {
+    s16 unk0;
+    s16 unk2;
+    u16 unk4;
+    u8 unk6[4];
+    u8 padA[4];
+    u8 unkE;
+    u8 unkF;
+} ItemDef;
+
+typedef struct {
+    u8 pad0[0x40];
+    f32 unk40;
+    f32 unk44;
+    s16 unk48;
+    u16 unk4A;
+    s8 unk4C;
+    s8 unk4D;
+    s8 unk4E;
+    s8 unk4F;
+    s16 unk50;
+    u8 pad52[4];
+    u8 unk56;
+    u8 pad57[3];
+    u16 unk5A;
+    u16 unk5C;
+    u16 unk5E;
+    u16 unk60;
+    u16 unk62;
+    ItemDef *unk64;
+    s32 unk68;
+    u8 pad6C[8];
+    s16 unk74;
+    s16 unk76;
+    s16 unk78;
+    s16 unk7A;
+    u16 unk7C;
+    u8 pad7E[0xA];
+} Part;
+
+typedef struct {
+    s32 unk0;
+    s16 unk4;
+    s16 unk6;
+    s16 unk8;
+    u16 unkA;
+    s16 unkC;
+    s16 unkE;
+    s32 unk10;
+    Part *unk14;
+    u8 pad18[0x120];
+} Menu;
+
+s32 func_80142BA0_ovl3(Part *, s32);
+s32 func_80140590_ovl3(void);
+void func_8010791C_ovl3(Part *, s32);
+void func_800E859C_ovl1(s32, s32);
+void func_800E815C_ovl1(s32, s32);
+void func_800E875C_ovl1(void);
+s32 func_800E8754_ovl1(s32, s32);
+extern Menu D_8015ACD0;
+extern u16 *D_801064A8;
+extern u8 *D_80105B64;
+typedef struct {
+    u16 unk0[3];
+    u16 unk6;
+    u16 unk8;
+} Pad;
+
+extern Pad D_80106638;
+extern s16 D_800457A4;
+extern s32 D_8015B9E0;
+
+s32 func_80143EA0_ovl3(void) {
+    s32 rows = 0;
+    s32 ret = -1;
+    Menu *m = &D_8015ACD0;
+    Part *p = &D_8015ACD0.unk14[D_8015ACD0.unk4];
+    s32 bits;
+    s32 k;
+
+    switch (D_8015ACD0.unk4) {
+        case 6:
+            rows = 8;
+            if (p->unk48 == 0 && (p->unk76 == 1 || (D_8015ACD0.unkA & 0x8000))) {
+                if (p->unk62 == 1 || (D_8015ACD0.unkA & 0x8000)) {
+                    D_80106638.unk6 = (D_80106638.unk6 & 0x6FFF) | 0x4000;
+                } else {
+                    D_80106638.unk6 = (D_80106638.unk6 & 0x6FFF) | 0x8000;
+                }
+                return ret;
+            }
+            break;
+        case 7:
+            if (p->unk48 == 0) {
+                if (!(D_8015ACD0.unkA & 0x8000)) {
+                    k = D_80105B64[p->unk74 + p->unk4C];
+                    func_800E859C_ovl1(k, D_801064A8[k] & 0xFFF);
+                    rows = 6;
+                    if (D_8015ACD0.unk14[8].unk78 >= 0) {
+                        func_800E815C_ovl1(D_8015ACD0.unk14[8].unk78, D_8015ACD0.unk14[8].unk7A);
+                        func_800E875C_ovl1();
+                        D_8015ACD0.unk14[8].unk78 = -1;
+                        rows = 0;
+                    } else {
+                        if (D_8015ACD0.unkA == 0 && func_80140590_ovl3() == 0) {
+                            if ((D_80106638.unk6 & 1) && (p->unk7C & 0x80)) {
+                                bits = 0x8000;
+                            } else if ((D_80106638.unk6 & 0x20) && (p->unk7C & 0x20)) {
+                                bits = 0x2000;
+                            } else if ((D_80106638.unk6 & 0x10) && (p->unk7C & 0x40)) {
+                                bits = 0x4000;
+                            } else {
+                                bits = 0;
+                            }
+                            if (bits != 0) {
+                                if (func_800E8754_ovl1(k, bits) != 0) {
+                                    D_8015B9E0 = 0x405;
+                                }
+                                rows = 0;
+                            }
+                        }
+                    }
+                } else {
+                    D_80106638.unk6 = (D_80106638.unk6 & 0x6FFF) | 0x4000;
+                }
+            }
+            break;
+        case 8:
+            if (D_8015ACD0.unkA & 0x8000) {
+                D_80106638.unk6 = (D_80106638.unk6 & 0x6FFF) | 0x4000;
+            } else {
+                rows = 9;
+            }
+            break;
+        default:
+            if (p->unk48 != 0) {
+                return D_800457A4;
+            }
+            if (m->unkA & 0x8000) {
+                m->unkA &= 0x7FFF;
+            }
+            func_8010791C_ovl3(p, 0);
+            break;
+    }
+    if (rows != 0 && func_80142BA0_ovl3(p, rows) != 0) {
+        D_8015B9E0 = 0x404;
+    }
+    return ret;
+}

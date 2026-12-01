@@ -1,0 +1,35 @@
+#include "common.h"
+
+typedef struct {
+    s8 unk0[2];
+    s8 unk2;
+    s8 unk3;
+    u8 unk4;
+    u8 unk5[5];
+} Row;
+
+u8 *func_800E6DDC_ovl1(s32);
+void bzero(void *, s32);
+extern Row D_8014F7B0[];
+extern u8 D_80105A00[];
+extern s8 D_801064E0[];
+extern u8 D_8014E3DC[];
+
+void func_80141FFC_ovl3(void) {
+    u8 *parts = func_800E6DDC_ovl1(0);
+    s8 colours[2]; // unused; the ROM's frame has these 8 bytes
+    Row *row = D_8014F7B0;
+    s32 i;
+
+    bzero(parts, 0x3F);
+    for (i = 0; i < 0xD; i++, row++) {
+        parts[row->unk4 * 3] = D_80105A00[i];
+        if (row->unk3 != 0) {
+            parts[row->unk4 * 3 + 1] = D_8014E3DC[D_801064E0[row->unk2]];
+            if (row->unk3 == 2) {
+                parts[row->unk4 * 3 + 2] = D_8014E3DC[D_801064E0[row->unk2 + 1]];
+            }
+        }
+    }
+    D_801064E0[0x1B] = 2;
+}

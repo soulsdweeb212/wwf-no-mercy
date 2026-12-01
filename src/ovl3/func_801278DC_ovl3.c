@@ -1,0 +1,135 @@
+#include "common.h"
+
+typedef struct {
+    u32 w0;
+    u32 w1;
+} Gfx;
+
+#define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
+
+typedef struct {
+    s32 min;
+    s32 max;
+} Range;
+
+typedef struct {
+    s16 x;
+    s16 y;
+    s16 z;
+    u16 flag;
+} Pos;
+
+typedef struct {
+    s32 unk0;
+    Pos *unk4;
+} Sub;
+
+typedef struct {
+    u8 pad0[0x4C];
+    s8 unk4C;
+    u8 pad4D[0x15];
+    u16 unk62;
+    s32 unk64;
+    Sub *unk68;
+    u8 pad6C[8];
+    s16 unk74;
+    s16 unk76;
+} Part;
+
+extern s16 D_8014E570[];
+
+s32 func_800DD6C4_ovl1(s32, s32);
+s32 func_800DF4D0_ovl1(s32, s32);
+void func_8011E2B4_ovl3(Gfx **, s32, s32, s32, Range *, Range *);
+void func_80127274_ovl3(Gfx **, Part *, Pos *, s32, s32, s32, s32, s32, s32);
+void func_80127478_ovl3(Gfx **, Part *, s32, s32, s32, s32, s32, s32);
+s32 func_80127880_ovl3(s32, s32);
+
+void func_801278DC_ovl3(Gfx **arg0, Part *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    Range x;
+    Range y;
+    Gfx *g;
+    s32 flags;
+    s32 i;
+    s32 j;
+    s32 max;
+    s32 text;
+    s32 dy;
+
+    g = *arg0;
+    flags = 0x8030;
+    switch (arg3) {
+    case 6:
+        for (i = 0; i < 8; i++) {
+            if (arg1->unk62 == 2) {
+                for (j = 0; j < 2; j++) {
+                    if (i != arg1->unk74 || j != arg1->unk76) {
+                        func_80127478_ovl3(&g, arg1, j, i, arg2, arg4, arg5, 1);
+                    }
+                }
+            } else if (i != arg1->unk74) {
+                func_80127478_ovl3(&g, arg1, 0, i, arg2, arg4, arg5, 1);
+                func_80127478_ovl3(&g, arg1, 1, i, arg2, arg4, arg5, 1);
+            }
+        }
+        if (arg1->unk74 >= 0) {
+            if (arg1->unk62 == 2) {
+                func_80127478_ovl3(&g, arg1, arg1->unk76, arg1->unk74, arg2, arg4, arg5, 0);
+            } else {
+                func_80127478_ovl3(&g, arg1, 0, arg1->unk74, arg2, arg4, arg5, 2);
+                func_80127478_ovl3(&g, arg1, 1, arg1->unk74, arg2, arg4, arg5, 2);
+            }
+        }
+        break;
+    case 0:
+    case 1:
+        flags = 0x8830;
+        if (arg3 == 1) {
+            flags = 0x8870;
+            j = 2;
+            max = 410;
+        } else {
+            j = 1;
+            max = 95;
+        }
+        for (i = 0; i < 3; i++) {
+            if (D_8014E570[i * 3 + j] != 0) {
+                text = func_800DF4D0_ovl1(D_8014E570[i * 3 + j], flags);
+            } else if (arg1->unk74 <= max) {
+                text = func_800DF4D0_ovl1(arg1->unk74, flags);
+            } else {
+                text = func_800DD6C4_ovl1(0xF316, flags);
+            }
+            if (text != 0) {
+                func_80127274_ovl3(&g, arg1, arg1->unk68->unk4, 0, D_8014E570[i * 3] * (arg2 * 17.5) * (1.0 / 127), text, arg4, arg5, i != 2);
+            }
+        }
+        break;
+    default:
+        j = arg1->unk74 - arg1->unk4C;
+        for (i = 0; i < 8; i++) {
+            if (i != j) {
+                text = func_800DD6C4_ovl1(func_80127880_ovl3(arg3, arg1->unk4C + i), flags);
+                if (text != 0) {
+                    func_80127274_ovl3(&g, arg1, arg1->unk68->unk4, 0, i * (arg2 * 14.0) * (1.0 / 127), text, arg4, arg5, 1);
+                }
+            }
+        }
+        if (j >= 0 && j < 8) {
+            dy = j * (arg2 * 14.0) * (1.0 / 127);
+            text = func_800DD6C4_ovl1(func_80127880_ovl3(arg3, arg1->unk74), flags);
+            if (text != 0) {
+                func_80127274_ovl3(&g, arg1, arg1->unk68->unk4, 0, dy, text, arg4, arg5, 0);
+            }
+        }
+        if (arg1->unk76 >= 9) {
+            x.min = arg4 + 4;
+            x.max = arg4 + 0xC;
+            y.min = -7;
+            y.max = arg2 * (98.0 / 127) + 7.0;
+            func_8011E2B4_ovl3(&g, arg1->unk4C, 8, arg1->unk76, &x, &y);
+        }
+        break;
+    }
+    *arg0 = g;
+}

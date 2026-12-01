@@ -1,0 +1,72 @@
+#include "common.h"
+
+typedef struct {
+    u8 pad0[0x12];
+    s16 unk12;
+} ItemDef;
+
+typedef struct {
+    u8 pad0[0x64];
+    ItemDef *unk64;
+} Part;
+
+typedef struct {
+    s32 unk0;
+    s16 unk4;
+} Menu;
+
+extern u16 D_8010663E;
+extern u16 D_80106640;
+extern s16 D_800457A4;
+extern s16 D_8015832C;
+extern s16 D_8015B7C8;
+extern s32 D_8015B9E0;
+
+s32 func_8010CE74_ovl3(Menu *, s32);
+s32 func_8010D44C_ovl3(Menu *, Part *);
+void func_8010B5D4_ovl3(s32, s32);
+s32 func_8010F0A8_ovl3(s32, Menu *, Part *);
+s32 func_80110788_ovl3(Menu *, s32);
+
+s32 func_80110C20_ovl3(Menu *menu, Part *part) {
+    s32 r = -1;
+    s32 buttons;
+    s32 old;
+
+    if ((D_8010663E & 0x9000) && part->unk64->unk12 >= 0) {
+        old = -1;
+        if (D_8010663E & 0x1000) {
+            r = func_8010CE74_ovl3(menu, part->unk64->unk12);
+        } else {
+            old = D_8015832C;
+            func_8010B5D4_ovl3(D_800457A4, menu->unk4);
+            r = part->unk64->unk12;
+        }
+        r = func_8010F0A8_ovl3(r, menu, part);
+        D_8015B7C8 = 1;
+        if (!(D_8010663E & 0x1000) && D_8015832C != old && D_8015B9E0 < 0) {
+            D_8015B9E0 = 0x402;
+        }
+    } else {
+        buttons = D_8010663E | D_80106640;
+        if (buttons & 0x4000) {
+            r = func_8010D44C_ovl3(menu, part);
+            if (r == 0x200 && D_8015832C > 0) {
+                D_8015B9E0 = 0x403;
+            }
+            if (r != 0x200 && r >= 0) {
+                if (r != D_800457A4) {
+                    r = func_8010F0A8_ovl3(r, menu, part);
+                    D_8015B7C8 = 1;
+                }
+            }
+        } else if (part->unk64->unk12 >= 0) {
+            if (buttons & 0x20) {
+                r = func_80110788_ovl3(menu, 0);
+            } else if (buttons & 0x10) {
+                r = func_80110788_ovl3(menu, 1);
+            }
+        }
+    }
+    return r;
+}

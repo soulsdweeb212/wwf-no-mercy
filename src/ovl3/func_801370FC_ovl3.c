@@ -1,0 +1,13 @@
+#include "common.h"
+
+s32 func_8000AE78(s32);
+u8 func_800D9AB0_ovl1(s16, s16, s16);
+u8 *func_8000A830(s32, s32);
+s32 func_8003D7C0(u8 *);
+
+s32 func_801370FC_ovl3(s32 arg0) {
+    if (func_8000AE78(arg0) == 0 || func_800D9AB0_ovl1(0, arg0, 0) == 0) {
+        return 0;
+    }
+    return func_8003D7C0(func_8000A830(arg0, 0)) != 0;
+}

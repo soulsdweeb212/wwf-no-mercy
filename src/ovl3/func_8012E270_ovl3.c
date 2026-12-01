@@ -1,0 +1,21 @@
+#include "common.h"
+
+s32 func_801091F0_ovl3(void);
+s32 func_8012DF98_ovl3(void);
+s32 func_8012E934_ovl3(void);
+
+s32 func_8012E270_ovl3(void) {
+    switch (func_801091F0_ovl3()) {
+    case 0:
+    case 2:
+    case 4:
+    case 5:
+    case 6:
+        return 0x15;
+    case 1:
+        return func_8012DF98_ovl3();
+    case 3:
+    default:
+        return func_8012E934_ovl3();
+    }
+}

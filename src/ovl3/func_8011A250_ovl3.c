@@ -1,0 +1,126 @@
+#include "common.h"
+
+typedef struct {
+    u32 w0;
+    u32 w1;
+} Gfx;
+
+#define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
+
+typedef struct {
+    u8 pad0[0x68];
+    s16 unk68;
+    s16 unk6A;
+} S800A8458;
+
+typedef struct {
+    u8 pad0[2];
+    u16 unk2;
+} S800A4038;
+
+typedef struct {
+    u8 pad0[3];
+    s8 unk3;
+} S800A8958;
+
+typedef struct {
+    u8 pad0[0x2458];
+    u8 unk2458;
+    u8 unk2459;
+    u8 unk245A;
+    u8 unk245B;
+} S800A1974;
+
+typedef struct {
+    u8 pad0[0x4C];
+    s8 unk4C;
+} Part;
+
+extern S800A8458 D_800A8458;
+extern S800A4038 D_800A4038;
+extern S800A8958 D_800A8958;
+extern S800A1974 D_800A1974;
+extern char D_8014A6C0[][3];
+extern Part *D_8015A0B4;
+extern s32 D_80158160;
+extern s32 D_8015829C;
+s8 func_8000AB9C(s32, s32);
+char *func_8000A830(s32, s32);
+void func_80114294_ovl3(Gfx **, u16, s32, s32, s32, s32, u8);
+void func_800DCB14_ovl1();
+
+void func_8011A250_ovl3(Gfx **arg0) {
+    Gfx *g;
+    u16 id;
+    s8 costume;
+    s16 time;
+    s32 min;
+    s32 sec;
+    s32 frac;
+    s32 marks;
+    s32 pins;
+    s32 submits;
+    s32 kos;
+    s32 text;
+    u16 pic;
+
+    g = *arg0;
+    GW(g++, 0xE200001C, 0x504240);
+    GW(g++, 0xFC5196A3, 0x112CFE7F);
+    GW(g++, 0xFA000000, 0xFF);
+    func_800DCB14_ovl1(&g, "RESULT", 0x82, 0x4B, 0xFF, 0x8030, 0x5A, 0x12);
+    id = D_800A4038.unk2;
+    costume = D_800A8958.unk3;
+    time = D_800A8458.unk68;
+    min = (s16)(time / 60);
+    sec = (s16)(time % 60);
+    frac = D_800A8458.unk6A;
+    marks = D_800A1974.unk2458;
+    pins = D_800A1974.unk2459;
+    submits = D_800A1974.unk245A;
+    kos = D_800A1974.unk245B;
+    func_800DCB14_ovl1(&g, func_8000A830(id, costume), 0x8C, 0x6E, 0xFF, 0x8030, 0x8C, 0x12);
+    pic = func_8000AB9C(id, costume) + 0x45B3;
+    func_80114294_ovl3(&g, pic, 0x69, 0x8C, 0xA5, 0xB4, 0xFF);
+    func_800DCB14_ovl1(&g, "Time", 0xFA, 0x50, 0xFF, 0x30, 0x3C, 0xF);
+    if (min < 10) {
+        text = (s32)D_8014A6C0[min];
+    } else {
+        text = min;
+    }
+    func_800DCB14_ovl1(&g, text, 0x140, 0x50, 0xFF, 0x30, 0x1E, 0xF);
+    func_800DCB14_ovl1(&g, ":", 0x14F, 0x50, 0xFF, 0x30, 0x14, 0xF);
+    if (sec < 10) {
+        text = (s32)D_8014A6C0[sec];
+    } else {
+        text = sec;
+    }
+    func_800DCB14_ovl1(&g, text, 0x15E, 0x50, 0xFF, 0x30, 0x1E, 0xF);
+    func_800DCB14_ovl1(&g, ":", 0x16D, 0x50, 0xFF, 0x30, 0x14, 0xF);
+    if (frac < 10) {
+        text = (s32)D_8014A6C0[frac];
+    } else {
+        text = frac;
+    }
+    func_800DCB14_ovl1(&g, text, 0x17C, 0x50, 0xFF, 0x30, 0x1E, 0xF);
+    func_800DCB14_ovl1(&g, "Marks", 0xFA, 0x5F, 0xFF, 0x30, 0x3C, 0xF);
+    text = D_8015829C;
+    func_800DCB14_ovl1(&g, text, 0x15E, 0x5F, 0xFF, 0x30, 0x3C, 0xF);
+    func_800DCB14_ovl1(&g, "Pin Fall", 0xFA, 0x6E, 0xFF, 0x30, 0x3C, 0xF);
+    func_800DCB14_ovl1(&g, marks, 0x15E, 0x6E, 0xFF, 0x30, 0x3C, 0xF);
+    func_800DCB14_ovl1(&g, "Submit", 0xFA, 0x7D, 0xFF, 0x30, 0x3C, 0xF);
+    func_800DCB14_ovl1(&g, pins, 0x15E, 0x7D, 0xFF, 0x30, 0x3C, 0xF);
+    /* the ROM gives this string 8 bytes: at least one more zero behind it */
+    func_800DCB14_ovl1(&g, "TKO\0", 0xFA, 0x8C, 0xFF, 0x30, 0x3C, 0xF);
+    func_800DCB14_ovl1(&g, submits, 0x15E, 0x8C, 0xFF, 0x30, 0x3C, 0xF);
+    func_800DCB14_ovl1(&g, "LOSE", 0xFA, 0x9B, 0xFF, 0x30, 0x3C, 0xF);
+    func_800DCB14_ovl1(&g, kos, 0x15E, 0x9B, 0xFF, 0x30, 0x3C, 0xF);
+    func_80114294_ovl3(&g, 0x1D9, 0xDC, 0xA0, 0x116, 0xBE, 0xFF);
+    if (D_8015A0B4->unk4C > 0) {
+        text = D_80158160 / 60 * (0x3D - D_8015A0B4->unk4C);
+    } else {
+        text = D_80158160;
+    }
+    func_800DCB14_ovl1(&g, text, 0x15E, 0xAF, 0xFF, 0x30, 0x3C, 0xF);
+    *arg0 = g;
+}

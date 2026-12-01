@@ -1,0 +1,84 @@
+#include "common.h"
+
+typedef struct {
+    u8 pad0[0x40];
+    f32 unk40;
+    f32 unk44;
+    s16 unk48;
+    u16 unk4A;
+    s8 unk4C;
+    s8 unk4D;
+    s8 unk4E;
+    u8 pad4F[0x50 - 0x4F];
+    s16 unk50;
+    u8 pad52[0x56 - 0x52];
+    u8 unk56;
+    u8 pad57[0x5A - 0x57];
+    u16 unk5A;
+    s16 unk5C;
+    u8 pad5E[0x60 - 0x5E];
+    u16 unk60;
+    u16 unk62;
+    void *unk64;
+    void *unk68;
+    u8 pad6C[0x74 - 0x6C];
+    s16 unk74;
+    s16 unk76;
+    s16 unk78;
+    s16 unk7A;
+    u8 pad7C[0x88 - 0x7C];
+} Part;
+
+typedef struct {
+    u8 pad0[4];
+    s16 unk4;
+    u8 pad6[0xA - 6];
+    u16 unkA;
+    u8 padC[0x14 - 0xC];
+    Part *unk14;
+    u8 pad18[0x138 - 0x18];
+} Menu;
+
+typedef struct {
+    u8 pad0[0x32];
+    s16 unk32;
+} Src;
+
+typedef struct {
+    u8 pad0[0x68];
+    Src unk68[7];
+} Unk800A3E48;
+
+extern Menu D_80159E30;
+extern Unk800A3E48 D_800A3E48;
+void func_800E3664_ovl1(void);
+s32 func_8000A830(s32, s32);
+s32 func_8003D7C0(s32);
+s16 func_8010BE34_ovl3(Menu *, s32);
+
+void func_80133CD8_ovl3(void) {
+    Menu *m = &D_80159E30;
+    Part *p = m->unk14;
+    s32 i;
+
+    func_800E3664_ovl1();
+    for (i = 0; i < 8; p++, i++) {
+        if (i == 7) {
+            if (func_8003D7C0(func_8000A830(0xC00, 0)) == 0) {
+                p->unk4A |= 1;
+            } else {
+                p->unk4A &= 0xFFF0;
+            }
+        } else {
+            if (D_800A3E48.unk68[i].unk32 != 0 && !(D_800A3E48.unk68[i].unk32 & 2)) {
+                p->unk4A |= 8;
+            } else {
+                p->unk4A &= ~8;
+            }
+        }
+    }
+    D_80159E30.unk4 = 0;
+    if (m->unk14[m->unk4].unk4A & 0xF) {
+        m->unk4 = func_8010BE34_ovl3(m, 0x100);
+    }
+}

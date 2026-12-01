@@ -1,0 +1,35 @@
+#include "common.h"
+
+typedef struct {
+    u32 w0;
+    u32 w1;
+} Gfx;
+
+#define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
+
+typedef struct {
+    u8 pad0[0x60];
+    u16 unk60;
+    u16 unk62;
+} Obj;
+
+extern u16 D_8014E508[];
+s32 func_800E0AF0_ovl1(Gfx **, s32, s32, s32);
+
+void func_80120530_ovl3(Gfx **arg0, Obj *arg1) {
+    Gfx *g;
+    s32 n;
+    s32 k;
+
+    g = *arg0;
+    k = (arg1->unk62 >> 2) & 3;
+    n = arg1->unk62 & 3;
+    GW(g++, 0xFC5196A3, 0x112CFE7F);
+    func_800E0AF0_ovl1(&g, n << 6, 0x40, D_8014E508[k]);
+    if (arg1->unk60 & 1) {
+        GW(g++, 0x07000206, 0x604);
+    } else {
+        GW(g++, 0x07080A0E, 0x80E0C);
+    }
+    *arg0 = g;
+}

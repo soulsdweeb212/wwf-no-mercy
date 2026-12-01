@@ -1,0 +1,61 @@
+#include "common.h"
+
+typedef struct {
+    u32 w0;
+    u32 w1;
+} Gfx;
+
+#define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
+
+typedef struct {
+    s32 min;
+    s32 max;
+} Range;
+
+typedef struct {
+    Range y;
+    Range x;
+} Box;
+
+typedef struct {
+    u8 pad0[0x48];
+    s16 unk48;
+    u8 pad4A[0xA];
+    s16 unk54;
+    u8 pad56[0xA];
+    u16 unk60;
+    u16 unk62;
+} Obj;
+
+extern u16 D_80147F76;
+s32 func_800E06D8_ovl1(Gfx **, s32);
+void func_8011E804_ovl3(s32, Box *);
+void func_8011E83C_ovl3(Gfx **, Box *, s32);
+
+void func_8011E9C0_ovl3(Gfx **arg0, Obj *arg1) {
+    Box b;
+    Gfx *g;
+    s32 n;
+
+    g = *arg0;
+    if (arg1->unk60 != 0x8109 && func_800E06D8_ovl1(&g, D_80147F76) != 0 && arg1->unk60 == 0x8126) {
+        GW(g++, 0xFC5196A3, 0x112CFE7F);
+        GW(g++, 0xFA000000, 0xFF);
+        GW(g++, 0xE200001C, 0x504240);
+        GW(g++, 0xE3001001, 0x8000);
+        func_8011E804_ovl3(arg1->unk62, &b);
+        n = arg1->unk48;
+        if (n <= 0) {
+            n += 0x7F;
+        }
+        b.y.min += (-12.0 - b.y.min) * n * (1.0 / 127);
+        b.y.max += (180.0 - b.y.max) * n * (1.0 / 127);
+        b.x.min += (-132.0 - b.x.min) * n * (1.0 / 127);
+        b.x.max += (132.0 - b.x.max) * n * (1.0 / 127);
+        func_8011E83C_ovl3(&g, &b, arg1->unk54);
+        *arg0 = g;
+    } else {
+        GW(g++, 0xDF000000, 0);
+        *arg0 = g;
+    }
+}

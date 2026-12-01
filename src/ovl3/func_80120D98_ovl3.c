@@ -1,0 +1,113 @@
+#include "common.h"
+
+typedef struct {
+    u32 w0;
+    u32 w1;
+} Gfx;
+
+typedef struct {
+    s32 min;
+    s32 max;
+} Range;
+
+typedef struct {
+    s16 x, y, z;
+    u16 flag;
+} Pos;
+
+typedef struct {
+    s32 unk0;
+    Pos *unk4;
+} Sub;
+
+#define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
+
+typedef struct {
+    u8 pad0[0x56];
+    u8 unk56;
+    u8 unk57;
+    u8 pad58[0x10];
+    Sub *unk68;
+} Obj;
+
+typedef struct {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+    s16 unk8;
+} Title;
+
+typedef struct {
+    s16 unk0;
+    char name[0x36];
+} Wrestler;
+
+extern Title *D_800F612C;
+extern Wrestler D_800A99B4[];
+
+s32 func_8000AE38(s32);
+s32 func_8000ADFC(s32);
+char *func_8000A830(s32, s32);
+void func_8000A3B8(Gfx **);
+void func_8011BD60_ovl3(Gfx *, s32, s32);
+void func_80122D88_ovl3(Gfx **, s32, Range *, Range *);
+char *func_80112DD8_ovl3(Title *, s32);
+void func_8011D5C8_ovl3(Gfx **, char *, s32, Range *, Range *, s32, s32);
+
+void func_80120D98_ovl3(Gfx **arg0, Obj *arg1, s32 arg2, s32 arg3, s32 arg4) {
+    Range x;
+    Range y;
+    Gfx *g;
+    Pos *pos;
+    Title *title;
+    s32 id;
+    s32 i;
+
+    g = *arg0;
+    pos = arg1->unk68->unk4;
+    id = func_8000AE38(arg2);
+    func_8011BD60_ovl3(g++, arg1->unk57, arg1->unk56);
+    GW(g++, 0xFC5196A3, 0x112CFE7F);
+    GW(g++, 0xFA000000, 0x80);
+    y.min = pos[1].y + arg3;
+    y.max = pos[10].y + arg3;
+    if (arg4 != 0) {
+        for (i = 0; i < 6; i++) {
+            x.min = pos[i + 1].x;
+            x.max = pos[i + 2].x;
+            if (i & 1) {
+                func_80122D88_ovl3(&g, 0x4591, &x, &y);
+            } else {
+                func_80122D88_ovl3(&g, 0x4590, &x, &y);
+            }
+        }
+    } else {
+        x.min = pos[0].x;
+        x.max = pos[9].x;
+        func_80122D88_ovl3(&g, 0x4A, &x, &y);
+    }
+    func_8011BD60_ovl3(g++, 0, arg1->unk56);
+    func_8000A3B8(&g);
+    title = &D_800F612C[arg2];
+    if (arg4 != 0) {
+        x.min = pos[0].x;
+        x.max = pos[7].x;
+        func_8011D5C8_ovl3(&g, func_80112DD8_ovl3(title, 1), 0x30, &x, &y, 0, 0x90);
+        x.min = pos[1].x;
+        x.max = pos[0].x;
+    } else {
+        x.min = pos[12].x;
+        x.max = pos[6].x;
+        func_8011D5C8_ovl3(&g, func_80112DD8_ovl3(title, 0), 0x30, &x, &y, 0, 0x80);
+        if ((id & 0xF00) < 0xD00) {
+            x.min = pos[13].x;
+            x.max = pos[9].x;
+            func_8011D5C8_ovl3(&g, D_800A99B4[func_8000ADFC(id)].name, 0x30, &x, &y, 0, 0x60);
+        }
+        x.min = pos[0].x;
+        x.max = pos[3].x;
+    }
+    func_8011D5C8_ovl3(&g, func_8000A830(id, 0), 0x30, &x, &y, 0, 0x80);
+    *arg0 = g;
+}

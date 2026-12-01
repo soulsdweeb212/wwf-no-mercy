@@ -1,0 +1,132 @@
+#include "common.h"
+
+typedef struct {
+    s8 unk0;
+    s8 unk1;
+    s8 unk2;
+    s8 unk3;
+} Rule;
+
+typedef struct {
+    u8 pad0[0x104];
+    s32 unk104;
+} Game;
+
+typedef struct {
+    u8 pad0[0x34];
+    s32 unk34;
+} Career;
+
+extern Game D_800A9478;
+extern Career D_800AA050;
+extern s8 D_80158154[6];
+extern s8 D_80158158;
+extern s8 D_80158298;
+extern Rule D_801582C8[24];
+extern Rule *D_8015B928;
+s32 func_801091F0_ovl3(void);
+void func_800E4420_ovl1(void);
+
+void func_8010D874_ovl3(s32 arg0) {
+    s32 i;
+    s32 flags;
+
+    if (arg0 >= 3) {
+        D_800AA050.unk34 = -1;
+        for (i = 0; i < 6; i++) {
+            if ((i == 3) & (arg0 == 4)) {
+                D_80158154[i] = 0;
+            } else {
+                D_80158154[i] = -1;
+            }
+        }
+        D_80158158 = -2;
+    } else {
+        if (arg0 == 0) {
+            func_800E4420_ovl1();
+        } else {
+            flags = D_800A9478.unk104;
+            i = -1;
+            switch (func_801091F0_ovl3()) {
+            case 0:
+                if (flags & 0x10) {
+                    i = 4;
+                } else if (flags & 1) {
+                    i = 0;
+                } else if (flags & 2) {
+                    i = 1;
+                } else if (flags & 4) {
+                    i = 2;
+                } else {
+                    i = 3;
+                }
+                break;
+            case 1:
+                if (flags & 0x20000) {
+                    i = 5;
+                } else if (flags & 0x10000) {
+                    i = 7;
+                } else {
+                    i = 6;
+                }
+                break;
+            case 3:
+                if (flags & 0x10) {
+                    i = 10;
+                } else if (flags & 1) {
+                    i = (flags & 0x40) ? 11 : 8;
+                } else {
+                    i = (flags & 0x40) ? 12 : 9;
+                }
+                break;
+            case 5:
+                if (flags & 1) {
+                    i = 16;
+                } else if (flags & 2) {
+                    i = 17;
+                } else if (flags & 4) {
+                    i = 18;
+                } else {
+                    i = 19;
+                }
+                break;
+            case 4:
+                if (flags & 1) {
+                    i = 13;
+                } else if (flags & 4) {
+                    i = 14;
+                } else {
+                    i = 15;
+                }
+                break;
+            case 6:
+                if (flags & 1) {
+                    i = 20;
+                } else if (flags & 2) {
+                    i = 21;
+                } else if (flags & 4) {
+                    i = 22;
+                } else {
+                    i = 23;
+                }
+                break;
+            case 2:
+                break;
+            }
+            if (i >= 0) {
+                D_80158298 = i;
+                D_8015B928 = &D_801582C8[i];
+            }
+        }
+        for (i = 0; i < 6; i++) {
+            if ((i == 2) & (arg0 == 2)) {
+                continue;
+            }
+            if (i == 4) {
+                D_80158158 = -2;
+            } else {
+                D_80158154[i] = -1;
+            }
+        }
+    }
+}

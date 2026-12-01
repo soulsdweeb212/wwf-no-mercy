@@ -1,0 +1,131 @@
+#include "common.h"
+
+typedef struct {
+    s16 unk0;
+    s16 unk2;
+    u8 pad4[0xA];
+    u8 unkE;
+    u8 unkF;
+} ItemDef;
+
+typedef struct {
+    u8 pad0[0x40];
+    f32 unk40;
+    f32 unk44;
+    s16 unk48;
+    u16 unk4A;
+    s8 unk4C;
+    u8 pad4D;
+    s8 unk4E;
+    s8 unk4F;
+    s16 unk50;
+    u8 pad52[4];
+    u8 unk56;
+    u8 pad57[9];
+    u16 unk60;
+    u16 unk62;
+    ItemDef *unk64;
+    s32 unk68;
+    u8 pad6C[8];
+    s16 unk74;
+    s16 unk76;
+    u8 pad78[0x10];
+} Part;
+
+typedef struct {
+    s32 unk0;
+    s16 unk4;
+    s16 unk6;
+    s16 unk8;
+    u16 unkA;
+    s16 unkC;
+    s16 unkE;
+    s32 unk10;
+    Part *unk14;
+    u8 pad18[0x120];
+} Menu;
+
+typedef struct {
+    u16 unk0;
+    u8 unk2;
+    u8 unk3;
+    u8 pad4[8];
+} Slot;
+
+typedef struct {
+    u8 pad0[0x100];
+    s8 unk100;
+    u8 pad101[3];
+    s32 unk104;
+    s16 unk108;
+    s16 unk10A;
+    s16 unk10C;
+    s16 unk10E;
+    s16 unk110;
+    s16 unk112;
+    s16 unk114;
+    s16 unk116;
+    s16 unk118;
+    u8 pad11A[0xE];
+    Slot unk128[50];
+    u8 unk380[16];
+    u8 unk390[16];
+} Game;
+
+extern Game D_800A9478;
+
+extern Menu D_80158D20;
+extern u16 D_80106640;
+extern u16 D_80106644[];
+extern s32 D_8015B9E0;
+
+s32 func_8010AD10_ovl3(s32);
+
+s32 func_8012E4D0_ovl3(void) {
+    Menu *m = &D_80158D20;
+    Part *p = m->unk14;
+    s32 r = -1;
+    s32 n;
+    s32 c;
+    s32 k;
+    s32 i;
+    u32 btn;
+
+    n = p[4].unk4C;
+    for (i = 0; i < 4; i++, p++) {
+        k = func_8010AD10_ovl3(i);
+        if (k == 0 || (k == 1 && m->unk4 != 0)) {
+            btn = 0;
+        } else {
+            btn = D_80106644[k];
+        }
+        if (i == m->unk4) {
+            btn |= D_80106640;
+        }
+        c = p->unk4C;
+        if ((btn & 0x200) && c >= 2) {
+            c--;
+            n++;
+        } else if ((btn & 0x100) && n != 0) {
+            c++;
+            n--;
+        } else if ((D_80106640 & 0x1000) && n == 0) {
+            D_80158D20.unk4 = 5;
+            D_8015B9E0 = 0x402;
+        }
+        if (c != p->unk4C) {
+            r = 8;
+            p->unk4C = c;
+            D_8015B9E0 = 0x404;
+        }
+    }
+    if (m->unk14[4].unk4C != n) {
+        m->unk14[4].unk4C = n;
+        if (n == 0) {
+            m->unk14[5].unk4A &= 0xFFFB;
+        } else {
+            m->unk14[5].unk4A |= 4;
+        }
+    }
+    return r;
+}

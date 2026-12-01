@@ -1,0 +1,78 @@
+#include "common.h"
+
+typedef struct {
+    s16 unk0[9][2];
+    s16 unk24;
+    u8 pad26[0x12];
+} Row;
+
+typedef struct {
+    u8 pad0[0x104];
+    s32 unk104;
+    u8 pad108[6];
+    s16 unk10E;
+    u8 pad110[0x14];
+    Row *unk124;
+} Game;
+
+extern Game D_800A9478;
+
+typedef struct {
+    u8 pad0[0x34];
+    s32 unk34;
+} Career;
+
+extern Career D_800AA050;
+extern Row D_800A9990[];
+extern Row D_8015B828[];
+extern s32 D_8015B80C;
+extern u16 D_800457A4;
+extern s32 D_80147F20;
+
+s32 func_801371EC_ovl3(s32);
+s32 func_801091F0_ovl3(void);
+void func_80110F58_ovl3(s32);
+void func_80137714_ovl3(s32);
+void func_80109264_ovl3(void);
+void func_80110DF4_ovl3(s32);
+void func_80109324_ovl3(s32);
+
+void func_80110FD0_ovl3(s32 arg0, s32 arg1) {
+    while (func_801371EC_ovl3(D_800A9478.unk10E) == 0) {
+        if (++D_800A9478.unk10E >= 0xC) {
+            D_800A9478.unk10E = 0;
+        }
+    }
+    if (func_801091F0_ovl3() == 0xC) {
+        func_80110F58_ovl3(arg0 - 0x1A);
+        D_800A9478.unk124 = &D_8015B828[arg0 - 0x1A];
+        D_8015B80C = 0x83;
+    } else {
+        D_800A9478.unk124 = &D_800A9990[D_800A9478.unk10E];
+    }
+    func_80137714_ovl3(arg0);
+    if (D_800457A4 != 0x1A && D_800457A4 != 0x1B) {
+        D_80147F20 = 0;
+    }
+    if (arg1 != 0) {
+        Career *q = &D_800AA050;
+        s32 flags = D_800A9478.unk104;
+        if (q->unk34 >= 0) {
+            if (flags & 2) {
+                if (q->unk34 != 1) {
+                    q->unk34 = -1;
+                }
+            } else {
+                if (q->unk34 == 1) {
+                    q->unk34 = -1;
+                }
+            }
+        }
+        if (D_800AA050.unk34 == -1) {
+            func_80109264_ovl3();
+        } else {
+            func_80110DF4_ovl3(1);
+        }
+    }
+    func_80109324_ovl3(D_80147F20);
+}

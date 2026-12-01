@@ -1,0 +1,195 @@
+#include "common.h"
+
+typedef struct {
+    s16 unk0;
+    s16 unk2;
+    u16 unk4;
+    u8 unk6[4];
+    u8 padA[4];
+    u8 unkE;
+    u8 unkF;
+} ItemDef;
+
+typedef struct {
+    u8 pad0[0x40];
+    f32 unk40;
+    f32 unk44;
+    s16 unk48;
+    u16 unk4A;
+    s8 unk4C;
+    s8 unk4D;
+    s8 unk4E;
+    s8 unk4F;
+    s16 unk50;
+    u8 pad52[4];
+    u8 unk56;
+    u8 pad57[3];
+    u16 unk5A;
+    u16 unk5C;
+    u16 unk5E;
+    u16 unk60;
+    u16 unk62;
+    ItemDef *unk64;
+    s32 unk68;
+    u8 pad6C[8];
+    s16 unk74;
+    s16 unk76;
+    s16 unk78;
+    s16 unk7A;
+    s16 unk7C;
+    u8 pad7E[0xA];
+} Part;
+
+typedef struct {
+    s32 unk0;
+    s16 unk4;
+    s16 unk6;
+    s16 unk8;
+    u16 unkA;
+    s16 unkC;
+    s16 unkE;
+    s32 unk10;
+    Part *unk14;
+    u8 pad18[0x120];
+} Menu;
+
+typedef struct {
+    u8 pad0[4];
+    s16 unk4;
+    u8 pad6[0xE];
+} Row;
+
+typedef struct {
+    u8 pad0[0x100];
+    s8 unk100;
+} Game;
+
+typedef struct {
+    u8 pad0[0x23C];
+    s32 unk23C;
+} S800A84F0;
+
+typedef struct {
+    u16 unk0[3];
+    u16 unk6;
+    u16 unk8;
+} Pad;
+
+s32 func_8010BE34_ovl3(Menu *, s32);
+s32 func_8012EC18_ovl3(void);
+void func_8010B5D4_ovl3(s32, s32);
+void func_8012D2EC_ovl3(s32);
+extern Menu D_80159950;
+extern Game D_800A9478;
+extern S800A84F0 D_800A84F0;
+extern s8 D_800A9460; /* D_800A945C + 4 */
+extern Row D_80150AA0[];
+extern s8 D_8015834C[];
+extern Pad D_80106638;
+extern s16 D_800457A4;
+extern s32 D_8015B9E0;
+
+s32 func_8013F584_ovl3(void) {
+    s32 ret;
+    s32 last;
+    s32 cur;
+    s32 n;
+    u32 buttons;
+    Part *p;
+
+    last = 8;
+    if (D_800A9478.unk100 == 10) {
+        last = 7;
+    }
+    cur = D_80159950.unk4;
+    ret = 0x12;
+    if (cur >= 8) {
+        p = &D_80159950.unk14[cur];
+        n = func_8010BE34_ovl3(&D_80159950, D_80106638.unk8);
+        if (n != cur) {
+            D_80159950.unk4 = n;
+            D_8015B9E0 = 0x401;
+        } else {
+            buttons = D_80106638.unk6 | D_80106638.unk8;
+            if (buttons & 0x9000) {
+                switch (p->unk60) {
+                    case 0x61C:
+                        func_8012EC18_ovl3();
+                        ret = 0x200;
+                        D_8015B9E0 = 0x402;
+                        break;
+                    case 0x627:
+                        func_8012EC18_ovl3();
+                        ret = 0x15;
+                        func_8010B5D4_ovl3(D_800457A4, cur);
+                        D_8015B9E0 = 0x402;
+                        break;
+                    case 0x628:
+                        func_8012EC18_ovl3();
+                        D_800A84F0.unk23C = 0x75;
+                        D_8015B9E0 = 0x402;
+                        break;
+                }
+            } else if (buttons & 0x4000) {
+                func_8012EC18_ovl3();
+                ret = 0x200;
+                D_8015B9E0 = 0x403;
+            }
+        }
+    } else {
+        buttons = D_80106638.unk6 | D_80106638.unk8;
+        if (buttons & 0x1000) {
+            if (D_800A9478.unk100 == 10) {
+                func_8012EC18_ovl3();
+                ret = 4;
+                func_8012D2EC_ovl3(4);
+            } else {
+                D_80159950.unk4 = 8;
+            }
+            D_8015B9E0 = 0x413;
+        } else if (buttons & 0x8400) {
+            if ((buttons & 0x8000) && cur == 7) {
+                ret = 0x14;
+                func_8010B5D4_ovl3(D_800457A4, cur);
+                D_8015B9E0 = 0x402;
+            } else {
+                cur++;
+                if (cur > last) {
+                    cur = 0;
+                }
+                D_80159950.unk4 = cur;
+                D_8015B9E0 = 0x401;
+            }
+        } else if (buttons & 0x100) {
+            if (cur != 7) {
+                if (++D_8015834C[cur] >= D_80150AA0[cur].unk4) {
+                    D_8015834C[cur] = 0;
+                }
+                D_8015B9E0 = 0x405;
+            }
+        } else if (buttons & 0x200) {
+            if (cur != 7) {
+                if (--D_8015834C[cur] < 0) {
+                    D_8015834C[cur] = D_80150AA0[cur].unk4 - 1;
+                }
+                D_8015B9E0 = 0x405;
+            }
+        } else if (buttons & 0x800) {
+            cur--;
+            if (cur < 0) {
+                cur = last;
+            }
+            D_80159950.unk4 = cur;
+            D_8015B9E0 = 0x401;
+        } else if (buttons & 0x4000) {
+            if (D_800A9478.unk100 == 10) {
+                func_8012D2EC_ovl3(D_800A9460);
+                ret = D_800A9460;
+            } else {
+                D_80159950.unk4 = 8;
+            }
+            D_8015B9E0 = 0x403;
+        }
+    }
+    return ret;
+}

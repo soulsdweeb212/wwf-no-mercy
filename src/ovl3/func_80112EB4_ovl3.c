@@ -1,0 +1,15 @@
+#include "common.h"
+
+char *func_80007F94(char *, char *);
+char *func_800096D0(char *, s32, s32);
+
+char *func_80112EB4_ovl3(char *out, s32 n) {
+    char *p;
+
+    if (n == 1) {
+        p = func_80007F94(out, "\x8f\x89");
+    } else {
+        p = func_800096D0(func_80007F94(out, "\x91\xe6"), n, 0);
+    }
+    return func_80007F94(p, "\x91\xe3");
+}

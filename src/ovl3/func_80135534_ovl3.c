@@ -1,0 +1,130 @@
+#include "common.h"
+
+typedef struct {
+    s16 unk0;
+    s16 unk2;
+    u8 pad4[0xA];
+    u8 unkE;
+    u8 unkF;
+} ItemDef;
+
+typedef struct {
+    u8 pad0[0x40];
+    f32 unk40;
+    f32 unk44;
+    s16 unk48;
+    u16 unk4A;
+    s8 unk4C;
+    s8 unk4D;
+    s8 unk4E;
+    s8 unk4F;
+    s16 unk50;
+    s16 unk52;
+    s16 unk54;
+    u8 unk56;
+    u8 pad57[3];
+    u16 unk5A;
+    u16 unk5C;
+    u16 unk5E;
+    u16 unk60;
+    u16 unk62;
+    ItemDef *unk64;
+    s32 unk68;
+    u8 pad6C[8];
+    s16 unk74;
+    s16 unk76;
+    u8 pad78[0x10];
+} Part;
+
+typedef struct {
+    s32 unk0;
+    s16 unk4;
+    s16 unk6;
+    s16 unk8;
+    u16 unkA;
+    s16 unkC;
+    s16 unkE;
+    s32 unk10;
+    Part *unk14;
+    u8 pad18[0x120];
+} Menu;
+
+typedef struct {
+    u8 pad0[0x104];
+    s32 unk104;
+    u8 pad108[0xA];
+    s16 unk112;
+} S800A9478;
+
+void func_80135180_ovl3(s32);
+s32 func_801091F0_ovl3(void);
+void func_8012DE88_ovl3(Part *, s8 *, s32);
+void func_8012DD2C_ovl3(s32, s32);
+s32 func_8010AE4C_ovl3(s32);
+void func_8000A358(s32, s32);
+extern S800A9478 D_800A9478;
+extern Menu D_8015A1D8;
+extern s8 D_8014FFF0[];
+extern s8 D_8014FFF8[];
+extern s8 D_80150000[];
+extern s8 D_80150008[];
+extern s8 D_80150010[];
+extern s8 D_80150018[];
+extern s8 D_80150020[];
+extern s8 D_8015002C[];
+extern s8 D_80150038[];
+extern s8 D_80150040[];
+extern s8 D_801500A4[];
+extern s8 D_801500AC[];
+
+void func_80135534_ovl3(s32 arg0) {
+    Menu *m = &D_8015A1D8;
+    Part *p;
+    s8 *tab;
+    s32 i;
+
+    m->unk14->unk60 = 0x2101;
+    if (m->unk4 == 0) {
+        func_80135180_ovl3(0);
+        p = &m->unk14[1];
+        for (i = 0; i < 8; i++, p++) {
+            p->unk4A |= 1;
+        }
+    } else {
+        func_80135180_ovl3(1);
+        if ((D_800A9478.unk104 & 0x80000) && D_800A9478.unk112 == 2) {
+            tab = (D_800A9478.unk104 & 2) ? D_801500AC : D_801500A4;
+        } else {
+            switch (func_801091F0_ovl3()) {
+            case 2:
+            case 3:
+                if (D_800A9478.unk104 & 0x80) {
+                    if (D_800A9478.unk104 & 1) {
+                        tab = D_80150008;
+                    } else {
+                        tab = (D_800A9478.unk104 & 4) ? D_80150010 : D_80150018;
+                    }
+                } else if (D_800A9478.unk104 & 0x200) {
+                    tab = D_8015002C;
+                } else if (D_800A9478.unk104 & 4) {
+                    tab = D_8014FFF8;
+                } else if (D_800A9478.unk104 & 2) {
+                    tab = D_80150020;
+                } else {
+                    tab = (D_800A9478.unk104 & 8) ? D_80150000 : D_8014FFF0;
+                }
+                break;
+            default:
+                tab = (D_800A9478.unk104 & 2) ? D_80150040 : D_80150038;
+                break;
+            }
+        }
+        func_8012DE88_ovl3(&m->unk14[1], tab, 8);
+        func_8012DD2C_ovl3(0x19, 0);
+    }
+    if (arg0 != 0) {
+        for (i = 0; i < 4; i++) {
+            func_8000A358(func_8010AE4C_ovl3(i), 0x8030);
+        }
+    }
+}
