@@ -31,7 +31,7 @@ void func_800DBE60(Gfx **dl, Sprite *spr) {
     if (spr->id != -1) {
         gfx = *dl;
         tex = spr->tex;
-        scale = spr->scale * 0.01;
+        scale = spr->scale * 0.5;
         GFX(gfx++, 0xFC5196A3, 0x112CFE7F);
         GFX(gfx++, 0xE200001C, 0x0F0A7008);
         GFX(gfx++, 0xE3000A01, 0);

@@ -1,0 +1,71 @@
+#include "common.h"
+
+typedef struct {
+    char pad0[0x18];
+    s32 state;
+    char pad1C[0x64];
+    u16 unk80;
+    char pad82[0x1A];
+    u16 unk9C;
+    char pad9E[4];
+    s16 unkA2;
+    char padA4[2];
+    s16 unkA6;
+} Man;
+typedef struct {
+    char pad0[0x2C];
+    Man *unk2C;
+    Man *unk30;
+} Task;
+
+void func_800EB77C(Man *, s32, Man *, s32);
+void func_800EB948(Man *, s32);
+void func_800EE1E4(Man *);
+s32 func_8012C974(Man *, Man *, s32, f32, s32);
+void func_8012F848(Man *, s32, s32);
+void func_8012FFF0(Man *);
+s32 func_80130180(Man *);
+void func_8013026C(Man *);
+
+void func_80113308(Task *arg0) {
+    s32 n;
+
+    arg0->unk2C->unk80 |= 9;
+    switch (arg0->unk2C->state) {
+    case 0:
+        func_8013026C(arg0->unk2C);
+        arg0->unk2C->state++;
+    case 1:
+        if (arg0->unk2C->unk9C & 2) {
+            func_800EB948(arg0->unk2C, 3);
+        } else if (arg0->unk2C->unk9C & 1) {
+            func_8012F848(arg0->unk2C, arg0->unk30->unkA6 + 1, 6);
+            arg0->unk2C->state++;
+        }
+        break;
+    case 2:
+        if (arg0->unk2C->unkA2 <= 0) {
+            func_80130180(arg0->unk2C);
+            func_8012FFF0(arg0->unk2C);
+            func_800EB948(arg0->unk2C, -1);
+        }
+        break;
+    case 3:
+        if (arg0->unk2C->unk9C & 2) {
+            n = 6;
+            if (arg0->unk2C->unk9C & 1) {
+                n = 1;
+            }
+            func_8012F848(arg0->unk2C, arg0->unk30->unkA6 + 1, n);
+            arg0->unk2C->state++;
+        }
+        break;
+    case 4:
+        func_8012C974(arg0->unk2C, arg0->unk30, 0, 4.0f, 0xFFFFE);
+        func_800EE1E4(arg0->unk2C);
+        if (arg0->unk2C->unk9C & 4) {
+            func_800EB77C(arg0->unk30, 0x44, arg0->unk2C, 0x45);
+        }
+        break;
+    }
+}

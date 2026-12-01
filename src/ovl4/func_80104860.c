@@ -94,7 +94,7 @@ void func_80104860(void) {
             if (n <= 0) {
                 s32 c = 0;
                 for (i = 0; i < q->unk9A; i++) {
-                    if (e[q->unk94[i]].y - D_8016B8E8->unk154 > 30.0) {
+                    if (e[q->unk94[i]].y - D_8016B8E8->unk154 > 50.0) {
                         c++;
                     }
                 }
