@@ -61,15 +61,16 @@ void func_8010B8F8(void) {
     b = func_8012E1CC(func_8012ED34(*p, D_8015967C));
     d = func_8012ED0C(*p, D_8015967C);
     if (D_8016B8E8->unk14 != 0x51) {
-        goto hit;
+        func_800FCEB4(0);
+        return;
     }
     switch (D_8015A6F0->unk4) {
     case 0:
         if (d < D_80150648) {
-            goto two;
+            D_8015A6F0->unk4 = 2;
+            return;
         }
         if (a == b) {
-two:
             D_8015A6F0->unk4 = 2;
             return;
         }
@@ -82,10 +83,12 @@ two:
         break;
     case 1:
         if (d < D_80150650) {
-            goto inc;
+            D_8015A6F0->unk4++;
+            break;
         }
         if (a == b) {
-            goto inc;
+            D_8015A6F0->unk4++;
+            break;
         }
         if ((a ^ 4) == b) {
             if (D_8015A6F0->unk9C) {
@@ -100,10 +103,12 @@ two:
             return;
         }
         if (func_8012E0DC(func_8012E294(D_8014D1F8[D_8015A6F0->unk40], D_8016B8E8->unk10C)) < 0x200) {
-            goto inc;
+            D_8015A6F0->unk4++;
+            break;
         }
         if (func_8012E0DC(func_8012E294(D_8014D1D8[D_8015A6F0->unk42], D_8016B8E8->unk10C)) < 0x200) {
-            goto inc;
+            D_8015A6F0->unk4++;
+            break;
         }
         D_8015A6F0->unkC = D_8015A6F0->unk10 = D_8014D258[func_8012E1CC(func_8012E13C(func_8012ED34(D_80159674, D_8015967C), 0x800))];
         D_8015A6F0->unk18 = 0xA;
@@ -115,13 +120,13 @@ two:
         break;
     case 3:
         if (D_8016B8E8->unkB2 < 0x1F) {
-            goto inc;
+            D_8015A6F0->unk4++;
+            break;
         }
         if (func_8012ED0C(D_80159674, D_8015967C) < D_80150658) {
             D_8015A6F0->unkC = D_8015A6F0->unk10;
             return;
         }
-inc:
         D_8015A6F0->unk4++;
         break;
     case 4:
@@ -133,7 +138,6 @@ inc:
             D_8015A6F0->unkC = D_8015A6F0->unkE = D_8015A6F0->unk10;
             return;
         }
-hit:
         func_800FCEB4(0);
         break;
     case 6:

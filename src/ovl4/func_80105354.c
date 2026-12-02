@@ -112,7 +112,11 @@ void func_80105354(void) {
                 if (D_80097EC0 & 0x2000) {
                     Wr *r = D_8016B720;
                     if (w->unk82 & r->unk82 & 1) {
-                        if (func_8012EA74(D_80159674, r->unk120) < D_80150190) goto hit;
+                        if (func_8012EA74(D_80159674, r->unk120) < D_80150190) {
+                            D_8015A6F0->unkC = 0x10;
+                            func_800F559C();
+                            return;
+                        }
                     }
                 }
                 if (D_80097EC0 & 0xC000) {
@@ -121,7 +125,11 @@ void func_80105354(void) {
                         if (e->unkA0 == -1) continue;
                         if (e->unk9E == D_8016B8E8->unk9E) continue;
                         if (e->unk9E == D_80159618->unk9E) continue;
-                        if (func_8012EA74(D_80159674, e->unk120) < D_80150198) goto hit;
+                        if (func_8012EA74(D_80159674, e->unk120) < D_80150198) {
+                            D_8015A6F0->unkC = 0x10;
+                            func_800F559C();
+                            return;
+                        }
                     }
                 }
                 D_8015A6F0->state++;
@@ -156,10 +164,6 @@ void func_80105354(void) {
         }
         break;
     default:
-        return;
-    hit:
-        D_8015A6F0->unkC = 0x10;
-        func_800F559C();
         return;
     }
     func_800FCEB4(0);

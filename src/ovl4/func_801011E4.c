@@ -70,7 +70,9 @@ s32 func_801011E4(void) {
             k = func_80101BDC();
             p = D_8015A6F0;
             t = D_8014D218[k];
-            goto set;
+            p->unk10 = t | 4;
+            p->unk4++;
+            return 1;
         }
         if (fl & 0x4000) {
             if (!(w2 & 4)) {
@@ -122,7 +124,6 @@ s32 func_801011E4(void) {
         k = func_8012DFF4() % 4;
         p = D_8015A6F0;
         t = D_8014D228[k];
-set:
         p->unk10 = t | 4;
         p->unk4++;
         return 1;

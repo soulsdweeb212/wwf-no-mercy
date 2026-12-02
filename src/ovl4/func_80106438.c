@@ -34,7 +34,10 @@ void func_80106438(void) {
     Ctl *p;
     switch (D_8015A6F0->state) {
     case 0:
-        if (!(D_80159618->unk82 & 4) || D_8015A6F0->unk48 == 0x30) goto call0;
+        if (!(D_80159618->unk82 & 4) || D_8015A6F0->unk48 == 0x30) {
+            func_800FCEB4(0);
+            return;
+        }
         switch (D_8015A6F0->unk54) {
         case 0: case 2:
             d = D_80159674 - D_8016B9C0;
@@ -51,9 +54,15 @@ void func_80106438(void) {
         }
         return;
     case 1:
-        if (!(D_80159618->unk82 & 4)) goto call0;
+        if (!(D_80159618->unk82 & 4)) {
+            func_800FCEB4(0);
+            return;
+        }
         p = D_8015A6F0;
-        if (p->unk48 == 0x30) goto call0;
+        if (p->unk48 == 0x30) {
+            func_800FCEB4(0);
+            return;
+        }
         switch (p->unk54) {
         case 0:
             if (D_8015967C < D_80150230) { p->unkC = 0x800; return; }
@@ -86,8 +95,11 @@ void func_80106438(void) {
         return;
     case 3:
         if (D_8015A6F0->unk24 == 2) return;
-        if (D_8015A6F0->unk24 != 4) goto call0;
-        D_8015A6F0->state++;
+        if (D_8015A6F0->unk24 == 4) {
+            D_8015A6F0->state++;
+            return;
+        }
+        func_800FCEB4(0);
         return;
     case 4:
         switch (D_8015A6F0->unk24) {
@@ -103,7 +115,8 @@ void func_80106438(void) {
         case 0x1A:
             return;
         }
-        goto call0;
+        func_800FCEB4(0);
+        return;
     case 5:
         if (D_8015A6F0->unk24 == 0x1A) {
             D_8015A6F0->unk12 = 0;
@@ -111,10 +124,10 @@ void func_80106438(void) {
             return;
         }
         if (D_8015A6F0->unk24 == 0x2B) return;
-        goto call0;
+        func_800FCEB4(0);
+        return;
     case 6:
         if (D_8015A6F0->unk24 == 0x1A) return;
-    call0:
         func_800FCEB4(0);
     }
 }

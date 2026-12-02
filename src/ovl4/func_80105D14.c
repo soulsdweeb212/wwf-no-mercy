@@ -28,15 +28,21 @@ extern int func_80138B14();
 void func_80105D14(void)
 {
   int v;
-  if ((D_8016B92C->hE9 & 0x10) || func_80138B14((s16)D_8016B92C->h9E))
-    goto reset;
-  if (D_8016B92C->h9E & 2) {
-    if (D_8016B92C->h82 & 2) goto ok;
-    goto reset;
-  } else {
-    if (!(D_8016B92C->h82 & 2)) goto reset;
+  if ((D_8016B92C->hE9 & 0x10) || func_80138B14((s16)D_8016B92C->h9E)) {
+    func_800FCEB4(0);
+    return;
   }
-ok:
+  if (D_8016B92C->h9E & 2) {
+    if (!(D_8016B92C->h82 & 2)) {
+      func_800FCEB4(0);
+      return;
+    }
+  } else {
+    if (!(D_8016B92C->h82 & 2)) {
+      func_800FCEB4(0);
+      return;
+    }
+  }
   switch (D_8015A6F0->f4) {
   case 0:
     D_8015A6F0->f18 = 0x20;
@@ -59,7 +65,8 @@ ok:
         if ((v == 1) | (v == 0x95)) {
           D_8015A6F0->hE = 8;
         } else {
-          goto reset;
+          func_800FCEB4(0);
+          return;
         }
       }
     } else {
@@ -70,6 +77,5 @@ ok:
   default:
     return;
   }
-reset:
   func_800FCEB4(0);
 }

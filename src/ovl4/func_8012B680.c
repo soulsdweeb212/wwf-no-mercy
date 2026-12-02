@@ -21,45 +21,51 @@ void func_8012B680(A *arg0) {
     s32 s1;
     if (func_8012A400(arg0->f2C)) return;
     p = arg0->f2C;
-    if (p->state == 1) goto c1;
-    if (p->state >= 2) return;
-    if (p->state != 0) return;
-    n = 0;
-    do {
-        if (D_80159A30[n].v != -1 && n != arg0->f0) {
-            if (D_801599A4[n].v == 0xB8 || D_801599A4[n].v == 0xBD) goto fail;
-        }
-        n++;
-    } while (n < 4);
-    r = (s32)func_8013A738(arg0->f2C, arg0->f30);
-    if (r == 0) goto fail;
-    ((B*)arg0->f2C)->f308 = r;
-    func_8012F848(arg0->f2C, 0x32C4, 6);
-    ((B*)arg0->f2C)->state++;
-    return;
-c1:
-    if (p->fA2 < 2) {
-        if (D_8016AE30[p->f3C].f0 & 0x4000) {
-            p->state = 2;
-            return;
-        }
-        r = (s32)func_8013A738(p, arg0->f30);
-        if (r) {
-            func_800EC698(arg0->f2C, arg0->f0, r);
-        } else {
-            p = arg0->f2C;
-            func_800EC698(p, arg0->f0, (s16)p->f308);
-        }
-        switch ((s16)(((B*)arg0->f2C)->f308 - 0x100)) {
-        case 0: case 1: s1 = 0x79; break;
-        case 7: case 8: s1 = 0x7A; break;
-        case 5: case 6: s1 = 0x7B; break;
-        case 23: s1 = 0x7C; break;
-        fail:
+    switch (p->state) {
+    case 0:
+        n = 0;
+        do {
+            if (D_80159A30[n].v != -1 && n != arg0->f0) {
+                if (D_801599A4[n].v == 0xB8 || D_801599A4[n].v == 0xBD) {
+                    func_800EB5E0(arg0->f2C, 0xB1);
+                    return;
+                }
+            }
+            n++;
+        } while (n < 4);
+        r = (s32)func_8013A738(arg0->f2C, arg0->f30);
+        if (r == 0) {
             func_800EB5E0(arg0->f2C, 0xB1);
             return;
-        case 24: s1 = 0x7D; break;
         }
-        func_800EB6D4(arg0->f2C, s1);
+        ((B*)arg0->f2C)->f308 = r;
+        func_8012F848(arg0->f2C, 0x32C4, 6);
+        ((B*)arg0->f2C)->state++;
+        break;
+    case 1:
+        if (p->fA2 < 2) {
+            if (D_8016AE30[p->f3C].f0 & 0x4000) {
+                p->state = 2;
+                return;
+            }
+            r = (s32)func_8013A738(p, arg0->f30);
+            if (r) {
+                func_800EC698(arg0->f2C, arg0->f0, r);
+            } else {
+                p = arg0->f2C;
+                func_800EC698(p, arg0->f0, (s16)p->f308);
+            }
+            switch ((s16)(((B*)arg0->f2C)->f308 - 0x100)) {
+            case 0: case 1: s1 = 0x79; break;
+            case 7: case 8: s1 = 0x7A; break;
+            case 5: case 6: s1 = 0x7B; break;
+            case 23: s1 = 0x7C; break;
+            case 24: s1 = 0x7D; break;
+            }
+            func_800EB6D4(arg0->f2C, s1);
+        }
+        break;
+    case 2:
+        break;
     }
 }

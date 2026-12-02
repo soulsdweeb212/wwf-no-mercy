@@ -17,9 +17,8 @@ extern s32 func_8012DFF4(void);
 extern void func_800FCEB4(s32);
 extern s32 func_801011E4(void), func_8010183C(void), func_80101A94(void), func_80101BDC(void), func_80101D4C(void), func_80101E44(void), func_80101FE8(void), func_80102120(void);
 
-#define CALL(x) { a = (x); goto call; }
 void func_801009B0(void) {
-    s32 s0, s1, idx, n, a, m, k;
+    s32 s0, s1, idx, n, m, k;
     u32 x;
     C2E4 *c;
     A6F0 *q;
@@ -45,7 +44,7 @@ void func_801009B0(void) {
         D_8015A6F0->u18 = s1 + n % (s0 * 2) - s0;
         return;
     case 1:
-        if (D_8015A6F0->u24 != 0xD) CALL(0);
+        if (D_8015A6F0->u24 != 0xD) break;
         if (--D_8015A6F0->u18 >= 0) return;
         if (D_8016B718[D_8016B8E8->u9E] != 0) {
             if (func_801011E4() != 0) return;
@@ -53,7 +52,11 @@ void func_801009B0(void) {
         if ((D_8016B8E8->u78 & 5) == 5) {
             c = D_8016B8E8->u2E4;
             if (((c->f.h & 1) && (c->f.h & 2)) || !(c->f.w & 0x30000)) {
-                if (func_8012E040(200) && !(D_8016B8E8->u78 & 0x700)) goto d6c;
+                if (func_8012E040(200) && !(D_8016B8E8->u78 & 0x700)) {
+                    D_8015A6F0->uC = D_8015A6F0->uE = 0x20;
+                    D_8015A6F0->st = 3;
+                    return;
+                }
             }
             if (D_8016B8E8->u78 & 0x100) {
                 if (func_8012E040(-(D_8015A6F0->u4E < 10) & 100)) {
@@ -62,41 +65,62 @@ void func_801009B0(void) {
                     return;
                 }
                 if (D_8016B8E8->u78 & 0x80) {
-                    a = 0x1A;
-                    if (D_8016B8E8->u2E4->f.h & 0x40) goto c44;
-                    goto call;
+                    if (!(D_8016B8E8->u2E4->f.h & 0x40)) {
+                        func_800FCEB4(0x1A);
+                        return;
+                    }
+                } else if (!(D_8016B8E8->u2E4->f.h & 0x20)) {
+                    func_800FCEB4(0x1A);
+                    return;
                 }
-                if (!(D_8016B8E8->u2E4->f.h & 0x20)) CALL(0x1A);
-c44:
                 D_8015A6F0->u14 = 0x50;
                 D_8015A6F0->st++;
                 return;
             } else if (D_8016B8E8->u78 & 0x200) {
-                if (D_8016B8E8->u2E4->f.h & 0x80) goto c44;
-                goto e50;
+                if (D_8016B8E8->u2E4->f.h & 0x80) {
+                    D_8015A6F0->u14 = 0x50;
+                } else {
+                    D_8015A6F0->u10 = 0x8000;
+                }
+                D_8015A6F0->st++;
+                return;
             } else if (D_8016B8E8->u78 & 0x400) {
-                if (D_8016B8E8->u2E4->f.h & 0x100) goto c44;
-                goto e50;
+                if (D_8016B8E8->u2E4->f.h & 0x100) {
+                    D_8015A6F0->u14 = 0x50;
+                } else {
+                    D_8015A6F0->u10 = 0x8000;
+                }
+                D_8015A6F0->st++;
+                return;
             } else {
                 if ((D_8016B8E8->u2E4->u34 & 2) && !(D_8016B8E8->u78 & 0x80)) {
-                    if (func_8012E040(0x2BC)) goto e10e8;
+                    if (func_8012E040(0x2BC)) {
+                        D_8015A6F0->u10 = 0x4000;
+                        D_8015A6F0->st++;
+                        return;
+                    }
                 }
                 if (func_8012E040(-(D_8015A6F0->u4E < 10) & 100)) {
                     D_8015A6F0->u10 = 0xC000;
-                    goto e60;
-                }
-                if (D_8016B8E8->u78 & 0x80) {
-                    m = D_8016B8E8->u2E4->f.h & 2;
                 } else {
-                    m = D_8016B8E8->u2E4->f.h & 1;
+                    if (D_8016B8E8->u78 & 0x80) {
+                        m = D_8016B8E8->u2E4->f.h & 2;
+                    } else {
+                        m = D_8016B8E8->u2E4->f.h & 1;
+                    }
+                    if (m) {
+                        D_8015A6F0->u14 = 0x50;
+                        D_8015A6F0->st++;
+                        return;
+                    }
+                    func_800FCEB4(0x1A);
+                    return;
                 }
-                a = 0x1A;
-                if (m) goto c44;
-                goto call;
+                D_8015A6F0->st++;
+                return;
             }
         } else {
             if (func_8012E040(100) && !(D_8016B8E8->u78 & 0x700)) {
-d6c:
                 D_8015A6F0->uC = D_8015A6F0->uE = 0x20;
                 D_8015A6F0->st = 3;
                 return;
@@ -107,7 +131,8 @@ d6c:
                 else n = 100;
                 if (func_8012E040(n)) {
                     D_8015A6F0->uC = D_8015A6F0->uE = 0x20;
-                    CALL(0);
+                    func_800FCEB4(0);
+                    return;
                 }
             }
             x = D_8016B8E8->u78;
@@ -115,15 +140,16 @@ d6c:
                 n = (x & 4) ? 150 : 300;
                 if (func_8012E040(n)) {
                     D_8015A6F0->u10 = 4;
-                    goto e60;
+                } else {
+                    D_8015A6F0->u10 = 0x8000;
                 }
-e50:
-                D_8015A6F0->u10 = 0x8000;
-e60:
                 D_8015A6F0->st++;
                 return;
             } else if (x & 0x100) {
-                if (x & 0x80) CALL(0x1A);
+                if (x & 0x80) {
+                    func_800FCEB4(0x1A);
+                    return;
+                }
                 if (D_8015A6F0->u80 & 0x10) {
                     if (func_8012E040(-((x & 4) == 0) & 0x32)) {
                         D_8015A6F0->u10 = 4;
@@ -131,54 +157,62 @@ e60:
                         return;
                     }
                 }
-                CALL(0x1A);
+                func_800FCEB4(0x1A);
+                return;
             } else {
-                if (x & 0x80) goto l108c;
-                if (D_8015A6F0->u80 & 0x10) {
-                    if (D_80159628 >= 10 && func_8012E040(0x320)) {
-                        D_8015A6F0->u10 = D_8014D258[func_80101D4C()] | 4;
-                        D_8015A6F0->st++;
-                        return;
-                    }
-                    if (func_8010183C()) return;
-                    if (D_8016B8E8->u78 & 4) {
-                        k = func_80101A94();
-                        if (k != -1) {
-                            D_8015A6F0->u10 = D_8014D228[k] | 4;
-                            CALL(0x75);
+                if (!(x & 0x80)) {
+                    if (D_8015A6F0->u80 & 0x10) {
+                        if (D_80159628 >= 10 && func_8012E040(0x320)) {
+                            D_8015A6F0->u10 = D_8014D258[func_80101D4C()] | 4;
+                            D_8015A6F0->st++;
+                            return;
                         }
-                    }
-                    if (!(D_8016B8E8->u78 & 4)) {
-                        if (func_8012E040(0x4B)) {
-                            D_8015A6F0->u10 = D_8014D258[func_80101E44()] | 4;
+                        if (func_8010183C()) return;
+                        if (D_8016B8E8->u78 & 4) {
+                            k = func_80101A94();
+                            if (k != -1) {
+                                D_8015A6F0->u10 = D_8014D228[k] | 4;
+                                func_800FCEB4(0x75);
+                                return;
+                            }
+                        }
+                        if (!(D_8016B8E8->u78 & 4)) {
+                            if (func_8012E040(0x4B)) {
+                                D_8015A6F0->u10 = D_8014D258[func_80101E44()] | 4;
+                                D_8015A6F0->st++;
+                                return;
+                            }
+                        }
+                        if (D_80097EC0 & 0x10000) {
+                            if (func_8012E040(0x1F4)) {
+                                D_8015A6F0->u10 = 1;
+                                D_8015A6F0->st++;
+                                return;
+                            }
+                        }
+                        if (func_8012E040(0xFA)) {
+                            D_8015A6F0->u10 = D_8014D218[func_80101BDC()] | 4;
                             D_8015A6F0->st++;
                             return;
                         }
                     }
-                    if (D_80097EC0 & 0x10000) {
-                        if (func_8012E040(0x1F4)) {
-                            D_8015A6F0->u10 = 1;
-                            D_8015A6F0->st++;
-                            return;
-                        }
-                    }
-                    if (func_8012E040(0xFA)) {
-                        D_8015A6F0->u10 = D_8014D218[func_80101BDC()] | 4;
-                        D_8015A6F0->st++;
-                        return;
-                    }
+                    x = D_8016B8E8->u78;
                 }
-                x = D_8016B8E8->u78;
                 if (x & 0x80) {
-l108c:
-                    if (func_80101FE8()) CALL(0x6F);
-                    if (func_80102120()) CALL(0x70);
-                    CALL(0x1A);
+                    if (func_80101FE8()) {
+                        func_800FCEB4(0x6F);
+                        return;
+                    }
+                    if (func_80102120()) {
+                        func_800FCEB4(0x70);
+                        return;
+                    }
+                    func_800FCEB4(0x1A);
+                    return;
                 }
                 if (x & 4) {
                     if (D_8016B8E8->u2E4->u34 & 2) {
                         if (func_8012E040(0x2BC)) {
-e10e8:
                             D_8015A6F0->u10 = 0x4000;
                             D_8015A6F0->st++;
                             return;
@@ -191,24 +225,22 @@ e10e8:
         }
     case 2:
         if (D_8015A6F0->u24 != 0xD) {
-            if (D_8015A6F0->u24 != 0x20) goto zero;
+            if (D_8015A6F0->u24 != 0x20) break;
             return;
         }
         D_8015A6F0->u13 = D_8015A6F0->u14;
         D_8015A6F0->uC = D_8015A6F0->uE = D_8015A6F0->u10;
         return;
     case 3:
-        if (D_8015A6F0->u24 != 0xD) CALL(0);
+        if (D_8015A6F0->u24 != 0xD) break;
         if (D_8016B8E8->u18 >= 10) D_8015A6F0->st++;
         return;
     case 4:
-        if (D_8015A6F0->u24 != 0xD) CALL(0);
+        if (D_8015A6F0->u24 != 0xD) break;
         if (D_8016B8E8->u18 < 10) D_8015A6F0->st = 0;
         return;
+    default:
+        return;
     }
-    return;
-zero:
-    a = 0;
-call:
-    func_800FCEB4(a);
+    func_800FCEB4(0);
 }

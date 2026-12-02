@@ -89,7 +89,7 @@ void func_80121330(E *a, s32 idx, u32 flags) {
     case 0x4C:
         if (e->bE9 & 1) break;
         if (e->hB2 < 3 && func_8012201C(e, a)) return;
-        if (e->x70 & 0x100600) goto L74C;
+        if (e->x70 & 0x100600) break;
         if (e->u8A & 2) break;
         if ((e->x70 & 0x40) && (e->u82 & 0x10)) break;
         func_800EB6D4(e, 0x4D);
@@ -98,7 +98,7 @@ void func_80121330(E *a, s32 idx, u32 flags) {
         return;
     case 0x4D:
         if (e->bE9 & 1) break;
-        if (e->x70 & 0x100600) goto L74C;
+        if (e->x70 & 0x100600) break;
         if (e->u8A & 2) break;
         if (!(e->x70 & 0x40)) return;
         if (!(e->u82 & 0x10)) return;
@@ -124,11 +124,11 @@ void func_80121330(E *a, s32 idx, u32 flags) {
         if ((e->x70 & 0x360B) && (a->u82 & 1)) return;
         break;
     }
-    k = 0;
     if (e->x70 & 0x100600) {
-    L74C:
         if (e->x70 & 0x600) func_801445F8(a->id, a->x3C, 0);
         k = 2;
+    } else {
+        k = 0;
     }
     func_800EC990(a, e, k);
     a->u8E &= ~0x40;
@@ -214,86 +214,82 @@ void func_80121330(E *a, s32 idx, u32 flags) {
         return;
     }
     m = e->x74;
-    if (m & 0x81F7) goto tail2D;
-    v = e->x70;
-    if (v & 0x4418) {
-        if ((v & 0x100) && e->b331 == 4) {
-            e->x74 = m | 0x40000;
-            goto tail2D;
-        }
-        goto or20000;
-    }
-    if (e->b331 == 4) {
-        e->x74 = m | 0x40000;
-        goto tail2D;
-    }
-    if (v & 0x1000000) {
-        if (a->bEE & 4) {
-            if (func_8012E040(300)) {
-                e->x74 |= 0x40000;
-                goto tail2D;
+    if (!(m & 0x81F7)) {
+        v = e->x70;
+        if (v & 0x4418) {
+            if ((v & 0x100) && e->b331 == 4) {
+                e->x74 = m | 0x40000;
+            } else {
+                e->x74 |= 0x20000;
             }
-            if (!func_8012E040(850)) goto or20000;
-            e->x74 |= 0x10000;
-            func_800EB730(e, 0x35);
-            return;
+        } else if (e->b331 == 4) {
+            e->x74 = m | 0x40000;
+        } else if (v & 0x1000000) {
+            if (a->bEE & 4) {
+                if (func_8012E040(300)) {
+                    e->x74 |= 0x40000;
+                } else if (!func_8012E040(850)) {
+                    e->x74 |= 0x20000;
+                } else {
+                    e->x74 |= 0x10000;
+                    func_800EB730(e, 0x35);
+                    return;
+                }
+            } else if (func_8012E040(800)) {
+                e->x74 |= 0x40000;
+            } else {
+                e->x74 |= 0x10000;
+                func_800EB730(e, 0x35);
+                return;
+            }
+        } else {
+            r = func_8011CD3C(e);
+            for (i = 0; i < 4; i++) {
+                if (r >= D_801468A0[i]) break;
+            }
+            v = e->x70;
+            if (v & 0x40) {
+                tbl = &D_80146980[i * 2];
+            } else if (e->u80 & 0x20) {
+                if (v & 0x100202) tbl = &D_80146910[i * 2];
+                else if (v & 4) tbl = D_80146920;
+                else if (v & 1) tbl = &D_80146900[i * 2];
+                else tbl = D_80146924;
+            } else if (e->st == 0x33) {
+                if (v & 0x100202) tbl = &D_80146938[i * 2];
+                else if (v & 4) tbl = D_80146948;
+                else if (v & 1) tbl = &D_80146928[i * 2];
+                else tbl = D_8014694C;
+            } else if (e->st == 0x32) {
+                if (v & 0x100202) tbl = &D_80146968[i * 2];
+                else if (v & 4) tbl = D_80146978;
+                else if (v & 1) tbl = &D_80146950[i * 3];
+                else tbl = D_8014697C;
+            } else {
+                if (v & 0x100202) tbl = &D_801468E8[i * 2];
+                else if (v & 4) tbl = D_801468F8;
+                else if (v & 1) tbl = &D_80146898[e->bE3][i * 2];
+                else tbl = D_801468FC;
+            }
+            r2 = func_8012DFF4();
+            for (j = 0; j < 4; j++) {
+                if (tbl[j] >= r2) break;
+                r2 -= tbl[j];
+            }
+            j += (e->x70 & 0x100306) != 0;
+            switch (j) {
+            case 0:
+                e->x74 |= 0x40000;
+                break;
+            case 1:
+                e->x74 |= 0x10000;
+                func_800EB730(e, 0x35);
+                return;
+            case 2:
+                e->x74 |= 0x20000;
+                break;
+            }
         }
-        if (func_8012E040(800)) {
-            e->x74 |= 0x40000;
-            goto tail2D;
-        }
-        e->x74 |= 0x10000;
-        func_800EB730(e, 0x35);
-        return;
     }
-    r = func_8011CD3C(e);
-    for (i = 0; i < 4; i++) {
-        if (r >= D_801468A0[i]) break;
-    }
-    v = e->x70;
-    if (v & 0x40) {
-        tbl = &D_80146980[i * 2];
-    } else if (e->u80 & 0x20) {
-        if (v & 0x100202) tbl = &D_80146910[i * 2];
-        else if (v & 4) tbl = D_80146920;
-        else if (v & 1) tbl = &D_80146900[i * 2];
-        else tbl = D_80146924;
-    } else if (e->st == 0x33) {
-        if (v & 0x100202) tbl = &D_80146938[i * 2];
-        else if (v & 4) tbl = D_80146948;
-        else if (v & 1) tbl = &D_80146928[i * 2];
-        else tbl = D_8014694C;
-    } else if (e->st == 0x32) {
-        if (v & 0x100202) tbl = &D_80146968[i * 2];
-        else if (v & 4) tbl = D_80146978;
-        else if (v & 1) tbl = &D_80146950[i * 3];
-        else tbl = D_8014697C;
-    } else {
-        if (v & 0x100202) tbl = &D_801468E8[i * 2];
-        else if (v & 4) tbl = D_801468F8;
-        else if (v & 1) tbl = &D_80146898[e->bE3][i * 2];
-        else tbl = D_801468FC;
-    }
-    r2 = func_8012DFF4();
-    for (j = 0; j < 4; j++) {
-        if (tbl[j] >= r2) break;
-        r2 -= tbl[j];
-    }
-    j += (e->x70 & 0x100306) != 0;
-    switch (j) {
-    case 0:
-        e->x74 |= 0x40000;
-        goto tail2D;
-    case 1:
-        e->x74 |= 0x10000;
-        func_800EB730(e, 0x35);
-        return;
-    case 2:
-        goto or20000;
-    }
-    goto tail2D;
-or20000:
-    e->x74 |= 0x20000;
-tail2D:
     func_800EB730(e, 0x2D);
 }

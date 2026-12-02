@@ -49,8 +49,15 @@ s32 func_800F6798(s16 arg0) {
                     return 1;
                 }
             }
-            if (!(d * D_8014F0D0 < D_8015A6F0->h50)) {
-                goto zero; /* goto kept: as return 0 (or if-break-else-return) jump2 keeps bc1t to the switch tail + j zero; ROM has bc1f zero + j tail */
+            if (d * D_8014F0D0 < D_8015A6F0->h50) {
+                if (!(D_8016B8E8->f2E4->f38 & 0x8000)) {
+                    return 0;
+                }
+                lim = D_8014F0F0;
+                if (func_8012E0F0(D_8016B9C0) < lim || func_8012E0F0(D_8016B9C4) < lim) {
+                    func_800FCEB4(0x57);
+                    return 1;
+                }
             }
             break;
         default:
@@ -69,17 +76,16 @@ s32 func_800F6798(s16 arg0) {
                     return 1;
                 }
             }
+            if (!(D_8016B8E8->f2E4->f38 & 0x8000)) {
+                return 0;
+            }
+            lim = D_8014F0F0;
+            if (func_8012E0F0(D_8016B9C0) < lim || func_8012E0F0(D_8016B9C4) < lim) {
+                func_800FCEB4(0x57);
+                return 1;
+            }
             break;
         }
-        if (!(D_8016B8E8->f2E4->f38 & 0x8000)) {
-            return 0;
-        }
-        lim = D_8014F0F0;
-        if (func_8012E0F0(D_8016B9C0) < lim || func_8012E0F0(D_8016B9C4) < lim) {
-            func_800FCEB4(0x57);
-            return 1;
-        }
     }
-zero:
     return 0;
 }

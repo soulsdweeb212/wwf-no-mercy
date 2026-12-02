@@ -101,57 +101,47 @@ void func_801433E8(SO *o) {
         }
         k = s->unk8;
         m = 3;
-        if (k != -1) {
-            goto last;
-        }
-        if (s->unk20 & 0x4000) {
-            goto last;
-        }
-        fl2 = e->unk84;
-        if (fl2 & 1) {
-            v = s->unk14;
-            if (v == k) {
-                if (s->unk18 == v) {
-                    goto next;
+        if (k == -1 && !(s->unk20 & 0x4000)) {
+            fl2 = e->unk84;
+            if (fl2 & 1) {
+                v = s->unk14;
+                if (v != k || s->unk18 != v) {
+                    func_800EB948(e, 3);
+                    return;
                 }
-            }
-            goto three;
-        }
-        if (fl2 & 6) {
-            if (func_800EDC84(e->unkD0)) {
-                if (e->unk84 & 2) {
-                    D_8016B928 &= 0xFE;
+            } else if (fl2 & 6) {
+                if (func_800EDC84(e->unkD0)) {
+                    if (e->unk84 & 2) {
+                        D_8016B928 &= 0xFE;
+                    } else {
+                        D_8016B928 &= 0xFD;
+                    }
+                    s->unk0 = 0x13;
+                    s->unk4 = 0x13;
+                    func_8001B1D8(e->unkD0);
+                    func_8012DCC0(e->unkD0);
                 } else {
-                    D_8016B928 &= 0xFD;
+                    func_800EB948(e, 3);
+                    return;
                 }
-                s->unk0 = 0x13;
-                s->unk4 = 0x13;
-                func_8001B1D8(e->unkD0);
-                func_8012DCC0(e->unkD0);
-            } else {
-three:
-                func_800EB948(e, 3);
-                return;
+            } else if (fl2 & 0x18) {
+                if (fl2 & 8) {
+                    D_8016B928 &= 0xDF;
+                } else {
+                    D_8016B928 &= 0xBF;
+                }
+                s->unk0 = 0xB;
+                s->unk4 = 0xB;
+                func_8001F264(e->unkD0);
+                func_8012DCC0(e->unkD0 + 5);
             }
-        } else if (fl2 & 0x18) {
-            if (fl2 & 8) {
-                D_8016B928 &= 0xDF;
-            } else {
-                D_8016B928 &= 0xBF;
+            func_80140694(e, 8);
+            if (s->unk4 == 0x19) {
+                func_80025674(1, 4);
+                s->unk20 &= 0x7FFF;
             }
-            s->unk0 = 0xB;
-            s->unk4 = 0xB;
-            func_8001F264(e->unkD0);
-            func_8012DCC0(e->unkD0 + 5);
+            m = 2;
         }
-next:
-        func_80140694(e, 8);
-        if (s->unk4 == 0x19) {
-            func_80025674(1, 4);
-            s->unk20 &= 0x7FFF;
-        }
-        m = 2;
-last:
         func_800EB948(e, m);
         return;
     case 2:

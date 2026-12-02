@@ -52,7 +52,8 @@ s32 func_8013F60C(Arg *arg0) {
             func_80141880(arg0->unk2C, 0);
             arg0->unk2C->unk3C = s2;
             arg0->unk2C->unk40 = 0;
-            goto done;
+            func_800EB6D4(arg0->unk2C, 0xAA);
+            return 1;
         }
     }
     fs0 = func_8012EF14(sp58, &sp70);
@@ -61,7 +62,6 @@ s32 func_8013F60C(Arg *arg0) {
             func_80141880(arg0->unk2C, 0);
             arg0->unk2C->unk3C = s2;
             arg0->unk2C->unk40 = 1;
-done:
             func_800EB6D4(arg0->unk2C, 0xAA);
             return 1;
         }

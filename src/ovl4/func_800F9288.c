@@ -64,9 +64,11 @@ s32 func_800F9288(void) {
         }
         if (flag) {
             if (func_800F95A0()) {
-                goto a;
+                func_800FCEB4(0x18);
+                return 1;
             }
-            goto b;
+            func_800FD0F0(0x6E, 8);
+            return 1;
         }
         if (D_8015A6F0->unk4C < 0x28) {
             if (D_8009FDEC.unk80 == 1) {
@@ -95,11 +97,9 @@ s32 func_800F9288(void) {
                 return 0;
             }
             if (func_800F95A0()) {
-            a:
                 func_800FCEB4(0x18);
                 return 1;
             }
-        b:
             func_800FD0F0(0x6E, 8);
             return 1;
         }

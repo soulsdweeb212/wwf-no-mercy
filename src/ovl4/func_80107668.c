@@ -20,26 +20,25 @@ void func_80107668(void) {
             break;
         case 2:
             s = 0x200;
-            if (D_8015A6F0->h40 != 2) break;
-            goto call;
+            if (D_8015A6F0->h40 == 2) func_800FCEB4(0);
+            break;
         case 3:
             s = 0x400;
-            if (D_8015A6F0->h40 != 2) goto store;
-            goto call;
+            if (D_8015A6F0->h40 == 2) func_800FCEB4(0);
+            break;
         default:
-            goto bad;
+            func_800FCEB4(0);
+            return;
         }
     } else {
         switch (D_8015A6F0->h42) {
         case 0:
             s = 0x100;
-            if (D_8015A6F0->h40 != 0) break;
-            goto call;
+            if (D_8015A6F0->h40 == 0) func_800FCEB4(0);
+            break;
         case 1:
             s = 0x800;
-            if (D_8015A6F0->h40 != 0) break;
-        call:
-            func_800FCEB4(0);
+            if (D_8015A6F0->h40 == 0) func_800FCEB4(0);
             break;
         case 2:
             if (D_80150410 < (f64)D_80159674) s = 0x800; else s = 0x100;
@@ -48,11 +47,9 @@ void func_80107668(void) {
             if (D_80150418 < (f64)D_8015967C) s = 0x100; else s = 0x800;
             break;
         default:
-        bad:
             func_800FCEB4(0);
             return;
         }
     }
-store:
     D_8015A6F0->h0C = s;
 }

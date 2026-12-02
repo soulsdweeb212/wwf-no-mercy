@@ -29,24 +29,23 @@ void func_8010FB2C(Arg *arg0) {
         a1 = 0x326B;
         if (arg0->unk2C->unk82 & 2) {
             arg0->unk2C->unk10C = D_8014D1E8[arg0->unk2C->unk60];
-            goto call;
-        }
-        a1 = 0x2E55;
-        if (!(arg0->unk2C->unk8A & 2)) {
-            if (func_8012E040(0x12C) != 0) {
-                if (func_8012E040(0x1F4) != 0) {
-                    arg0->unk2C->unk74 = 0x100000;
-                    func_8012F848(arg0->unk2C, func_801250C4(arg0->unk2C), 3);
-                    arg0->unk2C->unk18 = 2;
+        } else {
+            a1 = 0x2E55;
+            if (!(arg0->unk2C->unk8A & 2)) {
+                if (func_8012E040(0x12C) != 0) {
+                    if (func_8012E040(0x1F4) != 0) {
+                        arg0->unk2C->unk74 = 0x100000;
+                        func_8012F848(arg0->unk2C, func_801250C4(arg0->unk2C), 3);
+                        arg0->unk2C->unk18 = 2;
+                        return;
+                    }
+                    arg0->unk2C->unk74 = 0x190000;
+                    func_800EB6D4(arg0->unk2C, 0x35);
                     return;
                 }
-                arg0->unk2C->unk74 = 0x190000;
-                func_800EB6D4(arg0->unk2C, 0x35);
-                return;
+                a1 = (-((arg0->unk2C->unk2E4->unk34 & 0x400) != 0) & 0x2E55) | 0x2E54;
             }
-            a1 = (-((arg0->unk2C->unk2E4->unk34 & 0x400) != 0) & 0x2E55) | 0x2E54;
         }
-call:
         func_8012F848(arg0->unk2C, a1, 3);
         arg0->unk2C->unk18++;
         return;

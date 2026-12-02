@@ -143,10 +143,10 @@ share it.
   small when the dividend is the divisor shifted left; `func_80040190` (float to 64-bit integer, never called) uses
   whatever is left in a register for very large values; `func_80040280` (64-bit integer to float) cuts off instead of
   rounding; and one path of `__osDisableInt`, which looks unreachable, seems to read from the wrong address.
-- **Cleanup still going on.** Some C files still use `goto` (363 statements in 90 files) or names left over from the first
-  machine decompilation, `temp_*` and `var_*` (19 in 11 files). They are being rewritten without them; a file changes
-  only when its compiled code stays the same. In 10 of the 90 files the gotos were kept after trying, each with a comment
-  that says why.
+- **Cleanup still going on.** The C files were rewritten without `goto` and without the names left over from the first
+  machine decompilation (`temp_*`, `var_*`); a file changed only when its compiled code stayed the same. No such names
+  are left. 12 `goto` statements in 7 files are left: written without them, the compiler makes different code. Each
+  has a comment that says what was tried and why the goto stays.
 - `func_80026BE0` (libultra's `osDriveRomInit`) was compiled with IDO 5.3, not KMC GCC: the register moves and delay
   slots in the ROM are ones KMC GCC cannot make. `sqrtf` needs `-ffast-math`. `build.json`'s `compiler_ranges` gives
   those two functions their own compiler or flags; everything else uses KMC GCC 2.7.2.

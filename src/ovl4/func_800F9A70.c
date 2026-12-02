@@ -26,15 +26,12 @@ s32 func_800F9A70(s32 arg0) {
         if (m != 0 && func_8012E040(0x1F4)) {
             i = func_8012DFF4() % m;
             switch (a[i]) {
-            case 0x105: r = func_800F6524(); break;
-            case 0x10D: r = func_800F9D70(1); break;
-            case 0x10E: r = func_800F9D70(0); break;
-            case 0x112: r = func_800F9D70(2); break;
-            default: goto next;
+            case 0x105: if (func_800F6524() != 0) return 1; break;
+            case 0x10D: if (func_800F9D70(1) != 0) return 1; break;
+            case 0x10E: if (func_800F9D70(0) != 0) return 1; break;
+            case 0x112: if (func_800F9D70(2) != 0) return 1; break;
             }
-            if (r != 0) return 1;
         }
-next:
         if (n > 0) {
             i = func_8012DFF4() % n;
             switch (b[i]) {

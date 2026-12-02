@@ -41,20 +41,19 @@ void func_800F89D0(void) {
         return;
     }
     if (!(D_8016B8E8->unkEE & 4)) {
-        if (D_8015A6F0->unk50 < 0x3D && D_80159618->unk14 != 0x2E) {
-            goto block_19;
-        }
-        chance = (s16)D_80145814[D_8016B9CE];
-        if (D_8016B718[D_8016B8E8->unk9E] != 0) {
-            chance /= 2;
-        }
-        if (func_8012E040(chance)) {
-            if ((D_80097EC0 & 0x1000) && (D_8015A6F0->unk82 & 1) && func_8012E040(0x32)) {
-                func_800FCEB4(0x71);
+        if (D_8015A6F0->unk50 >= 0x3D || D_80159618->unk14 == 0x2E) {
+            chance = (s16)D_80145814[D_8016B9CE];
+            if (D_8016B718[D_8016B8E8->unk9E] != 0) {
+                chance /= 2;
+            }
+            if (func_8012E040(chance)) {
+                if ((D_80097EC0 & 0x1000) && (D_8015A6F0->unk82 & 1) && func_8012E040(0x32)) {
+                    func_800FCEB4(0x71);
+                    return;
+                }
+                func_800FCEB4(0x31);
                 return;
             }
-            func_800FCEB4(0x31);
-            return;
         }
     }
     if (D_80159618->unk14 == 0x2E && !(D_80097EC0 & 0x100000) && !(D_8016B8E8->unkEE & 4) &&
@@ -62,7 +61,6 @@ void func_800F89D0(void) {
         func_800FCEB4(0x37);
         return;
     }
-block_19:
     if ((D_8015A6F0->unk82 & 1) && D_8016B718[D_8016B8E8->unk9E] != 0 && func_800F8C04()) {
         return;
     }

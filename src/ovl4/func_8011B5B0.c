@@ -97,20 +97,21 @@ void func_8011B5B0(SO *a) {
                 if (e->unk84 & 0x100) {
                     k = e->unk348->unk24;
                     if (k == 0xC4 || k == 0xC6) {
-                        goto y;
+                        e->unk350 = D_8014C6D8;
+                    } else {
+                        e->unk350 = D_8014C658;
                     }
-                    goto x;
-                }
-                k2 = e->unk348->unk24;
-                if (k2 == 0xC9) {
-                    goto x;
-                }
-                if (k2 == 0xCB) {
-x:
-                    e->unk350 = D_8014C658;
                 } else {
-y:
-                    e->unk350 = D_8014C6D8;
+                    k2 = e->unk348->unk24;
+                    switch (k2) {
+                    case 0xC9:
+                    case 0xCB:
+                        e->unk350 = D_8014C658;
+                        break;
+                    default:
+                        e->unk350 = D_8014C6D8;
+                        break;
+                    }
                 }
             } else {
                 if (e->unk9A & 0x300) {

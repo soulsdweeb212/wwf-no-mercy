@@ -84,7 +84,8 @@ void func_80101590(void)
       g->state = one;
       return;
     }
-      goto call;
+      func_800FCEB4(0);
+      break;
 
     case 1:
       if (D_8015A6F0->f24 == 0xD)
@@ -94,8 +95,7 @@ void func_80101590(void)
     }
 
     case 2:
-      call:
-    func_800FCEB4(0);
+      func_800FCEB4(0);
 
       break;
 

@@ -53,25 +53,30 @@ void func_80103690(void) {
 
     if (D_8015A6F0->unk0 == 0x25) {
         if (!(D_8016B8E8->unk82 & 1) || !(D_80159618->unk82 & 4)) {
-            goto hit;
+            func_800FCEB4(0);
+            return;
         }
         if ((D_8016B8E8->unkE9 & 0x10) && (D_80162A80 & 1) && D_8016B594 < 4) {
-            goto hit;
+            func_800FCEB4(0);
+            return;
         }
     } else if (!(D_8016B8E8->unk82 & 1)) {
-        goto hit;
+        func_800FCEB4(0);
+        return;
     }
     lim = D_801500C0;
     if (lim < func_8012E0F0(D_8016B9C0) && lim < func_8012E0F0(D_8016B9C8)) {
-        goto hit;
+        func_800FCEB4(0);
+        return;
     }
     if (D_8016B9C8 > D_801500C8) {
-        goto hit;
+        func_800FCEB4(0);
+        return;
     }
     switch (D_8015A6F0->unk4) {
     case 0:
         if (D_8015A6F0->unk24 != 1) {
-            goto hit;
+            break;
         }
         D_8015A6F0->unkC = func_800FD934();
         t = D_8016B8E8->unk98;
@@ -80,19 +85,19 @@ void func_80103690(void) {
                 D_8015A6F0->unk4++;
                 return;
             }
-            goto hit;
+            break;
         }
         return;
     case 1:
         if (D_8015A6F0->unk24 != 1) {
-            goto hit;
+            break;
         }
         k = D_8015A6F0->unk42;
         if (k != D_8015A6F0->unk54) {
-            goto hit;
+            break;
         }
         if (D_8015A6F0->unk48 == 0x30) {
-            goto hit;
+            break;
         }
         switch (k) {
         case 0:
@@ -100,7 +105,8 @@ void func_80103690(void) {
             p = &D_80159674;
             q = &D_8016B9C0;
             if (func_8012E0F0(*p - *q) < D_801500D0) {
-                goto next;
+                D_8015A6F0->unk4++;
+                return;
             }
             if (*p > *q) {
                 D_8015A6F0->unkC = 0x200;
@@ -113,7 +119,6 @@ void func_80103690(void) {
             p = &D_8015967C;
             q = &D_8016B9C8;
             if (func_8012E0F0(*p - *q) < D_801500D8) {
-next:
                 D_8015A6F0->unk4++;
                 return;
             }
@@ -148,6 +153,5 @@ next:
     default:
         return;
     }
-hit:
     func_800FCEB4(0);
 }

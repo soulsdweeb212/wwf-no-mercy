@@ -67,12 +67,12 @@ void func_80106D44(void) {
     switch (D_8015A6F0->unk4) {
     case 0:
         if (D_800A9950 & 0x400) {
-            goto hit;
+            break;
         }
         b = D_8016B8E8;
         fl = b->unk82;
         if (!(fl & 3)) {
-            goto hit;
+            break;
         }
         if (fl & 2) {
             a0 = D_8015A6F0;
@@ -108,18 +108,18 @@ void func_80106D44(void) {
             return;
         case 1:
             if (!(D_8016B8E8->unk82 & 2)) {
-                goto hit;
+                break;
             }
             D_8015A6F0->unk4 = 3;
             return;
         case 49:
             return;
         }
-        goto hit;
+        break;
     case 2:
         a2 = D_8015A6F0;
         if (a2->unk24 != 1) {
-            goto hit;
+            break;
         }
         if (D_8016B8E8->unk98 & 0x400) {
             a2->unk4 = 3;
@@ -129,13 +129,13 @@ void func_80106D44(void) {
         return;
     case 3:
         if (D_8015A6F0->unk24 != 1) {
-            goto hit;
+            break;
         }
         if (!(D_8016B8E8->unk82 & 2)) {
-            goto hit;
+            break;
         }
         if (!(D_80159618->unk82 & 1)) {
-            goto hit;
+            break;
         }
         p = &D_80159674;
         q = &D_8016B9C0;
@@ -177,6 +177,5 @@ void func_80106D44(void) {
     default:
         return;
     }
-hit:
     func_800FCEB4(0);
 }

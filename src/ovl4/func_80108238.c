@@ -27,13 +27,13 @@ void func_80108238(void) {
             if ((D_8016B8E8->flags & 2) || !(D_8015A6F0->f60 < D_801504A0) ||
                 !func_8012E040(func_8012E040((s32)(D_8015A6F0->i20 * D_801504A8)))) {
                 D_8015A6F0->u0C = D_8015A6F0->u10;
-                goto l;
+            } else {
+                func_800FCEB4(0x2F);
+                return;
             }
-            func_800FCEB4(0x2F);
-            return;
+        } else {
+            func_800FCEB4(0);
         }
-        func_800FCEB4(0);
-l:
         if (D_8015A6F0->s56 != D_80159618->v14) func_800FCEB4(0);
         break;
     }

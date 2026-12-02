@@ -40,6 +40,10 @@ u16 func_800FE7C8(u16 flags, s32 type, s32 *out) {
     s16 a;
 
     switch (type) {
+    case 0:
+        list = D_80145C74;
+        count = 4;
+        break;
     case 1:
         list = D_80145C94;
         count = 3;
@@ -68,7 +72,7 @@ u16 func_800FE7C8(u16 flags, s32 type, s32 *out) {
         list = D_80145D0C;
         count = 1;
         break;
-    case 0: default:
+    default:
         list = D_80145C74;
         count = 4;
         break;
@@ -79,20 +83,18 @@ u16 func_800FE7C8(u16 flags, s32 type, s32 *out) {
         if (D_8016B718[D_8016B8E8->unk9E]) {
             for (i = 0; i < count; i++) {
                 if (D_8016B580[D_8016B8E8->unk9E] == list[i].id) {
-                    goto found;
+                    sel = i;
+                    break;
                 }
             }
-            goto check;
-        found:
-            sel = i;
         } else if (func_8012E040(300)) {
             for (i = 0; i < count; i++) {
                 if (D_8015A6F0->unk88[list[i].id].flags & 0x8000) {
-                    goto found;
+                    sel = i;
+                    break;
                 }
             }
         }
-    check:
         if (sel == -1) {
             sel = func_8012DFF4() % count;
         }

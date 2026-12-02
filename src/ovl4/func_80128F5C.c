@@ -21,17 +21,20 @@ s32 func_80128F5C(void *a0, void *a1, s32 a2) {
                             a2 = 0x54;
                         }
                     }
-                    goto b16;
+                } else {
+                    F(a1, u8, 0xF0) = f | 2;
+                    func_800EC698(a1, F(a0, s16, 0x9E), func_800EC7D8(a0, a1, 0));
+                    return 0;
                 }
-b10:
-                F(a1, u8, 0xF0) = f | 2;
-                func_800EC698(a1, F(a0, s16, 0x9E), func_800EC7D8(a0, a1, 0));
-                return 0;
+            } else {
+                if (v & 0x100) {
+                    F(a1, u8, 0xF0) = f | 2;
+                    func_800EC698(a1, F(a0, s16, 0x9E), func_800EC7D8(a0, a1, 0));
+                    return 0;
+                }
+                if (v & 0x200) a2 = 0x94;
+                if (v & 0x400) a2 = 0x98;
             }
-            if (v & 0x100) goto b10;
-            if (v & 0x200) a2 = 0x94;
-            if (v & 0x400) a2 = 0x98;
-b16:
             func_800EC698(a1, F(a1, s16, 0x9E), a2);
             func_800EC990(a1, a0, 1);
             return 1;

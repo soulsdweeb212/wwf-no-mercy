@@ -80,7 +80,7 @@ void func_8001CD34(void)
   p4 = D_8007CE80;
   if (i < 2)
   {
-    goto loop; /* goto kept: as do { } while (i < 2) loop.c hoists the addresses and strength-reduces i */
+    goto loop; /* goto kept: as do-while (p1..p4 set after it) loop.c still hoists D_800501D4: its symbol is loaded before i << 2 (life 2), then the giv is reduced */
   }
   func_800015B4(n, 0, 0, 0, 0);
   n->f4 = n + 1;

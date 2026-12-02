@@ -75,7 +75,7 @@ s32 func_8011241C(Ent *s0, Ent *a1, s32 sel, s32 r) {
         break;
     case 3:
         r = 0x3C;
-        if (!(s0->unkEE & 4)) goto b7;
+        if (!(s0->unkEE & 4)) goto tail300; /* goto kept: as if/else or with the tail repeated, jump2 cross-jumps the andi/bnez too or r = 0x3C lands in the j delay slot */
         break;
     case 4:
         r = 0;
@@ -87,13 +87,15 @@ s32 func_8011241C(Ent *s0, Ent *a1, s32 sel, s32 r) {
         r = 0;
         if (s0->unkEE & 4) break;
         t = AEU(a1) / 2 + 200;
-        goto tail;
+        sp[0] = t;
+        sp[1] = s0->unkAE / 4 + s0->unkAA;
+        r = (sp[0] - sp[1]) / 2;
+        break;
     case 6:
         r = 0;
         if (s0->unkEE & 4) break;
-    b7:
+    tail300:
         t = AEU(a1) / 2 + 300;
-    tail:
         sp[0] = t;
         sp[1] = s0->unkAE / 4 + s0->unkAA;
         r = (sp[0] - sp[1]) / 2;

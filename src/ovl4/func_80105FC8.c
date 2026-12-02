@@ -22,7 +22,7 @@ void func_80105FC8(void) {
         if ((D_80159618->unk82 & 4) && D_8015A6F0->unk48 != 0x30) {
             if (D_8016B8E8->unk2E4->unk38 & 4) {
                 if (func_80106210() == 0) {
-                    goto reset;
+                    func_800FCEB4(0);
                 }
                 return;
             }
@@ -33,7 +33,8 @@ void func_80105FC8(void) {
             D_8015A6F0->unkC = D_8014D220[D_8015A6F0->unk54];
             return;
         }
-        goto reset;
+        func_800FCEB4(0);
+        return;
     case 1:
         D_8015A6F0->unkC = 4;
         D_8015A6F0->unk4++;
@@ -50,12 +51,14 @@ void func_80105FC8(void) {
             D_8015A6F0->unk4 = 4;
             return;
         }
-        goto reset;
+        func_800FCEB4(0);
+        return;
     case 3:
         if (D_8015A6F0->unk24 == 0x1A) {
             return;
         }
-        goto reset;
+        func_800FCEB4(0);
+        return;
     case 4:
         switch (D_8015A6F0->unk24) {
         case 4:
@@ -72,7 +75,6 @@ void func_80105FC8(void) {
         case 0x2B:
             return;
         }
-    reset:
         func_800FCEB4(0);
     }
 }

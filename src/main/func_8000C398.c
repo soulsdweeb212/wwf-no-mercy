@@ -45,13 +45,11 @@ void func_8000C398(S *arg0, u16 arg1) {
                 }
                 return;
             }
-            goto set_f14; /* goto kept: a1 re-tested after the if/else, or the f14 call repeated here (cse makes it f(0, ..)) */
         }
     } else {
         a1 = arg0->f2;
     }
     if (a1 > 0) {
-set_f14:
         arg0->f14 = func_80010980(arg0->f30, (u16)a1);
     }
     if (arg0->f1 > 0) {

@@ -47,7 +47,6 @@ void func_800FCEB4(s32);
 
 void func_80102660(void) {
     s32 n;
-    s32 t;
     StateA6F0 *p;
     StateA6F0 *q;
     f32 f;
@@ -80,16 +79,19 @@ void func_80102660(void) {
         switch (D_8015A6F0->unk24) {
         case 61:
             if (!(D_80159618->unk82 & 0x400)) {
-                goto def;
+                func_800FCEB4(0);
+                break;
             }
             switch (D_80159618->unk14) {
             case 0xC6:
                 if (D_8015A6F0->unk3E >= 0x33) {
-                    goto def;
+                    func_800FCEB4(0);
+                    return;
                 }
                 break;
             case 0xC7:
-                goto def;
+                func_800FCEB4(0);
+                return;
             }
         case 7: case 15: case 20: case 38: case 40: case 59: case 60:
             if (D_8016B8E8->unk14 == 0x49) {
@@ -97,18 +99,27 @@ void func_80102660(void) {
                 p = D_8015A6F0;
                 m = D_80159618->unk98;
                 if (!(m & D_8014D218[p->unk42])) {
-                    goto call;
+                    f = func_80107584(p);
+                    q = D_8015A6F0;
+                    n = q->unk20 * f;
+                    if (q->unk1C < 7) {
+                        if (q->unk1C >= 5 && (D_80159618->unkE9 & 8) && q->unk4C - q->unk3C >= 0x29) {
+                            n = 0x3E8;
+                        }
+                    }
+                    if (func_8012E040(n) != 0) {
+                        D_8015A6F0->unkE = 0xC030;
+                    }
+                    break;
                 }
                 p->unkC = p->unk10;
             }
             p = D_8015A6F0;
-        call:
             f = func_80107584(p);
             q = D_8015A6F0;
             n = q->unk20 * f;
-            t = q->unk1C;
-            if (t < 7) {
-                if (t >= 5 && (D_80159618->unkE9 & 8) && q->unk4C - q->unk3C >= 0x29) {
+            if (q->unk1C < 7) {
+                if (q->unk1C >= 5 && (D_80159618->unkE9 & 8) && q->unk4C - q->unk3C >= 0x29) {
                     n = 0x3E8;
                 }
             }
@@ -117,7 +128,6 @@ void func_80102660(void) {
             }
             break;
         default:
-        def:
             func_800FCEB4(0);
             break;
         }

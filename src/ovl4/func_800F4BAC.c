@@ -64,7 +64,8 @@ s32 func_800F4BAC(void)
   {
     if (((D_8016B8E8->bE9 & 0x10) && (!(D_80159618->bE9 & 0x10))) && (!(D_80159618->h82 & 1)))
     {
-      goto hit;
+      func_800F559C();
+      return 1;
     }
     if (D_8016B8E8->bE9 & 1)
     {
@@ -72,7 +73,8 @@ s32 func_800F4BAC(void)
       e = &D_8016B8EC[idx];
       if (((((e->hA0 != (-1)) && (e->bE9 & 2)) && (e->bF1 & 2)) && (D_8016B8E8->f8 != idx)) && (new_var2 = !(D_8016B8E8->h96 & 0xC0)))
       {
-        goto hit;
+        func_800F559C();
+        return 1;
       }
     }
     if (!(D_8016B8E8->bE9 & 2))
@@ -93,15 +95,17 @@ s32 func_800F4BAC(void)
         break;
 
       default:
-        goto zero;
+        return 0;
 
     }
 
-    goto hit;
+    func_800F559C();
+    return 1;
   }
   if (((D_80097EC0 & 0x20000) && (D_80159618->bE9 & 2)) && (!(D_80159618->bF1 & 2)))
   {
-    goto hit;
+    func_800F559C();
+    return 1;
   }
   if (D_8016B8E8->h94 & 1)
   {
@@ -125,11 +129,13 @@ s32 func_800F4BAC(void)
       }
       if (e->h94 & 1)
       {
-        goto hit;
+        func_800F559C();
+        return 1;
       }
       if (func_8012EA74(D_80159674, e->f120) < lim)
       {
-        goto hit;
+        func_800F559C();
+        return 1;
       }
     }
 
@@ -165,7 +171,8 @@ s32 func_800F4BAC(void)
       }
       if (e->h9E != D_8016B92C->h9E)
       {
-        goto hit;
+        func_800F559C();
+        return 1;
       }
       return 0;
     }
@@ -179,7 +186,8 @@ s32 func_800F4BAC(void)
     }
     if ((D_80097EC0 & 0x4000) && ((D_80159618->f14 == 0xA3) || (D_80159618->bF1 & 1)))
     {
-      goto hit;
+      func_800F559C();
+      return 1;
     }
     if (D_8015A6F0->b80 & 0x40)
     {
@@ -189,7 +197,8 @@ s32 func_800F4BAC(void)
       }
       if (D_80159618->h82 & 4)
       {
-        goto hit;
+        func_800F559C();
+        return 1;
       }
     }
   }
@@ -243,14 +252,12 @@ s32 func_800F4BAC(void)
 
     if ((D_8015A6F0->f60 > D_8014EF78) && func_8012E040(n))
     {
-      hit:
       func_800F559C();
 
       return 1;
     }
     return 0;
   }
-  zero:
   return 0;
 
 }

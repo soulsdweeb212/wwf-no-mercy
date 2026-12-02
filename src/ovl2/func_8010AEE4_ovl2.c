@@ -66,6 +66,7 @@ void func_8010AEE4_ovl2(void) {
     case 2:
         if (D_800A93C4 == 2) {
             func_800E1DA8_ovl1(2, 0x24);
+            D_80133B84 = 0;
         } else {
             switch ((D_800A93C4 != 0) ? D_800A958C : D_800A958A) {
             case 5:
@@ -79,16 +80,17 @@ void func_8010AEE4_ovl2(void) {
                 func_800E1DA8_ovl1(2, 0x24);
                 break;
             }
+            D_80133B84 = 0;
         }
-        D_80133B84 = 0;
-        goto tail; /* kept: with the tail repeated here, sched moves f = 1 to the top of this block and jump2 no longer cross-jumps it into case 0 */
+        D_80106614 = 0x1FF;
+        f = 1;
+        break;
     case 0:
         D_80133B84 = 9;
         if (D_800AA084 >= 0) {
             D_80133BA0 = 0x100;
         }
         func_800E1DA8_ovl1(2, 0x24);
-    tail:
         D_80106614 = 0x1FF;
         f = 1;
         break;

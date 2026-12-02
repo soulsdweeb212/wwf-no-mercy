@@ -121,11 +121,12 @@ void func_80124AE4(A *a)
         case 0x108:
         case 0x10D:
         case 0x112:
-          goto hit;
+          a->unk2C->unk74 |= 0x190000;
+          func_800EB6D4(a->unk2C, 0x35);
+          return;
       }
       if ((a->unk2C->unk82 & 1) && func_8012E040(100))
       {
-        hit:
         a->unk2C->unk74 |= 0x190000;
         func_800EB6D4(a->unk2C, 0x35);
         return;

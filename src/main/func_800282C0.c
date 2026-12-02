@@ -95,13 +95,14 @@ void func_800282C0(Snd *s, s32 ch) {
     f32 f;
 
     p = s->unk4;
-    if (p != NULL) {
-        /* goto kept: as do-while / for (;;) loop.c hoists the D_80052E74 address out of the loop into a saved register */
-    next_op:
+    /* opcode table read as a byte offset (as in func_80027244): with D_80052E74[a0 & 0x7F]
+     * the (plus (mult) sym) address forces the symbol into its own insn and loop.c hoists it */
+    while (p != NULL) {
         a0 = *p;
         if (a0 >= 0x80) {
-            p = D_80052E74[a0 & 0x7F](s, p + 1);
-            if (p != NULL) goto next_op;
+            p = (*(OpFn *)((u8 *)D_80052E74 + ((a0 & 0x7F) << 2)))(s, p + 1);
+        } else {
+            break;
         }
     }
     s->unk4 = p;

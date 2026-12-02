@@ -50,7 +50,8 @@ void func_80107E4C(void) {
         a->unk18 = 0;
         a->unk86 = 0;
         if (k != 0xF) {
-            goto hit;
+            func_800FCEB4(0);
+            return;
         }
         if (D_80159618->unk80 & 0x10) {
             a->unk86 = a->unk0;
@@ -64,17 +65,18 @@ void func_80107E4C(void) {
         case 0x52:
         case 0x54:
             if (D_80159618->unk8A & 1) {
-                goto two;
+                D_8015A6F0->unkC = 2;
+                D_8015A6F0->unk4 = 2;
+                return;
             }
-            goto four;
+            D_8015A6F0->unk4 = 4;
+            return;
         case 0x53:
         case 0x55:
             if (D_80159618->unk8A & 1) {
-four:
                 D_8015A6F0->unk4 = 4;
                 return;
             }
-two:
             D_8015A6F0->unkC = 2;
             D_8015A6F0->unk4 = 2;
             return;
@@ -83,24 +85,29 @@ two:
     case 2:
         a2 = D_8015A6F0;
         if (a2->unk24 == 0x35) {
-            goto inc;
+            a2->unk4++;
+            return;
         }
-        goto hit;
+        func_800FCEB4(0);
+        return;
     case 3:
         a2 = D_8015A6F0;
         switch (a2->unk24) {
         case 0x2F:
             return;
         case 1:
-            goto inc;
+            a2->unk4++;
+            return;
         case 0x35:
             return;
         }
-        goto hit;
+        func_800FCEB4(0);
+        return;
     case 4:
         a3 = D_8015A6F0;
         if (a3->unk48 != 0xF) {
-            goto hit;
+            func_800FCEB4(0);
+            return;
         }
         if (D_8016B8E8->unk98) {
             if (++a3->unk18 >= 0x10) {
@@ -146,7 +153,8 @@ two:
         if (D_8015A6F0->unk24 == 0x39) {
             return;
         }
-        goto hit;
+        func_800FCEB4(0);
+        return;
     case 6:
         a2 = D_8015A6F0;
         switch (a2->unk24) {
@@ -155,11 +163,11 @@ two:
             a2->unkC = 4;
             return;
         case 0x2A:
-inc:
             a2->unk4++;
             return;
         }
-        goto hit;
+        func_800FCEB4(0);
+        return;
     case 7:
         a2 = D_8015A6F0;
         switch (a2->unk24) {
@@ -170,10 +178,7 @@ inc:
         case 0x2A:
             return;
         }
-        goto hit;
-    default:
+        func_800FCEB4(0);
         return;
     }
-hit:
-    func_800FCEB4(0);
 }

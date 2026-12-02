@@ -40,7 +40,9 @@ void func_8010ED30(Arg *arg0) {
         if (D_8016B599 & 0x40) {
             o = arg0->unk2C;
             if (o->unk94 & 4) {
-                goto blk;
+                func_8012F848(o, 0x2F31, 2);
+                arg0->unk2C->unk18++;
+                return;
             }
         }
         if (func_80132E24(arg0->unk2C, arg0->unk22) != 0) {
@@ -49,7 +51,6 @@ void func_8010ED30(Arg *arg0) {
                 return;
             }
             o = arg0->unk2C;
-blk:
             func_8012F848(o, 0x2F31, 2);
             arg0->unk2C->unk18++;
         }

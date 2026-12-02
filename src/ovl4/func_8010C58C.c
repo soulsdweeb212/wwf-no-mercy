@@ -95,66 +95,64 @@ void func_8010C58C(void)
         case 1:
         case 0x30:
         case 0x31:
-          break;
-        default:
-          goto hit;
+          if (S->f8 != -1)
+            break;
+          if ((u32)(D_8016B8E8->f14 - 0x9E) < 2)
+            D_8015A6F0->fA0 += 1.0f;
+          fs0 = S->f44 - D_8016B8E8->f120;
+          fs1 = S->f4C - D_8016B8E8->f128;
+          if ((func_8012ED0C(fs0, fs1) < D_801506C8) && (D_8016B8E8->f82 & s0))
+          {
+            D_8015A6F0->f4 += 1;
+            return;
+          }
+          if (func_8012E0F0(fs0) > D_801506D0)
+          {
+            if (fs0 < 0.0f)
+              D_8015A6F0->fC |= 0x200;
+            else
+              D_8015A6F0->fC |= 0x100;
+          }
+          if (func_8012E0F0(fs1) > D_801506D8)
+          {
+            if (fs1 < 0.0f)
+              D_8015A6F0->fC |= 0x400;
+            else
+              D_8015A6F0->fC |= 0x800;
+          }
+          p = D_8015A6F0;
+          p->fE = 8;
+          a0 = D_8016B8E8->f68;
+          if (a0 < 0x64)
+          {
+            if (!(D_8016B8EC[a0].f80 & 0x18))
+              break;
+            if (p->f9C != 0)
+              break;
+            if (p->fA0 > 40.0f)
+              p->f4 = 3;
+            else
+            {
+              p->f9C = 1;
+              p->fC |= 4;
+            }
+          }
+          return;
       }
-      if (S->f8 != -1)
-        goto hit;
-      if ((u32)(D_8016B8E8->f14 - 0x9E) < 2)
-        D_8015A6F0->fA0 += 1.0f;
-      fs0 = S->f44 - D_8016B8E8->f120;
-      fs1 = S->f4C - D_8016B8E8->f128;
-      if ((func_8012ED0C(fs0, fs1) < D_801506C8) && (D_8016B8E8->f82 & s0))
-      {
-        D_8015A6F0->f4 += 1;
-        return;
-      }
-      if (func_8012E0F0(fs0) > D_801506D0)
-      {
-        if (fs0 < 0.0f)
-          D_8015A6F0->fC |= 0x200;
-        else
-          D_8015A6F0->fC |= 0x100;
-      }
-      if (func_8012E0F0(fs1) > D_801506D8)
-      {
-        if (fs1 < 0.0f)
-          D_8015A6F0->fC |= 0x400;
-        else
-          D_8015A6F0->fC |= 0x800;
-      }
-      p = D_8015A6F0;
-      p->fE = 8;
-      a0 = D_8016B8E8->f68;
-      if (a0 < 0x64)
-      {
-        if (!(D_8016B8EC[a0].f80 & 0x18))
-          goto hit;
-        if (p->f9C != 0)
-          goto hit;
-        if (p->fA0 > 40.0f)
-          p->f4 = 3;
-        else
-        {
-          p->f9C = 1;
-          p->fC |= 4;
-        }
-      }
-      return;
+      break;
     case 2:
       p = D_8015A6F0;
       if (p->f24 != 1 || S->f8 != -1)
-        goto hit;
+        break;
       p->fE = 2;
       p->fC = 2;
       if (func_8012E040(500))
-        goto hit;
+        break;
       return;
     case 3:
       q = D_8015A6F0;
       if (q->f48 != 0xF)
-        goto hit;
+        break;
       if (q->f68 > q->f7C)
         D_8015A6F0->fC = func_800FD934();
       else
@@ -166,11 +164,10 @@ void func_8010C58C(void)
       return;
     case 5:
       if (D_8016B8E8->f14 != 0x38)
-        goto hit;
+        break;
       if (D_8016B8E8->f18 < 4)
         D_8015A6F0->fC = 0x10;
       return;
   }
-hit:
   func_800FCEB4(0);
 }

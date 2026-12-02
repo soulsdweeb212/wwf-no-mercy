@@ -22,7 +22,6 @@ extern E *D_8016B8E8;
 
 s32 func_800F51E4(void) {
     s32 s0;
-    s32 t;
 
     if (D_80097EC0 & 0x2000) {
         if (D_80159618->f14 == 0x80 || D_80159618->f14 == 0x82) {
@@ -33,44 +32,48 @@ s32 func_800F51E4(void) {
                 if ((D_80159618->uE9 & 0x10) && (D_80159618->h82 & 1) && !(D_8016B8E8->h96 & 0xC0) &&
                     (D_8016B720->h82 & 2) && D_8016B8E8->f60 == D_8016B720->f60 &&
                     func_8012EA74(D_80159674, D_8016B720->f120) < D_8014EF80) {
-                    goto hit;
+                    func_800F559C();
+                    return 1;
                 }
                 if (!(D_80159618->uE9 & 0x10)) {
                     if (!(D_80159618->h82 & 2) || D_8016B8E8->f60 != D_80159618->f60 ||
                         !(D_8015A6F0->f60 < D_8014EF88)) {
-                        goto hit;
+                        func_800F559C();
+                        return 1;
                     }
-                    t = D_8016B8E8->h96 & 0xC0;
-                    goto check;
+                    if (!(D_8016B8E8->h96 & 0xC0)) {
+                        return 0;
+                    }
+                    func_800F559C();
+                    return 1;
                 }
             }
             if (D_8016B8E8->h82 & 1) {
                 if (D_8016B8E8->uE9 & 0x10) {
                     if (D_80159618->h82 & 4) {
                         if (!(D_8016B720->h82 & 4) || !(D_80159618->uE9 & 0x10)) {
-                            goto hit;
+                            func_800F559C();
+                            return 1;
                         }
                         return 0;
                     }
                     if (!(D_80159618->uE9 & 0x10)) {
                         if (!(D_80159618->h82 & 1)) {
                             if (D_8016B720->h82 & 4) {
-                                goto zero;
+                                return 0;
                             }
-                            goto hit;
-                        } else {
-                            if (!(D_8016B720->h82 & 1)) {
-                                goto next;
-                            }
-                            goto hit;
+                            func_800F559C();
+                            return 1;
+                        } else if (D_8016B720->h82 & 1) {
+                            func_800F559C();
+                            return 1;
                         }
                     }
                 } else if ((D_80159618->uE9 & 0x10) && (D_80159618->h82 & 4) && (D_8016B720->h82 & 1)) {
-                    goto hit;
+                    goto hit; /* goto kept: a tail copy here is cross-jumped into the same C->h82 & 1 test 7 lines up (jump2) */
                 }
             }
         }
-    next:
         if (!func_8012E040(D_8015A6F0->f20)) {
             return 0;
         }
@@ -96,15 +99,12 @@ s32 func_800F51E4(void) {
         if (!(D_8015A6F0->f60 > D_8014EF98)) {
             return 0;
         }
-        t = func_8012E040(s0);
-    check:
-        if (!t) {
+        if (!func_8012E040(s0)) {
             return 0;
         }
     hit:
         func_800F559C();
         return 1;
     }
-zero:
     return 0;
 }

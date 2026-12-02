@@ -12,7 +12,6 @@ extern u8 *D_8016B92C;
 
 s32 func_800FB4C0(u8 *arg0) {
     s32 s0;
-    s32 v1;
     s32 t;
 
     if (!(F(arg0, u16, 0x82) & 1)) return 0;
@@ -27,13 +26,13 @@ s32 func_800FB4C0(u8 *arg0) {
             s0 = 1;
         }
         if (F(D_8015A6F0, s16, 0x3E) >= 0x5A) return 0;
-        v1 = F(D_8015A6F0, s32, 0x48);
-        if (v1 < 0xF) goto skip;
-        if (v1 < 0x11) goto call;
-        if (v1 != 0x13) goto skip;
-call:
-        if (func_8012E040(0x1F4) != 0) return 0;
-skip:
+        switch (F(D_8015A6F0, s32, 0x48)) {
+        case 0xF:
+        case 0x10:
+        case 0x13:
+            if (func_8012E040(0x1F4) != 0) return 0;
+            break;
+        }
         t = func_800FD128(D_8016B92C) & 2;
         if (F(D_8016B92C, u16, 0x9E) & 2) {
             if (t) return 0;

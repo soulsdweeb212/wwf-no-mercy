@@ -9,15 +9,14 @@ s32 func_80104B2C(void) {
     P *p = D_8015A6F0;
     s32 r = 0;
     s32 k = p->k;
-    if (k != 8) {
-        if (k < 8) goto done;
-        if (k >= 0x1B) goto done;
-        if (k < 0x19) goto done;
+    switch (k) {
+    case 8:
+    case 0x19:
+    case 0x1A:
+        if (func_8012E040(p->f20) != 0) {
+            r = D_80159618->g - D_80159618->f;
+            r = r & (~r >> 31);
+        }
     }
-    if (func_8012E040(p->f20) != 0) {
-        r = D_80159618->g - D_80159618->f;
-        r = r & (~r >> 31);
-    }
-done:
     return r;
 }

@@ -41,7 +41,10 @@ s32 func_801199F0(s32 arg0) {
 
     if (D_80097EC0 & 0x4000) {
         if (((D_800A9950 & 0x100000) || (D_80097EC0 & 0x400000)) && (D_80159990[0].unk94 & 1)) {
-            goto clear;
+            D_80159990[arg0].unkF8 = 0;
+            D_80159990[arg0].unkD8 = 0;
+            D_80159990[arg0].unkE8 = 0;
+            return 0;
         }
         if (D_80097EC0 & 0x4000000) {
             next = D_80159990[arg0].unkF8 + 1;
@@ -70,7 +73,6 @@ s32 func_801199F0(s32 arg0) {
             return 1;
         }
     }
-clear:
     D_80159990[arg0].unkF8 = 0;
     D_80159990[arg0].unkD8 = 0;
     D_80159990[arg0].unkE8 = 0;

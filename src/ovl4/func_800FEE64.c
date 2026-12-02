@@ -44,9 +44,7 @@ s32 func_8012E040(s32);
 void func_800FEE64(void) {
     s32 t;
     s32 s;
-    s32 a;
     s32 v;
-    f32 f;
     Pl *p = D_8015A6F0;
 
     switch (p->state) {
@@ -54,11 +52,9 @@ void func_800FEE64(void) {
         p->unkA0 = 0.0f;
         p->unkC = 4;
         if (p->unk82 & 0x80) {
-            f = 175.0f;
             p->unk10 = 0x4000;
-            goto set;
-        }
-        if (D_8016B718[D_8016B8E8->unk9E] == 0 && (D_8016B8E8->unkEF & 1)) {
+            p->unkA0 = 175.0f;
+        } else if (D_8016B718[D_8016B8E8->unk9E] == 0 && (D_8016B8E8->unkEF & 1)) {
             if (D_800A9950 & 0x2000) {
                 p->unk10 = 0x10;
             } else {
@@ -70,27 +66,22 @@ void func_800FEE64(void) {
             if (D_8016B718[D_8016B8E8->unk9E] != 0 || (D_8015A6F0->unk80 & 1)) {
                 if (s == -1) {
                     D_8015A6F0->unk10 = func_800FE7C8(1, 2, &t);
-                    goto done;
+                } else {
+                    D_8015A6F0->unk10 = func_800FE7C8(1, 3, &t);
+                    if ((u32)(t - 5) < 2) {
+                        D_8015A6F0->unkC |= D_8014D258[s];
+                    }
                 }
-                a = 1;
+            } else if (s != -1) {
+                D_8015A6F0->unk10 = func_800FE7C8(2, 3, &t);
+                if ((u32)(t - 5) < 2) {
+                    D_8015A6F0->unkC |= D_8014D258[s];
+                }
             } else {
-                if (s == -1) {
-                    goto two;
-                }
-                a = 2;
+                D_8015A6F0->unk10 = func_800FE7C8(2, 2, &t);
             }
-            D_8015A6F0->unk10 = func_800FE7C8(a, 3, &t);
-            if ((u32)(t - 5) < 2) {
-                D_8015A6F0->unkC |= D_8014D258[s];
-            }
-            goto done;
-        two:
-            D_8015A6F0->unk10 = func_800FE7C8(2, 2, &t);
-        done:
             p = D_8015A6F0;
-            f = p->unk8C[t].a;
-        set:
-            p->unkA0 = f;
+            p->unkA0 = p->unk8C[t].a;
         }
         D_8015A6F0->state++;
         break;
@@ -101,17 +92,15 @@ void func_800FEE64(void) {
                 break;
             }
             if (p->unk60 < D_8014FCF0 && func_8012E040(p->unk20)) {
-                if (D_8015A6F0->unk48 == 8) {
-                    goto hit;
-                }
-                if (D_8015A6F0->unk48 == 0xB) {
-                hit:
+                switch (D_8015A6F0->unk48) {
+                case 8:
+                case 0xB:
                     if (D_8016B8E8->unkEF & 1) {
                         D_8015A6F0->unkE = 0xF00;
                     } else {
                         D_8015A6F0->unkC = 0x20;
                     }
-                    break;
+                    return;
                 }
             }
             if (D_8015A6F0->unk68 < D_8015A6F0->unkA0 + D_8014FCF8) {

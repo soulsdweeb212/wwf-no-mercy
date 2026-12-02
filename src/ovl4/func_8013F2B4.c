@@ -34,63 +34,58 @@ s32 func_8013F2B4(TaskB *t) {
         return 0;
     }
     v = b->unk80;
-    if (!(v & 0xC0)) {
-        goto zero;
-    }
-    if (v & 0x600) {
-        return 0;
-    }
-    d = 200.0f;
-    if (!func_800EB970(t->unk2C, t->unk30, d, 0, 0)
-        && !func_800EB970(t->unk2C, &D_80159990[t->unk30->unk8], d, 0, 0)) {
-        return 0;
-    }
-    if (!(D_800A9950 & 0x4000) && !(t->unk2C->unk82 & 1)) {
-        return 0;
-    }
-    e = t->unk30;
-    if (!(e->unkE9 & D_80159990[e->unk8].unkE9 & 0x10)) {
-        goto zero;
-    }
-    switch (e->unk14) {
-    case 0x44:
-    case 0x48:
-    case 0x4A:
+    if (v & 0xC0) {
+        if (v & 0x600) {
+            return 0;
+        }
+        d = 200.0f;
+        if (!func_800EB970(t->unk2C, t->unk30, d, 0, 0)
+            && !func_800EB970(t->unk2C, &D_80159990[t->unk30->unk8], d, 0, 0)) {
+            return 0;
+        }
+        if (!(D_800A9950 & 0x4000) && !(t->unk2C->unk82 & 1)) {
+            return 0;
+        }
         e = t->unk30;
-        break;
-    default:
-        e = &D_80159990[t->unk30->unk8];
-        break;
+        if (e->unkE9 & D_80159990[e->unk8].unkE9 & 0x10) {
+            switch (e->unk14) {
+            case 0x44:
+            case 0x48:
+            case 0x4A:
+                e = t->unk30;
+                break;
+            default:
+                e = &D_80159990[t->unk30->unk8];
+                break;
+            }
+            x = t->unk30->unk14;
+            s = 0;
+            switch (x) {
+            case 0x48:
+            case 0x49:
+                if (D_800A9950 & 0x10) {
+                    s = (e->unk310->unk20 & 0x80) ? 0xA7 : 0;
+                }
+                if (e->unk9C & 0x200) {
+                    s = 0xA7;
+                }
+                break;
+            default:
+                if (D_800A9950 & 0x20) {
+                    s = 0xA6;
+                }
+                if (e->unk9C & 0x100) {
+                    s = 0xA6;
+                }
+                break;
+            }
+            if (s) {
+                func_80141880(t->unk2C, 0);
+                func_800EB5E0(t->unk2C, s);
+                return 1;
+            }
+            return 0;
+        }
     }
-    x = t->unk30->unk14;
-    s = 0;
-    if (x >= 0x4A) {
-        goto other;
-    }
-    if (x < 0x48) {
-        goto other;
-    }
-    if (D_800A9950 & 0x10) {
-        s = (e->unk310->unk20 & 0x80) ? 0xA7 : 0;
-    }
-    if (e->unk9C & 0x200) {
-        s = 0xA7;
-    }
-    goto done;
-other:
-    if (D_800A9950 & 0x20) {
-        s = 0xA6;
-    }
-    if (e->unk9C & 0x100) {
-        s = 0xA6;
-    }
-done:
-    if (s) {
-        func_80141880(t->unk2C, 0);
-        func_800EB5E0(t->unk2C, s);
-        return 1;
-    }
-    return 0;
-zero:
     return 0;
 }

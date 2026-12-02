@@ -47,6 +47,7 @@ s32 func_8012EA9C(void *, void *);
 void func_800FDEB8(void) {
     s32 v, r;
     f64 k;
+    f32 d;
     Z *s;
 
     switch (D_8015A6F0->unk4) {
@@ -112,16 +113,17 @@ void func_800FDEB8(void) {
         switch (D_8015A6F0->unk9C) {
         case 0:
         case 2:
-            if (!(func_8012E0F0(D_80159674 - D_8016B9C0) < D_8014FC88)) goto setc;
+            d = func_8012E0F0(D_80159674 - D_8016B9C0);
             break;
         case 1:
         default:
-            if (!(func_8012E0F0(D_8015967C - D_8016B9C8) < D_8014FC88)) goto setc;
+            d = func_8012E0F0(D_8015967C - D_8016B9C8);
             break;
         }
-        D_8015A6F0->unk4++;
-        return;
-    setc:
+        if (d < D_8014FC88) {
+            D_8015A6F0->unk4++;
+            return;
+        }
         D_8015A6F0->unkC = D_8015A6F0->unk10;
         return;
     case 4:
@@ -129,15 +131,19 @@ void func_800FDEB8(void) {
         D_8015A6F0->unk86 = 0;
         if (func_800FD694(D_8016B8E8, D_80159618)) {
             s = D_8015A6F0;
-            if (s->unk0 != 4) goto fail64;
+            if (s->unk0 == 4) {
+                s->unkC = D_8014D218[s->unk9C] | 4;
+                s->unk4++;
+                return;
+            }
         } else {
             s = D_8015A6F0;
-            if (s->unk0 != 5) goto fail64;
+            if (s->unk0 == 5) {
+                s->unkC = D_8014D218[s->unk9C] | 4;
+                s->unk4++;
+                return;
+            }
         }
-        s->unkC = D_8014D218[s->unk9C] | 4;
-        s->unk4++;
-        return;
-    fail64:
         D_8015A6F0->unk86 = D_8015A6F0->unk0;
         func_800FCEB4(0x64);
         return;

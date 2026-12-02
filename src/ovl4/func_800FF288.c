@@ -87,13 +87,11 @@ void func_800FF288(void) {
                 break;
             }
             if (D_8015A6F0->unk60 < D_8014FD10 && func_8012E040(D_8015A6F0->unk20)) {
-                if (D_8015A6F0->unk48 == 8) {
-                    goto hit;
-                }
-                if (D_8015A6F0->unk48 == 0xB) {
-                hit:
+                switch (D_8015A6F0->unk48) {
+                case 8:
+                case 0xB:
                     D_8015A6F0->unkC = 0x20;
-                    break;
+                    return;
                 }
             }
             if (D_8015A6F0->unk68 < D_8015A6F0->unkA0 + D_8014FD18) {

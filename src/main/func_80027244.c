@@ -28,8 +28,29 @@ int func_80027244(int arg0, int arg1) {
             p = e->pc;
             c = *p;
             if (c >= 0x80) {
-                if (c == 0xAB && p[1] == arg1) goto done; /* goto kept, see below */
-                e->pc = (*(Fn *)(D_80052E74 + ((c & 0x7F) << 2)))(e, p + 1);
+                if (c != 0xAB || p[1] != arg1) {
+                    e->pc = (*(Fn *)(D_80052E74 + ((c & 0x7F) << 2)))(e, p + 1);
+                } else {
+                    e->f3C = e->f0C;
+                    if (e->pc != 0) {
+                        int a0 = e->pc[2];
+                        u8 *a1 = e->pc + 3;
+                        if (a0 >= 0x80) {
+                            a0 &= 0x7F;
+                            a0 <<= 8;
+                            a0 |= e->pc[3];
+                            a1 = e->pc + 4;
+                        }
+                        e->hAA = 0;
+                        e->h9A = a0;
+                        e->pc = a1;
+                        e->f0C -= a0 << 8;
+                    }
+                    e->f40 = e->f0C;
+                    if (e->f38 != 0) func_80028ED8(e);
+                    if (e->f34 != 0) func_80028F9C(e);
+                    continue;
+                }
             } else {
                 e->pc = p + 1;
                 if (e->bD2 != 0) {
@@ -61,10 +82,7 @@ int func_80027244(int arg0, int arg1) {
                 }
                 e->f0C += e->h9A << 8;
             }
-            /* kept: as do { } while (e->pc != 0) (break in an else arm, so stmt.c does not rotate it) arg1 is
-             * used at loop depth 3, its use count goes from 3 to 4 and global alloc swaps arg0/arg1 (s4/s5) */
-            if (e->pc != 0) goto again;
-        done:
+            if (e->pc != 0) goto again; /* goto kept: any C loop adds LOOP notes, flow then counts arg1's compare at depth 3 (refs 3 -> 4) and global alloc gives arg1 s4 instead of arg0 */
             e->f3C = e->f0C;
             if (e->pc != 0) {
                 int a0 = e->pc[2];

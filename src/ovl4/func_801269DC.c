@@ -76,11 +76,13 @@ s32 func_801269DC(B *a, B *b) {
                     func_800EC698(b, b->u9E, 0x5A);
                     return 0;
                 }
-l2cbc:
                 func_800EB77C(b, 0x6C, a, 0x6D);
                 return 0;
             }
-            if (b->u14 != 0x52 && func_80132FFC(b, 0, 0, 3)) goto l2cbc;
+            if (b->u14 != 0x52 && func_80132FFC(b, 0, 0, 3)) {
+                func_800EB77C(b, 0x6C, a, 0x6D);
+                return 0;
+            }
         }
         if (!(b->uE9 & 1) && !(a->u78 & 0xC0) && ((a->u82 & b->u82) & 0x3C5)) {
             if (b->u14 == 0x50 && b->u18 == 4 && b->uA4 < 3) {
@@ -94,12 +96,10 @@ l2cbc:
                     func_80126EEC(a, b);
                     return 1;
                 }
-                goto l2dc8;
             }
         }
     }
     if (b->u14 != 0x52 && (b->u80 & 1)) return 0;
-l2dc8:
     if (b->u14 == 0x81) return 0;
     if (b->u14 == 0x34) {
         if (!((a->u82 & b->u82) & 1)) return 0;
@@ -108,12 +108,12 @@ l2dc8:
         return 0;
     }
     if (b->u14 == 0x52 && (b->u78 & 0x200000)) return 0;
-    if ((a->u82 & 4) && (b->u82 & 2) && b->u14 != 0x52 && !(a->u78 & 0x40)) goto l2ebc;
-    if (!(a->uE9 & 1) && !(a->u78 & 0x40) && func_8012712C(a, b)) return 1;
-    if (b->u14 != 0x52) {
-l2ebc:
+    if ((a->u82 & 4) && (b->u82 & 2) && b->u14 != 0x52 && !(a->u78 & 0x40)) {
         func_80126EEC(a, b);
         return 1;
     }
-    return 0;
+    if (!(a->uE9 & 1) && !(a->u78 & 0x40) && func_8012712C(a, b)) return 1;
+    if (b->u14 == 0x52) return 0;
+    func_80126EEC(a, b);
+    return 1;
 }

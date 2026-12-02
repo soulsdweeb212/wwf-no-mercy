@@ -63,17 +63,20 @@ void func_801028F0(void) {
         s32 n;
         s32 v;
         if (p->unk24 != 1) {
-            goto fail;
+            func_800FCEB4(0);
+            break;
         }
         n = p->unk18 - 1;
         p->unk18 = n;
         if (n > 0) {
             if (func_80137D90(D_8016B8E8) == 0) {
-                goto fail;
+                func_800FCEB4(0);
+                break;
             }
             v = D_8015A6F0->unk56;
             if (v != D_80159618->unk14) {
-                goto fail;
+                func_800FCEB4(0);
+                break;
             }
             switch (v) {
             case 1:
@@ -137,7 +140,6 @@ void func_801028F0(void) {
             }
             break;
         }
-    fail:
         func_800FCEB4(0);
         break;
     }

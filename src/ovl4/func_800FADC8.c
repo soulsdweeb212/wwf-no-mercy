@@ -17,7 +17,6 @@ s32 func_800FADC8(s32 arg0) {
     s32 b[4];
     s32 n;
     s32 m;
-    s32 r;
     s32 i;
     n = *(s16 *)((u8 *)D_801594EA + arg0 * 12);
     if (D_80159618->f82 & 4) {
@@ -27,31 +26,22 @@ s32 func_800FADC8(s32 arg0) {
         if (m != 0 && func_8012E040(0x1F4)) {
             i = func_8012DFF4() % m;
             switch (a[i]) {
-            case 0x107: r = func_800F6524(); break;
-            case 0x109: r = func_800F6B20(1); break;
-            case 0x10A: r = func_800F6B20(0); break;
-            case 0x10C: goto special;
-            default: goto next;
+            case 0x107: if (func_800F6524() != 0) return 1; break;
+            case 0x109: if (func_800F6B20(1) != 0) return 1; break;
+            case 0x10A: if (func_800F6B20(0) != 0) return 1; break;
+            case 0x10C: func_800FCEB4(0x25); return 1;
             }
-            if (r != 0) return 1;
         }
-next:
         if (n > 0) {
             i = func_8012DFF4() % n;
             switch (b[i]) {
-            case 0x107: r = func_800F6524(); break;
-            case 0x109: r = func_800F6B20(1); break;
-            case 0x10A: r = func_800F6B20(0); break;
-            case 0x10C: goto special;
+            case 0x107: if (func_800F6524() != 0) return 1; break;
+            case 0x109: if (func_800F6B20(1) != 0) return 1; break;
+            case 0x10A: if (func_800F6B20(0) != 0) return 1; break;
+            case 0x10C: func_800FCEB4(0x25); return 1;
             default: return 0;
             }
-            if (r == 0) goto out;
-            return 1;
-        special:
-            func_800FCEB4(0x25);
-            return 1;
         }
     }
-out:
     return 0;
 }

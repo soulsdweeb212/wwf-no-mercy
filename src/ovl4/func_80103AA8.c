@@ -123,14 +123,12 @@ void func_80103AA8(void) {
             }
         }
         D_8015A6F0->unkC = D_8015A6F0->unk10;
-        if (D_8015A6F0->unk82 & 0x100) {
-            if (D_8015A6F0->unk9C != 0) goto chk;
+        if ((D_8015A6F0->unk82 & 0x100) && D_8015A6F0->unk9C == 0) {
             if (D_8015A6F0->unk42 != D_8015A6F0->unk54) {
                 D_8015A6F0->unkC = D_8014D218[D_8015A6F0->unk54];
             }
         }
         if (D_8015A6F0->unk9C != 0) {
-        chk:
             if (D_80159628 >= 0xA || (D_8016B8E8->unk82 & 0x40)) {
                 D_8015A6F0->unkE |= 8;
             }

@@ -89,7 +89,10 @@ void func_8010D93C(void) {
         }
         idx = D_8016B8E8->unk68;
         if (idx < 0x64) {
-            if (D_8016B8EC[idx].unk80 & 0x18) goto setbit;
+            if (D_8016B8EC[idx].unk80 & 0x18) {
+                D_8015A6F0->unkC |= 4;
+                return;
+            }
             func_800FCEB4(0);
         }
         return;
@@ -114,7 +117,6 @@ void func_8010D93C(void) {
         idx = D_8016B8E8->unk68;
         if (idx < 0x64) {
             if (D_8016B8EC[idx].unk80 & 0x18) {
-setbit:
                 D_8015A6F0->unkC |= 4;
                 return;
             }

@@ -1,11 +1,11 @@
 #include "common.h"
 
 s32 func_8012E0DC(s32 arg0) {
-    s32 var_v0;
+    s32 val;
 
-    var_v0 = arg0;
-    if (var_v0 < 0) {
-        var_v0 = -var_v0;
+    val = arg0;
+    if (val < 0) {
+        val = -val;
     }
-    return var_v0;
+    return val;
 }

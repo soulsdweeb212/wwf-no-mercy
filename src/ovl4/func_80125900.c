@@ -93,15 +93,13 @@ void func_80125900(A *a) {
                     return;
                 }
             }
-            if (a->e->f8A & 0x80) {
-                goto skip;
+        }
+        if (!(a->e->f8A & 0x80)) {
+            func_80131E08(a, a->f20, 2);
+            if (!(a->e->f82 & 2)) {
+                func_800EBA84(a->e, a->e->f24, 0x155, 0x200);
             }
         }
-        func_80131E08(a, a->f20, 2);
-        if (!(a->e->f82 & 2)) {
-            func_800EBA84(a->e, a->e->f24, 0x155, 0x200);
-        }
-    skip:
         func_80132AE8(a->f0, &a->e->fED);
         if (func_801260A4(a)) {
             return;

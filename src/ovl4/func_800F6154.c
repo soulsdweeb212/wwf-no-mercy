@@ -93,15 +93,16 @@ s32 func_800F6154(void) {
             return 0;
         }
         a = 0x22;
-        if (D_8015967C > D_8014F060) {
-            break;
+        if (!(D_8015967C > D_8014F060)) {
+            r = func_8012E040(500);
+            a = 0x21;
+            if (!r) {
+                a = 0x22;
+                break;
+            }
         }
-        r = func_8012E040(500);
-        a = 0x21;
-        if (!r) {
-            goto p22;
-        }
-        break;
+        func_800FCEB4(a);
+        return 1;
     case 2:
         k = D_80145278[D_8016B9E0] - 1;
         n = D_8016B594 - k;
@@ -127,7 +128,6 @@ s32 func_800F6154(void) {
         if (r) {
             break;
         }
-    p22:
         a = 0x22;
         break;
     default:

@@ -72,7 +72,8 @@ void func_801241E0(A *a) {
                     func_800EC990(a->unk2C, a->unk30, 0);
                     D_80159990[i].unk84 |= 4;
                 }
-                goto next;
+                a->unk2C->unkE3 = 0;
+                a->unk2C->unk18++;
             }
         } else {
             i = func_8012069C(a->unk2C, 0, 0x14);
@@ -88,7 +89,6 @@ void func_801241E0(A *a) {
                 } else {
                     D_80159990[D_80159990[i].unk8].unk9C |= 0x10;
                 }
-            next:
                 a->unk2C->unkE3 = 0;
                 a->unk2C->unk18++;
             }

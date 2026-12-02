@@ -22,26 +22,25 @@ s32 func_8013E870(Inner *, s32, u16);
 
 s32 func_8013E798(Arg *a) {
     Inner *p;
-    int v;
     a->p2c->f8a &= 0xFF7F;
     p = a->p2c;
     if (p->f82 & 0x400) {
-        if (!(a->f20 & 0x8000)) goto chk;
-        v = 0xCF;
-        goto call;
+        if (a->f20 & 0x8000) {
+            func_800EB6D4(p, 0xCF);
+            return 1;
+        }
+    } else if ((a->f20 & 0x8000) && (p->fEF & 1)) {
+        func_800EB6D4(p, 0x8B);
+        return 1;
     }
-    if ((a->f20 & 0x8000) && (v = 0x8B, (p->fEF & 1))) goto call;
-chk:
     if (func_8013E870(a->p2c, a->f30, a->f20)) return 1;
     if (a->f20 & 0x8000) {
         p = a->p2c;
-        v = 0x50;
         if (p->f14 == 0x1B) {
             p->f8a |= 0x80;
             p = a->p2c;
         }
-call:
-        func_800EB6D4(p, v);
+        func_800EB6D4(p, 0x50);
         return 1;
     }
     return 0;

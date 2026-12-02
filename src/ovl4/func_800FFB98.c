@@ -61,7 +61,7 @@ void func_800FFB98(void) {
     case 0:
         if (D_8015A6F0->unk24 != 1) {
             if (D_8015A6F0->unk24 != 0x1C) {
-                goto zero;
+                break;
             }
             return;
         }
@@ -125,10 +125,12 @@ void func_800FFB98(void) {
                     func_800FCEB4(func_800FFE6C(0));
                 }
             } else {
-            zero:
-                func_800FCEB4(0);
+                break;
             }
         }
-        break;
+        return;
+    default:
+        return;
     }
+    func_800FCEB4(0);
 }

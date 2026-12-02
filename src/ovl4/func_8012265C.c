@@ -20,20 +20,24 @@ void func_8012265C(SA *a, SB *b, s32 c) {
         case 0x10E:
         case 0x10F:
         case 0x116:
-            goto blk;
+            s0 = func_8012E13C(*(s32 *)((u8 *)a + 0x10C), 0x800);
+            break;
         case 0xCF:
-            if (a->unk310->unk20 & 0x100000) goto blk;
+            if (a->unk310->unk20 & 0x100000) {
+                s0 = func_8012E13C(*(s32 *)((u8 *)a + 0x10C), 0x800);
+                break;
+            }
         default:
-            if (a->unk82 & 0x400) goto blk;
-            s0 = *(s32 *)((u8 *)a + 0x10C);
-            goto cont;
+            if (a->unk82 & 0x400) {
+                s0 = func_8012E13C(*(s32 *)((u8 *)a + 0x10C), 0x800);
+            } else {
+                s0 = *(s32 *)((u8 *)a + 0x10C);
+            }
+            break;
         }
-    blk:
-        s0 = func_8012E13C(*(s32 *)((u8 *)a + 0x10C), 0x800);
     } else {
         s0 = *(s32 *)((u8 *)a + 0x10C);
     }
-cont:
     t = func_8012E294(func_8012EA9C((u8 *)a + 0x120, (u8 *)b + 0x120), s0);
     if (func_8012E0DC(func_8012E294(b->unk10C, func_8012E13C(s0, t / 2))) < 0x400) {
         b->unk8A |= 2;

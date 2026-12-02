@@ -41,8 +41,8 @@ void func_800FBBC0(void) {
     if (func_8012E040(D_8015A6F0->unk20)) {
         if (D_8015A6F0->unk60 < D_8014F7B8 && D_80159618->unk14 == 0xCC &&
             func_8012E040(D_801459CC[D_8016B590])) {
-            action = 7;
-            goto done;
+            func_800FCEB4(7);
+            return;
         }
         base = D_801459C0[D_8016B93C] * D_801459D4[D_80159980];
         chance = base;
@@ -62,8 +62,8 @@ void func_800FBBC0(void) {
         if (D_8016B8E8->unk60 == D_80159618->unk60) {
             if (func_8012E040(chance) && D_8015A6F0->unk60 < D_8014F7C0) {
                 if (D_8015A6F0->unk60 < D_8014F7C8 && D_8015A6F0->unk90 < D_8014F7D0) {
-                    action = 0x84;
-                    goto done;
+                    func_800FCEB4(0x84);
+                    return;
                 }
                 if (D_8015A6F0->unk3E < 20 || D_8015A6F0->unk3E > 80) {
                     action = 0x7E;
@@ -73,7 +73,8 @@ void func_800FBBC0(void) {
                             action = 0x7D;
                         }
                     }
-                    goto done;
+                    func_800FCEB4(action);
+                    return;
                 }
             }
         } else if (D_80159618->unk14 != 0xC4 && D_8016B8E8->unk124 < D_80159618->unk124) {
@@ -82,7 +83,8 @@ void func_800FBBC0(void) {
             } else {
                 action = 0x7D;
             }
-            goto done;
+            func_800FCEB4(action);
+            return;
         }
     }
     if (!func_800FBE54(D_8016B8E8)) {
@@ -90,6 +92,5 @@ void func_800FBBC0(void) {
     } else {
         action = 0x81;
     }
-done:
     func_800FCEB4(action);
 }

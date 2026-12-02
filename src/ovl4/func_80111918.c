@@ -18,14 +18,14 @@ s32 func_80111918(T *t, s32 arg1) {
         break;
     case 2:
         v = t->f128;
-        goto c23;
+        if (v <= D_801508E0 && D_801508E8 < v) ok = 1;
+        break;
     case 1:
         v = t->f120;
         if (D_801508D0 <= v && v < D_801508D8) ok = 1;
         break;
     case 3:
         v = t->f120;
-    c23:
         if (v <= D_801508E0 && D_801508E8 < v) ok = 1;
         break;
     }

@@ -71,34 +71,32 @@ void func_800FF5CC(void)
       break;
     case 2:
       if (D_8015A6F0->u24 != 1) { func_800FCEB4(0); break; }
-      t = D_8015A6F0->u9C;
-      if (t == 1) goto b2;
-      if (t < 2) { if (t == 0) goto a2; goto e2; }
-      if (t == 2) goto a2;
-      if (t == 3) goto b2;
-      goto e2;
-    a2:
-      if (D_80159674 > D_8016B9C0) D_8015A6F0->u10 = 0x200;
-      else D_8015A6F0->u10 = 0x100;
-      goto e2;
-    b2:
-      if (D_8015967C > D_8016B9C8) D_8015A6F0->u10 = 0x400;
-      else D_8015A6F0->u10 = 0x800;
-    e2:
+      switch (D_8015A6F0->u9C) {
+        case 0:
+        case 2:
+          if (D_80159674 > D_8016B9C0) D_8015A6F0->u10 = 0x200;
+          else D_8015A6F0->u10 = 0x100;
+          break;
+        case 1:
+        case 3:
+          if (D_8015967C > D_8016B9C8) D_8015A6F0->u10 = 0x400;
+          else D_8015A6F0->u10 = 0x800;
+          break;
+      }
       D_8015A6F0->u4 += 1;
       break;
     case 3:
       if (D_8015A6F0->u24 != 1) { func_800FCEB4(0); break; }
-      t = D_8015A6F0->u9C;
-      if (t == 1) goto b3;
-      if (t < 2) { if (t == 0) goto a3; goto b3; }
-      if (t != 2) goto b3;
-    a3:
-      d = func_8012E0F0(D_80159674 - D_8016B9C0);
-      goto j3;
-    b3:
-      d = func_8012E0F0(D_8015967C - D_8016B9C8);
-    j3:
+      switch (D_8015A6F0->u9C) {
+        case 0:
+        case 2:
+          d = func_8012E0F0(D_80159674 - D_8016B9C0);
+          break;
+        case 1:
+        default:
+          d = func_8012E0F0(D_8015967C - D_8016B9C8);
+          break;
+      }
       if (((f64) d) < D_8014FD48) {
         s = D_8015A6F0;
         s->uC = D_8014D218[s->u9C] | 4;
@@ -135,7 +133,7 @@ void func_800FF5CC(void)
           case 8:
           case 0xB:
             D_8015A6F0->uC = 0x20;
-            goto done;
+            return;
           }
         }
         if (D_8015A6F0->u68 < (D_8015A6F0->uA0 + D_8014FD58)) {
@@ -162,6 +160,4 @@ void func_800FF5CC(void)
       }
       break;
   }
-done:
-  return;
 }

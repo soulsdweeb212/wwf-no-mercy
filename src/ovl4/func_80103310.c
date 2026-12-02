@@ -37,7 +37,10 @@ void func_80103310(void) {
     }
     switch (D_8015A6F0->state) {
     case 0:
-        if (D_8015A6F0->type == 0x24 && (D_80162A80 & 1) && D_8016B594 < 4) goto fail;
+        if (D_8015A6F0->type == 0x24 && (D_80162A80 & 1) && D_8016B594 < 4) {
+            func_800FCEB4(0);
+            return;
+        }
         f = func_800FD5FC(D_8015A6F0->s54, D_80159674);
         if (D_8015A6F0->type == 0x24 && (D_80159618->s82 & 1)) f = 0.0f;
         if (f < D_801500A8) {
@@ -69,23 +72,31 @@ void func_80103310(void) {
             func_800FCEB4(0x77);
             return;
         default:
-            goto fail;
+            func_800FCEB4(0);
+            return;
         }
         break;
     case 2:
         D_8015A6F0->s0E = 8;
         D_8015A6F0->s0C = func_800FD934();
         if (D_8015A6F0->f24 != 1) {
-            if (D_8015A6F0->f24 != 0x31) goto fail;
+            if (D_8015A6F0->f24 != 0x31) {
+                func_800FCEB4(0);
+                return;
+            }
             D_8015A6F0->state++;
         } else if (!(D_80159618->s82 & 1)) {
             break;
         } else {
-            goto fail;
+            func_800FCEB4(0);
+            return;
         }
         break;
     case 3:
-        if (D_8015A6F0->f24 != 0x31) goto fail;
+        if (D_8015A6F0->f24 != 0x31) {
+            func_800FCEB4(0);
+            return;
+        }
         D_8015A6F0->s0C = 8;
         if (D_8015A6F0->f60 < D_801500B8) {
             if (D_8015A6F0->f48 == 0xB || D_8015A6F0->f48 == 8) {
@@ -98,15 +109,18 @@ void func_80103310(void) {
         }
         break;
     case 4:
-        if (D_8015A6F0->f24 != 0x31) goto fail;
+        if (D_8015A6F0->f24 != 0x31) {
+            func_800FCEB4(0);
+            return;
+        }
         if (D_8015A6F0->f48 == 0xB) D_8015A6F0->s0C = 0x20;
         if (D_8015A6F0->f48 == 8) D_8015A6F0->s0C = 0x10;
         break;
     case 5:
-        if (D_8015A6F0->f24 != 0x31) goto fail;
+        if (D_8015A6F0->f24 != 0x31) {
+            func_800FCEB4(0);
+            return;
+        }
         break;
     }
-    return;
-fail:
-    func_800FCEB4(0);
 }

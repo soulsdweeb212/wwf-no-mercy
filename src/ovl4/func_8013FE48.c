@@ -14,12 +14,14 @@ void func_8013FE48(u8 *arg0) {
     if (func_80137D90(*(void **)(arg0 + 0x2C)) != 0 || (*(u16 *)(*(u8 **)(arg0 + 0x2C) + 0x82) & 4)) {
         if (*(u16 *)(arg0 + 0x20) & 0x4000) {
             func_800EB6D4(*(void **)(arg0 + 0x2C), 0x22);
-        } else if (*(u16 *)(arg0 + 0x20) & 0x8000) {
+            *(s32 *)(*(u8 **)(arg0 + 0x2C) + 0x18) = 1;
+            return;
+        }
+        if (*(u16 *)(arg0 + 0x20) & 0x8000) {
             func_800EB6D4(*(void **)(arg0 + 0x2C), 0x50);
-        } else goto def;
-        *(s32 *)(*(u8 **)(arg0 + 0x2C) + 0x18) = 1;
-        return;
+            *(s32 *)(*(u8 **)(arg0 + 0x2C) + 0x18) = 1;
+            return;
+        }
     }
-def:
     func_800EB6D4(*(void **)(arg0 + 0x2C), 0x30);
 }

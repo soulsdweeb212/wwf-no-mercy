@@ -53,7 +53,8 @@ void func_8010711C(void) {
         case 8:
             return;
         }
-        goto end;
+        func_800FCEB4(0);
+        return;
     case 2:
         if (D_8016B8E8->unk14 == 1) {
             if (--D_8015A6F0->unk18 > 0) {
@@ -61,7 +62,6 @@ void func_8010711C(void) {
                 return;
             }
         }
-    end:
         func_800FCEB4(0);
     }
 }

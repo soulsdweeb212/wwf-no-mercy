@@ -13,20 +13,20 @@ s32 func_800FA7C8(void) {
     u8 *q;
 
     if (*(s32 *)(P + 0x48) == 0x13) {
-        a0 = 0x37;
-        goto end;
+        func_800FCEB4(0x37);
+        return 1;
     }
     if (*(s16 *)(P + 0x4C) >= 0x64) {
         if (func_8012E040(0x1F4)) v1 = 2; else v1 = 1;
-        if (*(s16 *)(P + 0x4C) >= 0x64) goto sel;
     }
-    if ((*(u16 *)(P + 0x82) & 1) && func_8012E040(0xFA)) {
-        q = *(u8 **)(P + 0x88);
-        if (*(u32 *)(q + 0xEC0) & 0x8000) { a0 = 4; goto end; }
-        if (*(u32 *)(q + 0xEE4) & 0x8000) { a0 = 5; goto end; }
+    if (*(s16 *)(P + 0x4C) < 0x64) {
+        if ((*(u16 *)(P + 0x82) & 1) && func_8012E040(0xFA)) {
+            q = *(u8 **)(P + 0x88);
+            if (*(u32 *)(q + 0xEC0) & 0x8000) { func_800FCEB4(4); return 1; }
+            if (*(u32 *)(q + 0xEE4) & 0x8000) { func_800FCEB4(5); return 1; }
+        }
+        if (func_8012E040(0x384)) v1 = 2; else v1 = 1;
     }
-    if (func_8012E040(0x384)) v1 = 2; else v1 = 1;
-sel:
     switch (v1) {
     case 1:
         a0 = 1;
@@ -39,7 +39,6 @@ sel:
     default:
         return 0;
     }
-end:
     func_800FCEB4(a0);
     return 1;
 }

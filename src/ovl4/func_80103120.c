@@ -38,13 +38,15 @@ void func_80103120(void)
   switch (D_8015A6F0->state)
   {
     case 0:
-      if (((D_800A9950 & 0x400) || ((D_80162A80 & 1) && (D_8016B594 < 4))) || (D_80159618->h82 & 1))
+      if ((D_800A9950 & 0x400) || ((D_80162A80 & 1) && (D_8016B594 < 4)))
     {
-      do
-      {
-        goto bad;
-      }
-      while (0);
+      func_800FCEB4(0);
+      return;
+    }
+      if (D_80159618->h82 & 1)
+    {
+      func_800FCEB4(0);
+      return;
     }
       D_8015A6F0->h0E = 8;
       D_8015A6F0->h0C = D_8014D218[D_8015A6F0->h42];
@@ -56,12 +58,14 @@ void func_80103120(void)
           D_8015A6F0->state++;
           return;
         }
-        goto bad;
+        func_800FCEB4(0);
+        return;
 
     case 1:
       if (D_8015A6F0->f24 != 0x31)
     {
-      goto bad;
+      func_800FCEB4(0);
+      return;
     }
       if (((f64) D_8015A6F0->f60) < D_80150088)
     {
@@ -82,7 +86,8 @@ void func_80103120(void)
     case 2:
       if (D_8015A6F0->f24 != 0x31)
     {
-      goto bad;
+      func_800FCEB4(0);
+      return;
     }
       if (!(D_8016B8E8->h82 & 2))
     {
@@ -106,14 +111,11 @@ void func_80103120(void)
     case 3:
       if (D_8015A6F0->f24 != 0x31)
     {
-      goto bad;
+      func_800FCEB4(0);
+      return;
     }
       break;
 
   }
-
-  return;
-  bad:
-  func_800FCEB4(0);
 
 }

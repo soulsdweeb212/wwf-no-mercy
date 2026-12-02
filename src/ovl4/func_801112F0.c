@@ -59,118 +59,117 @@ s32 func_801112F0(W *a, s32 b, u16 c) {
     v = func_8012BF50(a, 0, -1);
     idx = v;
     a->unk68 = v;
-    if (v == -1) goto fail;
-    if (v < 0x64) {
-        a->unk8A &= ~2;
-        s1 = &D_80159990[v];
-        s1->unk8A &= ~2;
-        t = func_8012E2D8(a, s1);
-        if (t & 2) a->unk8A |= 2;
-        if (t & 8) s1->unk8A |= 2;
-        if (s1->unk80.h.h0 & 0x20) {
-            if (a->unk80.h.h2 & 2) {
-                func_800EB704(a, 0x2D);
-                func_800EB704(s1, 0x2D);
-                a->unk70 = 0;
-                a->unk74 = 0x80400;
-                a->unk0 = s1->unk9E;
-                s1->unk70 = 0;
-                s1->unk74 = 0x80400;
-                s1->unk0 = a->unk9E;
-                return 1;
-            }
-            func_80141880(a, 0);
-            func_80141880(s1, 0);
-            func_800EB5E0(a, 5);
-            func_800EB5E0(s1, 5);
-            return 1;
-        }
-        if ((u32)(s1->unk14 - 0x4C) < 2 && !(s1->unk8A & 2)) {
-            func_80141880(a, 0);
-            func_800EB5E0(a, 5);
-            func_800EB5E0(s1, 0x4D);
-            s1->unk18 = 2;
-            return 1;
-        }
-        if (a->unk86 & 0x20) {
-            if (s1->unk14 == 0x18) {
-                func_800EB5E0(a, 5);
-                func_800EB704(s1, 0x2D);
-                s1->unk70 = 0;
-                s1->unk74 = 4;
-                return 1;
-            }
-            if (s1->unkEC & 0x10) {
-                func_800EB5E0(a, 5);
-                func_800EB6D4(s1, 0x70);
-                s1->unk84 |= 1;
-                return 1;
-            }
-            if (s1->unk80.h.h2 & 8) {
-                func_800EC880(a, 0x5C);
-                func_800EC8EC(a, a);
-                a->unk70 = 0;
-                a->unk74 = 0x8000000;
-                func_800EB6D4(a, func_8012E040(0x64) ? 0x2D : 0x35);
-                func_800EB730(s1, 0xB2);
-                t = s1->unk84;
-                s1->unk84 = t | 5;
-                if (a->unk86 & 0x40) s1->unk84 = t | 7;
-                return 1;
-            }
-        }
-        t = func_801117E4(a, s1, c);
-        if (t != 0) {
-            if (t == 1) {
+    if (v != -1) {
+        if (v < 0x64) {
+            a->unk8A &= ~2;
+            s1 = &D_80159990[v];
+            s1->unk8A &= ~2;
+            t = func_8012E2D8(a, s1);
+            if (t & 2) a->unk8A |= 2;
+            if (t & 8) s1->unk8A |= 2;
+            if (s1->unk80.h.h0 & 0x20) {
+                if (a->unk80.h.h2 & 2) {
+                    func_800EB704(a, 0x2D);
+                    func_800EB704(s1, 0x2D);
+                    a->unk70 = 0;
+                    a->unk74 = 0x80400;
+                    a->unk0 = s1->unk9E;
+                    s1->unk70 = 0;
+                    s1->unk74 = 0x80400;
+                    s1->unk0 = a->unk9E;
+                    return 1;
+                }
                 func_80141880(a, 0);
-                func_800EB6D4(a, 0x9F);
+                func_80141880(s1, 0);
+                func_800EB5E0(a, 5);
+                func_800EB5E0(s1, 5);
                 return 1;
             }
-            return 0;
-        }
-        if ((a->unk86 & 0x80) && idx == a->unk0 && D_80159990[idx].unk14 == 0x1D) return 0;
-        if (s1->unk14 == 0x1D && (s1->unk84 & 1)) return 0;
-        if (a->unk80.h.h2 & 2) {
-            if (!(s1->unk80.w & 0x10800)) {
-                func_800EB704(a, 0x2D);
-                a->unk70 = 0;
-                a->unk74 = 0x80200;
-                func_800EB704(s1, 0x2D);
-                s1->unk70 = 0;
-                s1->unk74 = 0x80400;
-                s1->unk0 = a->unk9E;
+            if ((u32)(s1->unk14 - 0x4C) < 2 && !(s1->unk8A & 2)) {
+                func_80141880(a, 0);
+                func_800EB5E0(a, 5);
+                func_800EB5E0(s1, 0x4D);
+                s1->unk18 = 2;
                 return 1;
             }
-            if (b == 0) {
-                a->unk288 = 0;
-                a->unk290 = 0;
-                a->unkF0 |= 2;
+            if (a->unk86 & 0x20) {
+                if (s1->unk14 == 0x18) {
+                    func_800EB5E0(a, 5);
+                    func_800EB704(s1, 0x2D);
+                    s1->unk70 = 0;
+                    s1->unk74 = 4;
+                    return 1;
+                }
+                if (s1->unkEC & 0x10) {
+                    func_800EB5E0(a, 5);
+                    func_800EB6D4(s1, 0x70);
+                    s1->unk84 |= 1;
+                    return 1;
+                }
+                if (s1->unk80.h.h2 & 8) {
+                    func_800EC880(a, 0x5C);
+                    func_800EC8EC(a, a);
+                    a->unk70 = 0;
+                    a->unk74 = 0x8000000;
+                    func_800EB6D4(a, func_8012E040(0x64) ? 0x2D : 0x35);
+                    func_800EB730(s1, 0xB2);
+                    t = s1->unk84;
+                    s1->unk84 = t | 5;
+                    if (a->unk86 & 0x40) s1->unk84 = t | 7;
+                    return 1;
+                }
+            }
+            t = func_801117E4(a, s1, c);
+            if (t != 0) {
+                if (t == 1) {
+                    func_80141880(a, 0);
+                    func_800EB6D4(a, 0x9F);
+                    return 1;
+                }
                 return 0;
             }
+            if ((a->unk86 & 0x80) && idx == a->unk0 && D_80159990[idx].unk14 == 0x1D) return 0;
+            if (s1->unk14 == 0x1D && (s1->unk84 & 1)) return 0;
+            if (a->unk80.h.h2 & 2) {
+                if (!(s1->unk80.w & 0x10800)) {
+                    func_800EB704(a, 0x2D);
+                    a->unk70 = 0;
+                    a->unk74 = 0x80200;
+                    func_800EB704(s1, 0x2D);
+                    s1->unk70 = 0;
+                    s1->unk74 = 0x80400;
+                    s1->unk0 = a->unk9E;
+                    return 1;
+                }
+                if (b == 0) {
+                    a->unk288 = 0;
+                    a->unk290 = 0;
+                    a->unkF0 |= 2;
+                    return 0;
+                }
+            }
+        } else {
+            k = a->unk44 - 0x64;
+            if (a->unk86 & 0x20) {
+                if (D_8016AE14[k].unk0 == 0x19) {
+                    func_800EC880(a, 0x5C);
+                    func_800EC8EC(a, a);
+                    a->unk70 = 0;
+                    a->unk74 = 0x8000000;
+                    func_800EB6D4(a, func_8012E040(0x64) ? 0x2D : 0x35);
+                    s0 = (a->unk86 & 0x40) ? 0xB : 0xA;
+                    func_8012EAC4(func_8012EA9C(a->unk120, D_8016AE14[k].unk40), 1.0f, sp);
+                    func_80141D70(k, s0, sp);
+                    return 1;
+                }
+            } else {
+                func_80141D70(k, 0, 0);
+            }
         }
-        goto b45;
+        func_800EB6D4(a, 3);
+        a->unk18 = 3;
+        return 1;
     }
-    k = a->unk44 - 0x64;
-    if (a->unk86 & 0x20) {
-        if (D_8016AE14[k].unk0 == 0x19) {
-            func_800EC880(a, 0x5C);
-            func_800EC8EC(a, a);
-            a->unk70 = 0;
-            a->unk74 = 0x8000000;
-            func_800EB6D4(a, func_8012E040(0x64) ? 0x2D : 0x35);
-            s0 = (a->unk86 & 0x40) ? 0xB : 0xA;
-            func_8012EAC4(func_8012EA9C(a->unk120, D_8016AE14[k].unk40), 1.0f, sp);
-            func_80141D70(k, s0, sp);
-            return 1;
-        }
-    } else {
-        func_80141D70(k, 0, 0);
-    }
-b45:
-    func_800EB6D4(a, 3);
-    a->unk18 = 3;
-    return 1;
-fail:
     a->unk10 = v;
     return 0;
 }

@@ -61,7 +61,8 @@ void func_8010DEF0(void) {
     s32 v;
 
     if (D_800A9950 & 0x2000) {
-        goto hit;
+        func_800FCEB4(0);
+        return;
     }
     switch (D_8015A6F0->unk4) {
     case 0:
@@ -142,7 +143,7 @@ void func_8010DEF0(void) {
                             return;
                         }
                         if (k == 0xB || k == 8) {
-                            goto hit;
+                            break;
                         }
                         return;
                     }
@@ -151,6 +152,5 @@ void func_8010DEF0(void) {
         }
         break;
     }
-hit:
     func_800FCEB4(0);
 }

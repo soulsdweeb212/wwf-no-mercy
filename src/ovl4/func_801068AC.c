@@ -92,7 +92,7 @@ void func_801068AC(void) {
         switch (a1->unk24) {
         case 1:
             if (++a1->unk18 >= 0x1F) {
-                goto hit;
+                break;
             }
             a1->unkE = 4;
             a1->unkC = a1->unk10;
@@ -102,7 +102,7 @@ void func_801068AC(void) {
             D_8015A6F0->unk4++;
             return;
         }
-        goto hit;
+        break;
     case 2:
         switch (D_8016B8E8->unk14) {
         case 3:
@@ -117,11 +117,11 @@ void func_801068AC(void) {
             func_800FCEB4(0x77);
             return;
         }
-        goto hit;
+        break;
     case 3:
         b1 = D_8016B8E8;
         if (b1->unk14 != 0xA) {
-            goto hit;
+            break;
         }
         D_8015A6F0->unkC = 4;
         if (b1->unkF4 & 2) {
@@ -131,7 +131,7 @@ void func_801068AC(void) {
     case 4:
         a2 = D_8015A6F0;
         if (a2->unk24 != 0x19) {
-            goto hit;
+            break;
         }
         if (D_8016B8E8->unkF4 & 8) {
             a2->unkC = 4;
@@ -160,7 +160,7 @@ void func_801068AC(void) {
             return;
         case 38:
             if (!(D_80159618->unk80 & 0x80)) {
-                goto c4;
+                D_8015A6F0->unkC = 4;
             }
             return;
         case 48:
@@ -171,7 +171,6 @@ void func_801068AC(void) {
         }
         c = D_80159618;
         if (c->unk80 & 1) {
-c4:
             D_8015A6F0->unkC = 4;
             return;
         }
@@ -185,6 +184,5 @@ c4:
     default:
         return;
     }
-hit:
     func_800FCEB4(0);
 }

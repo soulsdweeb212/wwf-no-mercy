@@ -37,13 +37,15 @@ void func_80108B38(void) {
         break;
     case 1:
         if (p->f48 != 0xF) {
-            goto reset;
+            func_800FCEB4(0);
+            return;
         }
         switch (p->f24) {
         case 1:
             if (D_8016B8E8->h98) {
                 if (!(D_8016B8E8->h98 & p->h10)) {
-                    goto reset;
+                    func_800FCEB4(0);
+            return;
                 }
                 p->f4 = 2;
                 break;
@@ -59,14 +61,16 @@ void func_80108B38(void) {
             p->hC = p->h10;
             break;
         default:
-            goto reset;
+            func_800FCEB4(0);
+            return;
         }
         break;
     case 2:
         switch (p->f24) {
         case 1:
             if (p->f48 != 0xF) {
-                goto reset;
+                func_800FCEB4(0);
+            return;
             }
             if (func_8012E0DC(func_8012E294(func_8012EA9C(&D_80159674, &D_8016B9C0), D_8014D1E8[D_8015A6F0->h42])) < 0x155) {
                 r = D_8015A6F0;
@@ -103,12 +107,12 @@ void func_80108B38(void) {
             p->f4 = 3;
             break;
         default:
-            goto reset;
+            func_800FCEB4(0);
+            return;
         }
         break;
     case 3:
         if (p->f24 != 0x1B) {
-        reset:
             func_800FCEB4(0);
         }
         break;

@@ -110,7 +110,9 @@ void func_8011E2F0(A *a) {
                 func_800EC8EC(a->f2C, a->f2C);
                 func_80112074(a->f30, a->f2C);
                 func_800EB6D4(a->f2C, 0x30);
-                goto last;
+                a->f2C->hB2 = func_8011241C(a->f2C, a->f30, 0);
+                func_80132C30(a->f2C, 0, 0);
+                break;
             }
             switch (a->f2C->hA6) {
             case 0x326C:
@@ -140,7 +142,6 @@ void func_8011E2F0(A *a) {
         func_8012C00C(a->f2C, 8.0f);
         func_8012C928(a->f2C, 2.0f, 0, 0xFFFFE);
         if (func_8012F660(a, 0x200)) {
-        last:
             a->f2C->hB2 = func_8011241C(a->f2C, a->f30, 0);
             func_80132C30(a->f2C, 0, 0);
         }

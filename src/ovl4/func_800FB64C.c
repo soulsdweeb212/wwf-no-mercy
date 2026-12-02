@@ -87,25 +87,20 @@ static inline void inl(s16 pct, s16 sc) {
     }
     id = D_80159618->unk14;
     if (id != 0xC6) {
-        if (id == 0xC4) {
-            goto last;
-        }
-        if (!func_8012E040((s16)x)) {
-            goto last;
+        if (id == 0xC4 || !func_8012E040((s16)x)) {
+            func_800FCEB4(0x7B);
+            return;
         }
     }
     if (D_8015A6F0->unk3E < 0x33) {
         func_800FCEB4(0x7B);
         return;
     }
-    if (func_800F0E0C(0x21, 5)) {
-        func_800FCEB4(0x7B);
-    } else {
+    if (!func_800F0E0C(0x21, 5)) {
         func_800FCEB4(0x80);
+    } else {
+        func_800FCEB4(0x7B);
     }
-    return;
-last:
-    func_800FCEB4(0x7B);
 }
 
 void func_800FB64C(void) {

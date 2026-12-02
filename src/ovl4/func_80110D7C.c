@@ -93,7 +93,9 @@ s32 func_80110D7C(A *a, s32 arg1)
   sv = o->vec;
   if (func_800ED9C4() != 0)
   {
-    goto fail;
+    func_800EB6D4(o, 3);
+    o->unk18 = 3;
+    return 1;
   }
   if (func_801112F0(o, arg1, a->unk20) != 0)
   {
@@ -155,7 +157,9 @@ s32 func_80110D7C(A *a, s32 arg1)
                 o->unk84 |= 1;
                 return 1;
               }
-              goto fail;
+              func_800EB6D4(o, 3);
+              o->unk18 = 3;
+              return 1;
             }
             if (q->unk26 & 2)
             {
@@ -216,11 +220,13 @@ s32 func_80110D7C(A *a, s32 arg1)
               }
             }
           }
-          if (func_80142E80(a) != 0)
+          if (func_80142E80(a) == 0)
           {
+            func_800EB6D4(o, 3);
+            o->unk18 = 3;
             return 1;
           }
-          goto fail;
+          return 1;
         }
       }
     }
@@ -240,7 +246,9 @@ s32 func_80110D7C(A *a, s32 arg1)
         {
           if (o->unkEF & 1)
           {
-            goto fail;
+            func_800EB6D4(o, 3);
+            o->unk18 = 3;
+            return 1;
           }
           func_800EB6D4(o, 0x1C);
           return 1;
@@ -281,7 +289,9 @@ s32 func_80110D7C(A *a, s32 arg1)
         a1 = 0x18;
         if (r == 0)
         {
-          goto fail;
+          func_800EB6D4(o, 3);
+          o->unk18 = 3;
+          return 1;
         }
         o->unk8A &= 0xFFFE;
       }
@@ -291,12 +301,9 @@ s32 func_80110D7C(A *a, s32 arg1)
   }
   if (v1 == o->unkCC)
   {
-    goto fail;
+    func_800EB6D4(o, 3);
+    o->unk18 = 3;
+    return 1;
   }
   return 0;
-  fail:
-  func_800EB6D4(o, 3);
-
-  o->unk18 = 3;
-  return 1;
 }

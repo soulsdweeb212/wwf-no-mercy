@@ -32,33 +32,30 @@ s32 func_8013E108(Arg *arg0) {
     Slot *p;
     Slot *base;
 
-    if (!(arg0->unk20 & 4)) {
-        return 0;
+    if ((arg0->unk20 & 4) && !(arg0->unk2C->unk82 & 0x400)) {
+        t = func_80132F28(arg0->unk20);
+        if (t == 0) {
+            arg0->unk2C->unk298 = arg0->unk2C->unk10C;
+        } else {
+            arg0->unk2C->unk298 = *(s32 *)(D_8014D234 + t * 4);
+        }
+        base = D_80159990;
+        for (i = 0; i < 4; i++) {
+            if (i == arg0->unk2C->unk9E) continue;
+            if (i == arg0->unk2C->unk10) continue;
+            p = &base[i];
+            if (!(arg0->unk2C->unk82 & p->unk82 & 0x3C5)) continue;
+            if (!(p->unk80 & 8)) continue;
+            if (func_8012BF50(arg0->unk2C, (u8 *)arg0->unk2C + 0x288, -1) != p->unk9E) continue;
+            if (func_8012E0DC(func_8012E294(func_8012EA9C((u8 *)arg0->unk2C + 0x120, (u8 *)p + 0x120), arg0->unk2C->unk298)) < 0x38E) {
+                arg0->unk2C->unk10 = p->unk9E;
+                func_800EB6D4(arg0->unk2C, 0x9E);
+                func_80141880(arg0->unk2C, 0);
+                return 1;
+            }
+        }
+        func_800EB6D4(arg0->unk2C, 3);
+        return 1;
     }
-    if (arg0->unk2C->unk82 & 0x400) {
-        return 0;
-    }
-    t = func_80132F28(arg0->unk20);
-    if (t == 0) {
-        arg0->unk2C->unk298 = arg0->unk2C->unk10C;
-    } else {
-        arg0->unk2C->unk298 = *(s32 *)(D_8014D234 + t * 4);
-    }
-    base = D_80159990;
-    for (i = 0; i < 4; i++) {
-        if (i == arg0->unk2C->unk9E) continue;
-        if (i == arg0->unk2C->unk10) continue;
-        p = &base[i];
-        if (!(arg0->unk2C->unk82 & p->unk82 & 0x3C5)) continue;
-        if (!(p->unk80 & 8)) continue;
-        if (func_8012BF50(arg0->unk2C, (u8 *)arg0->unk2C + 0x288, -1) != p->unk9E) continue;
-        if (func_8012E0DC(func_8012E294(func_8012EA9C((u8 *)arg0->unk2C + 0x120, (u8 *)p + 0x120), arg0->unk2C->unk298)) < 0x38E) goto found;
-    }
-    func_800EB6D4(arg0->unk2C, 3);
-    return 1;
-found:
-    arg0->unk2C->unk10 = base[i].unk9E;
-    func_800EB6D4(arg0->unk2C, 0x9E);
-    func_80141880(arg0->unk2C, 0);
-    return 1;
+    return 0;
 }
