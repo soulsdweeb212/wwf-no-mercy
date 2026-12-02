@@ -1,19 +1,21 @@
 #include "common.h"
 
-typedef struct { f32 x, y, z; } V3;
-s32 func_8012CB8C(void *, s32, s32, f32, s32, s32, s32, s32, s32, s32);
-void func_80131BD0(void *, V3 *);
+typedef struct Vec3 { f32 x, y, z; } Vec3;
+typedef struct Man Man;
+typedef struct Anim Anim;
 
-s32 func_8012C884(void *arg0, s32 arg1, V3 *arg2) {
-    V3 v;
-    s32 r;
-    func_80131BD0(arg0, arg2);
-    r = func_8012CB8C(arg0, 0, 0, 1.0f, 0, 0, 0, 0, arg1, 0);
-    v.x = -arg2->x;
-    v.y = -arg2->y;
-    v.z = -arg2->z;
-    func_80131BD0(arg0, &v);
-    return r & 0xFFFF;
+u16 func_8012CB8C(Man *, Man *, Man *, f32, Anim *, Vec3 *, Vec3 *, u16, s32, s32);
+void func_80131BD0(Man *, Vec3 *);
+
+u16 func_8012C884(Man *man, s32 parts, Vec3 *move) {
+    Vec3 back;
+    u16 hits;
+
+    func_80131BD0(man, move);
+    hits = func_8012CB8C(man, NULL, NULL, 1.0f, NULL, NULL, NULL, 0, parts, 0);
+    back.x = -move->x;
+    back.y = -move->y;
+    back.z = -move->z;
+    func_80131BD0(man, &back);
+    return hits;
 }
-
-

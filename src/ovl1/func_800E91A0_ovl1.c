@@ -1,28 +1,36 @@
 #include "common.h"
 
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct S800A84F0 {
+    char pad0[0x23C];
+    s32 unk23C;
+} S800A84F0;
+typedef struct S8009ED0C {
+    char pad0[0xC];
+    s32 unkC;
+} S8009ED0C;
+typedef struct S800A93C8 {
+    char pad0[0x50];
+    s32 unk50;
+} S800A93C8;
+typedef struct S800A10CC {
+    char pad0[8];
+    s32 unk8;
+} S800A10CC;
+typedef struct S800A9358 {
+    char pad0[0x6C];
+    s32 unk6C;
+} S800A9358;
 
-extern M2C_UNK D_8009ED0C;
-extern M2C_UNK D_800A10CC;
-extern M2C_UNK D_800A84F0;
-extern M2C_UNK D_800A9358;
-extern M2C_UNK D_800A93C8;
+extern S8009ED0C D_8009ED0C;
+extern S800A10CC D_800A10CC;
+extern S800A84F0 D_800A84F0;
+extern S800A9358 D_800A9358;
+extern S800A93C8 D_800A93C8;
 
 void func_800E91A0_ovl1(s32 arg0, s32 arg1) {
-    M2C_FIELD(&D_800A84F0, s32 *, 0x23C) = 0x46;
-    M2C_FIELD(&D_8009ED0C, s32 *, 0xC) = 0;
-    M2C_FIELD(&D_800A93C8, s32 *, 0x50) = 0;
-    M2C_FIELD(&D_800A10CC, s32 *, 8) = arg1;
-    M2C_FIELD(&D_800A9358, s32 *, 0x6C) = arg0;
+    D_800A84F0.unk23C = 0x46;
+    D_8009ED0C.unkC = 0;
+    D_800A93C8.unk50 = 0;
+    D_800A10CC.unk8 = arg1;
+    D_800A9358.unk6C = arg0;
 }

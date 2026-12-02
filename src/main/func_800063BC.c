@@ -1,70 +1,109 @@
 #include "common.h"
 
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct Cfg {
+    s8 unk0;
+    s8 unk1;
+    s8 unk2;
+    s8 unk3;
+    s8 unk4;
+    s8 unk5;
+    s8 unk6;
+    s8 unk7;
+    s8 unk8;
+    s8 unk9;
+    s8 unkA;
+    s8 unkB;
+    s8 unkC;
+    s8 unkD;
+    s8 unkE;
+    s8 unkF;
+    s8 unk10;
+    s8 unk11;
+    s8 unk12;
+    s8 unk13;
+    s8 unk14;
+    s8 unk15;
+    s8 unk16;
+    s8 unk17;
+    s8 unk18;
+    s8 unk19;
+    s8 unk1A;
+    char pad1B;
+    s16 unk1C;
+    s8 unk1E;
+    s8 unk1F;
+    s16 unk20;
+    s8 unk22;
+    s8 unk23;
+    s8 unk24;
+    s8 unk25;
+    s8 unk26;
+    s8 unk27;
+    s16 unk28;
+    s16 unk2A;
+    s16 unk2C;
+    s16 unk2E;
+    s8 unk30;
+    s8 unk31;
+    s8 unk32;
+    s8 unk33;
+    u32 unk34;
+    u32 unk38;
+    s16 unk3C;
+    s8 unk3E;
+} Cfg;
 
-u64 bits_read(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
+u64 bits_read(u8 *, int, int);
 
-void func_800063BC(void *arg0, M2C_UNK arg1) {
+void func_800063BC(Cfg *cfg, s32 arg1) {
     bits_read(0, 0, 0);
-    M2C_FIELD(arg0, s8 *, 0) = (s8) (u32) bits_read(arg1, 3, 1);
-    M2C_FIELD(arg0, s8 *, 1) = (s8) (u32) bits_read(arg1, 4, 1);
-    M2C_FIELD(arg0, s8 *, 2) = (s8) (u32) bits_read(arg1, 3, 1);
-    M2C_FIELD(arg0, s8 *, 3) = (s8) (u32) bits_read(arg1, 4, 1);
-    M2C_FIELD(arg0, s8 *, 4) = (s8) (u32) bits_read(arg1, 4, 1);
-    M2C_FIELD(arg0, s8 *, 5) = (s8) (u32) bits_read(arg1, 3, 1);
-    M2C_FIELD(arg0, s8 *, 6) = (s8) (u32) bits_read(arg1, 3, 1);
-    M2C_FIELD(arg0, s8 *, 7) = (s8) (u32) bits_read(arg1, 3, 1);
-    M2C_FIELD(arg0, s8 *, 8) = (s8) (u32) bits_read(arg1, 5, 1);
-    M2C_FIELD(arg0, s8 *, 9) = (s8) (u32) bits_read(arg1, 6, 1);
-    M2C_FIELD(arg0, s8 *, 0xA) = (s8) (u32) bits_read(arg1, 4, 1);
-    M2C_FIELD(arg0, s8 *, 0xB) = (s8) (u32) bits_read(arg1, 4, 1);
-    M2C_FIELD(arg0, s8 *, 0xC) = (s8) (u32) bits_read(arg1, 4, 1);
-    M2C_FIELD(arg0, s8 *, 0xD) = (s8) (u32) bits_read(arg1, 4, 1);
-    M2C_FIELD(arg0, s8 *, 0xE) = (s8) (u32) bits_read(arg1, 4, 1);
-    M2C_FIELD(arg0, s8 *, 0xF) = (s8) (u32) bits_read(arg1, 4, 1);
-    M2C_FIELD(arg0, s8 *, 0x10) = (s8) (u32) bits_read(arg1, 4, 1);
-    M2C_FIELD(arg0, s8 *, 0x11) = (s8) (u32) bits_read(arg1, 4, 1);
-    M2C_FIELD(arg0, s8 *, 0x12) = (s8) (u32) bits_read(arg1, 4, 1);
-    M2C_FIELD(arg0, s8 *, 0x13) = (s8) (u32) bits_read(arg1, 4, 1);
-    M2C_FIELD(arg0, s8 *, 0x14) = (s8) (u32) bits_read(arg1, 3, 1);
-    M2C_FIELD(arg0, s8 *, 0x15) = (s8) (u32) bits_read(arg1, 5, 1);
-    M2C_FIELD(arg0, s8 *, 0x16) = (s8) (u32) bits_read(arg1, 3, 1);
-    M2C_FIELD(arg0, s8 *, 0x17) = (s8) (u32) bits_read(arg1, 3, 1);
-    M2C_FIELD(arg0, s8 *, 0x18) = (s8) (u32) bits_read(arg1, 4, 1);
-    M2C_FIELD(arg0, s8 *, 0x19) = (s8) (u32) bits_read(arg1, 3, 1);
-    M2C_FIELD(arg0, s8 *, 0x1A) = (s8) (u32) bits_read(arg1, 3, 1);
-    M2C_FIELD(arg0, s16 *, 0x1C) = (s16) (u32) bits_read(arg1, 9, 1);
-    M2C_FIELD(arg0, s8 *, 0x1E) = (s8) (u32) bits_read(arg1, 4, 1);
-    M2C_FIELD(arg0, s8 *, 0x1F) = (s8) (u32) bits_read(arg1, 4, 1);
-    M2C_FIELD(arg0, s16 *, 0x20) = (s16) (u32) bits_read(arg1, 9, 1);
-    M2C_FIELD(arg0, s8 *, 0x22) = (s8) (u32) bits_read(arg1, 4, 1);
-    M2C_FIELD(arg0, s8 *, 0x23) = (s8) (u32) bits_read(arg1, 3, 1);
-    M2C_FIELD(arg0, s8 *, 0x24) = (s8) (u32) bits_read(arg1, 3, 1);
-    M2C_FIELD(arg0, s8 *, 0x25) = (s8) (u32) bits_read(arg1, 4, 1);
-    M2C_FIELD(arg0, s8 *, 0x26) = (s8) (u32) bits_read(arg1, 4, 1);
-    M2C_FIELD(arg0, s8 *, 0x27) = (s8) (u32) bits_read(arg1, 3, 1);
-    M2C_FIELD(arg0, s16 *, 0x28) = (s16) (u32) bits_read(arg1, 0xC, 1);
-    M2C_FIELD(arg0, s16 *, 0x2A) = (s16) (u32) bits_read(arg1, 0xC, 1);
-    M2C_FIELD(arg0, s16 *, 0x2C) = (s16) (u32) bits_read(arg1, 0xC, 1);
-    M2C_FIELD(arg0, s16 *, 0x2E) = (s16) (u32) bits_read(arg1, 0xC, 1);
-    M2C_FIELD(arg0, s8 *, 0x30) = (s8) (u32) bits_read(arg1, 3, 1);
-    M2C_FIELD(arg0, s8 *, 0x31) = (s8) (u32) bits_read(arg1, 3, 1);
-    M2C_FIELD(arg0, s8 *, 0x32) = (s8) (u32) bits_read(arg1, 3, 1);
-    M2C_FIELD(arg0, s8 *, 0x33) = (s8) (u32) bits_read(arg1, 3, 1);
-    M2C_FIELD(arg0, u32 *, 0x34) = (u32) bits_read(arg1, 0x20, 1);
-    M2C_FIELD(arg0, u32 *, 0x38) = (u32) bits_read(arg1, 1, 1);
-    M2C_FIELD(arg0, s16 *, 0x3C) = (s16) (u32) bits_read(arg1, 1, 1);
-    M2C_FIELD(arg0, s8 *, 0x3E) = (s8) (u32) bits_read(arg1, 4, 1);
+    cfg->unk0 = bits_read(arg1, 3, 1);
+    cfg->unk1 = bits_read(arg1, 4, 1);
+    cfg->unk2 = bits_read(arg1, 3, 1);
+    cfg->unk3 = bits_read(arg1, 4, 1);
+    cfg->unk4 = bits_read(arg1, 4, 1);
+    cfg->unk5 = bits_read(arg1, 3, 1);
+    cfg->unk6 = bits_read(arg1, 3, 1);
+    cfg->unk7 = bits_read(arg1, 3, 1);
+    cfg->unk8 = bits_read(arg1, 5, 1);
+    cfg->unk9 = bits_read(arg1, 6, 1);
+    cfg->unkA = bits_read(arg1, 4, 1);
+    cfg->unkB = bits_read(arg1, 4, 1);
+    cfg->unkC = bits_read(arg1, 4, 1);
+    cfg->unkD = bits_read(arg1, 4, 1);
+    cfg->unkE = bits_read(arg1, 4, 1);
+    cfg->unkF = bits_read(arg1, 4, 1);
+    cfg->unk10 = bits_read(arg1, 4, 1);
+    cfg->unk11 = bits_read(arg1, 4, 1);
+    cfg->unk12 = bits_read(arg1, 4, 1);
+    cfg->unk13 = bits_read(arg1, 4, 1);
+    cfg->unk14 = bits_read(arg1, 3, 1);
+    cfg->unk15 = bits_read(arg1, 5, 1);
+    cfg->unk16 = bits_read(arg1, 3, 1);
+    cfg->unk17 = bits_read(arg1, 3, 1);
+    cfg->unk18 = bits_read(arg1, 4, 1);
+    cfg->unk19 = bits_read(arg1, 3, 1);
+    cfg->unk1A = bits_read(arg1, 3, 1);
+    cfg->unk1C = bits_read(arg1, 9, 1);
+    cfg->unk1E = bits_read(arg1, 4, 1);
+    cfg->unk1F = bits_read(arg1, 4, 1);
+    cfg->unk20 = bits_read(arg1, 9, 1);
+    cfg->unk22 = bits_read(arg1, 4, 1);
+    cfg->unk23 = bits_read(arg1, 3, 1);
+    cfg->unk24 = bits_read(arg1, 3, 1);
+    cfg->unk25 = bits_read(arg1, 4, 1);
+    cfg->unk26 = bits_read(arg1, 4, 1);
+    cfg->unk27 = bits_read(arg1, 3, 1);
+    cfg->unk28 = bits_read(arg1, 0xC, 1);
+    cfg->unk2A = bits_read(arg1, 0xC, 1);
+    cfg->unk2C = bits_read(arg1, 0xC, 1);
+    cfg->unk2E = bits_read(arg1, 0xC, 1);
+    cfg->unk30 = bits_read(arg1, 3, 1);
+    cfg->unk31 = bits_read(arg1, 3, 1);
+    cfg->unk32 = bits_read(arg1, 3, 1);
+    cfg->unk33 = bits_read(arg1, 3, 1);
+    cfg->unk34 = bits_read(arg1, 0x20, 1);
+    cfg->unk38 = bits_read(arg1, 1, 1);
+    cfg->unk3C = bits_read(arg1, 1, 1);
+    cfg->unk3E = bits_read(arg1, 4, 1);
 }

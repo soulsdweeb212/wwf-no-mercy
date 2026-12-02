@@ -1,78 +1,66 @@
 #include "common.h"
 
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct Obj {
+    char pad0[0x10];
+    void *unk10;
+} Obj;
+typedef struct Model {
+    u8 unk0;
+    char pad1[0xF];
+    void *unk10;
+    void *unk14;
+    void *unk18;
+    void *unk1C;
+    void *unk20;
+    void *unk24;
+    char pad28[8];
+    s32 unk30;
+} Model;
 
-M2C_UNK func_8000093C(s32);                         /* extern */
-M2C_UNK func_80001684(void *, M2C_UNK);             /* extern */
+void func_8000093C(void *);
+void func_80001684(void *, s8);
 
-void func_8000D3F8(void *arg0, void *arg1) {
-    s32 temp_a0;
-    s32 temp_a0_2;
-    s32 temp_a0_3;
-    s32 temp_a0_4;
-    s32 temp_a0_5;
-    s32 temp_a0_6;
-    s32 temp_a0_7;
-
-    if (M2C_FIELD(arg1, u8 *, 0) != 0) {
-        M2C_FIELD(arg1, u8 *, 0) = 0U;
-        temp_a0 = M2C_FIELD(arg0, s32 *, 0x10);
-        if (temp_a0 != 0) {
-            func_8000093C(temp_a0);
-            M2C_FIELD(arg0, s32 *, 0x10) = 0;
+void func_8000D3F8(Obj *obj, Model *model) {
+    if (model->unk0 != 0) {
+        model->unk0 = 0;
+        if (obj->unk10 != NULL) {
+            func_8000093C(obj->unk10);
+            obj->unk10 = NULL;
         }
-        func_80001684(arg0, 0);
-        temp_a0_2 = M2C_FIELD(arg1, s32 *, 0x10);
-        if (temp_a0_2 != 0) {
-            func_8000093C(temp_a0_2);
-            M2C_FIELD(arg1, s32 *, 0x10) = 0;
-            M2C_FIELD(arg1, s32 *, 0x14) = 0;
-            M2C_FIELD(arg1, s32 *, 0x18) = 0;
-            goto block_16;
-        }
-        temp_a0_3 = M2C_FIELD(arg1, s32 *, 0x14);
-        if (temp_a0_3 != 0) {
-            if (M2C_FIELD(arg1, s32 *, 0x30) == 0) {
-                func_8000093C(temp_a0_3);
+        func_80001684(obj, 0);
+        if (model->unk10 != NULL) {
+            func_8000093C(model->unk10);
+            model->unk10 = NULL;
+            model->unk14 = NULL;
+            model->unk18 = NULL;
+            model->unk1C = NULL;
+        } else {
+            if (model->unk14 != NULL) {
+                if (model->unk30 == 0) {
+                    func_8000093C(model->unk14);
+                }
+                model->unk14 = NULL;
             }
-            M2C_FIELD(arg1, s32 *, 0x14) = 0;
-        }
-        temp_a0_4 = M2C_FIELD(arg1, s32 *, 0x18);
-        if (temp_a0_4 != 0) {
-            if (M2C_FIELD(arg1, s32 *, 0x30) == 0) {
-                func_8000093C(temp_a0_4);
+            if (model->unk18 != NULL) {
+                if (model->unk30 == 0) {
+                    func_8000093C(model->unk18);
+                }
+                model->unk18 = NULL;
             }
-            M2C_FIELD(arg1, s32 *, 0x18) = 0;
-        }
-        temp_a0_5 = M2C_FIELD(arg1, s32 *, 0x1C);
-        if (temp_a0_5 != 0) {
-            if (M2C_FIELD(arg1, s32 *, 0x30) == 0) {
-                func_8000093C(temp_a0_5);
+            if (model->unk1C != NULL) {
+                if (model->unk30 == 0) {
+                    func_8000093C(model->unk1C);
+                }
+                model->unk1C = NULL;
             }
-block_16:
-            M2C_FIELD(arg1, s32 *, 0x1C) = 0;
         }
-        temp_a0_6 = M2C_FIELD(arg1, s32 *, 0x20);
-        if (temp_a0_6 != 0) {
-            func_8000093C(temp_a0_6);
-            M2C_FIELD(arg1, s32 *, 0x20) = 0;
+        if (model->unk20 != NULL) {
+            func_8000093C(model->unk20);
+            model->unk20 = NULL;
         }
-        temp_a0_7 = M2C_FIELD(arg1, s32 *, 0x24);
-        if (temp_a0_7 != 0) {
-            func_8000093C(temp_a0_7);
-            M2C_FIELD(arg1, s32 *, 0x24) = 0;
+        if (model->unk24 != NULL) {
+            func_8000093C(model->unk24);
+            model->unk24 = NULL;
         }
     }
 }

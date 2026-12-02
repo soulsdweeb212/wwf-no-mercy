@@ -1,42 +1,48 @@
 #include "common.h"
 
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct S80091C84 { char pad0[4]; s32 unk4; } S80091C84;
+typedef struct S80097EC0 { char pad0[8]; s32 unk8; } S80097EC0;
+typedef struct S800A9478 {
+    char pad0[0x104];
+    s32 unk104;
+    char pad108[0xA];
+    s16 unk112;
+} S800A9478;
+typedef struct S800A9FD4 { char pad0[0x70]; char unk70[4]; } S800A9FD4;
+typedef struct Saved {
+    u8 unk0;
+    u8 unk1;
+    u8 unk2;
+    u8 unk3;
+    char unk4[4];
+    char unk8[0x30];
+    char unk38[4];
+} Saved;
+typedef struct S800F6134 { char pad0[0x6F90]; Saved unk6F90; } S800F6134;
 
-M2C_UNK func_800E2838_ovl1(void *, void *);         /* extern */
-M2C_UNK func_800E39EC_ovl1(void *);                 /* extern */
-M2C_UNK func_800E3BC4_ovl1(void *);                 /* extern */
-extern M2C_UNK D_80091C84;
-extern M2C_UNK D_80097EC0;
-extern M2C_UNK D_800A9478;
-extern M2C_UNK D_800A9FD4;
-extern void *D_800F6134;
+extern S80091C84 D_80091C84;
+extern S80097EC0 D_80097EC0;
+extern S800A9478 D_800A9478;
+extern S800A9FD4 D_800A9FD4;
+extern S800F6134 *D_800F6134;
+
+void func_800E2838_ovl1(void *, void *);
+void func_800E39EC_ovl1(void *);
+void func_800E3BC4_ovl1(void *);
 
 void func_800E3DD0_ovl1(void) {
-    u8 temp_a0;
-    void *temp_s0;
+    Saved *saved;
 
-    M2C_FIELD(&D_800A9478, s32 *, 0x104) = (s32) M2C_FIELD(D_800F6134, u8 *, 0x6F90);
-    M2C_FIELD(&D_80091C84, s32 *, 4) = (s32) M2C_FIELD(D_800F6134, u8 *, 0x6F92);
-    M2C_FIELD(&D_800A9478, s16 *, 0x112) = (s16) (M2C_FIELD(D_800F6134, u8 *, 0x6F93) + 1);
-    temp_a0 = M2C_FIELD(D_800F6134, u8 *, 0x6F91);
-    temp_s0 = D_800F6134 + 0x6F90;
-    if (temp_a0 >= 8U) {
-        M2C_FIELD(&D_80097EC0, s32 *, 8) = -1;
+    D_800A9478.unk104 = D_800F6134->unk6F90.unk0;
+    D_80091C84.unk4 = D_800F6134->unk6F90.unk2;
+    D_800A9478.unk112 = D_800F6134->unk6F90.unk3 + 1;
+    saved = &D_800F6134->unk6F90;
+    if (saved->unk1 >= 8) {
+        D_80097EC0.unk8 = -1;
     } else {
-        M2C_FIELD(&D_80097EC0, s32 *, 8) = (s32) temp_a0;
+        D_80097EC0.unk8 = saved->unk1;
     }
-    func_800E39EC_ovl1(temp_s0 + 8);
-    func_800E3BC4_ovl1(temp_s0 + 0x38);
-    func_800E2838_ovl1(temp_s0 + 4, ((s8 *)&D_800A9FD4 + 0x70));
+    func_800E39EC_ovl1(saved->unk8);
+    func_800E3BC4_ovl1(saved->unk38);
+    func_800E2838_ovl1(saved->unk4, D_800A9FD4.unk70);
 }

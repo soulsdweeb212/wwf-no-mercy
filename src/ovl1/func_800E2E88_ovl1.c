@@ -1,57 +1,53 @@
 #include "common.h"
 
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct S800A945C {
+    char pad0[0xC];
+    u8 unkC;
+    u8 unkD;
+    u8 unkE;
+    u8 unkF;
+    u8 unk10;
+    u8 unk11;
+    u8 unk12;
+    u8 unk13;
+    u8 unk14;
+} S800A945C;
+typedef struct S800A875C {
+    char pad0[4];
+    u8 unk4[4][9];
+} S800A875C;
 
-extern M2C_UNK D_800A875C;
-extern M2C_UNK D_800A945C;
-extern M2C_UNK D_800A946E;
-extern void *D_800F6134;
+extern S800A875C D_800A875C;
+extern S800A945C D_800A945C;
+extern u8 *D_800F6134;
 
+/* unpacks the saved options and the four sets of rules; func_800E2CAC_ovl1 packs them */
 void func_800E2E88_ovl1(void) {
-    s32 var_a1;
-    s32 var_a2;
-    s32 var_a3;
-    u32 temp_a0;
-    u32 temp_v1;
-    void *temp_v0;
+    s32 i;
+    u32 options;
+    u32 rules;
+    u8 *p;
 
-    var_a3 = 0;
-    var_a1 = 0;
-    var_a2 = 0x6B5B;
-    temp_v1 = M2C_FIELD(D_800F6134, u8 *, 0x6B58) | (M2C_FIELD(D_800F6134, u8 *, 0x6B59) << 8) | (M2C_FIELD(D_800F6134, u8 *, 0x6B5A) << 0x10);
-    M2C_FIELD(&D_800A945C, s8 *, 0xC) = (s8) (temp_v1 & 7);
-    M2C_FIELD(&D_800A945C, s8 *, 0xD) = (s8) ((temp_v1 >> 3) & 1);
-    M2C_FIELD(&D_800A945C, s8 *, 0xE) = (s8) ((temp_v1 >> 4) & 1);
-    M2C_FIELD(&D_800A945C, s8 *, 0xF) = (s8) ((temp_v1 >> 5) & 1);
-    M2C_FIELD(&D_800A945C, s8 *, 0x10) = (s8) ((temp_v1 >> 6) & 1);
-    M2C_FIELD(&D_800A945C, s8 *, 0x11) = (s8) ((temp_v1 >> 7) & 7);
-    M2C_FIELD(&D_800A946E, s8 *, 0) = (s8) ((temp_v1 >> 0xA) & 3);
-    M2C_FIELD(&D_800A946E, s8 *, 1) = (s8) ((temp_v1 >> 0xC) & 0xF);
-    M2C_FIELD(&D_800A946E, s8 *, 2) = (s8) ((temp_v1 >> 0x10) & 3);
-    do {
-        var_a3 += 1;
-        temp_v0 = D_800F6134 + var_a2;
-        var_a2 += 3;
-        temp_a0 = M2C_FIELD(temp_v0, u8 *, 0) | (M2C_FIELD(temp_v0, u8 *, 1) << 8) | (M2C_FIELD(temp_v0, u8 *, 2) << 0x10);
-        *(((s8 *)&D_800A875C + 4) + var_a1) = temp_a0 & 7;
-        *(((s8 *)&D_800A875C + 5) + var_a1) = (temp_a0 >> 3) & 7;
-        *(((s8 *)&D_800A875C + 6) + var_a1) = (temp_a0 >> 6) & 7;
-        *(((s8 *)&D_800A875C + 7) + var_a1) = (temp_a0 >> 9) & 7;
-        *(((s8 *)&D_800A875C + 8) + var_a1) = (temp_a0 >> 0xC) & 7;
-        *(((s8 *)&D_800A875C + 9) + var_a1) = (temp_a0 >> 0xF) & 7;
-        *(((s8 *)&D_800A875C + 0xA) + var_a1) = (temp_a0 >> 0x12) & 7;
-        *(((s8 *)&D_800A875C + 0xB) + var_a1) = (s8) (temp_a0 >> 0x15);
-        var_a1 += 9;
-    } while (var_a3 < 4);
+    options = D_800F6134[0x6B58] | (D_800F6134[0x6B59] << 8) | (D_800F6134[0x6B5A] << 16);
+    D_800A945C.unkC = options & 7;
+    D_800A945C.unkD = (options >> 3) & 1;
+    D_800A945C.unkE = (options >> 4) & 1;
+    D_800A945C.unkF = (options >> 5) & 1;
+    D_800A945C.unk10 = (options >> 6) & 1;
+    D_800A945C.unk11 = (options >> 7) & 7;
+    D_800A945C.unk12 = (options >> 10) & 3;
+    D_800A945C.unk13 = (options >> 12) & 0xF;
+    D_800A945C.unk14 = (options >> 16) & 3;
+    for (i = 0; i < 4; i++) {
+        p = D_800F6134 + (i * 3 + 0x6B5B);
+        rules = p[0] | (p[1] << 8) | (p[2] << 16);
+        D_800A875C.unk4[i][0] = rules & 7;
+        D_800A875C.unk4[i][1] = (rules >> 3) & 7;
+        D_800A875C.unk4[i][2] = (rules >> 6) & 7;
+        D_800A875C.unk4[i][3] = (rules >> 9) & 7;
+        D_800A875C.unk4[i][4] = (rules >> 12) & 7;
+        D_800A875C.unk4[i][5] = (rules >> 15) & 7;
+        D_800A875C.unk4[i][6] = (rules >> 18) & 7;
+        D_800A875C.unk4[i][7] = rules >> 21;
+    }
 }

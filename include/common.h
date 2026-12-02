@@ -22,8 +22,6 @@ typedef int s32_bool;
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
 
-s32 func_8012CB8C(void *, s32, s32, f32, s32, s32, s32, s32, s32, s32);
-
 /* 0x358-byte entries of the array at D_80159990 (fields seen in func_8011D5D0) */
 typedef struct Ent358 {
     char pad0[0x18];
@@ -47,7 +45,7 @@ typedef struct { s32 a; s32 b; s32 c; u8 d[0x70]; } Elem7C;
 /* fabsf: absolute value of a float (matched) */
 f32 func_8012E0F0(f32 x);
 
-/* sqrtf (0x80034B40, libm asm: jr ra; sqrt.s). Declared static here so plain sqrtf() calls
+/* sqrtf (0x80034B40: jr ra; sqrt.s, see src/main/sqrtf.c). Declared static here so plain sqrtf() calls
  * stay real calls (jal sqrtf), as the game's callers do. Code that the ROM shows with an
  * inline sqrt.s + NaN check + fallback jal uses __builtin_sqrtf(x) instead. */
 static f32 sqrtf(f32);

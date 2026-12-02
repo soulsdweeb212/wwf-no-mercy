@@ -1,27 +1,19 @@
 #include "common.h"
 
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct Entry { char unk0[0xB]; u8 unkB; } Entry;    /* 0xC */
+typedef struct Game {
+    char pad0[0x104];
+    s32 unk104;
+    char pad108[0x18];
+    Entry unk120[50];
+} Game;
 
-extern M2C_UNK D_800A9478;
+extern Game D_800A9478;
 
-u8 func_8010AD2C_ovl3(s32 arg0) {
-    s32 var_v0;
-
-    if (!(M2C_FIELD(&D_800A9478, s32 *, 0x104) & 2)) {
-        var_v0 = arg0 * 0xC;
+u8 func_8010AD2C_ovl3(s32 n) {
+    if (D_800A9478.unk104 & 2) {
+        return D_800A9478.unk120[n * 2].unkB;
     } else {
-        var_v0 = arg0 * 0x18;
+        return D_800A9478.unk120[n].unkB;
     }
-    return *(((s8 *)&D_800A9478 + 0x12B) + var_v0);
 }

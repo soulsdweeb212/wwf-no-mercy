@@ -1,13 +1,4 @@
-/* common.h is left out: it declares this function with loose types */
-typedef signed char s8;
-typedef unsigned char u8;
-typedef signed short s16;
-typedef unsigned short u16;
-typedef signed int s32;
-typedef unsigned int u32;
-typedef float f32;
-
-#define NULL ((void *)0)
+#include "common.h"
 
 typedef struct { f32 x, y, z; } Vec3;
 typedef struct { s16 x, y, z; } Vec3s;

@@ -1,12 +1,11 @@
 #include "common.h"
 
-typedef struct { f32 x, y, z; } V3;
-s32 func_8012CB8C(void *, s32, s32, f32, s32, s32, s32, s32, s32, s32);
-void func_80131BD0(void *, V3 *);
+typedef struct Vec3 { f32 x, y, z; } Vec3;
+typedef struct Man Man;
+typedef struct Anim Anim;
 
-s32 func_8012C884(void *arg0, s32 arg1, V3 *arg2);
+u16 func_8012CB8C(Man *, Man *, Man *, f32, Anim *, Vec3 *, Vec3 *, u16, s32, s32);
 
-s32 func_8012C928(void *arg0, f32 arg1, u16 arg2, s32 arg3) {
-    return func_8012CB8C(arg0, 0, 0, arg1, 0, 0, 0, arg2, arg3, 1) & 0xFFFF;
+u16 func_8012C928(Man *man, f32 scale, u16 dirs, s32 parts) {
+    return func_8012CB8C(man, NULL, NULL, scale, NULL, NULL, NULL, dirs, parts, 1);
 }
-

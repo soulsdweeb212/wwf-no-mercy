@@ -123,7 +123,7 @@ s32 func_8012069C(Man *man, s32 item, s32 kind) {
             case 0x1F:
                 if (func_8012EA74(&pos, &centre) <= 460.0) {
                     k = 0;
-                    while (k < 3) {
+                    do {
                         parts = D_80146844[man->unk310->unkD[k]];
                         while (*parts != -1) {
                             part = *parts;
@@ -143,7 +143,7 @@ s32 func_8012069C(Man *man, s32 item, s32 kind) {
                         if (++k >= 3) {
                             break;
                         }
-                    }
+                    } while (1);
                 }
                 break;
             case 1:

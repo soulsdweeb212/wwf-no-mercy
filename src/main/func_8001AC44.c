@@ -1,62 +1,112 @@
 #include "common.h"
 
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct Looks {
+    s8 unk0;
+    s8 unk1;
+    char pad2;
+    s8 unk3;
+    s8 unk4;
+    s8 unk5;
+    s8 unk6;
+    s8 unk7;
+    s8 unk8;
+    s8 unk9;
+    s8 unkA;
+    s8 unkB;
+    s8 unkC;
+    char padD[2];
+    s8 unkF;
+    char pad10[2];
+    s8 unk12;
+    s8 unk13;
+    char pad14;
+    s8 unk15;
+    char pad16[2];
+    s8 unk18;
+    char pad19[2];
+    s8 unk1B;
+    char pad1C[2];
+    s8 unk1E;
+    s8 unk1F;
+    char pad20;
+    s8 unk21;
+    s8 unk22;
+    char pad23;
+    s8 unk24;
+    s8 unk25;
+    char pad26;
+    s8 unk27;
+    s8 unk28;
+    char pad29;
+    s8 unk2A;
+    s8 unk2B;
+    char pad2C;
+    s8 unk2D;
+    s8 unk2E;
+    char pad2F;
+    s8 unk30;
+    s8 unk31;
+    s8 unk32;
+    s8 unk33;
+    char pad34[2];
+    s8 unk36;
+    s8 unk37;
+    char pad38;
+    s8 unk39;
+    char pad3A[2];
+    s8 unk3C;
+} Looks;
+typedef struct Bits {
+    u8 *buf;
+    u8 size;
+    u8 bit;
+    u16 pos;
+} Bits;
 
-M2C_UNK func_800266D0(M2C_UNK *, s32, M2C_UNK);     /* extern */
-s8 func_80026798(M2C_UNK *, M2C_UNK);               /* extern */
+void func_800266D0(Bits *, u8 *, u8);
+u32 func_80026798(Bits *, u32);
 
-void func_8001AC44(s32 arg0, void *arg1) {
-    M2C_UNK sp10;
+/* unpacks a set of looks, 0x17 bytes of bit fields */
+void func_8001AC44(u8 *packed, Looks *looks) {
+    Bits bits;
 
-    func_800266D0(&sp10, arg0, 0x17);
-    M2C_FIELD(arg1, s8 *, 0) = func_80026798(&sp10, 5);
-    M2C_FIELD(arg1, s8 *, 1) = func_80026798(&sp10, 3);
-    M2C_FIELD(arg1, s8 *, 3) = func_80026798(&sp10, 7);
-    M2C_FIELD(arg1, s8 *, 4) = func_80026798(&sp10, 5);
-    M2C_FIELD(arg1, s8 *, 5) = func_80026798(&sp10, 5);
-    M2C_FIELD(arg1, s8 *, 6) = func_80026798(&sp10, 7);
-    M2C_FIELD(arg1, s8 *, 7) = func_80026798(&sp10, 5);
-    M2C_FIELD(arg1, s8 *, 8) = func_80026798(&sp10, 5);
-    M2C_FIELD(arg1, s8 *, 9) = func_80026798(&sp10, 5);
-    M2C_FIELD(arg1, s8 *, 0xA) = func_80026798(&sp10, 5);
-    M2C_FIELD(arg1, s8 *, 0xB) = func_80026798(&sp10, 5);
-    M2C_FIELD(arg1, s8 *, 0xC) = func_80026798(&sp10, 4);
-    M2C_FIELD(arg1, s8 *, 0xF) = func_80026798(&sp10, 7);
-    M2C_FIELD(arg1, s8 *, 0x12) = func_80026798(&sp10, 5);
-    M2C_FIELD(arg1, s8 *, 0x13) = func_80026798(&sp10, 3);
-    M2C_FIELD(arg1, s8 *, 0x15) = func_80026798(&sp10, 6);
-    M2C_FIELD(arg1, s8 *, 0x18) = func_80026798(&sp10, 5);
-    M2C_FIELD(arg1, s8 *, 0x1B) = func_80026798(&sp10, 5);
-    M2C_FIELD(arg1, s8 *, 0x1E) = func_80026798(&sp10, 3);
-    M2C_FIELD(arg1, s8 *, 0x1F) = func_80026798(&sp10, 5);
-    M2C_FIELD(arg1, s8 *, 0x21) = func_80026798(&sp10, 3);
-    M2C_FIELD(arg1, s8 *, 0x22) = func_80026798(&sp10, 5);
-    M2C_FIELD(arg1, s8 *, 0x24) = func_80026798(&sp10, 3);
-    M2C_FIELD(arg1, s8 *, 0x25) = func_80026798(&sp10, 5);
-    M2C_FIELD(arg1, s8 *, 0x27) = func_80026798(&sp10, 3);
-    M2C_FIELD(arg1, s8 *, 0x28) = func_80026798(&sp10, 5);
-    M2C_FIELD(arg1, s8 *, 0x2A) = func_80026798(&sp10, 4);
-    M2C_FIELD(arg1, s8 *, 0x2B) = func_80026798(&sp10, 5);
-    M2C_FIELD(arg1, s8 *, 0x2D) = func_80026798(&sp10, 4);
-    M2C_FIELD(arg1, s8 *, 0x2E) = func_80026798(&sp10, 5);
-    M2C_FIELD(arg1, s8 *, 0x30) = func_80026798(&sp10, 6);
-    M2C_FIELD(arg1, s8 *, 0x31) = func_80026798(&sp10, 5);
-    M2C_FIELD(arg1, s8 *, 0x32) = func_80026798(&sp10, 5);
-    M2C_FIELD(arg1, s8 *, 0x33) = func_80026798(&sp10, 5);
-    M2C_FIELD(arg1, s8 *, 0x36) = func_80026798(&sp10, 3);
-    M2C_FIELD(arg1, s8 *, 0x37) = func_80026798(&sp10, 5);
-    M2C_FIELD(arg1, s8 *, 0x39) = func_80026798(&sp10, 5);
-    M2C_FIELD(arg1, s8 *, 0x3C) = func_80026798(&sp10, 7);
+    func_800266D0(&bits, packed, 0x17);
+    looks->unk0 = func_80026798(&bits, 5);
+    looks->unk1 = func_80026798(&bits, 3);
+    looks->unk3 = func_80026798(&bits, 7);
+    looks->unk4 = func_80026798(&bits, 5);
+    looks->unk5 = func_80026798(&bits, 5);
+    looks->unk6 = func_80026798(&bits, 7);
+    looks->unk7 = func_80026798(&bits, 5);
+    looks->unk8 = func_80026798(&bits, 5);
+    looks->unk9 = func_80026798(&bits, 5);
+    looks->unkA = func_80026798(&bits, 5);
+    looks->unkB = func_80026798(&bits, 5);
+    looks->unkC = func_80026798(&bits, 4);
+    looks->unkF = func_80026798(&bits, 7);
+    looks->unk12 = func_80026798(&bits, 5);
+    looks->unk13 = func_80026798(&bits, 3);
+    looks->unk15 = func_80026798(&bits, 6);
+    looks->unk18 = func_80026798(&bits, 5);
+    looks->unk1B = func_80026798(&bits, 5);
+    looks->unk1E = func_80026798(&bits, 3);
+    looks->unk1F = func_80026798(&bits, 5);
+    looks->unk21 = func_80026798(&bits, 3);
+    looks->unk22 = func_80026798(&bits, 5);
+    looks->unk24 = func_80026798(&bits, 3);
+    looks->unk25 = func_80026798(&bits, 5);
+    looks->unk27 = func_80026798(&bits, 3);
+    looks->unk28 = func_80026798(&bits, 5);
+    looks->unk2A = func_80026798(&bits, 4);
+    looks->unk2B = func_80026798(&bits, 5);
+    looks->unk2D = func_80026798(&bits, 4);
+    looks->unk2E = func_80026798(&bits, 5);
+    looks->unk30 = func_80026798(&bits, 6);
+    looks->unk31 = func_80026798(&bits, 5);
+    looks->unk32 = func_80026798(&bits, 5);
+    looks->unk33 = func_80026798(&bits, 5);
+    looks->unk36 = func_80026798(&bits, 3);
+    looks->unk37 = func_80026798(&bits, 5);
+    looks->unk39 = func_80026798(&bits, 5);
+    looks->unk3C = func_80026798(&bits, 7);
 }

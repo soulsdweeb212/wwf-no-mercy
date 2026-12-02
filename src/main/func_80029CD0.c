@@ -1,25 +1,24 @@
 #include "common.h"
 
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct Chan {
+    char pad0[8];
+    s32 unk8;
+    char padC[0x28];
+    s32 unk34;
+    s32 unk38;
+    char pad3C[8];
+    s32 unk44;
+    char pad48[0x2C];
+    s32 unk74;
+    s32 unk78;
+} Chan;
 
-s32 func_80029CD0(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    M2C_FIELD(arg0, s32 *, 0x74) = 0;
-    M2C_FIELD(arg0, s32 *, 0x78) = 0;
-    M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+s32 func_80029CD0(Chan *chan) {
+    chan->unk38 = 0;
+    chan->unk34 = 0;
+    chan->unk74 = 0;
+    chan->unk78 = 0;
+    chan->unk44 = 0;
+    chan->unk8 = 0;
     return 0;
 }

@@ -1,57 +1,58 @@
 #include "common.h"
 
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct Man {
+    char pad0[0x18];
+    s32 unk18;
+    char pad1C[0x86];
+    s16 unkA2;
+    char padA4[0x58];
+    s32 unkFC;
+    f32 unk100;
+    s32 unk104;
+    char pad108[4];
+    s32 unk10C;
+} Man;
+typedef struct Task {
+    char pad0[0x20];
+    u16 unk20;
+    char pad22[0xA];
+    Man *unk2C;
+} Task;
 
-M2C_UNK func_800EB6D4(void *, M2C_UNK);             /* extern */
-M2C_UNK func_8012F848(void *, M2C_UNK, M2C_UNK);    /* extern */
+void func_800EB6D4(void *, s32);
+void func_8012F848(Man *, s32, s32);
 
-void func_800EB51C(void *arg0) {
-    M2C_UNK var_a1;
-    s32 temp_v1;
-    u16 temp_a0;
-    void *temp_s0;
+void func_800EB51C(Task *task) {
+    s32 anim;
+    Man *man;
 
-    temp_s0 = M2C_FIELD(arg0, void **, 0x2C);
-    temp_v1 = M2C_FIELD(temp_s0, s32 *, 0x18);
-    switch (temp_v1) {                              /* irregular */
+    man = task->unk2C;
+    switch (man->unk18) {
     case 0:
-        M2C_FIELD(temp_s0, s32 *, 0x10C) = 0;
-        M2C_FIELD(temp_s0, s32 *, 0xFC) = 0;
-        M2C_FIELD(temp_s0, s32 *, 0x104) = 0;
-        M2C_FIELD(temp_s0, f32 *, 0x100) = 90.0f;
-        temp_a0 = M2C_FIELD(arg0, u16 *, 0x20);
-        var_a1 = 0x30CB;
-        if (temp_a0 & 0x800) {
-            var_a1 = 0x30D0;
+        man->unk10C = 0;
+        man->unkFC = 0;
+        man->unk104 = 0;
+        man->unk100 = 90.0f;
+        anim = 0x30CB;
+        if (task->unk20 & 0x800) {
+            anim = 0x30D0;
         }
-        if (temp_a0 & 0x100) {
-            var_a1 = 0x30D5;
+        if (task->unk20 & 0x100) {
+            anim = 0x30D5;
         }
-        if (temp_a0 & 0x400) {
-            var_a1 = 0x30DA;
+        if (task->unk20 & 0x400) {
+            anim = 0x30DA;
         }
-        if (temp_a0 & 0x200) {
-            var_a1 = 0x30DA;
+        if (task->unk20 & 0x200) {
+            anim = 0x30DA;
         }
-        func_8012F848(temp_s0, var_a1, 0);
-        M2C_FIELD(temp_s0, s32 *, 0x18) = (s32) (M2C_FIELD(temp_s0, s32 *, 0x18) + 1);
-        return;
+        func_8012F848(man, anim, 0);
+        man->unk18++;
+        break;
     case 1:
-        if (M2C_FIELD(temp_s0, s16 *, 0xA2) <= 0) {
-            func_800EB6D4(temp_s0, 1);
+        if (man->unkA2 <= 0) {
+            func_800EB6D4(man, 1);
         }
-        return;
+        break;
     }
 }

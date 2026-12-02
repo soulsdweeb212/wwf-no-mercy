@@ -1,51 +1,30 @@
 #include "common.h"
 
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct { u32 w0, w1; } Gfx;
 
-M2C_UNK func_8000F3B0(void **, void *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32); /* extern */
+#define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
-void func_800DB420(void **arg0, void *arg1, s32 arg2, s32 arg3, f32 arg4) {
-    void *sp38;
-    void *temp_v0;
-    void *temp_v0_2;
-    void *temp_v1;
+typedef struct Img {
+    u8 unk0;
+    u8 unk1;
+    char pad2[6];
+    char unk8[8];
+} Img;
 
-    temp_v0 = *arg0;
-    sp38 = temp_v0 + 8;
-    M2C_FIELD(temp_v0, s32 *, 0) = 0xFD100000;
-    M2C_FIELD(temp_v0, s32 *, 4) = (s32) (arg2 - 0x80000000);
-    sp38 = temp_v0 + 0x10;
-    M2C_FIELD(temp_v0, s32 *, 8) = 0xE8000000;
-    M2C_FIELD(temp_v0, s32 *, 0xC) = 0;
-    sp38 = temp_v0 + 0x18;
-    M2C_FIELD(temp_v0, s32 *, 0x14) = 0x07000000;
-    M2C_FIELD(temp_v0, s32 *, 0x10) = 0xF5000100;
-    sp38 = temp_v0 + 0x20;
-    M2C_FIELD(temp_v0, s32 *, 0x18) = 0xE6000000;
-    M2C_FIELD(temp_v0, s32 *, 0x1C) = 0;
-    sp38 = temp_v0 + 0x28;
-    M2C_FIELD(temp_v0, s32 *, 0x20) = 0xF0000000;
-    M2C_FIELD(temp_v0, s32 *, 0x24) = 0x0703C000;
-    sp38 = temp_v0 + 0x30;
-    M2C_FIELD(temp_v0, s32 *, 0x28) = 0xE7000000;
-    M2C_FIELD(temp_v0, s32 *, 0x2C) = 0;
-    func_8000F3B0(&sp38, arg1 + 0x80000008, 2, 0, M2C_FIELD(arg1, u8 *, 0) + 1, M2C_FIELD(arg1, u8 *, 1) + 1, 0x80, 0x10, 0, 0, (s32) M2C_FIELD(arg1, u8 *, 0), M2C_FIELD(arg1, u8 *, 1) + 1, arg3, arg4);
-    temp_v0_2 = sp38;
-    temp_v1 = temp_v0_2 + 8;
-    sp38 = temp_v1;
-    M2C_FIELD(temp_v0_2, s32 *, 0) = 0xE7000000;
-    M2C_FIELD(temp_v0_2, s32 *, 4) = 0;
-    *arg0 = temp_v1;
+#define OS_K0_TO_PHYSICAL(p) ((u32)(p) - 0x80000000)
+
+void func_8000F3B0(Gfx **, u32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32);
+
+void func_800DB420(Gfx **arg0, Img *img, s32 palette, s32 arg3, f32 arg4) {
+    Gfx *g = *arg0;
+
+    GW(g++, 0xFD100000, OS_K0_TO_PHYSICAL(palette));
+    GW(g++, 0xE8000000, 0);
+    GW(g++, 0xF5000100, 0x07000000);
+    GW(g++, 0xE6000000, 0);
+    GW(g++, 0xF0000000, 0x0703C000);
+    GW(g++, 0xE7000000, 0);
+    func_8000F3B0(&g, OS_K0_TO_PHYSICAL(img->unk8), 2, 0, img->unk0 + 1, img->unk1 + 1, 0x80, 0x10, 0, 0, img->unk0, img->unk1 + 1, arg3, arg4);
+    GW(g++, 0xE7000000, 0);
+    *arg0 = g;
 }

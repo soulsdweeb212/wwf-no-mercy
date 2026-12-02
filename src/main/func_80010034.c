@@ -1,70 +1,56 @@
 #include "common.h"
 
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct Sprite {
+    u8 unk0;
+    char pad1[0xF];
+    void *unk10;
+    void *unk14;
+    void *unk18;
+    void *unk1C;
+    void *unk20;
+    void *unk24;
+    char pad28[8];
+    s32 unk30;
+} Sprite;
 
-M2C_UNK func_8000093C(s32);                         /* extern */
+void func_8000093C(void *);
 
-void func_80010034(void *arg0) {
-    s32 temp_a0;
-    s32 temp_a0_2;
-    s32 temp_a0_3;
-    s32 temp_a0_4;
-    s32 temp_a0_5;
-    s32 temp_a0_6;
-
-    if (M2C_FIELD(arg0, u8 *, 0) != 0) {
-        temp_a0 = M2C_FIELD(arg0, s32 *, 0x10);
-        M2C_FIELD(arg0, u8 *, 0) = 0U;
-        if (temp_a0 != 0) {
-            func_8000093C(temp_a0);
-            M2C_FIELD(arg0, s32 *, 0x10) = 0;
-            M2C_FIELD(arg0, s32 *, 0x14) = 0;
-            M2C_FIELD(arg0, s32 *, 0x18) = 0;
-            goto block_14;
-        }
-        temp_a0_2 = M2C_FIELD(arg0, s32 *, 0x14);
-        if (temp_a0_2 != 0) {
-            if (M2C_FIELD(arg0, s32 *, 0x30) == 0) {
-                func_8000093C(temp_a0_2);
+void func_80010034(Sprite *sprite) {
+    if (sprite->unk0 != 0) {
+        sprite->unk0 = 0;
+        if (sprite->unk10 != NULL) {
+            func_8000093C(sprite->unk10);
+            sprite->unk10 = NULL;
+            sprite->unk14 = NULL;
+            sprite->unk18 = NULL;
+            sprite->unk1C = NULL;
+        } else {
+            if (sprite->unk14 != NULL) {
+                if (sprite->unk30 == 0) {
+                    func_8000093C(sprite->unk14);
+                }
+                sprite->unk14 = NULL;
             }
-            M2C_FIELD(arg0, s32 *, 0x14) = 0;
-        }
-        temp_a0_3 = M2C_FIELD(arg0, s32 *, 0x18);
-        if (temp_a0_3 != 0) {
-            if (M2C_FIELD(arg0, s32 *, 0x30) == 0) {
-                func_8000093C(temp_a0_3);
+            if (sprite->unk18 != NULL) {
+                if (sprite->unk30 == 0) {
+                    func_8000093C(sprite->unk18);
+                }
+                sprite->unk18 = NULL;
             }
-            M2C_FIELD(arg0, s32 *, 0x18) = 0;
-        }
-        temp_a0_4 = M2C_FIELD(arg0, s32 *, 0x1C);
-        if (temp_a0_4 != 0) {
-            if (M2C_FIELD(arg0, s32 *, 0x30) == 0) {
-                func_8000093C(temp_a0_4);
+            if (sprite->unk1C != NULL) {
+                if (sprite->unk30 == 0) {
+                    func_8000093C(sprite->unk1C);
+                }
+                sprite->unk1C = NULL;
             }
-block_14:
-            M2C_FIELD(arg0, s32 *, 0x1C) = 0;
         }
-        temp_a0_5 = M2C_FIELD(arg0, s32 *, 0x20);
-        if (temp_a0_5 != 0) {
-            func_8000093C(temp_a0_5);
-            M2C_FIELD(arg0, s32 *, 0x20) = 0;
+        if (sprite->unk20 != NULL) {
+            func_8000093C(sprite->unk20);
+            sprite->unk20 = NULL;
         }
-        temp_a0_6 = M2C_FIELD(arg0, s32 *, 0x24);
-        if (temp_a0_6 != 0) {
-            func_8000093C(temp_a0_6);
-            M2C_FIELD(arg0, s32 *, 0x24) = 0;
+        if (sprite->unk24 != NULL) {
+            func_8000093C(sprite->unk24);
+            sprite->unk24 = NULL;
         }
     }
 }

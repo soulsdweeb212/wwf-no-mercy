@@ -1,23 +1,17 @@
 #include "common.h"
 
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct Obj {
+    char pad0[0x4C4];
+    s32 unk4C4;
+    s32 unk4C8;
+} Obj;
 
-M2C_UNK func_801409D4_ovl5(M2C_UNK, s32, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 extern s32 D_801507E0;
 
-void func_801333C0_ovl5(void *arg0) {
-    s32 var_s0;
+s32 func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
+
+void func_801333C0_ovl5(Obj *obj) {
+    s32 i;
 
     func_801409D4_ovl5(0, 0, 0x12, 5, 0, 0);
     func_801409D4_ovl5(0, 8, 0, 0x80, 0, 1);
@@ -31,11 +25,9 @@ void func_801333C0_ovl5(void *arg0) {
     func_801409D4_ovl5(1, 0, 0xF, 5, 0, 0);
     func_801409D4_ovl5(1, 1, 0xF, 5, 0, 0);
     func_801409D4_ovl5(1, 2, 0xF, 5, 0, 0);
-    var_s0 = 0;
-    do {
-        func_801409D4_ovl5(1, var_s0 + 3, 0xF, 5, 0, 0);
-        var_s0 += 1;
-    } while (var_s0 < 0x24);
+    for (i = 0; i < 0x24; i++) {
+        func_801409D4_ovl5(1, i + 3, 0xF, 5, 0, 0);
+    }
     func_801409D4_ovl5(1, 0x27, 0xF, 5, 0, 3);
     func_801409D4_ovl5(1, 0x2C, 0xF, 5, 0, 3);
     func_801409D4_ovl5(1, 0x2F, 0x12, 5, 0, 0);
@@ -43,7 +35,7 @@ void func_801333C0_ovl5(void *arg0) {
     func_801409D4_ovl5(1, 0x30, 0x12, 5, 0, 0);
     func_801409D4_ovl5(1, 0x32, 0x12, 5, 0, 0);
     func_801409D4_ovl5(1, 0x36, 0x12, 5, 0, 0);
-    M2C_FIELD(arg0, s32 *, 0x4C4) = 0x80;
-    M2C_FIELD(arg0, s32 *, 0x4C8) = 0x80;
+    obj->unk4C4 = 0x80;
+    obj->unk4C8 = 0x80;
     D_801507E0 = 6;
 }

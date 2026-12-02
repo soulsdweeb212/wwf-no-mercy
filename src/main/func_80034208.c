@@ -1,34 +1,28 @@
 #include "common.h"
 
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct Cmd {
+    struct Cmd *next;
+    char pad4[0xC];
+    s32 unk10;
+} Cmd;
+typedef struct Player {
+    Cmd *unk0;
+    char pad4[0x1C];
+    s32 unk20;
+} Player;
 
-s32 func_80034208(void *arg0, void **arg1) {
-    s32 var_a3;
-    void *var_a2;
+/* the entry of the list that is due first */
+s32 func_80034208(Player *player, Cmd **found) {
+    s32 best;
+    Cmd *cmd;
 
-    *arg1 = NULL;
-    var_a2 = M2C_FIELD(arg0, void **, 0);
-    var_a3 = 0x7FFFFFFF;
-    if (var_a2 != NULL) {
-        do {
-            if ((M2C_FIELD(var_a2, s32 *, 0x10) - M2C_FIELD(arg0, s32 *, 0x20)) < var_a3) {
-                *arg1 = var_a2;
-                var_a3 = M2C_FIELD(var_a2, s32 *, 0x10) - M2C_FIELD(arg0, s32 *, 0x20);
-            }
-            var_a2 = M2C_FIELD(var_a2, void **, 0);
-        } while (var_a2 != NULL);
+    *found = NULL;
+    best = 0x7FFFFFFF;
+    for (cmd = player->unk0; cmd != NULL; cmd = cmd->next) {
+        if (cmd->unk10 - player->unk20 < best) {
+            *found = cmd;
+            best = cmd->unk10 - player->unk20;
+        }
     }
-    return M2C_FIELD(*arg1, s32 *, 0x10);
+    return (*found)->unk10;
 }

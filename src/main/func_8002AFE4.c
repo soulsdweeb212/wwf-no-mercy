@@ -1,65 +1,48 @@
 #include "common.h"
 
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct Node {
+    struct Node *next;
+    struct Node *prev;
+    s32 unk8;
+} Node;
 
-M2C_UNK func_80036CD0(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-extern void **D_8008D2E0;
-extern void **D_8008D2E4;
+extern Node *D_8008D2E0;
+extern Node *D_8008D2E4;
 extern s32 D_8008D2F8;
-extern M2C_UNK D_8008D300;
+extern s32 D_8008D300;
 
+s32 func_80036CD0(void *, s32 *, s32);
+
+/* takes the waiting messages, then moves every node whose count runs out to the free list */
 void func_8002AFE4(void) {
-    M2C_UNK sp10;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    void **temp_a1;
-    void **temp_v0_3;
-    void **var_v1;
-    void *temp_a0;
+    s32 msg;
+    Node *node;
+    Node *prev;
+    Node *first;
 
-    if (D_8008D2F8 != 0) {
-        do {
-            func_80036CD0(&D_8008D300, &sp10, 0);
-            temp_v0 = D_8008D2F8 - 1;
-            D_8008D2F8 = temp_v0;
-        } while (temp_v0 != 0);
+    while (D_8008D2F8 != 0) {
+        func_80036CD0(&D_8008D300, &msg, 0);
+        D_8008D2F8--;
     }
-    var_v1 = D_8008D2E0;
-    if (var_v1 != NULL) {
-        do {
-            temp_v0_2 = M2C_FIELD(var_v1, s32 *, 8) - 1;
-            M2C_FIELD(var_v1, s32 *, 8) = temp_v0_2;
-            if (temp_v0_2 == 0) {
-                temp_a1 = M2C_FIELD(var_v1, void ***, 4);
-                if (temp_a1 != NULL) {
-                    *temp_a1 = M2C_FIELD(var_v1, void **, 0);
-                }
-                temp_a0 = M2C_FIELD(var_v1, void **, 0);
-                if (temp_a0 != NULL) {
-                    M2C_FIELD(temp_a0, void ***, 4) = (void **) M2C_FIELD(var_v1, void ***, 4);
-                } else {
-                    D_8008D2E0 = M2C_FIELD(var_v1, void ***, 4);
-                }
-                temp_v0_3 = D_8008D2E4;
-                M2C_FIELD(var_v1, void **, 0) = NULL;
-                D_8008D2E4 = var_v1;
-                M2C_FIELD(var_v1, void ***, 4) = temp_v0_3;
-                var_v1 = temp_a1;
-            } else {
-                var_v1 = M2C_FIELD(var_v1, void ***, 4);
+    node = D_8008D2E0;
+    while (node != NULL) {
+        if (--node->unk8 == 0) {
+            prev = node->prev;
+            if (prev != NULL) {
+                prev->next = node->next;
             }
-        } while (var_v1 != NULL);
+            if (node->next != NULL) {
+                node->next->prev = node->prev;
+            } else {
+                D_8008D2E0 = node->prev;
+            }
+            first = D_8008D2E4;
+            node->next = NULL;
+            D_8008D2E4 = node;
+            node->prev = first;
+            node = prev;
+        } else {
+            node = node->prev;
+        }
     }
 }

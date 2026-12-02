@@ -1,67 +1,47 @@
 #include "common.h"
 
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct Man {
+    char pad0[0x18];
+    s32 unk18;
+    char pad1C[0x86];
+    s16 unkA2;
+    char padA4[2];
+    s16 unkA6;
+    char padA8[0xA];
+    s16 unkB2;
+    char padB4[0x58];
+    s32 unk10C;
+    char pad110[0x188];
+    s32 unk298;
+} Man;
+typedef struct Task {
+    char pad0[0x2C];
+    Man *unk2C;
+    Man *unk30;
+} Task;
 
-M2C_UNK func_800EB6D4(void *, M2C_UNK);             /* extern */
-M2C_UNK func_8012CA7C(void *, s32, M2C_UNK, M2C_UNK); /* extern */
-s32 func_8012E13C(s32, s32);                        /* extern */
-s32 func_8012E294(s32, s32);                        /* extern */
-M2C_UNK func_8012F848(void *, s32, M2C_UNK);        /* extern */
-s32 func_80130364(void *, M2C_UNK, M2C_UNK);        /* extern */
+void func_800EB6D4(Man *, s32);
+void func_8012CA7C(Man *, Man *, s32, s32);
+s32 func_8012E13C(s32, s32);
+s32 func_8012E294(s32, s32);
+void func_8012F848(Man *, s32, s32);
+s32 func_80130364(Task *, s32, s32);
 
-void func_800EAC40(void *arg0) {
-    M2C_UNK var_a1;
-    s32 temp_v1;
-    u16 temp_v0_4;
-    void *temp_a0;
-    void *temp_a0_2;
-    void *temp_v0;
-    void *temp_v0_2;
-    void *temp_v0_3;
-    void *temp_v1_2;
-    void *temp_v1_3;
-
-    func_8012CA7C(M2C_FIELD(arg0, void **, 0x2C), M2C_FIELD(arg0, s32 *, 0x30), 0, 0);
-    temp_v0 = M2C_FIELD(arg0, void **, 0x2C);
-    temp_v1 = M2C_FIELD(temp_v0, s32 *, 0x18);
-    switch (temp_v1) {                              /* irregular */
+void func_800EAC40(Task *task) {
+    func_8012CA7C(task->unk2C, task->unk30, 0, 0);
+    switch (task->unk2C->unk18) {
     case 0:
-        M2C_FIELD(temp_v0, u16 *, 0xB2) = 0U;
-        temp_v0_2 = M2C_FIELD(arg0, void **, 0x2C);
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x298) = (s32) (func_8012E294(M2C_FIELD(temp_v0_2, s32 *, 0x298), M2C_FIELD(temp_v0_2, s32 *, 0x10C)) / 20);
-        temp_v1_2 = M2C_FIELD(arg0, void **, 0x2C);
-        M2C_FIELD(temp_v1_2, s32 *, 0x18) = (s32) (M2C_FIELD(temp_v1_2, s32 *, 0x18) + 1);
-        /* fallthrough */
+        task->unk2C->unkB2 = 0;
+        task->unk2C->unk298 = func_8012E294(task->unk2C->unk298, task->unk2C->unk10C) / 20;
+        task->unk2C->unk18++;
     case 1:
-        temp_v0_3 = M2C_FIELD(arg0, void **, 0x2C);
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x10C) = func_8012E13C(M2C_FIELD(temp_v0_3, s32 *, 0x10C), M2C_FIELD(temp_v0_3, s32 *, 0x298));
-        temp_a0 = M2C_FIELD(arg0, void **, 0x2C);
-        if ((M2C_FIELD(temp_a0, s16 *, 0xA6) == 0x310D) && (M2C_FIELD(temp_a0, s16 *, 0xA2) <= 0)) {
-            func_8012F848(M2C_FIELD(arg0, void **, 0x2C), func_80130364(arg0, 1, 0), 2);
+        task->unk2C->unk10C = func_8012E13C(task->unk2C->unk10C, task->unk2C->unk298);
+        if (task->unk2C->unkA6 == 0x310D && task->unk2C->unkA2 <= 0) {
+            func_8012F848(task->unk2C, func_80130364(task, 1, 0), 2);
         }
-        temp_v1_3 = M2C_FIELD(arg0, void **, 0x2C);
-        temp_v0_4 = M2C_FIELD(temp_v1_3, u16 *, 0xB2) + 1;
-        M2C_FIELD(temp_v1_3, u16 *, 0xB2) = temp_v0_4;
-        if ((s16) temp_v0_4 >= 0x15) {
-            temp_a0_2 = M2C_FIELD(arg0, void **, 0x2C);
-            var_a1 = 1;
-            if (M2C_FIELD(temp_a0_2, s16 *, 0xA6) == 0x310C) {
-                var_a1 = 0x32;
-            }
-            func_800EB6D4(temp_a0_2, var_a1);
+        if (++task->unk2C->unkB2 > 20) {
+            func_800EB6D4(task->unk2C, task->unk2C->unkA6 == 0x310C ? 0x32 : 1);
         }
-        return;
+        break;
     }
 }

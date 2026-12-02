@@ -1,40 +1,37 @@
 #include "common.h"
 
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct Man {
+    char pad0[0x18];
+    s32 unk18;
+    char pad1C[0x64];
+    u16 unk80;
+    char pad82[6];
+    u16 unk88;
+    char pad8A[0x5F];
+    u8 unkE9;
+} Man;
 
-M2C_UNK func_800EB5E0(void *, M2C_UNK);             /* extern */
+void func_800EB5E0(void *, s32);
 
-void func_801384E4(void *arg0, void *arg1, s32 arg2) {
-    M2C_UNK var_a1;
-    M2C_UNK var_a1_2;
+void func_801384E4(Man *man, Man *other, s32 arg2) {
+    s32 state;
+    s32 state2;
 
-    var_a1 = 0x93;
-    if (M2C_FIELD(arg0, u8 *, 0xE9) & 0x10) {
-        var_a1 = 0x94;
+    state = 0x93;
+    if (man->unkE9 & 0x10) {
+        state = 0x94;
     }
-    func_800EB5E0(arg0, var_a1);
-    var_a1_2 = 0x94;
-    M2C_FIELD(arg0, u16 *, 0x80) = (u16) (M2C_FIELD(arg0, u16 *, 0x80) | 1);
-    if (M2C_FIELD(arg0, u8 *, 0xE9) & 0x10) {
-        var_a1_2 = 0x93;
+    func_800EB5E0(man, state);
+    state2 = 0x94;
+    man->unk80 |= 1;
+    if (man->unkE9 & 0x10) {
+        state2 = 0x93;
     }
-    func_800EB5E0(arg1, var_a1_2);
-    M2C_FIELD(arg1, u16 *, 0x80) = (u16) (M2C_FIELD(arg1, u16 *, 0x80) | 1);
-    M2C_FIELD(arg1, u16 *, 0x88) = (u16) (M2C_FIELD(arg1, u16 *, 0x88) | 2);
+    func_800EB5E0(other, state2);
+    other->unk80 |= 1;
+    other->unk88 |= 2;
     if (arg2 != 0) {
-        M2C_FIELD(arg0, s32 *, 0x18) = 2;
-        M2C_FIELD(arg1, s32 *, 0x18) = 2;
+        man->unk18 = 2;
+        other->unk18 = 2;
     }
 }
