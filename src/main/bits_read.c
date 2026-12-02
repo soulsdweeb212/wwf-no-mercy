@@ -1,5 +1,7 @@
 #include "common.h"
 
+/* Originally func_80006154 (its address name in decompdecomp's split assembly); the name bits_read comes from decompdecomp's symbol list. */
+
 extern s16 D_80063554;
 extern s16 D_80063556;
 

@@ -96,6 +96,10 @@ to routine 0.
 
 A function in main or overlay 4 is named `func_<address>`. In the other overlays the name ends in `_ovl<N>`
 (`func_80112920_ovl3`), so that no two functions share a name. Each overlay's data is still kept as one binary block.
+43 functions in main have English names instead: mostly libultra names such as `bcopy`, `osGetCount` and `_Printf`, and a
+few others such as `main` and `bits_read`. The names came in with decompdecomp's export and are kept as it gave them. Each
+of those files has a comment with the function's `func_<address>` name, which decompdecomp's split assembly used for all
+of them but `main`.
 
 `splat.yaml` holds this map. After changing it, run `python3 tools/make_map.py` (with decompdecomp's Python, as for
 `build.py`): it runs splat and rewrites the overlay lines of `symbol_addrs.txt`, `build.json` and `objdiff.json`.
@@ -139,6 +143,10 @@ share it.
   small when the dividend is the divisor shifted left; `func_80040190` (float to 64-bit integer, never called) uses
   whatever is left in a register for very large values; `func_80040280` (64-bit integer to float) cuts off instead of
   rounding; and one path of `__osDisableInt`, which looks unreachable, seems to read from the wrong address.
+- **Cleanup still going on.** Some C files still use `goto` (363 statements in 90 files) or names left over from the first
+  machine decompilation, `temp_*` and `var_*` (19 in 11 files). They are being rewritten without them; a file changes
+  only when its compiled code stays the same. In 10 of the 90 files the gotos were kept after trying, each with a comment
+  that says why.
 - `func_80026BE0` (libultra's `osDriveRomInit`) was compiled with IDO 5.3, not KMC GCC: the register moves and delay
   slots in the ROM are ones KMC GCC cannot make. `sqrtf` needs `-ffast-math`. `build.json`'s `compiler_ranges` gives
   those two functions their own compiler or flags; everything else uses KMC GCC 2.7.2.

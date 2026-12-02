@@ -5,16 +5,16 @@ s32 func_800DD81C_ovl1(u8 *, s32);
 extern u8 D_800F3684;
 
 u8 *func_800DD91C_ovl1(s32 arg0, s32 arg1) {
-    s32 temp_s1;
-    u8 *temp_v0;
+    s32 id;
+    u8 *data;
 
-    temp_s1 = (arg0 * 0x3C) + arg1;
-    temp_v0 = func_80008184(temp_s1 | 0x10000, 0xC);
-    if (temp_v0 == NULL) {
+    id = (arg0 * 0x3C) + arg1;
+    data = func_80008184(id | 0x10000, 0xC);
+    if (data == NULL) {
         return &D_800F3684;
     }
-    if (*temp_v0 == 0xFF) {
-        func_800DD81C_ovl1(temp_v0, temp_s1);
+    if (*data == 0xFF) {
+        func_800DD81C_ovl1(data, id);
     }
-    return temp_v0;
+    return data;
 }

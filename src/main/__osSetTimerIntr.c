@@ -1,5 +1,7 @@
 #include "common.h"
 
+/* Originally func_80037BE0 (its address name in decompdecomp's split assembly); the name __osSetTimerIntr comes from decompdecomp's symbol list. */
+
 s32 __osDisableInt();
 void __osRestoreInt(s32);
 u32 osGetCount();

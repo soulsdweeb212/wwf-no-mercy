@@ -1,11 +1,11 @@
 #include "common.h"
 
 f32 func_8000567C(f32 arg0) {
-    f32 var_fa0;
+    f32 val;
 
-    var_fa0 = arg0;
-    if ((f64) var_fa0 < 0.0) {
-        var_fa0 = -var_fa0;
+    val = arg0;
+    if ((f64) val < 0.0) {
+        val = -val;
     }
-    return var_fa0;
+    return val;
 }

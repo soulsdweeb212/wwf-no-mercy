@@ -36,24 +36,28 @@ void func_8000C398(S *arg0, u16 arg1) {
             a2 = arg0->f1;
             if (a2 > 0) {
                 func_8000C314(arg0, a1, a2, 0x18);
-                goto done;
+                if (arg0->f2 > 0) {
+                    func_8000C1A8(arg0->f14, p);
+                }
+                if (arg0->f1 > 0) {
+                    func_8000BEB0(arg0, p);
+                    func_8000F278(arg0);
+                }
+                return;
             }
-            goto block5;
+            goto set_f14; /* goto kept: a1 re-tested after the if/else, or the f14 call repeated here (cse makes it f(0, ..)) */
         }
-        goto block6;
     } else {
         a1 = arg0->f2;
-        if (a1 > 0) {
-block5:
-            arg0->f14 = func_80010980(arg0->f30, (u16)a1);
-        }
-block6:
-        if (arg0->f1 > 0) {
-            arg0->f1C = func_800109E8(arg0->f30, (u16)((arg0->f1 / 2) + 5));
-            arg0->f18 = func_800109E8(arg0->f30, 0x18);
-        }
     }
-done:
+    if (a1 > 0) {
+set_f14:
+        arg0->f14 = func_80010980(arg0->f30, (u16)a1);
+    }
+    if (arg0->f1 > 0) {
+        arg0->f1C = func_800109E8(arg0->f30, (u16)((arg0->f1 / 2) + 5));
+        arg0->f18 = func_800109E8(arg0->f30, 0x18);
+    }
     if (arg0->f2 > 0) {
         func_8000C1A8(arg0->f14, p);
     }

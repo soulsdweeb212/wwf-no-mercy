@@ -1,5 +1,7 @@
 #include "common.h"
 
+/* Originally func_8003F150 (its address name in decompdecomp's split assembly); the name _Ldtob comes from decompdecomp's symbol list. */
+
 typedef struct {
     union {
         s64 ll;

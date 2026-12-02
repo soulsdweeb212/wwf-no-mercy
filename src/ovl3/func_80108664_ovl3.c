@@ -13,18 +13,13 @@ Obj *func_80108664_ovl3(void) {
     s32 i = 0;
     Obj *obj = D_80155628;
 
-
-    Obj *found;
-
     do {
-        if (obj->unk120 == 0) {
-            found = obj;
-            goto end;
+        if (obj->unk120 != 0) {
+            i++;
+            obj++;
+        } else {
+            return obj;
         }
-        i++;
-        obj++;
     } while (i < 0x60);
-    found = NULL;
-end:
-    return found;
+    return NULL;
 }

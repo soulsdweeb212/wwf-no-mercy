@@ -1,5 +1,7 @@
 #include "common.h"
 
+/* Originally func_8002F3D4 (its address name in decompdecomp's split assembly); the name __osPiGetAccess comes from decompdecomp's symbol list. */
+
 extern s32 D_80053460;
 extern u8 D_8008E6E0[];
 extern u8 D_800A4020[];

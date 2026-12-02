@@ -1,5 +1,7 @@
 #include "common.h"
 
+/* Originally func_8003A270 (its address name in decompdecomp's split assembly); the name osPfsReadWriteFile comes from decompdecomp's symbol list. */
+
 typedef union {
     struct {
         u8 bank;

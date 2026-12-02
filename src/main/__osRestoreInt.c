@@ -2,6 +2,7 @@
  * __osRestoreInt
  * VRAM 0x8002E960 | ROM 0x2F560 | size 0x1C
  * asm: asm/nonmatchings/main/__osRestoreInt.s
+ * Originally func_8002E960 (its address name in decompdecomp's split assembly); the name __osRestoreInt comes from decompdecomp's symbol list.
  */
 /* __osRestoreInt: libultra __osRestoreInt(OSIntMask). Status ($12) |= a0, where a0 is what __osDisableInt returned (1 if IE was on
  * before, else 0): interrupts come back on only if they were on before, so the pair can be nested. It only ever SETS bits;

@@ -2,6 +2,7 @@
  * __udivdi3
  * VRAM 0x80040130 | ROM 0x40D30 | size 0x18
  * asm: asm/nonmatchings/main/__udivdi3.s
+ * Originally func_80040130 (its address name in decompdecomp's split assembly); the name __udivdi3 comes from decompdecomp's symbol list.
  */
 /* __udivdi3: unsigned 64-bit division n / d, libgcc's entry for a u64 '/' (the name comes from the symbol list, and the compiler's calls fit it). n in
  * a0:a1, d in a2:a3 (high:low), quotient in v0:v1. It only picks the worker by the divisor's high word: 0 -> func_8003FEF4 (64 by 32 bits), otherwise

@@ -117,12 +117,7 @@ void func_800F3D70(void) {
         return;
     }
     a = D_8015A6F0;
-    v = a->unk48;
-    if ((u32)(v - 0xF) < 2) {
-        goto x;
-    }
-    if (v == 0x13 || a->unk60 > D_8014EF20) {
-x:
+    if ((u32)(a->unk48 - 0xF) < 2 || a->unk48 == 0x13 || a->unk60 > D_8014EF20) {
         if (func_8012E040(D_80145498[D_8016B9CE]) && !func_800F0E78(D_80159618->unk9E, 0x1B, 0x10, 1)) {
             func_800FCEB4(0x31);
             return;

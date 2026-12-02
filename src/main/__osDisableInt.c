@@ -2,6 +2,7 @@
  * __osDisableInt
  * VRAM 0x8002E8F0 | ROM 0x2F4F0 | size 0x70
  * asm: asm/nonmatchings/main/__osDisableInt.s
+ * Originally func_8002E8F0 (its address name in decompdecomp's split assembly); the name __osDisableInt comes from decompdecomp's symbol list.
  */
 /* __osDisableInt: libultra __osDisableInt(). Switches interrupts off (Status IE = 0) and returns in v0 whether they were on (Status
  * bit 0, so 0 or 1), for __osRestoreInt. Status is CP0 register 12. This is the newer form of the routine: the one in Revenge only

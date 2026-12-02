@@ -5,8 +5,8 @@ s32 func_8010ADC4_ovl3();
 s32 func_8010ADF4_ovl3(s32);
 
 void func_8010AC98_ovl3(s32 arg0) {
-    s32 temp_s0;
+    s32 id;
 
-    temp_s0 = func_8010ADC4_ovl3();
-    func_8000A830(temp_s0, func_8010ADF4_ovl3(arg0) & 3);
+    id = func_8010ADC4_ovl3();
+    func_8000A830(id, func_8010ADF4_ovl3(arg0) & 3);
 }

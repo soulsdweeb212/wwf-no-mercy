@@ -9,50 +9,50 @@ extern s32 D_80106148;
 extern s32 D_80106618;
 
 void func_8013C98C_ovl3(s32 arg0, s32 arg1) {
-    s32 var_s0;
-    s32 var_s0_2;
-    s32 var_s0_3;
-    s32 var_s1;
-    s32 var_s1_2;
-    s32 var_s2;
-    s32 var_v0;
-    s32 var_v0_2;
+    s32 i;
+    s32 src2;
+    s32 dst3;
+    s32 off;
+    s32 src3;
+    s32 src;
+    s32 dst;
+    s32 dst2;
 
-    var_s0 = 0;
-    var_s1 = 0;
+    i = 0;
+    off = 0;
     do {
         if (arg0 < 0) {
-            var_s2 = D_80106618 + var_s1;
+            src = D_80106618 + off;
         } else {
-            var_s2 = func_8000B530(arg0, var_s0);
+            src = func_8000B530(arg0, i);
         }
         if (arg1 < 0) {
-            var_v0 = D_80106618 + var_s1;
+            dst = D_80106618 + off;
         } else {
-            var_v0 = func_8000B530(arg1, var_s0);
+            dst = func_8000B530(arg1, i);
         }
-        bcopy(var_s2, var_v0, 0x4E);
-        var_s0 += 1;
-        var_s1 += 0x4E;
-    } while (var_s0 < 4);
+        bcopy(src, dst, 0x4E);
+        i += 1;
+        off += 0x4E;
+    } while (i < 4);
     if (arg0 >= 0) {
-        var_s0_2 = func_8000B5E8(arg0);
+        src2 = func_8000B5E8(arg0);
     } else {
-        var_s0_2 = D_80106148;
+        src2 = D_80106148;
     }
     if (arg1 >= 0) {
-        var_v0_2 = func_8000B5E8(arg1);
+        dst2 = func_8000B5E8(arg1);
     } else {
-        var_v0_2 = D_80106148;
+        dst2 = D_80106148;
     }
-    bcopy(var_s0_2, var_v0_2, 0xD8);
-    var_s1_2 = D_800F612C;
+    bcopy(src2, dst2, 0xD8);
+    src3 = D_800F612C;
     if (arg0 >= 0) {
-        var_s1_2 += func_8000AE78(arg0) * 0xA;
+        src3 += func_8000AE78(arg0) * 0xA;
     }
-    var_s0_3 = D_800F612C;
+    dst3 = D_800F612C;
     if (arg1 >= 0) {
-        var_s0_3 += func_8000AE78(arg1) * 0xA;
+        dst3 += func_8000AE78(arg1) * 0xA;
     }
-    bcopy(var_s1_2, var_s0_3, 0xA);
+    bcopy(src3, dst3, 0xA);
 }

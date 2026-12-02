@@ -1,5 +1,7 @@
 #include "common.h"
 
+/* Originally func_8003DD90 (its address name in decompdecomp's split assembly); the name _Putfld comes from decompdecomp's symbol list. */
+
 typedef struct Pft {
     s64 v;
     char *s;

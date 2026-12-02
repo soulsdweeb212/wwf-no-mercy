@@ -81,8 +81,7 @@ void func_8010AEE4_ovl2(void) {
             }
         }
         D_80133B84 = 0;
-        goto tail;
-        break;
+        goto tail; /* kept: with the tail repeated here, sched moves f = 1 to the top of this block and jump2 no longer cross-jumps it into case 0 */
     case 0:
         D_80133B84 = 9;
         if (D_800AA084 >= 0) {

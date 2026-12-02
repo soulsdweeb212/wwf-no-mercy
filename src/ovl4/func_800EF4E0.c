@@ -12,15 +12,14 @@ extern f64 D_8014E9F8;
 
 void func_800EF4E0(void *arg0) {
     void *a0 = F(arg0, void *, 0x2C);
-    s32 a1, a2;
 
     switch (F(a0, s32, 0x18)) {
     default:
         return;
     case 0:
-        a1 = 0x320B;
-        a2 = 9;
-        goto tail;
+        func_8012F848(a0, 0x320B, 9);
+        F(F(arg0, void *, 0x2C), s32, 0x18) += 1;
+        return;
     case 1:
         if (F(a0, s16, 0xA2) != 1) return;
         func_800173C0(1);
@@ -32,7 +31,8 @@ void func_800EF4E0(void *arg0) {
         F(F(arg0, void *, 0x2C), s32, 0x290) = 0;
         a0 = F(arg0, void *, 0x2C);
         func_8012F848(a0, 0x320F, 9);
-        goto inc;
+        F(F(arg0, void *, 0x2C), s32, 0x18) += 1;
+        return;
     case 2:
         if (F(a0, s16, 0xA2) == 1) {
             func_8012F980(a0, 0x320F, 8);
@@ -41,11 +41,7 @@ void func_800EF4E0(void *arg0) {
         func_80131BD0(a0, (u8 *)a0 + 0x288);
         a0 = F(arg0, void *, 0x2C);
         if (!((f64)F(a0, f32, 0x100) < D_8014E9F8)) return;
-        a1 = 0x3206;
-        a2 = 0xE;
-    tail:
-        func_8012F848(a0, a1, a2);
-    inc:
+        func_8012F848(a0, 0x3206, 0xE);
         F(F(arg0, void *, 0x2C), s32, 0x18) += 1;
         return;
     case 3:

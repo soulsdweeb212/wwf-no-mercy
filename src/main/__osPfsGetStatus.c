@@ -1,5 +1,7 @@
 #include "common.h"
 
+/* Originally func_8003B230 (its address name in decompdecomp's split assembly); the name __osPfsGetStatus comes from decompdecomp's symbol list. */
+
 /* identical to func_80024640 in WCW / nWo  REVENGE (matched), with its names changed by decompdecomp */
 extern u8 D_80054AD4;
 extern u8 D_800A9C30[];

@@ -14,7 +14,7 @@ extern u8 D_800A8758;
  * issues the read command and waits on the queue, then retrieves the response.
  * Returns the read result. */
 s32 func_80034590(s32 arg0) {
-    s32 temp_v0;
+    s32 ret;
 
     func_80037394();
     if (D_800A8758 != 1) {
@@ -22,8 +22,8 @@ s32 func_80034590(s32 arg0) {
         func_80037290(1, D_8009ECD0);
         func_80036CD0(arg0, 0, 1);
     }
-    temp_v0 = func_80037290(0, D_8009ECD0);
+    ret = func_80037290(0, D_8009ECD0);
     D_800A8758 = 1;
     func_80037400();
-    return temp_v0;
+    return ret;
 }

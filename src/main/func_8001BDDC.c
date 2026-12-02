@@ -105,9 +105,10 @@ void func_8001BDDC(void) {
                     a1 = (u32)(sp14 * 255.0f);
                     s4 = a1;
                 }
-            } else goto zero;
+            } else {
+                sp14 = z;
+            }
         } else if (t < 600.0f) {
-zero:
             sp14 = z;
         }
         s3 = 0;

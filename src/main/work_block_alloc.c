@@ -1,5 +1,7 @@
 #include "common.h"
 
+/* Originally func_8000176C (its address name in decompdecomp's split assembly); the name work_block_alloc comes from decompdecomp's symbol list. */
+
 struct E
 {
   s32 a;

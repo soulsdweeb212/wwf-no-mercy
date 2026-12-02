@@ -1,5 +1,7 @@
 #include "common.h"
 
+/* Originally func_8003EC40 (its address name in decompdecomp's split assembly); the name corrupted_init comes from decompdecomp's symbol list. */
+
 typedef union {
     struct { u8 bank; u8 page; } inode_t;
     u16 ipage;

@@ -49,7 +49,10 @@ void func_800EB0DC(Task *arg0) {
         func_8012F848(arg0->obj, func_80130364(arg0, 5, 0), 0);
         func_80131BD0(arg0->obj, arg0->obj->unk288);
         func_8012C928(arg0->obj, 1.0f, 0, 0xFFFFE);
-        goto dec;
+        if (--arg0->obj->timer < 0) {
+            arg0->obj->state++;
+        }
+        break;
     case 2:
         func_8012F848(arg0->obj, func_80130364(arg0, 6, 0), 1);
         func_8012C928(arg0->obj, 2.0f, 0, 0xFFFFE);
@@ -58,7 +61,10 @@ void func_800EB0DC(Task *arg0) {
     case 3:
         func_8012F848(arg0->obj, 0x2F0A, 0);
         func_80131BD0(arg0->obj, arg0->obj->unk288);
-        goto dec;
+        if (--arg0->obj->timer < 0) {
+            arg0->obj->state++;
+        }
+        break;
     case 4:
         func_8012F848(arg0->obj, 0x2F10, 2);
         func_8012C928(arg0->obj, 2.0f, 0, 0xFFFFE);
@@ -67,7 +73,6 @@ void func_800EB0DC(Task *arg0) {
     case 5:
         func_8012F848(arg0->obj, 0x2F0B, 0);
         func_80131BD0(arg0->obj, arg0->obj->unk288);
-    dec:
         if (--arg0->obj->timer < 0) {
             arg0->obj->state++;
         }

@@ -7,7 +7,7 @@ extern s32 D_800F297C;
 extern s32 D_800F2980;
 
 s32 func_800DA710_ovl1(s32 arg0) {
-    s32 var_v0;
+    s32 ret;
 
     if (arg0 != 0) {
         if (D_800F297C < 0) {
@@ -19,11 +19,11 @@ s32 func_800DA710_ovl1(s32 arg0) {
         func_800DA6D8_ovl1(D_800F297C, D_800F2980);
         return 1;
     }
-    var_v0 = 0;
+    ret = 0;
     if (D_800F297C >= 0) {
         func_80017444(D_800F297C);
-        var_v0 = -1;
+        ret = -1;
         D_800F297C = -1;
     }
-    return var_v0;
+    return ret;
 }

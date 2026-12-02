@@ -1,22 +1,22 @@
 #include "common.h"
 
 u8 *func_8003D7E4(u8 *arg0, u8 *arg1, s32 arg2) {
-    s32 var_a2;
-    u8 *var_a1;
-    u8 *var_v1;
-    u8 temp_v0;
+    s32 n;
+    u8 *src;
+    u8 *dst;
+    u8 c;
 
-    var_a1 = arg1;
-    var_a2 = arg2;
-    var_v1 = arg0;
-    if (var_a2 != 0) {
+    src = arg1;
+    n = arg2;
+    dst = arg0;
+    if (n != 0) {
         do {
-            temp_v0 = *var_a1;
-            var_a1 += 1;
-            var_a2 -= 1;
-            *var_v1 = temp_v0;
-            var_v1 += 1;
-        } while (var_a2 != 0);
+            c = *src;
+            src += 1;
+            n -= 1;
+            *dst = c;
+            dst += 1;
+        } while (n != 0);
     }
     return arg0;
 }

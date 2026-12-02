@@ -76,39 +76,21 @@ s32 func_80109F88_ovl2(s32 arg0, s32 arg1) {
     b = (arg0 - 2) / 6;
     D_80133B94 = b;
     while (arg0 < 0x1A) {
-        if (a == 5) {
-            goto next;
-        }
-        if (a == 0 && func_8000BBD0(D_800A4038[D_80133B94], D_800A8958[D_80133B94]) != 0x16) {
-            goto next;
-        }
-        if (a == 2 && func_8010C998_ovl2(func_8000BBD0(D_800A4038[D_80133B94], D_800A8958[D_80133B94])) == 0) {
-            goto next;
-        }
-        if (arg0 == 6 || arg0 == 0xC || arg0 == 0x12 || arg0 == 0x18) {
-            goto next;
-        }
-        if ((D_800A957C & 0x10) && arg0 >= 0xE) {
-            goto next;
-        }
-        if ((D_800A957C & 0x81) == 0x81 && arg0 >= 0x14) {
-            goto next;
-        }
-        if ((D_800A957C & 0x81) == 1 && arg0 >= 0xE) {
-            goto next;
-        }
-        if (D_800A957C & 0x80) {
+        if (a == 5
+            || (a == 0 && func_8000BBD0(D_800A4038[D_80133B94], D_800A8958[D_80133B94]) != 0x16)
+            || (a == 2 && func_8010C998_ovl2(func_8000BBD0(D_800A4038[D_80133B94], D_800A8958[D_80133B94])) == 0)
+            || (arg0 == 6 || arg0 == 0xC || arg0 == 0x12 || arg0 == 0x18)
+            || ((D_800A957C & 0x10) && arg0 >= 0xE)
+            || ((D_800A957C & 0x81) == 0x81 && arg0 >= 0x14)
+            || ((D_800A957C & 0x81) == 1 && arg0 >= 0xE)
+            || (!(D_800A957C & 0x80) && ((D_800A957C & 0xC) && arg0 >= 0x14))) {
+            arg0++;
+            a = (arg0 - 2) % 6;
+            b = (arg0 - 2) / 6;
+            D_80133B94 = b;
+        } else {
             break;
         }
-        if ((D_800A957C & 0xC) && arg0 >= 0x14) {
-            goto next;
-        }
-        break;
-    next:
-        arg0++;
-        a = (arg0 - 2) % 6;
-        b = (arg0 - 2) / 6;
-        D_80133B94 = b;
     }
     D_80106438 = -1;
     D_8010643C = -1;

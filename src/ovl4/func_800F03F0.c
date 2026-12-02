@@ -98,7 +98,8 @@ void func_800F03F0(s8 n) {
     switch (D_8016B8E8->st) {
     case 3:
         if (D_8016B8E8->f86 & 0x28) {
-            goto zero;
+            D_8015A6F0->s5C = 0;
+            break;
         }
     case 4:
         if (++D_8015A6F0->s5C > 0x96) {
@@ -106,7 +107,6 @@ void func_800F03F0(s8 n) {
         }
         break;
     default:
-    zero:
         D_8015A6F0->s5C = 0;
         break;
     }

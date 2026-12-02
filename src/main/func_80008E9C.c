@@ -49,29 +49,33 @@ void func_80008E9C(T *arg0, s32 arg1) {
             break;
         case 0x23:
             if (s[1] == c) {
-                goto call;
+                w += func_80008594(s, arg1);
+            } else {
+                w += func_80008630(s[1]);
             }
-            w += func_80008630(s[1]);
-            goto adv;
+            s += 2;
+            break;
         case 0x25:
             if (s[1] == c) {
-                goto call;
+                w += func_80008594(s, arg1);
+                s += 2;
+            } else {
+                w += func_800088D4(s + 1, arg1);
+                s += 4;
             }
-            w += func_800088D4(s + 1, arg1);
-            s += 4;
             break;
         case 0x24:
             if (s[1] == c) {
-                goto call;
+                w += func_80008594(s, arg1);
+            } else {
+                w += 0x14;
             }
-            w += 0x14;
-            goto adv;
+            s += 2;
+            break;
         case 0x40:
             if (s[1] == c) {
-            call:
                 w += func_80008594(s, arg1);
             }
-        adv:
             s += 2;
             break;
         default:

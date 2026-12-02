@@ -19,21 +19,17 @@ s32 func_8012F848(E *, s32, s32);
 s32 func_80132C30(E *, s32, s32);
 
 void func_800EFB70(S *s) {
-    s32 a1, a2;
     E *e = s->e;
     switch (e->f18) {
     case 0:
-        a1 = 0x323B;
-        a2 = 0xE;
-        goto common;
+        func_8012F848(e, 0x323B, 0xE);
+        s->e->f18++;
+        break;
     case 1:
         func_8012F660(s, 0);
         break;
     case 2:
-        a1 = 0x323C;
-        a2 = 9;
-    common:
-        func_8012F848(e, a1, a2);
+        func_8012F848(e, 0x323C, 9);
         s->e->f18++;
         break;
     case 3:

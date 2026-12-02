@@ -2,6 +2,7 @@
  * __osSetCompare
  * VRAM 0x8003E290 | ROM 0x3EE90 | size 0xC
  * asm: asm/nonmatchings/main/__osSetCompare.s
+ * Originally func_8003E290 (its address name in decompdecomp's split assembly); the name __osSetCompare comes from decompdecomp's symbol list.
  */
 /* __osSetCompare: libultra __osSetCompare(u32). Writes CP0 Compare ($11). The write takes back a pending timer interrupt (Cause
  * IP7) and arms the next one for the moment Count ($9) reaches the new value. Changes no CPU register, returns nothing.

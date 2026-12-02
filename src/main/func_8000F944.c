@@ -16,10 +16,12 @@ void func_8000F944(S8C *arg0, s16 arg1, s16 arg2) {
             if (t1.size > 0x808) {
                 func_8000093C(arg0->p0);
                 arg0->p0 = 0;
-                goto a1;
+                if (t1.size < 0x808) {
+                    t1.size = 0x808;
+                }
+                arg0->p0 = func_800007D4(t1.size);
             }
         } else {
-a1:
             if (t1.size < 0x808) {
                 t1.size = 0x808;
             }
@@ -33,10 +35,12 @@ a1:
             if (t2.size > 0x20) {
                 func_8000093C(arg0->p4);
                 arg0->p4 = 0;
-                goto a2;
+                if (t2.size < 0x20) {
+                    t2.size = 0x20;
+                }
+                arg0->p4 = func_800007D4(t2.size);
             }
         } else {
-a2:
             if (t2.size < 0x20) {
                 t2.size = 0x20;
             }

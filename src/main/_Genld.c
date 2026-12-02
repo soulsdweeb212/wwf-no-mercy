@@ -1,5 +1,7 @@
 #include "common.h"
 
+/* Originally func_8003F634 (its address name in decompdecomp's split assembly); the name _Genld comes from decompdecomp's symbol list. */
+
 typedef struct Pft {
     union { long long ll; double ld; } v;
     char *s;

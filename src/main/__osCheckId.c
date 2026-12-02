@@ -1,5 +1,7 @@
 #include "common.h"
 
+/* Originally func_8003BB44 (its address name in decompdecomp's split assembly); the name __osCheckId comes from decompdecomp's symbol list. */
+
 s32 __osPfsSelectBank(void *, s32);
 s32 __osContRamRead(s32, s32, s32, void *);
 s32 func_80036600(void *, void *, s32);

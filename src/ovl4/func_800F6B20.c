@@ -41,7 +41,6 @@ extern f32 D_8016B9C8;
 
 s32 func_800F6B20(s32 arg0) {
     Unk8015A6F0 *p;
-    s32 id;
     f64 lim;
 
     if ((D_8016B8E8->unkE9 & 0x10) && (D_80162A80 & 1) && D_8016B594 < 4) {
@@ -64,8 +63,8 @@ s32 func_800F6B20(s32 arg0) {
             if (p->unk48 == 0xF && (p->unk88->unk2588 & 0x2000000)) {
                 return 0;
             }
-            id = 0x3F;
-            goto play;
+            func_800FCEB4(0x3F);
+            return 1;
         case 1:
             p = D_8015A6F0;
             if (p->unk50 < 0x1F && p->unk48 != arg0) {
@@ -77,15 +76,13 @@ s32 func_800F6B20(s32 arg0) {
             if (p->unk48 == 0xF && (p->unk88->unk2564 & 0x2000000)) {
                 return 0;
             }
-            id = 0x3E;
-            goto play;
+            func_800FCEB4(0x3E);
+            return 1;
         case 2:
             if (!(D_8016B8E8->unk2E4->unk38 & 0x800)) {
                 break;
             }
-            id = 0x40;
-        play:
-            func_800FCEB4(id);
+            func_800FCEB4(0x40);
             return 1;
         default:
             return 0;

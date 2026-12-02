@@ -35,9 +35,15 @@ void func_800E6638(O *o) {
         p->state++;
     case 4:
         p->fEC |= 0x10;
-        if ((D_8016B599 & 0x40) && (p->f94 & 4)) goto inc;
+        if ((D_8016B599 & 0x40) && (p->f94 & 4)) {
+            p->state++;
+            break;
+        }
         if (!func_80132E24(p, o->f22)) break;
-        if (o->f14 == 0) goto inc;
+        if (o->f14 == 0) {
+            p->state++;
+            break;
+        }
         p->fB4 = 0;
         break;
     case 5:
@@ -47,7 +53,6 @@ void func_800E6638(O *o) {
     case 6:
         func_80112074(o->q, p);
         func_8012F848(p, 0x2F76, 2);
-    inc:
         p->state++;
         break;
     case 7:

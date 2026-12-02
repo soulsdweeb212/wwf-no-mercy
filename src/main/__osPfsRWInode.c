@@ -1,5 +1,7 @@
 #include "common.h"
 
+/* Originally func_8003BBFC (its address name in decompdecomp's split assembly); the name __osPfsRWInode comes from decompdecomp's symbol list. */
+
 typedef union OSInodeUnit {
     struct {
         u8 bank;

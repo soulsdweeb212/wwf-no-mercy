@@ -2,6 +2,7 @@
  * __umoddi3
  * VRAM 0x80040150 | ROM 0x40D50 | size 0x40
  * asm: asm/nonmatchings/main/__umoddi3.s
+ * Originally func_80040150 (its address name in decompdecomp's split assembly); the name __umoddi3 comes from decompdecomp's symbol list.
  */
 /* __umoddi3: unsigned 64-bit remainder n % d, libgcc's entry for a u64 '%' (the name comes from the symbol list, and the compiler's call fits it). n in
  * a0:a1, d in a2:a3 (high:low), remainder in v0:v1. It calls the same two workers as __udivdi3 and takes their second result instead of the quotient:

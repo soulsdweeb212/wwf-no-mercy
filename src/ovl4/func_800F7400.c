@@ -17,30 +17,26 @@ void func_800F7400(void) {
     s32 a;
     if (D_8016B8E8[0xEE] & 2) {
         a = 0x32;
-        goto end;
-    }
-    if (!func_8012E040(D_8015A6F0->a)) {
+    } else if (!func_8012E040(D_8015A6F0->a)) {
         a = 0x30;
-        goto end;
-    }
-    f = D_8015A6F0->f;
-    if (D_8014F160 < f) {
-        if (func_8012E040(D_8015A6F0->a)) {
-            func_800F2968(1);
+    } else {
+        f = D_8015A6F0->f;
+        if (D_8014F160 < f) {
+            if (func_8012E040(D_8015A6F0->a)) {
+                func_800F2968(1);
+                return;
+            }
+            a = 0x30;
+        } else if (!(D_8014F168 < f)) {
+            if (func_8012E040(D_801456E8[D_80159980] * 10)) {
+                func_800FCFA4(&D_801456D0);
+            } else {
+                func_800FCFA4(&D_801456DC);
+            }
             return;
-        }
-        a = 0x30;
-        goto end;
-    }
-    if (!(D_8014F168 < f)) {
-        if (func_8012E040(D_801456E8[D_80159980] * 10)) {
-            func_800FCFA4(&D_801456D0);
         } else {
-            func_800FCFA4(&D_801456DC);
+            a = 0x30;
         }
-        return;
     }
-    a = 0x30;
-end:
     func_800FCEB4(a);
 }

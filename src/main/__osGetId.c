@@ -1,5 +1,7 @@
 #include "common.h"
 
+/* Originally func_8003B978 (its address name in decompdecomp's split assembly); the name __osGetId comes from decompdecomp's symbol list. */
+
 /* identical to readControllerPakId in WCW / nWo  REVENGE (matched), with its names changed by decompdecomp */
 /* Read and validate a Controller Pak's ID block: read block 1, check the
  * checksum pair (sum/inverse) at id[14]/id[15], repair the block if needed,

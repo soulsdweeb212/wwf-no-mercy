@@ -1,5 +1,7 @@
 #include "common.h"
 
+/* Originally func_80039C20 (its address name in decompdecomp's split assembly); the name osPfsAllocateFile comes from decompdecomp's symbol list. */
+
 typedef union OSInodeUnit {
     struct {
         u8 bank;

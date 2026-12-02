@@ -1,5 +1,7 @@
 #include "common.h"
 
+/* Originally func_8002EBB0 (its address name in decompdecomp's split assembly); the name __osEPiRawStartDma comes from decompdecomp's symbol list. */
+
 typedef struct {
     u32 next;
     u8 type;

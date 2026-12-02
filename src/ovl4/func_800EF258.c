@@ -82,20 +82,20 @@ void func_800EF258(Task *arg0) {
         } else if (arg0->input.h[1] & 0xC030) {
             arg0->obj->timer--;
         }
-        if ((arg0->input.w & 0x4000008) != 0x4000008) {
-            if (!(arg0->input.h[0] & 0x400)) {
-                goto zero;
-            }
-            if (++arg0->obj->unkE0 <= 20) {
-                goto cont;
-            }
+        if ((arg0->input.w & 0x4000008) == 0x4000008) {
+            func_8012F848(arg0->obj, base + 0x3247, 0xE);
+            arg0->obj->state++;
+            break;
         }
-        func_8012F848(arg0->obj, base + 0x3247, 0xE);
-        arg0->obj->state++;
-        break;
-    zero:
-        arg0->obj->unkE0 = 0;
-    cont:
+        if (arg0->input.h[0] & 0x400) {
+            if (++arg0->obj->unkE0 > 20) {
+                func_8012F848(arg0->obj, base + 0x3247, 0xE);
+                arg0->obj->state++;
+                break;
+            }
+        } else {
+            arg0->obj->unkE0 = 0;
+        }
         if (arg0->obj->unkA2 == 1) {
             func_8011D05C(arg0->obj, -5);
         }

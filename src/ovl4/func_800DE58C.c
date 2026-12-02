@@ -30,12 +30,12 @@ void func_800DE58C(short arg0) {
                     *D_801532F4[i].p |= 0x80;
                 }
             }
-            goto blk;
-        }
-        if (func_80131BA0() != 0) {
+            if (D_801532C0 & 0xC) {
+                *D_801555EC &= ~0x80;
+            }
+        } else if (func_80131BA0() != 0) {
             func_800DFE38();
             if (!(D_80097EC0 & 0x02000000)) {
-blk:
                 if (D_801532C0 & 0xC) {
                     *D_801555EC &= ~0x80;
                 }

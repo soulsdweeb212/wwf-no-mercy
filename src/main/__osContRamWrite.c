@@ -1,5 +1,7 @@
 #include "common.h"
 
+/* Originally func_8003C130 (its address name in decompdecomp's split assembly); the name __osContRamWrite comes from decompdecomp's symbol list. */
+
 extern s32 bcopy();
 extern s32 func_80036CD0();
 extern s32 func_80037290();

@@ -12,12 +12,9 @@ u8 *func_800084E0(u8 *a, s32 f) {
         return D_800458C0;
     }
     if (f & 0x2000) {
-        if (i < 0) goto neg;
-        return D_80065060 + i * 0x1E;
-    }
-    if (i < 0) {
-neg:
+        if (i >= 0) return D_80065060 + i * 0x1E;
         return D_80045880;
     }
-    return D_80064260 + i * 0x1E;
+    if (i >= 0) return D_80064260 + i * 0x1E;
+    return D_80045880;
 }

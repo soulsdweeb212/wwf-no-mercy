@@ -1,5 +1,7 @@
 #include "common.h"
 
+/* Originally func_8003F59C (its address name in decompdecomp's split assembly); the name _Ldunscale comes from decompdecomp's symbol list. */
+
 short _Ldunscale(short *pex, void *px) {
     unsigned short *ps = (unsigned short *)px;
     short xchar = (ps[0] & 0x7FF0) >> 4;

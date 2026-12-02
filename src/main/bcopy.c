@@ -2,6 +2,7 @@
  * bcopy
  * VRAM 0x80036710 | ROM 0x37310 | size 0x31C
  * asm: asm/nonmatchings/main/bcopy.s
+ * Originally func_80036710 (its address name in decompdecomp's split assembly); the name bcopy comes from decompdecomp's symbol list.
  */
 /* bcopy: libultra bcopy(const void *src, void *dst, s32 len) (inferred: src/libc/bcopy.s; the same words as Revenge's
  * bcopy): copies len bytes, overlap allowed (memmove, but the source comes first). Returns dst in v0 (kept in a3); the
@@ -55,72 +56,69 @@ void *bcopy(const void *src, void *dst, s32 len) {
     if (len == 0 || s == (const s8 *)d) {
         return dst;
     }
-    /* backwards only when dst lies in [src, src + len); both compares are signed, and the add runs only for dst >= src */
-    if (!((s32)d < (s32)s) && (s32)d < addTrap((s32)s, len)) {
-        goto backwards;
-    }
+    /* forwards unless dst lies in [src, src + len); both compares are signed, and the add runs only for dst >= src */
+    if ((s32)d < (s32)s || !((s32)d < addTrap((s32)s, len))) {
+        /* ---- forwards ---- */
+        if (len >= 16 && ((u32)s & 3) == ((u32)d & 3)) {
+            switch ((u32)s & 3) {
+            case 1: {                       /* 3 bytes to the boundary: one byte, then a halfword */
+                s8 b0 = s[0];
+                s16 h1 = *(const s16 *)(s + 1);
 
-    /* ---- forwards ---- */
-    if (len >= 16 && ((u32)s & 3) == ((u32)d & 3)) {
-        switch ((u32)s & 3) {
-        case 1: {                       /* 3 bytes to the boundary: one byte, then a halfword */
-            s8 b0 = s[0];
-            s16 h1 = *(const s16 *)(s + 1);
+                s += 3;
+                d[0] = b0;
+                *(s16 *)(d + 1) = h1;
+                d += 3;
+                len -= 3;
+                break;
+            }
+            case 2:
+                *(s16 *)d = *(const s16 *)s;
+                s += 2;
+                d += 2;
+                len -= 2;
+                break;
+            case 3:
+                *d++ = *s++;
+                len -= 1;
+                break;
+            }
+            while (len >= 32) {             /* eight words loaded, then eight stored */
+                u32 w0 = ((const u32 *)s)[0], w1 = ((const u32 *)s)[1], w2 = ((const u32 *)s)[2], w3 = ((const u32 *)s)[3];
+                u32 w4 = ((const u32 *)s)[4], w5 = ((const u32 *)s)[5], w6 = ((const u32 *)s)[6], w7 = ((const u32 *)s)[7];
 
-            s += 3;
-            d[0] = b0;
-            *(s16 *)(d + 1) = h1;
-            d += 3;
-            len -= 3;
-            break;
+                s += 32;
+                ((u32 *)d)[0] = w0; ((u32 *)d)[1] = w1; ((u32 *)d)[2] = w2; ((u32 *)d)[3] = w3;
+                ((u32 *)d)[4] = w4; ((u32 *)d)[5] = w5; ((u32 *)d)[6] = w6; ((u32 *)d)[7] = w7;
+                d += 32;
+                len -= 32;
+            }
+            while (len >= 16) {
+                u32 w0 = ((const u32 *)s)[0], w1 = ((const u32 *)s)[1], w2 = ((const u32 *)s)[2], w3 = ((const u32 *)s)[3];
+
+                s += 16;
+                ((u32 *)d)[0] = w0; ((u32 *)d)[1] = w1; ((u32 *)d)[2] = w2; ((u32 *)d)[3] = w3;
+                d += 16;
+                len -= 16;
+            }
+            while (len >= 4) {
+                *(u32 *)d = *(const u32 *)s;
+                s += 4;
+                d += 4;
+                len -= 4;
+            }
         }
-        case 2:
-            *(s16 *)d = *(const s16 *)s;
-            s += 2;
-            d += 2;
-            len -= 2;
-            break;
-        case 3:
+        /* byte by byte: short or differently aligned buffers, and the 0..3 bytes left */
+        if (len == 0) {
+            return dst;
+        }
+        end = s + len;
+        do {
             *d++ = *s++;
-            len -= 1;
-            break;
-        }
-        while (len >= 32) {             /* eight words loaded, then eight stored */
-            u32 w0 = ((const u32 *)s)[0], w1 = ((const u32 *)s)[1], w2 = ((const u32 *)s)[2], w3 = ((const u32 *)s)[3];
-            u32 w4 = ((const u32 *)s)[4], w5 = ((const u32 *)s)[5], w6 = ((const u32 *)s)[6], w7 = ((const u32 *)s)[7];
-
-            s += 32;
-            ((u32 *)d)[0] = w0; ((u32 *)d)[1] = w1; ((u32 *)d)[2] = w2; ((u32 *)d)[3] = w3;
-            ((u32 *)d)[4] = w4; ((u32 *)d)[5] = w5; ((u32 *)d)[6] = w6; ((u32 *)d)[7] = w7;
-            d += 32;
-            len -= 32;
-        }
-        while (len >= 16) {
-            u32 w0 = ((const u32 *)s)[0], w1 = ((const u32 *)s)[1], w2 = ((const u32 *)s)[2], w3 = ((const u32 *)s)[3];
-
-            s += 16;
-            ((u32 *)d)[0] = w0; ((u32 *)d)[1] = w1; ((u32 *)d)[2] = w2; ((u32 *)d)[3] = w3;
-            d += 16;
-            len -= 16;
-        }
-        while (len >= 4) {
-            *(u32 *)d = *(const u32 *)s;
-            s += 4;
-            d += 4;
-            len -= 4;
-        }
-    }
-    /* byte by byte: short or differently aligned buffers, and the 0..3 bytes left */
-    if (len == 0) {
+        } while (s != end);
         return dst;
     }
-    end = s + len;
-    do {
-        *d++ = *s++;
-    } while (s != end);
-    return dst;
 
-backwards:
     /* ---- dst lies inside the source: from the top down ---- */
     s = (const s8 *)addTrap((s32)s, len);
     d = (s8 *)addTrap((s32)d, len);

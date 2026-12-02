@@ -1,5 +1,7 @@
 #include "common.h"
 
+/* Originally func_8003FC00 (its address name in decompdecomp's split assembly); the name ldiv comes from decompdecomp's symbol list. */
+
 typedef struct { int quot; int rem; } divres;
 int func_8003FBE0(void);
 divres ldiv(int a, int b) {

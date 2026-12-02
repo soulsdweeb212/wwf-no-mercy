@@ -9,10 +9,10 @@ extern s32 D_80055B1C;
 extern s32 D_80055B24;
 
 s32 *func_80009594(s32 arg0) {
-    s32 temp_a0;
+    s32 mask;
 
-    temp_a0 = arg0 & 0x8C0;
-    switch (temp_a0) {
+    mask = arg0 & 0x8C0;
+    switch (mask) {
     case 0x40:
         return &D_80055B00;
     case 0x80:

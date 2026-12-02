@@ -1,5 +1,7 @@
 #include "common.h"
 
+/* Originally func_8003C478 (its address name in decompdecomp's split assembly); the name __osInitialize_common comes from decompdecomp's symbol list. */
+
 typedef struct {
     u32 inst1;
     u32 inst2;

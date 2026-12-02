@@ -1,5 +1,7 @@
 #include "common.h"
 
+/* Originally func_8003E7E0 (its address name in decompdecomp's split assembly); the name osPfsChecker comes from decompdecomp's symbol list. */
+
 typedef union {
     struct {
         u8 bank;

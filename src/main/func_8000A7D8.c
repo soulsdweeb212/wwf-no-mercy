@@ -8,14 +8,14 @@ extern struct H D_800A99B4[12];
 extern struct E D_800459A0;
 
 struct E *func_8000A7D8(u32 a, s32 b) {
-    if (a < 12) {
-        if (b >= 0) {
-            if (b < D_800A99B4[a].n) {
-                goto ok;
-            }
-        }
+    if (a >= 12) {
+        return &D_800459A0;
+    }
+    if (b < 0) {
+        return &D_800459A0;
+    }
+    if (b < D_800A99B4[a].n) {
+        return &D_800A9990[a].e[b];
     }
     return &D_800459A0;
-ok:
-    return &D_800A9990[a].e[b];
 }

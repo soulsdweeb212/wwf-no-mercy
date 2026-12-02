@@ -3,28 +3,26 @@
 s32 func_8011E304_ovl2(s32, s32, s32, s32);
 
 void func_8011E3AC_ovl2(s32 arg0, s32 arg1) {
-    s32 var_a0;
-    s32 var_a1;
-    s32 var_a2;
-    s32 var_a3;
+    s32 x;
+    s32 y;
+    s32 z;
+    s32 mode;
 
-    var_a3 = arg1;
+    mode = arg1;
     if (arg0 == 0) {
-        var_a0 = 0;
-        var_a1 = 0;
-        var_a2 = 0;
-        goto block_5;
-    }
-    var_a0 = 0x80;
-    if (var_a3 != 0) {
-        var_a1 = 0x80;
-        var_a2 = 0x80;
+        x = 0;
+        y = 0;
+        z = 0;
+    } else if (mode != 0) {
+        x = 0x80;
+        y = 0x80;
+        z = 0x80;
+        func_8011E304_ovl2(x, y, z, mode);
+        return;
     } else {
-        var_a0 = -0x80;
-        var_a1 = -0x80;
-        var_a2 = -0x80;
-block_5:
-        var_a3 = 0;
+        x = -0x80;
+        y = -0x80;
+        z = -0x80;
     }
-    func_8011E304_ovl2(var_a0, var_a1, var_a2, var_a3);
+    func_8011E304_ovl2(x, y, z, 0);
 }

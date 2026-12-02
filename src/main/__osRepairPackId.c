@@ -1,5 +1,7 @@
 #include "common.h"
 
+/* Originally func_8003B528 (its address name in decompdecomp's split assembly); the name __osRepairPackId comes from decompdecomp's symbol list. */
+
 typedef struct {
     u32 repaired;
     u32 random;

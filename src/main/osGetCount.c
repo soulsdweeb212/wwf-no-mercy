@@ -2,6 +2,7 @@
  * osGetCount
  * VRAM 0x8003E270 | ROM 0x3EE70 | size 0xC
  * asm: asm/nonmatchings/main/osGetCount.s
+ * Originally func_8003E270 (its address name in decompdecomp's split assembly); the name osGetCount comes from decompdecomp's symbol list.
  */
 /* osGetCount: libultra osGetCount(). Returns CP0 Count ($9), the free-running 32-bit counter that goes up by one every second
  * CPU cycle (46.875 MHz with the N64's 93.75 MHz CPU; it wraps about every 91.6 seconds). Takes nothing, changes only v0; there

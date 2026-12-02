@@ -13,13 +13,13 @@ extern s32 D_80106428;
 extern s32 D_801064C0;
 
 s32 func_800DAAE8_ovl1(void) {
-    s32 temp_v0;
+    s32 ret;
 
     D_80106428 = (s32) (D_801064C0 + 1) / 2;
     func_800DD668_ovl1(D_801064C0, 0x190, 8);
     func_800DA90C_ovl1();
-    temp_v0 = func_80106798_ovl2();
-    if (temp_v0 != 0) {
+    ret = func_80106798_ovl2();
+    if (ret != 0) {
         func_800DA26C_ovl1();
     } else {
         if (D_80097FD8 != 2) {
@@ -31,5 +31,5 @@ s32 func_800DAAE8_ovl1(void) {
         func_800DA568_ovl1();
     }
     D_800F2950 += 1;
-    return temp_v0;
+    return ret;
 }

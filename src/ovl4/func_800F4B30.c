@@ -13,8 +13,6 @@ s32 func_800F4B30(void) {
     if (func_800F5614() && func_800F5770()) return 1;
     if (D_80097EC0 & 0x8000) {
         if (func_800F5E5C()) return 1;
-        goto no;
     }
-no:
     return 0;
 }

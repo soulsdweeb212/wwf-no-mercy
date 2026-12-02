@@ -2,6 +2,7 @@
  * osInvalDCache
  * VRAM 0x80034310 | ROM 0x34F10 | size 0xB0
  * asm: asm/nonmatchings/main/osInvalDCache.s
+ * Originally func_80034310 (its address name in decompdecomp's split assembly); the name osInvalDCache comes from decompdecomp's symbol list.
  */
 /* osInvalDCache: libultra osInvalDCache(void *vaddr, s32 nbytes). Makes the primary data cache forget a range that a DMA is about to fill, so that the CPU then reads
  * RDRAM and not stale lines.

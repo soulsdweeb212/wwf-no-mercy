@@ -24,7 +24,8 @@ void func_800EAEDC(Z2 *arg0) {
         if (!(D_80159A14[arg0->p->f10].f0 & 2)) {
             D_80159A44[arg0->p->f10].f0 += arg0->p->f2EC;
         }
-        goto inc;
+        arg0->p->f18++;
+        break;
     case 1:
         v = func_8012BF50(arg0->p, 0, -1);
         if (v != -1 && (v >= 4 || !(D_80159A10[v].f0 & 8))) {
@@ -39,7 +40,6 @@ void func_800EAEDC(Z2 *arg0) {
                 ((Y *)arg0->p)->fF0 &= 0xFD;
             } else {
                 func_8012F848(arg0->p, func_80130364(arg0, 6, 0), 1);
-            inc:
                 arg0->p->f18++;
             }
         }

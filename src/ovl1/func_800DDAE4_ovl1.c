@@ -6,22 +6,22 @@ extern u8 D_800F3684;
 extern u8 D_800F399C;
 
 u8 *func_800DDAE4_ovl1(s32 arg0, s32 arg1) {
-    s32 var_a1;
-    u8 *temp_v0;
+    s32 type;
+    u8 *data;
 
     if (arg0 == 0) {
         return &D_800F399C;
     }
-    var_a1 = 1;
+    type = 1;
     if (arg1 != 0) {
-        var_a1 = 2;
+        type = 2;
     }
-    temp_v0 = func_80008184(arg0, var_a1);
-    if (temp_v0 == NULL) {
+    data = func_80008184(arg0, type);
+    if (data == NULL) {
         return &D_800F3684;
     }
-    if (*temp_v0 == 0xFF) {
-        func_800DD994_ovl1(temp_v0, arg0 & 0xFFFF, arg1);
+    if (*data == 0xFF) {
+        func_800DD994_ovl1(data, arg0 & 0xFFFF, arg1);
     }
-    return temp_v0;
+    return data;
 }

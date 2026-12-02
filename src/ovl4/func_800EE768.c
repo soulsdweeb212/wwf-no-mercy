@@ -70,7 +70,7 @@ u16 func_800EE768(Task *arg0, s32 input) {
             func_800EFFB8(arg0, 1);
             o2 = arg0->obj;
             if (o2->unkA2 > 0) {
-                goto end;
+                return func_8012C928(o2, 1.0f, 0, 2);
             }
             if (o2->unkA6 != base + dir) {
                 o2->unkE0 = 0;
@@ -119,6 +119,5 @@ u16 func_800EE768(Task *arg0, s32 input) {
         }
     }
     o2 = arg0->obj;
-end:
     return func_8012C928(o2, 1.0f, 0, 2);
 }

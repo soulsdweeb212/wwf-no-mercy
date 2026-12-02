@@ -2,6 +2,7 @@
  * __osSetFpcCsr
  * VRAM 0x8003E2A0 | ROM 0x3EEA0 | size 0x10
  * asm: asm/nonmatchings/main/__osSetFpcCsr.s
+ * Originally func_8003E2A0 (its address name in decompdecomp's split assembly); the name __osSetFpcCsr comes from decompdecomp's symbol list.
  */
 /* __osSetFpcCsr: libultra __osSetFpcCsr(u32). Swaps the floating-point control / status register (coprocessor 1 control register
  * $31): returns the old value in v0, writes a0. Only v0 and the register itself change. The ctc1 is followed by jr ra and its

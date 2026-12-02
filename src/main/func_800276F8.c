@@ -11,10 +11,7 @@ s32 func_800276F8(s32 arg0) {
     e = D_8008D28C;
     for (i = 0; i < D_8008D284; i++) {
         if (e->f4 != 0) {
-            if (e->f78 != 0) {
-                if (arg0 & 1) goto inc;
-            } else if (arg0 & 2) {
-inc:
+            if (e->f78 != 0 ? (arg0 & 1) : (arg0 & 2)) {
                 n++;
             }
         }

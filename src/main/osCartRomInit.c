@@ -1,5 +1,7 @@
 #include "common.h"
 
+/* Originally func_8002EE40 (its address name in decompdecomp's split assembly); the name osCartRomInit comes from decompdecomp's symbol list. */
+
 typedef struct PiHandle {
     struct PiHandle *next;
     u8 type;

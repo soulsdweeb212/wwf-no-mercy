@@ -21,21 +21,22 @@ void func_800EF66C(A *a) {
         a->p2C->fF7 |= 4;
         if (a->p2C->fA2 == 1) func_8011D05C(a->p2C, -2);
         p = a->p2C;
-        if (p->fEE & 1) goto L;
-        if (func_80132E24(a->p2C, a->f22)) {
-            if (a->f14) {
-                a->p2C->fB4 = 0;
-            } else {
-                func_8012F848(a->p2C, 0x323F, 14);
-                a->p2C->f18++;
-            }
-        }
-        if (D_8016B599 & 0x40) {
-            p = a->p2C;
-L:
+        if (p->fEE & 1) {
             func_800EB6D4(p, 0xC7);
         } else {
-            func_800EFFB8(a, 0);
+            if (func_80132E24(a->p2C, a->f22)) {
+                if (a->f14) {
+                    a->p2C->fB4 = 0;
+                } else {
+                    func_8012F848(a->p2C, 0x323F, 14);
+                    a->p2C->f18++;
+                }
+            }
+            if (D_8016B599 & 0x40) {
+                func_800EB6D4(a->p2C, 0xC7);
+            } else {
+                func_800EFFB8(a, 0);
+            }
         }
         break;
     case 2:

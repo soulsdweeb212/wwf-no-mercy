@@ -15,13 +15,16 @@ s32 func_800F4B30(void);
 void func_800F559C(void) {
     switch (F(D_8016B8E8, s32, 0x14)) {
     case 0x4F:
-        if (F(D_8016B8E8, s32, 0x18) == 2) goto set;
+        if (F(D_8016B8E8, s32, 0x18) == 2) {
+            F(D_8015A6F0, s16, 0xE) = 1;
+        }
         break;
     case 10:
-        if (F(D_8016B8E8, u8, 0xF4) & 2) goto set;
+        if (F(D_8016B8E8, u8, 0xF4) & 2) {
+            F(D_8015A6F0, s16, 0xE) = 1;
+        }
         break;
     case 1:
-set:
         F(D_8015A6F0, s16, 0xE) = 1;
         break;
     }

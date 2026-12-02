@@ -168,6 +168,33 @@ static inline void setSp(void *sp) { __asm__ __volatile__("move $29, %0" : : "r"
 #define NOREORDER ".set noreorder\n\t.set noat\n\t"
 #define REORDER ".set at\n\t.set reorder"
 
+/* 6. Back to the run queue: behind its equals if somebody more important waits there, otherwise at the very head; then the first thread
+   of the queue runs. func_8003CF44 never returns. */
+static inline void runAtHead(OSThread *t) {
+    t->next = D_800537C8;
+    D_800537C8 = t;
+    func_8003CF44();
+}
+
+static inline void redispatch(OSThread *t) {
+    if (t->priority < D_800537C8->priority) {
+        func_8003CEE4(&D_800537C8, t);
+        func_8003CF44();
+    } else {
+        runAtHead(t);
+    }
+}
+
+/* 7. Any other exception stops the thread. */
+static inline void fault(OSThread *t) {
+    D_800537D4 = t;
+    t->state = 1;
+    t->flags = 2;
+    t->context.badvaddr = getBadVAddr();
+    func_8003CCEC(EVENT_FAULT);
+    func_8003CF44();
+}
+
 /* Entered through the copies of the preamble at the exception vectors, with every register but k0 / k1 belonging to the interrupted code. */
 void func_8003C760(void) {
     register OSThread *k0 asm("$26");
@@ -236,18 +263,22 @@ void func_8003C760(void) {
     case 9 << 2:                             /* break */
         t->flags = 1;
         func_8003CCEC(EVENT_CPU_BREAK);
-        goto redispatch;
+        redispatch(t);
+        return;
     case 11 << 2:                            /* coprocessor unusable: this block is the second piece of func_8003CCEC */
         if ((cause & 0x30000000) >> 28 != 1) {
-            goto fault;
+            fault(t);
+            return;
         }
         t->fp = 1;
         t->context.sr |= SR_CU1;
-        goto atHead;
+        runAtHead(t);
+        return;
     case 0:                                  /* interrupt */
         break;
     default:
-        goto fault;
+        fault(t);
+        return;
     }
 
     /* 5. Serve the lines that are both pending and enabled, the highest first. */
@@ -259,8 +290,9 @@ void func_8003C760(void) {
             index = (bits >> 8) + 16;        /* 0800 0400 0200 0100 -> 17..31; nothing left -> 16 */
         }
         switch (D_80056420[index]) {         /* the value is the offset in the jump table jtbl_80056440 */
-        case 0x00:
-            goto redispatch;
+        case 0x00:                           /* nothing left */
+            redispatch(t);
+            return;
 
         case 0x18:
             lines &= ~LINE_IP5;
@@ -283,7 +315,8 @@ void func_8003C760(void) {
 
                 setSp(D_80054B10[1].sp);
                 if (hook() != 0) {
-                    goto redispatch;
+                    redispatch(t);
+                    return;
                 }
             }
             func_8003CCEC(EVENT_CART);
@@ -293,6 +326,7 @@ void func_8003C760(void) {
             rcp = D_A4300008;
             cause = D_80054B00 >> 16;        /* t0: the Cause value is gone (kept from the original; a hook's t0 is not) */
             rcp &= cause;
+            /* the original leaves this chain as soon as rcp is 0; the tests that follow would all fail then */
             if (rcp & RCP_SP) {
                 u32 status;
 
@@ -304,33 +338,21 @@ void func_8003C760(void) {
                 } else {
                     func_8003CCEC(EVENT_SP_BREAK);
                 }
-                if (rcp == 0) {
-                    goto rcpDone;
-                }
             }
             if (rcp & RCP_VI) {
                 rcp &= ~RCP_VI & 0x3F;
                 D_A4400010 = 0;
                 func_8003CCEC(EVENT_VI);
-                if (rcp == 0) {
-                    goto rcpDone;
-                }
             }
             if (rcp & RCP_AI) {
                 rcp &= ~RCP_AI & 0x3F;
                 D_A450000C = 1;
                 func_8003CCEC(EVENT_AI);
-                if (rcp == 0) {
-                    goto rcpDone;
-                }
             }
             if (rcp & RCP_SI) {
                 rcp &= ~RCP_SI & 0x3F;
                 D_A4800018 = 0;
                 func_8003CCEC(EVENT_SI);
-                if (rcp == 0) {
-                    goto rcpDone;
-                }
             }
             if (rcp & RCP_PI) {
                 s32 done = 0;
@@ -346,16 +368,12 @@ void func_8003C760(void) {
                 if (done == 0) {
                     func_8003CCEC(EVENT_PI);
                 }
-                if (rcp == 0) {
-                    goto rcpDone;
-                }
             }
             if (rcp & RCP_DP) {
                 rcp &= ~RCP_DP & 0x3F;
                 D_A4300000 = 0x800;
                 func_8003CCEC(EVENT_DP);
             }
-rcpDone:
             lines &= ~LINE_RCP;
             break;
 
@@ -366,7 +384,8 @@ rcpDone:
                 func_8003CCEC(EVENT_PRENMI);
                 D_800537C8->context.sr &= ~LINE_PRENMI; /* nor does the thread that comes first now */
             }
-            goto redispatch;
+            redispatch(t);
+            return;
 
         case 0x08:                           /* software 2 */
             cause &= ~LINE_SW2;
@@ -383,26 +402,6 @@ rcpDone:
             break;
         }
     }
-
-    /* 6. Back to the run queue: behind its equals if somebody more important waits there, otherwise at the very head. */
-redispatch:
-    if (t->priority < D_800537C8->priority) {
-        func_8003CEE4(&D_800537C8, t);
-    } else {
-atHead:
-        t->next = D_800537C8;
-        D_800537C8 = t;
-    }
-    func_8003CF44();
-    return; /* never reached */
-
-fault:                                       /* stop the thread */
-    D_800537D4 = t;
-    t->state = 1;
-    t->flags = 2;
-    t->context.badvaddr = getBadVAddr();
-    func_8003CCEC(EVENT_FAULT);
-    func_8003CF44();
 }
 #else
 /* Hand-written in the original; kept as top-level asm so the bytes match exactly. */

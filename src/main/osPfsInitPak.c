@@ -1,5 +1,7 @@
 #include "common.h"
 
+/* Originally func_8003AF00 (its address name in decompdecomp's split assembly); the name osPfsInitPak comes from decompdecomp's symbol list. */
+
 typedef struct {
     u32 repaired;
     u32 random;

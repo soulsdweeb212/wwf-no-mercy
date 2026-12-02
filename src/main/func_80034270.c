@@ -9,13 +9,13 @@ s32 func_800331A4(s32, s32, s32);
  * record at arg0->f34 + arg1*0x4C, starts it and routes it through the mixer.
  * Returns the stream record address. */
 s32 func_80034270(void *arg0, s16 arg1, s32 arg2, s32 arg3) {
-    s32 temp_a2;
-    s32 temp_s0;
+    s32 rec;
+    s32 off;
 
-    temp_s0 = arg1 * 0x4C;
-    func_80030994(*(s32 *)((u8 *)arg0 + 0x34) + temp_s0 + 0x20, arg2, arg3);
-    temp_a2 = *(s32 *)((u8 *)arg0 + 0x34) + temp_s0;
-    func_800331A4(temp_a2 + 0x20, 1, temp_a2);
-    func_80032B50(*(s32 *)((u8 *)arg0 + 0x30), 2, *(s32 *)((u8 *)arg0 + 0x34) + temp_s0 + 0x20);
-    return *(s32 *)((u8 *)arg0 + 0x34) + temp_s0 + 0x20;
+    off = arg1 * 0x4C;
+    func_80030994(*(s32 *)((u8 *)arg0 + 0x34) + off + 0x20, arg2, arg3);
+    rec = *(s32 *)((u8 *)arg0 + 0x34) + off;
+    func_800331A4(rec + 0x20, 1, rec);
+    func_80032B50(*(s32 *)((u8 *)arg0 + 0x30), 2, *(s32 *)((u8 *)arg0 + 0x34) + off + 0x20);
+    return *(s32 *)((u8 *)arg0 + 0x34) + off + 0x20;
 }

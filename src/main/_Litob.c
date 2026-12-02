@@ -1,5 +1,7 @@
 #include "common.h"
 
+/* Originally func_8003EF00 (its address name in decompdecomp's split assembly); the name _Litob comes from decompdecomp's symbol list. */
+
 typedef struct {
     s64 quot;
     s64 rem;

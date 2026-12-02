@@ -1,5 +1,7 @@
 #include "common.h"
 
+/* Originally func_8003BF40 (its address name in decompdecomp's split assembly); the name __osContRamRead comes from decompdecomp's symbol list. */
+
 extern s32 D_80054AE0;
 extern u8 D_800A8758;
 extern u8 D_800A9C30[];

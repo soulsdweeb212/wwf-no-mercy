@@ -22,16 +22,17 @@ s32 func_800ED9C4(void) {
     none = -1;
     be = 0xBE;
     off = 0;
-loop:
-    if (*(s16 *)(D_80159A30 + off) != none) {
-        v = *(s32 *)(D_801599A4 + off);
-        do {
-            if (v == 0xD0 || v == 0xD1) return 1;
-        } while (0);
-        if (v == be) return 1;
-    }
-    i++;
-    off += 0x358;
-    if (i < 4) goto loop;
+    do {
+        if (*(s16 *)(D_80159A30 + off) != none) {
+            v = *(s32 *)(D_801599A4 + off);
+            if (v != 0xD0 && v != 0xD1) {
+                if (v == be) return 1;
+            } else {
+                return 1;
+            }
+        }
+        i++;
+        off += 0x358;
+    } while (i < 4);
     return 0;
 }

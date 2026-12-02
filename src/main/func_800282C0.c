@@ -96,11 +96,12 @@ void func_800282C0(Snd *s, s32 ch) {
 
     p = s->unk4;
     if (p != NULL) {
-    loop:
+        /* goto kept: as do-while / for (;;) loop.c hoists the D_80052E74 address out of the loop into a saved register */
+    next_op:
         a0 = *p;
         if (a0 >= 0x80) {
             p = D_80052E74[a0 & 0x7F](s, p + 1);
-            if (p != NULL) goto loop;
+            if (p != NULL) goto next_op;
         }
     }
     s->unk4 = p;

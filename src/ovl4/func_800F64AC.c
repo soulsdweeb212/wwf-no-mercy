@@ -7,18 +7,16 @@ extern s8 D_80159510, D_80159624, D_8015A6F4, D_80162A78;
 s32 func_800F64AC(void) {
     if (D_8015A6F0->f48 == 0xF) {
         if (D_8015A6F0->f4C >= 100) {
-            if (D_80162A78 == 2) goto yes;
+            if (D_80162A78 == 2) return 1;
         } else {
-            if (D_8015A6F4 == 2) goto yes;
+            if (D_8015A6F4 == 2) return 1;
         }
     } else {
         if (D_8015A6F0->f4C >= 100) {
-            if (D_80159624 == 2) goto yes;
+            if (D_80159624 == 2) return 1;
         } else {
-            if (D_80159510 == 2) goto yes;
+            if (D_80159510 == 2) return 1;
         }
     }
     return 0;
-yes:
-    return 1;
 }

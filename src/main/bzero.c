@@ -2,6 +2,7 @@
  * bzero
  * VRAM 0x80036A30 | ROM 0x37630 | size 0xA0
  * asm: asm/nonmatchings/main/bzero.s
+ * Originally func_80036A30 (its address name in decompdecomp's split assembly); the name bzero comes from decompdecomp's symbol list.
  */
 /* bzero: libultra bzero(void *dst, s32 len) (inferred: src/libc/bzero.s; the same 40 words as Revenge's bzero): zeroes
  * len bytes at dst. Returns nothing (v0 is not written); clobbers at, v1, a0, a1, a3.

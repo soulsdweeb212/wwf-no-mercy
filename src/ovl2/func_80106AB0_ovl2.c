@@ -106,6 +106,7 @@ s32 func_80106AB0_ovl2(void) {
     func_80107964_ovl2(&D_8015CD38);
     if (D_800457A0 < 0) {
         D_800F295C = 0;
+        /* gotos kept: repeating the store and return at each site makes jump2 keep the last copy (0xA) instead of case -3; a plain return -1 after the store changes the delay slots */
         if (D_800A10B0 & 0x20) {
             switch (D_800457A0) {
             case -8:

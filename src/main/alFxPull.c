@@ -1,5 +1,7 @@
 #include "common.h"
 
+/* Originally func_80032E30 (its address name in decompdecomp's split assembly); the name alFxPull comes from decompdecomp's symbol list. */
+
 typedef struct { u32 w0, w1; } Acmd;
 typedef struct ALFilter {
     struct ALFilter *source;

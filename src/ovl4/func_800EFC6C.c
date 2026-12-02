@@ -24,24 +24,17 @@ void func_800EFC6C(Outer *o) {
     case 1:
         func_8012C00C(o->i, 2.0f);
         if (o->i->v <= o->i->hi) {
-            if ((func_8012C928(o->i, 4.0f, 0, 2) & 0xFFFF) && !(o->i->flags & 1)) {
-                if (o->i->v >= o->i->lo) {
-                    if (o->i->v <= o->i->hi) {
-                        o->i->flags |= 1;
-                        o->i->b |= 1;
-                        o->i->w = o->i->ptr->n - 1;
-                        goto a;
-                    }
-                    goto b;
-                }
+            if ((func_8012C928(o->i, 4.0f, 0, 2) & 0xFFFF) && !(o->i->flags & 1)
+                && o->i->v >= o->i->lo && o->i->v <= o->i->hi) {
+                o->i->flags |= 1;
+                o->i->b |= 1;
+                o->i->w = o->i->ptr->n - 1;
             }
-a:
-            if (o->i->v <= o->i->hi) goto c;
         }
-b:
-        o->i->b &= 0xFE;
-        func_8012C928(o->i, 4.0f, 0, 0xFFFFE);
-c:
+        if (o->i->v > o->i->hi) {
+            o->i->b &= 0xFE;
+            func_8012C928(o->i, 4.0f, 0, 0xFFFFE);
+        }
         func_8012F660(o, 0);
         break;
     }

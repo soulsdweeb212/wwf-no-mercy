@@ -5,11 +5,11 @@ extern s32 *D_8015387C;
 extern s16 D_80153A84;
 
 void func_800E0158(void) {
-    s32 temp_v1;
+    s32 flags;
 
-    temp_v1 = *D_8015379C;
-    if (!(temp_v1 & 0x80) && (D_80153A84 < 3)) {
-        *D_8015379C = temp_v1 | 0x80;
+    flags = *D_8015379C;
+    if (!(flags & 0x80) && (D_80153A84 < 3)) {
+        *D_8015379C = flags | 0x80;
         *D_8015387C |= 0x80;
     }
 }

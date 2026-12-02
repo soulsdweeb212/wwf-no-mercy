@@ -80,7 +80,7 @@ void func_8001CD34(void)
   p4 = D_8007CE80;
   if (i < 2)
   {
-    goto loop;
+    goto loop; /* goto kept: as do { } while (i < 2) loop.c hoists the addresses and strength-reduces i */
   }
   func_800015B4(n, 0, 0, 0, 0);
   n->f4 = n + 1;

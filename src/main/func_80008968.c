@@ -7,27 +7,27 @@ s32 func_80008AEC(u8 *, s32, s32, s32, s32, s32);
 u8 *func_8000A888(s32, s32);
 
 s32 func_80008968(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    s32 temp_s0;
-    s32 temp_s0_2;
-    s32 var_s3;
-    u8 *var_s2;
+    s32 id;
+    s32 w;
+    s32 width;
+    u8 *p;
     s32 x;
 
-    temp_s0 = func_80008720();
-    var_s2 = func_8000A888(temp_s0, func_80008824(arg0));
-    var_s3 = 0;
+    id = func_80008720();
+    p = func_8000A888(id, func_80008824(arg0));
+    width = 0;
     x = arg2;
-    if (*var_s2 != 0) {
+    if (*p != 0) {
         do {
-            temp_s0_2 = func_80008AEC(var_s2, arg1, x, arg3, arg4, arg5);
-            var_s2 = &var_s2[func_80007F34(var_s2)];
+            w = func_80008AEC(p, arg1, x, arg3, arg4, arg5);
+            p = &p[func_80007F34(p)];
             if (arg5 & 2) {
-                x -= temp_s0_2;
+                x -= w;
             } else {
-                x += temp_s0_2;
+                x += w;
             }
-            var_s3 += temp_s0_2;
-        } while (*var_s2 != 0);
+            width += w;
+        } while (*p != 0);
     }
-    return var_s3;
+    return width;
 }

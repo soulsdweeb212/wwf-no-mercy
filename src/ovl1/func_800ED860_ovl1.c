@@ -8,14 +8,9 @@ s32 func_800ED860_ovl1(s32 arg0) {
     if (D_800A957C & 4) {
         u16 id = D_80097EEC;
 
-        if (D_800A4038[0] == id && (arg0 & 3) == 1) {
+        if ((D_800A4038[0] == id && (arg0 & 3) == 1) || (D_800A4038[1] == id && (arg0 & 3) == 2)
+            || (D_800A4038[2] == id && (arg0 & 3) == 3)) {
             return 1;
-        }
-        if (D_800A4038[1] == id && (arg0 & 3) == 2) {
-            return 1;
-        }
-        if (D_800A4038[2] == id && (arg0 & 3) == 3) {
-            goto one;
         }
         return 2;
     }
@@ -25,7 +20,6 @@ s32 func_800ED860_ovl1(s32 arg0) {
                 return 2;
             }
             if (arg0 == 2) {
-            one:
                 return 1;
             }
         }

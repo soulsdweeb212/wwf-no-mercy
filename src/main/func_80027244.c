@@ -28,7 +28,7 @@ int func_80027244(int arg0, int arg1) {
             p = e->pc;
             c = *p;
             if (c >= 0x80) {
-                if (c == 0xAB && p[1] == arg1) goto done;
+                if (c == 0xAB && p[1] == arg1) goto done; /* goto kept, see below */
                 e->pc = (*(Fn *)(D_80052E74 + ((c & 0x7F) << 2)))(e, p + 1);
             } else {
                 e->pc = p + 1;
@@ -61,6 +61,8 @@ int func_80027244(int arg0, int arg1) {
                 }
                 e->f0C += e->h9A << 8;
             }
+            /* kept: as do { } while (e->pc != 0) (break in an else arm, so stmt.c does not rotate it) arg1 is
+             * used at loop depth 3, its use count goes from 3 to 4 and global alloc swaps arg0/arg1 (s4/s5) */
             if (e->pc != 0) goto again;
         done:
             e->f3C = e->f0C;
