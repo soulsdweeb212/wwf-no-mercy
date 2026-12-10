@@ -10,6 +10,16 @@ void osInvalDCache(s32, s32);
 void func_80036B60(void *, void *, s32);
 void func_80036CD0(void *, void *, s32);
 
+#ifdef TARGET_PC
+/* PC: the port keeps the checked ROM in memory, and port_rom_read copies from it (port.h). The N64 code moves the bytes
+ * by PI DMA, D_80057184 bytes at a time, and waits for each piece on a message queue; on PC one copy does it all. As
+ * on N64, a size of 0 or less reads nothing. src is a ROM address, an offset into the ROM. */
+void func_8000062C(RomAddr src, void *dst, s32 size) {
+    if (size > 0) {
+        port_rom_read(dst, src, (u32)size);
+    }
+}
+#else
 void func_8000062C(s32 arg0, s32 arg1, s32 arg2) {
     u8 sp10[24];
     s32 sp28;
@@ -36,3 +46,4 @@ void func_8000062C(s32 arg0, s32 arg1, s32 arg2) {
         s3 += n;
     }
 }
+#endif

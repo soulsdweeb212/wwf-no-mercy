@@ -17,4 +17,21 @@
  * game's calls stay real calls there. */
 f32 sqrtf(f32);
 
+/* The ROM loader (src/main): func_8000062C reads ROM, func_800007D4 and func_8000093C allocate and free heap blocks,
+ * func_80003AB0 builds the resource tables, func_80003BD0 looks a resource up, func_80003C94 loads one and
+ * func_80003D64 unpacks one (LZSS). Their ROM addresses are RomAddr and their descriptor a ResDesc (port.h). */
+void func_8000062C(RomAddr src, void *dst, s32 size);
+void *func_800007D4(u32 bytes);
+void func_8000093C(void *block);
+void func_80003AB0(void);
+void func_80003BD0(void *out, u16 id);
+ResDesc func_80003C94(u16 id, void *dst);
+void func_80003D64(int *src, u8 *dst);
+
+/* The loader's tables, which func_80003AB0 allocates and fills: D_80062C10 is the resource table as the ROM has it,
+ * big-endian, and D_80062C14 each resource's size once loaded. D_800A945C counts the heap blocks in use. */
+extern u32 *D_80062C10;
+extern u32 *D_80062C14;
+extern s32 D_800A945C;
+
 #endif /* PORT_DECLS_H */

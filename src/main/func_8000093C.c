@@ -4,6 +4,17 @@ typedef struct H { struct H *next; s32 size; unsigned long long magic; } H;
 extern H *D_800435F0;
 extern s32 D_800A945C;
 
+#ifdef TARGET_PC
+/* PC: the port's heap (port_heap_alloc in port.h). As on N64, NULL is ignored, and D_800A945C counts one block fewer.
+ * The N64 code also ignores a block whose header lacks the magic 0xCAFE4ABE, such as one freed twice; port_heap_free
+ * cannot tell, and AddressSanitizer (the port's asan preset) reports such a free. */
+void func_8000093C(void *arg0) {
+    if (arg0 != NULL) {
+        port_heap_free(arg0);
+        D_800A945C -= 1;
+    }
+}
+#else
 void func_8000093C(H *arg0) {
     H *blk;
     H *n;
@@ -43,3 +54,4 @@ void func_8000093C(H *arg0) {
         }
     }
 }
+#endif

@@ -2,7 +2,11 @@
 
 void func_80003D64(int *arg0, u8 *dst)
 {
+#ifdef TARGET_PC
+  int len = READ_BE32(arg0); /* PC: the unpacked size, a big-endian word as the ROM has it */
+#else
   int len = *arg0;
+#endif
   u8 *src = ((u8 *) arg0) + 4;
   int pos = 0x1000;
   u16 flags;

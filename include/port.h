@@ -102,6 +102,44 @@ void *port_slot_to_ptr(u32 slot);
 #endif
 
 #ifdef TARGET_PC
+/* ---- PC only: the ROM loader and the heap ---- */
+
+/* A ROM address: an offset into the cartridge image, which the N64 code hands to the PI DMA. On PC the port keeps the
+ * checked ROM in memory and port_rom_read copies from it. A RomAddr is never a host pointer. */
+typedef u32 RomAddr;
+
+/* The resource descriptor that func_80003BD0 writes and func_80003C94 returns. On N64 it is four s32s, and the first
+ * two hold ROM addresses; on PC those two are RomAddr, and the record stays 16 bytes. */
+typedef struct {
+    RomAddr start; /* ROM address of the resource's data */
+    RomAddr end;   /* ROM address where the next resource starts */
+    s32 size;      /* size in RAM once loaded (unpacked) */
+    s32 packed;    /* end - start if the resource is LZSS-compressed in ROM, else 0 */
+} ResDesc;
+_Static_assert(sizeof(ResDesc) == 16, "ResDesc must stay 16 bytes, like the N64 descriptor");
+
+/* ROM addresses the PC code uses in place of the decompilation's ROM symbols (build.json), which the PC build does
+ * not link: on PC, ROM data is reached only by offset, through port_rom_read. */
+#define ROM_RES_BASE     0x001BD150u /* D_1BD150: the resources' data; the table's offsets count from here */
+#define ROM_RES_TABLE    0x016C31D8u /* D_16C31D8: the resource table, a big-endian u32 per id, plus one */
+#define ROM_RES_TABLE_SZ 0x1300Cu    /* its size in bytes */
+#define RES_COUNT        0x4C02u     /* resource ids run from 1 to RES_COUNT */
+
+/* Implemented by the port. port_rom_read copies size bytes of the checked ROM, starting at src, to dst; a range
+ * outside the ROM stops the program. func_80003C94 calls port_res_loaded once a whole resource is in RAM: the one
+ * place where every resource it loads can be tracked, and later turned into the PC's byte order. */
+void port_rom_read(void *dst, RomAddr src, u32 size);
+void port_res_loaded(u32 id, void *buf, s32 size);
+
+/* The game's heap on PC, implemented by the port; func_800007D4 and func_8000093C call them. The N64's heap cannot run
+ * on a 64-bit PC as it is: its block header {next, size, magic} is 16 bytes there and 24 here, but func_800007D4 counts
+ * the heap and each request in 16-byte units while it steps from block to block by a header's size, and the heap's
+ * memory is a fixed N64 address (D_8016E000). port_heap_alloc returns a block of at least `bytes` bytes, aligned for
+ * any type and filled with zeros (the N64 clears its whole heap before the first block), and stops the program when
+ * the PC has no memory left. port_heap_free frees a block of port_heap_alloc. */
+void *port_heap_alloc(u32 bytes);
+void port_heap_free(void *block);
+
 /* ---- PC only: the game's functions that have the name of a C library function ----
  * The game defines these itself (src/main/NAME.c), and its files call them by these names. Each name is renamed in
  * every game file: calls, declarations and the game's own definition alike (src/main/bcopy.c then defines

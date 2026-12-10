@@ -49,6 +49,9 @@ These exist only under `TARGET_PC`:
 - `WRITE_BE16/32(p, v)`: store a value in the N64's byte order, into data that stays big-endian on the PC (textures
   and palettes, which LUS reads that way).
 - `port_fatal(fmt, ...)`: print a message and stop the program. The port implements it.
+- The ROM loader's PC interface (see [The ROM loader on the PC](#the-rom-loader-on-the-pc)): `RomAddr`, `ResDesc`,
+  the ROM addresses `ROM_RES_BASE`, `ROM_RES_TABLE` and `ROM_RES_TABLE_SZ`, `RES_COUNT`, and the port functions the
+  loader calls, `port_rom_read`, `port_res_loaded`, `port_heap_alloc` and `port_heap_free`.
 - A check that the PC is little-endian, as the PC code assumes.
 - **Renames** of the game's functions that have the name of a C library function. A rename changes the calls, the
   declarations and the game's own definition alike, so the game never defines a function under a name that the C
@@ -75,7 +78,32 @@ exact declarations. On a 64-bit PC such a call can go wrong: a pointer is 8 byte
 registers of their own. [`include/port_decls.h`](../include/port_decls.h) gives the PC one declaration per function or
 variable, with the types of its definition, and the game files keep their own declarations for the N64 only
 (`#ifndef TARGET_PC`). `common.h` includes it as its last line, on the PC only. It starts with `sqrtf`, which
-`common.h` declares static for the N64.
+`common.h` declares static for the N64, and declares the ROM loader's functions and variables.
+
+So far only the files that have PC code keep their declarations for the N64 only. A game file that declares one of
+these functions with other types still fails to compile for the PC, and gets the same treatment when the port first
+compiles it.
+
+## The ROM loader on the PC
+
+The game's resources (19458 of them, 8250 compressed) are loaded by seven functions in `src/main`, which have PC code:
+
+| Function | What it does | On the PC |
+| :-- | :-- | :-- |
+| `func_80003AB0` | Reads the resource table from ROM and works out each resource's size | ROM addresses as numbers; the table's words read big-endian |
+| `func_80003BD0` | Looks a resource up: where it is in ROM, its size, whether it is compressed | writes a 16-byte `ResDesc`; a bad id stops with a message, where the N64 hangs |
+| `func_80003C94` | Loads a resource, unpacking it if it is compressed | the destination is a pointer, not an `s32`; it calls `port_res_loaded` after each load |
+| `func_80003D64` | The LZSS unpacker | reads the unpacked size big-endian (one line) |
+| `func_8000062C` | Reads ROM by PI DMA | `port_rom_read` copies from the ROM the port has checked |
+| `func_800007D4`, `func_8000093C` | Allocate and free heap blocks | the port's heap, `port_heap_alloc` and `port_heap_free` |
+
+On the N64 a ROM address is a linker symbol such as `D_1BD150`; the PC build does not link those, so `port.h` gives
+the PC code the same addresses as numbers. The heap cannot run on a 64-bit PC as it is: its block header grows from 16
+bytes to 24, while `func_800007D4` counts the heap and each request in 16-byte units. `D_800A945C`, the count of blocks
+in use, is kept on the PC too.
+
+The port's `rom_loader` test loads every resource with these functions and compares them with a second reader of the
+ROM, written separately in Python (the port's `docs/GAME_CODE.md`).
 
 ## The hand-written routines on the PC
 

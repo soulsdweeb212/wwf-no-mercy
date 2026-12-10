@@ -5,6 +5,27 @@ extern u32 *D_80062C10;
 extern u32 *D_80062C14;
 extern char D_1BD150[];
 
+#ifdef TARGET_PC
+/* PC: the same descriptor, as the 16-byte ResDesc of port.h: the two ROM addresses are RomAddr, where the N64 code
+ * keeps them in s32s. The table's words are big-endian (READ_BE32); the sizes in D_80062C14 are already the PC's. An
+ * id outside 1..RES_COUNT, for which the N64 hangs in an endless loop, stops the program with a message. */
+void func_80003BD0(void *out, u16 id) {
+    ResDesc *res = out;
+    u32 a;
+    u32 b;
+
+    if (id == 0 || id > RES_COUNT) {
+        port_fatal("func_80003BD0: resource id 0x%X is outside 1..0x%X", (unsigned)id, RES_COUNT);
+    }
+    id = id - 1;
+    a = READ_BE32(&D_80062C10[id]);
+    b = READ_BE32(&D_80062C10[id + 1]);
+    res->start = (a & ~1u) + ROM_RES_BASE;
+    res->end = (b & ~1u) + ROM_RES_BASE;
+    res->size = D_80062C14[id];
+    res->packed = (a & 1) ? (s32)(res->end - res->start) : 0;
+}
+#else
 void func_80003BD0(S80003BD0 *arg0, u16 arg1) {
     u32 *p;
     u32 f;
@@ -27,3 +48,4 @@ void func_80003BD0(S80003BD0 *arg0, u16 arg1) {
         arg0->d = 0;
     }
 }
+#endif

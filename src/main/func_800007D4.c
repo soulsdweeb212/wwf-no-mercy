@@ -10,6 +10,16 @@ extern void bzero(void *, int);
 extern Blk *D_800435F0;
 extern int D_800A945C;
 extern Blk D_8016E000;
+#ifdef TARGET_PC
+/* PC: the port's heap (port_heap_alloc in port.h says why the N64's cannot run here). D_800A945C still counts the
+ * blocks in use. */
+void *func_800007D4(u32 arg0) {
+    void *p = port_heap_alloc(arg0);
+
+    D_800A945C++;
+    return p;
+}
+#else
 Blk *func_800007D4(unsigned int arg0)
 {
   Blk *prev = D_800435F0;
@@ -75,3 +85,4 @@ Blk *func_800007D4(unsigned int arg0)
 
   return cur;
 }
+#endif
