@@ -48,4 +48,14 @@ f32 func_8012E0F0(f32 x);
 /* sqrtf (0x80034B40: jr ra; sqrt.s, see src/main/sqrtf.c). Declared static here so plain sqrtf() calls
  * stay real calls (jal sqrtf), as the game's callers do. Code that the ROM shows with an
  * inline sqrt.s + NaN check + fallback jal uses __builtin_sqrtf(x) instead. */
+#ifndef TARGET_PC /* on PC, port_decls.h declares sqrtf (port.h renames it n64_sqrtf), which src/main/sqrtf.c defines */
 static f32 sqrtf(f32);
+#endif
+
+/* What the PC port needs (port.h). On N64 it expands to the original code. It comes after the types above, which it
+ * uses. On PC, port_decls.h then declares the game's functions and variables that game files declare with other
+ * types. */
+#include "port.h"
+#ifdef TARGET_PC
+#include "port_decls.h"
+#endif

@@ -29,6 +29,22 @@
  * at the last mapped byte, every position of the difference for lengths 14..39, lengths up to 0x7FFFFFFF that run off
  * the mapped page (both stop at the same address), the wraparound 0xFFFFFFFF / 0, overlapping buffers: same
  * behaviour. */
+#ifdef TARGET_PC
+/* PC: the C version below cannot run on a PC. It casts the addresses to 32-bit integers to test their alignment, and
+ * where s1 and s2 are aligned differently it compares a big-endian word put together from s1's bytes with a plain
+ * word read from s2, which a little-endian PC reads the other way round: equal bytes would compare as different. What
+ * the N64 routine answers is simple: 0 when the len bytes are the same, 1 when any differs, and 0 for a len of 0 or
+ * less (it reads nothing then). __builtin_memcmp is the compiler's memcmp; it needs no system header, which would have
+ * to come before common.h. */
+#include "common.h"
+
+s32 func_80036600(const void *s1, const void *s2, s32 len) {
+    if (len <= 0) {
+        return 0;
+    }
+    return __builtin_memcmp(s1, s2, (size_t)len) != 0;
+}
+#else
 #ifdef NON_MATCHING
 #include "common.h"
 
@@ -192,3 +208,4 @@ asm(
     ".set reorder\n"
 );
 #endif
+#endif /* TARGET_PC */

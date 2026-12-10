@@ -117,6 +117,9 @@ some value to the wrong body: `python3 tools/relabel_switch.py NAME` renumbers t
 | `asm/nonmatchings/` | Assembly of every function (the target for the decompiled ones). |
 | `asm/data/`, `asm/*.s`, `assets/` | Data, start-up code and binary parts, still as assembly or binary. |
 | `include/common.h` | Types, structs and prototypes worked out so far. |
+| `include/port.h`, `include/port_decls.h` | What the PC port needs from the game's C: on the N64 the original code, on the PC its 64-bit form ([`docs/port.md`](docs/port.md)). |
+| `tools/port_check.py` | Proves for one file that a PC edit leaves the N64 build as it was and compiles on a PC. |
+| `docs/port.md` | How one set of files builds both the N64 ROM and the PC port. |
 | `game.ld` | Places every function and data block at its original address. |
 | `build.json`, `build.py` | How each file is built, and the build. |
 | `objdiff.json` | Per-function units for [objdiff](https://github.com/encounter/objdiff) (`python3 build.py targets` makes their targets). |

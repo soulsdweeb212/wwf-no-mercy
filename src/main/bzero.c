@@ -25,6 +25,22 @@
  * 0xFFFFFFFF: same memory; a misaligned sw stops the run in both versions (it does not happen). Review:
  * 2,586 cases per seed, two seeds (page ends, lengths to 0x7FFFFFFF that run off the mapped page,
  * wraparound from every offset, garbage in all other registers): same memory, same stop. */
+#ifdef TARGET_PC
+/* PC: the C version below cannot run on a PC: it finds the next word boundary by casting the address to a 32-bit
+ * integer, which cuts a 64-bit pointer in half. What the N64 routine leaves in memory is simple: len bytes from dst
+ * are zero, and a len of 0 or less writes nothing (every path ends at the blez on the remaining length). So the PC
+ * zeroes the same bytes in one call. port.h renames bzero to port_bzero. __builtin_memset is the compiler's memset; it
+ * needs no system header, which would have to come before common.h.
+ * Adapted from the WCW/nWo Revenge decompilation's src/main/bzero.c (its port-groundwork branch, written for
+ * Turnbuckle Dive). */
+#include "common.h"
+
+void bzero(void *dst, s32 len) {
+    if (len > 0) {
+        __builtin_memset(dst, 0, (size_t)len);
+    }
+}
+#else
 #ifdef NON_MATCHING
 #include "common.h"
 
@@ -137,3 +153,4 @@ asm(
     ".set reorder\n"
 );
 #endif
+#endif /* TARGET_PC */

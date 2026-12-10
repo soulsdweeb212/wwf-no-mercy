@@ -38,6 +38,28 @@
  * lengths to 0x7FFFFFFF and INT_MIN, both sides of 0x80000000, garbage in all other registers): same behaviour. Only
  * when a word block runs off mapped memory (5 cases) can the model's first bad access be another word of the block:
  * the compiler orders the loads of a block its own way. */
+#ifdef TARGET_PC
+/* PC: the C version below cannot run on a PC. Its addTrap is a MIPS instruction in inline assembly, which a PC's
+ * assembler cannot run as meant, and it compares and adds addresses as 32-bit integers, which cuts a 64-bit pointer
+ * in half.
+ * For len > 0 the N64 routine leaves the same bytes as memmove: it copies backwards exactly when dst lies inside
+ * (src, src + len), where a forward copy would overwrite bytes it has not read yet. A negative len makes the N64 copy
+ * until memory runs out or trap, so the PC stops with a message. port.h renames bcopy to port_bcopy.
+ * __builtin_memmove is the compiler's memmove; it needs no system header, which would have to come before common.h.
+ * Adapted from the WCW/nWo Revenge decompilation's src/main/bcopy.c (its port-groundwork branch, written for
+ * Turnbuckle Dive). */
+#include "common.h"
+
+void *bcopy(const void *src, void *dst, s32 len) {
+    if (len < 0) {
+        port_fatal("bcopy: negative length %d", (int)len);
+    }
+    if (len != 0 && src != dst) {
+        __builtin_memmove(dst, src, (size_t)len);
+    }
+    return dst;
+}
+#else
 #ifdef NON_MATCHING
 #include "common.h"
 
@@ -414,3 +436,4 @@ asm(
     ".set reorder\n"
 );
 #endif
+#endif /* TARGET_PC */
