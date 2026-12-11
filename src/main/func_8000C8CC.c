@@ -25,8 +25,13 @@ void func_80003BD0(T *, s32);
 void func_80003C94(T *, s32, s32);
 void func_8000C674(s32, s32);
 #endif
-extern u16 D_80047EB0;
+extern u16 D_80047EB0; /* the grey mode: when it is 1, palettes are turned grey (here) and effect sprites drawn grey (func_8002365C) */
 
+/* Loads the texture arg1 and the palette arg2 (resource ids; 0 leaves that one as it is) of the model part arg0
+ * (func_8000C398.c). The texture goes into a heap block at +0x20, at least 0x808 bytes, whose size +0x0C keeps; a
+ * larger texture gets a new block. The palette goes into a block at +0x24 of at least 0x20 bytes (16 RGBA16 entries);
+ * a palette larger than 0x20 bytes gets a new block every time. In the grey mode (D_80047EB0 is 1) the palette is
+ * turned grey (func_8000C674). */
 #ifdef TARGET_PC
 void func_8000C8CC(void *part, s16 arg1, s16 arg2) {
     S8C *arg0 = part; /* PC: port_decls.h declares the record void * */

@@ -5,6 +5,9 @@ extern u32 *D_80062C10;
 extern u32 *D_80062C14;
 extern char D_1BD150[];
 
+/* Fills the descriptor of the resource arg1 (the tables are func_80003AB0's): a is the ROM address of its data, b the
+ * ROM address where the next resource starts, c its size in RAM once loaded (unpacked), and d its size in the ROM
+ * (b - a) when it is compressed, else 0. An id of 0 or above 0x4C02 hangs the game in an endless loop. */
 #ifdef TARGET_PC
 /* PC: the same descriptor, as the 16-byte ResDesc of port.h: the two ROM addresses are RomAddr, where the N64 code
  * keeps them in s32s. The table's words are big-endian (READ_BE32); the sizes in D_80062C14 are already the PC's. An

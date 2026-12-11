@@ -50,6 +50,30 @@ extern u8 D_800698F1;
 extern u8 D_800698F2;
 extern u8 D_800698F3;
 
+/* Loads the mesh arg1 (a resource) into the model part arg0 and builds the part's vertices and lists from it.
+ *
+ * A model part is a 0x34-byte record (S here; func_8001B548.c calls it Sprite):
+ *   +0x00 s8  1 once a mesh is loaded (func_8000C4FC clears the record)
+ *   +0x01 s8  the mesh's triangles (its byte 2)
+ *   +0x02 s8  the mesh's vertices (its byte 1 without bit 7)
+ *   +0x03 s8  the first vertex that the material list's cull command covers (func_8000F278)
+ *   +0x04 s8  the high half of the mesh's byte 3; +0x05 its low half
+ *   +0x06 u8  bit 7 of the mesh's byte 1; func_8000E784 picks its colour combiner by it
+ *   +0x08 s16 the texture's width, 1 << its masks; +0x0A its height, 1 << its maskt (func_8000E784)
+ *   +0x0C s32 the bytes allocated for the texture (func_8000C8CC)
+ *   +0x10     the heap block that holds the vertices and both lists (func_8000C314)
+ *   +0x14     the vertices, 16-byte RSP vertices (func_8000C1A8)
+ *   +0x18     the material list (func_8000F278 or func_8000E784), which ends with a branch to the triangle list
+ *   +0x1C     the triangle list (func_8000BEB0)
+ *   +0x20     the texture: an 8-byte header, then the texels (func_8000C8CC)
+ *   +0x24     its palette, RGBA16 entries
+ *   +0x28, +0x2C  not known
+ *   +0x30     the pool the vertices and lists come from (func_80010980.c), or 0: one heap block (func_8000C314)
+ *
+ * The mesh is read into the buffer D_800698F0 (0x600 bytes, to D_80069EF0; a larger mesh would overwrite what follows
+ * it): an 8-byte header (byte 1 the vertices and bit 7, byte 2 the triangles, byte 3 two 4-bit values), then the packed
+ * vertices, 8 bytes each (func_8000C1A8), then the triangles, 3 bytes each (func_8000BEB0). A material list gets 0x18
+ * commands. */
 void func_8000C398(S *arg0, u16 arg1) {
     char sp10[16];
     u8 *p = &D_800698F0;

@@ -35,6 +35,10 @@ static inline u8 *inline_fn(s32 arg0)
   return (u8 *) func_800007D4((arg0 & 0xFFFF) * 16);
 }
 
+/* Hands out cnt vertices (16 bytes each) for a model part (func_8000C398.c) from the pool p, or from a new heap block
+ * when p is NULL. A pool (S88, 16 bytes) is a block of vertices and its size (a, n), how many are handed out (i), and
+ * the same for commands of 8 bytes (b, m, j; func_800109E8). The result is the first of the pool's next unused ones,
+ * or NULL once the pool runs out (its count still grows). */
 s32 func_80010980(S88 *p, s32 cnt)
 {
   u8 *r;

@@ -44,6 +44,9 @@ typedef struct { u32 w0, w1; } Gfx96;
     gDPSetTile(pkt, fmt, siz, ((((lrs) - (uls) + 1) * lb) + 7) >> 3, 0, 0, 0, 2, 0, 0, 2, 0, 0); \
     gDPLoadTileGeneric(pkt, 0xF2, 0, (uls) << 2, (ult) << 2, (lrs) << 2, (lrt) << 2); }
 
+/* Loads the texels uls to lrs, ult to lrt of a texture whose rows are width texels wide into tile 0, clamped at its
+ * edges: format 0 4-bit texels, 1 8-bit, 2 16-bit RGBA. The 4- and 8-bit texels are tagged IA (format 3); while
+ * palettes are on, the RDP looks them up in the palette all the same. height is not used. */
 void func_800E1448_ovl1(Gfx96 **out, void *texture, s32 format, s32 width, s32 height, s32 uls, s32 ult, s32 lrs, s32 lrt)
 {
     Gfx96 *dl = *out;

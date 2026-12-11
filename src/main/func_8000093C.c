@@ -4,6 +4,10 @@ typedef struct H { struct H *next; s32 size; unsigned long long magic; } H;
 extern H *D_800435F0;
 extern s32 D_800A945C;
 
+/* Frees a block of the game's heap (func_800007D4 says how the heap is laid out). NULL is ignored, and so is a block
+ * whose header lacks the in-use magic 0xCAFE4ABE, such as one freed twice. The block goes back into the free list at
+ * its place by address and is merged with a free block right after it and right before it; a header that a merge
+ * swallows gets the magic 0xBABEBACA. D_800A945C, the count of blocks in use, goes down by one. */
 #ifdef TARGET_PC
 /* PC: the port's heap (port_heap_alloc in port.h). As on N64, NULL is ignored, and D_800A945C counts one block fewer.
  * The N64 code also ignores a block whose header lacks the magic 0xCAFE4ABE, such as one freed twice; port_heap_free

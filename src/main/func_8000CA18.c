@@ -6,7 +6,8 @@ void func_8000C8CC(void *, s16, s16);
 void func_8000E784(void *, s32);
 #endif
 
-/* Build the CI-texture node at the given size. */
+/* Gives the model part arg0 (func_8000C398.c) the texture arg1 and the palette arg2 (func_8000C8CC) and writes its
+ * textured material list (func_8000E784, mode 0). */
 void func_8000CA18(void *arg0, s16 arg1, s16 arg2) {
     func_8000C8CC(arg0, arg1, arg2);
     func_8000E784(arg0, 0);

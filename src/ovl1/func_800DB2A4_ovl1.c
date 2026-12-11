@@ -16,6 +16,10 @@ void func_800E1448_ovl1(Gfx **, void *, s32, s32, s32, s32, s32, s32, s32);
 extern u8 D_F3748[];
 
 /* As func_800DB9E8, centred on (x, y) and turned by angle tenths of a degree. */
+/* Draws a picture of width by height texels scaled to drawWidth by drawHeight and turned by angle (in tenths of a
+ * degree; x is then stretched by 1.5), centred on (x, y). It goes in tiles of 64 by 48 texels (24 rows when fmt is not
+ * 0), each loaded by func_800E1448_ovl1 and drawn as one G_QUAD of four vertices whose screen positions and texture
+ * coordinates it sets with gSPModifyVertex (02180000: XYSCREEN, 02140000: ST). */
 void func_800DB2A4_ovl1(Gfx **arg0, void *tex, s32 fmt, s32 x, s32 y, s32 width, s32 height, s32 drawWidth, s32 drawHeight, s32 texWidth, s32 angle) {
     f32 vx[4];
     f32 vy[4];

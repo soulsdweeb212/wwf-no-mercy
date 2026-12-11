@@ -10,6 +10,10 @@ void osInvalDCache(s32, s32);
 void func_80036B60(void *, void *, s32);
 void func_80036CD0(void *, void *, s32);
 
+/* Reads arg2 bytes of the cartridge ROM, from the ROM address arg0, into RAM at arg1: the game's one ROM reader (the
+ * resource loader func_80003C94 uses it). It invalidates the data cache over the destination, then moves the bytes by
+ * PI DMA in pieces of at most D_80057184 bytes, each request sent through func_8002EDA0 (retried until it is taken)
+ * and waited for on the message queue sp10. A size of 0 or less reads nothing. */
 #ifdef TARGET_PC
 /* PC: the port keeps the checked ROM in memory, and port_rom_read copies from it (port.h). The N64 code moves the bytes
  * by PI DMA, D_80057184 bytes at a time, and waits for each piece on a message queue; on PC one copy does it all. As

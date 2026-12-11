@@ -9,6 +9,10 @@ typedef struct {
 Entry *func_800DF2C8_ovl1(s32);
 Entry *func_800DF344_ovl1(s32, s32);
 
+/* Finds the copy in RAM of the resource arg0 in overlay 1's table of loaded resources: an id from 1 to 0x4C02 through
+ * func_800DF2C8_ovl1 (which claims a free entry for an id it does not find, with bit 0 of +0x0C set), a negative one
+ * through func_800DF344_ovl1 (with arg1); -1 finds nothing. Returns the entry's data (+0x04) and counts one more use
+ * (+0x08), or 0 when there is no entry or bit 0 of its +0x0C is set. */
 s32 func_800DF3BC_ovl1(s32 arg0, s32 arg1) {
     Entry *e;
 
