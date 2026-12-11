@@ -2,7 +2,9 @@
 
 /* identical to func_80004F80 in WCW / nWo  REVENGE (matched), with its names changed by decompdecomp */
 void func_8000C8CC(void *, s16, s16);
+#ifndef TARGET_PC /* on PC, port_decls.h declares it */
 void func_8000E784(void *, s32);
+#endif
 
 /* Build the CI-texture node at the given size. */
 void func_8000CA18(void *arg0, s16 arg1, s16 arg2) {

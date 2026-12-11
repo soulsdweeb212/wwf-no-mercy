@@ -34,4 +34,45 @@ extern u32 *D_80062C10;
 extern u32 *D_80062C14;
 extern s32 D_800A945C;
 
+/* Model parts (port.h's ModelPart) and their pools (ModelPool), src/main. A record parameter is void *: each file
+ * reads the record through a view of its own, which follows port.h's layout ("PC definition": the file's PC version
+ * of the definition takes void * where its N64 one takes its view). */
+void func_8000BEB0(void *part, u8 *mesh);                            /* triangle list; PC definition */
+void func_8000C1A8(void *vertices, void *mesh);                      /* vertices; PC definition */
+void func_8000C314(void *part, s16 vertices, s16 triangles, s16 materialCommands); /* heap block; PC definition */
+void func_8000C398(void *part, u16 id);                              /* loads a mesh; PC definition */
+void func_8000C674(u16 *pixels, u16 pixelCount);                     /* a palette's grey levels */
+void func_8000C8CC(void *part, s16 texture, s16 palette);            /* loads a texture; PC definition */
+void func_8000CA18(void *part, s16 texture, s16 palette);            /* texture and material list */
+Gfx *func_8000E784(void *part, s16 mode);                            /* textured material list; PC definition */
+void func_8000F278(void *part);                                      /* untextured material list; PC definition */
+void *func_80010980(void *pool, s32 count);                          /* vertices from a pool; PC definition */
+Gfx *func_800109E8(void *pool, s32 count);                           /* commands from a pool; PC definition */
+/* func_8000C674's weights for green and blue, and the factor that turns the sum of red, green and blue into a grey
+ * level: N64 .rodata, which the files declare const. */
+extern f64 D_80055B30;
+extern f64 D_80055B40;
+extern f64 D_80055B48;
+/* The grey mode: when it is 1, func_8000C8CC turns each palette it loads grey (func_8000C674). */
+extern u16 D_80047EB0;
+/* func_8000F278 and func_8000E784 pick their colour combiner and render settings by it; what it stands for is not known
+ * yet. */
+extern u16 D_80047EB2;
+/* The buffer func_8000C398 loads each mesh into, 0x600 bytes on N64 (from 0x800698F0 to the next symbol, D_80069EF0).
+ * The N64 code names its bytes 1 to 3 as symbols of their own. */
+extern u8 D_800698F0[0x600];
+
+/* Effect sprites (src/main): their pairs of buffers are port.h's SpritePair. */
+void func_8000F944(void *pair, s16 texture, s16 palette);            /* loads a texture and palette; PC definition */
+void func_8001072C(void *vertex, s16 x, s16 y, s16 s, u16 t, u8 r, u8 g, u8 b, u8 a); /* fills one vertex */
+void func_80010800(u16 *palette, s32 mode);                          /* a 16-entry palette's grey levels */
+Gfx *func_80023250(void *pair, Gfx *out, u16 lod);                   /* material list; PC definition */
+
+/* Pictures (src/ovl1): a picture drawn in tiles, and one tile's texture load. D_80103260 is overlay 1's 1.0, by which
+ * func_800DACD8_ovl1 scales the height it draws a picture at. */
+extern f64 D_80103260;
+void func_800DACD8_ovl1(Gfx **gfxp, void *tex, s32 fmt, s32 x, s32 y, s32 texw, s32 h, s32 w, s32 dh);
+void func_800E1448_ovl1(Gfx **out, void *texture, s32 format, s32 width, s32 height, s32 uls, s32 ult, s32 lrs,
+                        s32 lrt);
+
 #endif /* PORT_DECLS_H */

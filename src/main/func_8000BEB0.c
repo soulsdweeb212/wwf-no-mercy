@@ -1,11 +1,25 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: a command is port.h's 16-byte Gfx, and the record is a model part (port.h's ModelPart), whose triangle list (gp,
+ * +0x1C on N64) is a pointer at its tri field. */
+typedef struct { u8 pad0; s8 count; s8 off; u8 pad3[offsetof(ModelPart, tri) - 3]; Gfx *gp; } S;
+_Static_assert(offsetof(S, count) == offsetof(ModelPart, triCount) && offsetof(S, off) == offsetof(ModelPart, vtxCount) &&
+                   offsetof(S, gp) == offsetof(ModelPart, tri),
+               "S must follow ModelPart");
+#else
 typedef struct { u32 w0, w1; } Gfx;
 typedef struct { u8 pad0; s8 count; s8 off; u8 pad3[0x19]; Gfx *gp; } S;
+#endif
 #define T(a) ((((a) * 2) & 0xFF))
 #define V(a) ((((a) * 2) & 0xFF) << 8)
 
+#ifdef TARGET_PC
+void func_8000BEB0(void *part, u8 *p) {
+    S *arg0 = part; /* PC: port_decls.h declares the record void * */
+#else
 void func_8000BEB0(S *arg0, u8 *p) {
+#endif
     Gfx *g = arg0->gp;
     u32 i = 0;
     p += arg0->off * 8 + 8;

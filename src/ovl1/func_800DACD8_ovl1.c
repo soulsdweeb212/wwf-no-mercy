@@ -1,6 +1,11 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: a command is port.h's 16-byte Gfx (adapted from the Revenge decompilation's function at 0x80096D8C). */
+typedef Gfx GfxD8C;
+#else
 typedef struct { u32 w0, w1; } GfxD8C;
+#endif
 extern f64 D_80103260;
 void func_800E1448_ovl1(GfxD8C **, void *, s32, s32, s32, s32, s32, s32, s32);
 

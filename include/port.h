@@ -102,6 +102,35 @@ void *port_slot_to_ptr(u32 slot);
 #endif
 
 #ifdef TARGET_PC
+/* ---- PC only: display lists ----
+ * Gfx: one display-list command. Adapted from the Revenge decompilation's port.h.
+ * - On N64 a command is two u32 words, 8 bytes. Each game file that builds display lists defines its own type for it,
+ *   in one of seven spellings: Gfx in most files, Gfx96, GfxD8C, a union of two words, and others.
+ * - On PC a command is two pointer-wide words, 16 bytes, laid out like LibUltraShip's Gfx. The second word can then
+ *   hold a whole pointer, and a list that the game builds can be handed to Fast3D (LibUltraShip's renderer) as it is.
+ * - Game files never include LibUltraShip's headers, whose Gfx would clash with theirs. A game file that defines a
+ *   type named Gfx keeps it behind #ifndef TARGET_PC once it compiles for the PC, and uses this one there.
+ * - A word holds a 32-bit command word: game code that writes one on PC casts it to u32 first, so that a negative int
+ *   such as -0x604 becomes 0xFFFFF9FC there too, as on N64, not a 64-bit value. */
+typedef struct Gfx {
+    uintptr_t w0;
+    uintptr_t w1;
+} Gfx;
+_Static_assert(sizeof(Gfx) == 16, "Gfx must be 16 bytes, like LibUltraShip's Gfx on a 64-bit PC");
+
+/* DL_ADDR(p): the address of display-list data (another display list, vertices, a texture, a palette) as a command
+ * word holds it, PC only. The N64 code writes the physical address: the pointer minus 0x80000000. On PC the word holds
+ * the pointer itself, so it must be even: Fast3D reads a word with bit 0 set as a segmented address, takes its bits 24
+ * and up as a segment number and looks that up in its table of 16 segments (Interpreter::SegAddr in LibUltraShip's
+ * src/fast/interpreter.cpp). An odd address stops the program instead. Adapted from the Revenge decompilation. */
+static inline uintptr_t port_dl_addr(const void *p) {
+    if ((uintptr_t)p & 1) {
+        port_fatal("DL_ADDR: odd address %p", p);
+    }
+    return (uintptr_t)p;
+}
+#define DL_ADDR(p) port_dl_addr((const void *)(p))
+
 /* ---- PC only: the ROM loader and the heap ---- */
 
 /* A ROM address: an offset into the cartridge image, which the N64 code hands to the PI DMA. On PC the port keeps the
@@ -139,6 +168,57 @@ void port_res_loaded(u32 id, void *buf, s32 size);
  * the PC has no memory left. port_heap_free frees a block of port_heap_alloc. */
 void *port_heap_alloc(u32 bytes);
 void port_heap_free(void *block);
+
+/* ---- PC only: the layouts of game records that hold addresses ----
+ * On N64 an address field is 4 bytes, on PC 8, so in these records every field from the first address on moves. Game
+ * files read each record through views of their own; on PC those views follow the layouts here, which _Static_assert
+ * lines in the files check. */
+
+/* The display record of one model part, 0x34 bytes on N64 and 0x50 on PC. func_8000C398 loads a mesh into it, and
+ * func_8000BEB0, func_8000F278, func_8000C8CC and func_8000E784 build its display lists and load its texture. */
+typedef struct ModelPart {
+    s8 loaded;   /* N64 +0x00: func_8000C398 sets it to 1, func_8000C4FC clears it */
+    s8 triCount; /* +0x01: the mesh's triangles (its byte 2) */
+    s8 vtxCount; /* +0x02: the mesh's vertices (its byte 1 without bit 7) */
+    s8 firstVtx; /* +0x03: the first vertex the material list's cull command (func_8000F278) covers */
+    s8 unk4;     /* +0x04: the high half of the mesh's byte 3 */
+    s8 unk5;     /* +0x05: its low half */
+    u8 unk6;     /* +0x06: bit 7 of the mesh's byte 1; func_8000E784 picks its colour combiner by it */
+    u8 pad7;
+    s16 texWidth;  /* +0x08: 1 << the texture's masks (func_8000E784) */
+    s16 texHeight; /* +0x0A: 1 << its maskt */
+    s32 texSize;   /* +0x0C: the bytes allocated for tex (func_8000C8CC) */
+    void *block;   /* +0x10: the heap block that holds vtx, dl and tri (func_8000C314) */
+    void *vtx;     /* +0x14: the vertices, 16 bytes each */
+    Gfx *dl;       /* +0x18: the material list, which ends with a branch to tri */
+    Gfx *tri;      /* +0x1C: the triangle list */
+    u8 *tex;       /* +0x20: the texture: an 8-byte header, then the texels */
+    u16 *pal;      /* +0x24: its palette, RGBA16 entries in the N64's byte order */
+    s32 unk28;     /* +0x28, +0x2C: no file with PC code reads them; whether either holds an address is not known */
+    s32 unk2C;
+    struct ModelPool *pool; /* +0x30: the pool the vertices and lists come from (func_8000C398); NULL: the heap */
+} ModelPart;
+_Static_assert(sizeof(ModelPart) == 0x50, "ModelPart's PC layout");
+
+/* A pool of vertices and commands that model parts take theirs from (16 bytes on N64): func_80010980 hands out
+ * vertices, func_800109E8 commands, each from the next unused one, and each gives NULL once the pool runs out. The
+ * N64 counts the commands in 8-byte units; on PC they are port.h's 16-byte Gfx. */
+typedef struct ModelPool {
+    u8 *vtx;     /* N64 +0x00: the vertices, 16 bytes each */
+    u16 vtxCap;  /* +0x04: how many there are */
+    u16 vtxUsed; /* +0x06: how many are handed out */
+    Gfx *cmd;    /* +0x08: the commands */
+    u16 cmdCap;  /* +0x0C */
+    u16 cmdUsed; /* +0x0E */
+} ModelPool;
+_Static_assert(sizeof(ModelPool) == 0x20, "ModelPool's PC layout");
+
+/* An effect sprite's two buffers (8 bytes on N64, the entries of D_80088198): func_8000F944 loads a texture and a
+ * palette into them, and func_80023250 builds the sprite's material list from them. */
+typedef struct SpritePair {
+    u8 *tex;  /* the texture: an 8-byte header, then 4-bit texels */
+    u16 *pal; /* its 16-entry palette, in the N64's byte order */
+} SpritePair;
 
 /* ---- PC only: the game's functions that have the name of a C library function ----
  * The game defines these itself (src/main/NAME.c), and its files call them by these names. Each name is renamed in

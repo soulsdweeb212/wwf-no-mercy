@@ -1,5 +1,25 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: pool is a model pool (port.h's ModelPool), whose memory is a pointer, and the result is an address: the first
+ * of cnt vertices, 16 bytes each as on N64, from the pool's next unused one, or NULL once the pool runs out (its count of used ones still
+ * grows, as on N64). Without a pool they come from the heap. */
+void *func_80010980(void *pool, s32 cnt)
+{
+  ModelPool *p = pool;
+  u16 idx;
+  u8 *r;
+  if (p != NULL)
+  {
+    idx = p->vtxUsed;
+    r = p->vtx + idx * 16;
+    idx += cnt;
+    p->vtxUsed = idx;
+    return (p->vtxCap >= idx) ? (r) : (NULL);
+  }
+  return func_800007D4((cnt & 0xFFFF) * 16);
+}
+#else
 typedef struct S88
 {
   s32 a;
@@ -35,5 +55,8 @@ s32 func_80010980(S88 *p, s32 cnt)
   }
   return (s32) r;
 }
+#endif
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares it */
 void func_80010800(u16 *p, u8 mode);
+#endif

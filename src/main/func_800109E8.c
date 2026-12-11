@@ -1,5 +1,25 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: pool is a model pool (port.h's ModelPool), whose memory is a pointer, and the result is an address: the first
+ * of cnt commands, port.h's 16-byte Gfx (8 bytes on N64), from the pool's next unused one, or NULL once the pool runs out (its count of used ones still
+ * grows, as on N64). Without a pool they come from the heap. */
+Gfx *func_800109E8(void *pool, s32 cnt)
+{
+  ModelPool *p = pool;
+  u16 idx;
+  Gfx *r;
+  if (p != NULL)
+  {
+    idx = p->cmdUsed;
+    r = p->cmd + idx;
+    idx += cnt;
+    p->cmdUsed = idx;
+    return (p->cmdCap >= idx) ? (r) : (NULL);
+  }
+  return func_800007D4((cnt & 0xFFFF) * (u32)sizeof(Gfx));
+}
+#else
 typedef struct S88
 {
   s32 a;
@@ -35,3 +55,4 @@ s32 func_800109E8(S88 *p, s32 cnt)
   }
   return (s32) r;
 }
+#endif

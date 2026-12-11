@@ -1,13 +1,36 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* PC: a command is port.h's 16-byte Gfx */
 typedef struct { u32 w0, w1; } Gwords;
 typedef union { Gwords words; long long force_structure_alignment; } Gfx;
+#endif
 typedef struct Tex {
     char pad0[2];
     u8 unk2;
     char pad3;
     u8 unk4, unk5, unk6, unk7;
 } Tex;
+#ifdef TARGET_PC
+/* PC: the record is a model part (port.h's ModelPart): unk14 is its vertices, unk18 its material list, unk1C its
+ * triangle list, unk20 its texture and unk24 its palette, all pointers. */
+typedef struct Img {
+    s8 unk0, unk1, unk2, unk3, unk4, unk5;
+    u8 unk6;
+    u8 unk7;
+    s16 unk8;
+    s16 unkA;
+    u8 padC[offsetof(ModelPart, vtx) - 0xC];
+    void *unk14;
+    Gfx *unk18;
+    Gfx *unk1C;
+    Tex *unk20;
+    u16 *unk24;
+} Img;
+_Static_assert(offsetof(Img, unk8) == offsetof(ModelPart, texWidth) && offsetof(Img, unk14) == offsetof(ModelPart, vtx) &&
+                   offsetof(Img, unk18) == offsetof(ModelPart, dl) && offsetof(Img, unk1C) == offsetof(ModelPart, tri) &&
+                   offsetof(Img, unk20) == offsetof(ModelPart, tex) && offsetof(Img, unk24) == offsetof(ModelPart, pal),
+               "Img must follow ModelPart");
+#else
 typedef struct Img {
     s8 unk0, unk1, unk2, unk3, unk4, unk5;
     u8 unk6;
@@ -21,13 +44,23 @@ typedef struct Img {
     Tex *unk20;
     u32 unk24;
 } Img;
+#endif
 extern u16 D_80047EB2;
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
+#ifdef TARGET_PC
+/* PC: a word holds the 32-bit value the N64 writes, and an address goes into its word whole: the callers pass
+ * DL_ADDR (port.h) as gDPSetTextureImage's i and gDPAddrWords's p. */
+#define gDPWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
+#define gDPAddrWords(pkt, a, p) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = DL_ADDR(p); }
+#define gDPSetTextureImage(pkt, f, s, w, i) { Gfx *_g = (Gfx *)(pkt); \
+    _g->w0 = _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w)-1, 0, 12); _g->w1 = (i); }
+#else
 #define gDPWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (b); }
 #define gDPSetTextureImage(pkt, f, s, w, i) gDPWords(pkt, _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w)-1, 0, 12), (u32)(i))
+#endif
 #define gDPNoParam(pkt, c) gDPWords(pkt, _SHIFTL(c, 24, 8), 0)
 #define gDPSetTile(pkt, fmt, siz, line, tmem, tile, palette, cmt, maskt, shiftt, cms, masks, shifts) \
     gDPWords(pkt, _SHIFTL(0xF5, 24, 8) | _SHIFTL(fmt, 21, 3) | _SHIFTL(siz, 19, 2) | _SHIFTL(line, 9, 9) | _SHIFTL(tmem, 0, 9), \
@@ -72,7 +105,12 @@ extern u16 D_80047EB2;
     gDPSetTileSize(pkt, 0, 0, 0, ((width) - 1) << 2, ((height) - 1) << 2); \
 }
 
+#ifdef TARGET_PC
+Gfx *func_8000E784(void *part, s16 arg1) {
+    Img *a = part; /* PC: port_decls.h declares the record void * */
+#else
 Gfx *func_8000E784(Img *a, s16 arg1) {
+#endif
     Gfx *g;
     u8 cms, cmt, masks, maskt;
 
@@ -108,6 +146,19 @@ Gfx *func_8000E784(Img *a, s16 arg1) {
         }
     }
     gDPWords(g++, 0xE3001001, 0x8000);
+#ifdef TARGET_PC
+    /* The texels start 8 bytes into the texture, after its header (Tex). */
+    if (a->unk20->unk2 != 1) {
+        gDPLoadTLUT(g++, 15, DL_ADDR(a->unk24));
+        gDPLoadTextureBlock_4b(g++, DL_ADDR((u8 *)a->unk20 + 8), 2, a->unk8, a->unkA, 0, cms, cmt, masks, maskt, 0, 0);
+    } else {
+        gDPLoadTLUT(g++, 255, DL_ADDR(a->unk24));
+        gDPLoadTextureBlock_8b(g++, DL_ADDR((u8 *)a->unk20 + 8), 2, a->unk8, a->unkA, 0, cms, cmt, masks, maskt, 0, 0);
+    }
+    if (a->unk1C != 0) {
+        gDPAddrWords(g, 0xDE010000, a->unk1C);
+    } else {
+#else
     if (a->unk20->unk2 != 1) {
         gDPLoadTLUT(g++, 15, a->unk24 - 0x80000000);
         gDPLoadTextureBlock_4b(g++, (s32)a->unk20 + 8 - 0x80000000, 2, a->unk8, a->unkA, 0, cms, cmt, masks, maskt, 0, 0);
@@ -118,6 +169,7 @@ Gfx *func_8000E784(Img *a, s16 arg1) {
     if (a->unk1C != 0) {
         gDPWords(g, 0xDE010000, a->unk1C - 0x80000000);
     } else {
+#endif
         gDPNoParam(g, 0xDF);
     }
     return g;
