@@ -140,6 +140,7 @@ void func_80118F78_ovl3(Gfx **arg0, s32 arg1, s32 arg2) {
             } else {
                 on = tab->id == arg1;
             }
+            /* gSPModifyVertex (02100000: RGBA): the colours of vertices 0 to 3 */
             if (on) {
                 GW(g++, 0x02100000, 0xA0A0A0FF);
                 GW(g++, 0x02100002, 0xA0A0A0FF);

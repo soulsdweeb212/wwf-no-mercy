@@ -1,7 +1,7 @@
 #include "common.h"
 
 typedef struct { u32 w0, w1; } GfxD8C;
-extern f64 D_80103260;
+extern f64 D_80103260; /* 1.0: the height is scaled by D_80103260 / h * dh */
 void func_800E1448_ovl1(GfxD8C **, void *, s32, s32, s32, s32, s32, s32, s32);
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))
@@ -13,6 +13,10 @@ void func_800E1448_ovl1(GfxD8C **, void *, s32, s32, s32, s32, s32, s32, s32);
     gImmp1(pkt, 0xE1, (_SHIFTL(s, 16, 16) | _SHIFTL(t, 0, 16))); \
     gImmp1(pkt, 0xF1, (_SHIFTL(dsdx, 16, 16) | _SHIFTL(dtdy, 0, 16))); }
 
+/* Draws the texels tex of a picture with texture rectangles, its top left corner at (x, y): w columns of texture rows
+ * texw texels wide, and h rows stretched to dh lines. It goes in tiles of 64 columns by 48 rows (24 when fmt is not
+ * 0: texels of 8 bits or more), each loaded by func_800E1448_ovl1 with one more texel on every side, and clips them
+ * to the 480 by 240 screen. func_800DC3C0_ovl1 draws a picture at its own size with it. */
 void func_800DACD8_ovl1(GfxD8C **gfxp, void *tex, s32 fmt, s32 x, s32 y, s32 texw, s32 h, s32 w, s32 dh)
 {
     GfxD8C *gfx = *gfxp;

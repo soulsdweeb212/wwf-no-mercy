@@ -44,6 +44,10 @@ void func_8001089C(void *, s32, s32);
 void func_80023598(void *, void *, void *, s32);
 void func_80023AC4(void *, void *, void *);
 
+/* Among what it sets up: it loads the 26 effect sprite slots D_80088198 (func_8000F944): slot i gets
+ * the texture 0x10AF + i and the palette 0x10A2 + i (0x10AE from slot 12 on), each palette turned into IA16 from its
+ * green channel (func_80010800, mode 1); and it makes the sprites' four vertices D_80088158 (func_8001072C), a square
+ * 80 units wide around the origin, s and t from about 0.5 to 31.5 texels, colour black and opaque. */
 void func_80023E9C(void) {
     u32 i;
     u32 lim;

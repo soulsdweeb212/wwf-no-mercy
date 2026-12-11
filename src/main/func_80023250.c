@@ -10,6 +10,11 @@ typedef struct Tex {
 } Tex;
 #define GFX(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (b); }
 
+/* Writes an effect sprite's material list at arg1 and returns the address of its last command, the end of the list,
+ * which the caller (func_8002365C) writes over. tex is the sprite's pair of buffers (func_8000F944): the texture, an
+ * 8-byte header whose bytes 4 to 7 are cms, cmt, masks and maskt, then 4-bit texels; and its 16-entry palette. With
+ * lod (func_8002365C passes the sprite's kind) below 6 the alpha is compared against dither noise. The commands: render mode, alpha compare, colour combiner,
+ * the palette's load, then the texture's (1 << masks by 1 << maskt texels). */
 Gfx *func_80023250(Tex *tex, Gfx *arg1, u16 lod) {
     Gfx *gfx = arg1;
     u8 fmt = tex->unk0[4];

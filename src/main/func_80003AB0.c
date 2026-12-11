@@ -7,6 +7,13 @@ extern char D_16C31D8[];
 extern char D_1BD150[];
 extern u32 *D_80062C10;
 extern u32 *D_80062C14;
+/* Builds the resource tables, once at start. The game's data (models, textures, palettes, pictures and more) is
+ * 0x4C02 resources, with ids 1 to 0x4C02, stored in the ROM from D_1BD150 on.
+ * - D_80062C10 gets the resource table, read from the ROM at D_16C31D8 (0x1300C bytes): one u32 per resource plus one
+ *   at the end, each the offset of its resource's data from D_1BD150. Bit 0 set marks a resource that is compressed
+ *   (LZSS, func_80003D64); a resource ends where the next one starts.
+ * - D_80062C14 gets each resource's size in RAM, one u32 per resource: for a compressed one the unpacked size, the
+ *   first word of its data, read from the ROM; for the others the distance to the next resource. */
 void func_80003AB0(void)
 {
   u32 *tmp;

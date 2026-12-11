@@ -42,6 +42,13 @@ Gfx *func_80023250(Tex *, Gfx *, u16);
 void func_80023598(SDC *, s32 *, Gfx *, s32);
 u32 func_80034AE0(s32 *);
 
+/* Steps the effect sprite n (D_80085720[n]) every second call: writes the next of its three display lists and hands
+ * it on with the sprite's four vertices (func_80023598). A sprite of kind k shows D_80052CB4[k] frames, from the slot
+ * D_80052CBC[k] of D_80088198 on. A frame: the primitive colour of the kind, from four tables of one byte per kind
+ * (red D_80052CC4, green D_80052CCC, blue D_80052CD4, alpha D_80052CDC), or in the grey mode (D_80047EB0 is 1) a
+ * fixed grey (white for kind 6); the material list (func_80023250); IA16 palettes on; the four vertices D_80088158,
+ * drawn as two triangles; then palettes back to RGBA16. After the last frame the list is only the end, and
+ * D_800A9C70[n] gets 1 at +0x00 and -1 at +0x03. */
 void func_8002365C(s16 n) {
     u16 frame;
     u16 type;

@@ -10,6 +10,14 @@ extern void bzero(void *, int);
 extern Blk *D_800435F0;
 extern int D_800A945C;
 extern Blk D_8016E000;
+/* The game's heap allocator: returns a block of at least arg0 bytes, or NULL when no free block is large enough.
+ * - The heap is 0x221800 bytes at D_8016E000, cleared to zero on the first call. Its free blocks form a circular list
+ *   in address order, and D_800435F0 points at the list where the last search ended.
+ * - Every block starts with a 16-byte header (Blk): the next free block, the block's size in 16-byte units (header
+ *   included), and a magic word: 0xBABEFACE on a free block, 0xCAFE4ABE on one in use.
+ * - A request is rounded up to 16-byte units, plus one unit for the header. The search takes the smallest free block
+ *   that fits (best fit): an exact fit leaves the list, a larger one gives the request from its end.
+ * - It returns the address just after the header. D_800A945C counts the blocks in use. */
 Blk *func_800007D4(unsigned int arg0)
 {
   Blk *prev = D_800435F0;

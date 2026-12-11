@@ -219,6 +219,8 @@ void func_80139B90_ovl5(s32 arg0, s32 arg1, s32 x, s32 y, s32 w, s32 h, s16 file
     } else {
         GW(dl++, 0xE200001C, 0x00504240);
     }
+    /* With flags 1: IA16 palettes, and the texels below tagged IA (format 3), which the RDP still looks up in the
+     * palette; otherwise RGBA16 palettes and colour-indexed texels (format 2). */
     if (flags == 1) {
         GW(dl++, 0xE3001001, 0xC000);
     } else {

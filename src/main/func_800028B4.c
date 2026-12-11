@@ -32,6 +32,10 @@ extern u8 D_80062B88[][4][4];
 
 #define GFX(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (b); }
 
+/* Writes the commands that draw the meshes from D_80061D40[first] on that share its key, and returns the index after
+ * them. For each mesh: its matrix mtxIdx as the RSP's whole transform (gSPForceMatrix: DC38000E and DB0C0000
+ * 0x10000), then its vertices, at most 32 per G_VTX. Then for each mesh with a list: its primitive and environment
+ * colours (D_80062B68 and D_80062B88, by its owner's colour) and a call of its list. */
 s16 func_800028B4(Gfx **gfxp, s16 mtxIdx, s16 first) {
     u32 i;
     Mesh *m;

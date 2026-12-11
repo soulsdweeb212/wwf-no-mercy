@@ -57,7 +57,10 @@ extern s16 D_8009FDE0, D_800A8968, D_800A9352;
 /* Builds the models of an arena: D_800785B0 is the chain of 2 + 1 + 10 + 4 * 3 parts (the last 12 are three parts turned
  * by 0, 90, 180 and 270 degrees), D_8007A290 a single part that only exists with bit 0x100000 of D_80097EC0, and D_8007A3B0
  * (7 parts) with D_8007AB28 the set that is only shown with bit 0x10000. Arena 0x1E has only the first 2 and the 12 parts and
- * uses the list of arena 1 for the second one. */
+ * uses the list of arena 1 for the second one. Each corner of the ring is three model parts (Sprite here is
+ * func_8000C398.c's model part, 0x34 bytes): the meshes D_800500A0 (0x54B, 0x54C, 0x54D; with bit 0x10000, D_800500A8,
+ * whose first is 0x569) with the palettes D_800500B0 (0x7F7, 0x7F9, 0x7FB), each part's texture the id after its
+ * palette (func_8000C58C, func_8000CA18). */
 void func_8001B548(s16 arg0) {
     f32 mtx[4][4];
     Model *model = D_800785B0;

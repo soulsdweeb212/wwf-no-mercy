@@ -8,6 +8,10 @@ extern s32 D_800BD94C;
 extern char D_1000010;
 extern s32 func_80034AE0(s32);
 #define GW(a, b, c) { Gfx *_g = (a); _g->w0 = (b); _g->w1 = (c); }
+/* Writes the first commands of the display list D_8005D8E0[D_80043610]: segments 0 and 1, the perspective
+ * normalisation arg0->f4 and a call of the list at 0x01000010. With arg1 it also sets the colour image arg0->f0 (480
+ * pixels wide, 16-bit) and clears lines 0 to 239 with fill rectangles, 80 strips of 3 lines (fill colour 0x00010001).
+ * Then the texture, geometry, cycle type and RGBA16 palette settings. */
 Gfx *func_80002BB4(In *arg0, s16 arg1) {
     Gfx *g;
     u32 i;

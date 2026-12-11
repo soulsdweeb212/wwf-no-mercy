@@ -7,6 +7,9 @@ extern void func_8000062C(s32, void *, s32);
 extern void func_80003D64(void *, s32);
 extern void func_8000093C(void *);
 
+/* Loads the resource arg1 into RAM at arg2 and returns its descriptor (func_80003BD0). A compressed resource is read
+ * whole into a heap block, unpacked into arg2 (func_80003D64) and the block freed; when the heap has no room for it,
+ * nothing is loaded and the descriptor returned is all zeros. Any other resource is read straight to arg2. */
 V func_80003C94(u16 arg1, s32 arg2) {
     V v;
     void *p;

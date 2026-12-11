@@ -1,5 +1,11 @@
 #include "common.h"
 
+/* Unpacks a compressed resource (LZSS with a 4 KiB window) from arg0 into dst. arg0 starts with the unpacked size,
+ * a word, then the packed stream: a flag byte, then 8 items, one per flag bit from bit 0 up. A set bit is one byte
+ * copied as it is; a clear bit is two bytes, a 12-bit place in the window and a 4-bit length, that repeat 3 to 18
+ * earlier bytes. The window starts 0x12 bytes before its end, as in the classic LZSS, and places before the start of
+ * the output read as zeros. It clears the first 0x1000 bytes of dst (fewer when the resource is smaller) before it
+ * starts. */
 void func_80003D64(int *arg0, u8 *dst)
 {
   int len = *arg0;
