@@ -145,8 +145,8 @@ typedef struct MeshRing {
 _Static_assert(sizeof(MeshPart) == 0x20 && sizeof(TexPart) == 0x20 && sizeof(MeshRing) == 0x48,
                "the PC layouts of MeshPart, TexPart and MeshRing");
 
-/* One wrestler's animation stream, 0xC0 bytes on the N64, only used in src/main: func_80011D64 sets up the four in
- * D_80069F20 and func_80011340 reads a resource piece by piece into the two buffers in turn. The addresses take 8
+/* An entry of D_80069F20, 0xC0 bytes on the N64, only used in src/main: func_80011D64 sets up the four,
+ * and func_80011340 reads a resource piece by piece into the two buffers in turn. The addresses take 8
  * bytes each here. The queues are Nintendo's OSMesgQueue (two thread pointers, three counts, the messages' address),
  * which the port's functions fill in. */
 typedef struct AnimChannel {
@@ -175,7 +175,7 @@ typedef struct AnimChannel {
 } AnimChannel;
 extern AnimChannel D_80069F20[4];
 
-/* Arrays of the records above and of port.h's, one row or entry for each wrestler except where noted. Game files give
+/* Arrays of the records above and of port.h's, four rows or entries except where noted. Game files give
  * them N64 sizes, which do not fit the PC layouts, so the PC declares them here. */
 extern ModelPart D_800A4050[4][28]; /* on the N64 D_800A4460 is [0][20], and D_800A4070 and D_800A4480 are texture
                                      * fields inside it */
@@ -189,7 +189,7 @@ extern TexPart D_800767E0[4][4];
 extern MeshRing D_800765A0[4][4];
 extern u8 *D_80076CF8[4][2];        /* heap blocks */
 
-/* The display lists that func_80010314 allocates and returns for the models of an arena and the items, s32 in the game
+/* The display lists that func_80010314 allocates and returns in several arrays, s32 in the game
  * files. Each belongs to an array of model parts. */
 extern Gfx *D_8007A044;
 extern Gfx *D_8007A07C;
@@ -215,8 +215,8 @@ extern Gfx *D_8008902C;
  * rewrites. The N64 code also names its second word, D_8005087C. */
 extern Gfx D_80050878[3];
 
-/* The three display lists and the state of an effect sprite, 0x608 bytes on the N64, where the lists' commands have 8
- * bytes. The N64 code also names the four state bytes of the first record, D_80085D20 to D_80085D23. */
+/* Three display lists and four state bytes, 0x608 bytes on the N64, where the lists' commands have 8 bytes. The N64
+ * code also names the four state bytes of the first record, D_80085D20 to D_80085D23. */
 typedef struct EffectLists {
     Gfx dl[3][0x40];
     u8 frame; /* N64 +0x600 */

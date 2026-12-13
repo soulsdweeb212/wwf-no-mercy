@@ -10,11 +10,17 @@ void func_80001684(void *, s32);
 void func_8000FE4C(void *arg0, u8 r, u8 g, u8 b, u8 a) {
     Gfx *gp;
     Gfx *p0, *p1, *p2, *p3, *p4, *e0, *e1;
+#ifndef TARGET_PC
     u32 *w;
+#endif
     u32 i;
     u32 cr = r, cg = g, cb = b, ca = a;
     if (*(Gfx **)((u8 *)arg0 + 0x10) == NULL) {
+#ifdef TARGET_PC /* on PC, 0x60 commands of 16 bytes */
+        *(void **)((u8 *)arg0 + 0x10) = func_800007D4(0x60 * sizeof(Gfx));
+#else
         *(void **)((u8 *)arg0 + 0x10) = func_800007D4(0x300);
+#endif
         func_80001684(arg0, 0);
         func_8000161C(arg0);
         *(f32 *)(*(u8 **)((u8 *)arg0 + 0x14) + 0x24) = -60000.0f;
@@ -26,7 +32,9 @@ void func_8000FE4C(void *arg0, u8 r, u8 g, u8 b, u8 a) {
     p2 = gp++;
     p3 = gp++;
     p4 = gp++;
+#ifndef TARGET_PC
     w = (u32 *)gp - 1;
+#endif
     p0->w0 = 0xE7000000; p0->w1 = 0;
     p1->w0 = 0xFA000000; p1->w1 = (cr << 24) | (cg << 16) | (cb << 8) | ca;
     p2->w0 = 0xE200001C; p2->w1 = 0x504240;
@@ -34,10 +42,16 @@ void func_8000FE4C(void *arg0, u8 r, u8 g, u8 b, u8 a) {
     p4->w0 = 0xE3000A01; p4->w1 = 0;
     i = 0;
     do {
+#ifdef TARGET_PC /* on PC, a command is two words of 8 bytes: the fields, not steps of 32-bit words */
+        gp->w0 = (((i + 1) << 4) & 0xFF0) | 0xF677C000;
+        gp->w1 = (i << 4) & 0xFF0;
+        gp++;
+#else
         w += 2;
         gp++;
         w[-1] = (((i + 1) << 4) & 0xFF0) | 0xF677C000;
         w[0] = (i << 4) & 0xFF0;
+#endif
         i++;
     } while (i < 0x3C);
     e0 = gp++;

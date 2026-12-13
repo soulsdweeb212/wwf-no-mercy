@@ -28,7 +28,11 @@ void func_80021F38(s32 arg0, s16 arg1) {
     Obj **row;
     s32 i;
     e->f0C = (u8 *)func_800007D4(0x540);
+#ifdef TARGET_PC /* on PC, 0x18 commands of 16 bytes */
+    e->f10 = (u8 *)func_800007D4(0x18 * sizeof(Gfx));
+#else
     e->f10 = (u8 *)func_800007D4(0xC0);
+#endif
     func_80021D64(e->f10);
     row = D_80084370[arg0];
     for (i = 0; i < 6; i++) {

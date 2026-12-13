@@ -9,10 +9,14 @@ typedef struct Sprite {
     u8 pad0[0x34];
 } Sprite;
 
+#ifdef TARGET_PC /* on PC, port.h's SpritePair: the two addresses take 8 bytes each */
+typedef SpritePair Image;
+#else
 typedef struct Image {
     s32 unk0;
     s32 unk4;
 } Image;
+#endif
 
 extern Model D_801532E0[];
 extern Image D_80153730[];

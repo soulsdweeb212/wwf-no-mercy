@@ -6,10 +6,14 @@ typedef struct {
     u8 pad18[0xDC - 0x18];
 } Model;
 
+#ifdef TARGET_PC /* on PC, port.h's SpritePair: the two addresses take 8 bytes each */
+typedef SpritePair Image;
+#else
 typedef struct {
     s32 unk0;
     s32 unk4;
 } Image;
+#endif
 
 extern s32 D_80097EC0;
 extern u16 D_80144B80[];

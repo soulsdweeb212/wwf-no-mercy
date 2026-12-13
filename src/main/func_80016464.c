@@ -39,7 +39,7 @@ void func_80019D88(s16, void *);
 
 void func_80016464(char *p, s16 id, s16 mode) {
 #ifdef TARGET_PC
-    /* PC: b is the wrestler's row of model parts, whose size is not the N64's, so the PC indexes it: 0x410 is part
+    /* PC: b is the row of model parts, whose size is not the N64's, so the PC indexes it: 0x410 is part
      * 20, 0x444 part 21, and 0x430 and 0x434 are the addresses of part 20's texture and palette. */
     ModelPart *b;
     char *q;

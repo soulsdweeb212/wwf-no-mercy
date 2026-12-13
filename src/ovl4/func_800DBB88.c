@@ -17,7 +17,11 @@ extern void func_800DB654();
 extern void func_800DB954();
 typedef struct { char pad0[0x14]; char *p14; char pad18; s8 f19; char pad1a[0x82]; char f9C[4]; } S20B0;
 extern S20B0 D_801520B0;
+#ifdef TARGET_PC /* on PC, two lists of 0x100 commands, 16 bytes each (the N64's 0x800 bytes hold 0x100 of 8) */
+extern Gfx D_80152190[2][0x100];
+#else
 extern u32 D_80152190[];
+#endif
 extern s16 D_80153190;
 
 void func_800DBB88(void) {
@@ -27,7 +31,9 @@ void func_800DBB88(void) {
     f32 a = 240.0f;
     f32 b = -1.0f;
     u32 i;
+#ifndef TARGET_PC
     u32 *p;
+#endif
 
     func_8000A4DC(1);
     func_800015B4(&D_801520B0, 5, z, z, z);
@@ -40,12 +46,19 @@ void func_800DBB88(void) {
     *(u32 *)D_801520B0.p14 |= 0x80;
     *(f32 *)(D_801520B0.p14 + 0x24) = -5000.0f;
     *(f32 *)(D_801520B0.p14 + 0x20) = 100.0f;
+#ifdef TARGET_PC
+    for (i = 0; i < 2; i++) {
+        D_80152190[i][0].w0 = 0xDF000000;
+        D_80152190[i][0].w1 = 0;
+    }
+#else
     p = D_80152190;
     for (i = 0; i < 2; i++) {
         p[0] = 0xDF000000;
         p[1] = 0;
         p += 0x200;
     }
+#endif
     D_80153190 = 0;
     func_800DB654();
     func_800DB954();

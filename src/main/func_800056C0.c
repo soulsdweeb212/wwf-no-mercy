@@ -42,9 +42,11 @@ s32 func_800056C0(void) {
     s32 ret;
     u32 i;
 
+#ifndef TARGET_PC /* not on PC: a pointer does not fit the 12-byte entry, and no file that the port compiles reads it */
     for (i = 0; i < 4; i++) {
         D_8009EDA0[i].p = &D_80063388[i];
     }
+#endif
     func_80036B60(queue, msg, 1);
     func_80036F30(5, queue, 1);
     ret = func_80034770(queue, &D_80063538, D_80063388);

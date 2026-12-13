@@ -40,7 +40,11 @@ void func_800DFED0(s16 sec, s16 min) {
         d = digits[i];
         if (D_801532C8[i] != d) {
             D_801532C8[i] = d;
+#ifdef TARGET_PC /* on PC, an entry is port.h's SpritePair, 16 bytes */
+            func_8000FA54(&D_801532E0[i], (SpritePair *)D_80153730 + d, D_80144B54[i], 208.0f);
+#else
             func_8000FA54(&D_801532E0[i], D_80153730 + d * 8, D_80144B54[i], 208.0f);
+#endif
         }
     }
 }

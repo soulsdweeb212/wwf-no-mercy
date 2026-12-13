@@ -15,7 +15,11 @@ void func_80021D64(Gfx *g) {
     CMD(g, 0xD9FFF9FF, 0);
     CMD(g, 0xE200001C, 0x0F0A4000);
     if (D_80047EB2 == 0) {
+#ifdef TARGET_PC /* on PC, a 32-bit command word */
+        CMD(g, 0xFC45FE8B, (u32)-0x604);
+#else
         CMD(g, 0xFC45FE8B, -0x604);
+#endif
         CMD(g, 0xE3000A01, 0);
     } else {
         CMD(g, 0xFC45FEA3, 0xF00FF83F);

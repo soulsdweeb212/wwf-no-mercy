@@ -1,7 +1,12 @@
 #include "common.h"
 
 typedef struct V_80021B10 { s16 a, x, y, pad[5]; } V;
+#ifdef TARGET_PC /* on PC, a row is ten pointers, as func_80021F38.c has it; the last four hold s16s */
+typedef struct { void *p[6]; s16 v[7]; s16 pad[9]; } S;
+_Static_assert(sizeof(S) == 10 * sizeof(void *), "a row of D_80084370");
+#else
 typedef struct { void *p[6]; s16 v[7]; s16 pad; } S;
+#endif
 typedef struct { f32 a, b, c; u8 pad[0x1C]; } T;
 extern s8 D_80052848[];
 extern s8 D_8005284C[];
