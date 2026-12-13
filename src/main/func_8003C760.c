@@ -4,7 +4,7 @@
  * asm: asm/nonmatchings/main/func_8003C760.s
  */
 /* func_8003C760: the CPU exception and interrupt handler of the game: libultra __osExceptionPreamble (the first four instructions)
- * and __osException (inferred; exceptasm.s, 2.0J as far as the library version is known). Two pieces of it lie behind its end, in func_8003CCEC: send_mesg and, entered by
+ * and __osException (inferred; exceptasm.s of libultra 2.0L, whose code equals the ROM's; 2.0J's does not). Two pieces of it lie behind its end, in func_8003CCEC: send_mesg and, entered by
  * the beq at 0x8003C964, handle_CpU (0x8003CDA8); the thread queue and dispatch routines func_8003CDDC..func_8003CF44 follow.
  * Compared with Revenge's __osExceptionPreamble (2.0I) the instructions are the same except for two: in the cart path the `li a0, 0x10` now
  * stands in the delay slot of its own jal and the beqz before it has a nop. So here the cart event is always posted as event 2,

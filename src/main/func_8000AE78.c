@@ -1,3 +1,10 @@
+/* func_8000AE78: turns a wrestler's id (a) into his row. Suggested name: wrestlerRow(id).
+ *
+ *     an id of the form 0xBnn:  a - 0xAAD  (0xB01 gives 0x54)
+ *     else:                     the i of 0 to 0x53 whose D_80047124[i] starts with the id, or 0 when none does
+ *
+ * func_8000B4B8 and func_8000B560 take the row. That the id is a wrestler's is inferred from func_8000BAD8, which
+ * builds a wrestler's record for a match from an id and a costume. */
 #include "common.h"
 
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80007F94 */

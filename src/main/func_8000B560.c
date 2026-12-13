@@ -1,3 +1,8 @@
+/* func_8000B560: returns the address of the 216-byte record of row a (func_8000AE78), the one that a wrestler's
+ * costumes share. Suggested name: wrestlerRecord(row).
+ * - Rows 0x54 to 0x65 lie in the table D_80047E9C, when it is there (not 0).
+ * - Rows 1 to 0x54 lie in the table D_80047E94.
+ * - For any other row, or while D_80047E94 is 0, it returns the spare record D_800696C0. */
 #include "common.h"
 
 #ifndef TARGET_PC /* on PC, port_decls.h declares D_80047E90, D_80047E94, D_80047EA0 and D_80047EA4 */

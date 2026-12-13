@@ -1,3 +1,5 @@
+/* func_8000A690: returns the index (0 to 0x64) of the entry with id a and costume b in the parallel tables D_800BD4D0
+ * (ids) and D_800A9358 (costumes), or 0 when there is none. Suggested name: findIdAndCostume(id, costume). */
 #include "common.h"
 
 struct E { u16 id; u16 x; };
