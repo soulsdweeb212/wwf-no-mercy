@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct Gfx {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 typedef struct Tex {
     u8 pad0[4];
     u32 addr;
@@ -21,7 +23,9 @@ typedef struct Sprite {
 } Sprite;
 #define GFX(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (b); }
 extern u32 D_80144800[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000F3B0 */
 void func_8000F3B0(Gfx **, u32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32);
+#endif
 
 void func_800DBE60(Gfx **dl, Sprite *spr) {
     Gfx *gfx;

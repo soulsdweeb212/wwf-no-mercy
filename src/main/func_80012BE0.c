@@ -28,12 +28,16 @@ extern f32 *D_80047FE0[];
 extern s8 D_8006A268[];
 extern Joint D_80091CC0[];
 extern Bone D_800A1130[][23];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80001E08 */
 void func_80001E08(Mtx40 *, Mtx40 *, Mtx40 *);
+#endif
 void func_80010E50(Mtx40 *, f32, f32, f32);
 void func_80010FC4(Mtx40 *, f32, f32, f32);
 void func_80038A00(Mtx40 *, f32, f32, f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80038AC0 and func_80038B20 */
 void func_80038AC0(Mtx40 *, f32, f32, f32);
 void func_80038B20(Mtx40 *, f32, f32, f32, f32 *, f32 *, f32 *);
+#endif
 
 void func_80012BE0(s16 p) {
     Mtx40 mats[20];

@@ -27,7 +27,9 @@ extern P *D_80159618;
 extern P *D_8016B8E8;
 extern u16 D_8014D228[];
 extern double D_801501B0;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800FCEB4 */
 extern void func_800FCEB4();
+#endif
 void func_80105934(void)
 {
   S *a = D_8015A6F0;

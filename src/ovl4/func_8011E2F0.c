@@ -4,24 +4,34 @@ typedef struct E {
     char p0[0x18]; s32 f18; char p1C[0x44]; s32 f60; char p64[0x10]; s32 f74; char p78[0xA]; u16 h82; u16 h84; char p86[4]; u16 h8A; char p8C[0x16]; s16 hA2; s16 hA4; s16 hA6; char pA8[0xA]; s16 hB2; char pB4[0x18]; u16 hCC; char pCE[0x2E]; f32 fFC; char p100[0xC]; s32 f10C;
 } E;
 typedef struct { char p0[0x2C]; E *f2C; E *f30; } A;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
 void func_800EB6D4(E *, s32);
+#endif
 void func_800EBBF4(E *, f32 *);
 void func_800EC880(E *, s32);
 void func_800EC8EC(E *, E *);
 void func_800ED6E8(E *);
 s32 func_800ED954(E *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80112074 */
 void func_80112074(E *, E *);
+#endif
 s32 func_8011241C(E *, E *, s32);
 s32 func_8011CD3C(E *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C00C and func_8012C928 */
 void func_8012C00C(E *, f32);
 void func_8012C928(E *, f32, s32, s32);
+#endif
 s32 func_8012E040(s32);
 s32 func_8012F660(A *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 and func_8012FFF0 */
 void func_8012F848(E *, s32, s32);
 void func_8012FFF0(E *);
+#endif
 void func_80130180(E *);
 void func_80132C30(E *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80134420 */
 void func_80134420(E *, s32, s32);
+#endif
 void func_801356A4(E *, s32);
 extern s32 D_80097EC0;
 extern s32 D_8014D1E8[];

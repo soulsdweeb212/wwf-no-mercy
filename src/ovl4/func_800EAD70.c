@@ -4,8 +4,13 @@ typedef struct T { u16 f0; u16 pad; u16 f4; char p6[0x2E]; u16 f34; char p36[0x3
 typedef struct P { char p0[0x10]; s32 f10; s32 f14; s32 f18; char p1c[0x88]; s16 fA4; char pa6[0x66]; s32 f10C; char p110[0x188]; s32 f298; char p29c[0x50]; u8 f2EC; } P;
 typedef struct A { char p0[0x2C]; P *p2C; } A;
 extern T D_80159A10[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C00C, func_8012C928 and func_8012F848 */
 int func_8012BF50(); int func_8012C00C(P *, float); int func_8012C928(P *, float, int, int);
 int func_8012F660(); int func_8012F848();
+#else
+int func_8012BF50();
+int func_8012F660();
+#endif
 
 void func_800EAD70(A *a) {
     int r;

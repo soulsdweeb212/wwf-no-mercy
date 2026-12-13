@@ -1,6 +1,8 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct { u32 w0, w1; } Gfx;
+#endif
 extern s8 D_80144720[];
 extern s8 D_80144727;
 

@@ -26,15 +26,21 @@ typedef struct SO {
 } SO;
 extern s32 D_80159280[];
 extern Ent358 D_80159990[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801128C8, func_8012C9B0 and func_8012F848 */
 s32 func_801128C8(SE *, Ent358 *, s32);
 void func_8012F848(SE *, s32, s32);
 void func_8012C9B0(SE *, Ent358 *, s32, f32, s32, s32);
+#endif
 s32 func_800ED9C4(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80130878 */
 s32 func_80130878(Ent358 *, s32);
+#endif
 void func_80125748(SE *, Ent358 *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80112074, func_8012C928 and func_8012CA7C */
 void func_8012CA7C(SE *, Ent358 *, s32, s32);
 void func_8012C928(SE *, f32, s32, s32);
 void func_80112074(s32, SE *);
+#endif
 void func_8012F660(SO *, s32);
 
 void func_80125190(SO *a) {

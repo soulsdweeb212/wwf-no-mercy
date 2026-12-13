@@ -34,12 +34,16 @@ typedef struct Other {
 } Other;
 extern u8 D_8016B599;
 void func_800EB5E0(Obj *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
 void func_800EB6D4(Obj *, s32);
+#endif
 s32 func_800F01B4(Obj *);
 void func_8011D05C(Obj *, s32);
 s32 func_8012DFF4(void);
 s32 func_8012F660(Task *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 void func_8012F848(Obj *, s32, s32);
+#endif
 
 void func_800EF258(Task *arg0) {
     s32 base;

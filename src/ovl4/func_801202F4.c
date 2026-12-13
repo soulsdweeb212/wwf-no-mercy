@@ -1,10 +1,14 @@
 #include "common.h"
 
 extern int func_8012E0DC(int);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E13C */
 extern int func_8012E13C(int, int);
+#endif
 extern s16 func_8012E1B4(int);
 extern int func_8012E294(int, int);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012ED34 */
 extern int func_8012ED34(float, float);
+#endif
 
 int func_801202F4(char *arg0) {
     char *q = *(char **)(arg0 + 0x348);

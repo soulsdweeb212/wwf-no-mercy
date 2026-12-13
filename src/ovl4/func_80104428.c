@@ -2,7 +2,9 @@
 
 #define F(p, t, o) (*(t *)((u8 *)(p) + (o)))
 s32 func_8012E040(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800FCEB4 */
 void func_800FCEB4(s32, ...);
+#endif
 s32 func_801043B4();
 extern void *D_80159618;
 extern void *D_8015A6F0;

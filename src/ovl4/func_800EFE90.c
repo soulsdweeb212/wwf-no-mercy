@@ -1,7 +1,9 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C928 and func_8012F848 */
 extern s32 func_8012F848(void *, s32, s32);
 extern s32 func_8012C928(void *, s32, s32, s32);
+#endif
 extern s32 func_8012F660(void *, s32);
 extern s32 D_80146C28;
 extern s32 D_80146C30;

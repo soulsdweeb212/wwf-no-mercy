@@ -6,7 +6,9 @@ extern u8 D_800A5FB8[];
 extern u8 D_8016AE14[];
 extern u8 D_80090B90[];
 extern u8 D_8009FF78[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
 extern s32 func_800EB6D4(void *, s32);
+#endif
 extern s32 func_8012E040(s32);
 
 void func_800EC940(s32 arg0);

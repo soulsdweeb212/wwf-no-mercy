@@ -6,7 +6,9 @@ extern G *D_8015A6F0;
 extern H *D_8016B8E8;
 extern f64 D_80150400, D_80150408, D_80150410, D_80150418;
 extern f32 D_80159674, D_8015967C;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800FCEB4 */
 extern void func_800FCEB4();
+#endif
 
 void func_80107668(void) {
     s16 s;

@@ -33,7 +33,9 @@ typedef struct
 extern u32 D_80097EC0;
 extern f64 D_8014E9B0;
 extern f64 D_8014E9B8;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
 extern void func_800EB6D4(void *, s32);
+#endif
 s32 func_800EEC9C(S *arg0)
 {
   A *a;

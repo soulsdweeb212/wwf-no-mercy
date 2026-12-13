@@ -39,10 +39,14 @@ typedef struct {
 extern s32 D_800A9950;
 extern f64 D_80151CD0;
 void func_80141880(S0 *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
 void func_800EB6D4(S0 *, s32);
+#endif
 void func_8012EAC4(s32, f32, f32 *);
 f32 func_8012EF14(void *, f32 *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80132F90 */
 s32 func_80132F90(u16);
+#endif
 s32 func_80137D90(S0 *);
 s32 func_8013B884(S0 *, S3 *);
 

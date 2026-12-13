@@ -30,7 +30,9 @@ void func_800FCEB4(s32);
 f32 func_800FD6DC(f32, f32);
 f32 func_8012E0F0(f32);
 f32 func_8012E158(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012ED0C */
 f32 func_8012ED0C(f32, f32);
+#endif
 
 void func_8010C9D8(void) {
     f32 angle;

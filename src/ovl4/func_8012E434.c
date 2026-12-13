@@ -11,7 +11,9 @@ extern f64 D_801510D0;
 f32 sqrtf(f32);
 s32 func_8012E294(s32, s32);
 void func_8012E374(s32, f32 *, s32, f32 *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012ECA0 */
 void func_8012ECA0(f32 *, s32, f32 *);
+#endif
 
 f32 func_8012E434(S *s) {
     f32 a[3];

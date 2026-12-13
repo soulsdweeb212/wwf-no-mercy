@@ -10,11 +10,15 @@ typedef struct {
 } Inner;
 typedef struct { u8 pad[0x2C]; Inner *p; } Outer;
 void func_8012F660(void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 and func_80134420 */
 void func_8012F848(void *, s32, s32);
 void func_80134420(void *, s32, s32);
+#endif
 s32 func_801356A4(void *, s32);
 void func_80140694(void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80142E24 */
 s32 func_80142E24(void *);
+#endif
 s32 func_80144098(void *, f32);
 
 void func_80143A34(Outer *arg0) {

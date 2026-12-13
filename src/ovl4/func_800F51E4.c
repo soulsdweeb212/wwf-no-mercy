@@ -7,7 +7,9 @@ typedef struct { char p0[0x20]; s32 f20; char p24[0x3C]; f32 f60; } S;
 void func_800F559C(void);
 s32 func_800FD694(E *, E *);
 s32 func_8012E040(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA74 */
 f32 func_8012EA74(void *, void *);
+#endif
 extern s32 D_80097EC0;
 extern s32 D_800A9950;
 extern f64 D_8014EF80;

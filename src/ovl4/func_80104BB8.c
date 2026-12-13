@@ -10,7 +10,9 @@ extern S2 *D_8016B8E8;
 extern u16 func_800FD934();
 extern f32 func_8012E434();
 extern int func_8012E578();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800FCEB4 */
 extern void func_800FCEB4();
+#endif
 
 void func_80104BB8(void) {
     char sp10[0x20];

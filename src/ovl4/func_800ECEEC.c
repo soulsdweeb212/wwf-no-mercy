@@ -54,10 +54,14 @@ extern u16 D_8008FA70[][0x224];
 void func_8012FFF0(Man *);
 void func_80130038(Man *);
 void func_800EB5E0(Man *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
 void func_800EB6D4(Man *, s32);
+#endif
 void func_800EB77C(Man *, s32, Man *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB7DC and func_800EC698 */
 void func_800EB7DC(Man *, s32, Man *, s32);
 void func_800EC698(Man *, s32, s32);
+#endif
 s32 func_800EC7D8(Man *, Man *, s32);
 void func_800EC990(Man *, Man *, s32);
 s32 func_800ED518(Man *, Man *);

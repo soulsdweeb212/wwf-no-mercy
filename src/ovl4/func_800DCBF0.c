@@ -1,10 +1,14 @@
 #include "common.h"
 
 extern void func_80010034(void *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80003BD0 */
 extern void func_80003BD0(void *, s32);
+#endif
 extern char D_801589D4[];
 extern char D_80158D30[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80158E90 */
 extern s32 D_80158E90;
+#endif
 extern s16 D_80158E94;
 extern u8 D_80154638[];
 extern char *D_801549D8[];

@@ -3,14 +3,20 @@
 struct B { char p0[0x18]; int st; char p1[0x6E]; unsigned short f8a; char p2[0x27c]; short s308; char p3[6]; struct C *c310; };
 struct C { char p[0x20]; unsigned int f20; };
 struct A { char p[0x2C]; struct B *b; struct B *e; };
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80130878 */
 extern int func_80130878(void *, int);
+#endif
 extern void func_800EB948(void *, int);
 extern void func_8012C00C(void *, float);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C928 and func_8012CA7C */
 extern void func_8012C928(void *, float, int, int);
 extern void func_8012CA7C(void *, void *, int, int);
+#endif
 extern void func_8012F660(void *, int);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 and func_80134420 */
 extern void func_8012F848(void *, int, int);
 extern void func_80134420(void *, void *, int);
+#endif
 extern void func_801356A4(void *, int);
 
 void func_800E9C44(struct A *a) {

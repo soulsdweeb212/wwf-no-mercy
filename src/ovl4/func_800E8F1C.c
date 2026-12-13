@@ -37,13 +37,17 @@ typedef struct
   P *unk2C;
   P *unk30;
 } Obj;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800ED5AC, func_800EE1E4, func_8012C9B0 and func_8012CA7C */
 s32 func_800ED5AC(Obj *);
 void func_800EE1E4(P *);
 void func_8012C9B0(P *, P *, s32, f32, s32, s32);
 void func_8012CA7C(P *, P *, s32, s32);
+#endif
 void func_8012F660(Obj *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 and func_80130878 */
 void func_8012F848(P *, s32, s32);
 s32 func_80130878(P *, s32);
+#endif
 void func_8014291C(P *, P *, s32);
 void func_80142AE4(P *, P *);
 void func_800E8F1C(Obj *a)

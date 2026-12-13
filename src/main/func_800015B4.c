@@ -6,7 +6,9 @@ void func_8000071C(s32 arg0);
 
 struct A { s32 a, b, c, d, e, f; s8 g, h, i; };
 void func_80038820(void *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80038AC0 */
 void func_80038AC0(void *, s32, s32, s32);
+#endif
 void func_800015B4(struct A *arg0, s8 arg1, s32 arg2, s32 arg3, s32 arg4) {
     arg0->g = arg1;
     arg0->h = 0;

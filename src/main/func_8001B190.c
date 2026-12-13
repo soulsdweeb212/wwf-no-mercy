@@ -12,7 +12,9 @@ extern f64 D_80055D18;
 extern f32 D_8007D780;
 extern f32 D_8007D784;
 extern f32 D_8007D788;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80038AC0 */
 void func_80038AC0(void *, s32, s32, s32);
+#endif
 
 void func_8001B190(s32 n) {
     u32 i = 0;

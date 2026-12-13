@@ -28,12 +28,16 @@ extern Row D_8016AE24[];
 void func_800EB948(Man *, s32);
 void func_800EC880(Man *, s32);
 void func_800EC8EC(Man *, Man *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80112074 and func_8012C928 */
 void func_80112074(Man *, Man *);
 void func_8012C928(Man *, f32, s32, s32);
+#endif
 s32 func_8012E294(s32, s32);
 void func_8012F660(Task *, s32);
 void func_8012F848(Man *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80131BD0 */
 void func_80131BD0(Man *, Vec3 *);
+#endif
 
 void func_8012B86C(Task *arg0) {
     Man *man = arg0->unk2C;

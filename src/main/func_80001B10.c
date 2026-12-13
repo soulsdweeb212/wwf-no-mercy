@@ -31,7 +31,9 @@ typedef struct Node {
 } Node;
 
 void func_80038A60(f32 *, f32 *, f32 *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80038B20 */
 void func_80038B20(f32 (*)[4], f32, f32, f32, f32 *, f32 *, f32 *);
+#endif
 extern f64 D_80055810;
 extern f32 D_80062B50;
 extern f32 D_80062B54;

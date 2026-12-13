@@ -17,16 +17,20 @@ typedef struct P {
 } P;
 extern u8 D_8014DB00[];
 extern u8 D_80159990[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 and func_800EB760 */
 s32 func_800EB6D4(void *, s32);
 s32 func_800EB760(void *);
+#endif
 s32 func_800EC880(void *, s32);
 s32 func_800EC8EC(void *, void *);
 s32 func_800EC990(void *, void *, s32);
 s32 func_800ECEEC(void *);
 s32 func_800ED6E8(void *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80112074, func_801227A4 and func_8012FFF0 */
 s32 func_80112074(void *, void *);
 s32 func_801227A4(void *, void *, void *, s32);
 s32 func_8012FFF0(void *);
+#endif
 
 s32 func_8012F660(P *p, u16 f) {
     W *w;

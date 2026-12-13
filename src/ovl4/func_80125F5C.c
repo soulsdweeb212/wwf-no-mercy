@@ -22,7 +22,9 @@ typedef struct
   Obj *b;
 } Arg;
 s32 func_8012D58C(Obj *, void *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EAC4 */
 void func_8012EAC4(int, f32, void *);
+#endif
 s32 func_80125F5C(Arg *arg0)
 {
   char sp10[16];

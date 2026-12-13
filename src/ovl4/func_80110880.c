@@ -3,8 +3,10 @@
 extern char D_8014D1A8[];
 extern double D_80150888;
 extern double D_80150890;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801128C8 and func_8012EA74 */
 extern float func_8012EA74(void *, void *);
 extern int func_801128C8(void *, int, int);
+#endif
 
 int func_80110880(char *a, char *b, int c) {
     float f;

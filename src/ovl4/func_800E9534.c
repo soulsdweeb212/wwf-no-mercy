@@ -9,12 +9,16 @@ s32 func_800E57F8(u8 a, u8 b, u8 c, u8 d);
 
 typedef struct B { u8 pad[0xA4]; s16 a4; u8 pad2[0xF0 - 0xA6]; u8 f0; u8 pad3[0x2F8 - 0xF1]; u8 f2f8; } B;
 typedef struct A { s32 x; u8 pad[0x28]; B *p2c; B *p30; } A;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800ED5AC, func_800EE1E4 and func_8012CA7C */
 extern s32 func_800ED5AC(void);
 extern void func_800EE1E4(void *);
 extern void func_8012CA7C(void *, void *, s32, s32);
+#endif
 extern void func_8012F660(void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 and func_80130878 */
 extern void func_8012F848(void *, s32, s32);
 extern s32 func_80130878(void *, s32);
+#endif
 
 void func_800E9534(A *arg0) {
     u8 t;

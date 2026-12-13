@@ -1,6 +1,8 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct { u32 w0, w1; } Gfx;
+#endif
 typedef struct { u8 pad0; s8 count; s8 off; u8 pad3; s32 f4; Gfx *gp; } S;
 #define T(a) ((((a) * 2) & 0xFF))
 #define V(a) ((((a) * 2) & 0xFF) << 8)

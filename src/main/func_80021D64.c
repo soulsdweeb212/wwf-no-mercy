@@ -1,6 +1,8 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct { u32 w0, w1; } Gfx;
+#endif
 extern u16 D_80047EB2;
 #define CMD(g, a, b) { Gfx *_g = (g)++; _g->w0 = (a); _g->w1 = (b); }
 #define TRI2(g, a, b, c, d, e, f) \

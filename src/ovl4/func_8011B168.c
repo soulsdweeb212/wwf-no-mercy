@@ -6,10 +6,12 @@ typedef struct { char p0[0x24]; u16 h24; char p26[6]; B *b; O *o; } T;
 extern int D_8014D238[];
 extern char D_8014D1A8[];
 extern int func_8012E0DC();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E13C, func_8012E294, func_8012EA9C and func_80132F28 */
 extern int func_8012E13C();
 extern int func_8012E294();
 extern int func_8012EA9C();
 extern int func_80132F28();
+#endif
 
 int func_8011B168(T *t) {
     int r, s1, s2, s4, s6, v, tmp;

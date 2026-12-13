@@ -5,7 +5,9 @@ extern Ent34 D_800A4050[][28];
 extern s16 D_8004912C[];
 extern s8 D_8004FCFC[];
 void func_8000CAF8(void *, s16, s16, s32, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80019550 */
 void func_80019550(s16, s16 *, s8, s32);
+#endif
 
 void func_80019B38(s16 arg0, s16 *arg1, s8 *arg2, s32 arg3) {
     u8 c;

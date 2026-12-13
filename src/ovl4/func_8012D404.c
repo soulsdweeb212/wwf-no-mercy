@@ -2,11 +2,15 @@
 
 extern double D_80151078;
 extern float func_8012E0F0(float);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA74 */
 extern float func_8012EA74();
+#endif
 extern int func_8012EC5C();
 extern void func_8012EE14();
 extern void func_8012EE4C(void *, float, void *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F000 */
 extern float func_8012F000();
+#endif
 extern int func_8012F328();
 
 int func_8012D404(char *a, void *b, float c, float *out) {

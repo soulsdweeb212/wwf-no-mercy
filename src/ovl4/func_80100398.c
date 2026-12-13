@@ -16,7 +16,9 @@ typedef struct S8E { char pad[0x14]; s32 u14; s32 u18; } S8E;
 extern S98 *D_8015A6F0;
 extern S8E *D_8016B8E8;
 extern s16 func_800FD934();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800FCEB4 */
 extern void func_800FCEB4();
+#endif
 
 void func_80100398(void) {
     switch (D_8015A6F0->state) {

@@ -9,12 +9,16 @@ typedef struct S88 {
     u16 j;
 } S88;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800007D4 and func_8000093C */
 s32 func_800007D4(s32);
 void func_8000093C(s32);
+#endif
 void func_80001684(s32);
 void func_8000161C(void *);
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80010980 */
 s32 func_80010980(S88 *p, s32 cnt);
+#endif
 
 void func_8001089C(S88 *p, u16 a, u16 b) {
     if (p->a != 0) {

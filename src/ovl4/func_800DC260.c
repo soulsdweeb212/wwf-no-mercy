@@ -20,8 +20,10 @@ typedef struct {
 
 #define GW(g, a, b) { Cmd *_g = (g)++; _g->w0 = (a); _g->w1 = (b); }
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000C314 and func_8000C4FC */
 void func_8000C314(Quad *, s16, s16, s16);
 void func_8000C4FC(Quad *);
+#endif
 u32 func_80034AE0(void *);
 void func_800DC1B4(Quad *);
 

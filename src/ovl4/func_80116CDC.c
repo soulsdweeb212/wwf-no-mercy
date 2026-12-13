@@ -25,7 +25,9 @@ extern Man D_80159990[];
 extern s32 D_80097EC0;
 extern s32 D_800A9950;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800173C0 */
 void func_800173C0(s32);
+#endif
 s32 func_8011723C(s32);
 s32 func_80117438(s32, s32);
 void func_80117EB0(Man *, s32);

@@ -6,15 +6,23 @@ typedef struct B {
     char pB4[0x35]; u8 uE9; char pEA[2]; u8 uEC; char pED[7]; u8 uF4; char pF5; u8 uF6; char pF7[0x261];
 } B;
 extern B D_80159990[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E2D8 */
 s32 func_8012E2D8();
+#endif
 void func_8011D05C();
 void func_80141880();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB704 */
 void func_800EB704();
+#endif
 void func_800EB77C();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EC698 */
 void func_800EC698();
+#endif
 void func_80126EEC();
 s32 func_8012712C();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80132FFC */
 s32 func_80132FFC();
+#endif
 
 s32 func_801269DC(B *a, B *b) {
     B *s2;

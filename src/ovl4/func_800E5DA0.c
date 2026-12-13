@@ -18,8 +18,10 @@ typedef struct O {
 void func_8001A6AC(s16);
 void func_800EB5E0(O *, s32);
 void func_80120560(O *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F83C and func_8012F848 */
 void func_8012F83C(O *);
 void func_8012F848(O *, s32, s32);
+#endif
 s32 func_80130364(O *, s32, s32);
 extern u8 D_8016B598;
 

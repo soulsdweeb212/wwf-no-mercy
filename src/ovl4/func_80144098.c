@@ -7,7 +7,9 @@ extern Ent D_8016AE30[];
 extern Ent D_8016AE54[];
 extern Ent D_8016AE58[];
 extern f64 D_80151EB0, D_80151EB8;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA74 */
 f32 func_8012EA74(void *, void *);
+#endif
 s32 func_8012F050(Vec *, Vec *, void *, s32, s32, s32);
 void func_80143B94(s32, void *);
 s32 func_80144098(Vec *arg0, f32 arg1) {

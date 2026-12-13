@@ -4,7 +4,9 @@ typedef struct { s32 w[0x30]; } E;
 extern u8 D_80069F22[];
 extern u8 D_80069F23[];
 extern E D_80069F78[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000093C */
 extern void func_8000093C(s32);
+#endif
 extern void func_80010BD8();
 extern void func_80011BAC();
 extern void func_80036CD0(void *, s32, s32);

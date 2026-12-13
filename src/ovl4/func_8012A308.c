@@ -32,10 +32,14 @@ typedef struct
   f32 w;
 } V;
 extern void func_8012C9F4(void *, void *, void *, f32, void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E13C */
 extern s32 func_8012E13C(s32, s32);
+#endif
 extern void func_8012E374(void *, void *, s32, void *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012ECA0 and func_80131BD0 */
 extern void func_8012ECA0(void *, void *, void *);
 extern void func_80131BD0();
+#endif
 s32 func_8012A308(P *p)
 {
   V sp18;

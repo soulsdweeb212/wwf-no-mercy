@@ -21,14 +21,22 @@ typedef struct Task {
 } Task;
 extern s32 D_80159628;
 extern u8 D_80147408[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80131BD0 */
 void func_80131BD0(Obj *, void *);
+#endif
 void func_800159FC(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EBA84 */
 void func_800EBA84(Obj *, s32, s32, s32);
+#endif
 f32 func_80131C40(Obj *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C928 and func_8012EAC4 */
 void func_8012EAC4(s32, f32, void *);
 void func_8012C928(Obj *, f32, s32, s32);
+#endif
 s32 func_80130364(Task *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 void func_8012F848(Obj *, s32, s32);
+#endif
 s32 func_8012F660(Task *, s32);
 
 void func_800EB0DC(Task *arg0) {

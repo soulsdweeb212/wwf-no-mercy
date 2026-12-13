@@ -4,8 +4,10 @@ typedef struct { char p0[0x3C]; s32 i; s32 j; char p1[0x82-0x44]; u16 fl; char p
 typedef struct { char p[0x2C]; Obj *o; } Ent;
 typedef struct { s32 v[45]; } Row;
 extern Row D_8016AE24[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C928 and func_8012F848 */
 extern void func_8012C928(Obj *, float, s32, s32);
 extern void func_8012F848(Obj *, s32, s32);
+#endif
 extern s32 func_8012F660(Ent *, s32);
 
 void func_8012ABD4(Ent *e) {

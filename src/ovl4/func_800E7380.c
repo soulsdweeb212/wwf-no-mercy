@@ -14,15 +14,21 @@ typedef struct O {
     u8 pad8E[0x10];
     s16 f9E;
 } O;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EC698 and func_80130878 */
 s32 func_80130878(O *, s32);
 void func_800EC698(O *, s16, s32);
+#endif
 void func_800EC8EC(O *, O *);
 void func_800EDA98(O *);
 void func_8011CF9C(O *, O *, O *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8011D100 */
 void func_8011D100(O *, s32);
+#endif
 s32 func_8012F660(O *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 and func_80134420 */
 void func_8012F848(O *, s32, s32);
 void func_80134420(O *, s32, s32);
+#endif
 void func_801356A4(O *, s32);
 
 void func_800E7380(O *arg0) {

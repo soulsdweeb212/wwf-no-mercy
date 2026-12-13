@@ -5,7 +5,9 @@ extern s16 D_80153194;
 extern s16 D_8015319A;
 extern s16 D_801531A0;
 extern s16 D_801531A2;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800173C0 */
 void func_800173C0(s32);
+#endif
 void func_800DB560(s32 *, s16, s16, s16, s32);
 void func_800DBE60(s32 *, s16 *);
 

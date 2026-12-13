@@ -9,8 +9,10 @@ extern Q *D_8016B8E8;
 extern Q *D_8016B8EC;
 extern u16 D_8014D258[];
 extern f64 D_80150768;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E1E4 and func_8012EA74 */
 s32 func_8012E1E4(void *, void *);
 f32 func_8012EA74(void *, void *);
+#endif
 void func_800FCEB4(s32);
 
 void func_8010E3F4(void) {

@@ -4,16 +4,24 @@ typedef struct {
     s32 m[4][4];
 } Mtx;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80001580 and func_800015A4 */
 void func_80001580(void *, Mtx *, Mtx *);
 void func_800015A4(void *, u16);
+#endif
 void func_800015AC(void *, u8, u8);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80001E08 */
 void func_80001E08(Mtx *, Mtx *, f32 (*)[4]);
+#endif
 f32 func_800055D8(f32, f32);
 f32 func_80034EF0(f32);
 f32 func_80036460(f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80035040 */
 void func_80035040(Mtx *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+#endif
 void func_800359D0(Mtx *, u16 *, f32, f32, f32, f32, f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80038B20 */
 void func_80038B20(f32 (*)[4], f32, f32, f32, f32 *, f32 *, f32 *);
+#endif
 extern u16 D_80047EBC;
 extern Mtx D_80069850;
 extern Mtx D_80069890;

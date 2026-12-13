@@ -12,12 +12,18 @@ typedef struct Obj {
     char p0[0x2C]; Inner *in;
     char p1[0x38 - 0x30]; int x38; int x3C;
 } Obj;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80130878 */
 extern int func_80130878(int, int);
+#endif
 extern void func_800EBBB4(Inner *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EE1E4 and func_8012CA7C */
 extern void func_800EE1E4(Inner *);
 extern void func_8012CA7C(Inner *, int, int, int);
+#endif
 extern void func_8012F660(Obj *, int);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 extern void func_8012F848(Inner *, int, int);
+#endif
 
 void func_800EA814(Obj *arg0) {
     Inner *p;

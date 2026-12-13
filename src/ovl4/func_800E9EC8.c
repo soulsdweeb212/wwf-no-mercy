@@ -3,9 +3,13 @@
 typedef struct B { char p0[0x18]; int state; char p1[0x86]; short s1; char p2[2]; short s2; } B;
 typedef struct A { char p0[0x2C]; B *b; B *c; } A;
 extern void func_800EBBB4(B *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012CA7C */
 extern void func_8012CA7C(B *, B *, int, int);
+#endif
 extern void func_8012F660(A *, int);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 extern void func_8012F848(B *, int, int);
+#endif
 
 void func_800E9EC8(A *a) {
     func_8012CA7C(a->b, a->c, 0, 0);

@@ -3,8 +3,10 @@
 void func_800015B4(void *, s32, f32, f32, f32);
 void func_8000161C(void *);
 void func_80001684(void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80001E08 and func_80035040 */
 void func_80001E08(void *, void *, void *);
 void func_80035040(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+#endif
 void func_80035750(void *, f32, f32, f32, f32, f32, f32, f32);
 
 void func_800DC3F8(void *arg0) {

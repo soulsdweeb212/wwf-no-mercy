@@ -23,14 +23,20 @@ typedef struct Entry {
     u8 pad[0xB4 - 2];
 } Entry;
 extern Entry D_8016AE30[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 and func_800EBA84 */
 void func_800EB6D4(Obj *, s32);
 void func_800EBA84(Obj *, s32, s32, s32);
+#endif
 s32 func_800ED9C4(void);
 s32 func_8012A400(Obj *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C00C and func_8012C928 */
 void func_8012C00C(Obj *, f32);
 s32 func_8012C928(Obj *, f32, s32, s32);
+#endif
 s32 func_8012F660(Task *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 void func_8012F848(Obj *, s32, s32);
+#endif
 s32 func_80130364(Task *, s32, s32);
 
 void func_800E8A70(Task *arg0) {

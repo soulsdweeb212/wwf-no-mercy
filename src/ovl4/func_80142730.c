@@ -4,7 +4,9 @@ typedef struct { f32 x, y, z; } Vec;
 typedef struct { u8 pad0; s8 cnt; u8 pad2[0x2A]; Vec pts[5]; u8 pad[0x8C - 0x2C - 0x3C]; } Rec;
 extern Rec D_800A9C70[];
 extern f64 D_80151E60;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA74 */
 f32 func_8012EA74(void *, void *);
+#endif
 f32 func_80142730(u8 *arg0, s32 arg1, f32 *arg2) {
     Vec mn, mx, cur;
     f32 best, lo, bestmax, d;

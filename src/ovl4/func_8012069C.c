@@ -44,7 +44,9 @@ extern s8 *D_80146844[];
 extern s8 D_8014689C[];
 
 void func_80120D98(Man *, s32, s32, s32 *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA74 */
 f32 func_8012EA74(Vec3 *, Vec3 *);
+#endif
 f32 func_80142730(Man *, s32, Vec3 *);
 
 /* number of the man (or 100 + item) that the strike hits, -1 = none */

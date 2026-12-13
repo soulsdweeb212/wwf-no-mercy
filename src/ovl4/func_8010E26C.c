@@ -13,9 +13,11 @@ extern char D_80159674[];
 extern char D_8016B9C0[];
 extern S *D_8015A6F0;
 extern u16 D_8014D258[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800FCEB4, func_8012E1E4 and func_8012EA74 */
 extern float func_8012EA74();
 extern int func_8012E1E4();
 extern void func_800FCEB4();
+#endif
 extern double D_80150758, D_80150760;
 
 void func_8010E26C(void) {

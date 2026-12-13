@@ -1,6 +1,8 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000D3F8 */
 extern void func_8000D3F8(void *, void *);
+#endif
 extern char D_8007AC40[];
 extern char D_8007AFB0[];
 extern char D_8007B080[];

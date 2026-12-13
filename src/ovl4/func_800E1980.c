@@ -2,7 +2,9 @@
 
 typedef struct { s32 a; f32 b; f32 c; s32 d; f32 e; s32 f; } Cam58;
 typedef struct { u8 pad[0x1810]; } Obj1810;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80047EB0 */
 extern s16 D_80047EB0;
+#endif
 extern Obj1810 D_80091CC0[];
 extern u8 D_80097D08[];
 extern u32 D_80097EC0;
@@ -45,16 +47,22 @@ void func_80001340(s32);
 void func_800015B4(void *, s32, f32, f32, f32);
 void func_80002268(void *);
 void func_80003044(void *, void *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000E098 */
 void func_8000E098(void *, s32, s32, s32, f32, f32, f32);
+#endif
 void func_8000E6C0(void *, f32, f32, f32);
 void func_8000E70C(void);
 void func_8000FE4C(void *, s32, s32, s32, s32);
 void func_80011D64(void);
 void func_800140B4(s32, s16, s16);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80014494 */
 void func_80014494(s32, f32, s32);
+#endif
 void func_800159FC(s32, s32);
 s32 func_80018258(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8001B220 */
 void func_8001B220(s16);
+#endif
 void func_800231A4(void);
 void func_80023E9C(void);
 void func_8002585C(void);

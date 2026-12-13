@@ -5,7 +5,9 @@ typedef struct {
 } F;
 extern F D_80159990[];
 extern int D_80097EC0;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80138BE0 */
 extern int func_80138BE0();
+#endif
 
 int func_801203D0(F *a) {
     int r, cnt, i, t;

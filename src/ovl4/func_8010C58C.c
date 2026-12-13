@@ -60,7 +60,9 @@ extern W *D_8016B8E8;
 extern W358 *D_8016B8EC;
 f32 func_8012DDD8(f32, f32, s32);
 f32 func_8012E0F0(f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012ED0C */
 f32 func_8012ED0C(f32, f32);
+#endif
 s32 func_8012E040(s32);
 s32 func_800FD934(void);
 void func_800FCEB4(s32);

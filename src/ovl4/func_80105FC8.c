@@ -5,7 +5,9 @@ typedef struct { char pad0[0x38]; s32 unk38; } Sub2E4;
 typedef struct { char pad0[0xEE]; u8 unkEE; char padEF[0x1F5]; Sub2E4 *unk2E4; } Obj8016B8E8;
 typedef struct { char pad0[0x82]; u16 unk82; } Obj80159618;
 void func_800FCEB4(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800FD5FC */
 f32 func_800FD5FC(s32, void *);
+#endif
 s32 func_80106210(void);
 void func_8010A084(void);
 extern u16 D_8014D220[];

@@ -40,17 +40,23 @@ typedef struct {
 } Task;
 
 void func_80017780(s16, s16);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
 void func_800EB6D4(Man *, s32);
+#endif
 void func_800EB77C(Man *, s32, Man *, s32);
 void func_800EC880(Man *, s32);
 void func_800EC8EC(Man *, Man *);
 s16 func_800EE4D4(Wall *);
 void func_8011CF9C(Man *, Man *, Man *);
 void func_8012C974(Man *, Man *, s32, f32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C9B0 and func_8012EAC4 */
 void func_8012C9B0(Man *, Man *, s32, f32, s32, s32);
 void func_8012EAC4(s32, f32, Vec3 *);
+#endif
 void func_8012F660(Task *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 void func_8012F848(Man *, s32, s32);
+#endif
 f32 func_80131C40(Man *, s32);
 
 void func_8011AC94(Task *arg0) {

@@ -37,9 +37,13 @@ extern Man D_80159990[];
 
 s32 func_8012E0DC(s32);
 s32 func_8012E294(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA74 */
 f32 func_8012EA74(Vec3 *, Vec3 *);
+#endif
 s32 func_80130878(Man *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EC698 */
 void func_800EC698(Man *, s32, s32);
+#endif
 void func_8012F848(Man *, s32, s32);
 
 /* two men hold the same opponent: the double-team move starts */

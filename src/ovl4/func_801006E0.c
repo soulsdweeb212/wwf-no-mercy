@@ -8,7 +8,9 @@ extern char *D_8016B8E8;
 extern int D_800A9950;
 extern u8 D_80162A80;
 extern int D_8016B594;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800FCEB4 */
 extern void func_800FCEB4();
+#endif
 extern int func_80100850();
 
 void func_801006E0(void) {

@@ -38,5 +38,7 @@ f32 func_8000567C(f32);
 extern f64 D_80055828;
 
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80001918 */
 void func_80001918(s32, s32, u8 *);
+#endif
 

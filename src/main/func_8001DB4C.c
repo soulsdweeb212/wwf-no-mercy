@@ -36,7 +36,9 @@ void func_80001684(Item *, s32);
 void func_80002268(Item *);
 void func_8000C548(Item *, Item34 *, s32, f32, f32, f32);
 void func_8000C58C(Item *, Item34 *, s32, s32, s32, s32, Item *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000CA18 */
 void func_8000CA18(Item34 *, s16, s16);
+#endif
 
 void func_8001DB4C(void) {
     u32 i, j, k, m;

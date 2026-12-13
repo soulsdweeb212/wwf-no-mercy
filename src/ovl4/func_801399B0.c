@@ -56,14 +56,20 @@ typedef struct Man {
     char pad314[0x44];
 } Man;                                  /* 0x358 */
 extern Item D_8016AE10[7];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C928 and func_8012E13C */
 u16 func_8012C928(Man *, f32, s32, s32);
 s32 func_8012E13C(s32, s32);
+#endif
 s32 func_8012E294(s32, s32);
 void func_8012E374(Vec3 *, Vec3 *, s32, Vec3 *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EAC4 */
 void func_8012EAC4(s32, f32, Vec3 *);
+#endif
 void func_8012EB34(Vec3 *, Vec3 *, Delta *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012ECA0 and func_80131BD0 */
 Vec3 *func_8012ECA0(Vec3 *, Vec3 *, Vec3 *);
 void func_80131BD0(Man *, Vec3 *);
+#endif
 void func_80138F54(Man *, Man *);
 
 /* the flight of a dive: turns and moves the man between two frames of the animation */

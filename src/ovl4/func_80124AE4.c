@@ -54,18 +54,28 @@ typedef struct A
 extern s32 D_8014D1E8[];
 extern f64 D_80150E50;
 extern s32 D_80097EC0;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80112074 */
 void func_80112074(P *);
+#endif
 s32 func_80130170(O *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801128C8 and func_801250C4 */
 s32 func_801250C4(void);
 s32 func_801128C8(O *, s32, s32);
+#endif
 s32 func_800EE4D4(void *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80017780 */
 void func_80017780(s32, s32);
+#endif
 void func_800EBBF4(O *, void *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 and func_8012F848 */
 void func_800EB6D4(O *, s32);
 void func_8012F848(O *, s32, s32);
+#endif
 void func_8012F660(A *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C00C and func_8012C928 */
 void func_8012C00C(O *, f32);
 s32 func_8012C928(O *, f32, s32, s32);
+#endif
 s32 func_8012E040(s32);
 s32 func_801202F4(O *);
 void func_80124AE4(A *a)

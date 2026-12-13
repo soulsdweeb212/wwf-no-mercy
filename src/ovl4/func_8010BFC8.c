@@ -8,7 +8,9 @@ typedef struct { char p0[0x14]; int f14; char p18[0x4C]; int f64; char p68[0x2E0
 extern S *D_8015A6F0;
 extern X *D_8016B8E8;
 extern int func_8012DFF4();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800FCEB4 */
 extern void func_800FCEB4();
+#endif
 
 void func_8010BFC8(void) {
     Q *q;

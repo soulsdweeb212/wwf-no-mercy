@@ -2,11 +2,15 @@
 
 extern s8 D_80144C1C[];
 extern void func_8000CA18(void *, s16, s16);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80010800 */
 extern void func_80010800(s32, s32);
+#endif
 extern void func_800DC5A8(void *, void *);
 typedef struct { u32 a; u32 b; } G;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800DC52C */
 s32 func_800DC52C(void *arg0);
+#endif
 
 void func_800DC6A4(void *arg0, s16 arg1, s16 arg2, s32 arg3);
 

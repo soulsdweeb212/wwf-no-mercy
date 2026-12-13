@@ -125,8 +125,10 @@ void func_800FCEB4(s32);
 s32 func_8012E040(s32);
 
 extern u16 D_8014D218[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800FD5FC and func_8012E1E4 */
 s32 func_8012E1E4(Vec3 *, Vec3 *);
 f32 func_800FD5FC(s32, Vec3 *);
+#endif
 s32 func_8012E294(s32, s32);
 s32 func_8012E0DC(s32);
 

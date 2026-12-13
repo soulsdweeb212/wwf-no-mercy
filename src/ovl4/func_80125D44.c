@@ -24,11 +24,15 @@ typedef struct A {
 } A;
 void func_800EBBF4(W *, s32 *);
 void func_800EC698(W *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80130878 */
 s32 func_80130878(W *, s32);
+#endif
 s32 func_80125F5C(A *);
 s32 func_8012E0DC(s32);
 s32 func_8012E294(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 void func_8012F848(W *, s32, s32);
+#endif
 
 void func_80125D44(A *arg0) {
     s32 anim;

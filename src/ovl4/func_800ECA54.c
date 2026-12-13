@@ -56,10 +56,14 @@ extern f32 D_8014DCC0[];
 extern Man D_80159990[];
 extern Reach D_8016B350[][17];
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EC698 and func_8012EA74 */
 void func_800EC698(Man *, s32, s32);
 f32 func_8012EA74(Vec3 *, Vec3 *);
+#endif
 void func_8012F848(Man *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F9CC */
 void func_8012F9CC(Man *, s32, s32);
+#endif
 s32 func_80130878(Man *, s32);
 
 /* measures one of the 17 moves of a man each time it is called; TRUE when the last one is done */

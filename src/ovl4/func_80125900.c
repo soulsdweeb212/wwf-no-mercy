@@ -37,21 +37,31 @@ typedef struct E358 {
     char pad[0x358];
 } E358;
 extern E358 D_80159990[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
 void func_800EB6D4(E *, s32);
+#endif
 void func_800EB948(E *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EBA84 */
 void func_800EBA84(E *, s32, s32, s32);
+#endif
 void func_800EBBF4(E *, void *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EC698 */
 void func_800EC698(E *, s32, s32);
+#endif
 void func_80125D44(A *);
 s32 func_801260A4(A *);
 s32 func_80126384(E *);
 s32 func_801269DC(E *, E358 *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C00C, func_8012C928 and func_8012E2D8 */
 void func_8012C00C(E *, f32);
 void func_8012C928(E *, f32, s32, s32);
 s32 func_8012E2D8(E *, E *);
+#endif
 void func_8012F660(A *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 and func_80130878 */
 void func_8012F848(E *, s32, s32);
 s32 func_80130878(E *, s32);
+#endif
 void func_80131E08(A *, s32, s32);
 void func_80132AC0(s32);
 void func_80132AE8(s32, u8 *);

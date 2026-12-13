@@ -7,7 +7,9 @@ extern s16 D_8015462C;
 extern s16 D_8015462E;
 extern s16 D_801594D0;
 extern s16 D_801594D4;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800DCC74 */
 void func_800DCC74(void *);
+#endif
 
 void func_800E12F8(s32 arg0) {
     if (D_801594D0 == 0) {

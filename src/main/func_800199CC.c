@@ -3,7 +3,9 @@
 extern u8 D_800A4050[];
 extern s8 D_8004FCFC[];
 extern void func_8000CAF8(void *, s16, s16, s32, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80019550 */
 extern void func_80019550(s16, s16 *, s8, s32);
+#endif
 void func_800199CC(s16 arg0, s16 *arg1, s8 *arg2, u8 arg3, s8 arg4)
 {
   u8 t = *arg2;

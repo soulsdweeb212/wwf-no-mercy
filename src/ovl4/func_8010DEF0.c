@@ -52,8 +52,10 @@ extern s16 D_80145FA8[];
 extern u16 D_8014D218[];
 extern u16 D_8014D258[];
 s32 func_8012E040(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E198 and func_8012ED34 */
 s32 func_8012ED34(f32, f32);
 s32 func_8012E198(s32);
+#endif
 void func_800FCEB4(s32);
 
 void func_8010DEF0(void) {

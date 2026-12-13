@@ -15,12 +15,16 @@ typedef struct A {
 extern s32 D_8014DB60[];
 extern s32 D_80162A7C;
 void func_800EC698(W *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 and func_80130878 */
 s32 func_80130878(W *, s32);
 void func_8012F848(W *, s32, s32);
+#endif
 s32 func_8012069C(W *, s32, s32);
 void func_80121330(W *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C00C and func_8012C928 */
 void func_8012C00C(W *, f32);
 void func_8012C928(W *, f32, s32, s32);
+#endif
 void func_8012F660(A *, s32);
 
 void func_80123058(A *arg0) {

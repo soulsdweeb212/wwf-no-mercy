@@ -18,15 +18,19 @@ typedef struct Task {
 extern s32 D_8014DB60[];
 extern s32 D_80162A7C;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 and func_800EC698 */
 void func_800EB6D4(Man *, s32);
 void func_800EC698(Man *, s32, s32);
+#endif
 void func_800EC880(Man *, s32);
 void func_800EC990(Man *, Man *, s32);
 void func_8012F848(Man *, s32, s32);
 void func_8012FFF0(Man *);
 s32 func_80130878(Man *, s32);
 void func_801399B0(Man *, Man *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80139E74 */
 void func_80139E74(Man *);
+#endif
 s32 func_80139F10(Man *, Man *);
 void func_8013A63C(Man *, s32);
 

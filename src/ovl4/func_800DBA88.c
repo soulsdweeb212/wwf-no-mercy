@@ -2,9 +2,13 @@
 
 extern s32 D_800A10E4[];
 extern s32 D_800A9950;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000AAF4 */
 s32 func_8000AAF4(s16, s16);
+#endif
 s16 func_80013F8C(s16);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80013FA4 */
 s16 func_80013FA4(s16);
+#endif
 
 s16 func_800DBA88(void)
 {

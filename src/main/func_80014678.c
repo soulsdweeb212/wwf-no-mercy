@@ -9,10 +9,14 @@ extern char D_800A4050[];
 extern char D_80071DA0[];
 extern char D_80070D60[];
 extern char D_80070D20[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000093C and func_8000D3F8 */
 void func_8000093C(int);
 void func_8000D3F8(void *, void *);
+#endif
 void func_80010938(void *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800154E0 */
 void func_800154E0(void *, void *);
+#endif
 void func_80014678(s16 arg0)
 {
   int (*new_var)[2];

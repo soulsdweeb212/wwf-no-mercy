@@ -22,7 +22,9 @@ typedef struct Task {
 extern u16 D_8014D218[];
 extern u16 D_8014D220[];
 s32 func_8012E294(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
 void func_800EB6D4(Man *, s32);
+#endif
 
 void func_8013E6C0(Task *arg0) {
     if (arg0->unk20 & D_8014D220[arg0->unk2C->unk60]) {

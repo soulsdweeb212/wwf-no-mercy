@@ -2,10 +2,14 @@
 
 typedef struct { u8 pad[0x18]; s32 state; } A;
 typedef struct { u8 pad[0x2C]; A *a; void *b; } S;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C9B0 */
 extern void func_8012C9B0(void *, void *, s32, f32, s32, s32);
+#endif
 extern void func_8012F660(void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 and func_80134420 */
 extern void func_8012F848(void *, s32, s32);
 extern void func_80134420(void *, void *, s32);
+#endif
 extern s32 func_801356A4(void *, s32);
 
 void func_800EFDB4(S *arg0) {

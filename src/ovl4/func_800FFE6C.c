@@ -43,10 +43,14 @@ extern s8 D_8016B718[];
 extern Actor *D_8016B8E8;
 extern s32 D_8016B9C0;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800FD5FC */
 f32 func_800FD5FC(s32, s32 *);
+#endif
 s32 func_8012DFF4(void);
 s32 func_8012E040(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E1E4 */
 s32 func_8012E1E4(s32 *, s32 *);
+#endif
 
 s32 func_800FFE6C(s32 arg0) {
     s16 buf[8];

@@ -16,7 +16,9 @@ extern u16 D_8014D228[];
 extern f64 D_801504D8;
 extern f32 D_80159674[];
 extern void func_800FCEB4(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA74 */
 extern f32 func_8012EA74(void *, void *);
+#endif
 
 void func_80108E28(void) {
     A6F0 *p;

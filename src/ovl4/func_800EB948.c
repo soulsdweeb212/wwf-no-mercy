@@ -3,8 +3,10 @@
 extern u16 D_80159A18[];
 extern s16 D_80159A30[];
 s32 func_8012E0DC();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E13C and func_8012E294 */
 s32 func_8012E13C();
 s32 func_8012E294();
+#endif
 
 void func_800EB948(u8 *arg0, s32 arg1) {
     if (arg1 == -1) {

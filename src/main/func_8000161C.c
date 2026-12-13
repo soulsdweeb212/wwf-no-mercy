@@ -1,7 +1,9 @@
 #include "common.h"
 
 /* identical to func_80001544 in WCW / nWo  REVENGE (matched), with its names changed by decompdecomp */
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80060BA0 */
 extern s32 D_80060BA0[];
+#endif
 extern s16 D_800619B2;
 extern u8 *D_80046858;
 extern s16 D_80047060;

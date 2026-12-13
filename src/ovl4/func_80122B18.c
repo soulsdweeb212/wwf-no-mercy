@@ -59,7 +59,9 @@ typedef struct Task {
     Man *unk30;
 } Task;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C928 */
 void func_8012C928(Man *, f32, s32, s32);
+#endif
 
 void func_80122B18(Man *man) {
     if (man->unk14 == 0x1A) {

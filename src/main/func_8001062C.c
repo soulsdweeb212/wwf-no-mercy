@@ -5,7 +5,9 @@ typedef struct { u8 p0[0xC]; s32 c; s32 s10; s32 *q; u8 p1[2]; u8 e; } O;
 typedef struct { s32 f0; u8 p[0x28]; s16 g; s16 h; s32 j; s32 i; } Q;
 typedef struct { u8 p0[0xC]; s32 c; s32 s10; Q *q; u8 p1[2]; u8 e; } O2;
 int func_80001684(void *, s8);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000CAA8 */
 void func_8000CAA8(void *);
+#endif
 void func_80010034(void *);
 void func_8000093C(void *);
 

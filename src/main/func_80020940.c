@@ -3,7 +3,9 @@
 typedef struct { char x[0xDC]; } A;
 typedef struct { char x[0x34]; } B;
 extern s16 D_80052334[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80052354 */
 extern int D_80052354[];
+#endif
 extern s16 D_800523CC[];
 extern u16 D_80052738[], D_800527CC[];
 extern int D_8007D88C;
@@ -14,7 +16,9 @@ extern A D_8007EC60[], D_80082D40[];
 extern B D_800820D0[], D_80083500[], D_80083800[], D_80083C98[];
 extern int D_800837B8[], D_80083C58[];
 extern s16 D_80083FDE;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000D3F8 */
 extern void func_8000D3F8();
+#endif
 extern void func_800105B4();
 extern void func_8002173C();
 

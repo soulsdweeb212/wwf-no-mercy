@@ -40,10 +40,14 @@ extern Vec3 D_8014D1A8[4];
 extern s32 D_8014D1D8[4];
 extern s32 D_8014D1F8[4];
 s32 func_8012E0DC(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E13C */
 s32 func_8012E13C(s32, s32);
+#endif
 s32 func_8012E294(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA9C and func_80132700 */
 s32 func_8012EA9C(Vec3 *, Vec3 *);
 s32 func_80132700(Vec3 *, s32, Vec3 *);
+#endif
 
 s32 func_80129B10(Man *own, Man *opp) {
     s32 taken;

@@ -7,15 +7,21 @@ typedef struct E {
 } E;
 typedef struct { char p0[0x14]; s32 f14; char p18[8]; u16 h20; u16 h22; char p24[4]; u16 h28; char p2A[2]; E *f2C; E *f30; } A;
 void func_800EB5E0(E *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
 void func_800EB6D4(E *, s32);
+#endif
 s32 func_800EB970(E *, E *, f32, s32 *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80110880 */
 void func_80110880(E *, E *, u16);
+#endif
 s32 func_801109D8(A *);
 s32 func_80111918(E *, s32);
 s32 func_8012E0DC(s32);
 s32 func_8012E294(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA74 and func_80132700 */
 f32 func_8012EA74(V *, V *);
 s32 func_80132700(V *, s32, V *);
+#endif
 extern s32 D_80097EC0;
 extern s32 D_800A9950;
 extern f64 D_80150880;

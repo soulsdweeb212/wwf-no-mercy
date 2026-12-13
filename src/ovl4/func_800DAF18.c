@@ -40,7 +40,9 @@ extern s8 D_80144731;
 extern s8 D_80144732;
 extern s8 D_80144733;
 extern Model D_80151F00;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80151FDC */
 extern G *D_80151FDC[3];
+#endif
 extern s16 D_80151FE8;
 extern s16 D_80151FEA;
 extern s8 D_80151FEC[6];

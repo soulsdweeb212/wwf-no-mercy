@@ -35,7 +35,9 @@ typedef struct Task {
 } Task;
 extern Man D_80159990[];
 extern u8 D_80162A80;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800173C0 */
 void func_800173C0(s32);
+#endif
 void func_800EB5E0(Man *, s32);
 void func_800EB77C(Man *, s32, Man *, s32);
 s32 func_800EB970(Man *, Man *, f32, s32 *, s32);

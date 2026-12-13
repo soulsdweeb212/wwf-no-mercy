@@ -12,11 +12,15 @@ typedef struct Task {
 } Task;
 extern u8 D_8016B599;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 and func_800EBA84 */
 s32 func_800EBA84(Man *, s32, s32, s32);
 void func_800EB6D4(Man *, s32);
+#endif
 void func_801166B8(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C00C and func_8012C928 */
 void func_8012C00C(Man *, f32);
 void func_8012C928(Man *, f32, s32, s32);
+#endif
 void func_8012F848(Man *, s32, s32);
 s32 func_8012F660(Task *, s32);
 

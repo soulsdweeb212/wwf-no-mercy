@@ -30,10 +30,14 @@ typedef struct { s32 v[45]; } Row;
 extern Row D_8016AE24[];
 extern f64 D_80150F88, D_80150F90;
 void func_800EB948(void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C928 */
 void func_8012C928(void *, f32, s32, s32);
+#endif
 void func_8012F660(void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 and func_80131BD0 */
 void func_8012F848(void *, s32, s32);
 void func_80131BD0(void *, void *);
+#endif
 void func_80141D70(s32, s32, s32);
 
 void func_8012AF68(Ctl *arg0) {

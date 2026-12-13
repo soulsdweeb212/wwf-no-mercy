@@ -3,7 +3,9 @@
 #define F(p, t, o) (*(t *)((u8 *)(p) + (o)))
 extern void *D_8015A6F0;
 extern void *D_8016B8E8;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800FCEB4 */
 extern s32 func_800FCEB4(s32);
+#endif
 
 s32 func_800FAB0C(void) {
     if (F(D_8015A6F0, u16, 0x82) & 9) {

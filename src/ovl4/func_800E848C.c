@@ -29,13 +29,19 @@ typedef struct {
 extern s32 D_8014D1E8[];
 extern u8 D_8016B599;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C00C and func_8012C928 */
 void func_8012C00C(Man *, f32);
 void func_8012C928(Man *, f32, s32, s32);
+#endif
 void func_8012F660(Task *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 void func_8012F848(Man *, s32, s32);
+#endif
 void func_80131E08(Task *, u16, s32);
 s32 func_80132E24(Man *, u16);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80132FFC */
 void func_80132FFC(Man *, u16, u16, s32);
+#endif
 
 void func_800E848C(Task *arg0) {
     Man *man = arg0->man;

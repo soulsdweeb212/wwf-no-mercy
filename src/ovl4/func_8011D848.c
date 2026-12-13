@@ -90,30 +90,44 @@ void func_800DB8AC(s16, s16);
 void func_800E07EC(void);
 void func_800E07FC(s16);
 void func_800E1930(s16);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E22D8 */
 s16 func_800E22D8(s16, u16);
+#endif
 s32 func_800ECA54(s32);
 void func_80114CC4(Man *, s32, s32);
 void func_80114DBC(s32, s32, s32);
 void func_8011D05C(Man *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8011D100 */
 void func_8011D100(Man *, s32);
+#endif
 f32 func_8011E128(s32);
 void func_80120560(Man *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C00C and func_8012C928 */
 s32 func_8012C00C(Man *, f32);
 u16 func_8012C928(Man *, f32, s32, s32);
+#endif
 s32 func_8012E0DC(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E13C */
 s32 func_8012E13C(s32, s32);
+#endif
 s32 func_8012E294(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EAC4 */
 void func_8012EAC4(s32, f32, Vec3 *);
+#endif
 void func_8012EE14(Vec3 *, Vec3 *, Vec3 *);
 s32 func_8012F660(Task *, s32);
 void func_8012F848(Man *, s32, s32);
 s32 func_80130364(Task *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80131BD0 */
 void func_80131BD0(Man *, Vec3 *);
+#endif
 f32 func_80131C40(Man *, s32);
 s32 func_80138E30(Timer *, s32);
 void func_80138E80(Timer *, s32, s32);
 void func_8013CB38(s32, Setup *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8013CBAC */
 void func_8013CBAC(s32, Setup *, Looks *);
+#endif
 
 /* state A3: a new man is loaded and walks in */
 void func_8011D848(Task *task) {

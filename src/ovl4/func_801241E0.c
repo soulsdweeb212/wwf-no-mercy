@@ -39,10 +39,12 @@ extern E358 D_80159990[];
 extern s32 D_8014DB60[];
 extern s32 D_80162A7C;
 void func_800EC880(P *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EC698, func_8012F848, func_80130878 and func_80142E24 */
 s32 func_80142E24(P *);
 void func_800EC698(P *, s32, s32);
 s32 func_80130878(P *, s32);
 void func_8012F848(P *, s32, s32);
+#endif
 s32 func_8012069C(P *, s32, s32);
 void func_800EC990(P *, P *, s32);
 void func_80122B18(P *);

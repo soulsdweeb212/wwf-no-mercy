@@ -1,8 +1,10 @@
 #include "common.h"
 
 typedef struct { s32 a; s32 b; } S847C;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800FD5FC and func_8012E1E4 */
 f32 func_800FD5FC(s32, void *);
 u32 func_8012E1E4(void *, void *);
+#endif
 f32 func_80131C40(s32, s32);
 extern f64 D_8014F208;
 extern f64 D_8014F210;

@@ -3,10 +3,14 @@
 typedef struct { s32 pad0[6]; s32 state; u8 pad1[0x86]; s16 a2; s16 a4; } Obj2C;
 typedef struct { u8 pad[0x9C]; u16 flags; u8 pad2[8]; s16 a6; } Obj30;
 typedef struct { u8 pad[0x2C]; Obj2C *p; Obj30 *q; } Obj;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 and func_80131BD0 */
 extern void func_8012F848(Obj2C *, s32, s32);
 extern void func_80131BD0(Obj2C *, void *);
+#endif
 extern void func_8012C974(Obj2C *, Obj30 *, s32, f32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C9B0 */
 extern void func_8012C9B0(Obj2C *, Obj30 *, s32, f32, s32, s32);
+#endif
 extern void func_8012F660(Obj *, s32);
 
 void func_800EF0AC(Obj *o) {

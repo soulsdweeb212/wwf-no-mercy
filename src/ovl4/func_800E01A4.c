@@ -12,7 +12,9 @@ typedef struct SP {
     u8 b;
     u8 a;
 } SP;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800173C0 */
 extern int func_800173C0(short);
+#endif
 extern void func_800DC85C(void *, void *, SP *);
 extern short D_80144C1E[];
 extern char D_80153788[];

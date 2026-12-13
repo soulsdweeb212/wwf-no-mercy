@@ -12,7 +12,9 @@ typedef struct Ent {
 } Ent;
 extern Ent D_80084000[];
 extern Obj *D_80084370[][10];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800007D4 */
 s32 func_800007D4(s32);
+#endif
 void func_8000161C(void *);
 void func_80001684(void *, s32);
 void func_80021980(void *, s16);

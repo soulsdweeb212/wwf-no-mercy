@@ -1,8 +1,10 @@
 #include "common.h"
 
 #define F(p,t,o) (*(t *)((u8 *)(p) + (o)))
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80017780 and func_800EB6D4 */
 s32 func_80017780(s16, s32);
 s32 func_800EB6D4(void *, s32);
+#endif
 s32 func_800EB77C(void *, s32, void *, s32);
 s32 func_800EC990(void *, void *, s32);
 

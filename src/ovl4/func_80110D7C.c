@@ -57,23 +57,35 @@ extern f64 D_801508A8;
 extern f64 D_801508B0;
 extern f64 D_801508B8;
 extern u8 D_80146160[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80131BD0 */
 void func_80131BD0(void *, void *);
+#endif
 s32 func_800ED9C4(void);
 s32 func_801112F0(void *, s32, u16);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C928 */
 s32 func_8012C928(void *, f32, s32, s32);
+#endif
 f32 func_8012EF14(void *, void *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA74 */
 f32 func_8012EA74(void *, void *);
+#endif
 s32 func_800EDCF4(void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
 void func_800EB6D4(void *, s32);
+#endif
 void func_800EC880(void *, s32);
 void func_800EC8EC(void *, void *);
 s32 func_8012E040(s32);
 s32 func_801202F4(void *);
 s32 func_8013A738(void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80131DC8 */
 s32 func_80131DC8(void *, s32);
+#endif
 s32 func_8013F820(void *);
 s32 func_80142E80(void *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012BE50 */
 s32 func_8012BE50(void *, s32);
+#endif
 s32 func_80110D7C(A *a, s32 arg1)
 {
   O *o = a->unk2C;

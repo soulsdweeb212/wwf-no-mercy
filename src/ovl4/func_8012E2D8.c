@@ -8,10 +8,14 @@ typedef struct Man {
     Vec3 unk120;
 } Man;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA9C */
 s32 func_8012EA9C(Vec3 *, Vec3 *);
+#endif
 s32 func_8012E294(s32, s32);
 s32 func_8012E0DC(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E13C */
 s32 func_8012E13C(s32, s32);
+#endif
 
 u16 func_8012E2D8(Man *a, Man *b) {
     s32 angle = func_8012EA9C(&a->unk120, &b->unk120);

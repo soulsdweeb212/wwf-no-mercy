@@ -3,7 +3,9 @@
 typedef struct Inner { char pad[0x18]; u8 flags; char pad2[0x83]; int x9C; } Inner;
 typedef struct Ent { int kind; Inner *in; char pad[0x30]; struct { char b[64]; } arr[1]; } Ent;
 extern u8 D_80043618[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80060BA0 */
 extern Ent *D_80060BA0[];
+#endif
 extern s16 D_800619B2;
 extern s16 D_800619B4;
 extern u8 D_800619B8[];

@@ -4,8 +4,10 @@ typedef struct { char pad0[0xC]; int unkC; char pad1[8]; int unk18; } S;
 typedef struct { char pad[0x2C]; S *p; } A;
 extern char D_80159990[];
 void func_8012F660(void *, int);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 and func_80134420 */
 void func_8012F848(void *, int, int);
 void func_80134420(void *, void *, int);
+#endif
 void func_801356A4(void *, int);
 void func_80141880(void *, int);
 

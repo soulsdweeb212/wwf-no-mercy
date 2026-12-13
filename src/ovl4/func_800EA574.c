@@ -2,8 +2,15 @@
 
 typedef struct P { char p0[0x18]; s32 f18; char p1c[0x5C]; u32 f78; char p7c[0xE]; u16 f8A; char p8c[0x278]; s8 f304; char p305[3]; s16 f308; } P;
 typedef struct A { s32 f0; char p4[0x28]; P *p2C; s32 f30; char p34[8]; s32 f3C; } A;
+#ifndef TARGET_PC /* on PC, port_decls.h declares these */
 int func_8012A114(); int func_80130878(); int func_800EC698(); int func_800EC990();
 int func_800EE1E4(); int func_8012A308(); int func_8012CA7C(); int func_8012F660(); int func_8012F848();
+#else
+int func_8012A114();
+int func_800EC990();
+int func_8012A308();
+int func_8012F660();
+#endif
 
 void func_800EA574(A *a) {
     s32 s1, a1, a2, v, w, b;

@@ -36,7 +36,9 @@ extern s16 D_80154624[];
 extern s16 D_80154628[];
 extern s16 D_801594D0;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800173C0 */
 void func_800173C0(s16);
+#endif
 void func_800DC85C(Model *out, Sprite *spr, SprParam *p);
 
 void func_800E0FB4(s16 n) {

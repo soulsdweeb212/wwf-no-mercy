@@ -3,10 +3,14 @@
 typedef struct { char p0[0x18]; s32 f18; char p1c[0x64]; s16 f80; char p82[0x20]; s16 fA2; char pa4[0x5C]; f32 f100; char p104[0x20]; f32 f124; char p128[0x160]; s32 f288; f32 f28C; s32 f290; } E;
 typedef struct { char p[0x2C]; E *f2C; } O;
 extern void func_800EB948(void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C928 */
 extern void func_8012C928(void *, f32, s32, s32);
+#endif
 extern void func_8012F660(void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 and func_80131BD0 */
 extern void func_8012F848(void *, s32, s32);
 extern void func_80131BD0(void *, void *);
+#endif
 extern f64 D_8014EA00;
 extern f64 D_8014EA08;
 

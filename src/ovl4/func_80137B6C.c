@@ -12,10 +12,14 @@ typedef struct W {
     s32 unk10C;
 } W;
 f32 func_8012E0F0(f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E13C */
 s32 func_8012E13C(s32, s32);
+#endif
 void func_8012E374(Vec3 *, Vec3 *, s32, Vec3 *);
 void func_8012ECA0(Vec3 *, Vec3 *, Vec3 *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80131BD0 */
 void func_80131BD0(W *, Vec3 *);
+#endif
 
 void func_80137B6C(W *arg0, W *arg1, s32 arg2) {
     Vec3 push;

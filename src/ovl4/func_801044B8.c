@@ -11,10 +11,14 @@ extern s32 func_8012DFF4();
 extern s32 func_8012E040(s32);
 extern s32 func_8012E0DC(s32);
 extern s32 func_8012E1CC(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E1E4 */
 extern s32 func_8012E1E4(void *, f32 *);
+#endif
 extern s32 func_8012E294(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012ED0C and func_8012ED34 */
 extern f32 func_8012ED0C(f32, f32);
 extern s32 func_8012ED34(f32, f32);
+#endif
 extern s32 D_8014D238[];
 extern u16 D_8014D258[];
 extern f64 D_80150100;

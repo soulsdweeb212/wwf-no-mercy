@@ -20,12 +20,16 @@ typedef struct {
     Man *other;
 } Task;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
 void func_800EB6D4(Man *, s32);
+#endif
 void func_800EC880(Man *, s32);
 void func_800EC8EC(Man *, Man *);
 void func_80110D7C(Task *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80112074 and func_8012F848 */
 void func_80112074(Man *, Man *);
 void func_8012F848(Man *, s32, s32);
+#endif
 void func_80141880(Man *, s32);
 
 void func_800E7658(Task *arg0) {

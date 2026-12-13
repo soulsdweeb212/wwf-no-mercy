@@ -5,7 +5,9 @@ typedef struct Obj { char p0[0x14]; s32 f14; char p18[0x3C - 0x18]; s32 f3C; cha
     char p9A[0x348 - 0x9A]; In *f348; char p34C[0x354 - 0x34C]; In *f354; } Obj;
 typedef struct Arg { char p0[0x20]; u16 f20; u16 f22; char p24[0x2C - 0x24]; Obj *f2C; } Arg;
 void func_80141880(Obj *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
 void func_800EB6D4(Obj *, s32);
+#endif
 s32 func_80142E80(Arg *arg0) {
     Obj *o = arg0->f2C;
     In *in = o->f348;

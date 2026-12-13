@@ -36,7 +36,9 @@ void func_80024AE4(void);
 void func_80025B4C(void);
 void func_800DBD10(void);
 void func_800DE6EC(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80047EB0 */
 extern s16 D_80047EB0;
+#endif
 extern u8 D_800A10CC[];
 extern u8 D_80158F18[];
 extern u16 D_8016B920[];

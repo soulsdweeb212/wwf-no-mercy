@@ -2,8 +2,10 @@
 
 s32 func_80008350(s32 n, u8 *buf, s32 *pos);
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800266D0 and func_800266E4 */
 void func_800266D0(void *, s32, s32);
 void func_800266E4(void *, s32, s32);
+#endif
 s32 func_80026798(void *, s32);
 void bzero(s32, s32);
 
@@ -20,8 +22,10 @@ typedef struct SD {
     u8 *f[3];
 } SD;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80010980 and func_800109E8 */
 u8 *func_80010980(s32, s32);
 u8 *func_800109E8(s32, s32);
+#endif
 
 void func_8000DDA4(SD *s) {
     u32 i;

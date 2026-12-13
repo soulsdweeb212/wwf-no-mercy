@@ -27,10 +27,14 @@ void func_80001684(Model *, s32);
 void func_80002268(Model *);
 void func_8000C548(Model *, Sprite *, s32, f32, f32, f32);
 void func_8000C58C(Model *, Sprite *, s32, s16, s32, s32, Model *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000CA18 */
 void func_8000CA18(Sprite *, s16, s16);
+#endif
 s32 func_80010314(Sprite *, s16 *, u16 *, s16);
 void func_8001062C(Model *, Sprite *, s32, s16);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80010FD4 */
 void func_80010FD4(f32 (*)[4], f32);
+#endif
 void func_8001AEE0(s32);
 void func_8001AF80(Sprite *, s32, s32);
 void func_8001CD34(void);

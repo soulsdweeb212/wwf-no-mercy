@@ -53,19 +53,25 @@ typedef struct Task {
 } Task;
 
 extern Item D_8016AE10[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 and func_800EBA84 */
 void func_800EB6D4(Man *, s32);
 s32 func_800EBA84(Man *, s32, s32, s32);
+#endif
 s32 func_8012A400(Man *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C928, func_8012E13C, func_8012ECA0 and func_8012ED34 */
 void func_8012C928(Man *, f32, s32, s32);
 s32 func_8012E13C(s32, s32);
 void func_8012ECA0(Vec3 *, Vec3 *, Vec3 *);
 s32 func_8012ED34(f32, f32);
+#endif
 Vec3 *func_8012EE14(Vec3 *, Vec3 *, Vec3 *);
 void func_8012EE4C(Vec3 *, f32, Vec3 *);
 s32 func_8012F660(Task *, s32);
 void func_8012F848(Man *, s32, s32);
 s32 func_80130364(Task *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80132374 */
 s32 func_80132374(Task *, Vec3 *, s32);
+#endif
 void func_80143B94(s32, Wall *);
 
 void func_8012A888(Task *arg0) {

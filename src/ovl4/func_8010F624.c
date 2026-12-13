@@ -59,19 +59,27 @@ extern s32 D_8014D1D8[];
 extern s32 D_8014D1E8[];
 extern u16 D_8014D218[];
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80142E24 */
 s32 func_80142E24(Man *);
+#endif
 void func_8012F848(Man *, s32, s32);
 void func_801211F8(Man *, s32);
 void func_800EC2B0(Man *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801128C8 */
 s32 func_801128C8(Man *, s32, s32);
+#endif
 f32 func_80131C40(Man *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 and func_8012EAC4 */
 void func_8012EAC4(s32, f32, Vec3 *);
 void func_800EB6D4(Man *, s32);
+#endif
 void func_8012F660(Task *, s32);
 s32 func_8012E294(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C928, func_8012E13C and func_80131BD0 */
 s32 func_8012E13C(s32, s32);
 void func_80131BD0(Man *, Vec3 *);
 u16 func_8012C928(Man *, f32, s32, s32);
+#endif
 
 void func_8010F624(Task *arg0) {
     Man *man = arg0->unk2C;

@@ -9,7 +9,9 @@ typedef struct Node {
     f32 unk5C[4][4];                    /* in the world */
 } Node;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80001E08 */
 void func_80001E08(void *, void *, void *);
+#endif
 void bcopy(void *, void *, s32);
 
 /* world matrices of a node, its siblings and all their children */

@@ -35,9 +35,13 @@ void bzero(void *, s32);
 s32 func_8012DFF4(void);
 s32 func_8012E040(s32);
 s32 func_8012E0DC(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E13C */
 s32 func_8012E13C(s32, s32);
+#endif
 s32 func_8012E294(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012ED34 */
 s32 func_8012ED34(f32, f32);
+#endif
 void func_8012EDCC(Vec3 *);
 void func_8012EE4C(Vec3 *, f32, Vec3 *);
 

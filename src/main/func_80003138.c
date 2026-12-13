@@ -2,11 +2,15 @@
 
 void func_8000071C(s32);
 void func_80002730(s16);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80002FA4 */
 s16 func_80002FA4(void *, s16, s16);
+#endif
 void func_800036DC(s32);
 void func_800344C0(void);
 s32 func_80036CD0(void *, void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80036E00 */
 s32 func_80036E00(void *, void *, s32);
+#endif
 void func_80038410(f32);
 void func_800387C0(s32);
 extern s16 D_80043612;

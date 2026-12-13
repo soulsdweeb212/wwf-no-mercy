@@ -13,7 +13,9 @@ int func_800F5770();
 int func_800F5E5C();
 int func_800F6154();
 int func_800F812C();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E1E4 */
 int func_8012E1E4();
+#endif
 extern s32 D_80097EC0;
 extern char D_8014D1A8[];
 extern u16 D_8014D258[];

@@ -13,9 +13,13 @@ typedef struct Task {
 } Task;
 
 void func_800ED6E8(void *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EE1E4 */
 void func_800EE1E4(void *);
+#endif
 s32 func_801227A4(Man *, Man *, Man *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012CA7C */
 u16 func_8012CA7C(void *, s32 *, s32 *, u16);
+#endif
 void func_8012FFF0(Man *);
 
 void func_800E9724(Task *task) {

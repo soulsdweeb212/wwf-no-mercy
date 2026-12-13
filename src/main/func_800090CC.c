@@ -13,11 +13,15 @@ extern u8 D_80069661;
 extern u8 D_80069662;
 extern s32 D_80069664;
 s32 func_80007F34(u8 *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80008630 and func_80008968 */
 s32 func_80008630(u8);
 s32 func_80008968(u8 *, s32, s32, s32, s32, s32);
+#endif
 u8 func_80008A58(u8);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80008AEC and func_80008D6C */
 s32 func_80008AEC(u8 *, s32, s32, s32, s32, s32);
 s32 func_80008D6C(u8, s32, s32, s32, s32, s32);
+#endif
 
 void func_800090CC(TextWin *w, s32 flags) {
     u8 *p;

@@ -93,9 +93,67 @@ variable, with the types of its definition, and the game files keep their own de
 `common.h` declares static for the N64, and declares the ROM loader's functions and variables, and those of the
 model, sprite and picture builders that have PC code.
 
-So far only the files that have PC code keep their declarations for the N64 only. A game file that declares one of
-these functions with other types still fails to compile for the PC, and gets the same treatment when the port first
-compiles it.
+The header now declares 213 functions and 26 variables, in these groups:
+
+- `sqrtf`, the ROM loader, the model parts and their pools, the effect sprites and the pictures: 25 functions and 10
+  variables, the code that has PC code of its own, and the functions that code calls (the sections below).
+- The callees of the calls that `tools/port_calls.py` rates crash or wrong value: 178 functions, each with the types
+  of its definition as the PC compiles it. 81 are game functions of the main program, 90 of overlay 4, and 7 are SDK
+  functions that the port replaces. Where the definition's file declares an SDK record without a tag, the parameter
+  is `void *`, so two of those definition files, `src/main/func_80000D38.c` and `src/main/func_80036E00.c`, do not
+  compile against the header; the PC compiles none of the 7.
+- 20 forward-declared struct tags (`struct Man`, `struct Obj`, `struct C` and others), for the parameters that point
+  to a struct which the definition's file defines under that tag. A tag names one type in each file. A caller whose
+  file defines its own struct under the same tag, with another layout, passes it without a message; short tags such
+  as `C`, `E` and `W` are defined in 10, 39 and 21 of the developer program's files.
+- 15 variables that game files declare both as a pointer and as an integer. Each is declared once, with a pointer
+  type that keeps every file's arithmetic on it as it was (for example a byte pointer where a file adds byte
+  offsets), except `D_8014D1D8`, which every file passes to an `s32` parameter: it is `s32[]`.
+- 10 functions of the main program and the pointer `D_80047E90`: five whose PC definitions take the registers that
+  their N64 versions pass on, the four functions they call (`func_8000AE78`, `func_8000B4B8`, `func_8000B560`,
+  `func_8000A690`), and `func_8000BAD8`, which calls them. On the N64, `func_8000B530` and `func_8000B5E8` return
+  nothing and leave an address in `v0`, and `func_8000B5E8`, `func_8000AAF4`, `func_8000AA80` and `func_8000AB64`
+  take fewer parameters than they pass on: their caller's `a0` (and `a1`) reach the next call unchanged. Their PC
+  definitions take those parameters, and those of `func_8000B530` and `func_8000B5E8` return that address.
+
+Game files that declare one of these names with other types keep their own declaration for the N64 only. 666 files
+of the developer program's set (`tools/port_filelist.py --set match`) do so through 1,103 such guards; the 10 files
+with hand-written PC code use `#ifdef TARGET_PC` blocks and guards of the same kind. Each guard holds only
+declarations, starts with a comment that names what the PC declares instead, and ends with `#endif`. From
+`src/main/func_8000B4B8.c`:
+
+```c
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800007D4, func_80003BD0 and func_80003C94 */
+void func_80003BD0(s32 *, s32);
+s32 func_800007D4(s32);
+void func_80003C94(s32 *, s32, s32);
+#endif
+```
+
+Where one line declares several names and only some of them have a declaration in the header, the guard has an
+`#else` branch that declares the others again, with their N64 types. A local `typedef ... Gfx` stands behind the same
+kind of guard, because `port.h` defines `Gfx` on the PC.
+
+Ten files keep a declaration that conflicts with the header, because hiding it would break the code that uses it.
+Nine files of overlay 4 read `D_800A945C` as a record or as bytes, and `src/main/func_8000D688.c` uses members of its
+own `Gfx` that `port.h`'s lacks. They do not compile for the PC yet.
+
+Two kinds of callee have no declaration in the header yet:
+
+- Functions whose definitions take an integer where their callers declare and pass a float: `func_800015B4`,
+  `func_8000C548`, `func_8000E4BC`, `func_8000E6C0`, `func_80010FC4` and `func_800DB420`. On the N64 a float that
+  follows an integer or pointer argument travels as an integer would, in an integer register or, from the fifth
+  argument on, in a stack slot, so the definition receives the float's bits and stores them or passes them on. With an integer prototype the PC would convert each float's value instead, and
+  no compiler or `tools/port_calls.py` message would show it. So the callers keep their own declarations on the PC,
+  and `tools/port_calls.py` keeps rating those calls; each function needs a PC definition that takes the float.
+- 35 functions with a parameter or result whose type is a `typedef` of a struct without a tag, defined only in the
+  definition's file (for example `func_80010314` and `func_800105B4`). The header cannot name that type. Each needs a
+  tag in its file, a decompilation edit that goes to wwf-no-mercy `main` first, or a PC definition that takes
+  `void *`.
+
+The other game files, which the developer program does not compile, keep their declarations as they are. A file that
+declares one of these names with other types fails to compile for the PC, and gets the same treatment when the port
+first compiles it.
 
 ## The ROM loader on the PC
 
@@ -264,7 +322,7 @@ it, and the name they use.
 | Row | What it holds |
 | :-- | :-- |
 | `replaced` | a replaced file and the names the listed files use in it. The port must supply them. |
-| `crossing` | a place where a file of the main program uses a function of an overlay by name, with the function it means. The main program is always loaded and the overlay is not, so the port must make sure the overlay is there. The row also says when the file declares the name as a variable: it then reads the function's address as data (`func_8000AAF4` does this with `func_800F4BAC`; on the N64 that address is a table of overlay 1 while overlay 1 is loaded). |
+| `crossing` | a place where a file of the main program uses a function of an overlay by name, with the function it means. The main program is always loaded and the overlay is not, so the port must make sure the overlay is there. The row also says when the file declares the name as a variable: it then reads the function's address as data (`func_8000AAF4`'s N64 code does this with `func_800F4BAC`, and its PC code no longer declares the name; on the N64 that address is a table of overlay 1 while overlay 1 is loaded). |
 | `overlay data` | a data name in the overlays' address range that a file of the main program uses, and the overlays whose files use the same name |
 | `table` | a data name whose function addresses the walk followed, with the functions |
 | `overlay table` | a label of the overlay table, with its words that the walk did not follow |
@@ -610,7 +668,8 @@ Crash and wrong value block: they give exit status 1. The classes:
   `extern u8 func_800F4BAC[]` and reads a table at `func_800F4BAC + 0x524`; on the N64 that address lies in overlay
   1's data while overlay 1 is loaded, but in the developer program the name is overlay 4's function, so on the PC the
   file would read the bytes of compiled code. A wrong value when the file uses the name, harmless when it only declares
-  it. The row stands at the declaration's line, beside the call rows.
+  it. The row stands at the declaration's line, beside the call rows. That file's PC code no longer declares the
+  name, so the developer program has no such row today.
 - **O**: another difference in how a value travels (64-bit and 32-bit integers, a float where a double is read, a
   float passed through a declaration without `...` to a function that takes variable arguments).
 - **Z**: a difference without effect: a literal 0 for a pointer passed in a register, more arguments than the function
@@ -656,7 +715,7 @@ The allow file lists rows rated crash or wrong value that wait for a later step,
 (`src/main/x.c:12`), the callee as the report names it, the class (`D`) and the reason, separated by tabs:
 
 ```
-src/ovl4/func_800E5890.c:174	func_800E9A54	D	one of the nine flags is always set on this path
+src/ovl4/func_800E5890.c:180	func_800E9A54	D	one of the nine flags is always set on this path
 ```
 
 Lines that start with `#` are comments. A listed row is not printed and does not block; the summary counts it, and

@@ -52,9 +52,11 @@ extern s16 D_800619B0;
 extern s16 D_800619B2;
 extern s16 D_800619B4;
 extern char *D_800BD94C;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80000590, func_8000062C and func_800007D4 */
 extern void func_80000590();
 extern void func_8000062C();
 extern char *func_800007D4();
+#endif
 extern void func_80001A04();
 extern int func_8002E980();
 extern void bcopy();

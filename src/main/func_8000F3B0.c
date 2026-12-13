@@ -2,11 +2,13 @@
 
 #define SHL(v, s, w) (((u32)(v) & ((1 << (w)) - 1)) << (s))
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (b); }
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct 
 {
   u32 w0;
   u32 w1;
 } Gfx;
+#endif
 void func_8000F3B0(Gfx **dl, u32 img, char fmt, u32 siz, u32 width, s32 height, u32 stepx, u32 stepy, s32 x0, s32 y0, s32 x1, s32 y1, f32 sx, f32 sy)
 {
   Gfx *g = *dl;

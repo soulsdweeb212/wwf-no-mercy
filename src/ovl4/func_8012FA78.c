@@ -13,8 +13,10 @@ typedef struct {
 extern E D_80159990[4];
 extern char D_801593A8[];
 extern s32 D_801593D8[4];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F980 and func_8012F9CC */
 void func_8012F980(void *, s16, s32);
 void func_8012F9CC(void *, void *, s32);
+#endif
 s32 func_8012FBD0(s32, void *);
 
 #define AT(o) ((E *)((char *)D_80159990 + (o)))

@@ -55,10 +55,14 @@ extern s16 D_801469F0[2][2][2];
 extern s16 D_80146A00[2][2][2];
 
 void func_800EB77C(Man *, s32, Man *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EC698 */
 void func_800EC698(Man *, s32, s32);
+#endif
 s32 func_800EDACC(Man *, s32, s32);
 s32 func_8011C5AC(Task *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80128F5C */
 s32 func_80128F5C(Man *, Man *);
+#endif
 
 /* picks the move of the man who holds another by the buttons; 1 = a new state, 2 = none, 3 = blocked, 4 = turns round */
 s32 func_8012888C(Task *arg0) {

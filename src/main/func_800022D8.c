@@ -4,8 +4,10 @@ extern void *D_80060BA0[];
 extern short D_800619B2;
 extern char D_80062BA8[];
 float sqrtf(float);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80001E08 and func_80038B20 */
 void func_80001E08(void *, void *, void *);
 void func_80038B20(void *, int, int, int, void *, void *, void *);
+#endif
 typedef struct { int pad0; struct { char p[0x18]; int flags; } *obj; int pad8; int a; int b; int c; float x, y, z, w, v; } T;
 void func_800022D8(void) {
     u32 i;

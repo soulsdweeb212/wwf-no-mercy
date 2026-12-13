@@ -14,7 +14,9 @@ extern B4 D_80166804[];
 extern s16 D_801468A0[], D_80146980[], D_80146910[], D_80146920[], D_80146900[], D_80146924[];
 extern s16 D_80146938[], D_80146948[], D_80146928[], D_8014694C[], D_80146968[], D_80146978[], D_80146950[], D_8014697C[];
 extern s16 D_801468E8[], D_801468F8[], D_80146898[][8], D_801468FC[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA9C */
 s32 func_8012EA9C(void *, void *);
+#endif
 void func_8012EAC4(s32, f32, f32 *);
 void func_80141D70(s32, s32, f32 *);
 void func_80141880(E *, s32);
@@ -22,16 +24,24 @@ void func_8012265C(E *, E *, s32);
 void func_800EC8EC(E *, E *);
 void func_8011D05C(E *, s32);
 s32 func_8012201C(E *, E *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
 void func_800EB6D4(E *, s32);
+#endif
 void func_800EB730(E *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80132FFC and func_801445F8 */
 s32 func_80132FFC(E *, s32, s32, s32);
 void func_801445F8(s16, s32, s32);
+#endif
 void func_800EC990(E *, E *, s32);
 void func_80122480(E *, E *);
 s32 func_8012E040(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801227A4 */
 s32 func_801227A4(E *, E *, E *, s32);
+#endif
 void func_80122AB0(E *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801128C8 */
 s32 func_801128C8(E *, s32, s32);
+#endif
 s32 func_8011CD3C(E *);
 s32 func_8012DFF4(void);
 

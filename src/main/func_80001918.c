@@ -3,7 +3,9 @@
 extern s16 D_80043610;
 extern u8 D_80062B68[][4][4];
 extern u8 D_80062B88[][4][4];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800018E0 */
 void func_800018E0(u8 *, u8 *, u8);
+#endif
 
 void func_80001918(u8 a, u8 b, u8 *c) {
     if (b < 4 && a < 2) {

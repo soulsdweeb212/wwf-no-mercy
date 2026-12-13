@@ -7,7 +7,9 @@ typedef struct B_ {
 typedef struct { char p0[0x2C]; B *b; B *c; } T;
 extern int D_8014D268[];
 extern int func_80130170();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C474 */
 extern void func_8012C474();
+#endif
 
 void func_8012C244(T *t, int a1, int a2, int a3) {
     int s1;

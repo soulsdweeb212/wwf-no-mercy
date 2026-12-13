@@ -20,7 +20,9 @@ typedef struct Man {
 extern Man *D_80159618;
 extern Brain *D_8015A6F0;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800FCEB4 */
 void func_800FCEB4(s32, s32);
+#endif
 
 void func_801057BC(void) {
     s32 step;

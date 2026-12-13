@@ -4,10 +4,14 @@ typedef struct { u8 p[0x18]; s32 st; u8 q[0x88]; s16 h; } Q;
 typedef struct { u8 p[0x2C]; Q *q; } A;
 void func_80141880(Q *, s32);
 void func_8012F660(void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 and func_80134420 */
 void func_8012F848(Q *, s32, s32);
 void func_80134420(Q *, s32, s32);
+#endif
 s32 func_801356A4(Q *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80142E24 */
 s32 func_80142E24(void);
+#endif
 void func_80143840(A *a) {
     switch (a->q->st) {
     case 0:

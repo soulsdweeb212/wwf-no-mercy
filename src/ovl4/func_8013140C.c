@@ -53,7 +53,9 @@ extern u8 D_8016B599;
 void func_80012130(s16, s16, s16, Place *, s32, s8, s32, s32);
 void func_80012994(s16, s16, s16);
 void func_800159FC(s16, s16);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800173C0 */
 void func_800173C0(s32);
+#endif
 void func_80017780(s16, s16);
 void func_8001B08C(s32);
 void func_8001B0B8(void);
@@ -64,8 +66,10 @@ void func_8001F088(void);
 void func_8001F1C4(s32);
 void func_8001F1F0(s32);
 void func_8001F264(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800225BC and func_80024F84 */
 void func_800225BC(s16, s16, s32);
 void func_80024F84(s16, s8, s32, ItemPlace *);
+#endif
 void func_80025674(s32, s32);
 
 /* plays one frame of the replay */

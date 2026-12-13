@@ -20,10 +20,14 @@ typedef struct {
 
 void func_800EB77C(Man *, s32, Man *, s32);
 void func_800EB948(Man *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EE1E4 */
 void func_800EE1E4(Man *);
+#endif
 s32 func_8012C974(Man *, Man *, s32, f32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 and func_8012FFF0 */
 void func_8012F848(Man *, s32, s32);
 void func_8012FFF0(Man *);
+#endif
 s32 func_80130180(Man *);
 void func_8013026C(Man *);
 

@@ -54,10 +54,14 @@ extern Seg *D_80147C24[];
 extern Item D_8016AE10[];
 f32 func_8012DDD8(f32, f32, Seg ***);
 f32 func_8012E0F0(f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012ECA0 */
 Vec3 *func_8012ECA0(Vec3 *, Vec3 *, Vec3 *);
+#endif
 Vec3 *func_8012EE14(Vec3 *, Vec3 *, Vec3 *);
 s32 func_8012F050(Vec3 *, Vec3 *, Wall *, Vec3 *, f32 *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801445F8 */
 s32 func_801445F8(s32, s32, s32);
+#endif
 
 /* stops a moving item at the walls and the ground: *move is the correction of its position */
 void func_80140FD4(s32 index, Vec3 *move) {

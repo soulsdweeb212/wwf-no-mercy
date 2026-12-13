@@ -25,11 +25,15 @@ typedef struct A110 {
 extern u32 D_80097EC0;
 extern f64 D_80150898;
 extern f64 D_801508A0;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
 void func_800EB6D4(P110 *, s32);
+#endif
 s32 func_80120398(P110 *);
 s32 func_801203D0(P110 *);
 u16 func_8012C884(P110 *, s32, f32 *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EAC4 */
 void func_8012EAC4(void *, f32, f32 *);
+#endif
 f32 func_8012EF14(f32 *, f32 *);
 void func_80141880(P110 *, s32);
 

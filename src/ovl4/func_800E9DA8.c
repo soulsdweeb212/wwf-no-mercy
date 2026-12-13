@@ -3,13 +3,19 @@
 typedef struct { u8 pad0[0x18]; s32 state; u8 pad1[0x60]; s32 flags; u8 pad2[0x22]; s16 hp; u8 pad3[2]; s16 id; } E9Inner;
 typedef struct { u8 pad[0x2C]; E9Inner *p; s32 q; } E9Outer;
 s32 func_800EC990(void *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012CA7C */
 s32 func_8012CA7C(void *, s32, s32, s32);
+#endif
 s32 func_8012F660(void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 and func_80134420 */
 s32 func_8012F848(void *, s32, s32);
 s32 func_80134420(void *, s32, s32);
+#endif
 s32 func_801356A4(void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801426CC and func_80142E24 */
 s32 func_801426CC(void *, s32);
 s32 func_80142E24(s32);
+#endif
 
 void func_800E9DA8(E9Outer *arg0) {
     s32 v;

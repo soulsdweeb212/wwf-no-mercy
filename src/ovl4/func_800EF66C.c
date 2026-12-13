@@ -3,8 +3,17 @@
 typedef struct P { char p0[0x18]; s32 f18; char p1c[0x86]; s16 fA2; char pa4[0x10]; s16 fB4; char pb6[0x38]; u8 fEE; char pef[8]; u8 fF7; } P;
 typedef struct A { char p0[0x14]; s32 f14; char p18[0xA]; u16 f22; char p24[8]; P *p2C; } A;
 extern u8 D_8016B599;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 and func_8012F848 */
 int func_800EB6D4(); int func_800EFFB8(); s16 func_8011241C(); int func_8011D05C();
 int func_8012F660(); int func_8012F848(); int func_80132C30(); int func_80132E24();
+#else
+int func_800EFFB8();
+s16 func_8011241C();
+int func_8011D05C();
+int func_8012F660();
+int func_80132C30();
+int func_80132E24();
+#endif
 
 void func_800EF66C(A *a) {
     P *p;

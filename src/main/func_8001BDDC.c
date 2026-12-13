@@ -4,7 +4,13 @@ typedef struct Ent { s32 unk0; char pad4[0x1C]; f32 unk20; f32 unk24; } Ent;
 typedef struct R1 { Ent *p; char pad[0xD8]; } R1;
 typedef struct R2 { u8 b; char pad[0xDB]; } R2;
 typedef struct Q { f32 f; char pad[0xB20]; } Q;
+#ifdef TARGET_PC
+/* PC: the size of the variable (asm/data/57270.bss.s: 4 bytes) and the type other files give it. The N64 code reads
+ * D_8007D780[1], which is the address of D_8007D784, a variable of its own; the PC names it so (below). */
+extern f32 D_8007D780;
+#else
 extern f32 D_8007D780[2];
+#endif
 extern f32 D_8007D784, D_8007D788;
 extern s16 D_8007D794, D_8007D798;
 extern s32 D_8007D79C, D_8007D7A0;
@@ -22,12 +28,32 @@ extern Q D_800A1204[];
 extern s16 D_800A9352;
 extern u8 D_8007A290[];
 f32 func_8000567C(f32);
+#ifdef TARGET_PC
+/* PC: func_80010FC4 (src/main/func_80010FC4.c) takes three s32 and stores them unchanged. The N64 declaration below
+ * gives it f32 parameters; because the first parameter is a pointer, the N64 passes the floats in a1 to a3, where the
+ * function reads them as integers, so it stores each float's bits. On the PC the floats would travel in xmm
+ * registers, which the function does not read, so the PC calls it with the definition's types and passes each float's
+ * bits (f32_bits). */
+void func_80010FC4(void *, s32, s32, s32);
+static inline s32 f32_bits(f32 f) {
+    s32 bits;
+    __builtin_memcpy(&bits, &f, sizeof(bits));
+    return bits;
+}
+#else
 void func_80010FC4(void *, f32, f32, f32);
+#endif
 void func_80002268(void *);
 void func_8000E670(f32 *, f32 *, f32 *);
 f32 sqrtf(f32);
 s32 func_800EE69C(void);
+#ifdef TARGET_PC
+/* PC: the type of the definition (src/ovl4/func_800EE640.c), which takes no parameter. The PC program links overlay 4
+ * in, so the call reaches it by name. */
+u16 func_800EE640(void);
+#else
 u16 func_800EE640(void *);
+#endif
 void func_8001AF80(void *, s32, s32);
 void func_8001D21C(void);
 void func_8001DA04(void);
@@ -48,6 +74,21 @@ void func_8001BDDC(void) {
 
     lim = D_80055D30;
     s4 = 0xFF;
+#ifdef TARGET_PC
+    /* PC: D_8007D780[0] is D_8007D780 and D_8007D780[1] is D_8007D784 (see the declaration). */
+    if (lim < (f64)func_8000567C(D_8007D780 - D_8007D784)) {
+        D_8007D784 = D_8007D784 + D_8007D788;
+    } else {
+        D_8007D780 = -((f64)D_8007D780 * D_80055D38);
+        if ((f64)func_8000567C(D_8007D780) < lim) {
+            D_8007D780 = 0;
+            D_8007D784 = 0;
+            D_8007D788 = 0;
+        } else {
+            D_8007D788 = (f64)(D_8007D780 - D_8007D784) * D_80055D40;
+        }
+    }
+#else
     if (lim < (f64)func_8000567C(D_8007D780[0] - D_8007D780[1])) {
         D_8007D780[1] = D_8007D780[1] + D_8007D788;
     } else {
@@ -60,6 +101,7 @@ void func_8001BDDC(void) {
             D_8007D788 = (f64)(D_8007D780[0] - D_8007D780[1]) * D_80055D40;
         }
     }
+#endif
     if (D_8007D798 != 0x1E) {
         if (!(D_8007885C & 0x80)) {
             for (i = 0; i < 10; i++) {
@@ -81,7 +123,12 @@ void func_8001BDDC(void) {
         }
     }
     z = 0.0f;
+#ifdef TARGET_PC
+    /* PC: the N64 passes 0.0f's bits in a1 and a3 and the word of D_8007D784 in a2 (asm: mfc1 from fs0, lw). */
+    func_80010FC4(D_800785CC, f32_bits(z), f32_bits(D_8007D784), f32_bits(z));
+#else
     func_80010FC4(D_800785CC, z, D_8007D784, z);
+#endif
     func_80002268(D_800785CC - 0x1C);
     if (D_8007AC04 != 0) {
         func_8000E670(&sp10, &sp14, &sp18);
@@ -124,13 +171,24 @@ void func_8001BDDC(void) {
             k = s3;
             p0 = p1 + 0x1C;
             for (; i < 7; ) {
+#ifdef TARGET_PC
+                /* PC: the N64 passes 0.0f's bits in a1 and a3 and the bits of k converted to a float in a2 (asm:
+                 * cvt.s.w, then mfc1). */
+                func_80010FC4(p0, f32_bits(z), f32_bits((f32)k), f32_bits(z));
+#else
                 func_80010FC4(p0, z, (f32)k, z);
+#endif
                 i++;
                 p1 += 0xDC;
                 p0 = p1 + 0x1C;
             }
             D_8007D794 = D_8007D794 - 1;
+#ifdef TARGET_PC
+            /* PC: func_800EE640 takes no parameter; the N64 call's argument has no effect. */
+            D_8009FDE0 = func_800EE640();
+#else
             D_8009FDE0 = func_800EE640(p0);
+#endif
             if ((D_8009FDE0 & 1)) D_8009FDE0 = 1;
             else if (D_8009FDE0 & 2) D_8009FDE0 = 2;
             if (D_8009FDE0 != 0) D_800A9352 = s3;

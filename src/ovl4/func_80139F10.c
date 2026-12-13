@@ -26,8 +26,10 @@ typedef struct Man {
 extern Man D_80159990[4];
 extern Item D_801667C0[];                /* items are numbered from 100: D_8016AE10 - 100 */
 s32 func_8012069C(Man *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA9C and func_8012EAC4 */
 s32 func_8012EA9C(Vec3 *, Vec3 *);
 void func_8012EAC4(s32, f32, Vec3 *);
+#endif
 s32 func_8013A1A4(Man *, Man *);
 void func_8013A2F0(Man *, Man *);
 void func_80141D70(s32, s32, Vec3 *);

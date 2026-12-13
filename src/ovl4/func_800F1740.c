@@ -18,7 +18,9 @@ s32 func_800F7DB0(void);
 s32 func_800FB4C0(E *);
 void func_800FCEB4(s32);
 s32 func_8012E040(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA74 */
 f32 func_8012EA74(void *, void *);
+#endif
 extern s32 D_80097EC0;
 extern s32 D_800A9950;
 extern s16 D_801452D4[];

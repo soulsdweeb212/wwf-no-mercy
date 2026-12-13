@@ -3,13 +3,17 @@
 typedef struct Slot { void *src; void *buf; s32 size; u8 pad[6]; u16 flags; } Slot;
 extern s32 D_80045978;
 extern s32 D_80069664;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800007D4 and func_8000093C */
 s32 func_800007D4(s32);
 void func_8000093C(s32);
+#endif
 void func_80008E9C(Slot *, s32);
 void func_800090CC(Slot *, s32);
 void func_800096D0(void *, s32, s32);
 void func_80009B30(Slot *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80009DD0 */
 void func_80009DD0(Slot *, s32, s32);
+#endif
 Slot *func_80009E88(u32, s32);
 void bzero(void *, s32);
 

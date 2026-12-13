@@ -10,7 +10,9 @@ extern H D_80159A88[];
 extern H D_80159A89[];
 extern short D_8016B570[];
 extern void func_8013CB38();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8013CBAC */
 extern void func_8013CBAC();
+#endif
 
 void func_80114348(void) {
     int i, j, sum;

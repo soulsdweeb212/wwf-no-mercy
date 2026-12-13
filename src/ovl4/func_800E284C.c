@@ -2,7 +2,9 @@
 
 typedef struct { f32 x, y, z; s32 w; } V4;
 s32 func_800147DC(f32, f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80010FD4 */
 void func_80010FD4(void *, s32);
+#endif
 void func_80010FC4(void *, s32, s32, s32);
 
 void func_800E21B8(u8 *a, V4 *v);

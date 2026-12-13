@@ -4,9 +4,13 @@ typedef struct {
     char p0[0x18]; int st; char p1c[0x5C]; int f78; char p7c[6]; u16 h82; u16 h84; char p86[4]; u16 h8A; char p8c[0x74]; int f100;
 } B;
 typedef struct { char p0[0x2C]; B *b; char *o; } T;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C9B0 */
 extern void func_8012C9B0(void *, void *, int, float, int, int);
+#endif
 extern int func_8012F660();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 extern void func_8012F848();
+#endif
 
 void func_8011B934(T *t) {
     B *b = t->b;

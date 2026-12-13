@@ -33,14 +33,20 @@ typedef struct Man {
 void func_800EBB28(Man *, Vec3 *, Vec3 *, s32);
 void func_800EBBB4(Man *);
 f32 func_8012E0F0(f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E13C */
 s32 func_8012E13C(s32, s32);
+#endif
 s32 func_8012E1B4(s32);
 s32 func_8012E294(s32, s32);
 Vec3 *func_8012EC5C(Vec3s *, Vec3 *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012ED34 */
 s32 func_8012ED34(f32, f32);
+#endif
 Vec3 *func_8012EE14(Vec3 *, Vec3 *, Vec3 *);
 Vec3 *func_8012EE4C(Vec3 *, f32, Vec3 *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F000 */
 f32 func_8012F000(Vec3 *, Vec3 *, Vec3 *);
+#endif
 
 void func_8013533C(Man *man, Man *other) {
     Vec3 off;

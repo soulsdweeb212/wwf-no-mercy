@@ -7,11 +7,15 @@ extern u8 D_8006A228[][8], D_8006A248[][8];
 extern s16 D_8009EDD4;
 extern u8 D_800A1140[], D_800A1184[], D_800A118C[], D_800A11A8[], D_800A1200[], D_800A1208[];
 typedef struct { u8 key; u8 cmd; } Cmd2;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80011D30 */
 Cmd2 *func_80011D30(s16);
+#endif
 void func_80013E40(s32, s32);
 void func_80017160(s32, s32);
 void func_800172D4(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80017780 */
 void func_80017780(s32, s32);
+#endif
 void func_8002240C(s32, s16, s16, s16);
 void func_800225BC(s16, s16, f32);
 #define FP(sym, off) (*(f32 *)((sym) + (off)))

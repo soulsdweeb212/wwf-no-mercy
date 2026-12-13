@@ -32,17 +32,23 @@ typedef struct {
 } A;
 extern u8 D_8016B599;
 s32 func_8010EEE8(T *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EBA84 and func_8012F848 */
 void func_8012F848(T *, s32, s32);
 s32 func_800EBA84(T *, s32, s32, s32);
+#endif
 void func_800EC880(T *, s32);
 void func_800EC8EC(T *, T *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80112074 */
 void func_80112074(void *, T *);
+#endif
 void func_800EB948(T *, s32);
 s32 func_8011241C(T *, s32, s32);
 void func_80132C30(T *, s32, s32);
 s32 func_80132E24(T *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C00C and func_8012C928 */
 void func_8012C928(T *, f32, s32, s32);
 void func_8012C00C(T *, f32);
+#endif
 void func_8012F660(A *, s32);
 
 #define ANIM(t, a, b) ((((t)->unk8A & 1) ? (a) : 0) | (b))

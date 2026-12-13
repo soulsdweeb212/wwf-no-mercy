@@ -6,8 +6,10 @@ extern E *D_8016B8EC;
 extern W *D_8016B8E8;
 extern W *D_80159618;
 extern u8 D_80159674[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E1CC and func_8012EA9C */
 extern void *func_8012EA9C(void *, void *);
 extern s8 func_8012E1CC(void *);
+#endif
 void func_80101EF0(s32 *out) {
     s32 n = 0;
     s32 i = 0;

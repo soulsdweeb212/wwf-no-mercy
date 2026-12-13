@@ -1,7 +1,9 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx and port_decls.h declares func_800007D4 */
 typedef struct { u32 w0, w1; } Gfx;
 void *func_800007D4(s32);
+#endif
 void func_8000161C(void *);
 void func_80001684(void *, s32);
 

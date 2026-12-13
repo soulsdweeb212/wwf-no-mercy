@@ -34,14 +34,18 @@ extern s32 D_80097EC0;
 extern s16 D_800A8968;
 extern Motion D_800A11A8[];
 extern Item D_800A9C70[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80001E08 */
 void func_80001E08(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
+#endif
 void func_80002268(void *);
 f32 func_8000567C(f32);
 void func_8000E670(f32 *, f32 *, f32 *);
 void func_80010E50(f32 (*)[4], f32, f32, f32);
 void func_80010FC4(void *, f32, f32, f32);
 void func_80010FD4(void *, f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8001195C */
 s32 func_8001195C(s16);
+#endif
 s16 func_800147DC(f32, f32);
 s16 func_8001EB04(void);
 s32 func_80023234(s32);
@@ -51,7 +55,9 @@ void func_800256D8(void);
 void func_80025EA4(s16, s16);
 void func_80034B50(f32 (*)[4], f32, f32, f32, f32);
 void func_80038A00(void *, f32, f32, f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80038B20 */
 void func_80038B20(f32 (*)[4], f32, f32, f32, f32 *, f32 *, f32 *);
+#endif
 
 void func_80025F40(void) {
     f32 rot[4][4];

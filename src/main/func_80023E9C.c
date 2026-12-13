@@ -38,8 +38,10 @@ void func_8000DDA4(void *);
 void func_8000F944(void *, s16, s16);
 s32 func_80010314(void *, void *, void *, s32);
 void func_80010688(void *, void *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8001072C and func_80010800 */
 void func_8001072C(void *, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_80010800(s32, s32);
+#endif
 void func_8001089C(void *, s32, s32);
 void func_80023598(void *, void *, void *, s32);
 void func_80023AC4(void *, void *, void *);

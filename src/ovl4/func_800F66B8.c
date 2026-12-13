@@ -9,7 +9,9 @@ extern s8 D_8016B93C;
 extern s16 D_80145574[];
 extern s32 func_800F8594(s32);
 extern void func_800FCEB4(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E040 */
 extern s32 func_8012E040(void *);
+#endif
 
 s32 func_800F66B8(void) {
     if (D_8015A6F0->f82 & 1) {

@@ -7,7 +7,9 @@ extern s16 D_80047062;
 extern u8 *D_80046858;
 extern s16 D_80047060;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80001E08 */
 void func_80001E08(s32, s32, void *);
+#endif
 void func_8001C0F0(void *, s32, s32, f32);
 void initIdentityMatrix4x4(void *);
 

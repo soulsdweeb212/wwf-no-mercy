@@ -5,8 +5,10 @@ typedef struct { u16 w; u16 pad; } Idx;
 typedef struct { s32 ofs; u8 b[0x17]; } Out;
 extern Idx *D_8006A220;
 extern Ent *D_8006A224;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80011A54 and func_80011AC0 */
 s8 func_80011A54(s16);
 s8 func_80011AC0(s16);
+#endif
 
 void func_80011BD8(Out *o, s16 arg1) {
     u8 *s;

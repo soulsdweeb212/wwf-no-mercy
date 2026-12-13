@@ -15,17 +15,27 @@ typedef struct Outer {
     Inner *p2C;
     s32 u30;
 } Outer;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80130878 */
 s32 func_80130878(Inner *, s32);
+#endif
 void func_800EBBB4(Inner *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EC698 */
 void func_800EC698(Inner *, s32, s32);
+#endif
 s32 func_8012253C(Inner *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C00C */
 void func_8012C00C(Inner *, f32);
+#endif
 void func_8012C244(Outer *, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C928 and func_8012CA7C */
 void func_8012C928(Inner *, f32, s32, s32);
 void func_8012CA7C(Inner *, s32, s32, s32);
+#endif
 s32 func_8012DFF4(Inner *);
 void func_8012F660(Outer *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 void func_8012F848(Inner *, s32, s32);
+#endif
 
 void func_800E9A54(Outer *arg0, s32 arg1, s32 a2) {
     s32 s1;

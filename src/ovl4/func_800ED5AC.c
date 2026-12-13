@@ -6,11 +6,17 @@ typedef struct A {
     char pa0[0x310 - 0xA0]; B *f310;
 } A;
 typedef struct C { s32 f0; char p4[0x28]; A *f2c; A *f30; } C;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80130878 */
 s32 func_80130878(void *, s32);
+#endif
 void func_800EB77C(void *, s32, void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EC698 */
 void func_800EC698(void *, s32, s32);
+#endif
 s32 func_800EC7D8(void *, void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 void func_8012F848(void *, s32, s32);
+#endif
 
 s32 func_800ED5AC(C *arg0) {
     if (arg0->f2c->f310->f20 & 0x1800) {

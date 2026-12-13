@@ -1,7 +1,9 @@
 #include "common.h"
 
 extern void func_80141880(void *, int);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
 extern void func_800EB6D4(void *, int);
+#endif
 extern int func_800EDACC(void *, void *, int);
 
 int func_8013F538(char *arg0) {

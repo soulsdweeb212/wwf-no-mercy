@@ -22,15 +22,19 @@ typedef struct Task {
     Obj *obj;
     Obj *other;
 } Task;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
 void func_800EB6D4(Obj *, s32);
+#endif
 s32 func_800EEA14(Obj *, s32);
 void func_800EFFB8(Task *, s32);
 void func_8011D05C(Obj *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares these */
 void func_8012C00C(Obj *, f32);
 s32 func_8012C928(Obj *, f32, s32, s32);
 void func_8012F848(Obj *, s32, s32);
 void func_8012F980(Obj *, s32, s32);
 void func_80131BD0(Obj *, void *);
+#endif
 
 u16 func_800EE768(Task *arg0, s32 input) {
     s32 dir;

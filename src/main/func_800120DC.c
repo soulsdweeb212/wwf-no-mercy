@@ -7,11 +7,15 @@ extern s32 D_80069F30[];
 extern s32 D_80069F34[];
 f32 func_80013F00(s16);
 void func_80038A00(void *, f32, f32, f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80003BD0 */
 void func_80003BD0(s32 *, s32);
+#endif
 void func_80011340(s16, s32);
 void func_80036CD0(void *, s32, s32);
 void func_80012B24(s16);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800007D4 */
 s32 func_800007D4(s32);
+#endif
 
 typedef struct {
     char pad[0x22];

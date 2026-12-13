@@ -10,8 +10,10 @@ typedef struct {
     s32 y;
 } Ent8012CA7C;
 extern Ent8012CA7C D_8014D70C[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C928 and func_8012C9B0 */
 s32 func_8012C928(s32 *, s32, s32, s32);
 s32 func_8012C9B0(s32 *, s32, s32, f32, s32, s32);
+#endif
 
 u16 func_8012CA7C(s32 *a0, s32 *a1, s32 *a2, u16 a3)
 {

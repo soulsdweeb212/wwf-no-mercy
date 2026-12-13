@@ -6,7 +6,9 @@ typedef struct Obj {
     s32 unk24;
 } Obj;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000BDF0 */
 void func_8000BDF0(s32);
+#endif
 
 void func_8000CAA8(Obj *obj) {
     if (obj->unk20 != 0) {

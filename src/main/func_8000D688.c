@@ -18,11 +18,13 @@ typedef struct Obj {
 } Obj;
 typedef struct Blk { char pad[8]; s32 unk8; char padC[4]; } Blk;
 extern u16 D_80047EB0, D_80047EB2;
+#ifndef TARGET_PC /* on PC, port_decls.h declares these */
 void func_80003BD0(Blk *, s32);
 s32 func_800007D4(s32);
 void func_80003C94(Blk *, s32, s32);
 void func_8000C674(s32, s32);
 Gfx *func_800109E8(s32, s32);
+#endif
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))

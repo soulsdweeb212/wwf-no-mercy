@@ -15,7 +15,9 @@ typedef struct M
 } M;
 s32 func_800024F8(N *);
 void func_80038880(void *, void *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80060BA0 */
 extern N *D_80060BA0[];
+#endif
 extern s16 D_800619B2;
 extern s16 D_800619B4;
 extern u8 D_800619B8[];

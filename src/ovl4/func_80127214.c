@@ -60,7 +60,9 @@ typedef struct Task {
 } Task;
 
 s32 func_8012E294(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB704 */
 void func_800EB704(Man *, s32);
+#endif
 
 void func_80127214(Man *a, Man *b, Man *c, s32 flags) {
     if (func_8012E294(a->unk10C, b->unk10C) < 0) {

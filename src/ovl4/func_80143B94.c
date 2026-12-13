@@ -7,11 +7,15 @@ extern T8C D_800A9C71[];
 extern E8C D_800A9C9C[];
 extern f64 D_80151EA8;
 void bzero();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA74 and func_8012EA9C */
 f32 func_8012EA74();
 s32 func_8012EA9C();
+#endif
 s32 func_8012EC5C();
 void func_8012E374();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EF94 */
 void func_8012EF94();
+#endif
 
 void func_80143B94(s32 arg0, u8 *buf) {
     f32 sp10[4][3];

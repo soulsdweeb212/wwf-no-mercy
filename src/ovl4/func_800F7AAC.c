@@ -12,7 +12,9 @@ extern S1 *D_8015A6F0;
 extern S3 *D_8016B8E8;
 extern u8 D_8016B9C0[];
 s32 func_8012E040(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA74 */
 f32 func_8012EA74(void *, void *);
+#endif
 void func_800FCEB4(s32);
 
 s32 func_800F7AAC(void) {

@@ -97,14 +97,20 @@ extern void (*D_80144CF0[])(Task *);
 s32 func_800ED9C4(void);
 void func_800EE3B0(Man *);
 void func_8011CCF0(Man *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8011D100 */
 void func_8011D100(Man *, s32);
+#endif
 void func_8011D7EC(Man *);
 void func_80122AB0(Man *, s32);
 void func_8012C164(Task *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA74 and func_8012EA9C */
 f32 func_8012EA74(Vec3 *, Vec3 *);
 s32 func_8012EA9C(Vec3 *, Vec3 *);
+#endif
 s32 func_8012EC28(Vec3 *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80132FFC */
 void func_80132FFC(Man *, u16, u16, s32);
+#endif
 void func_80137F24(Man *);
 void func_80137F84(Man *);
 

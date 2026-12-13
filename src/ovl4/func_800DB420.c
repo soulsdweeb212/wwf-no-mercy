@@ -1,6 +1,8 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct { u32 w0, w1; } Gfx;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
@@ -13,7 +15,9 @@ typedef struct Img {
 
 #define OS_K0_TO_PHYSICAL(p) ((u32)(p) - 0x80000000)
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000F3B0 */
 void func_8000F3B0(Gfx **, u32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32);
+#endif
 
 void func_800DB420(Gfx **arg0, Img *img, s32 palette, s32 arg3, f32 arg4) {
     Gfx *g = *arg0;

@@ -5,9 +5,13 @@ typedef struct { char pad0[0x14]; s32 unk14; s32 unk18; char pad1C[0x6A]; u16 un
 typedef struct { s16 unk0; char pad2[0x12]; } Tbl14;
 void func_800FCEB4(s32);
 s32 func_8012E0DC(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E1E4 */
 s32 func_8012E1E4(void *, void *);
+#endif
 s32 func_8012E294(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA9C */
 s32 func_8012EA9C(void *, void *);
+#endif
 extern Tbl14 D_8014521E[];
 extern u16 D_8014D258[];
 extern f64 D_801503E8;

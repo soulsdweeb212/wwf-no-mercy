@@ -3,11 +3,15 @@
 extern u8 *D_8015A6F0;
 extern u8 *D_8016B8E8;
 extern u32 D_8014D1F8[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EBA84 and func_800FCEB4 */
 s32 func_800FCEB4(s32);
 s32 func_800EBA84(void *, s32, s32, s32);
+#endif
 s32 func_8010EEE8(void *, s32, s32);
 s32 func_8012F660(void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 s32 func_8012F848(void *, s32, s32);
+#endif
 
 void func_8010A9F4(void);
 

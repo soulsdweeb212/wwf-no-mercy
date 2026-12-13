@@ -6,7 +6,9 @@ extern Req D_800570FC;
 extern s32 D_80057184;
 s32 func_8002EDA0(s32, void *, s32);
 s32 osCartRomInit();
+#ifndef TARGET_PC /* on PC, port_decls.h declares osInvalDCache */
 void osInvalDCache(s32, s32);
+#endif
 void func_80036B60(void *, void *, s32);
 void func_80036CD0(void *, void *, s32);
 

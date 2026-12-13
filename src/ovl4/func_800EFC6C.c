@@ -11,9 +11,13 @@ typedef struct Inner {
 } Inner;
 typedef struct Outer { u8 pad[0x2C]; Inner *i; } Outer;
 void func_8012C00C(void *, f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C928 */
 s32 func_8012C928(void *, f32, s32, s32);
+#endif
 void func_8012F660(void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 void func_8012F848(void *, s32, s32);
+#endif
 
 void func_800EFC6C(Outer *o) {
     switch (o->i->state) {

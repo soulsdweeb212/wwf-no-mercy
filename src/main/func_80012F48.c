@@ -10,7 +10,9 @@ typedef struct {
 
 f32 func_8000567C(f32);
 f32 func_80011270(f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80011324 */
 f32 func_80011324(f32, f32);
+#endif
 extern s8 D_80047F0C[];
 extern f32 D_80047FF8[];
 extern const f64 D_80055BE8;

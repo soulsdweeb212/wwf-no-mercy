@@ -43,22 +43,32 @@ typedef struct Model {
     u8 pad9C[0x40];
 } Model;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80001E08 */
 void func_80001E08(Mtx4, Mtx4, Mtx4);
+#endif
 void func_80002268(Model *);
 void func_80010FC4(Mtx4, f32, f32, f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80010FD4, func_80011A54 and func_80012A8C */
 void func_80010FD4(Mtx4, f32);
 s16 func_80011A54(s16);
 void func_80012A8C(s16, s16);
+#endif
 void func_80012B24(s16);
 void func_80012BE0(s16);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80012F48 */
 void func_80012F48(s16, s16, s8);
+#endif
 void func_80013234(s16);
 void func_800132D8(s16, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80013860 */
 void func_80013860(s16, s16);
+#endif
 void func_80013EB0(s16);
 void func_80017160(s16, s32);
 void func_80036140(Mtx4, f32, f32, f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80038B20 */
 void func_80038B20(Mtx4, f32, f32, f32, f32 *, f32 *, f32 *);
+#endif
 extern Stream D_80069F20[];
 extern Model D_80091CC0[][28];
 extern u16 D_8009FDE0;

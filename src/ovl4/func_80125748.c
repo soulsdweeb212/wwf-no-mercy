@@ -8,13 +8,19 @@ typedef struct {
 typedef struct { u8 p0[0x9E]; s16 unk9E; u8 pA0[0x10C - 0xA0]; s32 unk10C; } Obj2;
 extern f64 D_80150EA0;
 extern void func_8012C044(Obj *, s32, f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C928 */
 extern void func_8012C928(Obj *, f32, s32, s32);
+#endif
 extern void func_8012C974(void *, void *, s32, f32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E13C, func_8012ECA0 and func_80131BD0 */
 extern s32 func_8012E13C(s32, s32);
 extern void func_8012ECA0(V3 *, V3 *, V3 *);
 extern void func_80131BD0(void *, V3 *);
+#endif
 extern f32 func_80131C40(Obj *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80132F28 */
 extern s32 func_80132F28(u16);
+#endif
 
 void func_80125748(Obj *arg0, Obj2 *arg1, u16 arg2) {
     V3 sp18;

@@ -9,8 +9,10 @@ typedef struct S356 {
     char unk288[0x10];
     s32 unk298;
 } S356;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E13C and func_80131BD0 */
 extern void func_80131BD0(void *, void *);
 extern s32 func_8012E13C(s32, s32);
+#endif
 
 s32 func_801356A4(S356 *arg0, void *arg1);
 
@@ -19,8 +21,10 @@ typedef struct S361 {
     s32 *unk2C;
 } S361;
 extern void func_8012C00C(void *, f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C928 and func_8012F848 */
 extern void func_8012C928(void *, f32, s32, s32);
 extern void func_8012F848(void *, s32, s32);
+#endif
 extern void func_8012F660(void *, s32);
 
 void func_801361C0(S361 *arg0) {

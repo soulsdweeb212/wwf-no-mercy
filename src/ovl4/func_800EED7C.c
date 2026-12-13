@@ -30,15 +30,23 @@ typedef struct { char pad[0x2C]; Wr *p; Wr *q; } Fx;
 extern s32 D_8014D1D8[];
 extern f64 D_8014E9D8;
 void func_8012C974(Wr *, Wr *, s32, f32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C9B0 */
 void func_8012C9B0(Wr *, Wr *, s32, f32, s32, s32);
+#endif
 f32 func_8012E0F0(f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E13C */
 s32 func_8012E13C(s32, s32);
+#endif
 s32 func_8012E294(s32, s32);
 void func_8012E374(f32 *, f32 *, s32, f32 *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EAC4 */
 void func_8012EAC4(s32, f32, void *);
+#endif
 void func_8012F660(Fx *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 and func_80131BD0 */
 void func_8012F848(Wr *, s32, s32);
 void func_80131BD0(Wr *, void *);
+#endif
 
 void func_800EED7C(Fx *t) {
     f32 v[3];

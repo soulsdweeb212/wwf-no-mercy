@@ -15,11 +15,13 @@ typedef struct {
     Man *man;
 } Task;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares these */
 void func_800EB6D4(Man *, s32);
 void func_8012C00C(Man *, f32);
 void func_8012C928(Man *, f32, s32, s32);
 void func_8012F848(Man *, s32, s32);
 void func_80132FFC(Man *, u16, u16, s32);
+#endif
 
 void func_800E866C(Task *arg0) {
     func_8012C00C(arg0->man, 4.0f);

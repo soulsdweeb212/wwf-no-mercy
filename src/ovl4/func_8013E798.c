@@ -17,8 +17,10 @@ typedef struct Arg {
     Inner *p2c;
     s32 f30;
 } Arg;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 and func_8013E870 */
 void func_800EB6D4(Inner *, int);
 s32 func_8013E870(Inner *, s32, u16);
+#endif
 
 s32 func_8013E798(Arg *a) {
     Inner *p;

@@ -50,22 +50,32 @@ extern s32 D_80097EC0;
 extern s32 D_8014D208[];
 
 void func_80017780(s16, s16);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
 void func_800EB6D4(Man *, s32);
+#endif
 s16 func_800EE4D4(Wall *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80112074 */
 void func_80112074(Man *, Man *);
+#endif
 s32 func_801202F4(Man *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012BE50, func_8012C00C and func_8012C928 */
 s32 func_8012BE50(Vec3 *, s32);
 void func_8012C00C(Man *, f32);
 u16 func_8012C928(Man *, f32, s32, s32);
+#endif
 s32 func_8012E040(s32);
 s32 func_8012E0DC(s32);
 f32 func_8012E0F0(f32);
 s32 func_8012E294(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EAC4 */
 void func_8012EAC4(s32, f32, Vec3 *);
+#endif
 f32 func_8012EF14(Vec3 *, Vec3 *);
 void func_8012F660(Task *, s32);
 void func_8012F848(Man *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80132FFC */
 void func_80132FFC(Man *, u16, u16, s32);
+#endif
 s32 func_8013F820(Man *);
 
 void func_800E873C(Task *arg0) {

@@ -49,7 +49,9 @@ extern s32 D_80159670;
 extern s16 D_8015A700[];
 extern Move D_80162A90[];
 extern s32 D_8016B340;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_8016B344 */
 extern Move *D_8016B344;
+#endif
 extern s32 D_8016B348;
 extern s16 D_8016B570[];
 extern void *D_8016B57C;
@@ -61,8 +63,10 @@ extern s16 D_8016B9CC;
 extern s32 D_8016B9D0[];
 
 void bzero(void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800007D4 and func_80003C94 */
 void *func_800007D4(s32);
 FileInfo func_80003C94(u16, void *);
+#endif
 void func_80114348(void);
 void func_80114514(void);
 void func_80114CC4(Man *, s32, s32);

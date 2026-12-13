@@ -20,7 +20,9 @@ extern s32 D_80159628;
 f32 func_8012E0F0(f32);
 s32 func_8012EC28(Vec3 *);
 Vec3 *func_8012EC5C(Vec3s *, Vec3 *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F000 */
 f32 func_8012F000(Vec3 *, Vec3 *, Vec3 *);
+#endif
 s32 func_8012F050(Vec3 *, Vec3 *, Wall *, Vec3 *, f32 *, s32);
 
 f32 func_8012DDD8(f32 x, f32 z, Seg ***out) {

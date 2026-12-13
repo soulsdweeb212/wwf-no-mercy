@@ -5,14 +5,18 @@ typedef struct {
     char p0[0x2C]; int f2C; char p30[0x30]; int f60; char p64[0x14]; int f78; char p7C[0x36]; s16 hB2; char pB4[0x18]; s16 hCC; char pCE[4]; s16 hD2; char pD4[0x28]; f32 fFC; char p100[4]; f32 f104; char p108[4]; int f10C;
     char p110[0x10]; f32 f120; f32 f124; f32 f128; char p12C[0x15C]; int f288; int f28C; int f290; char p294[4]; int f298;
 } A;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E13C, func_8012E294 and func_8012EA9C */
 extern int func_8012EA9C();
 extern int func_8012E13C();
 extern int func_8012E294();
+#endif
 extern void func_8012E374();
 extern void func_800EBB28();
 extern void func_800EBBF4();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 and D_8014D1D8 */
 extern void func_8012F848();
 extern int D_8014D1D8[];
+#endif
 
 void func_80127DCC(A *a, A *b) {
     V sp10, sp20, sp30;

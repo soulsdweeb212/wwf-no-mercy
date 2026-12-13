@@ -2,12 +2,16 @@
 
 typedef struct { char p[0x20]; u32 flags; } Sub;
 typedef struct { char p0[0xCC]; s16 idx; char p1[0x52]; char sub120[0x1F0]; Sub *s; } Obj;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA9C, func_8012EAC4 and func_80131BD0 */
 extern void *func_8012EA9C(void *, void *);
 extern void func_8012EAC4(void *, f32, f32 *);
 extern void func_80131BD0(void *, f32 *);
+#endif
 extern f32 func_80131C40(void *, s32);
 extern char D_8014D1A8[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_8014D1D8 */
 extern void *D_8014D1D8[];
+#endif
 
 void func_80129E30(Obj *arg0, void *arg1) {
     f32 sp[3];

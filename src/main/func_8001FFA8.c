@@ -31,7 +31,11 @@ void func_80010FC4(f32 (*)[4], f32, f32, f32);
 extern Model D_8007D7B0, D_8007E868, D_8007EC60[], D_80082D40[], D_800836D8, D_80083B78;
 extern s32 D_800837B8[], D_80083C58[];
 extern Vec3 D_80051C7C[], D_800525D0[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80052354 */
 extern s32 D_80052354[], D_80052684[];
+#else
+extern s32 D_80052684[];
+#endif
 extern u16 D_800525B0[], D_80052738[], D_800527CC[];
 extern u8 D_80052828[];
 extern u32 D_80083FD8;

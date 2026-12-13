@@ -32,12 +32,16 @@ typedef struct Obj {                    /* 0xB4 */
 typedef struct Off { s8 x; s8 z; } Off;
 extern Obj D_8016AE10[];
 extern Off D_80146A10[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E13C */
 s32 func_8012E13C(s32, s32);
+#endif
 void func_8012EE14(Vec3 *, Vec3 *, Vec3 *);
 void func_80036140(f32 [4][4], f32, f32, f32);
 void func_80038900(f32 [4][4], f32 [4][4], f32 [4][4]);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80038B20 and func_800EB6D4 */
 void func_80038B20(f32 [4][4], f32, f32, f32, f32 *, f32 *, f32 *);
 void func_800EB6D4(Man *, s32);
+#endif
 
 s32 func_8012A400(Man *man) {
     f32 m[4][4];

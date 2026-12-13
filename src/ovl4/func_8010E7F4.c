@@ -22,7 +22,9 @@ typedef struct Task {
     Man *unk30;
 } Task;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
 void func_800EB6D4(void *, s32);
+#endif
 void func_800EB77C(void *, s32, void *, s32);
 s32 func_8011241C(void *, s32, s32);
 s32 func_8012F660(void *, u16);

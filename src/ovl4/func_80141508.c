@@ -56,10 +56,14 @@ void bcopy(void *, void *, s32);
 s32 func_8012069C(Man *, s32, s32);
 void func_80121330(Man *, s32, s32);
 s32 func_8012DFF4(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA9C and func_8012EAC4 */
 s32 func_8012EA9C(Vec3 *, Vec3 *);
 void func_8012EAC4(s32, f32, Vec3 *);
+#endif
 void func_80141D70(s32, s32, Vec3 *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801445F8 */
 s32 func_801445F8(s32, s32, s32);
+#endif
 
 /* a thrown item: has it hit a man or another item? TRUE when a man catches it */
 s32 func_80141508(s32 index) {

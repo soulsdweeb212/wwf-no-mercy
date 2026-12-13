@@ -21,7 +21,9 @@ typedef struct Man {
 } Man;
 
 extern s8 D_8014DAB0[4];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E13C */
 s32 func_8012E13C(s32, s32);
+#endif
 s32 func_8012E294(s32, s32);
 void func_8012E374(Vec3 *, Vec3 *, s32, Vec3 *);
 f32 func_8012EB34(Vec3 *, Vec3 *, Delta *);

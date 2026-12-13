@@ -29,8 +29,10 @@ extern s8 D_8016B718[];
 extern int D_8016B580[];
 extern int func_80101774();
 extern int func_8012DFF4();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800FCEB4 and func_8012E040 */
 extern int func_8012E040();
 extern void func_800FCEB4();
+#endif
 void func_80101590(void)
 {
   int n;

@@ -21,11 +21,15 @@ typedef struct FileInfo {
     s32 unkC;
 } FileInfo;
 extern u16 D_80047EB0;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800007D4 */
 Tex *func_800007D4(s32);
+#endif
 void func_8000093C(void *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80003BD0, func_80003C94 and func_8000C674 */
 void func_80003BD0(FileInfo *, u16);
 void func_80003C94(FileInfo *, u16, void *);
 void func_8000C674(void *, u16);
+#endif
 
 void func_8000CAF8(Spr *spr, s16 tex, s16 pal, u8 off, u8 n, s8 a, s8 b) {
     FileInfo info;

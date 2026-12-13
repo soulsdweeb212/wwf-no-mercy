@@ -9,13 +9,19 @@ typedef struct E8 { s16 unk0; s16 unk2; s16 unk4; u8 c; u8 d; } E8;
 typedef struct H { char pad[0xC8]; E8 ent[3]; } H;
 extern char D_800A4050[];
 void bcopy(void *, void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800007D4 */
 s32 func_800007D4(s32);
+#endif
 void func_8000093C(void *);
 void func_8000CA18(void *, s16, s16);
 void func_8000CAF8(void *, s16, s16, s32, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80013FD4 */
 void func_80013FD4(void *, s16, s16, s16, s32);
+#endif
 void func_80017190(s16);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80019550 */
 void func_80019550(s16, void *, s16, s32);
+#endif
 void func_80019D88(s16, void *);
 
 #define F(T, o) (*(T *)((char *)p + (o)))

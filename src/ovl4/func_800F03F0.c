@@ -24,10 +24,23 @@ extern s32 D_80097EC0; extern s16 D_801452C4[], D_801452CC[]; extern void (*D_80
 extern Vec3 D_8014D1A8[]; extern char D_801452AC[], D_80145298[];
 extern AA050 D_800AA050[]; extern B350 D_8016B350[];
 extern f64 D_8014EA30;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA74 and func_8012EA9C */
 f32 func_8012EA74(Vec3 *, Vec3 *); s32 func_8012EA9C(Vec3 *, Vec3 *); void func_8012E578(E *, f32 *); f32 func_8012E434(f32 *, Vec3 *);
+#else
+void func_8012E578(E *, f32 *);
+f32 func_8012E434(f32 *, Vec3 *);
+#endif
 s16 func_8012EC28(Vec3 *); s16 func_800FD128(E *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800F0D04, func_800F0DA4 and func_800F0E78 */
 s32 func_800FCBB0(E *, E *, s32); s32 func_800F0E78(s16, s32, s32, s32);
 void func_800FD188(void); void func_800FCEB4(s32); void func_800FCF74(s32); void func_800FD040(char *); void func_800F0D04(s16); void func_800F0DA4(s16);
+#else
+s32 func_800FCBB0(E *, E *, s32);
+void func_800FD188(void);
+void func_800FCEB4(s32);
+void func_800FCF74(s32);
+void func_800FD040(char *);
+#endif
 void func_800F03F0(s8 n) {
     f32 tmp[8];
     s32 i;

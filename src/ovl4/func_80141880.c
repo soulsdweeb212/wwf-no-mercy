@@ -51,9 +51,13 @@ extern Item D_8016AE10[];
 void bzero(void *, s32);
 s32 func_8012DFF4(void);
 s32 func_8012E0DC(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E13C */
 s32 func_8012E13C(s32, s32);
+#endif
 void func_8012E208(s32 *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EAC4 */
 void func_8012EAC4(s32, f32, Vec3 *);
+#endif
 void func_80140000(s32);
 void func_801400C4(s32);
 

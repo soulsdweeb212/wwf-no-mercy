@@ -32,20 +32,28 @@ typedef struct Task {
 
 extern s32 D_8014D238[];
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EE768, func_8012C00C and func_8012C928 */
 u16 func_800EE768(Task *, u16);
 s32 func_8012C00C(Man *, f32);
 s32 func_8012C928(Man *, f32, s32, s32);
+#endif
 s32 func_8012E0DC(s32);
 s32 func_8012E294(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA9C and func_8012ED34 */
 s32 func_8012EA9C(Vec3 *, Vec3 *);
 s32 func_8012ED34(f32, f32);
+#endif
 void func_8012F848(Man *, s32, s32);
 s32 func_801302E0(Man *);
 s32 func_80130364(Task *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80131BD0 */
 void func_80131BD0(Man *, Vec3 *);
+#endif
 f32 func_80131C40(Man *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80131DC8 and func_80132F28 */
 s32 func_80131DC8(Man *, u16);
 s32 func_80132F28(u16);
+#endif
 void func_80144260(Man *);
 
 /* moves a man with the pad */

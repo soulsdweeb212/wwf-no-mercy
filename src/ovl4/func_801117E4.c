@@ -23,7 +23,9 @@ typedef struct Man {
 
 s32 func_8012E0DC(s32);
 s32 func_8012E294(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA9C */
 s32 func_8012EA9C(Vec3 *, Vec3 *);
+#endif
 
 s32 func_801117E4(Man *man, Man *other, s32 flags) {
     s32 angle;

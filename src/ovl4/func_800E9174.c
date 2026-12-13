@@ -34,14 +34,18 @@ typedef struct {
 void func_800EB77C(Man *, s32, Man *, s32);
 void func_800EC990(Man *, Man *, s32);
 void func_800ED6E8(Man *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EE1E4 */
 void func_800EE1E4(Man *);
+#endif
 s32 func_8011241C(Man *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares these */
 void func_801227A4(Man *, Man *, Man *, s32);
 void func_8012C9B0(Man *, Man *, s32, f32, s32, s32);
 void func_8012CA7C(Man *, Man *, s32, s32);
 void func_8012F848(Man *, s32, s32);
 void func_8012FFF0(Man *);
 s32 func_80130878(Man *, s32);
+#endif
 
 void func_800E9174(Task *arg0) {
     s32 flags;

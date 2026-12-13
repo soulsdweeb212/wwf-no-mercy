@@ -5,13 +5,19 @@ typedef struct { u8 pad0[0xF0]; u8 fF0; } Y;
 typedef struct { u8 pad[0x20]; u16 f20; u8 pad2[0x2C - 0x22]; Y *p; } Z;
 typedef struct { u16 f0; u8 pad[0x358 - 2]; } Ent;
 extern Ent D_80159A10[], D_80159A14[], D_80159A44[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
 void func_800EB6D4(void *, s32);
+#endif
 s32 func_8012BF50(void *, s32, s32);
 void func_8012C00C(void *, f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C928 */
 void func_8012C928(void *, f32, s32, s32);
+#endif
 void func_8012F660(void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 and func_8012FFF0 */
 void func_8012F848(void *, s32, s32);
 void func_8012FFF0(void *);
+#endif
 s32 func_80130364(void *, s32, s32);
 
 typedef struct { u8 pad[0x2C]; X *p; } Z2;

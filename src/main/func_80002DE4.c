@@ -1,6 +1,8 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct { u32 w0, w1; } Gfx;
+#endif
 typedef struct {
     u32 type, flags;
     u32 *ucode_boot; u32 ucode_boot_size;
@@ -24,7 +26,9 @@ extern Buf *D_8005D8E0[];
 extern char D_8005D8F0[], D_8005DCF0[], D_800410B0[], D_80042450[], D_80054FD0[], D_800553F0[];
 extern char func_80040380[], func_80040450[];
 extern void func_80034440(void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800005E0 */
 extern void func_800005E0(void *);
+#endif
 
 void func_80002DE4(s32 *arg0, Gfx *arg1, s16 arg2, s16 arg3) {
     Buf *buf;

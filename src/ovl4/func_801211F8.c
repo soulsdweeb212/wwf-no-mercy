@@ -17,8 +17,10 @@ typedef struct
 } Ent;
 extern Ent D_80159990[4];
 extern f64 D_80150DA8;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB704 and func_8012EA74 */
 extern f32 func_8012EA74(void *, void *);
 extern void func_800EB704(void *, s32);
+#endif
 void func_801211F8(Ent *arg0, s32 arg1)
 {
   s32 i;

@@ -2,7 +2,9 @@
 
 extern s32 D_80144890;
 extern s16 D_80154630;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80158E90 */
 extern s32 D_80158E90;
+#endif
 extern s16 D_801594D4;
 extern s16 D_801594DC;
 

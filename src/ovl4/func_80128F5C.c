@@ -1,6 +1,8 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EC698 */
 void func_800EC698(void *, s16, s32);
+#endif
 s32 func_800EC7D8(void *, void *, s32);
 void func_800EC990(void *, void *, s32);
 #define F(p, t, o) (*(t *)((char *)(p) + (o)))

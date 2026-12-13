@@ -1,7 +1,9 @@
 #include "common.h"
 
 extern u8 D_80069661;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800084E0 */
 extern u8 *func_800084E0(s32, s32);
+#endif
 s32 func_80008AEC(s32 arg0, u8 *dst, s32 x, s32 y, s32 pitch, s32 flags)
 {
   u8 sp[2];

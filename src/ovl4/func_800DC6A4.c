@@ -1,8 +1,10 @@
 #include "common.h"
 
 extern void func_8000CA18(void *, s16, s16);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80010800 and func_800DC52C */
 extern void func_80010800(s32, s32);
 extern s32 func_800DC52C(void *);
+#endif
 typedef struct { u32 a; u32 b; } G;
 
 void func_800DC6A4(void *arg0, s16 arg1, s16 arg2, s32 arg3) {

@@ -6,8 +6,10 @@ typedef struct {
     u8 p0[2]; u8 b2; u8 p3; u8 b4; u8 b5; u8 p6[0xe]; void *f14; u8 p18[0x10];
     Nd *f28; Nd *f2c;
 } A1;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800016E4 and func_8000D24C */
 extern void *func_800016E4();
 extern void func_8000D24C(Nd *, void *, s16, s16);
+#endif
 
 void func_8000D284(A0 *a0, A1 *a1, int a2, int a3) {
     Nd *s1;

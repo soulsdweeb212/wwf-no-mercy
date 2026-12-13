@@ -4,9 +4,13 @@ typedef struct { s32 pad0[8]; s32 unk20; } S310;
 typedef struct { u8 pad0[0x70]; u32 unk70; u32 unk74; u8 pad78[0x12]; u16 unk8A; u8 pad8C[0x80]; s32 unk10C; } SB;
 typedef struct { u8 pad0[0x82]; u16 unk82; u8 pad84[0x284]; s16 unk308; u8 pad30A[6]; S310 *unk310; } SA;
 s32 func_8012E0DC(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E13C */
 s32 func_8012E13C(s32, s32);
+#endif
 s32 func_8012E294(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA9C */
 s32 func_8012EA9C(void *, void *);
+#endif
 
 void func_8012265C(SA *a, SB *b, s32 c) {
     s32 s0;

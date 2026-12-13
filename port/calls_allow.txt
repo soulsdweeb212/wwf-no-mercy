@@ -2,6 +2,6 @@
 # One row per line: FILE:LINE, the callee, the class and the reason, separated by tabs (docs/port.md, "The allow file").
 # Run: python3 tools/port_calls.py --jobs 2 --allow port/calls_allow.txt
 # An entry is tied to its line number: when the file changes, the tool prints the entry as matching no row; correct it.
-src/ovl4/func_800E5890.c:174	func_800E9A54	D	false alarm: func_800E9A54 sets its third parameter under each of nine flags before reading it, and one of them is always set on this path
-src/ovl4/func_800E2344.c:50	func_80116130	F2	false alarm: the u16 result is kept in an s32 and masked to 16 bits before every use
-src/ovl4/func_800E2344.c:59	func_800EE594	F2	false alarm: the u16 result is kept in an s32 and masked to 16 bits before every use
+src/ovl4/func_800E5890.c:180	func_800E9A54	D	false alarm: func_800E9A54 sets its third parameter under each of nine flags before reading it, and one of them is always set on this path
+src/ovl4/func_800E2344.c:52	func_80116130	F2	false alarm: the u16 result is kept in an s32 and masked to 16 bits before every use
+src/ovl4/func_800E2344.c:61	func_800EE594	F2	false alarm: the u16 result is kept in an s32 and masked to 16 bits before every use

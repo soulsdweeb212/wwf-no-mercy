@@ -38,11 +38,13 @@ extern f64 D_80150C60;
 extern f64 D_80150C68;
 s32 func_8012EC28(void *);
 s32 func_8012E294(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares these */
 s32 func_8012E13C(s32, s32);
 void func_8012F848(SE *, s32, s32);
 void func_8012C928(SE *, f32, s32, s32);
 void func_8012FFF0(SE *);
 void func_80131BD0(SE *, void *);
+#endif
 void func_8012F660(SO *, s32);
 
 void func_8011F590(SO *a) {

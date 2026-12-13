@@ -4,7 +4,9 @@ extern s32 D_801593E8;
 extern s32 D_801593EC;
 extern s32 D_801593F8;
 extern s32 D_80162A7C;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_8016B57C */
 extern s32 D_8016B57C;
+#endif
 
 void func_801308FC(void) {
     D_80162A7C = 0;

@@ -35,11 +35,15 @@ typedef struct Item {
 extern Item D_8016AE10[];
 s32 func_80025674(s32, s32);
 s32 func_8012E0DC(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E13C */
 s32 func_8012E13C(s32, s32);
+#endif
 s32 func_8012E208(s32 *, s32, s32);
 s32 func_8012E294(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EAC4 and func_8012ED0C */
 void func_8012EAC4(s32, f32, Vec3 *);
 f32 func_8012ED0C(f32, f32);
+#endif
 Vec3 *func_8012EE14(Vec3 *, Vec3 *, Vec3 *);
 void func_801400C4(s32);
 void func_80140FD4(s32, Vec3 *);

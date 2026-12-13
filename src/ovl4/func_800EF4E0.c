@@ -1,11 +1,13 @@
 #include "common.h"
 
 s32 func_800173C0(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares these */
 s32 func_800EB6D4(void *, s32);
 s32 func_8012F848(void *, s32, s32);
 s32 func_8012F980(void *, s32, s32);
 s32 func_8012FFF0(void *);
 s32 func_80131BD0(void *, void *);
+#endif
 extern s32 D_8014D1E8[];
 extern f64 D_8014E9F8;
 #define F(p, t, o) (*(t *)((u8 *)(p) + (o)))

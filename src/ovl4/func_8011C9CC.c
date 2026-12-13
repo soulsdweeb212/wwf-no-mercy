@@ -44,13 +44,19 @@ typedef struct Task {
     Man *unk30;
 } Task;
 void func_8012F848(Man *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA74 */
 f32 func_8012EA74(Vec3 *, Vec3 *);
+#endif
 void func_80134420(Man *, Man *, s32);
 s32 func_801356A4(Man *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E13C */
 s32 func_8012E13C(s32, s32);
+#endif
 void func_8012E374(Vec3 *, Vec3 *, s32, Vec3 *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012ECA0 and func_80131BD0 */
 void func_8012ECA0(Vec3 *, Vec3 *, Vec3 *);
 void func_80131BD0(Man *, Vec3 *);
+#endif
 f32 *func_8012EE4C(Vec3 *, f32, Vec3 *);
 s32 func_800EDCF4(Man *, Man *);
 

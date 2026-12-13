@@ -11,8 +11,10 @@ typedef struct {
 extern s32 D_80069664;
 extern s32 func_80007F34(u8 *);
 extern s32 func_80008594(u8 *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80008630 and func_800088D4 */
 extern s32 func_80008630(u8);
 extern s32 func_800088D4(u8 *, s32);
+#endif
 
 void func_80008E9C(T *arg0, s32 arg1) {
     u8 *s;

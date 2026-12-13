@@ -30,8 +30,10 @@ extern int D_8016B594;
 extern u8 D_80162A80;
 extern u16 D_8014D218[];
 extern f64 D_80150088;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800FCEB4 and func_8012E040 */
 extern void func_800FCEB4();
 extern int func_8012E040();
+#endif
 void func_80103120(void)
 {
   int new_var;

@@ -29,7 +29,9 @@ extern Man D_80159990[4];
 f32 func_8012E0F0(f32);
 s32 func_8012E294(s32, s32);
 f32 func_8012EB34(Vec3 *, Vec3 *, Delta *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012ED34 */
 s32 func_8012ED34(f32, f32);
+#endif
 
 s32 func_8012FBD0(s32 i, Vec3 *look) {
     Delta delta;

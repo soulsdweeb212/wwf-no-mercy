@@ -41,14 +41,22 @@ extern Entry D_8016AE10[];
 
 void func_80141880(Actor *, s32);
 void func_800EB948(Actor *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801128C8 */
 s32 func_801128C8(Actor *, s32, s32);
+#endif
 void func_8012F660(Task *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 void func_8012F848(Actor *, s32, s32);
+#endif
 s32 func_80130364(Task *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80134420 */
 void func_80134420(Actor *, s32, s32);
+#endif
 s32 func_801356A4(Actor *, s32);
 void func_80140694(Actor *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80142E24 */
 s32 func_80142E24(Actor *);
+#endif
 
 void func_8014310C(Task *arg0) {
     Actor *a = arg0->unk2C;

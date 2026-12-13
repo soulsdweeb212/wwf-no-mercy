@@ -15,10 +15,14 @@ u16 func_80116130(void);
 f32 func_8000567C(f32);
 f32 sqrtf(f32);
 s16 func_800147DC(f32, f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80011AE8 and func_800ED8F8 */
 s32 func_800ED8F8(u16);
 u16 func_80011AE8(s16);
+#endif
 s32 func_80036110(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800ED844 */
 s32 func_800ED844(u16);
+#endif
 f32 func_800055D8(f32, f32);
 f32 func_80036460(f32);
 f32 func_80034EF0(f32);

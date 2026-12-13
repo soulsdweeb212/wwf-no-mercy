@@ -13,15 +13,19 @@ typedef struct { s32 unk0; u8 p4[0x28]; Obj *unk2C; } Arg;
 extern s32 D_8014DB60[];
 extern s32 D_80162A7C;
 extern void func_800EB948(Obj *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EBA84 and func_800EC698 */
 extern void func_800EBA84(Obj *, s32, s32, s32);
 extern void func_800EC698(Obj *, s32, s32);
+#endif
 extern s32 func_8012069C(Obj *, s32, s32);
 extern void func_80121330(Obj *, s32, s32);
 extern void func_80122B18(Obj *);
 extern void func_8012C0D8(Obj *);
 extern void func_8012F660(Arg *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 and func_80130878 */
 extern void func_8012F848(Obj *, s32, s32);
 extern s32 func_80130878(Obj *, s32);
+#endif
 
 void func_801237A4(Arg *arg0) {
     s32 a2;

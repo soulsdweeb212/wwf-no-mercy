@@ -13,13 +13,17 @@ typedef struct {
 } Obj;
 typedef struct { u8 p0[0x2C]; Obj *unk2C; } Arg;
 extern s32 D_8014D1E8[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4, func_801250C4, func_8012C00C and func_8012C928 */
 extern void func_800EB6D4(Obj *, s32);
 extern s32 func_801250C4(Obj *);
 extern void func_8012C00C(Obj *, f32);
 extern void func_8012C928(Obj *, f32, s32, s32);
+#endif
 extern s32 func_8012E040(s32);
 extern void func_8012F660(Arg *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 extern void func_8012F848(Obj *, s32, s32);
+#endif
 
 void func_8010FB2C(Arg *arg0) {
     s32 a1;

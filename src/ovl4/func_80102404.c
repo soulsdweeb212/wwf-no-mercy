@@ -10,8 +10,10 @@ extern float D_80145ECC[];
 extern double D_8014FDE8;
 extern s8 D_8016B93C;
 extern s8 D_8016B9E1;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800FCEB4 and func_8012E040 */
 extern int func_8012E040();
 extern void func_800FCEB4();
+#endif
 
 void func_80102404(void) {
     float f;

@@ -14,11 +14,17 @@ extern f64 D_8014EF38, D_8014EF40;
 s32 func_800F6154();
 s32 func_800F4B30();
 s32 func_800F7BFC();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800F0E78 */
 s32 func_800F0E78();
+#endif
 s32 func_8012DFF4();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E040 */
 s32 func_8012E040();
+#endif
 s32 func_80138B14();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800FCEB4 */
 void func_800FCEB4();
+#endif
 void func_800FCFA4();
 
 void func_800F4164(void) {

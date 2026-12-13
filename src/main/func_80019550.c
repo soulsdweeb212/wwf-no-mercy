@@ -10,7 +10,9 @@ extern u16 D_8005002C[];
 extern u8 D_80050030[];
 extern s32 D_80050034;
 extern u16 D_80076D20[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80003C94 */
 s32 func_80003C94(void *, s32, void *);
+#endif
 void func_80019550(s16 arg0, s8 *arg1, s16 arg2, s32 arg3)
 {
   u8 sp10[0x10];

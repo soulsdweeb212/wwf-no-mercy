@@ -3,11 +3,15 @@
 typedef struct { s16 p0; s16 p2; s16 h4; } E;
 typedef struct { char p0[0x18]; s32 st; char p1c[0x5C]; u32 f78; char p7c[0x28C]; s16 h308; char p30a[6]; E *e; } B;
 typedef struct { char p0[0x2C]; B *b; s32 x30; } T;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012CA7C, func_8012F848 and func_80130878 */
 extern void func_8012CA7C();
 extern s32 func_80130878();
 extern void func_8012F848();
+#endif
 extern void func_800EBBB4();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EE1E4 */
 extern void func_800EE1E4();
+#endif
 extern void func_8012F660();
 
 void func_80129F04(T *t) {

@@ -33,14 +33,22 @@ typedef struct {
 } A;
 extern E12 D_80146190[];
 s32 func_80130364(A *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 void func_8012F848(T *, s32, s32);
+#endif
 s32 func_800EBCA8(T *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E13C */
 s32 func_8012E13C(s32, s32);
+#endif
 void func_8012E374(Vec3f *, Vec3f *, s32, Vec3f *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80132374 */
 s32 func_80132374(A *, Vec3f *, s32);
+#endif
 void func_8012CA34(T *, T *, f32, void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EBA84 and func_8012CA7C */
 s32 func_800EBA84(T *, s32, s32, s32);
 void func_8012CA7C(T *, T *, s32, s32);
+#endif
 void func_8012F660(A *, s32);
 
 void func_80111AF0(A *a) {

@@ -1,6 +1,8 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80011D30 */
 extern u8 *func_80011D30(s16);
+#endif
 
 u8 func_80130898(s16 arg0, s32 arg1) {
     u8 *p = func_80011D30(arg0);

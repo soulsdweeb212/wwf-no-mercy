@@ -10,7 +10,9 @@ typedef struct
 } Bone;
 f32 func_8000567C(f32);
 f32 func_80011270(f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80011324 */
 f32 func_80011324(f32, f32);
+#endif
 void func_80012B24(s16, s32);
 void *func_800135D0(void *, f32 *, f32 *);
 extern s8 D_80047EF8[];

@@ -4,7 +4,9 @@ extern s16 D_80154632;
 extern s16 D_80154634;
 void func_800DDA6C();
 void func_800E1454(s16 arg0, s16 arg1);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E1540 */
 void func_800E1540(u8 *arg0, u32 arg1, u32 arg2, s32 arg3);
+#endif
 s32 func_800E15E0(u8 *arg0, s32 arg1, s32 arg2)
 {
   u8 *p = arg0 + 4;

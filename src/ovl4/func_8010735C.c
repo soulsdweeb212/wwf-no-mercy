@@ -9,8 +9,10 @@ extern short D_80145EF8[];
 extern short D_80145F00[];
 extern s8 D_8016B590;
 extern int func_8012DFF4();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800FCEB4 and func_8012E040 */
 extern int func_8012E040();
 extern void func_800FCEB4();
+#endif
 
 void func_8010735C(void) {
     int a, b;

@@ -89,7 +89,9 @@ void func_800F01E0(s32);
 void func_80111EC0(Man *);
 void func_8011CCF0(Man *, s32);
 void func_8011CF14(Man *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8011D100 */
 s32 func_8011D100(Man *, s32);
+#endif
 
 void func_80114DBC(s32 id, s32 arg1, s32 keep) {
     Man *man = &D_80159990[id];

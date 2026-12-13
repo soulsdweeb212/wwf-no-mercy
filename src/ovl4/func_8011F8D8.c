@@ -45,6 +45,7 @@ extern Wall D_80147660;
 extern Wall D_801476F0;
 extern Wall D_80147780;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares these */
 void func_800EB6D4(Man *, s32);
 s32 func_800EBA84(Man *, s32, s32, s32);
 s32 func_8011FD20(Task *, s32);
@@ -54,10 +55,13 @@ u16 func_8012C928(Man *, f32, s32, s32);
 s32 func_8012E13C(s32, s32);
 s32 func_8012EA9C(Vec3 *, Vec3 *);
 void func_8012EAC4(s32, f32, Vec3 *);
+#endif
 f32 func_8012EB34(Vec3 *, Vec3 *, Delta *);
 void func_8012F848(Man *, s32, s32);
 s32 func_80130364(Task *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80131BD0 */
 void func_80131BD0(Man *, Vec3 *);
+#endif
 f32 func_80131C40(Man *, s32);
 s32 func_80137D90(Man *);
 void func_80141880(Man *, s32);

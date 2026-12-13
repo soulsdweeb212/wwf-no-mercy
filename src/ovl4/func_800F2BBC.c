@@ -14,11 +14,15 @@ extern s8 D_800A9462, D_8016B9E0, D_8016B9E1, D_8016B9CE;
 extern s16 D_8014526C[], D_80145278[], D_801453F4[], D_80145400[], D_8014540C[], D_80145414[], D_801453E0[];
 extern f64 D_8014EE40, D_8014EE48, D_8014EE78;
 s32 func_800F4B30();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800FCEB4 and func_8012E040 */
 s32 func_8012E040();
 void func_800FCEB4();
+#endif
 void func_800FCFA4();
 s8 func_800F0E0C();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800F0E78 */
 s32 func_800F0E78();
+#endif
 s32 func_800F7AAC();
 s32 func_800F64AC();
 s32 func_800F6B20();

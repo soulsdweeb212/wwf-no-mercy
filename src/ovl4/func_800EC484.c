@@ -28,7 +28,9 @@ typedef struct {
 
 extern StrideA30 D_80159A30[];
 extern StrideAA4 D_80159AA4[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA74 */
 f32 func_8012EA74(void *, void *);
+#endif
 void func_800E144C(s8, s8);
 
 s32 func_800EC484(Wrestler *w, s32 flag) {

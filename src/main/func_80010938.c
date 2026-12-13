@@ -1,7 +1,9 @@
 #include "common.h"
 
 /* identical to func_80007B08 in WCW / nWo  REVENGE (matched), with its names changed by decompdecomp */
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000093C */
 s32 func_8000093C(s32);
+#endif
 
 /* Reset two allocation groups in arg0: clear the s16 counters at +4/+6 and release
  * and clear the pointer at +0, then the same at +0xC/+0xE and +8. */

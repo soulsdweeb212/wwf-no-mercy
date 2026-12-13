@@ -75,4 +75,251 @@ void func_800DACD8_ovl1(Gfx **gfxp, void *tex, s32 fmt, s32 x, s32 y, s32 texw, 
 void func_800E1448_ovl1(Gfx **out, void *texture, s32 format, s32 width, s32 height, s32 uls, s32 ult, s32 lrs,
                         s32 lrt);
 
+/* ---- Functions and variables that game files declare with other types (src/main, src/ovl4) ---- */
+/* The functions that game files call through declarations of their own whose types differ from the definition's
+ * (tools/port_calls.py rates those calls crash or wrong value), each declared here with the types of its definition
+ * as the PC compiles it. The callers' own declarations stand behind #ifndef TARGET_PC. Where a definition's
+ * parameter or result is a pointer to a struct that its own file defines under a tag, the declaration names the
+ * struct by that tag, and the lines below declare the tags. A caller that passes a pointer to another struct type,
+ * or an integer, gets a compiler message at the call. But a tag names one type in each file: a caller whose file
+ * defines its own struct under the same tag, with whatever layout, passes it without a message (short tags such as
+ * C, E and W are defined so in many files). Not declared here: func_800015B4, func_8000C548, func_8000E4BC,
+ * func_8000E6C0, func_80010FC4 and func_800DB420. Their definitions take an integer where their callers declare and
+ * pass a float: on the N64 a float that follows an integer or pointer argument travels as an integer would, in an
+ * integer register or, from the fifth argument on, in a stack slot, so the definition receives its bits. With such a
+ * declaration the PC would convert each float's value instead, without a message, so the callers keep their own
+ * declarations. */
+struct A110; struct Bits; struct BS; struct C; struct Cfg; struct E; struct G; struct H; struct Looks; struct Man;
+struct Model; struct Move; struct N; struct Obj; struct SE; struct Slot; struct Task; struct V; struct Vec3; struct W;
+
+/* main (src/main): the game's functions. */
+void func_80000590(s32 arg0, s32 arg1);
+void func_800005E0(s32 arg0);
+s32 *func_80000620(void);
+s32 *func_80000F8C(void);
+void func_80001580(s32 arg0, s32 arg1, s32 arg2);
+void func_800015A4(struct Obj *obj, s16 arg1);
+void *func_800016E4(void *arg0);
+void func_800018E0(u8 *arg0, u8 *arg1, s32 arg2);
+void func_80001918(u8 a, u8 b, u8 *c);
+void func_80001A78(s32 arg0, s32 arg1);
+void func_80001E08(f32 a[4][4], f32 b[4][4], f32 c[4][4]);
+void func_80002DE4(s32 *arg0, Gfx *arg1, s16 arg2, s16 arg3);
+s16 func_80002FA4(s32 a, s16 b, s16 c);
+void func_80003050(s32 arg0);
+s32 func_80003754(s32 arg0);
+f32 func_800055D8(f32 x, f32 y);
+void func_800063BC(struct Cfg *cfg, s32 arg1);
+u8 *func_80007F94(u8 *arg0, u8 *arg1);
+u8 *func_800084E0(u8 *a, s32 f);
+s32 func_80008630(s32 c);
+s32 func_80008720(u8 *s);
+s32 func_80008824(u8 *p);
+s32 func_800088D4(s32 arg0, s32 arg1);
+s32 func_80008968(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+s32 func_80008AEC(s32 arg0, u8 *dst, s32 x, s32 y, s32 pitch, s32 flags);
+s32 func_80008D6C(s32 arg0, u8 *dst, s32 x0, s32 y0, s32 stride, s32 flags);
+s32 *func_80009594(s32 arg0);
+s32 func_80009654(s32 a0, s32 a1);
+void func_80009DD0(s32 a0, s32 a1, s32 a2);
+struct Slot *func_80009F6C(u32 arg0, u16 arg1);
+void func_8000A1BC(struct Obj *obj);
+u8 *func_8000A830(void);
+u8 *func_8000A888(void);
+u8 *func_8000A900(void);
+s32 func_8000A958(s32 a, s32 b);
+s32 func_8000AE38(u32 a);
+void func_8000AFD4(s32 a, s32 i);
+void func_8000B60C(s32 arg0, u8 *a);
+void func_8000B780(s32 a0, s32 a1);
+void func_8000B834(int arg0, int arg1, char *arg2);
+void func_8000B914(s32 a0, s32 a1);
+void func_8000BDF0(void *data);
+void func_8000C4FC(struct Model *model);
+void func_8000CA58(struct Model *model, s32 arg1, s32 arg2);
+void func_8000CAA8(struct Obj *obj);
+void func_8000D24C(struct Obj *obj, s32 arg1, s16 arg2, s16 arg3);
+void func_8000D3F8(struct Obj *obj, struct Model *model);
+void func_8000E098(int arg0, float arg1, float arg2, float arg3, float arg4, float arg5, float arg6);
+void func_8000E1D8(void *gfx, f32 pitch, f32 eyeX, f32 eyeY, f32 eyeZ, f32 atX, f32 atY, f32 atZ, u16 flag);
+void func_8000F3B0(Gfx **dl, u32 img, char fmt, u32 siz, u32 width, s32 height, u32 stepx, u32 stepy, s32 x0, s32 y0,
+                   s32 x1, s32 y1, f32 sx, f32 sy);
+void func_80010FD4(void *arg0, f32 arg1);
+void func_80011324(f32 arg0, f32 arg1);
+s16 func_8001195C(s16 a);
+s16 func_80011A54(s32 arg0);
+u32 func_80011AC0(s32 arg0);
+u8 func_80011AE8(s16 a);
+s32 func_80011D30(s16 i);
+void func_80012A8C(s32 a, s32 b);
+void func_80012F48(s16 id, s16 speed, u16 flags);
+void func_80013860(s16 arg0, s32 arg1);
+void func_80013F48(s16 a, s32 b);
+u8 func_80013FA4(s16 a);
+void func_80013FD4(s32 a, s16 b, s16 c);
+void func_80014494(s16 arg0, f32 arg1, f32 arg2);
+void func_800154E0(s32 arg0, s32 arg1);
+s32 func_800173C0(s32 a);
+void func_80017780(s16 arg0, s16 arg1);
+s32 func_80018510(u32 arg0, u16 arg1);
+void func_80019550(s16 arg0, s8 *arg1, s16 arg2, s32 arg3);
+u8 func_800196F0(u16 *arg0, s32 arg1, u16 *arg2, u16 *arg3);
+void func_8001AC44(u8 *packed, struct Looks *looks);
+void func_8001B220(s32 arg0);
+void func_800225BC(short arg0, s16 arg1, f32 arg2);
+void func_80022B98(int arg0);
+void func_8002312C(s32 enable);
+void func_80024F84(s16 arg0, s16 arg1, s32 arg2, struct V *arg3);
+void func_800266D0(struct Bits *bits, u8 *buf, u8 size);
+s32 func_800266E4(struct BS *s, u32 val, s32 n);
+void func_80035040(f32 mf[4][4], f32 xEye, f32 yEye, f32 zEye, f32 xAt, f32 yAt, f32 zAt, f32 xUp, f32 yUp, f32 zUp);
+void func_80038AC0(f32 mf[4][4], f32 x, f32 y, f32 z);
+void func_80038B20(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 *arg4, f32 *arg5, f32 *arg6);
+
+/* main (src/main): Nintendo SDK functions that the port replaces with its own versions
+ * (docs/sdk_functions.md). The types of the decompilation's definitions, which the PC does not
+ * compile; a record that the definition's file declares without a tag is void * here. */
+void func_80000D38(void *arg0, struct N *arg1, s32 arg2);
+s32 func_8002782C(s32 arg0);
+void func_80027CA0(struct H *arg);
+void func_80027D50(struct Obj *obj, s32 arg1);
+void func_800343C0(void *addr, s32 len);
+s32 func_80036E00(void *q, s32 msg, s32 wait);
+void osInvalDCache(void *addr, s32 len);
+
+/* overlay 4 (src/ovl4): the game's functions. */
+void func_800DA630(s32 arg0, s16 arg1, s16 arg2);
+void func_800DA6B4(s32 arg0, s16 arg1);
+u8 func_800DC52C(void *arg0);
+void func_800DCC74(s32 arg0);
+void func_800E1540(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 func_800E22D8(s16 arg0, s32 arg1);
+void func_800EB6D4(struct Man *man);
+void func_800EB704(s32 arg0);
+void func_800EB760(struct Man *man);
+void func_800EB7DC(u8 *arg0, void *arg1, u8 *arg2);
+void func_800EB824(u8 *arg0, s32 arg1, u8 *arg2, s32 arg3);
+s32 func_800EBA84(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_800EC698(struct W *w, s32 a, s32 b);
+s32 func_800ED5AC(struct C *arg0);
+s32 func_800ED844(s32 a);
+s32 func_800ED8F8(s32 a);
+void func_800EE1E4(u8 *arg0);
+u16 func_800EE768(struct Task *arg0, s32 input);
+void func_800F0D04(s32 arg0);
+void func_800F0DA4(s32 arg0);
+u32 func_800F0E78(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 func_800FA920(s32 arg0);
+void func_800FCEB4(s32 arg0);
+f32 func_800FD5FC(s32 arg0, f32 *arg1);
+int func_80110880(char *a, char *b, int c);
+s32 func_80110A90(struct A110 *arg0, void *arg1);
+s32 func_801117E4(struct Man *man, struct Man *other, s32 flags);
+s32 func_80112074(struct SE *o, struct SE *e);
+s32 func_801128C8(struct Man *arg0, struct Man *arg1, int kind);
+s32 func_801161E8(s32 arg0);
+u16 func_8011C1C8(struct Man *arg0, struct Man *arg1);
+s32 func_8011D100(struct E *e, u32 mode);
+u16 func_8011FD20(u8 *arg0, s32 arg1);
+void func_80120D98(struct Man *man, s32 item, s32 kind, s32 *list);
+s32 func_801227A4(struct Man *a, struct Man *b, struct Man *c, s32 mode);
+s32 func_801250C4(struct Man *man, s32 anim);
+s32 func_80128F5C(void *a0, void *a1, s32 a2);
+void func_8012906C(u8 *a, u8 *b, s32 c);
+s32 func_8012BE50(s32 arg0, s32 arg1);
+void func_8012C00C(void *a0, f32 a1);
+void func_8012C0A0(void *a0, f32 a1);
+s32 func_8012C474(struct Man *man, struct Man *partner, f32 scale, u16 dirs, s32 skip, s32 mode);
+u16 func_8012C928(struct Man *man, f32 scale, u16 dirs, s32 parts);
+u16 func_8012C9B0(struct Man *man, struct Man *partner, struct Man *third, f32 scale, u16 dirs, s32 parts);
+u16 func_8012CA7C(s32 *a0, s32 *a1, s32 *a2, u16 a3);
+s32 func_8012E040(s32 a);
+void func_8012E13C(s32 arg0, s32 arg1);
+void func_8012E198(s32 arg0);
+s32 func_8012E1CC(s32 arg0);
+void func_8012E1E4(void);
+s32 func_8012E294(s32 a, s32 b);
+u16 func_8012E2D8(struct Man *a, struct Man *b);
+void func_8012EA74(s32 a, s32 b);
+void func_8012EA9C(s32 a, s32 b);
+void func_8012EAC4(s32 arg0, f32 arg1, f32 *arg2);
+void func_8012ECA0(struct Vec3 *a, struct Vec3 *b, struct Vec3 *c);
+void func_8012ECD4(f32 *v);
+void func_8012ED0C(f32 x, f32 y);                                    /* defined in func_8012ECD4.c */
+void func_8012ED34(void);
+s32 func_8012ED58(s32 a);
+void func_8012EF94(void *a0, void *a1, void *a2, void *a3);
+f32 func_8012F000(void *a, void *b, s32 c);
+void func_8012F83C(struct Obj *obj);
+void func_8012F848(struct Man *man, s32 anim, s32 blend);
+void func_8012F980(s32 arg0, s32 arg1, s32 arg2);
+void func_8012F9CC(u8 *arg0, s32 arg1, s32 arg2);
+void func_8012FFF0(struct Man *man);
+s32 func_8013061C(u8 *arg0, s32 arg1);
+s32 func_80130878(struct Man *man, s32 n);
+u8 func_80130898(s16 arg0, s32 arg1);
+void func_80131BD0(s32 arg0, s32 arg1);
+s32 func_80131DC8(s32 *arg0, s32 arg1);
+s16 func_80132374(struct Task *task, struct Vec3 *target, s32 step);
+void func_80132700(struct Vec3 *pos, s32 angle, struct Vec3 *out);
+s32 func_80132EEC(s32 arg0);
+s32 func_80132F28(s32 arg0);
+s32 func_80132F90(s32 arg0);
+s32 func_80132FCC(s32 arg0);
+s32 func_80132FFC(struct Man *man, s32 buttons, s32 attack, s32 mode);
+void func_80134420(struct Man *man, struct Man *other, s32 dirs);
+s32 func_801382BC(struct Task *arg0);
+s32 func_80138BE0(u8 *arg0);
+void func_801399B0(struct Man *man, struct Man *other, s32 start);
+void func_80139E74(u8 *arg0);
+s32 func_80139F10(struct Man *man, struct Man *opp);
+void func_8013CBAC(s32 n, u8 *stream, struct Looks *looks);
+s32 func_8013E870(struct Man *arg0, struct Man *arg1, u16 buttons);
+void func_801426CC(struct Man *arg0, struct Man *arg1);
+s32 func_80142E24(u8 *a);
+u8 func_801445F8(u32 a, s32 b, s32 c);
+
+/* Variables that game files declare both as a pointer and as an integer (tools/port_calls.py
+ * --externs, "pointer and integer views"). On the PC each is declared once, with the pointer
+ * view; where the files have several, with one that keeps every file's arithmetic on it as it was
+ * (a byte pointer where a file adds byte offsets to it). D_8014D1D8 alone has its integer view (see
+ * its comment). The comment names the files' N64 views. */
+extern u8 *D_80047E94;                                               /* views s32 (5), s32 * and u8 *; as D_80047E90 */
+extern char *D_80047EA0; /* views s32 (5) and char *, which adds byte offsets to it */
+extern u8 *D_80047EA4; /* views s32 (5), u16 * (4) and u8 *, which adds byte offsets */
+extern void *D_80052354[]; /* views s32[] (3), which compare entries with 0, and void *[] */
+extern void **D_80060B3C;                                            /* views s32 (4) and void ** */
+extern void *D_80060BA0[];                                           /* views s32[], void *[], Ent *[] (2) and N *[] */
+extern void *D_80069EF0[4];                                          /* views s32[2][4] (2), void *[4] and s16 *[4] */
+extern char *D_800BD94C;                                             /* views char * and s32 */
+extern s32 D_8014D1D8[]; /* views s32[] (16) and void *[]; every file passes an entry to an s32 parameter */
+extern struct G *D_80151FDC[3];                                      /* views struct G *[3] (2) and s32[] */
+extern void *D_80152000[0x29];                                       /* views void *[0x29], s32[] and s32 */
+extern u8 *D_801520C0;                                               /* views u8 * and s32 */
+extern u32 *D_80158E90;                                              /* views s32 (3) and u32 *, which steps it */
+extern struct Move *D_8016B344;                                      /* views struct Move * (2) and s32 */
+extern void *D_8016B57C; /* views s32 (2) and void *; one file adds a byte offset to it */
+
+/* ---- Functions with PC definitions that take the registers their N64 versions pass on, and the functions they
+ * call (src/main) ---- */
+/* On the N64, func_8000B530 and func_8000B5E8 are defined to return nothing, and func_8000B5E8, func_8000AAF4,
+ * func_8000AA80 and func_8000AB64 to take no parameters: the callers read the address that the last call left in
+ * v0, and a function without parameters passes its caller's a0 and a1 on to the next call unchanged. On the PC
+ * func_8000B530, func_8000B5E8, func_8000AAF4, func_8000AA80 and func_8000AB64 have PC
+ * definitions ("PC definition") that take the parameters and return what the N64 leaves in v0. Every other file that
+ * declares them with the N64 types keeps that declaration for the N64 only. */
+s32 func_8000AE78(s32 a);
+char *func_8000B4B8(s32 a, s32 b);
+char *func_8000B560(s32 a);
+u8 *func_8000B530(s32 a, s32 b);              /* returns func_8000B4B8's result; PC definition */
+u8 *func_8000B5E8(s32 a);                     /* returns func_8000B560's result; PC definition */
+s32 func_8000A690(s32 a, s32 b);
+s32 func_8000AA80(s32 a, s32 b);              /* PC definition */
+s32 func_8000AAF4(s32 a, s32 b);              /* PC definition: computes overlay 1's table, see its file */
+s32 func_8000AB64(s32 a, s32 b);              /* PC definition: reads overlay 1's table from the ROM, see its file */
+void func_8000BAD8(s32 arg0, s32 arg1, u8 *arg2);
+/* func_8000B280 stores the address of a heap block (func_800007D4's result) in D_80047E90, and func_8000B314 frees
+ * the block and sets D_80047E90 to NULL. Many files declare it as an s32; on the PC it holds a 64-bit address. */
+extern u8 *D_80047E90;
+
 #endif /* PORT_DECLS_H */

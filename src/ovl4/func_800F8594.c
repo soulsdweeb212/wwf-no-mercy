@@ -5,12 +5,18 @@ typedef struct { u8 pad[0x68]; f32 unk68; } Unk8C;
 typedef struct { u8 pad[0x8C]; Unk8C *unk8C; } Unk8015A6F0;
 typedef struct { s32 dir; s32 val; } Out;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800FD5FC */
 f32 func_800FD5FC(s32, Vec3f *);
+#endif
 s32 func_8012E0DC(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E1E4 */
 s32 func_8012E1E4(Vec3f *, Vec3f *);
+#endif
 s32 func_8012E294(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA74 and func_8012EA9C */
 f32 func_8012EA74(Vec3f *, Vec3f *);
 s32 func_8012EA9C(Vec3f *, Vec3f *);
+#endif
 f32 func_80131C40(void *, s32);
 extern s32 D_8014D1E8[];
 extern f64 D_8014F218;

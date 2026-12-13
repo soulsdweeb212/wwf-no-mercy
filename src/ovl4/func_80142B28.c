@@ -31,7 +31,9 @@ typedef struct Item {
     char pad4C[0xB4 - 0x4C];
 } Item;
 extern Item D_8016AE10[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80142E24 */
 s32 func_80142E24(Man *);
+#endif
 void func_80142CB4(f32 *, Near *);
 void func_800EB5E0(Man *, s32);
 

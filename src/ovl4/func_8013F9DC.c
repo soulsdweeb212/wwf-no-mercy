@@ -28,17 +28,25 @@ typedef struct
   Obj *unk30;
 } Arg;
 extern s32 func_8013FEF4(Obj *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 and func_8012FFF0 */
 extern void func_8012F848(Obj *, s32, s32);
 extern void func_8012FFF0(void);
+#endif
 extern s32 func_800ED9C4(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 and func_8013E870 */
 extern s32 func_8013E870(Obj *, Obj *, u16);
 extern void func_800EB6D4(Obj *, s32);
+#endif
 extern s32 func_8013F2B4(Arg *);
 extern s32 func_8012E294(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E13C */
 extern s32 func_8012E13C(s32, s32);
+#endif
 extern void func_8012F660(Arg *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C00C and func_8012C928 */
 extern void func_8012C00C(Obj *, f32);
 extern void func_8012C928(Obj *, f32, s32, s32);
+#endif
 void func_8013F9DC(Arg *arg0)
 {
   Obj *o;

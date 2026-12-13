@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct Gfx {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 typedef struct Tex {
     u8 *unk0;
     u32 unk4;

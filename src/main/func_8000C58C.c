@@ -5,7 +5,9 @@ struct T { s32 x; u8 pad[0x2C-4]; s16 h, i; s32 j, k; };
 typedef struct { s8 p0, p1, p2, p3; u8 pad[2]; u8 p6; u8 pad2; u8 pad3[0xC]; struct T *p14; s32 p18; s32 p1c; u8 pad4[0x10]; s32 p30; } B;
 extern void func_8000161C(A *);
 extern void func_80001684(A *, s8);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000C398 */
 extern void func_8000C398(B *, s16);
+#endif
 /* Gives the model part b (func_8000C398.c) its mesh arg3, its vertices and lists taken from the pool arg2 (0: the
  * heap; +0x30), and fills the scene node a and its record a->f from the part (its +0x06 flag, its vertices, vertex
  * count and first vertex, and its material list, or the triangle list when there is none); then stores arg4 to arg6

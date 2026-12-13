@@ -13,12 +13,18 @@ typedef struct Tri {
 } Tri;
 extern f64 D_80151118;
 f32 func_8012E0F0(f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA74 */
 f32 func_8012EA74(Vec3f *, Vec3f *);
+#endif
 void *func_8012EC5C(Tri *, Vec3f *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012ECA0 */
 void func_8012ECA0(Vec3f *, Vec3f *, Vec3f *);
+#endif
 void func_8012EE14(Vec3f *, Vec3f *, Vec3f *);
 void func_8012EE4C(Vec3f *, f32, Vec3f *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F000 */
 f32 func_8012F000(void *, Vec3f *, Vec3f *);
+#endif
 s32 func_8012F328(Tri *, Vec3f *);
 
 s32 func_8012F050(Vec3f *a, Vec3f *b, Tri *src, Vec3f *outN, f32 *outD, s32 mode) {

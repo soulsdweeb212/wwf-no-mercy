@@ -25,7 +25,9 @@ void func_800FCFA4(void *);
 s32 func_8012E040(s32);
 s32 func_8012E0DC(s32);
 s32 func_8012E294(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA9C */
 s32 func_8012EA9C(Vec3 *, Vec3 *);
+#endif
 
 s32 func_800F2B04(void) {
     if ((D_80159618->unkEF & 1) && D_8015A6F0->unk48 == 2 &&

@@ -4,7 +4,9 @@ typedef struct { u8 pad0[2]; u16 w; u8 pad4[6]; u16 w2; u8 padc[0x250]; f32 f; f
 extern u8 D_8016B928;
 extern E D_80159A10[];
 extern s32 D_8009FDEC[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800173C0 */
 void func_800173C0(int);
+#endif
 void func_8001B08C(int);
 void func_8001F1C4(int);
 void func_8012DCC0(int);

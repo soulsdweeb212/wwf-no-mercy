@@ -25,5 +25,7 @@ s32 func_800024F8(P *p) {
     return 1;
 }
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80001918 */
 void func_80001918(s32, s32, u8 *);
+#endif
 

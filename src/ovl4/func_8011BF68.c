@@ -45,7 +45,9 @@ typedef struct Task {
 } Task;
 extern u16 D_801465A0[];
 extern u16 D_801465A8[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8011C1C8 */
 s32 func_8011C1C8(Man *, Man *);
+#endif
 
 /* Limits the direction bits *arg2 to the two sides along side unkCC; 1 when the wanted one is not among them. */
 s32 func_8011BF68(Man *arg0, Man *arg1, u16 *arg2) {

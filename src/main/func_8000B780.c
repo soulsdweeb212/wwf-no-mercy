@@ -1,8 +1,10 @@
 #include "common.h"
 
 s32 bzero();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80007F94 and D_80047EA4 */
 s32 func_80007F94();
 extern u16 *D_80047EA4;
+#endif
 
 void func_8000B780(s32 a0, s32 a1) {
     u16 *tbl = D_80047EA4;

@@ -7,7 +7,9 @@ extern u8 D_8004804C[];
 extern u8 D_80048060[];
 void func_8000C548(void *, void *, int, float, float, float);
 void func_8000C58C(void *, void *, int, int, int, int, void *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000CA58 */
 void func_8000CA58(void *, int, int);
+#endif
 void func_8000EE30(void *, int);
 void func_80015388(E *arg0, G *arg1) {
     u32 i;

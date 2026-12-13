@@ -16,13 +16,19 @@ typedef struct {
 extern u16 D_80146590[][2];
 extern f64 D_80150AC0;
 f32 func_80131C40(Obj *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80131BD0 */
 void func_80131BD0(Obj *, Vec3f *);
+#endif
 void func_8012C044(Obj *, s32, f32);
 void func_8012C974(Obj *, Obj *, s32, f32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E13C */
 s32 func_8012E13C(s32, s32);
+#endif
 void func_8012E374(Vec3f *, Vec3f *, s32, Vec3f *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012ECA0 and func_80132F28 */
 void func_8012ECA0(Vec3f *, Vec3f *, Vec3f *);
 s32 func_80132F28(u16);
+#endif
 
 void func_8011A2E4(Obj *arg0, Obj *arg1, s32 arg2, f32 arg3) {
     Vec3f saved;

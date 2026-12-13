@@ -6,12 +6,16 @@ typedef struct Q
   s8 v;
 } Q;
 extern s32 D_80047EB8;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_800698F0 */
 extern u8 D_800698F0;
+#endif
 extern u8 D_800698F1;
 extern void *D_80069EF0[4];
 extern void *D_80069F00[4];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800007D4 and func_80003C94 */
 void *func_800007D4(s32);
 void func_80003C94(void *, u16, void *);
+#endif
 void func_8000C1A8(void *, void *);
 void func_80010A50(s16 arg0, Q *arg1, s16 arg2, s16 arg3)
 {

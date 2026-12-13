@@ -65,10 +65,14 @@ extern s32 D_8014DB60[];
 extern s32 D_80162A7C;
 
 void func_8010EEE8(Man *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EC698 */
 void func_800EC698(Man *, s32, s32);
+#endif
 s32 func_80130878(Man *, s32);
 void func_8012F848(Man *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EBA84 */
 s32 func_800EBA84(Man *, s32, s32, s32);
+#endif
 s32 func_8012069C(Man *, s32, s32);
 void func_80121330(Man *, s32, u32);
 s32 func_8012F660(Task *, s32);

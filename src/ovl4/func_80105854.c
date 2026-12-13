@@ -21,8 +21,10 @@ extern S18 *D_80159618;
 extern char D_80159674[];
 extern S54 *D_8015A6F0;
 extern char D_8016B9C0[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800FCEB4 and func_8012E1E4 */
 extern s32 func_8012E1E4();
 extern void func_800FCEB4();
+#endif
 
 void func_80105854(void) {
     switch (D_8015A6F0->state) {

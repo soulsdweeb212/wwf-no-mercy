@@ -5,7 +5,9 @@ typedef struct
   char pad[0x28];
   float key;
 } Ent;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80060BA0 */
 extern Ent *D_80060BA0[];
+#endif
 extern short D_800619B2;
 void func_80002400(short arg0)
 {

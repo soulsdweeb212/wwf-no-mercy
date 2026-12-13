@@ -30,18 +30,26 @@ typedef struct {
     S0 *unk2C;
 } Arg0;
 s32 func_8013FEF4(S0 *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C00C, func_8012F848 and func_8012FFF0 */
 void func_8012F848(S0 *, s32, s32);
 void func_8012C00C(S0 *, f32);
 void func_8012FFF0(S0 *);
+#endif
 s32 func_800ED9C4();
 void func_800EB948(S0 *, s32);
 void func_800EC484(S0 *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 and func_800EBA84 */
 void func_800EBA84(S0 *, s32, s32, s32);
 void func_800EB6D4(S0 *, s32);
+#endif
 s32 func_8012E294(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E13C */
 s32 func_8012E13C(s32, s32);
+#endif
 void func_8013FE48(Arg0 *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C928 */
 void func_8012C928(S0 *, f32, s32, s32);
+#endif
 
 void func_8013FBB8(Arg0 *arg0) {
     S0 *s0 = arg0->unk2C;

@@ -3,15 +3,19 @@
 typedef struct { u8 p0[0x18]; s32 state; u8 p1[0x78]; u16 f94; u8 p2[0xC]; s16 fA2; u8 p3[0x10]; s16 fB4; u8 p4[0x2E]; u8 fE4; u8 p5[7]; u8 fEC; } P;
 typedef struct { u8 p0[0x14]; s32 f14; u8 p1[0xA]; u16 f22; u8 p2[8]; P *p; void *q; } O;
 extern u8 D_8016B599;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 and func_80134420 */
 extern void func_80134420(P *, s32, s32);
 extern void func_8012F848(P *, s32, s32);
+#endif
 extern void func_801356A4(P *, s32);
 extern void func_800EB948(P *, s32);
 extern s16 func_8011241C(P *, s32, s32);
 extern void func_80132C30(P *, s32, s32);
 extern s32 func_80132E24(P *, u16);
 extern void func_8012F660(O *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80112074 */
 extern void func_80112074(void *, P *);
+#endif
 
 void func_800E6638(O *o) {
     P *p = o->p;

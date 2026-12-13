@@ -67,27 +67,37 @@ extern s32 D_80162A84;
 extern u8 D_8016B599;
 
 void func_800EB5E0(Man *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
 void func_800EB6D4(Man *, s32);
+#endif
 void func_800EC238(Man *, Man *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EC698 */
 void func_800EC698(Man *, s32, s32);
+#endif
 void func_800EC880(Man *, s32);
 void func_800EC8EC(Man *, Man *);
 s32 func_800ED924(Man *);
 void func_800EDA98(Task *);
 void func_8011CF9C(Man *, Man *, Man *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8011D100, func_8012C00C and func_8012C928 */
 s32 func_8011D100(Man *, s32);
 void func_8012C00C(Man *, f32);
 void func_8012C928(Man *, f32, s32, s32);
+#endif
 s32 func_8012DFF4(void);
 s32 func_8012E0DC(s32);
 s32 func_8012E1B4(s32);
 s32 func_8012E294(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012ED34 */
 s32 func_8012ED34(f32, f32);
+#endif
 void func_8012F848(Man *, s32, s32);
 void func_8012FFF0(Man *);
 s32 func_80130364(Task *, s32, s32);
 s32 func_80130878(Man *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80132FCC */
 s32 func_80132FCC(u16);
+#endif
 void func_80137FD0(Man *);
 s32 func_8013E108(Task *);
 s32 func_8013E4C4(Task *);
@@ -97,7 +107,9 @@ s32 func_8013EB58(Task *);
 s32 func_8013EE00(Task *);
 s32 func_8013F538(Task *);
 void func_80141880(Man *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80142E24 */
 s32 func_80142E24(Man *);
+#endif
 
 /* state 1B: the grapple attempt */
 void func_800E67F0(Task *arg0) {

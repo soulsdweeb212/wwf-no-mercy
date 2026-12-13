@@ -3,15 +3,23 @@
 typedef struct Tgt { u8 p0[0x18]; s32 state; u8 p1[0x84 - 0x1C]; u16 f84; u16 f86; u8 p2[0x9E - 0x88]; s16 f9E; u8 p3[2]; s16 fA2; u8 p4[0xB2 - 0xA4]; s16 fB2; s16 fB4; u8 p5[0xEE - 0xB6]; u8 fEE; u8 p6[0x10C - 0xEF]; s32 f10C; u8 p7[0x298 - 0x110]; s32 f298; u8 p8[0x348 - 0x29C]; struct Pos *f348; } Tgt;
 typedef struct Pos { u8 p0[0x18]; f32 x; u8 p1[4]; f32 z; } Pos;
 typedef struct Obj { u8 p0[0x22]; u16 f22; u8 p1[0x2C - 0x24]; Tgt *f2C; Tgt *f30; } Obj;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80017780 */
 s32 func_80017780(s16, s16);
+#endif
 s16 func_800EE4D4(Pos *);
 s16 func_8011241C(Tgt *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801128C8 and func_8012E13C */
 s32 func_801128C8(Tgt *, s32, s32);
 s32 func_8012E13C(s32, s32);
+#endif
 s32 func_8012E294(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012ED34 */
 s32 func_8012ED34(f32, f32);
+#endif
 s32 func_8012F660(Obj *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 s32 func_8012F848(Tgt *, s32, s32);
+#endif
 s32 func_80132C30(Tgt *, s32, s32);
 
 void func_800E6424(Obj *a) {

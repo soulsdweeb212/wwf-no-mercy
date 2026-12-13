@@ -67,31 +67,49 @@ typedef struct Task {
 extern s32 D_8014D238[];
 extern Place D_80159460[];
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB7DC */
 void func_800EB7DC(Man *, s32, Man *, s32);
+#endif
 void func_800EB948(Man *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EBA84 and func_800EE1E4 */
 s32 func_800EBA84(Man *, s32, s32, s32);
 void func_800EE1E4(Man *);
+#endif
 s32 func_8012C974(Man *, Man *, s32, f32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C9B0 */
 void func_8012C9B0(Man *, Man *, s32, f32, s32, s32);
+#endif
 void func_8012CA34(Man *, Man *, f32, Vec3 *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012CA7C */
 void func_8012CA7C(Man *, Man *, s32, s32);
+#endif
 s32 func_8012E0DC(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E13C */
 s32 func_8012E13C(s32, s32);
+#endif
 s32 func_8012E294(s32, s32);
 void func_8012E374(Vec3 *, Vec3 *, s32, Vec3 *);
 void func_8012E578(Man *, Body *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA9C and func_8012EAC4 */
 s32 func_8012EA9C(Vec3 *, Vec3 *);
 void func_8012EAC4(s32, f32, Vec3 *);
+#endif
 void func_8012EB34(Vec3 *, Vec3 *, Delta *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012ECA0 */
 void func_8012ECA0(Vec3 *, Vec3 *, Vec3 *);
+#endif
 s32 func_8012F660(Task *, s32);
 void func_8012F848(Man *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F980 */
 void func_8012F980(Man *, s32, s32);
+#endif
 s32 func_80130364(Task *, s32, s32);
 s32 func_80130878(Man *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80131BD0, func_80132374 and func_80132F28 */
 void func_80131BD0(Man *, Vec3 *);
 s32 func_80132374(Task *, Vec3 *, s32);
 s32 func_80132F28(u16);
+#endif
 s32 func_80136D90(Man *, Man *);
 
 /* state 46: the partner is in state 47 */

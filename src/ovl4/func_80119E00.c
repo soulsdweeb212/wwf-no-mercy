@@ -29,15 +29,21 @@ typedef struct {
 } Task;
 
 extern f32 D_80159240[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB760 */
 void func_800EB760(Man *);
+#endif
 void func_800EB948(Man *, s32);
 s32 func_800ED9C4(void);
 void func_8011A2E4(Man *, Man *, s32, f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C928 and func_8012EA74 */
 void func_8012C928(Man *, f32, s32, s32);
 f32 func_8012EA74(Vec3f *, Vec3f *);
+#endif
 void func_8012F660(Task *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 and func_80134420 */
 void func_8012F848(Man *, s32, s32);
 void func_80134420(Man *, Man *, s32);
+#endif
 s32 func_801356A4(Man *, s32);
 
 void func_80119E00(Task *arg0) {

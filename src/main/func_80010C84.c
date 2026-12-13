@@ -2,7 +2,9 @@
 
 typedef struct { u8 pad0[2]; s8 n; u8 pad3[0x11]; s16 *p; } S;
 extern s32 D_80047EB8;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80069EF0 */
 extern s16 *D_80069EF0[4];
+#endif
 extern s16 *D_80069F00[4];
 
 void func_80010C84(s16 arg0, S *arg1, f32 arg2) {

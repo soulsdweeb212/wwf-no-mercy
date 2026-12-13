@@ -18,8 +18,10 @@ extern Vec3 D_8014D1A8[];
 extern u16 D_8014D228[];
 extern C *D_8015A6F0;
 extern Vec3 D_8016B9C0;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA74 and func_8012EA9C */
 f32 func_8012EA74(Vec3 *, Vec3 *);
 s32 func_8012EA9C(Vec3 *, Vec3 *);
+#endif
 void func_80132700(Vec3 *, s32, Vec3 *);
 
 s32 func_80106210(void) {

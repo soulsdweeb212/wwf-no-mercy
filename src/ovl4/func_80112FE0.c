@@ -35,17 +35,27 @@ typedef struct {
 extern Offset D_80146330[];
 extern s32 D_8014D1D8[];
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EBA84 */
 s32 func_800EBA84(Man *, s32, s32, s32);
+#endif
 void func_800EB948(Man *, s32);
 s32 func_800EBCA8(Man *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EE1E4 */
 void func_800EE1E4(Man *);
+#endif
 s32 func_8012C974(Man *, Man *, s32, f32, s32);
 void func_8012CA34(Man *, Man *, f32, Vec3 *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E13C */
 s32 func_8012E13C(s32, s32);
+#endif
 void func_8012E374(Vec3 *, Vec3 *, s32, Vec3 *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 void func_8012F848(Man *, s32, s32);
+#endif
 s32 func_80130364(Task *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80132374 */
 s32 func_80132374(Task *, Vec3 *, s32);
+#endif
 
 void func_80112FE0(Task *arg0) {
     Vec3 offset;

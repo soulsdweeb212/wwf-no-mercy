@@ -105,8 +105,10 @@ extern s16 D_801594D4;
 extern s32 D_801594D8;
 extern s16 D_801594DC;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80003C94 and func_8000F944 */
 void func_80003C94(s32 *, u16, void *);
 void func_8000F944(Image *, s16, s16);
+#endif
 void func_800DC100(Model *, u32);
 void func_800DC260(Sprite *, u16);
 void func_800DC3F8(Model *);

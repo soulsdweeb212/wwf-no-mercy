@@ -5,10 +5,14 @@ typedef struct Task {
     s32 unk2C;
 } Task;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
 void func_800EB6D4(s32, s32);
+#endif
 s32 func_8012A400(void *);
 s32 func_8012F660(void *, u16);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 void func_8012F848(void *, s32, s32);
+#endif
 
 void func_8012B5DC(Task *task) {
     if (func_8012A400(task->unk2C) == 0) {

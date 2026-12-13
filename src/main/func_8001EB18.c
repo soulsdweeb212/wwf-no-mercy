@@ -3,7 +3,9 @@
 typedef struct { s32 f0; char p4[8]; s32 fC; s32 f10; s32 f14; char p18[0xC]; f32 f24; } In;
 typedef struct { char p0[0x14]; In *f14; u8 f18; char p19[0xC3]; } A;
 typedef struct { char p0[2]; s16 f2; u16 f4; char p6[0xA]; } Ent;
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct { u32 w0; u32 w1; } Gfx;
+#endif
 typedef struct { char p0[2]; s8 f2; char p3[0x11]; Ent *f14; Gfx *f18; char p1c[0x18]; } B;
 extern A D_800771D0[];
 extern B D_80077C20[];

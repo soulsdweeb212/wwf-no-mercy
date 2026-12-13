@@ -14,11 +14,15 @@ s32 func_8002782C(s32);
 void func_80027778(s32, s16);
 s16 func_8000390C(void);
 void func_800037BC(s16);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80003C94 */
 void func_80003C94(void *, u16, void *);
+#endif
 void func_80003BD0(void *, u16);
 s32 func_80027214(s32);
 void func_80027884(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80003754 */
 void func_80003754(void *);
+#endif
 void func_800037EC(s16);
 void func_800039BC(s16);
 s32 func_800181F4(void);

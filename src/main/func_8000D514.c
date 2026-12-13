@@ -10,12 +10,16 @@ typedef struct
   int f8;
   int fC;
 } S;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80003C94 */
 extern int func_80003C94(void *, int, void *);
+#endif
 extern int func_8000C02C(void *, void *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000C1A8, func_80010980, func_800109E8 and D_800698F0 */
 extern int func_8000C1A8(int, void *);
 extern int func_80010980(int, int);
 extern int func_800109E8(int, int);
 extern char D_800698F0;
+#endif
 extern unsigned char D_800698F1;
 extern unsigned char D_800698F2;
 void func_8000D514(S *arg0, int arg1, int arg2)

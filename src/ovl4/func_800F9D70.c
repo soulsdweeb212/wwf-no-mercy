@@ -4,7 +4,9 @@ typedef struct P { char p0[0x48]; int st; char pa[4]; short s50; char p1[0x30]; 
 typedef struct Q { char p0[0x2E4]; struct { char p0[0x38]; int flags; } *q; } Q;
 extern P *D_8015A6F0;
 extern Q *D_8016B8E8;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800FCEB4 */
 extern void func_800FCEB4(int, P *, int, int);
+#endif
 
 int func_800F9D70(int arg0) {
     int a0, a2, a3;

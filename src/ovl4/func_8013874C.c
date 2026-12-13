@@ -10,11 +10,17 @@ extern int D_8014D208[];
 extern void func_800EBBF4();
 extern int func_8012F660();
 extern void func_80138994();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E294 */
 extern int func_8012E294();
+#endif
 extern int func_8012E0DC();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 extern void func_8012F848();
+#endif
 extern void func_80141880();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
 extern void func_800EB6D4();
+#endif
 
 void func_8013874C(T *t) {
     int s = t->b->st;

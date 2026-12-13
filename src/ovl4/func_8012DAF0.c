@@ -1,7 +1,9 @@
 #include "common.h"
 
 extern int func_8012EC5C();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EF94 */
 extern void func_8012EF94();
+#endif
 extern int D_80097EC0;
 extern s16 D_80147120;
 extern char D_80147A50[];

@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 typedef struct {
     s8 unk0;
@@ -20,10 +22,12 @@ typedef struct {
     u8 pad20[0x34 - 0x20];
 } Model;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800007D4, func_8000C398, func_8000CA58 and func_8000E784 */
 Gfx *func_800007D4(s32);
 void func_8000C398(Model *, s16);
 void func_8000CA58(Model *, s16, s16);
 void func_8000E784(Model *, s32);
+#endif
 u32 func_80034AE0(void *);
 extern u16 D_80047EB2;
 

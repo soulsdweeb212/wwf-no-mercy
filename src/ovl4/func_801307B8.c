@@ -7,8 +7,10 @@ typedef struct Man {
     u8 unkEF;
 } Man;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8013061C and func_80142E24 */
 s32 func_8013061C(Man *);
 s32 func_80142E24(Man *);
+#endif
 f32 func_8011CC80(Man *, s32);
 
 s32 func_801307B8(Man *man, s32 arg1, s32 kind) {

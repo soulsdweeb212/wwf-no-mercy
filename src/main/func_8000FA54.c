@@ -1,12 +1,18 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct { u32 w0, w1; } Gfx;
+#endif
 typedef struct { u8 *hdr; u32 pal; } Img;
 typedef struct { char pad[0x10]; Gfx * volatile dl; char pad14[5]; u8 unk19; } DLObj;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800007D4 */
 Gfx *func_800007D4(u32);
+#endif
 void func_8000161C(void *);
 void func_80001684(void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000F3B0 */
 void func_8000F3B0(Gfx **, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32);
+#endif
 
 void func_8000FA54(DLObj *obj, Img *img, f32 x, f32 y) {
     Gfx * volatile gfx;

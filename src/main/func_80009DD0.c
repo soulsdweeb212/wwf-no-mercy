@@ -2,7 +2,9 @@
 
 void func_80009958(s32, s32, s32 *, s32);
 void func_80009C94(s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80003C94 */
 void func_80003C94(s32 *, s32, void *, s32);
+#endif
 extern u8 D_80069662;
 extern u16 D_80045980[];
 extern u8 D_80065E60[];

@@ -8,11 +8,17 @@ typedef struct { char p0[0x22]; u16 f22; char p24[8]; B *b; } T;
 typedef struct { u16 f0; char p[0x356]; } E;
 extern E D_80159A10[];
 extern int D_8014D208[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
 extern void func_800EB6D4();
+#endif
 extern int func_8012F660();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E294 */
 extern int func_8012E294();
+#endif
 extern int func_8012E0DC();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 extern void func_8012F848();
+#endif
 extern void func_80137FD0();
 
 void func_80138588(T *t) {

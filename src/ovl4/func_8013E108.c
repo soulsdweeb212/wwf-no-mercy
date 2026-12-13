@@ -18,12 +18,18 @@ typedef struct {
 } Arg;
 extern u8 D_8014D234[];
 extern Slot D_80159990[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80132F28 */
 extern s32 func_80132F28(u16);
+#endif
 extern s32 func_8012BF50(Obj *, void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA9C */
 extern s32 func_8012EA9C(void *, void *);
+#endif
 extern s32 func_8012E294(s32, s32);
 extern s32 func_8012E0DC(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
 extern void func_800EB6D4(Obj *, s32);
+#endif
 extern void func_80141880(Obj *, s32);
 
 s32 func_8013E108(Arg *arg0) {

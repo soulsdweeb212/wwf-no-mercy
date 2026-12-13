@@ -32,7 +32,9 @@ typedef struct {
 
 s32 func_8002EDA0(void *, StrIoMesg *, s32);
 void *osCartRomInit(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares osInvalDCache */
 void osInvalDCache(s32, s32);
+#endif
 s32 func_80036CD0(void *, void *, s32);
 extern StrChan D_80069F20[];
 

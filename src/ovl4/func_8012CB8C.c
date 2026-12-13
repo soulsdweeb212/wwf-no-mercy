@@ -54,12 +54,16 @@ extern u8 D_8016B598;
 
 s32 func_8012D404(Wall *, Vec3 *, f32, f32 *);
 f32 func_8012E0F0(f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EAC4 */
 void func_8012EAC4(s32, f32, Vec3 *);
+#endif
 s32 func_8012EC28(Vec3 *);
 Vec3 *func_8012EE14(Vec3 *, Vec3 *, Vec3 *);
 Vec3 *func_8012EE4C(Vec3 *, f32, Vec3 *);
 f32 func_8012EF14(Vec3 *, Vec3 *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80131BD0 */
 void func_80131BD0(Man *, Vec3 *);
+#endif
 
 /* pushes a man out of the walls; returns the directions of the walls he touches */
 u16 func_8012CB8C(Man *man, Man *partner, Man *third, f32 scale, Anim *anim, Vec3 *pts, Vec3 *point, u16 dirs, s32 parts, s32 move) {

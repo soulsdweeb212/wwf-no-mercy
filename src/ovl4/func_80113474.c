@@ -45,23 +45,31 @@ typedef struct {
 extern s16 D_8008FA70[][0x224];
 extern u8 D_800A5720[][0x224];
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800173C0, func_800EB6D4 and func_800EB760 */
 void func_800173C0(s32);
 void func_800EB6D4(Man *, s32);
 void func_800EB760(Man *);
+#endif
 void func_800EB948(Man *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EC698 */
 void func_800EC698(Man *, s32, s32);
+#endif
 s32 func_800ED6E8(Man *);
 s32 func_800ED9C4(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EE1E4, func_8012CA7C and func_8012E13C */
 void func_800EE1E4(Man *);
 void func_8012CA7C(Man *, Man *, s32, s32);
 s32 func_8012E13C(s32, s32);
+#endif
 s32 func_8012E294(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares these */
 void func_8012ECA0(Vec3 *, Vec3 *, Vec3 *);
 void func_8012F848(Man *, s32, s32);
 void func_8012FFF0(Man *);
 s32 func_80130878(Man *, s32);
 s32 func_80130898(s16, s32);
 void func_80131BD0(Man *, Vec3 *);
+#endif
 
 void func_80113474(Task *arg0) {
     Vec3 delta;

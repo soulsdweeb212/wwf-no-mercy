@@ -10,17 +10,25 @@ typedef struct Task {
     s32 unk0; char pad4[0x10]; s32 unk14; char pad18[0xA]; u16 unk22; char pad24[8];
     Actor *unk2C; Sub9C *unk30;
 } Task;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 void func_8012F848(Actor *, s32, s32);
+#endif
 s32 func_8011241C(Actor *, Sub9C *, s32);
 void func_80132C30(Actor *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C9B0 and func_80130878 */
 void func_8012C9B0(Actor *, Sub9C *, s32, f32, s32, s32);
 s32 func_80130878(Actor *, s32);
+#endif
 void func_800EB77C(Actor *, s32, Sub9C *, s32);
 s32 func_80132E24(Actor *, u16);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EC698 and func_8012C928 */
 void func_800EC698(Actor *, s32, s32);
 void func_8012C928(Actor *, f32, s32, s32);
+#endif
 void func_8012F660(Task *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012CA7C */
 void func_8012CA7C(Actor *, Sub9C *, s32, s32);
+#endif
 
 void func_801254C4(Task *t) {
     Actor *a = t->unk2C;

@@ -4,15 +4,19 @@ extern char D_16F32A0[], D_16F6F10[], D_1855F90[], D_1858030[], D_185EDB0[], D_1
 extern char D_01858030[], D_01967410[], D_016F6F10[], D_0185EDB0[], D_01969880[];
 extern int D_80062BF0, D_80062BF4, D_80062BF8, D_80062BFC, D_80062C00;
 extern char D_800BD960[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80000620, func_8000062C and func_800007D4 */
 extern int func_80000620();
 extern void func_8000062C();
 extern int func_800007D4();
+#endif
 extern void func_80003944();
 extern void func_80003A38();
 extern void func_80026F60();
 extern void func_80027AD8();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80027CA0 and func_80027D50 */
 extern void func_80027CA0();
 extern void func_80027D50();
+#endif
 
 #define LOAD(dst, start, end) { char *e = end; char *s = start; int n = e - s; dst = func_800007D4(n); func_8000062C(s, dst, n); }
 

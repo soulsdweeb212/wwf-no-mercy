@@ -27,11 +27,15 @@ typedef struct A
   void *b;
 } A;
 extern u8 D_80147B7C[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C00C, func_8012C928 and func_8012F848 */
 extern void func_8012C00C(B *, f32);
 extern void func_8012C928(B *, f32, s32, s32);
 extern void func_8012F848(B *, s32, s32);
+#endif
 extern void func_8012F660(A *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80112074 */
 extern void func_80112074(void *, B *);
+#endif
 static inline u16 inline_fn(B *arg0)
 {
   return arg0->f84;

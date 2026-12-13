@@ -34,13 +34,19 @@ typedef struct {
 
 void func_800EB948(Man *, s32);
 s32 func_8011241C(Man *, Man *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C928 */
 void func_8012C928(Man *, f32, s32, s32);
+#endif
 s32 func_8012C974(Man *, Man *, s32, f32, s32);
 void func_8012F660(Task *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 void func_8012F848(Man *, s32, s32);
+#endif
 void func_80132C30(Man *, s32, s32);
 s32 func_80132E24(Man *, u16);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80134420 */
 void func_80134420(Man *, Man *, s32);
+#endif
 s32 func_801356A4(Man *, s32);
 
 void func_8011A06C(Task *arg0) {

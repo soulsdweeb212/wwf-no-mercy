@@ -11,7 +11,9 @@ extern f64 D_80055828;
 
 s32 func_800024F8(P *p);
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80001918 */
 void func_80001918(s32, s32, u8 *);
+#endif
 
 void func_80001A04(void) {
     u8 buf[4];

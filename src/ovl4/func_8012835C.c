@@ -41,13 +41,19 @@ extern s32 D_8014D238[];
 
 u16 func_8012C974(Man *, Man *, s32, f32, s32);
 s32 func_8012E0DC(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E13C */
 s32 func_8012E13C(s32, s32);
+#endif
 s32 func_8012E294(s32, s32);
 void func_8012E374(Vec3 *, Place *, s32, Vec3 *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EAC4 */
 void func_8012EAC4(s32, f32, Vec3 *);
+#endif
 void func_8012ECA0(Vec3 *, Vec3 *, Vec3 *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80131BD0 and func_80132F28 */
 void func_80131BD0(Man *, Vec3 *);
 s32 func_80132F28(u16);
+#endif
 
 /* the man who holds the other moves with the stick */
 void func_8012835C(Task *task, Place *place) {

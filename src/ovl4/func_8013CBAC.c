@@ -64,7 +64,9 @@ extern Derived D_8014DD34[];
 extern Bit D_8014DE2C[];
 extern Bit D_8014DEB4[];
 extern s16 D_80162A90[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_8016B344 */
 extern Move *D_8016B344;
+#endif
 u64 bits_read(u8 *, s32, s32);
 
 /* unpacks the moves of man n */

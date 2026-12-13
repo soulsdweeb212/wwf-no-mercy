@@ -15,7 +15,9 @@ typedef struct
   u8 f44[0x70];
 } Ent;
 extern Ent D_8016AE10[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA74 */
 f32 func_8012EA74(s32, void *);
+#endif
 void func_80142CB4(s32 arg0, Pair *arg1)
 {
   Pair tmp;

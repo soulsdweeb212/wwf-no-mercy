@@ -37,17 +37,23 @@ extern W D_80159990[];
 extern B4 D_8016AE14[];
 void func_80141880(W *, s32);
 void func_800EB5E0(W *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 and func_800EB704 */
 void func_800EB6D4(W *, s32);
 void func_800EB704(W *, s32);
+#endif
 void func_800EB730(W *, s32);
 void func_800EC880(W *, s32);
 void func_800EC8EC(W *, W *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801117E4 */
 s32 func_801117E4(W *, W *, u16);
+#endif
 s32 func_8012BF50(W *, s32, s32);
 s32 func_8012E040(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E2D8, func_8012EA9C and func_8012EAC4 */
 s32 func_8012E2D8(W *, W *);
 void *func_8012EA9C(void *, void *);
 void func_8012EAC4(void *, f32, void *);
+#endif
 void func_80141D70(s32, s32, void *);
 
 s32 func_801112F0(W *a, s32 b, u16 c) {

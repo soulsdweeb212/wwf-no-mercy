@@ -1,10 +1,14 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct { u32 w0; u32 w1; } Gfx;
+#endif
 typedef struct { s32 f0; u16 f4; } In;
 extern s16 D_80043610;
 extern Gfx *D_8005D8E0[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_800BD94C */
 extern s32 D_800BD94C;
+#endif
 extern char D_1000010;
 extern s32 func_80034AE0(s32);
 #define GW(a, b, c) { Gfx *_g = (a); _g->w0 = (b); _g->w1 = (c); }

@@ -1,8 +1,10 @@
 #include "common.h"
 
 typedef struct { f32 x, y, z; } Vec3f;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C474 and func_80131BD0 */
 s32 func_8012C474(void *, s32, f32, s32, s32, s32);
 void func_80131BD0(void *, Vec3f *);
+#endif
 
 s32 func_8012BF50(void *arg0, Vec3f *arg1, s32 arg2) {
     Vec3f v;

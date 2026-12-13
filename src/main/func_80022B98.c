@@ -9,7 +9,9 @@ void func_800015B4(void *, int, float, float, float);
 void func_80002268(void *);
 void func_80010FD4(void *, float);
 void func_80021F38(int, s16);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800225BC */
 void func_800225BC(int, s16, float);
+#endif
 void func_80038900(void *, void *, void *);
 void func_80022B98(int arg0)
 {

@@ -36,12 +36,18 @@ typedef struct {
 
 extern Man D_80159990[];
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
 void func_800EB6D4(Man *, s32);
+#endif
 s32 func_8012BF50(Man *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C00C and func_8012C928 */
 void func_8012C00C(Man *, f32);
 void func_8012C928(Man *, f32, s32, s32);
+#endif
 void func_8012F660(Task *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 void func_8012F848(Man *, s32, s32);
+#endif
 
 void func_800E7498(Task *arg0) {
     Man *man = arg0->man;

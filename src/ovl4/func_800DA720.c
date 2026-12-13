@@ -1,6 +1,8 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct Gfx { u32 w0; u32 w1; } Gfx;
+#endif
 #define GFX(p, a, b) { Gfx *_g = (Gfx *)(p); _g->w0 = (a); _g->w1 = (b); }
 extern s32 D_80097EC0;
 extern s16 D_800A8968;
@@ -11,8 +13,10 @@ extern s16 D_80151FE8;
 extern s16 D_80151FEA;
 extern u16 D_80151FF6;
 extern s16 D_80151FF8;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800DA630 and func_800DA6B4 */
 void func_800DA630(Gfx **, s16, s16);
 void func_800DA6B4(Gfx **, s16);
+#endif
 
 s32 func_800DA720(Gfx **arg0, s16 arg1) {
     s32 pad[10];

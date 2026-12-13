@@ -25,11 +25,15 @@ extern Ent D_800A9990[12];
 extern Src D_80047784[12];
 extern Tab D_80047124[];
 extern u16 D_8004709C[10];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80047EA4 */
 extern u16 *D_80047EA4;
+#endif
 extern char D_80069798[10][17];
 void bzero(void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80007F94 and func_8000AFD4 */
 void func_8000AFD4(void *, s32);
 void func_80007F94(void *, s32);
+#endif
 void func_8000B004(void)
 {
   s32 k;

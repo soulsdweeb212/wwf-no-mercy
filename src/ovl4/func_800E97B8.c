@@ -41,16 +41,22 @@ typedef struct Pair {
     s16 chance;
 } Pair;
 extern Pair D_80145048[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 and func_80112074 */
 void func_800EB6D4(Obj *, s32);
 s32 func_80112074(s32, Obj *);
+#endif
 s16 func_8011241C(Obj *, Other *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801227A4 and func_8012C928 */
 s32 func_801227A4(s32, s32, Obj *, s32);
 void func_8012C928(Obj *, f32, s32, s32);
+#endif
 s32 func_8012E040(s32);
 s32 func_8012E0DC(s32);
 s32 func_8012E294(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 and func_8012FFF0 */
 void func_8012F848(Obj *, s32, s32);
 void func_8012FFF0(Obj *);
+#endif
 void func_80130180(Obj *);
 void func_8013026C(Obj *, s32);
 

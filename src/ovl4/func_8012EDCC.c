@@ -6,7 +6,9 @@ typedef struct Vec3 {
     f32 z;
 } Vec3;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012ECD4 */
 f32 func_8012ECD4();
+#endif
 
 void func_8012EDCC(Vec3 *a) {
     f32 length;

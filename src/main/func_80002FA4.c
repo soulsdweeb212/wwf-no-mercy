@@ -7,7 +7,9 @@ extern s32 D_80062C20;
 
 s16 func_800028B4(s32 *, s16, s16);
 s32 func_80002BB4(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80002DE4 */
 void func_80002DE4(s32, s32, s32, s16);
+#endif
 extern s16 D_800619B4;
 extern s32 *D_80061D40[];
 

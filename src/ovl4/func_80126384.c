@@ -36,12 +36,16 @@ typedef struct Man {
 extern Man D_80159990[];
 extern f32 D_8016B728[][28];
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80120D98 */
 void func_80120D98(f32, s32, s32, s32 *);       /* the first parameter is a Man *, see func_80120D98 */
+#endif
 s32 func_8012E0DC(s32);
 s32 func_8012E294(s32, s32);
 void func_8012E374(Vec3 *, Vec3 *, s32, Vec3 *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA74 and func_8012EA9C */
 f32 func_8012EA74(Vec3 *, Vec3 *);
 s32 func_8012EA9C(Vec3 *, Vec3 *);
+#endif
 
 /* grapple reach: number of the man who is caught, -1 = none */
 s32 func_80126384(Man *man) {

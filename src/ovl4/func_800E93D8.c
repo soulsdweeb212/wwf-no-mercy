@@ -1,13 +1,17 @@
 #include "common.h"
 
 #define F(p, t, o) (*(t *)((u8 *)(p) + (o)))
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EC698, func_8012F848 and func_80130878 */
 extern s32 func_800EC698(void *, s32, s32);
 extern s32 func_80130878(void *, s32);
 extern s32 func_8012F848(void *, s32, s32);
+#endif
 extern s32 func_8012F660(void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EE1E4, func_8012CA7C and func_80134420 */
 extern s32 func_800EE1E4(void *);
 extern s32 func_8012CA7C(void *, void *, s32, s32);
 extern s32 func_80134420(void *, void *, s32);
+#endif
 extern s32 func_801356A4(void *, s32);
 
 void func_800E93D8(void *arg0) {

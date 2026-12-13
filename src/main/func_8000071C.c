@@ -8,7 +8,9 @@ void func_8000071C(s32 arg0) {
 
 struct A { s32 a, b, c, d, e, f; s8 g, h, i; };
 void func_80038820(void *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80038AC0 */
 void func_80038AC0(void *, s32, s32, s32);
+#endif
 
 struct B { s32 a, b, c; s32 pad[0x1B-3+0]; };
 struct E { s32 a, b, c, pad0[0x24/4-3], d, e; s16 f, g; s32 h, i; s32 pad[(0xB8-0x38)/4]; };

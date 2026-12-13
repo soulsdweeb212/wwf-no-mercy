@@ -17,7 +17,9 @@ extern u32 *D_80157D44;
 extern u32 *D_80157E5C;
 extern s8 D_80157F5C;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800173C0 */
 void func_800173C0(s32);
+#endif
 void func_800DC818(void *, Image *);
 
 void func_800E07FC(s16 arg0) {

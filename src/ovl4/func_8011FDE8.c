@@ -13,13 +13,17 @@ extern char D_8014B784, D_8014B804, D_8014BD0C, D_8014C658, D_8014C6D8;
 extern s32 D_8016AE14[];
 void func_80141880();
 void func_8012C070(void *, u16, f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C928, func_8012E13C, func_8012E294 and func_8012ED58 */
 void func_8012C928(void *, f32, s32, s32);
 s32 func_8012E13C();
 s32 func_8012E294();
 u16 func_8012ED58();
+#endif
 s32 func_8012F660();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 and func_80134420 */
 void func_8012F848();
 void func_80134420();
+#endif
 s32 func_801356A4();
 void func_8011FDE8(A *arg0)
 {

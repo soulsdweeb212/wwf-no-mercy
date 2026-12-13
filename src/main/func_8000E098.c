@@ -2,9 +2,11 @@
 
 extern char D_80069850[], D_80069890[];
 extern float D_800698D0, D_800698D4, D_800698D8, D_800698DC, D_800698E0, D_800698E4;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80001580, func_800015A4 and func_80035040 */
 extern void func_80001580(int, char *, char *);
 extern void func_800015A4(int, unsigned short);
 extern void func_80035040(char *, float, float, float, float, float, float, int, float, int);
+#endif
 extern void func_800359D0(char *, unsigned short *, float, float, float, float, float);
 
 void func_8000E098(int arg0, float arg1, float arg2, float arg3, float arg4, float arg5, float arg6) {

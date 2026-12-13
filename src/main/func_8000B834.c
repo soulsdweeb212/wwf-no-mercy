@@ -2,8 +2,10 @@
 
 typedef struct { u8 pad0[4]; u8 a4; u8 a5; u8 a6; u8 pad7; u16 a8; u8 padA[4]; u16 aE; u16 a10; } SrcE;
 extern int func_8000AE78(int);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000B60C and func_8000B780 */
 extern void func_8000B60C(void *, void *);
 extern void func_8000B780(void *, u16);
+#endif
 extern void bzero(void *, int);
 extern SrcE *D_80047124[][4];
 extern char *D_80047EA0;

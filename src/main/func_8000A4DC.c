@@ -2,8 +2,10 @@
 
 typedef struct A { s32 a; s32 b; u8 pad[0x14]; } A;
 typedef struct B { u8 pad[0x50]; s32 a; s32 b; } B;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800007D4 and func_80003C94 */
 extern s32 func_80003C94();
 extern void *func_800007D4();
+#endif
 extern u8 D_80063560[], D_80064260[], D_80065060[], D_80065E60[];
 extern A *D_80091C84;
 extern B *D_8009EDD8;

@@ -19,7 +19,9 @@ typedef struct Man {
 } Man;
 
 void func_80017780(s16, s16);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
 void func_800EB6D4(void *, s32);
+#endif
 void func_800EC990(void *, void *, s32);
 void func_8012265C(void *, void *, s32);
 s32 func_80132FFC(Man *, s32, s32, s32);

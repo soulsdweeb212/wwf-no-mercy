@@ -130,8 +130,10 @@ s32 func_8012E040(s32);
 extern s8 D_8016B9E0;
 extern u16 D_8014D258[];
 s32 func_80138B14(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E198 and func_8012ED34 */
 s32 func_8012E198(s32);
 s32 func_8012ED34(f32, f32);
+#endif
 
 void func_80102C4C(void) {
     if ((D_8015A6F0->unk80 & 0x20) && !func_80138B14(D_8016B8E8->unk9E)) {

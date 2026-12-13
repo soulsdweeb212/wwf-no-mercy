@@ -2,8 +2,10 @@
 
 typedef struct { char pad[0x68]; f32 x; s16 y; } S8C;
 typedef struct { char pad[0x8C]; S8C *p; } S;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800FD5FC and func_8012E1E4 */
 f32 func_800FD5FC(s32, void *);
 u32 func_8012E1E4(void *, void *);
+#endif
 f32 func_80131C40(s32, s32);
 extern f64 D_801504C0;
 extern f64 D_801504C8;

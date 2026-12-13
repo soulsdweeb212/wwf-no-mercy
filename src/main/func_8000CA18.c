@@ -13,6 +13,11 @@ void func_8000CA18(void *arg0, s16 arg1, s16 arg2) {
     func_8000E784(arg0, 0);
 }
 
+#ifdef TARGET_PC
+/* PC: the declarations from here to the end of the file are left out. No code of this file uses them, so the PC needs
+ * no definition for them. D_80147000 in particular is no variable of the main program: on the N64 that address lies
+ * inside overlay 4's data while overlay 4 is loaded (from 0x80144670 to 0x80151ED0). */
+#else
 void initializeTransformNode(void *, s8, s32, f32, f32);
 
 /* Initialize a transform node and clear its descriptor. */
@@ -27,3 +32,4 @@ extern s32 D_8017F400;
 extern s32 D_801B7800;
 
 /* Clear three 0x38400-word buffers. */
+#endif

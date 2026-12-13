@@ -41,11 +41,15 @@ extern Item D_8016AE10[];
 s32 func_80025674(s32, s32);
 void func_80036140(f32 (*)[4], f32, f32, f32);
 void func_80038900(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80038B20 */
 void func_80038B20(f32 (*)[4], f32, f32, f32, f32 *, f32 *, f32 *);
+#endif
 s32 func_8012DFF4(void);
 s32 func_8012E040(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E13C and func_8012EAC4 */
 s32 func_8012E13C(s32, s32);
 void func_8012EAC4(s32, f32, Vec3 *);
+#endif
 Vec3 *func_8012EE14(Vec3 *, Vec3 *, Vec3 *);
 void func_80140FD4(s32, Vec3 *);
 void func_80141D70(s32, s32, Vec3 *);

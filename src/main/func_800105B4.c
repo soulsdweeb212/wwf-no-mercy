@@ -1,7 +1,9 @@
 #include "common.h"
 
 typedef struct { u8 p[0x34]; } E34;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000CAA8 */
 void func_8000CAA8(void *);
+#endif
 void func_80010034(void *);
 void func_8000093C(void *);
 

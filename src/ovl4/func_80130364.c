@@ -29,11 +29,15 @@ extern s16 D_8014DB30[8];
 extern s16 D_8014DB40[8];
 extern s16 D_8014DB50[8];
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8013061C */
 s32 func_8013061C(Man *);
+#endif
 f32 func_8011CC80(Man *, s32);
 s32 func_80130690(Man *, Man *, s32);
 s32 func_801307B8(Man *, Man *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80142E24 */
 s32 func_80142E24(Man *);
+#endif
 
 s32 func_80130364(Task *task, s32 kind, s32 angle) {
     s32 n;

@@ -12,10 +12,14 @@ typedef struct {
     u8 pad0[0x2C];
     E *e;
 } S;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
 s32 func_800EB6D4(E *, s32);
+#endif
 s16 func_8011241C(E *, s32, s32);
 s32 func_8012F660(S *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 s32 func_8012F848(E *, s32, s32);
+#endif
 s32 func_80132C30(E *, s32, s32);
 
 void func_800EFB70(S *s) {
