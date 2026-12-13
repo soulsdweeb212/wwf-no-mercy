@@ -9,8 +9,8 @@
  * - Under TARGET_PC the same names do the 64-bit, little-endian equivalent, and the PC-only part at the end renames the
  *   functions of the game that have the name of a C library function.
  * Always test TARGET_PC, never __GNUC__: the N64's compiler (KMC GCC 2.7.2) defines __GNUC__ too.
- * The display-list command (Gfx) and the address inside a command (DL_ADDR) come later, with the port's first display
- * lists: every game file that builds display lists still defines its own Gfx. */
+ * The PC's display-list command (Gfx) and the address inside a command (DL_ADDR) are defined below, PC only: a game
+ * file that builds display lists keeps its own Gfx for the N64, behind #ifndef TARGET_PC. */
 #ifndef PORT_H
 #define PORT_H
 

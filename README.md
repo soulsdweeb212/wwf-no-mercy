@@ -119,7 +119,10 @@ some value to the wrong body: `python3 tools/relabel_switch.py NAME` renumbers t
 | `include/common.h` | Types, structs and prototypes worked out so far. |
 | `include/port.h`, `include/port_decls.h` | What the PC port needs from the game's C: on the N64 the original code, on the PC its 64-bit form ([`docs/port.md`](docs/port.md)). |
 | `tools/port_check.py` | Proves for one file that a PC edit leaves the N64 build as it was and compiles on a PC. |
+| `tools/port_filelist.py` | Lists the C files of the port's first program (the main program and overlay 4), by following names from its roots. |
+| `tools/port_calls.py` | Rates every call between those files: where the caller's declaration and the definition disagree, and what the PC would do. |
 | `docs/port.md` | How one set of files builds both the N64 ROM and the PC port. |
+| `docs/sdk_functions.md` | Every Nintendo SDK and compiler-runtime function of the main program, with its library and SDK name. |
 | `game.ld` | Places every function and data block at its original address. |
 | `build.json`, `build.py` | How each file is built, and the build. |
 | `objdiff.json` | Per-function units for [objdiff](https://github.com/encounter/objdiff) (`python3 build.py targets` makes their targets). |

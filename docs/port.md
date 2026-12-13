@@ -4,9 +4,9 @@ The PC port, [Final Mutiny](https://github.com/soulsdweeb212/final-mutiny) (a se
 LibUltraShip, "LUS"), compiles the game's C straight from this tree's `src/`. It keeps no copy of it. This page explains
 how one set of files builds both the matching N64 ROM and the PC program, and what the PC side of this tree holds.
 
-The PC edits live on this repository's branch `port-groundwork`. The branch `main` holds the matching decompilation
-alone: a name or a comment found while porting goes to `main` first and reaches `port-groundwork` by a merge, and PC
-code is never committed to `main`.
+The PC edits live on this repository's branch `port-groundwork`. The branch wwf-no-mercy `main` holds the matching
+decompilation alone: a name or a comment found while porting goes to wwf-no-mercy `main` first and reaches
+`port-groundwork` by a merge, and PC code is never committed to wwf-no-mercy `main`.
 
 ## TARGET_PC
 
@@ -67,8 +67,20 @@ The renames apply only to text that comes after `port.h`, which `common.h` inclu
 system header includes it before `common.h`; otherwise the renames would also rename the header's declarations.
 `src/main/sqrtf.c` does not include `common.h` (it declares `sqrtf` static), so it renames itself.
 
-Not here yet: the display-list command `Gfx` and `DL_ADDR` (an address written into a display list). Every game file
-that builds display lists still defines its own `Gfx`; they come with the port's first display lists.
+Also only under `TARGET_PC`, for display lists and the records that hold addresses:
+
+- `Gfx`: one display-list command. On the N64 it is two 32-bit words (8 bytes), and each game file that builds display
+  lists defines its own type for it. On the PC it is two pointer-wide words (16 bytes), laid out like LibUltraShip's,
+  so that a list the game builds can go to LibUltraShip's renderer as it is. A game file that defines its own command
+  type keeps it behind `#ifndef TARGET_PC` once it compiles for the PC, and uses this `Gfx` there.
+- `DL_ADDR(p)`: the address of display-list data (another list, vertices, a texture, a palette) as a command word holds
+  it. The N64 code writes the physical address; the PC writes the pointer itself, which must be even (an odd one stops
+  the program, because the renderer would read it as a segment address).
+- The PC layouts of three records that hold addresses: `ModelPart` (a model part's display record, 0x34 bytes on the
+  N64 and 0x50 on the PC), `ModelPool` (a pool of vertices and commands, 0x10 and 0x20) and `SpritePair` (an effect
+  sprite's texture and palette). An address field is 4 bytes on the N64 and 8 on the PC, so every field after the
+  first address moves; game files read these records through views of their own, which follow these layouts on the
+  PC.
 
 ## The PC declarations: port_decls.h
 
@@ -78,7 +90,8 @@ exact declarations. On a 64-bit PC such a call can go wrong: a pointer is 8 byte
 registers of their own. [`include/port_decls.h`](../include/port_decls.h) gives the PC one declaration per function or
 variable, with the types of its definition, and the game files keep their own declarations for the N64 only
 (`#ifndef TARGET_PC`). `common.h` includes it as its last line, on the PC only. It starts with `sqrtf`, which
-`common.h` declares static for the N64, and declares the ROM loader's functions and variables.
+`common.h` declares static for the N64, and declares the ROM loader's functions and variables, and those of the
+model, sprite and picture builders that have PC code.
 
 So far only the files that have PC code keep their declarations for the N64 only. A game file that declares one of
 these functions with other types still fails to compile for the PC, and gets the same treatment when the port first
@@ -107,6 +120,11 @@ ROM, written separately in Python (the port's `docs/GAME_CODE.md`).
 
 ## The hand-written routines on the PC
 
+Some of the main program's code is Nintendo's SDK (libultra, the audio libraries) or the N64 compiler's runtime:
+[`docs/sdk_functions.md`](sdk_functions.md) lists every such function, with its library and how it was identified.
+The port replaces most of it with its own code or LUS's, and keeps the few parts named below and in
+`tools/port_filelist.py`.
+
 40 functions of `src/main` keep the ROM's own instructions in a top-level `asm()` block: the original was written in
 assembly. Each file also holds a C version under `#ifdef NON_MATCHING`, tested against the ROM's instructions in a MIPS
 interpreter. The PC build defines `NON_MATCHING`, so it compiles the C version, unless the file has a PC version of its
@@ -124,6 +142,223 @@ own:
   compiler's own code calls (a PC does those sums itself). The PC has no such hardware, and the port gives their
   callers stand-ins.
 
+## The developer program's files: tools/port_filelist.py
+
+The port's developer program starts a match straight from the boot. It has the main program (`src/main`, the code
+that is always in memory on the N64) and overlay 4 (`src/ovl4`, the match), and compiles only part of them: the files
+that its start-up reaches, and the files that those reach in turn. [`tools/port_filelist.py`](../tools/port_filelist.py)
+works out that list from the decompilation's own files. Run it in this folder:
+
+```
+python3 tools/port_filelist.py --set match                  # the list: one path per line, sorted (src/main/bcopy.c ...)
+python3 tools/port_filelist.py --explain src/main/bcopy.c   # how the list reached one file
+python3 tools/port_filelist.py --surface                    # what the listed files use outside the list
+python3 tools/port_filelist.py --self-test                  # the negative controls described below
+```
+
+The list goes to standard output. A summary goes to standard error: how many files come from the main program's game
+code, from the SDK code the port keeps and from overlay 4; which tables of function addresses the walk followed and how
+many functions each holds; how many words of data hold a function's address, how many of them the walk followed, and
+which of the rest nothing reaches (an error); how often the main program uses a function of an overlay by name; and
+how many replaced files the listed files call into. The tool needs a decompilation that has been set up: the first
+run of `build.py` extracts `asm/data/` and `assets/` from the ROM, and every run writes `build/game.ld` (without
+`build/game.ld` the tool goes by `build.json` alone). It only reads the decompilation.
+
+`tools/port_check.py --set match` compiles every file of this list for the PC (its checks 3 and 4).
+
+### How it works
+
+1. **It reads the C as the port compiles it.** The tool reads every C file named in `build.json` with `TARGET_PC`,
+   `NON_MATCHING`, `AVOID_UB` and `F3DEX_GBI_2` defined, the settings of the port's compiler, so it follows the PC side
+   of every `#ifdef TARGET_PC` and expands the macros of `include/`. For each function it notes the names that the
+   function uses but does not declare itself: the functions it calls or takes the address of, and the variables it
+   reads or writes.
+2. **It finds what each name is.** A name can be a function of a C file (a `static` one counts only in its own file),
+   another name of a function that `build.json` keeps as a symbol at the function's address (`D_800DEDE0` is
+   `func_800DEDE0`), a variable (a `build.json` symbol, a label in `asm/data/`, or a C definition), a function the port
+   supplies, declared in `port.h`, or a name that only the PC has, declared in `port_decls.h`. The tool reads those two
+   headers on their own, with `common.h`'s typedefs, because it keeps no other declaration of a header. A name
+   `D_XXXXXXXX` whose address lies in the main program's data is read by its address, even when it is no symbol and
+   no label: PC code may name a place inside a labelled block that way. (So removing such a symbol from `build.json`
+   is not noticed; the list stays the same, because the data is followed from the address.) A name that is none of
+   these is an error: the tool names the file and line that use it, still prints the list it found, and exits with 1,
+   because the name could be a function that the list is missing.
+3. **It reads a name as its file sees memory.** The five overlays are loaded at two addresses and share them: at one
+   address overlay 4 has a function, overlay 1 another function or its data, and overlay 2 its BSS (the variables that
+   start as zero). The names do not always tell them apart: overlay 4's functions have plain names (`func_800EE640`;
+   overlay 1's function at the same address is `func_800EE640_ovl1`), and data names (`D_...`) carry no overlay's
+   mark at all. So the tool takes where each overlay lies from `build.json`'s segments, and reads every name as the
+   file that uses it sees memory. A file of the main program sees the overlays that the set's program has, which is
+   overlay 4 for the match. A file of an overlay sees its own overlay. Overlay 4's names spell out their address, so
+   in a program without overlay 4 such a name stands for the function that an overlay of that program has there
+   (`func_800D9960` would be overlay 1's entry `func_800D9960_ovl1` in a program with overlay 1); a name with an
+   overlay's mark (`_ovl1`) names that overlay's function alone. A name that only an overlay outside the program
+   can give a meaning is an error with the file and line: a function of overlay 1, 2, 3 or 5; a name `func_...` where
+   such a function starts, also when overlay 4 has data there (`func_80144FE0`, overlay 3's function, lies in a table
+   of overlay 4's data); or, in a file of the main program, an address inside overlay 4's code where no function
+   starts (there another overlay has a function, its data or its BSS). In a file of overlay 4 such an address is
+   overlay 4's own name, which `--surface` lists (`D_80143CE6` and `D_80143D32`: overlay 4 reaches a table of its
+   data from an address below the table). It is an error when a function of another overlay starts there, or when
+   files of another overlay use the name too: then it is their name for their data or BSS (`D_800F2954`, overlay 1's
+   data).
+4. **It follows function addresses in data.** Some functions are reached only through a table of their addresses:
+   overlay 4 calls many of its functions through the tables `D_80144CF0` and `D_80145A10`. The tool reads the `.word`
+   entries of the main program's data in `asm/data/`, and every 32-bit word of overlay 4's data
+   (`assets/ovl4_data.bin`) that equals the address where a function of the main program or of overlay 4 starts. Each
+   such word belongs to the label it lies in (an `asm/data/` label in the main program, a `build.json` symbol in overlay
+   4's data), so a file that uses the label reaches every function in its table, also through other data that the data
+   points at. A label inside a table would cut it in two, and the functions after the label would be lost, so two
+   checks guard the tables. A run of function addresses that goes on past the next label stops the tool (exit 2). And
+   every word of data that holds a function's address must be reached: by the walk, or from data that a replaced file
+   uses (the 48 such words of the main program's data are libmus's tables, which only libmus uses). A word that
+   nothing reaches is an error (exit 1): the second check also finds a label just after an empty entry of a table (a
+   word that is 0; `D_80144CF0` has five), which the first cannot see. Files of the game that the walk does not reach
+   do not count as a reason, because a cut-off part of a table can hold the address of a function that uses it. A
+   word that only a replaced file's data reaches must hold the address of replaced code: if it names a function that
+   the port compiles and the list lacks, that is an error too (exit 1), because the port's own code would have to
+   call that function. A
+   symbol inside overlay 4's data that belongs to another overlay is not a label of that data: one that only files of
+   other overlays use, an unused one at an address where a function of another overlay starts, and a name `func_...`
+   where such a function starts.
+5. **It does not follow the overlay table.** The main program's data holds a table with one row for each overlay:
+   where the overlay lies in the ROM, the address it is loaded at, and where its code, data and BSS end. The main loop
+   hands a row to `func_8000073C`, which copies the overlay from the ROM. Its words that are the address of an
+   overlay's first function are load addresses and limits, not calls, so the walk does not follow them. The tool's
+   `OVERLAY_TABLE_LABELS` names the six `asm/data/` labels that hold the table. Any other word of the main program's
+   data that is the address where an overlay function starts stops the tool, because nobody has decided what it means.
+6. **It walks from the roots.** The walk starts at the functions the developer program calls itself: the main loop
+   `func_80026888` and the four calls that open it (`func_80001340`, `func_80003420`, `func_800056C0` and
+   `func_80003AB0`); `func_800119A4`, which builds the animation table, and `func_8000B280`, `func_8000B9B0`,
+   `func_8000BAD8` and `func_8000B314`, which build the two wrestlers' records (on the N64 only the menus call these
+   five); and overlay 4's entry `func_800D9960`. A file is compiled whole, so every name that any function of a listed
+   file uses counts. The walk does not go into code that the port replaces: the Nintendo SDK apart from the parts the
+   port keeps, and seven of the game's own files in `src/main` (the entry point, the first thread and the function
+   that starts the main loop's thread, the scheduler's two task threads and a helper of theirs, and one file that
+   nothing calls).
+7. **It checks its inputs.** `build/game.ld` must define the same symbols as `build.json` and place each C object at
+   its function's address in its segment: `build.py` writes it from `build.json`, so a difference means it is out of
+   date. In the section "The functions" of [`docs/sdk_functions.md`](sdk_functions.md), every line that starts a
+   table row must be the header, the line under it, or a row of seven cells that the tool reads in full: an address
+   of eight upper-case hex digits, a name in backquotes, and a library from the table's ten values (`libultra`,
+   `libultra (gu)`, `libultra (sched)`, `libultra (libc)`, `libmus`, `n_audio`, `libaudio`, `audio manager`, `KMC`,
+   `?`). Each row must name a function of the main program at its address. Every line from the header to the first
+   empty line or heading must be such a row (one that lost its leading `|` is an error, not a line to skip), and the
+   table must have as many rows as `SDK_TABLE_ROWS` says (451 today): a row taken out can be caught only by that
+   count, so the number must be changed when a row is added or taken out on purpose. A row the tool skipped, or a
+   misspelt library, would quietly turn SDK code into game code or the other way round. Every name in the port's
+   choices (below) must be one the decompilation has, because a misspelt name would change the list without an
+   error.
+
+The port's choices sit in one marked section at the top of the tool, each with its reason: the macros (`PC_DEFINES`),
+the roots (`SETS`) and the overlays of each set (`SET_OVERLAYS`), the labels of the overlay table
+(`OVERLAY_TABLE_LABELS`), the SDK code the port keeps (`KEEP_SDK_LIBRARIES`, `KEEP_SDK_FUNCTIONS`), the number of
+rows of the SDK table (`SDK_TABLE_ROWS`) and the game files it replaces (`REPLACED_GAME_FILES`). The SDK code the port
+keeps is libultra's gu library; `bcopy`, `bzero` and `func_80036600` (bcmp); `func_80040280` and `func_8003FFC0` from
+the N64 compiler's runtime; and libultra's printf code with `strchr`, `ldiv` and `lldiv`.
+
+`--explain FILE` prints the chain from the file back to a root: each line names the file, the file and line that use
+it, and the name they use.
+
+`--surface` prints, instead of the list, tab-separated rows whose first column says what they are:
+
+| Row | What it holds |
+| :-- | :-- |
+| `replaced` | a replaced file and the names the listed files use in it. The port must supply them. |
+| `crossing` | a place where a file of the main program uses a function of an overlay by name, with the function it means. The main program is always loaded and the overlay is not, so the port must make sure the overlay is there. The row also says when the file declares the name as a variable: it then reads the function's address as data (`func_8000AAF4` does this with `func_800F4BAC`; on the N64 that address is a table of overlay 1 while overlay 1 is loaded). |
+| `overlay data` | a data name in the overlays' address range that a file of the main program uses, and the overlays whose files use the same name |
+| `table` | a data name whose function addresses the walk followed, with the functions |
+| `overlay table` | a label of the overlay table, with its words that the walk did not follow |
+| `not followed` | a label of data that holds function addresses and that no listed file uses, with the files that use it, and whether data that replaced files use reaches its words (if not, the tool has stopped with an error) |
+| other rows | every name of each other kind: data (which the port must fill from the ROM), port names (declared only in `port.h` or `port_decls.h`), inline helpers of the headers, ROM addresses, addresses inside the main program's code that are not where a function starts, and an overlay's names for an address inside its own code that no file of another overlay uses (`D_80143CE6`: overlay 4 reaches a table of its data from an address below the table) |
+
+### Exit status
+
+- 0: the list is complete (`--explain`: and the file was reached).
+- 1: a name could not be found, a listed file uses a name of an overlay that the program does not have, or a word of
+  data that holds a function's address is reached by nothing (or only by replaced code, while it names a function the
+  port compiles and the list lacks), so the list may be short or the program could not link.
+  Each error names the file and line, or the data, its label and the first word's place. (`--explain`: also when the
+  file was not reached.)
+- 2: the inputs are missing or disagree, for example `build/game.ld` does not match `build.json`, a label splits a
+  table of function addresses, an overlay's address lies in a label that `OVERLAY_TABLE_LABELS` does not name, a row
+  of the table in `docs/sdk_functions.md` cannot be read, the table has another number of rows than `SDK_TABLE_ROWS`,
+  or a name in the port's choices is not in the decompilation.
+  Also a wrong command line, and a fault in the tool itself.
+
+### Output for a build system
+
+```
+python3 tools/port_filelist.py --set match --output FILE --depends FILE
+```
+
+`--output` writes the list to FILE instead of standard output. `--depends` writes the files the list depends on, one
+absolute path per line, for CMake's `CMAKE_CONFIGURE_DEPENDS`: every file the tool read (each C file that `build.json`
+names, the headers they include, the data files, `build.json`, `build/game.ld` and `docs/sdk_functions.md`) and the
+tool itself. Both files must lie outside the decompilation. They are written only when the list is complete, and only
+when their text changes, so that a build system watching them does not run again for nothing.
+
+### The self-test
+
+`--self-test` checks that the tool notices the mistakes that would otherwise only make the list shorter or wrong,
+without an error. It notes every file the tool reads, copies exactly those files into a temporary folder once for each
+control, changes each copy in one way, runs the tool on every copy as a separate program and checks how each run ends:
+
+1. The copy unchanged: exit status 0, the same list as the decompilation itself, and in the summary the tables
+   `D_80145A10` and `D_80144CF0` with every function their data holds.
+2. `D_800DEDE0`, another name of `func_800DEDE0`, removed from `build.json` and `build/game.ld`: exit status 1, an
+   error at the line of `src/ovl4/func_800DE58C.c` that calls it, and `src/ovl4/func_800DEDE0.c` gone from the list.
+3. The table `D_80145A10` removed from both: exit status 1, an error at the line of `src/ovl4/func_800F03F0.c` that
+   calls through it, and files of the table's functions gone from the list. (The tool may also say that nothing
+   reaches the table's words, which now lie in the label before it.)
+4. A label added 0x10 bytes into the table `D_80144CF0`, in both: exit status 2 and the error that a run of function
+   addresses goes on from `D_80144CF0` into the new label (beside it, the error that nothing reaches the words after
+   the new label is allowed).
+5. A label added in both just after the first empty entry of `D_80144CF0` that a function address follows
+   (`D_80144E44`): exit status 1, only the error that nothing reaches the function addresses in the new label, and
+   files of the functions after it gone from the list.
+6. A PC-only name, `port_filelist_pc_only`, declared in `include/port_decls.h` alone and used in a function added to
+   `src/main/func_80001340.c`: exit status 0 and the same list as the decompilation itself.
+7. The same copy, with the tool's reading of `port_decls.h` left out (the option `--skip-port-decls`, which exists only
+   for this control): exit status 1 and an error at the line that uses the name. This proves that the name is found
+   through that reading.
+8. A call of `func_800D9960_ovl1`, overlay 1's entry, added to `src/main/func_80001340.c`: exit status 1 and an error
+   at that line, which says that the function is in overlay 1.
+9. A call of `func_800E74B8` added to the same file. `build.json` keeps that name for overlay 1's
+   `func_800E74B8_ovl1`, and overlay 4 has the middle of a function at that address: exit status 1 and an error at
+   that line.
+10. A new label started inside `D_80052DB0`, a label of the overlay table, in `asm/data/41170.data.s`: exit status 2
+    and the error that an overlay's address lies in a label that `OVERLAY_TABLE_LABELS` does not name.
+11. `D_800F2954 = 1;` added to `src/ovl4/func_800D9960.c`. The name lies inside overlay 4's code, and files of
+    overlays 1, 2 and 3 use it for overlay 1's data: exit status 1 and an error at that line.
+12. A call of `func_80144FE0` added to `src/main/func_80001340.c`. The name is overlay 3's function, at an address
+    that lies in overlay 4's data: exit status 1 and an error at that line.
+13. In `docs/sdk_functions.md`, the first row of the table without the backquotes around its name, the second with
+    the last character of its library cut off (today `libultra (sched`), and the third without its leading `| `: exit
+    status 2 and an error at each of the three lines.
+14. In `docs/sdk_functions.md`, the last row of the table whose name the port's choices do not name taken out: exit
+    status 2 and one error, that the table has one row fewer than `SDK_TABLE_ROWS`.
+
+The self-test gets what it compares with without the tool's own readers: the line that a control expects from a plain
+text search of the copy (a line of that file where the name appears inside braces, comments left out), the file of the
+function that the other name stands for from `build.json`, the functions of each table and its first empty entry from
+the bytes of the data, and the lines of the broken rows and the row taken out from a text search of the page.
+It exits with 0 when every control behaved as expected, 1 when one did not, and 2 when the tool cannot run on the
+decompilation itself. It writes nothing into the decompilation.
+
+### Experiments
+
+`--root FUNCTION` (repeatable) starts the walk from other functions than the set's roots, and `--redirect OLD=NEW`
+reads every use of the name OLD as NEW. They are for trying other starting points: the summary then calls the set
+custom, and a build system runs `--set match` without them. For example, this shows which files the list loses when
+the port replaces the main loop (it loses the loop's own file and the two functions that load an overlay and call its
+entry):
+
+```
+python3 tools/port_filelist.py --root func_80001340 --root func_80003420 --root func_800056C0 --root func_80003AB0 \
+    --root func_800119A4 --root func_8000B280 --root func_8000B9B0 --root func_8000BAD8 --root func_8000B314 \
+    --root func_800D9960
+```
+
 ## Checking one file: tools/port_check.py
 
 The port compiles the game's own C from this tree, so a change for the PC must leave the N64 build exactly as it was
@@ -133,6 +368,7 @@ on different files at once without running `build.py`:
 ```
 python3 tools/port_check.py src/main/bcopy.c     # the files given
 python3 tools/port_check.py --changed            # every file under src/ or include/ changed since the last commit
+python3 tools/port_check.py --set match -j 2     # checks 3 and 4 for every file of tools/port_filelist.py --set match
 ```
 
 Every file gets four checks against git's last commit (HEAD):
@@ -147,3 +383,287 @@ Every file gets four checks against git's last commit (HEAD):
 
 Check 1 fails for a new file, which has nothing at HEAD to compare with, and for a header whose N64 text changes on
 purpose (as `common.h`'s did when it began to include `port.h`): only `build.py` can prove those.
+
+## Checking the calls between game files: tools/port_calls.py
+
+A game file often calls a function through a declaration of its own, and that declaration can differ from the
+function's definition: an `s32` where the function takes a pointer, an `s32` holding a float's bits where it takes an
+`f32`, no parameters where it takes two, a result where the function returns nothing. On the N64 such a call still
+does what the original did: pointers, integers and floats are all 32 bits there, and most arguments travel in the same
+four 32-bit registers (the O32 calling convention). The decompilation keeps these declarations because the N64 code
+it must match depends on them.
+
+A 64-bit PC is different. With the System V calling convention (x86-64 Linux) pointers are 64 bits and floats travel
+in registers of their own, so the same call can cut a pointer to 32 bits or give the function a different number.
+64-bit Windows (the Microsoft x64 convention) adds two more ways:
+
+- A caller sets only the bits of the type its own declaration gives an argument. So an argument narrower than its
+  parameter arrives with the rest of the register unset (class F3 below). The System V compilers widen an 8- or 16-bit
+  argument to 32 bits first, so the same call works on Linux.
+- Only the first four arguments travel in registers; the rest go on the stack, 8 bytes each, of which the caller
+  writes only its own type's. A literal 0 passed as an `s32` where the function reads a pointer fills only the
+  pointer's lower half (class A3). System V passes the first six integers and pointers in registers, where the 0
+  becomes NULL.
+
+[`tools/port_calls.py`](../tools/port_calls.py) finds every such call in the developer program's files and rates what
+it would do. It is adapted from the tool of the same name in the WCW/nWo Revenge decompilation, written for that
+game's PC port, Turnbuckle Dive. Run it in this folder:
+
+```
+python3 tools/port_calls.py --jobs 2                          # every call rated crash or wrong value, and a summary
+python3 tools/port_calls.py --jobs 2 --tsv /tmp/calls.tsv --externs /tmp/externs.tsv   # every flagged row; externs
+python3 tools/port_calls.py --jobs 2 --allow FILE             # FILE lists rows that wait for a later step
+python3 tools/port_calls.py --jobs 2 --only src/main/func_8000BAD8.c   # report only the calls made in the files named
+python3 tools/port_calls.py --tables                          # the tables of function addresses (below)
+```
+
+All the files go after one `--only`: a second `--only` replaces the first. `--files-from LIST` gives the file set as a
+list of paths, one per line, instead of asking `tools/port_filelist.py`. `--set NAME` picks another program of
+`tools/port_filelist.py` (today it has only `match`). `--quiet` prints the summary only. `--decomp DIR` checks the
+decompilation in DIR (a copy, for example) instead of the one the script sits in. `--clang` and `--jobs` choose the
+clang to run and how many files it reads at a time.
+
+It needs clang (checked with clang 18) and Python 3.8 or later with only its standard library. It writes nothing but
+the files named with `--tsv` and `--externs`, and those must lie outside the decompilation, or in a folder of it that
+git ignores (such as `notes/`). A full run takes about 40 seconds with two clang processes at a time (`--jobs 2`) on
+a quiet machine, and up to 90 on a busy one. `--jobs` defaults to the number of CPU threads, so give it on a machine
+that others share.
+
+Its exit status is 0 when no row is rated crash or wrong value, apart from those the allow file lists; 1 when one is;
+and 2 when it cannot run: no clang, no file set, an incomplete file set (below), a call that only an overlay outside
+the program can satisfy, a call of a name that is no function (below), a file of such an overlay in the set, a file
+clang gives no syntax tree for, a reported file whose N64 view clang gives no syntax tree for, a malformed allow file,
+`port/call_tables.txt` out of date (or missing where the ROM's data is missing too), `PC_FLAGS` that differ from those
+of `tools/port_check.py`, or a fault in the tool itself. A `--tsv` or `--externs` file inside the decompilation,
+where git does not ignore it, also stops the tool before it writes anything.
+
+### Overlays
+
+The main program is always in memory. The five overlays are copied into memory when needed, at two load addresses, so
+one address can be the start of a function in several overlays: `0x800EE640` holds `func_800EE640` in overlay 4 (the
+match) and `func_800EE640_ovl1` in overlay 1. The developer program has the main program and overlay 4 only
+(`SET_OVERLAYS` at the top of `tools/port_filelist.py`), and the tool reads where each overlay lies from
+`build.json`'s segments.
+
+A name is read as the calling file sees memory. A file of the main program sees the overlays that the program has; a
+file of an overlay sees its own overlay first. So the main program's calls into overlay 4 by address names
+(`func_800007AC` calls `func_800D9960`, `func_8001BDDC` calls `func_800EE640` and `func_800EE69C`, `func_80015540`
+calls `func_8012DDD8`) are rated against overlay 4's definitions, and the summary lists them. Overlay 4's names spell
+out their address, so in a program without overlay 4 the same name stands for the function that an overlay of that
+program has at the address: `func_800D9960` would be overlay 1's entry `func_800D9960_ovl1` in a program with overlay 1.
+A name with an overlay's mark (`_ovl1`) names that overlay's function alone. A call that only an overlay outside the
+program can satisfy (a function of overlay 1, or a name at an address where only overlay 1 has a function) stops the
+tool with exit status 2 and names the file and line: the set is incomplete, or the file is wrong.
+
+### Tables of function addresses
+
+Two calls in overlay 4 pick the function they call from a table of function addresses in overlay 4's data:
+`func_800E5890` calls through `D_80144CF0`, which holds 182 different functions, and `func_800F03F0` through
+`D_80145A10`, which holds 111. Each function a table holds is rated against the type the call uses, so a call through
+a table counts once for each function it reaches. The main program's data has two more tables, `D_80052E74` and
+`D_80053140` (libmus's), which no file of the set calls through.
+
+A table is a name in data that the ROM fills (the `.word` lines of `asm/data/`, or `assets/ovl4_data.bin`), whose
+32-bit words, from the name's address up to the next label, include addresses where functions start. The labels of
+overlay 4's data are the `build.json` symbols inside it, without those that belong to another overlay. That is how
+`tools/port_filelist.py` cuts the data too, and the two tools find the same functions in each table. (A name
+`func_...` where a function of another overlay starts is never a label of overlay 4's data, whoever uses it:
+`func_80144FE0`, another name of overlay 3's function, lies inside the table `D_80144CF0`.) The words of the overlay
+table (`OVERLAY_TABLE_LABELS` in `tools/port_filelist.py`) are load addresses, not calls, and are not followed.
+
+That data comes from the ROM: the first run of `build.py` extracts it. A file `port/call_tables.txt` can keep the
+functions each table holds, so that the tool can check those calls where there is no ROM (a build server, for
+example). The decompilation has no such file yet. Where the data is there, the tool reads the tables from it; if the
+list is there too, it stops when the list says otherwise, and if the list is missing, the summary says so. Where the
+data is not there, the tool reads the list, and stops when one of its names is no longer in `build.json`. `--tables`
+prints the list: one line per function, with the data it lies in (`main` or `ovl4_data`), the table and the function,
+separated by tabs. The list holds only names of the decompilation's labels and functions. To keep it, write it with
+
+```
+mkdir -p port && python3 tools/port_calls.py --tables > port/call_tables.txt
+```
+
+and write it again after renaming one of those functions or tables.
+
+### How it works
+
+1. It takes the file set from `tools/port_filelist.py --set match`, or from `--files-from`.
+2. clang reads every C file of the main program and of overlay 4 with the port's flags (`PC_FLAGS` at the top of the
+   script, the same as in `tools/port_check.py`; the tool stops if they differ) and dumps each file's syntax tree as
+   JSON. From it the script takes every function definition, with its parameters and how the function uses each one;
+   every call, with the types the caller sees for the function and for each argument, and what the expressions around
+   the call do with its result; and every extern variable declaration, with the lines that use it.
+3. For each call made in the set it finds the definition the call reaches, as the N64 link does and as the calling
+   file sees memory (above): a static function of the caller's own file first, then the global function of that name,
+   then a function's other name (an `__attribute__((alias))`, or a name that `build.json`'s `symbols` puts at a
+   function's address, such as `func_80000460` for `main`). A call through a table of function addresses reaches every
+   function the table holds.
+4. For every argument it works out where the caller puts it and where the definition reads it, on the N64 (the first
+   four argument words in `$a0` to `$a3`, an 8-byte value starting on an even word, and the first two arguments in
+   `$f12` and `$f14` instead when they are floats and only floats come before them) and on the PC (integers and
+   pointers in six integer registers, floats in eight `xmm` registers, the rest on the stack). It also compares integer
+   widths and the result. Each difference is a finding with a class and an effect; a call's effect is that of its
+   worst finding. A struct passed or returned by value is compared by its layout on the PC (its size, and the offset,
+   size and kind of each integer, float or pointer in it), not by its type's name, because each game file defines its
+   own structs, often under the same name.
+5. A difference in a parameter does not matter when the function never reads that parameter before writing it: the
+   function then uses it as a local variable. The tool follows every path through the definition (both sides of an
+   `if`, every `case`, `goto`, and a loop body that may not run at all) and counts any mention of the parameter other
+   than the left side of `=` as a read. When the function switches on another parameter that it never changes, and the
+   call passes that parameter as a constant, only the paths of the matching `case` (or of `default`) count. Such a
+   difference is rated Z, harmless. Reasoning about the values of bits is beyond it: `func_800E9A54` sets its third
+   parameter under each of nine flags, and the tool cannot see that one of them is always set on that path.
+6. clang also reads each reported file the way the N64 compiler does (`N64_FLAGS`: no `TARGET_PC`, so the file's own
+   declarations count; 32-bit MIPS; C89, in which a call to an undeclared function declares it), and pairs each call
+   with the same call there: the call to the same function on the same line, or failing that the call in the same
+   place among the calls to that function from that function, when both views make the same number of them. A
+   function that `port.h` renames for the PC (`bzero` becomes `port_bzero`) is paired under its N64 name. An argument
+   that the PC declaration converts from an integer to a float is flagged C1 when the N64 view does not convert it
+   too: the N64 passed the integer's bits, which the function reads as a float, and the PC passes the integer's value
+   (100.0f's bits arrive as 1120403456.0f). It is not flagged when the N64's own declaration has a float there, or for
+   a literal 0. A call written only for the PC, with no N64 partner, is flagged when the integer is a float read
+   through an integer pointer, an extern variable another file declares as a float, or a constant of 2^24 or more.
+   Other forms in such a call, such as an `s32` local that holds a float's bits, are not seen; a call written only for
+   the PC should pass the `f32` itself. The summary line "calls with no partner in the N64 view" counts and names the
+   calls that found no partner.
+7. A call to a function outside the set must reach code that the port replaces, as the choices at the top of
+   `tools/port_filelist.py` name it: Nintendo SDK code listed in [`docs/sdk_functions.md`](sdk_functions.md), which
+   the port replaces with its own code or LUS's, or one of the game files that it replaces with its own version. Any
+   other function outside the set means that the set is incomplete, and the tool stops with exit status 2. A call of a
+   name that is no function of the program (a name nothing defines, or a `build.json` symbol where no function starts)
+   stops it too, unless `include/port.h` or `include/port_decls.h` declares the name (the port supplies it) or it is
+   one of the compiler's `__builtin_` functions.
+8. A call through a function pointer is flagged when the pointer is made from an integer, or read through a pointer to
+   integers, as from a table declared `u8[]` or `s32[]`.
+9. Each extern variable a file of the set declares is looked up like a call's name. When the name is a function of the
+   program, the declaration becomes a row of class N (below).
+
+### Effects and classes
+
+The effects:
+
+- **crash**: a pointer is cut to 32 bits, or the function reads a pointer from a place that holds something else.
+- **wrong value**: the function gets, or the caller gets back, a different number than on the N64.
+- **clang-only**: an integer argument wider than the parameter. GCC at any optimisation and clang at `-O0` narrow it in
+  the called function, as the N64 code does; clang at `-O1` and above counts on the caller to have narrowed it.
+- **harmless**: the two sides differ, but the PC does what the N64 does.
+- **SDK**: the function is Nintendo SDK code that the port replaces. The decompilation's C of an SDK function often
+  declares a pointer parameter as `s32`, as the N64 code it matches allows, where the port's version takes the
+  pointer, so the function's own types do not decide. A finding on the caller's side counts whatever the port's
+  version takes: an integer passed where the function reads a pointer (A2, A3), a pointer result read as an integer
+  (B), or a missing argument (D). Such a call is rated crash or wrong value like any other.
+- **replaced**: the function is game code that the port replaces with its own version, which decides.
+- **not rated**: clang reported an error inside the call, so the call cannot be read. The compile check covers it.
+
+Crash and wrong value block: they give exit status 1. The classes:
+
+- **A1**: the caller passes a pointer into an integer parameter: the function keeps its low 32 bits.
+- **A2**: the function reads a pointer where the caller passes an integer (a pointer cast to `s32`, an `s32` variable
+  or field, a constant), or a literal 0 on the stack, which leaves the pointer's upper half unset.
+- **A3**: a literal 0 where the function reads a pointer, as the fifth argument or later. Harmless with System V,
+  which passes it in a register, where the function sees NULL; 64-bit Windows passes it on the stack, where the caller
+  writes only the 4 bytes of an `s32`, and the pointer's upper half keeps whatever was there.
+- **B**: the function returns a pointer and the caller reads an integer, or the reverse. Harmless when the caller
+  reads an integer result as a pointer but converts it straight back to an integer no wider than the result
+  (`(s32)f()`): only the bits the function set are left.
+- **C1**: a float and an integer in each other's place: the N64 passes both in the same register, the PC in different
+  ones. Also an integer that the caller's PC declaration converts to a float by value where the N64 passed the integer
+  itself (step 6).
+- **C2**: a 64-bit argument after the N64's alignment pad: on the N64 a 64-bit argument starts on an even register, so
+  a definition can have an unused parameter that only fills the gap; on the PC the arguments after that parameter move.
+- **D**: the function reads a parameter that the caller does not pass. Often the N64 code leaves the value in the
+  register on purpose, from earlier in the caller.
+- **E**: the caller uses the result of a function defined to return nothing: on the N64 the register still holds what
+  the function's last call returned, on the PC it holds no defined value. A crash when the caller uses it as a
+  pointer, a wrong value otherwise.
+- **F1**: an integer argument wider than the parameter (clang-only).
+- **F2**: a narrow result (`s16`, `u8`) read as `s32`. Used at full width it is a wrong value: GCC at any optimisation
+  and clang at `-O1` and above leave the register's upper bits unset. It is harmless when only its low bits can
+  matter: converted back to its own width or narrower, stored into a variable or field of that width or narrower
+  (with `=`, or with `+=`, `-=`, `*=`, `&=`, `|=` or `^=`), masked with a constant within that width, or shifted left so
+  far that only those bits are left, perhaps after `+`, `-`, `*`, `&`, `|`, `^` or `~` with other values. A value kept
+  in a wider variable and masked later is beyond it: `src/ovl4/func_800E2344.c` keeps a `u16` result in an `s32` that
+  it only ever uses as `a1 & 0xFFFF`, and its two rows are rated wrong value.
+- **F3**: an integer argument narrower than the parameter: an `s8` or `s16` where the function reads an `s16` or
+  `s32`. A wrong value on 64-bit Windows, where the caller sets only the argument's own bytes and the function reads
+  the rest of the register as it was left. Harmless with System V, whose compilers widen the argument to 32 bits first.
+- **G**: a call through a function pointer made from an integer or read from a table of integers.
+- **H**: a struct passed or returned by value whose layout on the PC differs between the caller's type and the
+  definition's (step 4). A crash when one side's value travels in registers and the other's in memory (System V puts a
+  struct of more than 16 bytes in memory; 64-bit Windows passes any struct but one of 1, 2, 4 or 8 bytes by
+  reference), and for a result when only one side expects it through a hidden pointer, which moves every argument; a
+  wrong value otherwise. Two struct types with the same layout under different names are not flagged
+  (`func_80026888`'s `S24` and `func_8000073C`'s `Q`, both nine `s32`). A struct whose layout the tool cannot work
+  out (a bitfield, a packed or aligned struct) is flagged as a wrong value.
+- **N**: not a call: a file declares a function's name as a variable. `src/main/func_8000AAF4.c` declares
+  `extern u8 func_800F4BAC[]` and reads a table at `func_800F4BAC + 0x524`; on the N64 that address lies in overlay
+  1's data while overlay 1 is loaded, but in the developer program the name is overlay 4's function, so on the PC the
+  file would read the bytes of compiled code. A wrong value when the file uses the name, harmless when it only declares
+  it. The row stands at the declaration's line, beside the call rows.
+- **O**: another difference in how a value travels (64-bit and 32-bit integers, a float where a double is read, a
+  float passed through a declaration without `...` to a function that takes variable arguments).
+- **Z**: a difference without effect: a literal 0 for a pointer passed in a register, more arguments than the function
+  reads, a parameter the function never reads or never reads before writing it (step 5), an integer cast to a pointer
+  and read back as an integer.
+- **X**: a compile error inside the call.
+
+Each blocking row is printed as `FILE:LINE: effect: callee (class and its name): reason`, and the summary counts the
+rows by class and effect; a call through a table counts once for each function it reaches. The `--tsv` file has one
+row per flagged call and per class N declaration: its location, the caller, the callee, the class, the effect, the
+declaration the caller sees, the definition and where it is, the reason, the allow file's reason if it lists the row,
+and the call's text. A function that `port.h` renames is named by its PC name there (`port_bcopy`).
+
+The check reads what clang can build. In a file that does not compile for the PC yet, a call inside code that clang
+throws away is not seen, so the rows are complete only for files that compile.
+
+### Prototypes on PC
+
+The fix for a flagged call is a PC declaration with the definition's types: in `include/port_decls.h` when many files
+call the function, or in a `TARGET_PC` block of the caller's file, with the N64 keeping its own declaration, on which
+its code depends:
+
+```c
+#ifdef TARGET_PC
+/* PC: the parameter and return types of the definition (docs/port.md, "Prototypes on PC"). */
+s32 func_800266E4(void *s, u32 val, s32 n);
+#else
+s32 func_800266E4(s32 *, s8, s32);
+#endif
+```
+
+The C conversion to the wider type then makes the PC pass every bit the function reads, on both conventions. Where the
+N64 code relies on a value left in a register (D, E), or on a pointer kept in an `s32` (A1, A2, B), the PC needs
+code of its own, not only a declaration. Classes F3 and A3 exist because of two crashes of Turnbuckle Dive's Windows
+build in November 2026: a slot number of -1 passed as an `s8` where the function read an `s16` arrived as 255, and a
+literal 0 passed as an `s32` fifth argument where the function read a pointer left the pointer's upper half from
+earlier calls. No Mercy's `func_80012130`, the twin of the function in the second crash, gets the same literal 0 from
+`func_8013140C` today.
+
+### The allow file
+
+The allow file lists rows rated crash or wrong value that wait for a later step, one per line: the location
+(`src/main/x.c:12`), the callee as the report names it, the class (`D`) and the reason, separated by tabs:
+
+```
+src/ovl4/func_800E5890.c:174	func_800E9A54	D	one of the nine flags is always set on this path
+```
+
+Lines that start with `#` are comments. A listed row is not printed and does not block; the summary counts it, and
+the `--tsv` file shows the allow file's reason in its `allowed` column. An entry allows only a row of its own class, so
+a new finding of another class at the same call still blocks; one entry covers every call of that callee on that line.
+An entry that matches no blocking row is printed on standard error. The decompilation has no allow file yet.
+
+### The extern table
+
+The `--externs` file lists the extern variables that the set's files declare with more than one type: for each, its
+kind, how many files declare it, and each type with its number of declarations and an example:
+
+| Kind | Effect on the PC |
+| :-- | :-- |
+| pointer and integer views | a 64-bit pointer read or written through a 32-bit view |
+| struct and other views, different struct views | the offsets move if a struct holds a pointer |
+| different widths | a narrower view reads other bytes on a little-endian PC |
+| same width | none for the variable itself: signedness, `f32` and `s32` views of the same bits, an array or a scalar |
+
+"None" is about the variable alone: a call that passes a same-width variable's `s32` view to a float parameter is a C1
+row in the call report.

@@ -8,8 +8,8 @@ Turnbuckle Dive).
     python3 tools/port_check.py FILE...            the files given: paths under src/ or include/
     python3 tools/port_check.py --changed          every file under src/ or include/ that git reports changed against
                                                    HEAD (modified, new or deleted)
-    python3 tools/port_check.py --set match -j 8   checks 3 and 4 for every file tools/port_filelist.py lists for the
-                                                   port's first program (that tool comes with the port's compile sweep);
+    python3 tools/port_check.py --set match -j 2   checks 3 and 4 for every file tools/port_filelist.py lists for the
+                                                   port's first program (docs/port.md explains that tool);
                                                    with --files-from LIST, for the files LIST names
     python3 tools/port_check.py --files-from LIST  the files LIST names, one path per line
 
@@ -1188,7 +1188,7 @@ def match_set(files_from: str | None) -> list[str]:
         return read_list(files_from)
     script = ROOT / "tools" / "port_filelist.py"
     if not script.exists():
-        raise CannotRun("--set match needs tools/port_filelist.py, which is not there yet: give the list with "
+        raise CannotRun("--set match needs tools/port_filelist.py, which is missing: give the list with "
                         "--files-from LIST")
     res = subprocess.run([sys.executable, "-B", str(script), "--set", "match"], cwd=ROOT, capture_output=True)
     if res.returncode != 0:
