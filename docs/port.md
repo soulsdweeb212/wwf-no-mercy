@@ -345,11 +345,22 @@ the bytes of the data, and the lines of the broken rows and the row taken out fr
 It exits with 0 when every control behaved as expected, 1 when one did not, and 2 when the tool cannot run on the
 decompilation itself. It writes nothing into the decompilation.
 
+### Whole overlays
+
+The port compiles all of overlay 4, so the set `match` lists every C file of it that the port compiles, also the 19
+that the walk does not reach from the roots (small functions that no call and no table of the developer program
+names). `SET_WHOLE_OVERLAYS` at the top of the tool names the overlays treated so. Their unreached files are added
+when the walk is done, each as a root of its own, and what they use is followed like any other file's; `--explain`
+says so for such a file, and the summary counts them. `--roots-only` leaves them out and lists only what the roots
+reach (1,261 files today, of 1,280). The self-test runs its controls with `--roots-only`, because they test the
+walk, and first checks that the full list is what the roots reach plus every other compiled file of the overlay.
+
 ### Experiments
 
 `--root FUNCTION` (repeatable) starts the walk from other functions than the set's roots, and `--redirect OLD=NEW`
 reads every use of the name OLD as NEW. They are for trying other starting points: the summary then calls the set
-custom, and a build system runs `--set match` without them. For example, this shows which files the list loses when
+custom and adds no file for `SET_WHOLE_OVERLAYS`, and a build system runs `--set match` without them. For example,
+this shows which files the list loses when
 the port replaces the main loop (it loses the loop's own file and the two functions that load an overlay and call its
 entry):
 
@@ -651,7 +662,11 @@ src/ovl4/func_800E5890.c:174	func_800E9A54	D	one of the nine flags is always set
 Lines that start with `#` are comments. A listed row is not printed and does not block; the summary counts it, and
 the `--tsv` file shows the allow file's reason in its `allowed` column. An entry allows only a row of its own class, so
 a new finding of another class at the same call still blocks; one entry covers every call of that callee on that line.
-An entry that matches no blocking row is printed on standard error. The decompilation has no allow file yet.
+An entry that matches no blocking row is printed on standard error.
+
+The decompilation's allow file is [`port/calls_allow.txt`](../port/calls_allow.txt): give it with `--allow
+port/calls_allow.txt`. It holds the three known false alarms named above (one in `src/ovl4/func_800E5890.c`, two in
+`src/ovl4/func_800E2344.c`). An entry is tied to its line number, so it must be corrected when its file changes.
 
 ### The extern table
 

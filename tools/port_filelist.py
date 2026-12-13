@@ -152,6 +152,13 @@ SETS = {
 # checked what it lists for such a set.
 SET_OVERLAYS = {"match": (4,)}
 
+# The overlays of which a set lists every C file that the port compiles, also those that the walk does not reach
+# from the roots. In overlay 4 the walk leaves 19 files unreached (small functions that no call and no table of the
+# developer program names); the port compiles the whole overlay, so they are fixed for the PC with the rest. Each
+# such file is added after the walk, as a root of its own, and what it uses is followed like any other file's. A
+# custom run (--root, --redirect) does not add them, and --roots-only leaves them out.
+SET_WHOLE_OVERLAYS = {"match": (4,)}
+
 # The overlay table: the labels of the main program's data (asm/data) that hold it. It has one row of nine words for
 # each overlay (overlays 1 to 5, in that order): where the overlay starts and ends in the ROM, the address it is
 # loaded at, and where its code, its data and its BSS start and end. The main loop hands a row to func_8000073C,
@@ -1946,12 +1953,14 @@ class Result:
     crossings: set[tuple[str, int, str, str, str, bool]] = field(default_factory=set)
     overlay_data: dict[str, set[str]] = field(default_factory=dict)   # overlay-range data name -> main files using it
     followed: set[int] = field(default_factory=set)    # the addresses of the data words the walk took a function from
+    added: list[str] = field(default_factory=list)     # files no root reaches, listed by SET_WHOLE_OVERLAYS
 
 
-def walk(d: Decomp, roots: list[str], redirect: dict[str, str]) -> Result:
+def walk(d: Decomp, roots: list[str], redirect: dict[str, str], whole: tuple[int, ...] = ()) -> Result:
     """From the roots, follows names file by file. A file is compiled whole, so every name any of its functions uses
     counts. Replaced files (SDK, REPLACED_GAME_FILES) end the walk; a name of an overlay the file cannot see is an
-    error."""
+    error. When the walk is done, every compiled file of the overlays in `whole` that it did not reach is added as a
+    root of its own (Result.added) and the walk goes on from those."""
     why: dict[str, tuple[str, int, str]] = {}
     queue: deque[str] = deque()
     res = Result([], defaultdict(set), why, [], [], defaultdict(set), defaultdict(set), set(), defaultdict(set))
@@ -1964,7 +1973,18 @@ def walk(d: Decomp, roots: list[str], redirect: dict[str, str]) -> Result:
             why[src] = ("root", 0, r)
             queue.append(src)
     seen = set(queue)
-    while queue:
+    pending = bool(whole)
+    while queue or pending:
+        if not queue:                                 # the roots' walk is done: the rest of the whole overlays
+            pending = False
+            for src in sorted(d.units):
+                ov = d.overlay(d.file_seg[src])
+                if ov in whole and src not in seen and d.file_class(src) in ("game", "keep-SDK"):
+                    seen.add(src)
+                    why[src] = ("root", 0, f"{src}: every file of overlay {ov} is listed (SET_WHOLE_OVERLAYS)")
+                    res.added.append(src)
+                    queue.append(src)
+            continue
         src = queue.popleft()
         if d.file_class(src) not in ("game", "keep-SDK"):
             continue
@@ -2015,11 +2035,11 @@ def walk(d: Decomp, roots: list[str], redirect: dict[str, str]) -> Result:
 
 
 def find_files(root: Path, roots: list[str], redirect: dict[str, str], read_port_decls: bool = True,
-               overlays: tuple[int, ...] = ()) -> tuple[Decomp, Result]:
+               overlays: tuple[int, ...] = (), whole: tuple[int, ...] = ()) -> tuple[Decomp, Result]:
     """Reads the decompilation at `root` and walks from the roots. Raises InputError when the inputs stop it."""
     d = Decomp(root, overlays)
     d.read_c(read_port_decls)
-    return d, walk(d, roots, redirect)
+    return d, walk(d, roots, redirect, whole)
 
 
 def reached_from_replaced(d: Decomp) -> set[int]:
@@ -2145,6 +2165,8 @@ def summary(d: Decomp, res: Result, set_name: str, roots: list[str]) -> list[str
     as_data = sum(1 for c in res.crossings if c[5])
     lines = [f"port_filelist: set {set_name}, {len(res.files)} files: {parts}",
              f"  roots: {', '.join(roots)}",
+             f"  files that no root reaches, listed because their whole overlay is (SET_WHOLE_OVERLAYS): "
+             f"{len(res.added)}",
              f"  function addresses taken from data: {tables}",
              f"  words of data that hold a function's address: {words}"
              + (f" (not followed: those of {', '.join(labels)}, which no listed file uses; --surface lists them)"
@@ -2486,10 +2508,21 @@ def self_test(tree: Path) -> int:
     decompilation itself. Never writes into `tree`."""
     overlays = tuple(SET_OVERLAYS["match"])
     try:
-        d, res = find_files(tree, list(SETS["match"]), {}, True, overlays)
+        d, res = find_files(tree, list(SETS["match"]), {}, True, overlays)     # what the roots reach (--roots-only)
+        full = find_files(tree, list(SETS["match"]), {}, True, overlays, tuple(SET_WHOLE_OVERLAYS["match"]))[1]
     except InputError as exc:
         print(f"self-test: the tool cannot run on {tree}: {exc}")
         return 2
+    # SET_WHOLE_OVERLAYS: the full list is what the roots reach plus the added files, and holds every compiled file
+    # of those overlays. The controls below test the walk, so they run with --roots-only.
+    whole_files = {src for src in d.units if d.overlay(d.file_seg[src]) in SET_WHOLE_OVERLAYS["match"]
+                   and d.file_class(src) in ("game", "keep-SDK")}
+    if not (set(full.files) >= set(res.files) | whole_files and set(full.added) == whole_files - set(res.files)):
+        print("self-test FAILED: with SET_WHOLE_OVERLAYS the list is not what the roots reach plus every other "
+              "compiled file of those overlays")
+        return 1
+    print(f"whole overlays (SET_WHOLE_OVERLAYS): {len(full.files)} files listed, {len(res.files)} of them reached "
+          f"from the roots and {len(full.added)} added; the controls run with --roots-only")
     tree_status, tree_errors = problems(d, res)
     if tree_status != 0:
         print(f"self-test: the tool fails on {tree} itself (exit status {tree_status}), and the controls need a "
@@ -2637,7 +2670,8 @@ def self_test(tree: Path) -> int:
     # The decompilation's own PC-only names: what its walk cannot name without the tool's reading of port_decls.h.
     # Left unread, they give errors of their own beside the control's name, and only those may.
     try:
-        own_pc_only = {name for _, _, name in find_files(tree, list(SETS["match"]), {}, False, overlays)[1].unresolved}
+        bare = find_files(tree, list(SETS["match"]), {}, False, overlays)[1]
+        own_pc_only = {name for _, _, name in bare.unresolved}
     except InputError as exc:
         print(f"self-test: the tool cannot run on {tree} without its reading of include/port_decls.h: {exc}")
         return 2
@@ -2739,7 +2773,8 @@ def self_test(tree: Path) -> int:
         # The tool on each copy, as a separate program, SELF_TEST_JOBS at a time.
         results: list[tuple[int, str, str]] = []
         for first in range(0, len(controls), SELF_TEST_JOBS):
-            runs = [subprocess.Popen([sys.executable, "-B", "-I", script, "--decomp", str(copy), "--set", "match"] +
+            runs = [subprocess.Popen([sys.executable, "-B", "-I", script, "--decomp", str(copy), "--set", "match",
+                                      "--roots-only"] +
                                      change.get("args", []),
                                      cwd=copy, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
                     for copy, (title, change, check) in list(zip(copies, controls))[first:first + SELF_TEST_JOBS]]
@@ -2790,6 +2825,8 @@ def main() -> int:
                       help="run the negative controls on copies of the inputs in a temporary folder")
     ap.add_argument("--root", action="append", default=[], metavar="FUNCTION",
                     help="experiment: start the walk from FUNCTION instead of the set's roots (repeatable)")
+    ap.add_argument("--roots-only", action="store_true",
+                    help="list only what the roots reach: leave out the files that SET_WHOLE_OVERLAYS adds")
     ap.add_argument("--redirect", action="append", default=[], metavar="OLD=NEW",
                     help="experiment: read every use of the name OLD as NEW (repeatable)")
     # for a control of --self-test only: the names declared only in include/port_decls.h are then not found
@@ -2812,7 +2849,9 @@ def main() -> int:
     set_name = "custom (--root, --redirect)" if a.root or a.redirect else a.set
     try:
         d, res = find_files(root, roots, dict(x.split("=", 1) for x in a.redirect), not a.skip_port_decls,
-                            tuple(SET_OVERLAYS.get(a.set, ())))
+                            tuple(SET_OVERLAYS.get(a.set, ())),
+                            () if a.root or a.redirect or a.roots_only
+                            else tuple(SET_WHOLE_OVERLAYS.get(a.set, ())))
     except InputError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
