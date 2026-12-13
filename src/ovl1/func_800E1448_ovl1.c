@@ -30,9 +30,15 @@ typedef struct { u32 w0, w1; } Gfx96;
     gDPSetTile(pkt, fmt, siz, ((((lrs) - (uls) + 1) * lb) + 7) >> 3, 0, 0, 0, 2, 0, 0, 2, 0, 0); \
     gDPLoadTileGeneric(pkt, 0xF2, 0, (uls) << 2, (ult) << 2, (lrs) << 2, (lrt) << 2); }
 
-/* Loads the texels uls to lrs, ult to lrt of a texture whose rows are width texels wide into tile 0, clamped at its
- * edges: format 0 4-bit texels, 1 8-bit, 2 16-bit RGBA. The 4- and 8-bit texels are tagged IA (format 3); while
- * palettes are on, the RDP looks them up in the palette all the same. height is not used. */
+/* func_800E1448_ovl1: writes the commands that load a rectangle of a texture into tile 0. Suggested name:
+ * loadTextureTile(out, texture, format, width, height, uls, ult, lrs, lrt).
+ * It loads the texels uls to lrs, ult to lrt of a texture whose rows are width texels wide into tile 0, clamped at
+ * its edges: format 1 8-bit texels, 2 16-bit RGBA, 0 or any other value 4-bit. The 4- and 8-bit texels are tagged IA
+ * (format 3); while palettes are on, the RDP looks them up in the palette all the same. height is not used. Each
+ * case is the gDPLoadTextureTile sequence: set the image, set tile 7, sync, load the tile, sync, set tile 0 and its
+ * size; the 4-bit case loads its texels as 8-bit ones, half as many per row. *out is advanced past the commands.
+ * 7 functions call it: func_800DACD8_ovl1 and three more drawing functions of overlay 1 (func_800DB2A4_ovl1,
+ * func_800DB9E8_ovl1, func_800DBE48_ovl1), func_801085AC_ovl2, and two functions of overlay 3. */
 void func_800E1448_ovl1(Gfx96 **out, void *texture, s32 format, s32 width, s32 height, s32 uls, s32 ult, s32 lrs, s32 lrt)
 {
     Gfx96 *dl = *out;

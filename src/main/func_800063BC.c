@@ -1,3 +1,17 @@
+/* func_800063BC: unpacks a bit-packed 31-byte record into the 0x40-byte form that the overlay 4 notes call Looks.
+ * Suggested name: unpackLooks(dst, src).
+ *
+ *     bits_read(0, 0, 0);                    resets the bit cursor (D_80063554 the byte, D_80063556 the bit)
+ *     dst->unk0 = bits_read(src, 3, 1);  dst->unk1 = bits_read(src, 4, 1);  ...  dst->unk3E = bits_read(src, 4, 1);
+ *
+ * 49 fields, read most significant bit first, 247 bits in all: 3 to 6 bits for each s8 field from +0x00 to +0x27 and
+ * +0x30 to +0x33, 9 bits for the s16 at +0x1C and +0x20, 12 bits for the s16 at +0x28 to +0x2E, 32 bits for +0x34,
+ * 1 bit for +0x38 and +0x3C, 4 bits for +0x3E. notes/facts_ovl4/c3.md describes the record: one per man at
+ * D_8009FE70 + 8 + man * 0x40, +0x2E an s16 id, +0x34 flags with the weight class in 0x400, 0x800 and 0x1000; that it
+ * describes a wrestler's looks is the notes' reading, not checked here. Callers: func_8013CAF0 (overlay 4) loads a
+ * resource into a 256-byte buffer and unpacks it for a man; func_8013CB38 (overlay 4) declares one parameter, but
+ * the second argument of its own callers is still in a1 when it calls this, so that is the source; func_800078B8
+ * unpacks into a local record and turns it into 0x37 s16 values. */
 #include "common.h"
 
 typedef struct Cfg {

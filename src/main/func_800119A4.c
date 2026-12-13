@@ -1,3 +1,20 @@
+/* func_800119A4: builds, once, the table D_8006A220 of the first four bytes of the resources 0x2DD9 to 0x4473.
+ * Suggested name: buildResourceHeaderTable().
+ *
+ *     if (D_80047FF4 != 0) {
+ *         D_8006A220 = func_800007D4(0x5A6C);  buf = func_800007D4(4);
+ *         for (i = 0; i < 0x169B; i++) {
+ *             func_80003BD0(&info, 0x2DD9 + i);  func_8000062C(info.a, buf, 4);    4 bytes from the resource's ROM data
+ *             D_8006A220[i] = {buf's first u16, buf's second u16};
+ *         }
+ *         func_8000093C(buf);  D_80047FF4 = 0;
+ *     }
+ *
+ * The four bytes are read as the ROM stores them, also for a compressed resource. The readers index the table by
+ * resource id - 0x2DD9: func_80011A54 returns the second u16, func_80011A78 the low 10 bits of the first times a
+ * float, func_80011AC0 its top 6 bits, func_80011BD8 its low 10 bits times 4. The port notes call it the animation
+ * table (PortPlanNoMercy.md, 8.2) and found that a match reads through a NULL pointer without it; what the resources
+ * are was not checked here. Only caller: overlay 1's func_800D997C_ovl1. */
 #include "common.h"
 
 extern s32 D_80047FF4;

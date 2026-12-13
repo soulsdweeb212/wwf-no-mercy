@@ -72,14 +72,18 @@ extern u16 D_80047EB2;
     gDPSetTileSize(pkt, 0, 0, 0, ((width) - 1) << 2, ((height) - 1) << 2); \
 }
 
-/* Writes the material list of a textured model part a (func_8000C398.c), at its +0x18, and returns the address of its
- * last command. With arg1 0 it turns texturing on and sets the render mode and one of four colour combiners (by
- * D_80047EB2, and by +0x06: the combiner FC15FE2B FFFFF3F9 uses the vertices' alpha as a colour); otherwise it writes
- * only the cull command (as func_8000F278). Then it turns on RGBA16 palettes and loads the palette (+0x24) and the
+/* func_8000E784: writes the material list of a textured model part a (func_8000C398.c), at its +0x18, and returns the
+ * address of its last command. Suggested name: writeTexturedMaterialList(part, loadsOnly).
+ * With arg1 0 it turns texturing on and sets the render mode and one of four colour combiners (by D_80047EB2, and by
+ * +0x06: the combiner FC15FE2B FFFFF3F9 uses the vertices' alpha as a colour); otherwise it writes only the cull
+ * command (as func_8000F278). Then it turns on RGBA16 palettes and loads the palette (+0x24) and the
  * colour-indexed texture (+0x20): 16 entries and 4-bit texels, or 256 entries and 8-bit texels when the texture's
  * header byte 2 is 1. The texture's header (Tex, 8 bytes, then the texels) gives in its bytes 4 to 7 cms, cmt, masks
  * and maskt; its width and height are 1 << masks and 1 << maskt (kept at +0x08 and +0x0A). The list ends with a
- * branch to the triangle list (+0x1C), or its end when there is none. */
+ * branch to the triangle list (+0x1C), or its end when there is none.
+ * D_80047EB2 is the tint mode (func_800018E0, func_8000F278): when it is 1 the combiner has a second cycle that blends
+ * towards the environment colour by the primitive colour, and the cycle type is 2-cycle (E3000A01 0x100000) instead
+ * of 1-cycle. Callers: func_8000CA18 (arg1 0), func_8000CA58 and func_80010314. */
 Gfx *func_8000E784(Img *a, s16 arg1) {
     Gfx *g;
     u8 cms, cmt, masks, maskt;

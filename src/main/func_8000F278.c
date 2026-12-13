@@ -18,10 +18,16 @@ typedef struct
 } Obj;
 extern u16 D_80047EB2; /* picks the combiner and render settings of model parts here and in func_8000E784; what it stands for is not known */
 #define GFX(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (b); }
-/* Writes the material list of an untextured model part (func_8000C398.c), at its +0x18: when the part has vertices
- * and fewer than 9 of them, a G_CULLDL over its vertices (from +0x03 on, +0x02 of them); the render mode; one of two
- * colour combiners, by D_80047EB2; then a branch to the triangle list (+0x1C), or the end of the list when there is
- * none. */
+/* func_8000F278: writes the material list of an untextured model part (func_8000C398.c), at its +0x18. Suggested
+ * name: writeUntexturedMaterialList(part).
+ * When the part has vertices and fewer than 9 of them, a G_CULLDL over its vertices (from +0x03 on, +0x02 of them);
+ * the render mode; one of two colour combiners, by D_80047EB2; then a branch to the triangle list (+0x1C), or the end
+ * of the list when there is none.
+ * The colour comes from the vertices (SHADE). D_80047EB2, which the note on its declaration calls unknown, is the tint
+ * mode: func_8000E6D0 sets it to 1 together with tint colour 0, func_8000E70C sets it back to 0 and resets the tints
+ * (func_80001A78). With 0 the list uses one cycle; with 1 two cycles, the second (ENVIRONMENT - COMBINED) * PRIMITIVE
+ * + COMBINED, so that the primitive and environment colours tint the part (func_800018E0). Only caller:
+ * func_8000C398. Nothing is returned. */
 void func_8000F278(Obj *o)
 {
   Gfx *g = o->dl;
