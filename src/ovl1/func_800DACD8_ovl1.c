@@ -18,10 +18,24 @@ void func_800E1448_ovl1(GfxD8C **, void *, s32, s32, s32, s32, s32, s32, s32);
     gImmp1(pkt, 0xE1, (_SHIFTL(s, 16, 16) | _SHIFTL(t, 0, 16))); \
     gImmp1(pkt, 0xF1, (_SHIFTL(dsdx, 16, 16) | _SHIFTL(dtdy, 0, 16))); }
 
-/* Draws the texels tex of a picture with texture rectangles, its top left corner at (x, y): w columns of texture rows
- * texw texels wide, and h rows stretched to dh lines. It goes in tiles of 64 columns by 48 rows (24 when fmt is not
- * 0: texels of 8 bits or more), each loaded by func_800E1448_ovl1 with one more texel on every side, and clips them
- * to the 480 by 240 screen. func_800DC3C0_ovl1 draws a picture at its own size with it. */
+/* func_800DACD8_ovl1: draws the texels tex of a picture with texture rectangles, its top left corner at (x, y).
+ * Suggested name: drawPictureTiles(gfxp, tex, fmt, x, y, texw, h, w, dh).
+ * It draws w columns of texture rows texw texels wide, and h rows stretched to dh lines. It goes in tiles of 64
+ * columns by 48 rows (24 when fmt is not 0: texels of 8 bits or more), each loaded by func_800E1448_ovl1 with one
+ * more texel on every side, and clips them to the 480 by 240 screen. func_800DC3C0_ovl1 draws a picture at its own
+ * size with it.
+ *
+ *     for (t = (y < 0 ? -y : 0), fy = 0; t < h; t += rows, fy += rows)
+ *         for (s = (x < 0 ? -x : 0), sx = max(x, 0); s < w; s += 64, sx += 64)
+ *             load texels s - 1 .. s + 64, t - 1 .. t + rows (kept inside the picture)
+ *             rectangle from (sx, y + fy * scale) to (min(sx + 64, x + w - 1, 480),
+ *                            min(y + (fy + rows) * scale, y + (h - 1) * scale, 240)),
+ *             texture from (s, t), steps 1 across and h / dh down          scale = dh / h (D_80103260 is 1.0)
+ *
+ * The left edge is clipped by starting at texture column -x and screen column 0; the top edge is not handled the
+ * same way: with y below 0 the texture starts at row -y but the first rectangle is still placed at y (fy starts at
+ * 0), and negative coordinates go into the 12-bit fields as they are. Whether a caller passes a negative y was not
+ * checked. 12 functions call it: 8 in overlay 1, 3 in overlay 2 and func_801158A8_ovl3. */
 void func_800DACD8_ovl1(GfxD8C **gfxp, void *tex, s32 fmt, s32 x, s32 y, s32 texw, s32 h, s32 w, s32 dh)
 {
     GfxD8C *gfx = *gfxp;

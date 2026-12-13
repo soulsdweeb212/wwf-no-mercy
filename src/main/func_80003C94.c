@@ -9,9 +9,15 @@ extern void func_80003D64(void *, s32);
 extern void func_8000093C(void *);
 #endif
 
-/* Loads the resource arg1 into RAM at arg2 and returns its descriptor (func_80003BD0). A compressed resource is read
- * whole into a heap block, unpacked into arg2 (func_80003D64) and the block freed; when the heap has no room for it,
- * nothing is loaded and the descriptor returned is all zeros. Any other resource is read straight to arg2. */
+/* func_80003C94: loads the resource arg1 into RAM at arg2 and returns its descriptor (func_80003BD0). Suggested name:
+ * loadResource(id, dst).
+ * A compressed resource is read whole into a heap block, unpacked into arg2 (func_80003D64) and the block freed; when
+ * the heap has no room for it, nothing is loaded and the descriptor returned is all zeros. Any other resource is read
+ * straight to arg2 (func_8000062C, c bytes). arg2 must have room for the unpacked size c; the function does not check.
+ * The 16-byte descriptor is returned by value: under the o32 ABI the caller passes the address of the result in a0,
+ * so the id travels in a1 and the destination in a2. That is why many callers declare the function as
+ * func_80003C94(void *, int, void *) and pass a 16-byte buffer first.
+ * 35 functions call it: 19 in main and the rest in overlays 1, 2, 4 and 5. */
 #ifdef TARGET_PC
 /* PC: the same reads and the same heap traffic, with the descriptor as the 16-byte ResDesc of port.h and the
  * destination as a pointer (an s32 on N64). Once a resource is loaded, it tells the port through port_res_loaded, the

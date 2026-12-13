@@ -1,3 +1,16 @@
+/* func_80002FA4: builds and sends one graphics task with the meshes from index first on that share its key, and
+ * returns the index after them. Suggested name: sendMeshBatch(frame, field, first).
+ *
+ *     list = func_80002BB4(frame, first == 0);     the list's first commands; the first batch also sets the colour
+ *                                                  image and clears the screen
+ *     key = D_80061D40[first]->key;
+ *     next = func_800028B4(&list, field, first);   the meshes, each with its matrix number field
+ *     func_80002DE4(frame, list, next >= D_800619B4, (s16)key);    the last batch swaps buffers; a key that is not
+ *     return next;                                                 0 picks the F3DLX.Rej microcode
+ *
+ * D_80061D40 holds the D_800619B4 meshes to draw (work blocks, func_800016E4). field picks which of the two matrices
+ * at +0x38 of each mesh is used; the render thread func_80003138, the only caller, flips it every frame and sends
+ * batches while fewer than two tasks are pending. */
 #include "common.h"
 
 s32 func_80004148(s16);

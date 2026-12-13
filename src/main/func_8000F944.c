@@ -18,10 +18,14 @@ void func_80003BD0(T *, s32);
 void func_80003C94(T *, s32, s32);
 #endif
 
-/* Loads an effect sprite's texture arg1 and palette arg2 (resource ids; 0 leaves that one as it is) into its pair of
- * buffers arg0 (an entry of D_80088198, filled by func_80023E9C): the texture into a heap block at +0x00 of at least
- * 0x808 bytes, the palette into one at +0x04 of at least 0x20 bytes (16 entries). A texture larger than 0x808 bytes or
- * a palette larger than 0x20 bytes gets a new block every time. */
+/* func_8000F944: loads the texture arg1 and the palette arg2 (resource ids; 0 leaves that one as it is) into a pair
+ * of buffers arg0. Suggested name: loadTexturePair(pair, texId, palId).
+ * The texture goes into a heap block at +0x00 of at least 0x808 bytes, the palette into one at +0x04 of at least 0x20
+ * bytes (16 entries). A texture larger than 0x808 bytes or a palette larger than 0x20 bytes gets a new block every
+ * time; the old block is freed. It is func_8000C8CC without the kept texture size and without the grey mode.
+ * Callers: func_80023E9C, which loads the effect sprites' pairs (the entries of D_80088198, and D_80088AB8),
+ * func_800DDB10 (overlay 4) and three functions of overlay 5 (func_801407C8_ovl5, func_80141034_ovl5,
+ * func_80142C60_ovl5). The comment here used to speak of effect sprites only. */
 #ifdef TARGET_PC
 void func_8000F944(void *pair, s16 arg1, s16 arg2) {
     S8C *arg0 = pair; /* PC: port_decls.h declares the record void * */

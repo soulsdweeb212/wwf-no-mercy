@@ -1,3 +1,13 @@
+/* func_800088D4: the width in pixels of the name that a name code stands for. Suggested name:
+ * nameCodeWidth(code, flags).
+ *
+ *     name = func_8000A888(func_80008720(code), func_80008824(code));
+ *     for each character of name (1 or 2 bytes, func_80007F34): width += func_80008594(character, flags);
+ *     return width;
+ *
+ * flags are the text flags that func_80008594 reads (0x8000 the large font, 4 a fixed width, ...). Only caller:
+ * func_80008E9C, which measures a text and calls this for each "%xyz". The C calls func_80008720 without an argument;
+ * the assembly shows that a0 still holds code there. func_80008968 draws the same name. */
 #include "common.h"
 
 s32 func_80007F34(u8 *);

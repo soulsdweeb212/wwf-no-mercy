@@ -50,7 +50,14 @@ extern u8 D_800698F1;
 extern u8 D_800698F2;
 extern u8 D_800698F3;
 
-/* Loads the mesh arg1 (a resource) into the model part arg0 and builds the part's vertices and lists from it.
+/* func_8000C398: loads the mesh arg1 (a resource) into the model part arg0 and builds the part's vertices and lists
+ * from it. Suggested name: loadPartMesh(part, meshId).
+ *
+ * Callers: func_8000C58C and func_80010314. Without a pool (+0x30 is 0) a part with vertices and triangles gets one
+ * heap block for its vertices and both lists (func_8000C314); a part that lacks either goes the pool's way with a
+ * pool of NULL, which gives each piece a heap block of its own (func_80010980, func_800109E8). The material list
+ * written here is the untextured one (func_8000F278); func_8000E784 (called by func_8000CA18) writes a textured one
+ * in the same place.
  *
  * A model part is a 0x34-byte record (S here; func_8001B548.c calls it Sprite):
  *   +0x00 s8  1 once a mesh is loaded (func_8000C4FC clears the record)

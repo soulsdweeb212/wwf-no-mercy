@@ -1,3 +1,23 @@
+/* func_80002DE4: ends the display list being built and sends it to the RSP as a graphics task. Suggested name:
+ * sendDisplayList(frame, end, last, useF3dlx).
+ *
+ *     end: gDPFullSync (E9), gSPEndDisplayList (DF)
+ *     task = the OSScTask at +0x2EE0 of the buffer D_8005D8E0[D_80043610]:
+ *         OSTask: type 1 (M_GFXTASK), flags 2 (OS_TASK_DP_WAIT), boot code func_80040380 (0xD0 bytes),
+ *                 microcode F3DEX xbus 2.08 (code D_800410B0, data D_80054FD0), or F3DLX.Rej xbus 2.08 (D_80042450,
+ *                 D_800553F0) when useF3dlx is not 0; sizes 0x1000 and 0x800; DRAM stack D_8005D8F0 (0x400 bytes),
+ *                 yield buffer D_8005DCF0 (0xC00), no output buffer; data = the buffer, data_size = its commands * 8
+ *         next = 0; flags 3 (needs RSP and RDP), or 0x63 when last (also last task, swap buffer); framebuffer = *frame
+ *     osWritebackDCache(&D_8005D8E0[D_80043610], 0x2F58);
+ *     func_800005E0(task);                                    to the graphics task thread
+ *     D_80043610 = (D_80043610 + 1) % 2;                      the next list goes into the other buffer
+ *
+ * frame is a frame record (func_800015A4); its first word, the frame buffer, goes into the task, and the graphics task
+ * thread func_800010F4 shows that buffer (osViSwapBuffer) after a task with flag 0x40. The microcode names are the
+ * version strings in the ROM at the two data addresses. The cache write-back is given the address of the pointer,
+ * not of the buffer; that does no harm, because with a length of 0x2000 or more it writes back the whole data cache
+ * (notes/facts_main/hand_h2.md). The task's done message (+0x50 and +0x54: the queue D_80060AA8 and a message 2) was
+ * set by func_80001340. Only caller: func_80002FA4. */
 #include "common.h"
 
 #ifndef TARGET_PC /* on PC, port.h defines Gfx */

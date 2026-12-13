@@ -1,3 +1,15 @@
+/* func_80008968: draws the name that a name code stands for into a 4-bit image and returns its width in pixels.
+ * Suggested name: drawNameCode(code, dst, x, y, pitch, flags).
+ *
+ *     name = func_8000A888(func_80008720(code), func_80008824(code));
+ *     for each character of name (func_80007F34):
+ *         w = func_80008AEC(character, dst, x, y, pitch, flags);  x = (flags & 2) ? x - w : x + w;  width += w;
+ *     return width;
+ *
+ * func_80008AEC draws one glyph into dst, two pixels to a byte, rows pitch pixels apart. With flags bit 1 the pen moves
+ * to the left, and func_80008AEC then also steps through a glyph's pixels to the left. Only caller: func_800090CC,
+ * which draws a text and calls this for each "%xyz". As in func_800088D4, func_80008720 gets code through a0,
+ * although its C passes nothing. */
 #include "common.h"
 
 s32 func_80007F34(u8 *);
