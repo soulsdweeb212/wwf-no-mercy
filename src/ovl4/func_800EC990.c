@@ -2,7 +2,7 @@
 
 typedef struct { u8 pad[0xC]; u16 t[3][4][4]; } T8009FDEC;
 extern T8009FDEC D_8009FDEC;
-typedef struct { u8 pad[0x9E]; s16 id; } P;
+typedef struct P_800EC990 { u8 pad[0x9E]; s16 id; } P;
 
 void func_800EC990(P *a, P *b, s32 kind) {
     switch (kind) {

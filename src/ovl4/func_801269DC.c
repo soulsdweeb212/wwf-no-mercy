@@ -9,7 +9,9 @@ extern B D_80159990[];
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E2D8 */
 s32 func_8012E2D8();
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8011D05C */
 void func_8011D05C();
+#endif
 void func_80141880();
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB704 */
 void func_800EB704();

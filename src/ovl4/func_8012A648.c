@@ -28,7 +28,9 @@ extern T D_8016AE30[];
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
 void func_800EB6D4(W *, s32);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EC484 */
 s32 func_800EC484(W *, u16);
+#endif
 s32 func_8012A400(W *);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 void func_8012F848(W *, s32, s32);

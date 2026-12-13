@@ -9,7 +9,11 @@ void func_80038820(void *);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80038AC0 */
 void func_80038AC0(void *, s32, s32, s32);
 #endif
+#ifdef TARGET_PC /* on PC, the parameters are the floats: docs/port.md, "port_decls.h" */
+void func_800015B4(struct A *arg0, s8 arg1, f32 arg2, f32 arg3, f32 arg4) {
+#else
 void func_800015B4(struct A *arg0, s8 arg1, s32 arg2, s32 arg3, s32 arg4) {
+#endif
     arg0->g = arg1;
     arg0->h = 0;
     arg0->i = 0;

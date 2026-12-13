@@ -9,11 +9,15 @@ extern G D_801599A4[];
 extern H D_80159A30[];
 extern E D_8016AE30[];
 extern s32 func_8012A400(void*);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8013A738 */
 extern void *func_8013A738(void*, void*);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 extern void func_8012F848(void*, s32, s32);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB5E0 */
 extern void func_800EB5E0(void*, s32);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 and func_800EC698 */
 extern void func_800EB6D4(void*, s32);
 extern void func_800EC698(void*, s32, s32);

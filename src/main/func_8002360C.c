@@ -26,7 +26,9 @@ typedef struct {
 
 void func_8002240C(s16 a, s16 b, s16 c, s16 d);
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800220D0 */
 void func_800220D0(S220D0 *p, s16 a, s16 b, s32 c, f32 x, f32 y);
+#endif
 
 void func_8002360C(s16 a, u8 b) {
     D_80085D21[a * 0x608] = b;

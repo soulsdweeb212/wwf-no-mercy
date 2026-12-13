@@ -19,7 +19,9 @@ extern s16 D_80083FDE;
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8000D3F8 */
 extern void func_8000D3F8();
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800105B4 */
 extern void func_800105B4();
+#endif
 extern void func_8002173C();
 
 void func_80020940(void) {

@@ -1,6 +1,6 @@
 #include "common.h"
 
-typedef struct {
+typedef struct S_800EB5E0 {
     u8 pad0[0x14];
     s32 f14;
     s32 f18;

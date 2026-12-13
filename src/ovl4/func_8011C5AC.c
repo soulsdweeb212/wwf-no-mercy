@@ -33,13 +33,17 @@ extern s32 D_8014D238[];
 extern u8 D_8016B928;
 
 void func_800EB77C(Man *, s32, Man *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8011B168 */
 s32 func_8011B168();           /* called without its Task: it is still in a0 */
+#endif
 u16 func_8012D58C(Man *, Vec3 *);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EAC4 */
 void func_8012EAC4(s32, f32, Vec3 *);
 #endif
 Vec3 *func_8012EE4C(Vec3 *, f32, Vec3 *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EF14 */
 f32 func_8012EF14(Vec3 *, Vec3 *);
+#endif
 
 /* whip against the wall in front: starts the state pair for that wall; 1 = started, 2 = over the ropes */
 s32 func_8011C5AC(Task *task) {

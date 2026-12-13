@@ -34,7 +34,9 @@ u16 func_8012C884(P110 *, s32, f32 *);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EAC4 */
 void func_8012EAC4(void *, f32, f32 *);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EF14 */
 f32 func_8012EF14(f32 *, f32 *);
+#endif
 void func_80141880(P110 *, s32);
 
 s32 func_80110A90(A110 *arg0, void *arg1) {

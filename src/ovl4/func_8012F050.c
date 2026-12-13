@@ -1,6 +1,6 @@
 #include "common.h"
 
-typedef struct { f32 x, y, z; } Vec3f;
+typedef struct Vec3f_8012F050 { f32 x, y, z; } Vec3f;
 typedef struct { s16 x, y, z; } Vec3s;
 typedef struct Tri {
     Vec3s v[4];
@@ -16,11 +16,15 @@ f32 func_8012E0F0(f32);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA74 */
 f32 func_8012EA74(Vec3f *, Vec3f *);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EC5C */
 void *func_8012EC5C(Tri *, Vec3f *);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012ECA0 */
 void func_8012ECA0(Vec3f *, Vec3f *, Vec3f *);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EE14 */
 void func_8012EE14(Vec3f *, Vec3f *, Vec3f *);
+#endif
 void func_8012EE4C(Vec3f *, f32, Vec3f *);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F000 */
 f32 func_8012F000(void *, Vec3f *, Vec3f *);

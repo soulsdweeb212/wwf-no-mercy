@@ -51,7 +51,9 @@ extern Player D_800A8980[];
 
 void func_8001092C(void *);
 void func_80010A50(s32, void *, s16, s16);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80010C84 */
 void func_80010C84(s32, void *, s32);
+#endif
 void func_80011528(s32, s8);
 void func_80011FB8(s32);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80013F48 */

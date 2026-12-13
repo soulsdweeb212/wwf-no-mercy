@@ -31,10 +31,14 @@ typedef struct {
     s32 f1C;
 } StateA;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800015B4 */
 void func_800015B4(Obj *, s32, f32, f32, f32);
+#endif
 void func_8000161C(Obj *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80010314 and func_80010688 */
 s32 func_80010314(void *, void *, void *, s32);
 void func_80010688(Obj *, void *, s32, s32);
+#endif
 void func_80010E50(f32 (*)[4], f32, f32, f32);
 void func_80038900(f32 (*)[4], f32 *, f32 *);
 extern u8 D_80052909[];

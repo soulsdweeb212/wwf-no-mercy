@@ -1,6 +1,6 @@
 #include "common.h"
 
-typedef struct { f32 x, y, z; } Vec;
+typedef struct Vec_80144098 { f32 x, y, z; } Vec;
 typedef struct { s32 f0; u8 pad4[0x18]; u16 f1C; u8 pad1E[0x22]; f32 f3C; f32 f40; u8 pad44[0x6C]; } Ent;
 extern Ent D_8016AE18[];
 extern Ent D_8016AE30[];
@@ -10,7 +10,9 @@ extern f64 D_80151EB0, D_80151EB8;
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA74 */
 f32 func_8012EA74(void *, void *);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F050 */
 s32 func_8012F050(Vec *, Vec *, void *, s32, s32, s32);
+#endif
 void func_80143B94(s32, void *);
 s32 func_80144098(Vec *arg0, f32 arg1) {
     u8 buf[0x60];

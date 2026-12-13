@@ -50,7 +50,9 @@ extern s32 D_80159628;
 extern s32 D_80162A7C;
 extern u8 D_8016B599;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80012130 */
 void func_80012130(s16, s16, s16, Place *, s32, s8, s32, s32);
+#endif
 void func_80012994(s16, s16, s16);
 void func_800159FC(s16, s16);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800173C0 */

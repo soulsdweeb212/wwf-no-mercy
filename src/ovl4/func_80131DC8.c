@@ -3,7 +3,9 @@
 extern s32 D_80162A7C;
 extern u16 D_8014DBD0[];
 extern u16 D_8014DBD8[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EE14 */
 extern void func_8012EE14(s32, s32, s32);
+#endif
 
 s32 func_80131BA0(void);
 

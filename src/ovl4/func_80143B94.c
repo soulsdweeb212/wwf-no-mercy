@@ -11,7 +11,9 @@ void bzero();
 f32 func_8012EA74();
 s32 func_8012EA9C();
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EC5C */
 s32 func_8012EC5C();
+#endif
 void func_8012E374();
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EF94 */
 void func_8012EF94();

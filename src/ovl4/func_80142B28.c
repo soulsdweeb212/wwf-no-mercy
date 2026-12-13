@@ -34,8 +34,10 @@ extern Item D_8016AE10[];
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80142E24 */
 s32 func_80142E24(Man *);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB5E0 and func_80142CB4 */
 void func_80142CB4(f32 *, Near *);
 void func_800EB5E0(Man *, s32);
+#endif
 
 s32 func_80142B28(Task *arg0) {
     Near list[8];

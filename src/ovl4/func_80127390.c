@@ -53,7 +53,9 @@ typedef struct Place {
 
 extern Place D_80159290[];
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB5E0 */
 void func_800EB5E0(Man *, s32);
+#endif
 void func_800EB760(Man *);
 void func_800EC880(Man *, s32);
 void func_800EC8EC(Man *, Man *);

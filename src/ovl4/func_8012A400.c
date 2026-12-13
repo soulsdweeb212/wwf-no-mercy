@@ -35,7 +35,9 @@ extern Off D_80146A10[];
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E13C */
 s32 func_8012E13C(s32, s32);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EE14 */
 void func_8012EE14(Vec3 *, Vec3 *, Vec3 *);
+#endif
 void func_80036140(f32 [4][4], f32, f32, f32);
 void func_80038900(f32 [4][4], f32 [4][4], f32 [4][4]);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80038B20 and func_800EB6D4 */

@@ -40,7 +40,9 @@ void func_80002400(s32);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80003050 */
 void func_80003050(View *);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000E4BC */
 void func_8000E4BC(View *, f32, f32, f32, f32, f32, f32, f32);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80014494 */
 void func_80014494(s32, f32, f32);
 #endif

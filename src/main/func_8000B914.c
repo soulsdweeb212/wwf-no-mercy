@@ -1,6 +1,8 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800015B4 */
 s32 func_800015B4(s32, s32, s32, s32, f32);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800007D4, func_80003C94, func_8000AE78 and func_8000C4FC */
 s32 func_8000C4FC();
 s32 func_800007D4();
@@ -14,7 +16,9 @@ extern u16 *D_80047EA4;
 #endif
 extern u8 *D_80047124[];
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000C548 */
 void func_8000C548(s32 a0, s32 a1, s8 a2, s32 a3, s32 a4, f32 a5);
+#endif
 
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8000C314 */
 void func_8000C314(s32 *p, s16 a1, s16 a2, s16 a3);

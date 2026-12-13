@@ -1,7 +1,7 @@
 #include "common.h"
 
 typedef struct { u8 p0[0x38]; u32 unk38; } Sub;
-typedef struct {
+typedef struct Obj_80102120 {
     u8 p0[0x14]; s32 unk14;
     u8 p18[0x82 - 0x18]; u16 unk82;
     u8 p84[0x94 - 0x84]; u16 unk94;

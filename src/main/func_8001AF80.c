@@ -5,7 +5,9 @@ s32 func_8001A948(s16 arg0);
 
 typedef struct { u32 w0, w1; } G;
 extern u16 D_80047EB2;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8001AEE0 */
 void func_8001AEE0(G *arg0);
+#endif
 
 struct E { u8 p0[2]; s16 x; u8 p1[11]; u8 y; };
 struct V { u8 pad[2]; s8 n; u8 pad2[0x11]; struct E *e; };

@@ -41,7 +41,9 @@ s32 func_801356A4(Man *, Man *);
 s32 func_8012E13C(s32, s32);
 s32 func_80132EEC(u16);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80131C40 */
 f32 func_80131C40(Man *, s32);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EAC4 and func_80131BD0 */
 void func_8012EAC4(s32, f32, Vec3 *);
 void func_80131BD0(Man *, Vec3 *);

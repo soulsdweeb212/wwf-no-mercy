@@ -7,7 +7,9 @@ extern void *func_8012EA9C(void *, void *);
 extern void func_8012EAC4(void *, f32, f32 *);
 extern void func_80131BD0(void *, f32 *);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80131C40 */
 extern f32 func_80131C40(void *, s32);
+#endif
 extern char D_8014D1A8[];
 #ifndef TARGET_PC /* on PC, port_decls.h declares D_8014D1D8 */
 extern void *D_8014D1D8[];

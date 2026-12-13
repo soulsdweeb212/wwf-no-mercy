@@ -64,14 +64,18 @@ extern s32 D_8014DB60[];
 extern Man D_80159990[];
 extern s32 D_80162A7C;
 extern Item D_801667C0[];               /* entry 100 is the first of the items D_8016AE10 */
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB5E0 */
 void func_800EB5E0(Man *, s32);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 and func_800EBA84 */
 void func_800EB6D4(Man *, s32);
 s32 func_800EBA84(Man *, s32, s32, s32);
 #endif
 void func_800EC880(Man *, s32);
 void func_800EC8EC(Man *, Man *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EC990 */
 void func_800EC990(Man *, Man *, s32);
+#endif
 void func_800ED6E8(Man *);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800EE1E4 and func_80112074 */
 void func_800EE1E4(Man *);

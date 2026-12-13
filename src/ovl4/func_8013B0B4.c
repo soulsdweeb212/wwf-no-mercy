@@ -47,7 +47,9 @@ extern s32 D_80162A7C;
 void func_800EB6D4(Man *, s32);
 void func_800EC698(Man *, s32, s32);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EC990 */
 void func_800EC990(Man *, Man *, s32);
+#endif
 void func_801211F8(Man *, s32);
 void func_8012C070(Man *, s32, f32);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C928 and func_8012ED58 */

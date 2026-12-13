@@ -22,7 +22,9 @@ extern s32 D_80052684[];
 extern s32 D_8007D890[], D_8007E948[], D_800837B8[], D_80083C58[];
 extern S34 D_80083800[], D_80083C98[], D_800820D0[], D_80083500[];
 extern Obj D_8007D7B0, D_8007E868, D_800836D8, D_80083B78, D_8007EC60[], D_80082D40[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800015B4 */
 void func_800015B4(void *, s32, f32, f32, f32);
+#endif
 void func_8000161C(void *);
 void func_80001684(void *, s32);
 void func_80002268(void *);
@@ -30,12 +32,16 @@ void func_8000C548(void *, void *, s8, f32, f32, f32);
 void func_80010FD4(void *, f32);
 void func_80038A00(void *, f32, f32, f32);
 void func_80038900(void *, void *, void *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80010314 */
 s32 func_80010314(void *, void *, s32, s16);
+#endif
 void func_8001062C(void *, void *, s32, s32);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80038AC0 */
 void func_80038AC0(void *, f32, f32, f32);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000C58C */
 void func_8000C58C(void *, void *, s32, s16, s32, s32, void *);
+#endif
 void func_8000CA18(void *, s16, s16);
 
 void func_8001F2D8(s16 id, f32 scale, Vec *pos) {

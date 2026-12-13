@@ -26,7 +26,9 @@ typedef struct Model {
 void func_80002268(Model *);
 void func_8000D3F0(Model *, s32);
 void func_80010E50(f32 (*)[4], f32, f32, f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80010FC4 */
 void func_80010FC4(f32 (*)[4], f32, f32, f32);
+#endif
 
 extern Model D_8007D7B0, D_8007E868, D_8007EC60[], D_80082D40[], D_800836D8, D_80083B78;
 extern s32 D_800837B8[], D_80083C58[];

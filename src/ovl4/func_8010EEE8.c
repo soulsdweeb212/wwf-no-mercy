@@ -6,7 +6,7 @@ extern V3i D_80146130[];
 extern s32 D_8014D1F8[];
 extern s32 D_8014D208[];
 
-typedef struct {
+typedef struct Obj8010EEE8 {
     u8 pad0[0x8A];
     u16 flags;
     u8 pad8C[0xFC - 0x8C];

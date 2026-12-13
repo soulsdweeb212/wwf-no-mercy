@@ -14,7 +14,9 @@ f32 func_80011270(f32);
 f32 func_80011324(f32, f32);
 #endif
 void func_80012B24(s16, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800135D0 */
 void *func_800135D0(void *, f32 *, f32 *);
+#endif
 extern s8 D_80047EF8[];
 extern s8 D_80047F0C[];
 extern f32 D_8004800C[];

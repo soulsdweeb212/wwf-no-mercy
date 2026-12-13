@@ -29,10 +29,11 @@ ResDesc func_80003C94(u16 id, void *dst);
 void func_80003D64(int *src, u8 *dst);
 
 /* The loader's tables, which func_80003AB0 allocates and fills: D_80062C10 is the resource table as the ROM has it,
- * big-endian, and D_80062C14 each resource's size once loaded. D_800A945C counts the heap blocks in use. */
+ * big-endian, and D_80062C14 each resource's size once loaded. D_800A945C, the count of heap blocks in use, is not
+ * declared here: the same name also stands for the bytes behind the count (+0x6 to +0x14), and each file declares the
+ * view it uses. The port's definition must cover them all. */
 extern u32 *D_80062C10;
 extern u32 *D_80062C14;
-extern s32 D_800A945C;
 
 /* Model parts (port.h's ModelPart) and their pools (ModelPool), src/main. A record parameter is void *: each file
  * reads the record through a view of its own, which follows port.h's layout ("PC definition": the file's PC version
@@ -83,12 +84,7 @@ void func_800E1448_ovl1(Gfx **out, void *texture, s32 format, s32 width, s32 hei
  * struct by that tag, and the lines below declare the tags. A caller that passes a pointer to another struct type,
  * or an integer, gets a compiler message at the call. But a tag names one type in each file: a caller whose file
  * defines its own struct under the same tag, with whatever layout, passes it without a message (short tags such as
- * C, E and W are defined so in many files). Not declared here: func_800015B4, func_8000C548, func_8000E4BC,
- * func_8000E6C0, func_80010FC4 and func_800DB420. Their definitions take an integer where their callers declare and
- * pass a float: on the N64 a float that follows an integer or pointer argument travels as an integer would, in an
- * integer register or, from the fifth argument on, in a stack slot, so the definition receives its bits. With such a
- * declaration the PC would convert each float's value instead, without a message, so the callers keep their own
- * declarations. */
+ * C, E and W are defined so in many files). */
 struct A110; struct Bits; struct BS; struct C; struct Cfg; struct E; struct G; struct H; struct Looks; struct Man;
 struct Model; struct Move; struct N; struct Obj; struct SE; struct Slot; struct Task; struct V; struct Vec3; struct W;
 
@@ -299,6 +295,96 @@ extern u8 *D_801520C0;                                               /* views u8
 extern u32 *D_80158E90;                                              /* views s32 (3) and u32 *, which steps it */
 extern struct Move *D_8016B344;                                      /* views struct Move * (2) and s32 */
 extern void *D_8016B57C; /* views s32 (2) and void *; one file adds a byte offset to it */
+
+/* ---- More functions that game files declare with other types (src/main, src/ovl4) ---- */
+/* As above, each with the types of its definition as the PC compiles it. A record type that only the definition's
+ * file has is named there with the function's address, so no caller's own type passes for it by having the same name.
+ * func_800015B4, func_8000C548, func_8000E4BC, func_8000E6C0, func_80010FC4 and func_800DB420 have PC definitions that
+ * take floats, where the N64's take the floats' bits in s32 parameters. */
+struct A;
+struct A0_8000D284;
+struct A1_8000D284;
+struct A_8000C58C;
+struct A_8013A738;
+struct B_8000C58C;
+struct E34_800105B4;
+struct E34_80010688;
+struct E4_80018808;
+struct Ent2_8011CF9C;
+struct Ent_8011D05C;
+struct F_80138994;
+struct G_8001AEE0;
+struct G_800DB560;
+struct Img;
+struct Img_80009C94;
+struct In_80002BB4;
+struct Model_80010314;
+struct O2_80010688;
+struct Obj8010EEE8;
+struct ObjE_800FBE54;
+struct Obj_80102120;
+struct Obj_80131C40;
+struct P_800EC990;
+struct Pair_80142CB4;
+struct Place_80012130;
+struct S220D0_800220D0;
+struct S_8000D514;
+struct S_80010C84;
+struct S_800EB5E0;
+struct T_80023598;
+struct T_8011B168;
+struct Tri;
+struct V_80021B10;
+struct Vec3_8012EC5C;
+struct Vec3_8012EE14;
+struct Vec3_8012EF14;
+struct Vec3f_8012F050;
+struct Vec3s_8012EC5C;
+struct VecAA70_800135D0;
+struct Vec_80144098;
+struct Wrestler_800EC484;
+void func_800015B4(struct A *arg0, s8 arg1, f32 arg2, f32 arg3, f32 arg4);
+Gfx *func_80002BB4(struct In_80002BB4 *arg0, s16 arg1);
+void func_80009C94(struct Img_80009C94 *img, u8 *dst, s32 arg2);
+void func_8000C548(void *a0, void *a1, s8 a2, f32 a3, f32 a4, f32 a5);
+void func_8000C58C(struct A_8000C58C *a, struct B_8000C58C *b, s32 arg2, s16 arg3, s32 arg4, s32 arg5, s32 arg6);
+void func_8000D284(struct A0_8000D284 *a0, struct A1_8000D284 *a1, int a2, int a3);
+void func_8000D514(struct S_8000D514 *arg0, int arg1, int arg2);
+void func_8000E4BC(void *a, f32 b, f32 c, f32 d, f32 w, f32 x, f32 y, f32 z);
+void func_8000E6C0(void *obj, f32 arg1, f32 arg2, f32 arg3);
+Gfx *func_80010314(struct Model_80010314 *models, s16 *arg1, u16 *arg2, s16 count);
+void func_800105B4(struct E34_800105B4 *p, void *a1, s16 n);
+void func_80010688(struct O2_80010688 *o, struct E34_80010688 *e, s32 a2, s16 i);
+void func_80010C84(s16 arg0, struct S_80010C84 *arg1, f32 arg2);
+void func_80010FC4(void *obj, f32 arg1, f32 arg2, f32 arg3);
+void func_80012130(s16 man, s16 anim, s16 frame, struct Place_80012130 *pos, f32 *look, u8 flags, s32 rx, s32 rz);
+u8 *func_800135D0(u8 *p, f32 *out, struct VecAA70_800135D0 *vec);
+void func_80018808(u8 *arg0, struct E4_80018808 *arg1, s16 *arg2, s8 *arg3);
+void func_8001AEE0(struct G_8001AEE0 *g);
+void func_80021B10(struct V_80021B10 *arg0, s32 a);
+void func_800220D0(struct S220D0_800220D0 *p, s16 a, s16 b, s32 c, f32 x, f32 y);
+void func_80023598(struct T_80023598 *t, s32 a, s32 b, s16 c);
+void func_800DB420(Gfx **arg0, struct Img *img, void *palette, f32 arg3, f32 arg4);
+void func_800DB560(struct G_800DB560 **p, s32 a1, s32 a2, s32 a3, s32 a4);
+void func_800EB5E0(struct S_800EB5E0 *a, s32 b);
+s32 func_800EC484(struct Wrestler_800EC484 *w, s32 flag);
+void func_800EC990(struct P_800EC990 *a, struct P_800EC990 *b, s32 kind);
+s32 func_800FBE54(struct ObjE_800FBE54 *o);
+s32 func_80102120(struct Obj_80102120 *p, s32 arg1, struct Obj_80102120 *a2, s32 a3);
+void func_8010EEE8(struct Obj8010EEE8 *arg0, s32 arg1, s32 arg2);
+int func_8011B168(struct T_8011B168 *t);
+void func_8011CF9C(struct Ent2_8011CF9C *a, struct Ent2_8011CF9C *b, struct Ent2_8011CF9C *c);
+void func_8011D05C(struct Ent_8011D05C *e, int d);
+struct Vec3_8012EC5C *func_8012EC5C(struct Vec3s_8012EC5C *in, struct Vec3_8012EC5C *out);
+struct Vec3_8012EE14 *func_8012EE14(struct Vec3_8012EE14 *a, struct Vec3_8012EE14 *b, struct Vec3_8012EE14 *out);
+f32 func_8012EF14(struct Vec3_8012EF14 *a, struct Vec3_8012EF14 *b);
+s32 func_8012F050(struct Vec3f_8012F050 *a, struct Vec3f_8012F050 *b, struct Tri *src, struct Vec3f_8012F050 *outN,
+                  f32 *outD, s32 mode);
+f32 func_80131C40(struct Obj_80131C40 *arg0, s32 arg1);
+void func_80138994(struct F_80138994 *a);
+s32 func_8013A738(struct A_8013A738 *a, struct E *p);
+void func_80142CB4(s32 arg0, struct Pair_80142CB4 *arg1);
+s32 func_80144098(struct Vec_80144098 *arg0, f32 arg1);
 
 /* ---- Functions with PC definitions that take the registers their N64 versions pass on, and the functions they
  * call (src/main) ---- */

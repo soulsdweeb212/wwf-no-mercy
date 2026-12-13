@@ -93,7 +93,9 @@ extern Seg *D_8014BD0C[];
 extern Seg *D_8014C658[];
 extern Seg *D_8014C6D8[];
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB5E0 */
 void func_800EB5E0(Man *, s32);
+#endif
 void func_800EB948(Man *, s32);
 s32 func_8011CD3C(Man *);
 s32 func_801203D0(Man *);

@@ -14,8 +14,10 @@ extern s32 D_80077EC0;
 extern u16 D_80050860[];
 extern char D_50878;
 extern void func_80002268(void *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000C548 and func_8000C58C */
 extern void func_8000C548(void *, void *, s32, f32, f32, f32);
 extern void func_8000C58C(void *, void *, s32, s16, s32, s32, s32);
+#endif
 extern void func_8000CA18(void *, s16, s16);
 void func_8001EB18(void) {
     u32 i;

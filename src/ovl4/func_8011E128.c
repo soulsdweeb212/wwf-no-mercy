@@ -14,11 +14,15 @@ typedef struct Man {
 extern Man D_80159990[];
 extern s32 D_80159628;
 extern Tri **D_8014675C[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EC5C */
 Vec3f *func_8012EC5C(Vec3s *, Vec3f *);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EF94 */
 void func_8012EF94(Vec3f *, Vec3f *, Vec3f *, Vec3f *);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F050 */
 s32 func_8012F050(Vec3f *, Vec3f *, Tri *, Vec3f *, f32 *, s32);
+#endif
 
 f32 func_8011E128(s32 arg0) {
     Man *man = &D_80159990[arg0];

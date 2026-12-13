@@ -15,4 +15,6 @@ u8 func_801445F8(u32 a, s32 b, s32 c) {
 }
 
 extern s8 D_8014E0AC;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80144098 */
 s32 func_80144098(void *, s32);
+#endif

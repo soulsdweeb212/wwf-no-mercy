@@ -1,6 +1,6 @@
 #include "common.h"
 
-typedef struct 
+typedef struct Pair_80142CB4 
 {
   s32 id;
   f32 d;

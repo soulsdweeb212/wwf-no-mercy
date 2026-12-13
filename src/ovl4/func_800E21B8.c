@@ -6,7 +6,9 @@ s32 func_800147DC(f32, f32);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80010FD4 */
 void func_80010FD4(void *, s32);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80010FC4 */
 void func_80010FC4(void *, s32, s32, s32);
+#endif
 
 void func_800E21B8(O *a, V4 *v) {
     if ((s16)func_800147DC(v->x, v->z) != 0) {
@@ -15,5 +17,9 @@ void func_800E21B8(O *a, V4 *v) {
         v->y = 0;
     }
     func_80010FD4(a->sub, v->w);
+#ifdef TARGET_PC /* on PC, the floats themselves: func_80010FC4 takes f32 */
+    func_80010FC4(a->sub, v->x, v->y, v->z);
+#else
     func_80010FC4(a->sub, *(s32 *)&v->x, *(s32 *)&v->y, *(s32 *)&v->z);
+#endif
 }

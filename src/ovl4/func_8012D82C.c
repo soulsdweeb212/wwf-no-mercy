@@ -29,8 +29,10 @@ extern Seg **D_8014DA2C[];
 extern f64 D_80151090;
 extern f64 D_80151098;
 extern s32 D_80159628;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EE14 and func_8012F050 */
 void func_8012EE14(Vec3f *, void *, Vec3f *);
 s32 func_8012F050(Vec3f *, Vec3f *, Node *, s32, f32 *, s32);
+#endif
 
 s32 func_8012D82C(E *e, void *arg1, f32 *arg2, Node **arg3) {
     Vec3f p;

@@ -5,7 +5,9 @@ typedef struct { s16 a; s16 b; } P;
 extern O D_80084000[];
 extern P D_800845F0[][3];
 extern double D_80055E18;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800015B4 */
 void func_800015B4(void *, int, float, float, float);
+#endif
 void func_80002268(void *);
 void func_80010FD4(void *, float);
 void func_80021F38(int, s16);

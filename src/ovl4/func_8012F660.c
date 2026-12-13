@@ -23,7 +23,9 @@ s32 func_800EB760(void *);
 #endif
 s32 func_800EC880(void *, s32);
 s32 func_800EC8EC(void *, void *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EC990 */
 s32 func_800EC990(void *, void *, s32);
+#endif
 s32 func_800ECEEC(void *);
 s32 func_800ED6E8(void *);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80112074, func_801227A4 and func_8012FFF0 */

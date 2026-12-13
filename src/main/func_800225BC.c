@@ -4,7 +4,9 @@ extern u8 D_80052884[];
 extern u8 D_80084410[];
 extern u8 D_80084438[];
 extern u8 D_80084460[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800220D0 */
 void func_800220D0(void *, s32, s32, f32, f32, f32);
+#endif
 void func_800225BC(short arg0, s16 arg1, f32 arg2)
 {
   s32 off;

@@ -5,8 +5,10 @@ typedef struct E { char p0[4]; struct E *u4; char p1[0xC]; F *u14; u8 u18; char 
 typedef struct { char p[0x34]; } G;
 extern u8 D_8004804C[];
 extern u8 D_80048060[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000C548 and func_8000C58C */
 void func_8000C548(void *, void *, int, float, float, float);
 void func_8000C58C(void *, void *, int, int, int, int, void *);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8000CA58 */
 void func_8000CA58(void *, int, int);
 #endif

@@ -12,7 +12,9 @@ extern s32 func_801128C8(void *, s32);
 extern s32 func_8012CA7C(void *, void *, s32, s32);
 extern s32 func_80130878(void *, s32);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EC990 */
 extern void func_800EC990(void *, void *, s32);
+#endif
 extern void func_800EB77C(void *, s32, void *, s32);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800EE1E4 */
 extern void func_800EE1E4(void *);

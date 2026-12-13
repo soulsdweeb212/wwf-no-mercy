@@ -41,8 +41,10 @@ extern char *D_80050218[];
 extern char *D_800502A4[];
 extern char *D_80050330[];
 extern char *D_8005078C[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800015B4 and func_80010314 */
 s32 func_80010314(void *, void *, void *, u8);
 void func_800015B4(void *, s32, f32, f32, f32);
+#endif
 void func_8000161C(void *);
 void func_8001062C(void *, void *, s32, s32);
 void func_80002268(void *);

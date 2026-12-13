@@ -2,7 +2,9 @@
 
 typedef struct { char p0[0xC]; u16 f0C; char p0e[0x30]; s16 f3E; char p40[8]; s32 f48; char p4c[0x14]; f32 f60; char p64[0x2C]; f32 f90; } A;
 typedef struct { char p0[0x14]; s32 f14; char p18[0x68]; u16 f80; } B;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800FBE54 */
 s32 func_800FBE54(s32);
+#endif
 void func_800FCEB4(s32);
 s32 func_8012E040(s32);
 extern s16 D_801459A0[];

@@ -1,6 +1,6 @@
 #include "common.h"
 
-typedef struct { s16 a, x, y, pad[5]; } V;
+typedef struct V_80021B10 { s16 a, x, y, pad[5]; } V;
 typedef struct { void *p[6]; s16 v[7]; s16 pad; } S;
 typedef struct { f32 a, b, c; u8 pad[0x1C]; } T;
 extern s8 D_80052848[];

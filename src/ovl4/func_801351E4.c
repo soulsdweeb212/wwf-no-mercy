@@ -1,12 +1,16 @@
 #include "common.h"
 
 extern double D_80151650;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EC5C */
 extern int func_8012EC5C(void *, void *);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F000 */
 extern float func_8012F000(int, void *, void *);
 #endif
 extern void func_8012EE4C(void *, float, void *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EE14 */
 extern void func_8012EE14(void *, void *, void *);
+#endif
 extern void func_800EBBB4(void *);
 extern void func_800EBB28(void *, void *, void *, int);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E13C and func_8012ED34 */

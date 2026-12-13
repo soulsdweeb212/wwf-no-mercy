@@ -6,7 +6,9 @@ typedef struct E {
     char p0[0x18]; s32 f18; char p1C[0x64]; u16 h80; u16 h82; u16 h84; u16 h86; char p88[0x52]; s16 hDA; char pDC[0x13]; u8 bEF; char pF0[6]; u8 bF6; char pF7[0x15]; s32 f10C; char p110[0x10]; V f120; char p12C[0x1B8]; Sub2E4 *f2E4; char p2E8[0x20]; s16 h308;
 } E;
 typedef struct { char p0[0x14]; s32 f14; char p18[8]; u16 h20; u16 h22; char p24[4]; u16 h28; char p2A[2]; E *f2C; E *f30; } A;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB5E0 */
 void func_800EB5E0(E *, s32);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
 void func_800EB6D4(E *, s32);
 #endif

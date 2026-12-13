@@ -38,11 +38,15 @@ s32 func_8012E13C(s32, s32);
 #endif
 s32 func_8012E1B4(s32);
 s32 func_8012E294(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EC5C */
 Vec3 *func_8012EC5C(Vec3s *, Vec3 *);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012ED34 */
 s32 func_8012ED34(f32, f32);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EE14 */
 Vec3 *func_8012EE14(Vec3 *, Vec3 *, Vec3 *);
+#endif
 Vec3 *func_8012EE4C(Vec3 *, f32, Vec3 *);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F000 */
 f32 func_8012F000(Vec3 *, Vec3 *, Vec3 *);

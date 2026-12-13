@@ -31,7 +31,9 @@ typedef struct {
     void *unk30;
 } A;
 extern u8 D_8016B599;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8010EEE8 */
 s32 func_8010EEE8(T *, s32, s32);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800EBA84 and func_8012F848 */
 void func_8012F848(T *, s32, s32);
 s32 func_800EBA84(T *, s32, s32, s32);

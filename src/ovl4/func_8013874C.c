@@ -9,7 +9,9 @@ extern int D_8014D1E8[];
 extern int D_8014D208[];
 extern void func_800EBBF4();
 extern int func_8012F660();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80138994 */
 extern void func_80138994();
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E294 */
 extern int func_8012E294();
 #endif

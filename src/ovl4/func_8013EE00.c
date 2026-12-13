@@ -38,7 +38,9 @@ extern u8 D_80162A80;
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800173C0 */
 void func_800173C0(s32);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB5E0 */
 void func_800EB5E0(Man *, s32);
+#endif
 void func_800EB77C(Man *, s32, Man *, s32);
 s32 func_800EB970(Man *, Man *, f32, s32 *, s32);
 s32 func_8013F2B4(Task *);

@@ -6,7 +6,7 @@ typedef struct {
     f32 x, y, z;
 } Vec3;
 
-typedef struct {
+typedef struct Place_80012130 {
     f32 x, y, z;
     s32 angle;
 } Place;
@@ -47,7 +47,9 @@ typedef struct Model {
 void func_80001E08(Mtx4, Mtx4, Mtx4);
 #endif
 void func_80002268(Model *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80010FC4 */
 void func_80010FC4(Mtx4, f32, f32, f32);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80010FD4, func_80011A54 and func_80012A8C */
 void func_80010FD4(Mtx4, f32);
 s16 func_80011A54(s16);

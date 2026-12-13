@@ -33,7 +33,9 @@ extern Man D_80159990[];
 extern Item D_8016AE10[];
 extern s8 D_8014E0CC[];
 extern u8 D_8014E0B0[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F050 */
 s32 func_8012F050(Vec3 *, Vec3 *, Tri *, Vec3 *, f32 *, s32);
+#endif
 void func_80143B94(s32, Tri *);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_801445F8 */
 s32 func_801445F8(s32, s32, s32);

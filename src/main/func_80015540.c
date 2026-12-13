@@ -38,19 +38,7 @@ extern Joint D_800A1160[][23];
 void func_80001E08(void *, void *, void *);
 #endif
 f32 func_800055D8(f32, f32);
-#ifdef TARGET_PC
-/* PC: func_80010FC4 (src/main/func_80010FC4.c) takes three s32 and stores them unchanged. The N64 declaration below
- * gives it f32 parameters; because the first parameter is a pointer, the N64 passes the floats in a1 to a3, where the
- * function reads them as integers, so it stores each float's bits. On the PC the floats would travel in xmm
- * registers, which the function does not read, so the PC calls it with the definition's types and passes each float's
- * bits (f32_bits). */
-void func_80010FC4(void *, s32, s32, s32);
-static inline s32 f32_bits(f32 f) {
-    s32 bits;
-    __builtin_memcpy(&bits, &f, sizeof(bits));
-    return bits;
-}
-#else
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80010FC4 */
 void func_80010FC4(void *, f32, f32, f32);
 #endif
 void func_80010FD4(void *, f32);
@@ -136,13 +124,7 @@ void func_80015540(Bone *arg0, s16 n, f32 arg2, f32 arg3) {
 #else
             func_80001E08(mtx1, mtx2, t);
 #endif
-#ifdef TARGET_PC
-            /* PC: the N64 passes the bits of -unk24 in a1, of y in a2, and unk2C's word in a3 (asm: neg.s and mfc1,
-             * mfc1 from fs0, lw). */
-            func_80010FC4(t, f32_bits(-D_800A1160[n][j].unk24), f32_bits(y), f32_bits(D_800A1160[n][j].unk2C));
-#else
             func_80010FC4(t, -D_800A1160[n][j].unk24, y, D_800A1160[n][j].unk2C);
-#endif
         } else {
             arg0[j].unk18 |= 0x80;
         }

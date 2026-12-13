@@ -6,7 +6,9 @@ s32 func_800ED6E8(void *);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80112074 */
 s32 func_80112074(void *, void *);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8011D05C */
 s32 func_8011D05C(void *, s8);
+#endif
 s32 func_80130180(void *);
 extern f64 D_80151A40;
 

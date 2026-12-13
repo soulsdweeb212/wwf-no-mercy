@@ -32,7 +32,9 @@ typedef struct {
 } Task;
 
 void func_800EB77C(Man *, s32, Man *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EC990 */
 void func_800EC990(Man *, Man *, s32);
+#endif
 void func_800ED6E8(Man *);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800EE1E4 */
 void func_800EE1E4(Man *);

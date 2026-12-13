@@ -54,7 +54,9 @@ f32 func_8012EA74(Vec3 *, Vec3 *);
 void func_8012EAC4(s32, f32, Vec3 *);
 #endif
 u16 func_8012D58C(Man *, Vec3 *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EF14 */
 f32 func_8012EF14(Vec3 *, Vec3 *);
+#endif
 void func_8012F848(Man *, s32, s32);
 
 s32 func_8011B320(Task *arg0, s32 arg1) {

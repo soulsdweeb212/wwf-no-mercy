@@ -19,7 +19,11 @@ typedef struct Img {
 void func_8000F3B0(Gfx **, u32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32);
 #endif
 
+#ifdef TARGET_PC /* on PC, the parameters are the floats: docs/port.md, "port_decls.h" */
+void func_800DB420(Gfx **arg0, Img *img, void *palette, f32 arg3, f32 arg4) {
+#else
 void func_800DB420(Gfx **arg0, Img *img, s32 palette, s32 arg3, f32 arg4) {
+#endif
     Gfx *g = *arg0;
 
     GW(g++, 0xFD100000, OS_K0_TO_PHYSICAL(palette));

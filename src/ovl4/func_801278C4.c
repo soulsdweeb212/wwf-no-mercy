@@ -50,7 +50,9 @@ typedef struct Task {
     Man *unk30;
 } Task;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB5E0 */
 void func_800EB5E0(Man *, s32);
+#endif
 void func_800EB760(Man *);
 void func_800EB77C(Man *, s32, Man *, s32);
 void func_800EB948(Man *, s32);

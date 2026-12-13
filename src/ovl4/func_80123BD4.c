@@ -56,7 +56,9 @@ void func_800EC698(E *, s32, s32);
 #endif
 void func_800EC880(E *, s32);
 void func_800EC8EC(E *, void *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EC990 */
 void func_800EC990(E *, P *, s32);
+#endif
 s32 func_8012069C(E *, s32, s32);
 void func_80122480(E *, void *);
 void func_80122B18(E *);

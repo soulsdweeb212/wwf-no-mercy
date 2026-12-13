@@ -107,7 +107,9 @@ void func_8001A6AC(s16);
 void func_800EB6D4(Man *, s32);
 void func_800EB704(Man *, s32);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EC484 */
 void func_800EC484(Man *, s32);
+#endif
 s32 func_800ECA54(s32);
 void func_80114DBC(s32, s32, s32);
 void func_80115E54(Man *);
@@ -122,8 +124,10 @@ s32 func_8012EA9C(Vec3 *, Vec3 *);
 void func_8012EAC4(s32, f32, Vec3 *);
 #endif
 s32 func_8012EC28(Vec3 *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EE14 and func_80131C40 */
 Vec3 *func_8012EE14(Vec3 *, Vec3 *, Vec3 *);
 f32 func_80131C40(Man *, s32);
+#endif
 
 void func_80115000(void) {
     Vec3 offset;

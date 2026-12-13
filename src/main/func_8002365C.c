@@ -43,7 +43,9 @@ extern S8C D_800A9C70[];
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80023250 */
 Gfx *func_80023250(Tex *, Gfx *, u16);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80023598 */
 void func_80023598(SDC *, s32 *, Gfx *, s32);
+#endif
 u32 func_80034AE0(s32 *);
 
 /* Steps the effect sprite n (D_80085720[n]) every second call: writes the next of its three display lists and hands

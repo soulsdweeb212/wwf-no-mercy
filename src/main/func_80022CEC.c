@@ -14,7 +14,9 @@ extern Spring D_80084410[4][3];
 extern struct { s32 a; char pad[0xD8]; } D_8008400C[4];
 extern f64 D_80055E38, D_80055E40;
 f32 func_8000567C(f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80021B10 */
 void func_80021B10(s32, s32);
+#endif
 void func_80022178(void);
 
 void func_80022CEC(void) {

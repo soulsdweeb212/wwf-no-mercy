@@ -6,14 +6,20 @@ typedef struct Ent {
     u8 flags;
     u8 pad1[0xDC - 0x19];
 } Ent;
+#ifdef TARGET_PC /* on PC, floats: func_80010FC4 takes f32, and the N64 passes these words' bits */
+typedef struct V3 { f32 a, b, c; } V3;
+#else
 typedef struct V3 { s32 a, b, c; } V3;
+#endif
 extern Ent D_80082D40[6];
 extern s32 D_80052684[];
 extern V3 D_800525D0[];
 extern s32 D_80083FD8;
 extern s16 D_80083FDC;
 extern s16 D_80083FDE;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80010FC4 */
 void func_80010FC4(void *, s32, s32, s32);
+#endif
 void func_80010FD4(void *, f32);
 
 void func_8001F088(void) {

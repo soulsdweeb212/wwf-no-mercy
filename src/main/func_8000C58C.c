@@ -1,8 +1,8 @@
 #include "common.h"
 
-typedef struct { s32 a, b, c; void *d; s32 e; struct T *f; u8 pad[2]; s8 g; } A;
+typedef struct A_8000C58C { s32 a, b, c; void *d; s32 e; struct T *f; u8 pad[2]; s8 g; } A;
 struct T { s32 x; u8 pad[0x2C-4]; s16 h, i; s32 j, k; };
-typedef struct { s8 p0, p1, p2, p3; u8 pad[2]; u8 p6; u8 pad2; u8 pad3[0xC]; struct T *p14; s32 p18; s32 p1c; u8 pad4[0x10]; s32 p30; } B;
+typedef struct B_8000C58C { s8 p0, p1, p2, p3; u8 pad[2]; u8 p6; u8 pad2; u8 pad3[0xC]; struct T *p14; s32 p18; s32 p1c; u8 pad4[0x10]; s32 p30; } B;
 extern void func_8000161C(A *);
 extern void func_80001684(A *, s8);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8000C398 */

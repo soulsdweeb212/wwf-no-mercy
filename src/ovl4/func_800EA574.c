@@ -7,7 +7,9 @@ int func_8012A114(); int func_80130878(); int func_800EC698(); int func_800EC990
 int func_800EE1E4(); int func_8012A308(); int func_8012CA7C(); int func_8012F660(); int func_8012F848();
 #else
 int func_8012A114();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EC990 */
 int func_800EC990();
+#endif
 int func_8012A308();
 int func_8012F660();
 #endif

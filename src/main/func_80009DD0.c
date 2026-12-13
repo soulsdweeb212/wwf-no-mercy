@@ -1,7 +1,9 @@
 #include "common.h"
 
 void func_80009958(s32, s32, s32 *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80009C94 */
 void func_80009C94(s32, s32, s32);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80003C94 */
 void func_80003C94(s32 *, s32, void *, s32);
 #endif

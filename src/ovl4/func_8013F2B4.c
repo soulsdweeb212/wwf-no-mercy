@@ -11,7 +11,9 @@ extern EntB D_80159990[];
 extern s32 D_800A9950;
 s32 func_800EB970(EntB *, EntB *, f32, s32, s32);
 void func_80141880(EntB *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB5E0 */
 void func_800EB5E0(EntB *, s32);
+#endif
 
 s32 func_8013F2B4(TaskB *t) {
     EntB *a;

@@ -1,6 +1,6 @@
 #include "common.h"
 
-typedef struct { u8 pad0[2]; s8 n; u8 pad3[0x11]; s16 *p; } S;
+typedef struct S_80010C84 { u8 pad0[2]; s8 n; u8 pad3[0x11]; s16 *p; } S;
 extern s32 D_80047EB8;
 #ifndef TARGET_PC /* on PC, port_decls.h declares D_80069EF0 */
 extern s16 *D_80069EF0[4];

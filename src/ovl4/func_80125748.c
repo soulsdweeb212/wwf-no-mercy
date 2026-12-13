@@ -17,7 +17,9 @@ extern s32 func_8012E13C(s32, s32);
 extern void func_8012ECA0(V3 *, V3 *, V3 *);
 extern void func_80131BD0(void *, V3 *);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80131C40 */
 extern f32 func_80131C40(Obj *, s32);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80132F28 */
 extern s32 func_80132F28(u16);
 #endif

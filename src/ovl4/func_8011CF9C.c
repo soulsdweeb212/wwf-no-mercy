@@ -1,6 +1,6 @@
 #include "common.h"
 
-typedef struct {
+typedef struct Ent2_8011CF9C {
     char pad0[0x14];
     s32 f14;
     char pad18[0xAA - 0x18];
@@ -16,7 +16,9 @@ typedef struct {
     s8 f328;
 } Ent2;
 extern s8 D_801465B4[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8011D05C */
 void func_8011D05C();
+#endif
 void func_8011CD60();
 
 void func_8011CF9C(Ent2 *a, Ent2 *b, Ent2 *c) {

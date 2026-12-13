@@ -25,7 +25,9 @@ extern Ent358 D_80159990[];
 extern s32 D_8016B340, D_8016B348;
 extern u8 D_8016B598;
 void func_800DA2F0(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB5E0 */
 void func_800EB5E0(En *, s32);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA74 */
 f32 func_8012EA74(f32 *, f32 *);
 #endif

@@ -23,7 +23,9 @@ void func_800DB8AC(s16 arg0, s16 arg1);
 
 typedef struct { u32 flags; u8 pad[0x20]; f32 f24; } In;
 typedef struct { u8 pad[0x14]; In *in; } Ob;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800015B4 */
 void func_800015B4(Ob *, s32, f32, f32, f32);
+#endif
 void func_80002268(Ob *);
 void func_8000FA54(Ob *, s32, f32, f32);
 

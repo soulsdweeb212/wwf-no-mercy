@@ -6,7 +6,9 @@ s32 func_80017780(s16, s32);
 s32 func_800EB6D4(void *, s32);
 #endif
 s32 func_800EB77C(void *, s32, void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EC990 */
 s32 func_800EC990(void *, void *, s32);
+#endif
 
 s32 func_8012201C(void *a, void *b) {
     s32 f = F(a, s32, 0x70) & 0x100000;

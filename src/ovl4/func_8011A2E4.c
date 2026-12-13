@@ -15,7 +15,9 @@ typedef struct {
 } Obj;
 extern u16 D_80146590[][2];
 extern f64 D_80150AC0;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80131C40 */
 f32 func_80131C40(Obj *, s32);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80131BD0 */
 void func_80131BD0(Obj *, Vec3f *);
 #endif

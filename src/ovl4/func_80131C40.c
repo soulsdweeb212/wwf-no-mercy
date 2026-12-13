@@ -1,6 +1,6 @@
 #include "common.h"
 
-typedef struct 
+typedef struct Obj_80131C40 
 {
   u8 p0[0x82];
   u16 unk82;

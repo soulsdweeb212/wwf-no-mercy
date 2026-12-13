@@ -25,8 +25,19 @@ typedef struct Mtx {
     s32 unk38;
 } Mtx;
 
+#ifdef TARGET_PC
+/* PC: the parameters are the floats whose bits the N64 version's s32 parameters receive. */
+void func_80010FC4(void *obj, f32 arg1, f32 arg2, f32 arg3) {
+    f32 (*mf)[4] = obj;
+
+    mf[3][0] = arg1;
+    mf[3][1] = arg2;
+    mf[3][2] = arg3;
+}
+#else
 void func_80010FC4(Mtx *obj, s32 arg1, s32 arg2, s32 arg3) {
     obj->unk30 = arg1;
     obj->unk34 = arg2;
     obj->unk38 = arg3;
 }
+#endif

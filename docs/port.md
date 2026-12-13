@@ -93,9 +93,9 @@ variable, with the types of its definition, and the game files keep their own de
 `common.h` declares static for the N64, and declares the ROM loader's functions and variables, and those of the
 model, sprite and picture builders that have PC code.
 
-The header now declares 213 functions and 26 variables, in these groups:
+The header now declares 254 functions and 25 variables, in these groups:
 
-- `sqrtf`, the ROM loader, the model parts and their pools, the effect sprites and the pictures: 25 functions and 10
+- `sqrtf`, the ROM loader, the model parts and their pools, the effect sprites and the pictures: 25 functions and 9
   variables, the code that has PC code of its own, and the functions that code calls (the sections below).
 - The callees of the calls that `tools/port_calls.py` rates crash or wrong value: 178 functions, each with the types
   of its definition as the PC compiles it. 81 are game functions of the main program, 90 of overlay 4, and 7 are SDK
@@ -106,6 +106,14 @@ The header now declares 213 functions and 26 variables, in these groups:
   to a struct which the definition's file defines under that tag. A tag names one type in each file. A caller whose
   file defines its own struct under the same tag, with another layout, passes it without a message; short tags such
   as `C`, `E` and `W` are defined in 10, 39 and 21 of the developer program's files.
+- 41 more such callees, in a block of their own. 35 of them take or return a record whose type only the definition's
+  file has. That type has a tag with the function's address in it (`struct E34_800105B4`), so a caller's own record
+  type never passes for it without a message. The other six, `func_800015B4`, `func_8000C548`, `func_8000E4BC`,
+  `func_8000E6C0`, `func_80010FC4` and `func_800DB420`, take `s32` on the N64 where their callers declare and pass a
+  float. There a float that follows an integer or pointer argument travels as an integer would, in an integer
+  register or, from the fifth argument on, in a stack slot, so the function receives the float's bits. Their PC
+  definitions take the floats. (An `s32` declaration would make the PC convert each float's value; no compiler says
+  so, but `tools/port_calls.py` does, as class C1.)
 - 15 variables that game files declare both as a pointer and as an integer. Each is declared once, with a pointer
   type that keeps every file's arithmetic on it as it was (for example a byte pointer where a file adds byte
   offsets), except `D_8014D1D8`, which every file passes to an `s32` parameter: it is `s32[]`.
@@ -116,8 +124,8 @@ The header now declares 213 functions and 26 variables, in these groups:
   take fewer parameters than they pass on: their caller's `a0` (and `a1`) reach the next call unchanged. Their PC
   definitions take those parameters, and those of `func_8000B530` and `func_8000B5E8` return that address.
 
-Game files that declare one of these names with other types keep their own declaration for the N64 only. 666 files
-of the developer program's set (`tools/port_filelist.py --set match`) do so through 1,103 such guards; the 10 files
+Game files that declare one of these names with other types keep their own declaration for the N64 only. 717 files
+of the developer program's set (`tools/port_filelist.py --set match`) hold 1,340 such guards; the 10 files
 with hand-written PC code use `#ifdef TARGET_PC` blocks and guards of the same kind. Each guard holds only
 declarations, starts with a comment that names what the PC declares instead, and ends with `#endif`. From
 `src/main/func_8000B4B8.c`:
@@ -134,22 +142,12 @@ Where one line declares several names and only some of them have a declaration i
 `#else` branch that declares the others again, with their N64 types. A local `typedef ... Gfx` stands behind the same
 kind of guard, because `port.h` defines `Gfx` on the PC.
 
-Ten files keep a declaration that conflicts with the header, because hiding it would break the code that uses it.
-Nine files of overlay 4 read `D_800A945C` as a record or as bytes, and `src/main/func_8000D688.c` uses members of its
-own `Gfx` that `port.h`'s lacks. They do not compile for the PC yet.
+`src/main/func_8000D688.c` keeps its own `Gfx`, which conflicts with `port.h`'s, because it uses members that
+`port.h`'s lacks. It does not compile for the PC yet.
 
-Two kinds of callee have no declaration in the header yet:
-
-- Functions whose definitions take an integer where their callers declare and pass a float: `func_800015B4`,
-  `func_8000C548`, `func_8000E4BC`, `func_8000E6C0`, `func_80010FC4` and `func_800DB420`. On the N64 a float that
-  follows an integer or pointer argument travels as an integer would, in an integer register or, from the fifth
-  argument on, in a stack slot, so the definition receives the float's bits and stores them or passes them on. With an integer prototype the PC would convert each float's value instead, and
-  no compiler or `tools/port_calls.py` message would show it. So the callers keep their own declarations on the PC,
-  and `tools/port_calls.py` keeps rating those calls; each function needs a PC definition that takes the float.
-- 35 functions with a parameter or result whose type is a `typedef` of a struct without a tag, defined only in the
-  definition's file (for example `func_80010314` and `func_800105B4`). The header cannot name that type. Each needs a
-  tag in its file, a decompilation edit that goes to wwf-no-mercy `main` first, or a PC definition that takes
-  `void *`.
+`D_800A945C` is deliberately not in the header. The heap counts its blocks in the `s32` there, and other files read and
+write single bytes behind it (+0x6 to +0x14) under the same name, as a record or as bytes. Each of those views is right
+for its file, and none holds a pointer. The port's definition must cover all the bytes.
 
 The other game files, which the developer program does not compile, keep their declarations as they are. A file that
 declares one of these names with other types fails to compile for the PC, and gets the same treatment when the port
@@ -637,7 +635,7 @@ Crash and wrong value block: they give exit status 1. The classes:
   (`(s32)f()`): only the bits the function set are left.
 - **C1**: a float and an integer in each other's place: the N64 passes both in the same register, the PC in different
   ones. Also an integer that the caller's PC declaration converts to a float by value where the N64 passed the integer
-  itself (step 6).
+  itself (step 6), and the reverse: a float converted to an integer by value where the N64 passed the float's bits.
 - **C2**: a 64-bit argument after the N64's alignment pad: on the N64 a 64-bit argument starts on an even register, so
   a definition can have an unused parameter that only fills the gap; on the PC the arguments after that parameter move.
 - **D**: the function reads a parameter that the caller does not pass. Often the N64 code leaves the value in the
@@ -708,6 +706,13 @@ build in November 2026: a slot number of -1 passed as an `s8` where the function
 literal 0 passed as an `s32` fifth argument where the function read a pointer left the pointer's upper half from
 earlier calls. No Mercy's `func_80012130`, the twin of the function in the second crash, gets the same literal 0 from
 `func_8013140C` today.
+
+### Calls in files that do not compile
+
+A call that stops compiling is no longer rated crash or wrong value, so the blocking total falls without anything being
+fixed. The summary's last line therefore says how many files clang cannot compile for the PC, how many calls in them
+are not rated (class X), and how many have no row but stand on a line with a compile error. The work is done only when
+both lines say 0.
 
 ### The allow file
 

@@ -49,7 +49,9 @@ s32 func_8001195C(s16);
 s16 func_800147DC(f32, f32);
 s16 func_8001EB04(void);
 s32 func_80023234(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80023598 */
 void func_80023598(void *, void *, void *, s32);
+#endif
 void func_8002365C(s16);
 void func_800256D8(void);
 void func_80025EA4(s16, s16);

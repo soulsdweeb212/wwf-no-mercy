@@ -24,7 +24,9 @@ void bcopy(void *, void *, s32);
 void func_8001858C(void *, void *, s32, s32);
 void func_800186D4(void *, void *, void *, void *);
 void func_800187B0(void *, void *, void *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80018808 */
 void func_80018808(void *, void *, void *, void *);
+#endif
 void func_80018888(void *, void *);
 void func_800188FC(void *, void *, s16, s16);
 s32 func_8001A97C(s8);

@@ -20,7 +20,9 @@ void func_800EC698(O *, s16, s32);
 #endif
 void func_800EC8EC(O *, O *);
 void func_800EDA98(O *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8011CF9C */
 void func_8011CF9C(O *, O *, O *);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8011D100 */
 void func_8011D100(O *, s32);
 #endif

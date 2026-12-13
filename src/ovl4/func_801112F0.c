@@ -36,7 +36,9 @@ typedef struct B4 { s32 unk0; char pad4[0x3C]; u8 unk40[0x74]; } B4;
 extern W D_80159990[];
 extern B4 D_8016AE14[];
 void func_80141880(W *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB5E0 */
 void func_800EB5E0(W *, s32);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 and func_800EB704 */
 void func_800EB6D4(W *, s32);
 void func_800EB704(W *, s32);

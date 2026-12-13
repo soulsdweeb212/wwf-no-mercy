@@ -22,7 +22,9 @@ extern s32 D_80162A7C;
 void func_800EB6D4(Man *, s32);
 void func_800EC698(Man *, s32, s32);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EC990 */
 void func_800EC990(Man *, Man *, s32);
+#endif
 s32 func_801118D8(Task *);
 void func_8012F848(Man *, s32, s32);
 void func_8012FFF0(Man *);

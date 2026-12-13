@@ -18,8 +18,10 @@ s32 func_8012EA9C(V *, V *);
 void func_8012EAC4(s32, f32, V *);
 #endif
 s32 func_8012EC28(V *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EF14 and func_80131C40 */
 f32 func_8012EF14(V *, V *);
 f32 func_80131C40(E *, s32);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80131DC8, func_80132700, func_80132EEC and func_80132F90 */
 s32 func_80131DC8(E *, u16);
 void func_80132700(V *, s32, V *);

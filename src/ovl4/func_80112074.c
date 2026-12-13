@@ -43,7 +43,9 @@ f32 func_8011CC80(SE *, s32);
 void func_8011CD60(SE *, s32, s32);
 void func_80111F90(SE *, s32, s32);
 void func_8011CCAC(SE *, s32, f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8011CF9C */
 void func_8011CF9C(SE *, SE *, SE *);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8011D100 */
 void func_8011D100(SE *, s32);
 #endif

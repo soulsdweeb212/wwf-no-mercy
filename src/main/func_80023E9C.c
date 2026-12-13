@@ -30,20 +30,28 @@ extern Ob D_80084630[], D_80088278[], D_80088748[];
 extern u8 D_80097FD8;
 extern u16 D_8009EDB0;
 extern Q8C D_800A9C6C[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800015B4 */
 void func_800015B4(void *, s32, f32, f32, f32);
+#endif
 void func_8000161C(void *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000D514 */
 void func_8000D514(void *, void *, s32);
+#endif
 void func_8000D688(void *, s32, s32);
 void func_8000DDA4(void *);
 void func_8000F944(void *, s16, s16);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80010314 and func_80010688 */
 s32 func_80010314(void *, void *, void *, s32);
 void func_80010688(void *, void *, s32, s32);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8001072C and func_80010800 */
 void func_8001072C(void *, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_80010800(s32, s32);
 #endif
 void func_8001089C(void *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80023598 */
 void func_80023598(void *, void *, void *, s32);
+#endif
 void func_80023AC4(void *, void *, void *);
 
 /* Among what it sets up: it loads the 26 effect sprite slots D_80088198 (func_8000F944): slot i gets

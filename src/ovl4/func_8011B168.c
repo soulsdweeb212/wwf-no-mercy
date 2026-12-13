@@ -2,7 +2,7 @@
 
 typedef struct { char p0[0x78]; int f78; char p7c[0x90]; int f10C; char p110[0x10]; char f120[1]; } B;
 typedef struct { char p0[0xCC]; short hCC; } O;
-typedef struct { char p0[0x24]; u16 h24; char p26[6]; B *b; O *o; } T;
+typedef struct T_8011B168 { char p0[0x24]; u16 h24; char p26[6]; B *b; O *o; } T;
 extern int D_8014D238[];
 extern char D_8014D1A8[];
 extern int func_8012E0DC();

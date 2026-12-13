@@ -35,8 +35,10 @@ extern V16 D_80070D20[];
 extern s8 D_800484E0[];
 extern B16 D_80076BC2[][4], D_80076BC3[][4];
 extern W16 D_80076BC4[][4];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000C58C and func_8000D284 */
 void func_8000C58C(Node *, Rec *, V16 *, s16, Node *, s32, Node *);
 void func_8000D284(Node *, Rec *, Node *, Node *);
+#endif
 void func_80015D54(Node *);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80018510 */
 s32 func_80018510(s16, s32);

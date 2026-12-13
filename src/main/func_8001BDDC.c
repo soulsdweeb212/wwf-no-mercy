@@ -28,19 +28,7 @@ extern Q D_800A1204[];
 extern s16 D_800A9352;
 extern u8 D_8007A290[];
 f32 func_8000567C(f32);
-#ifdef TARGET_PC
-/* PC: func_80010FC4 (src/main/func_80010FC4.c) takes three s32 and stores them unchanged. The N64 declaration below
- * gives it f32 parameters; because the first parameter is a pointer, the N64 passes the floats in a1 to a3, where the
- * function reads them as integers, so it stores each float's bits. On the PC the floats would travel in xmm
- * registers, which the function does not read, so the PC calls it with the definition's types and passes each float's
- * bits (f32_bits). */
-void func_80010FC4(void *, s32, s32, s32);
-static inline s32 f32_bits(f32 f) {
-    s32 bits;
-    __builtin_memcpy(&bits, &f, sizeof(bits));
-    return bits;
-}
-#else
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80010FC4 */
 void func_80010FC4(void *, f32, f32, f32);
 #endif
 void func_80002268(void *);
@@ -123,12 +111,7 @@ void func_8001BDDC(void) {
         }
     }
     z = 0.0f;
-#ifdef TARGET_PC
-    /* PC: the N64 passes 0.0f's bits in a1 and a3 and the word of D_8007D784 in a2 (asm: mfc1 from fs0, lw). */
-    func_80010FC4(D_800785CC, f32_bits(z), f32_bits(D_8007D784), f32_bits(z));
-#else
     func_80010FC4(D_800785CC, z, D_8007D784, z);
-#endif
     func_80002268(D_800785CC - 0x1C);
     if (D_8007AC04 != 0) {
         func_8000E670(&sp10, &sp14, &sp18);
@@ -171,13 +154,7 @@ void func_8001BDDC(void) {
             k = s3;
             p0 = p1 + 0x1C;
             for (; i < 7; ) {
-#ifdef TARGET_PC
-                /* PC: the N64 passes 0.0f's bits in a1 and a3 and the bits of k converted to a float in a2 (asm:
-                 * cvt.s.w, then mfc1). */
-                func_80010FC4(p0, f32_bits(z), f32_bits((f32)k), f32_bits(z));
-#else
                 func_80010FC4(p0, z, (f32)k, z);
-#endif
                 i++;
                 p1 += 0xDC;
                 p0 = p1 + 0x1C;

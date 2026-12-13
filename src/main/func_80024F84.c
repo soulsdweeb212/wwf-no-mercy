@@ -20,7 +20,9 @@ extern s8 D_800A98C0, D_80088268[];
 extern u8 D_80092B5C[];
 extern Q D_800A11A8[], D_800A196C[], D_800A1970[], D_800A1974[];
 extern f64 D_80055E50;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80010688 */
 void func_80010688(void *, s32, s32, s32);
+#endif
 void func_8002360C(s32, s32);
 s32 func_80036110(void);
 

@@ -15,7 +15,11 @@ extern u32 D_80097EC0;
 extern s32 func_8012E040(s32);
 extern s32 func_8012DFF4(void);
 extern void func_800FCEB4(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80102120 */
 extern s32 func_801011E4(void), func_8010183C(void), func_80101A94(void), func_80101BDC(void), func_80101D4C(void), func_80101E44(void), func_80101FE8(void), func_80102120(void);
+#else
+extern s32 func_801011E4(void), func_8010183C(void), func_80101A94(void), func_80101BDC(void), func_80101D4C(void), func_80101E44(void), func_80101FE8(void);
+#endif
 
 void func_801009B0(void) {
     s32 s0, s1, idx, n, m, k;

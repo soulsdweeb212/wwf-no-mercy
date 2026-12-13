@@ -3,7 +3,7 @@
 #ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct { u32 w0; u32 w1; } Gfx;
 #endif
-typedef struct { s32 f0; u16 f4; } In;
+typedef struct In_80002BB4 { s32 f0; u16 f4; } In;
 extern s16 D_80043610;
 extern Gfx *D_8005D8E0[];
 #ifndef TARGET_PC /* on PC, port_decls.h declares D_800BD94C */

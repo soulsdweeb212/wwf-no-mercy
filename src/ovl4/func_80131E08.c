@@ -49,7 +49,9 @@ s32 func_80130364(Task *, s32, s32);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80131BD0 */
 void func_80131BD0(Man *, Vec3 *);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80131C40 */
 f32 func_80131C40(Man *, s32);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80131DC8 and func_80132F28 */
 s32 func_80131DC8(Man *, u16);
 s32 func_80132F28(u16);

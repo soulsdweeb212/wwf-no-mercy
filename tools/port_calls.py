@@ -85,6 +85,10 @@ How it works
    of 2^24 or more (a float's bits, like 0x3F800000 for 1.0f). Other forms in such a call, such as an s32 local or an
    integer-typed table that holds a float's bits, are not seen; a call written only for the PC should pass the f32
    itself.
+   The reverse is flagged too: a float that the caller's PC declaration turns into an integer by value where the N64
+   passed the float itself. The N64 code declares such a parameter f32 and the function takes an s32, so it receives
+   the float's bits; with an s32 declaration the PC would pass 1 for 1.5f, and no compiler says so. A literal 0.0f is
+   not flagged (its bits are 0), nor is a call written only for the PC, which has no N64 call to compare with.
 6. A call to a function outside the set must reach code that the port replaces (the choices at the top of
    tools/port_filelist.py, read from its text): Nintendo SDK code listed in docs/sdk_functions.md, which the port
    replaces with a stand-in, or one of the game files it replaces with its own version. Any other function outside the
@@ -1182,13 +1186,13 @@ def _syntax_tree(clang: str, root: str, rel: str, flags: list) -> tuple:
 
 def pair_with_n64(calls: list, n64_calls: list, renames: dict | None = None) -> list:
     """Gives each call of the PC view the N64 view's facts of its arguments: for each argument, whether the N64 view
-    converts it from an integer to a float, and its kind there (KIND_WORDS). A call is paired with the N64 call to the
-    same function from the same function on the same line (in the order they come on that line); a call with no such
-    partner, as in an #ifdef TARGET_PC block, is paired by its place among the calls to that function from that
-    function, when both views make the same number of them. Otherwise, and for an argument the N64 call does not
-    have, the facts are None. A function that include/port.h renames for the PC (renames: {N64 name: PC name}, bzero
-    to port_bzero) has its N64 name in the N64 view, and is paired under its PC name. Returns the PC calls left without
-    a partner, as (line, callee)."""
+    converts it from an integer to a float or from a float to an integer, and its kind there (KIND_WORDS). A call is
+    paired with the N64 call to the same function from the same function on the same line (in the order they come on
+    that line); a call with no such partner, as in an #ifdef TARGET_PC block, is paired by its place among the calls
+    to that function from that function, when both views make the same number of them. Otherwise, and for an argument
+    the N64 call does not have, the facts are None. A function that include/port.h renames for the PC (renames: {N64
+    name: PC name}, bzero to port_bzero) has its N64 name in the N64 view, and is paired under its PC name. Returns
+    the PC calls left without a partner, as (line, callee)."""
     renames = renames or {}
     on_line, in_function = defaultdict(list), defaultdict(list)
     for c in n64_calls:
@@ -1213,7 +1217,8 @@ def pair_with_n64(calls: list, n64_calls: list, renames: dict | None = None) -> 
         for i, a in enumerate(c["args"]):
             b = partner["args"][i] if partner is not None and i < len(partner["args"]) else None
             a["n64"] = None if b is None or b["error"] else \
-                {"to_float": "IntegralToFloating" in b["conversions"], "kind": b["class"][0], "passed": b["passed"]}
+                {"to_float": "IntegralToFloating" in b["conversions"], "kind": b["class"][0], "passed": b["passed"],
+                 "to_integer": "FloatingToIntegral" in b["conversions"]}
     return unpaired
 
 
@@ -1360,6 +1365,20 @@ def float_conversion(i: int, a: dict, callee: str, float_externs: dict) -> str |
     return None
 
 
+def integer_conversion(i: int, a: dict, callee: str) -> str | None:
+    """The reverse of float_conversion: why argument i reaches the function as another number on the PC than on the
+    N64, when the PC declaration converts it from a float to an integer and the N64's does not; else None. The N64
+    code declares the parameter f32 and the function takes an s32: it receives the float's bits (1.0f as 0x3F800000),
+    where the PC would pass 1."""
+    n64 = a.get("n64")
+    if "FloatingToIntegral" not in a["conversions"] or n64 is None or n64["to_integer"] or n64["kind"] not in "fd":
+        return None
+    if a["constant"] and repr(a["constant"][1]) in ("0", "0.0"):
+        return None                                       # 0.0f and 0 have the same bits (-0.0f has not)
+    return (f"argument {i + 1} ({a['text'][:40]}) is a float ({a['written']}), which the caller's PC declaration of "
+            f"{callee} converts to an integer by value; the declaration the N64 compiler reads passes the float itself")
+
+
 def call_findings(call: dict, d: dict, float_externs: dict | None = None) -> list:
     """The differences between a call and the definition it reaches, as (class, effect, words): the parameters in
     order, then the result. float_externs: see float_conversion."""
@@ -1451,7 +1470,7 @@ def call_findings(call: dict, d: dict, float_externs: dict | None = None) -> lis
         else:
             out.append(("O", WRONG, f"{what}: {words}"))
     for i, a in enumerate(call["args"]):
-        words = float_conversion(i, a, d["name"], float_externs)
+        words = float_conversion(i, a, d["name"], float_externs) or integer_conversion(i, a, d["name"])
         if words:
             out.append(("C1", WRONG, words))
     out += result_findings(call, d)
@@ -2664,6 +2683,14 @@ def run(a) -> int:
             print(f"{a.allow}:{n}: no row of class {cls} rated crash or wrong value at {loc} for {callee}",
                   file=sys.stderr)
     print(f"  blocking (crash or wrong value, not allowed): {len(blocking)}")
+    # The total above falls when a call stops compiling, so the summary says beside it how much does not.
+    broken = [f for f in facts if f["file"] in report and f["errors"]]
+    flagged = {r["location"] for r in rows}
+    wrong = {f"{f['file']}:{line}" for f in broken for line, _ in f["errors"]}
+    bare = sum(1 for f in broken for c in f["calls"]
+               if (at := f"{f['file']}:{c['line']}") in wrong and at not in flagged)
+    print(f"  not counted above: {plural(len(broken), 'file')} that clang cannot compile for the PC; calls in them: "
+          f"{by_effect[NOT_RATED]} not rated (class X), and {bare} without a row on a line with a compile error")
     return 1 if blocking else 0
 
 

@@ -65,7 +65,9 @@ s32 func_801112F0(void *, s32, u16);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C928 */
 s32 func_8012C928(void *, f32, s32, s32);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EF14 */
 f32 func_8012EF14(void *, void *);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA74 */
 f32 func_8012EA74(void *, void *);
 #endif
@@ -77,7 +79,9 @@ void func_800EC880(void *, s32);
 void func_800EC8EC(void *, void *);
 s32 func_8012E040(s32);
 s32 func_801202F4(void *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8013A738 */
 s32 func_8013A738(void *, s32);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80131DC8 */
 s32 func_80131DC8(void *, s32);
 #endif

@@ -4,7 +4,9 @@ s32 func_800F9C9C();
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800FCEB4 */
 s32 func_800FCEB4(s32);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80142CB4 */
 s32 func_80142CB4(void *, void *);
+#endif
 
 s32 func_800F9C6C(void) {
     if (func_800F9C9C() == 0) {

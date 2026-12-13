@@ -9,7 +9,9 @@ int func_8012F660(); int func_8012F848(); int func_80132C30(); int func_80132E24
 #else
 int func_800EFFB8();
 s16 func_8011241C();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8011D05C */
 int func_8011D05C();
+#endif
 int func_8012F660();
 int func_80132C30();
 int func_80132E24();

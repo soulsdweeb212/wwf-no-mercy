@@ -19,7 +19,9 @@ void func_80140694(void *, s32);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80142E24 */
 s32 func_80142E24(void *);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80144098 */
 s32 func_80144098(void *, f32);
+#endif
 
 void func_80143A34(Outer *arg0) {
     Inner *a = arg0->p;

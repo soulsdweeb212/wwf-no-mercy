@@ -9,7 +9,9 @@ void func_80017780(s16, u8);
 u8 func_801445F8(u32 a, s32 b, s32 c);
 
 extern s8 D_8014E0AC[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80144098 */
 s32 func_80144098(void *, s32);
+#endif
 void func_80144260(u8 *a);
 
 typedef struct { s32 a, b, c; u8 pad[0x4A]; s16 h56; u8 pad2[0x28]; u8 f80; u8 p81[5]; s16 h86; } S;

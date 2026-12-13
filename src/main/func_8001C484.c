@@ -5,7 +5,9 @@ typedef struct { u8 x[0x34]; } B_t;
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8000D3F8 */
 extern int func_8000D3F8(A_t *, B_t *);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800105B4 */
 extern int func_800105B4(u8 *, s32, s32);
+#endif
 extern int func_8001D354();
 extern int func_8001DA24();
 extern int func_8001E3A8();

@@ -67,7 +67,9 @@ extern Seg *D_8014CFE4[];
 extern Seg *D_8014D064[];
 
 s32 func_8011CD3C(Man *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8011D05C */
 void func_8011D05C(Man *, s32);
+#endif
 s32 func_80120398(Man *);
 s32 func_801203D0(Man *);
 void func_8012C070(Man *, s32, f32);

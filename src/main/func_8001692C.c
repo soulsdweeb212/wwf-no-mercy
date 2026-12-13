@@ -3,7 +3,9 @@
 typedef struct { u8 pad[0x10]; } S10;
 typedef struct { u8 pad[0x14]; } S14;
 typedef struct { u8 pad[0x24]; } S24;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000D514 */
 void func_8000D514(void *, void *, s16);
+#endif
 void func_8000D688(void *, s16, s16);
 void func_8000DDA4(void *);
 void func_8000E6D0(s32, s32, s32, s32);

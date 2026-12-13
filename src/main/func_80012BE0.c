@@ -32,7 +32,9 @@ extern Bone D_800A1130[][23];
 void func_80001E08(Mtx40 *, Mtx40 *, Mtx40 *);
 #endif
 void func_80010E50(Mtx40 *, f32, f32, f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80010FC4 */
 void func_80010FC4(Mtx40 *, f32, f32, f32);
+#endif
 void func_80038A00(Mtx40 *, f32, f32, f32);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80038AC0 and func_80038B20 */
 void func_80038AC0(Mtx40 *, f32, f32, f32);

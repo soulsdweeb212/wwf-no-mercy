@@ -1,6 +1,6 @@
 #include "common.h"
 
-typedef struct { s16 a; u8 b[2]; } E4;
+typedef struct E4_80018808 { s16 a; u8 b[2]; } E4;
 void func_80018808(u8 *arg0, E4 *arg1, s16 *arg2, s8 *arg3) {
     s32 i;
     u8 *p;

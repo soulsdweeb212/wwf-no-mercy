@@ -66,7 +66,9 @@ extern Vec3 D_8014D1A8[4];
 extern u16 D_8014D218[4];
 extern Place D_801592F0[4];
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB5E0 */
 void func_800EB5E0(Man *, s32);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800EBA84 and func_800EC698 */
 s32 func_800EBA84(Man *, s32, s32, s32);
 void func_800EC698(Man *, s32, s32);

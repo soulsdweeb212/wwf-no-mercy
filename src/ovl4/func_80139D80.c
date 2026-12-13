@@ -16,7 +16,9 @@ typedef struct Man {
 typedef struct Tri Tri;
 extern Tri D_80147E38;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F050 */
 s32 func_8012F050(Vec3 *, Vec3 *, Tri *, Vec3 *, f32 *, s32);
+#endif
 
 s32 func_80139D80(Man *arg0, Man *arg1) {
     if (arg1->unk82 & 0x40) {

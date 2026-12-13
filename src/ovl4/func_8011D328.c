@@ -20,10 +20,14 @@ typedef struct {
     s8 f328;
 } Ent2;
 extern s8 D_801465B4[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8011D05C */
 void func_8011D05C(Ent2 *, int);
+#endif
 void func_8011CD60(Ent2 *, int, int);
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8011CF9C */
 void func_8011CF9C(Ent2 *a, Ent2 *b, Ent2 *c);
+#endif
 
 void func_8011CF14(Ent2 *e, int m);
 
