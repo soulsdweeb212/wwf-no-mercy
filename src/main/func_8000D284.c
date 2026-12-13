@@ -1,8 +1,8 @@
 #include "common.h"
 
 typedef struct Nd { int f0; int f4; struct Nd *f8; } Nd;
-typedef struct { int p[5]; Nd *f14; } A0;
-typedef struct {
+typedef struct A0_8000D284 { int p[5]; Nd *f14; } A0;
+typedef struct A1_8000D284 {
     u8 p0[2]; u8 b2; u8 p3; u8 b4; u8 b5; u8 p6[0xe]; void *f14; u8 p18[0x10];
     Nd *f28; Nd *f2c;
 } A1;

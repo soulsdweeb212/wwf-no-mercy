@@ -1,6 +1,6 @@
 #include "common.h"
 
-typedef struct { void *p0; u8 *data; s32 f8; s16 w; s16 h; } Img;
+typedef struct Img_80009C94 { void *p0; u8 *data; s32 f8; s16 w; s16 h; } Img;
 s32 func_80009444(Img *, s32, s32, s32, s32);
 void bcopy(u8 *, u8 *, s32);
 

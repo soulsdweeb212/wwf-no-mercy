@@ -6,7 +6,7 @@ typedef struct {
     f32 dist;
 } Cand;
 
-typedef struct {
+typedef struct Wrestler_800EC484 {
     u8 pad0[8];
     s32 unk8;
     s32 unkC;

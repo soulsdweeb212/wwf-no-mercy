@@ -1,3 +1,8 @@
+/* func_8000B4B8: returns the address of the 78-byte record of row a (func_8000AE78) and costume b (0 to 3).
+ * Suggested name: costumeRecord(row, costume).
+ * - Rows 0x54 to 0x65 lie in the table D_80047E98, when it is there (not 0).
+ * - Rows 1 to 0x54 lie in the table D_80047E90, four records to a row.
+ * - For any other row, or while D_80047E90 is 0, it returns the spare record D_80069670. */
 #include "common.h"
 
 extern s32 D_80047EA0;

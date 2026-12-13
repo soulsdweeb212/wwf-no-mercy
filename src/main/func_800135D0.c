@@ -1,7 +1,7 @@
 #include "common.h"
 
 /* identical to func_8000AA70 in WCW / nWo  REVENGE (matched), with its names changed by decompdecomp */
-typedef struct { f32 x, y, z; } VecAA70;
+typedef struct VecAA70_800135D0 { f32 x, y, z; } VecAA70;
 extern VecAA70 D_80069F10;
 
 u8 *func_800135D0(u8 *p, f32 *out, VecAA70 *vec)

@@ -8,7 +8,7 @@ s16 func_8000214C(void *, void *);
 void func_80022098(void *);
 void func_80001684(void *, s16);
 
-typedef struct { u8 p0[0xC]; s32 f0c; void *f10; s32 *f14; } T;
+typedef struct T_80023598 { u8 p0[0xC]; s32 f0c; void *f10; s32 *f14; } T;
 
 s32 func_80023234(s32 i);
 

@@ -1,6 +1,6 @@
 #include "common.h"
 
-typedef struct { u32 w0, w1; } G;
+typedef struct G_8001AEE0 { u32 w0, w1; } G;
 extern u16 D_80047EB2;
 
 void func_8001AEE0(G *g) {

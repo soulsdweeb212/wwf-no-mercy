@@ -6,7 +6,7 @@ typedef struct {
     f32 x, y, z;
 } Vec3;
 
-typedef struct {
+typedef struct Place_80012130 {
     f32 x, y, z;
     s32 angle;
 } Place;

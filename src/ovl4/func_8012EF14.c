@@ -1,6 +1,6 @@
 #include "common.h"
 
-typedef struct { f32 x, y, z; } Vec3;
+typedef struct Vec3_8012EF14 { f32 x, y, z; } Vec3;
 
 void func_8012EDCC(Vec3 *);
 

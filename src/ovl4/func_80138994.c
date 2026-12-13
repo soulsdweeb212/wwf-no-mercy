@@ -1,6 +1,6 @@
 #include "common.h"
 
-typedef struct {
+typedef struct F_80138994 {
     char p0[8]; int f8; int fC; char p10[0x8E]; s16 h9E; s16 hA0; char pa2[8]; u16 hAA; char pac[0x30]; s16 hDC; u16 hDE; char pe0[9]; u8 fE9; char pea[8]; u8 fF2; char pf3[0x265];
 } F;
 extern F D_80159990[];

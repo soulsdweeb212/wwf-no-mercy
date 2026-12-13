@@ -1,6 +1,6 @@
 #include "common.h"
 
-typedef struct { f32 x, y, z; } Vec;
+typedef struct Vec_80144098 { f32 x, y, z; } Vec;
 typedef struct { s32 f0; u8 pad4[0x18]; u16 f1C; u8 pad1E[0x22]; f32 f3C; f32 f40; u8 pad44[0x6C]; } Ent;
 extern Ent D_8016AE18[];
 extern Ent D_8016AE30[];

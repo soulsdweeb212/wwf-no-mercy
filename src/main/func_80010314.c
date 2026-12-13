@@ -5,7 +5,7 @@ typedef struct {
     u32 w1;
 } Gfx;
 
-typedef struct {
+typedef struct Model_80010314 {
     s8 unk0;
     s8 unk1;
     s8 unk2;

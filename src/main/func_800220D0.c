@@ -10,7 +10,7 @@ extern u8 D_80052CC4[];
 extern u8 D_80052CCC[];
 extern u8 D_80052CD4[];
 
-typedef struct {
+typedef struct S220D0_800220D0 {
     s16 f0;
     s16 f2;
     s32 f4;

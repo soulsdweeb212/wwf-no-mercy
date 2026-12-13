@@ -1,7 +1,7 @@
 #include "common.h"
 
 typedef struct { u32 w0; u32 w1; } Gfx;
-typedef struct { s32 f0; u16 f4; } In;
+typedef struct In_80002BB4 { s32 f0; u16 f4; } In;
 extern s16 D_80043610;
 extern Gfx *D_8005D8E0[];
 extern s32 D_800BD94C;

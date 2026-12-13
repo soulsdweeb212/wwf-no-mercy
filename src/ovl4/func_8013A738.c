@@ -6,7 +6,7 @@ struct E {
     char p0[8]; s32 f8; char pC[8]; s32 f14; s32 f18; char p1C[0x64]; u16 h80; u16 h82; char p84[0x28C]; Sub310 *f310; char p314[0x44];
 };
 typedef struct { char p0[0x38]; s32 f38; } Sub2E4;
-typedef struct { char p0[0x2E4]; Sub2E4 *f2E4; } A;
+typedef struct A_8013A738 { char p0[0x2E4]; Sub2E4 *f2E4; } A;
 extern s32 func_800EDACC(A *, E *, s32);
 extern char D_80159CA0[];
 

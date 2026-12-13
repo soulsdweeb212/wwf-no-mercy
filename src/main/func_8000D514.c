@@ -1,6 +1,6 @@
 #include "common.h"
 
-typedef struct 
+typedef struct S_8000D514 
 {
   unsigned char f0;
   unsigned char f1;

@@ -1,6 +1,6 @@
 #include "common.h"
 
-typedef struct {
+typedef struct Ent2_8011CF9C {
     char pad0[0x14];
     s32 f14;
     char pad18[0xAA - 0x18];

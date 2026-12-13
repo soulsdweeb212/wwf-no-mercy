@@ -1,6 +1,6 @@
 #include "common.h"
 
-typedef struct { f32 x, y, z; } Vec3f;
+typedef struct Vec3f_8012F050 { f32 x, y, z; } Vec3f;
 typedef struct { s16 x, y, z; } Vec3s;
 typedef struct Tri {
     Vec3s v[4];

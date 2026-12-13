@@ -1,6 +1,6 @@
 #include "common.h"
 
-typedef struct { u32 w0; u32 w1; } G;
+typedef struct G_800DB560 { u32 w0; u32 w1; } G;
 
 void func_800DB560(G **p, s32 a1, s32 a2, s32 a3, s32 a4) {
     G *g = *p;
