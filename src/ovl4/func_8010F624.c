@@ -62,7 +62,9 @@ extern u16 D_8014D218[];
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80142E24 */
 s32 func_80142E24(Man *);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 void func_8012F848(Man *, s32, s32);
+#endif
 void func_801211F8(Man *, s32);
 void func_800EC2B0(Man *);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_801128C8 */

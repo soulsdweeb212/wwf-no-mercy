@@ -22,8 +22,13 @@ typedef struct SprPair {
 
 extern s32 D_80097EC0;
 extern s32 D_800A9950;
+#ifdef TARGET_PC /* on PC, pointers: each entry is the address of a command list for func_800DCC74 */
+extern void *D_80144B14[];
+extern void *D_80144B34[];
+#else
 extern s32 D_80144B14[];
 extern s32 D_80144B34[];
+#endif
 extern u16 D_80144B60[];
 extern Model D_80153788;
 extern Model D_80153868;
@@ -42,7 +47,9 @@ extern s16 D_80154628[];
 extern s16 D_8015462C;
 extern s16 D_8015462E;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800DCC74 */
 void func_800DCC74(s32);
+#endif
 s32 func_800DD340(SprPair *, f32, s16);
 s32 func_800DD5F4(SprPair *, f32, s16, s16);
 void func_800E0A0C(s16 *);

@@ -1,10 +1,14 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: port_decls.h declares D_800A4050; its records are port.h's ModelPart. */
+#else
 typedef struct 
 {
   u8 b[0x34];
 } Ent34;
 extern Ent34 D_800A4050[][28];
+#endif
 extern s8 D_8004FCFC[];
 void func_8000CAF8(void *, s16, s16, s32, s32, s32, s32);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80019550 */

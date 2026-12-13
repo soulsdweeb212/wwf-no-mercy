@@ -60,7 +60,9 @@ extern Reach D_8016B350[][17];
 void func_800EC698(Man *, s32, s32);
 f32 func_8012EA74(Vec3 *, Vec3 *);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 void func_8012F848(Man *, s32, s32);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F9CC */
 void func_8012F9CC(Man *, s32, s32);
 #endif

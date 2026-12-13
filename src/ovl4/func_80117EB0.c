@@ -22,7 +22,11 @@ void func_80117EB0(u8 *p, s32 i) {
         if (*(s16 *)(p + 0xAA) < 60) {
             *(s16 *)(p + 0xAA) = 60;
         }
+#ifdef TARGET_PC /* on PC, the address is not cut to 32 bits */
+        func_8011D100((struct E *)p, 7);
+#else
         func_8011D100((s32)p, 7);
+#endif
     }
 }
 

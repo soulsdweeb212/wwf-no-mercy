@@ -40,7 +40,12 @@ char *func_800096D0(char *p, s32 n, s16 flags) {
         }
     }
     if (flags & 0x8C0) {
+#ifdef TARGET_PC
+        /* PC: port_decls.h declares func_80007F94 with byte pointers. */
+        p = (char *)func_80007F94((u8 *)p, (u8 *)func_80009594(flags));
+#else
         p = func_80007F94(p, func_80009594(flags));
+#endif
     }
     *p = 0;
     return p;

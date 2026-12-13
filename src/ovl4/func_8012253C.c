@@ -19,7 +19,11 @@ s32 func_8012253C(u8 *arg0) {
         i = 0;
         do {
             if (p[0] >= a1) {
+#ifdef TARGET_PC /* on PC, only the argument that func_8012E040 reads: neither it nor func_8012DFF4 reads a1 or a2 */
+                return func_8012E040(*(s16 *)((u8 *)D_80146992 + i));
+#else
                 return func_8012E040(*(s16 *)((u8 *)D_80146992 + i), a1, m);
+#endif
             }
             p += 2;
             i += 4;

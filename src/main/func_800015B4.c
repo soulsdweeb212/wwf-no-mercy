@@ -10,7 +10,8 @@ void func_80038820(void *);
 void func_80038AC0(void *, s32, s32, s32);
 #endif
 #ifdef TARGET_PC /* on PC, the parameters are the floats: docs/port.md, "port_decls.h" */
-void func_800015B4(struct A *arg0, s8 arg1, f32 arg2, f32 arg3, f32 arg4) {
+void func_800015B4(void *node, s8 arg1, f32 arg2, f32 arg3, f32 arg4) {
+    struct A *arg0 = node; /* port_decls.h declares the record void *, because the callers have views of their own */
 #else
 void func_800015B4(struct A *arg0, s8 arg1, s32 arg2, s32 arg3, s32 arg4) {
 #endif

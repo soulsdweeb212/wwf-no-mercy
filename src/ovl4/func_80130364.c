@@ -42,7 +42,11 @@ s32 func_80142E24(Man *);
 s32 func_80130364(Task *task, s32 kind, s32 angle) {
     s32 n;
 
+#ifdef TARGET_PC /* on PC, 0 for the a1 that the N64 leaves unset: no result of func_8013061C depends on it */
+    n = func_8013061C((u8 *)task->unk2C, 0);
+#else
     n = func_8013061C(task->unk2C);
+#endif
     switch (kind) {
     case 0:
         return func_80130690(task->unk2C, task->unk30, angle);

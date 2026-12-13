@@ -23,7 +23,9 @@ typedef struct A {
     W *unk30;
 } A;
 void func_800EBBF4(W *, s32 *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EC698 */
 void func_800EC698(W *, s32, s32);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80130878 */
 s32 func_80130878(W *, s32);
 #endif

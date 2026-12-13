@@ -28,8 +28,12 @@ void func_800EB6D4(void *, s32);
 void func_800EB77C(void *, s32, void *, s32);
 s32 func_8011241C(void *, s32, s32);
 s32 func_8012F660(void *, u16);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 void func_8012F848(Man *, s32, s32);
+#endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012FFF0 */
 void func_8012FFF0(Man *);
+#endif
 
 void func_8010E7F4(Task *task) {
     Man *man;

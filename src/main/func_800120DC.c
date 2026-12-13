@@ -27,7 +27,13 @@ typedef struct {
 
 void func_800120DC(s16 a) {
     f32 f = func_80013F00(a);
+#ifdef TARGET_PC
+    /* PC: the record is port_decls.h's AnimChannel, whose addresses take 8 bytes each. D_80069F38 are names for
+     * fields of D_80069F20's records on the N64; the PC names the fields. */
+    func_80038A00(D_80069F20[a].mtx, f, f, f);
+#else
     func_80038A00(D_80069F38 + a * 192, f, f, f);
+#endif
 }
 
 extern char D_80069F00[];

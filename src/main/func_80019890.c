@@ -9,6 +9,35 @@ s32 func_800196F0(s32, s32, void *, void *);
 void func_8000093C(s32);
 #endif
 
+#ifdef TARGET_PC
+/* PC: the same steps with the descriptor as port.h's ResDesc and the block as an address. The N64 code keeps the
+ * descriptor, func_800196F0's two results and func_80003C94's result in one u16 array. */
+u8 func_80019890(s32 arg0, s16 *arg1, s8 *arg2, u16 *arg3, u32 arg4) {
+    ResDesc desc;
+    u16 a[4] = {0};
+    u16 b[4] = {0};
+    u32 i;
+    s32 ret = 0;
+    void *h;
+
+    (void)arg0;
+    while (*arg2 != 0) {
+        if (*arg1 != 0 && D_8004FCFC[*arg2] != 0) {
+            func_80003BD0(&desc, *arg1);
+            h = func_800007D4(desc.size);
+            func_80003C94(*arg1, h);
+            ret |= func_800196F0(h, 0, a, b);
+            func_8000093C(h);
+        }
+        arg2++;
+        arg1 += 2;
+    }
+    for (i = 0; i < arg4; i++) {
+        arg3[i] = a[i];
+    }
+    return ret;
+}
+#else
 u8 func_80019890(s32 arg0, s16 *arg1, s8 *arg2, u16 *arg3, u32 arg4) {
     u16 sp10[0x1C];
     u32 i;
@@ -44,3 +73,4 @@ u8 func_80019890(s32 arg0, s16 *arg1, s8 *arg2, u16 *arg3, u32 arg4) {
     }
     return ret;
 }
+#endif

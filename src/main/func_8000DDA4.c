@@ -35,8 +35,17 @@ void func_8000DDA4(SD *s) {
     for (i = 0; i < 3; i++) {
         s->d[i] = s->c + (i << 10);
     }
+#ifdef TARGET_PC
+    s->e = (u8 *)func_800109E8(0, 0xC);
+#else
     s->e = func_800109E8(0, 0xC);
+#endif
     for (i = 0; i < 3; i++) {
+#ifdef TARGET_PC
+        /* PC: a list is four commands, 16 bytes each here. */
+        s->f[i] = s->e + i * 4 * sizeof(Gfx);
+#else
         s->f[i] = s->e + (i << 5);
+#endif
     }
 }

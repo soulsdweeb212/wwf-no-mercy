@@ -47,7 +47,13 @@ void func_80014494(s16 arg0, f32 arg1, f32 arg2)
       i = arg0;
       t = D_80076CE0[i];
       D_80076CE8[i] = t;
+#ifdef TARGET_PC
+      /* PC: D_800A4460 is D_800A4050[0][20], whose records are larger than on the N64. func_80010C84 does not read
+       * the fourth argument (its first use of a3 writes it), so the PC does not pass it. */
+      func_80010C84(i, &D_800A4050[i][20], D_80076CC0[i]);
+#else
       func_80010C84(i, D_800A4460 + (i * 0x5B0), D_80076CC0[i], t);
+#endif
     }
     else
     {

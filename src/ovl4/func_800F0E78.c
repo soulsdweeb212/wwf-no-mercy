@@ -33,8 +33,12 @@ u32 func_800F0E78(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   {
     return n;
   }
+#ifdef TARGET_PC /* on PC, the number itself, which the N64 code keeps in a pointer */
+  if (arg3 == 1)
+#else
   p = (s16 *)1;
   if (arg3 == (s32)p)
+#endif
   {
     return n >> 31;
   }

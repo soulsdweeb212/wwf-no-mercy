@@ -12,7 +12,11 @@ f32 func_80131C40(s32, s32);
 extern f64 D_801504C0;
 extern f64 D_801504C8;
 extern f64 D_801504D0;
+#ifdef TARGET_PC
+extern struct Obj_80131C40 *D_80159618; /* PC: an address, 8 bytes wide */
+#else
 extern s32 D_80159618;
+#endif
 extern char D_80159674[];
 extern S *D_8015A6F0;
 extern char D_8016B9C0[];

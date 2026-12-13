@@ -99,8 +99,12 @@ void func_801227A4(Man *, Man *, Man *, s32);
 u16 func_8012CA7C(Man *, Man *, s32, s32);
 #endif
 f32 func_8012E0F0(f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 void func_8012F848(Man *, s32, s32);
+#endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012FFF0 */
 void func_8012FFF0(Man *);
+#endif
 s32 func_80130878(Man *, s32);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80130898 */
 s32 func_80130898(s16, s32);

@@ -4,7 +4,9 @@ extern s32 func_80003094();
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8000A900 */
 extern s32 func_8000A900(s16, s16);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000AA24 */
 extern s16 func_8000AA24(s16, s16);
+#endif
 extern s32 func_800148F0(s16, void *, s16);
 extern s32 func_80014D7C(s16, s32);
 extern s32 func_8001A4A4(s16, s16, void *, s32);

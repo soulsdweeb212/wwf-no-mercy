@@ -1,8 +1,15 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the records are port_decls.h's, which are larger than on the N64. */
+typedef MeshRing S24;
+typedef TexPart S14;
+typedef MeshPart S10;
+#else
 typedef struct { char pad[0x24]; } S24;
 typedef struct { char pad[0x14]; } S14;
 typedef struct { char pad[0x10]; } S10;
+#endif
 typedef struct { S10 a[5]; } S50;
 typedef struct { S50 a[2]; } SA0;
 typedef struct { S10 a[11]; } SB0;
@@ -18,13 +25,17 @@ extern s16 D_80070D0A[];
 extern s16 D_80076264[];
 extern s8 D_80076588[];
 extern s8 D_80076590[4][4];
+#ifndef TARGET_PC /* on PC, port_decls.h declares the arrays, whose records are larger than on the N64 */
 extern S24 D_800765A0[4][4];
 extern S14 D_800767E0[4][4];
 extern SA0 D_800768D0[];
 extern SB0 D_80076A50[];
 extern S10 D_80076BC0[4][4];
+#endif
 extern SDC D_80091CC0[4][28];
+#ifndef TARGET_PC /* on PC, port_decls.h declares the array, whose records are larger than on the N64 */
 extern S34 D_800A4050[4][28];
+#endif
 extern u8 D_800A8BD4[4][0x270];
 void func_8000DEC4(void *, void *, void *, void *);
 void func_8000E014(void *, void *, void *);
@@ -54,11 +65,23 @@ void func_80016D2C(void) {
                     D_80076590[i][j] = v;
                     if (v != 0) {
                         if (j & 1) {
+#ifdef TARGET_PC
+                            /* PC: D_80076A50 lies one record before D_80076A60, and D_800768D0 one row of five before
+                             * D_80076920: v counts from 1. */
+                            (void)b;
+                            p = &D_80076A60[D_800484DC[j]][v - 1];
+#else
                             b = &D_80076A50[D_800484DC[j]];
                             p = b->a + v;
+#endif
                         } else {
+#ifdef TARGET_PC
+                            (void)q;
+                            r = D_80076920[D_800484DC[j]][v - 1];
+#else
                             q = &D_800768D0[D_800484DC[j]];
                             r = q->a[v].a;
+#endif
                             p = r + D_80048470[D_80070D0A[i]];
                         }
                         d = &D_800767E0[i][j];

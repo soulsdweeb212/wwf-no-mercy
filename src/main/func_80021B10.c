@@ -9,8 +9,15 @@ extern u8 D_80052888[];
 extern S D_80084370[];
 extern T D_80084414[][3];
 
+#ifdef TARGET_PC
+/* PC: port_decls.h declares the vertices void *, because the callers have views of their own. */
+void func_80021B10(void *vertices, s32 a)
+{
+    V *arg0 = vertices;
+#else
 void func_80021B10(V *arg0, s32 a)
 {
+#endif
     s16 i;
     s32 j, k;
     f32 yf, d, r, x, y;

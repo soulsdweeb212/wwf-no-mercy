@@ -11,7 +11,13 @@ extern E D_800AA090[][548];
 extern u16 D_8008F99C[][0x224];
 extern u16 D_8009FF78[][0x224];
 
+#ifdef TARGET_PC
+void func_800EC698(void *arg0, s32 a, s32 b) {
+    /* PC: port_decls.h declares the record void *, because each caller has a type of its own for it. */
+    W *w = arg0;
+#else
 void func_800EC698(W *w, s32 a, s32 b) {
+#endif
     u16 *p2, *p3;
     w->f30e = w->f30c;
     if (w->f308 == b) w->f306 = w->f306 + 1;

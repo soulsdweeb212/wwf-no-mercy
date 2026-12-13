@@ -8,7 +8,13 @@ float sqrtf(float);
 void func_80001E08(void *, void *, void *);
 void func_80038B20(void *, int, int, int, void *, void *, void *);
 #endif
+#ifdef TARGET_PC
+/* PC: a, b and c hold floats. The N64 passes their bits in a1 to a3 to func_80038B20, which reads them as floats; a
+ * PC passes floats in registers of their own, so it needs their type. */
+typedef struct { int pad0; struct { char p[0x18]; int flags; } *obj; int pad8; float a, b, c, x, y, z, w, v; } T;
+#else
 typedef struct { int pad0; struct { char p[0x18]; int flags; } *obj; int pad8; int a; int b; int c; float x, y, z, w, v; } T;
+#endif
 void func_800022D8(void) {
     u32 i;
     for (i = 0; i < D_800619B2; i++) {

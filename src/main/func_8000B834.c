@@ -23,7 +23,11 @@ void func_8000B834(int arg0, int arg1, char *arg2) {
         return;
     }
     s = D_80047124[v][arg1];
+#ifdef TARGET_PC
+    func_8000B60C(arg2, (u8 *)D_80047EA0 + s->aE * 0x26);
+#else
     func_8000B60C(arg2, D_80047EA0 + s->aE * 0x26);
+#endif
     func_8000B780(arg2, s->a10);
     *(u8 *)(arg2 + 0x4A) = s->a6;
     *(u16 *)(arg2 + 0x48) = s->a8;

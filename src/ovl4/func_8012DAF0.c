@@ -43,8 +43,13 @@ void func_8012DAF0(void)
   char v1[16];
   char v2[16];
   char v3[16];
+#ifdef TARGET_PC
+  void *a; /* PC: addresses, which an int cannot hold on PC */
+  void *b;
+#else
   int a;
   int b;
+#endif
   int f;
   for (i = 0; D_8014D06C[i] != 0; i++)
   {

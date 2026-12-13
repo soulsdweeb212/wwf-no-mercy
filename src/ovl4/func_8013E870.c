@@ -19,7 +19,14 @@ s32 func_800EB970(Man *, Man *, f32, s32 *, s32);
 void func_80141880(Man *, s32);
 void func_800EB77C(Man *, s32, Man *, s32);
 
+#ifdef TARGET_PC
+s32 func_8013E870(void *rec0, void *rec1, u16 buttons) {
+    /* PC: port_decls.h declares the records void *, because each caller has types of its own for them. */
+    Man *arg0 = rec0;
+    Man *arg1 = rec1;
+#else
 s32 func_8013E870(Man *arg0, Man *arg1, u16 buttons) {
+#endif
     u16 held = buttons;
 
     if ((buttons & 0x8000) || ((buttons & 2) && (buttons & 0xF00) && (arg0->unk82 & 0x85))) {

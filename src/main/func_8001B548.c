@@ -19,7 +19,12 @@ typedef struct Model {
     char pad5C[0x80];
 } Model;
 
+#ifdef TARGET_PC
+/* PC: the records are port.h's ModelPart, which is larger than on the N64. */
+typedef ModelPart Sprite;
+#else
 typedef struct { char pad[0x34]; } Sprite;
+#endif
 
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800015B4 */
 void func_800015B4(Model *, s32, f32, f32, f32);
@@ -37,7 +42,9 @@ void func_8000CA18(Sprite *, s16, s16);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80010314 */
 s32 func_80010314(Sprite *, s16 *, u16 *, s16);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8001062C */
 void func_8001062C(Model *, Sprite *, s32, s16);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80010FD4 */
 void func_80010FD4(f32 (*)[4], f32);
 #endif
@@ -57,7 +64,9 @@ extern s16 D_800507B4[], D_800507C4[];
 extern u16 *D_800507D4[];
 extern Model D_800785B0[], D_8007A290, D_8007A3B0[], D_8007AB28;
 extern Sprite D_80079B30[], D_8007A048[], D_8007A080[], D_8007A228[], D_8007A370[], D_8007A9B8[], D_8007AC08[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_8007A044, D_8007A07C, D_8007A220, D_8007A36C and D_8007AC04 */
 extern s32 D_8007A044, D_8007A07C, D_8007A220, D_8007A36C, D_8007AC04;
+#endif
 extern f32 D_8007D780, D_8007D784, D_8007D788;
 extern s32 D_8007D790;
 extern s16 D_8007D794, D_8007D798;

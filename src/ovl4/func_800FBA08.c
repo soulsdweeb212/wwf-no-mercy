@@ -16,7 +16,11 @@ extern f64 D_8014F7B0;
 extern B *D_80159618;
 extern s8 D_80159980;
 extern A *D_8015A6F0;
+#ifdef TARGET_PC /* on PC, the pointer that it is */
+extern struct ObjE_800FBE54 *D_8016B8E8;
+#else
 extern s32 D_8016B8E8;
+#endif
 extern s8 D_8016B93C;
 
 void func_800FBA08(void) {

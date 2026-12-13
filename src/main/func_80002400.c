@@ -21,7 +21,11 @@ void func_80002400(short arg0)
   {
     if (1)
     {
+#ifdef TARGET_PC
+      a = (Ent **)D_80060BA0; /* PC: the entries are addresses of this file's records. */
+#else
       a = D_80060BA0;
+#endif
     }
     for (i = 1; i < D_800619B2; i++)
     {
@@ -42,7 +46,11 @@ void func_80002400(short arg0)
   }
   else
   {
+#ifdef TARGET_PC
+    a = (Ent **)D_80060BA0; /* PC: the entries are addresses of this file's records. */
+#else
     a = D_80060BA0;
+#endif
     for (i = 1; i < D_800619B2; i++)
     {
       prev = a[i - 1];

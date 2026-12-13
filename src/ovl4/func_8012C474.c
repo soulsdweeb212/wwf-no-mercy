@@ -53,7 +53,12 @@ s32 func_80130170(Man *);
 void func_80131BD0(Man *, Vec3 *);
 #endif
 
+#ifdef TARGET_PC
+s32 func_8012C474(void *arg0, void *partner, f32 scale, u16 dirs, s32 skip, s32 mode) {
+    Man *man = arg0; /* PC: port_decls.h declares the two records void *, as the callers have types of their own */
+#else
 s32 func_8012C474(Man *man, Man *partner, f32 scale, u16 dirs, s32 skip, s32 mode) {
+#endif
     Vec3 v;
     Vec3 sum;
     Near list[11];                       /* [10] = the man himself */

@@ -88,9 +88,13 @@ void func_8011CF9C(Man *, Man *, Man *);
 void func_8011D100(Man *, s32);
 #endif
 s32 func_8012F660(Task *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 void func_8012F848(Man *, s32, s32);
+#endif
 s32 func_80130878(Man *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80134420 */
 void func_80134420(Man *, Man *, s32);
+#endif
 s32 func_801356A4(Man *, s32);
 s32 func_80137D90(Man *);
 void func_80137FD0(Man *);

@@ -4,7 +4,11 @@ extern s16 D_80153194;
 extern s16 D_80153196;
 extern s16 D_80153198;
 extern s16 D_8015319A;
+#ifdef TARGET_PC /* on PC, a pointer: it holds an address */
+extern void *D_8015319C;
+#else
 extern s32 D_8015319C;
+#endif
 extern s16 D_801531A0;
 
 void func_800DB654(void) {

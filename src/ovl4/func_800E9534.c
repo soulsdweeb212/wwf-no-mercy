@@ -23,7 +23,12 @@ extern s32 func_80130878(void *, s32);
 void func_800E9534(A *arg0) {
     u8 t;
     B *q;
+#ifdef TARGET_PC
+    /* PC: the N64 call passes no argument: arg0 is still in a0, where the callee reads it. The PC passes it. */
+    if (func_800ED5AC((struct C *)arg0) == 0) {
+#else
     if (func_800ED5AC() == 0) {
+#endif
         func_8012CA7C(arg0->p2c, arg0->p30, 0, 0);
         t = arg0->p30->f0;
         if (!(t & 1)) {

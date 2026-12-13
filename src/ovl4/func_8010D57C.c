@@ -32,6 +32,11 @@ void func_8010D57C(void) {
             D_8015A6F0->unkC = 0x4000;
         }
     } else {
+#ifdef TARGET_PC
+        /* PC: the N64 call passes a second argument in a1, which func_800FCEB4 overwrites before it reads it. */
+        func_800FCEB4(0);
+#else
         func_800FCEB4(0, D_8016B8E8);
+#endif
     }
 }

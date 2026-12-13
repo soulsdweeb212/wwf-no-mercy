@@ -16,6 +16,14 @@ s32 func_80036E00(s32, s32, s32);
  * buffer when its flags ask for it (0x40), and sends the task's done message. OS_MESG_BLOCK only means that the call
  * waits while the queue (8 messages) is full. The comment here used to say "the current event queue", which did not
  * say which queue. */
+#ifdef TARGET_PC
+/* PC: arg0 is the task's address. A message has 4 bytes on the PC too, so it holds the address as a handle (port.h);
+ * the code that receives it gets the pointer back with SLOT_TO_PTR. */
+void func_800005E0(void *arg0) {
+    func_80036E00(func_80000F8C(), PTR_TO_SLOT(arg0), 1);
+}
+#else
 void func_800005E0(s32 arg0) {
     func_80036E00(func_80000F8C(), arg0, 1);
 }
+#endif

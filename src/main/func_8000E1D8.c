@@ -1,8 +1,13 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the two matrices hold floats; port_decls.h declares the functions with that type. */
+typedef f32 Mtx[4][4];
+#else
 typedef struct {
     s32 m[4][4];
 } Mtx;
+#endif
 
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80001580 and func_800015A4 */
 void func_80001580(void *, Mtx *, Mtx *);
@@ -58,11 +63,19 @@ void func_8000E1D8(void *gfx, f32 pitch, f32 eyeX, f32 eyeY, f32 eyeZ, f32 atX, 
     D_800698E0 = atY;
     D_800698E4 = atZ;
     func_800359D0(&D_80069850, &perspNorm, 33.0f, 1.3333334f, 16.0f, 8192.0f, 1.0f);
+#ifdef TARGET_PC
+    func_80035040(D_80069890, eyeX, eyeY, eyeZ, atX, atY, atZ, upX, s, upZ);
+#else
     func_80035040(&D_80069890, eyeX, eyeY, eyeZ, atX, atY, atZ, upX, s, upZ);
+#endif
     func_80001580(gfx, &D_80069850, &D_80069890);
     func_800015A4(gfx, perspNorm);
     if (flag) {
+#ifdef TARGET_PC
+        func_80001E08(D_80069890, D_80069850, mf);
+#else
         func_80001E08(&D_80069890, &D_80069850, mf);
+#endif
         func_80038B20(mf, px, 0.0f, pz, &ox, &oy, &ow);
         if (ow >= -1.0) {
             ow = -1.0f;

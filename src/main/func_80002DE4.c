@@ -50,8 +50,15 @@ extern void func_80034440(void *, s32);
 extern void func_800005E0(void *);
 #endif
 
+#ifdef TARGET_PC
+/* PC: port_decls.h declares the frame record void *, because each file reads it through a view of its own. */
+void func_80002DE4(void *frame, Gfx *arg1, s16 arg2, s16 arg3) {
+    s32 *arg0 = frame;
+    Buf *buf;
+#else
 void func_80002DE4(s32 *arg0, Gfx *arg1, s16 arg2, s16 arg3) {
     Buf *buf;
+#endif
     Msg *m;
     Task *t;
     s32 hold;

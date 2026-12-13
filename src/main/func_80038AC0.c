@@ -23,7 +23,13 @@
 #ifdef NON_MATCHING
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: port_decls.h declares the matrix void *, because the callers have several types for it. */
+void func_80038AC0(void *mtx, f32 x, f32 y, f32 z) {
+    f32 (*mf)[4] = mtx;
+#else
 void func_80038AC0(f32 mf[4][4], f32 x, f32 y, f32 z) {
+#endif
     s32 row;
     s32 col;
 

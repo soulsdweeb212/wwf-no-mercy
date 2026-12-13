@@ -61,7 +61,12 @@ void func_8013F9DC(Arg *arg0)
       o = arg0->unk2C;
       if (o->unkA2 == 1)
     {
+#ifdef TARGET_PC
+      /* PC: the N64 call passes no argument: o is still in a0, where the callee reads it. The PC passes it. */
+      func_8012FFF0(o);
+#else
       func_8012FFF0();
+#endif
       func_8012F848(arg0->unk2C, 0x2F8B, 1);
       arg0->unk2C->unk18 = 3;
       o = arg0->unk2C;

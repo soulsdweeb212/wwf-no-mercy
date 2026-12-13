@@ -1,7 +1,9 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx, whose words are w0 and w1 */
 typedef struct { u32 w0, w1; } Gwords;
 typedef union { Gwords words; long long force_structure_alignment; } Gfx;
+#endif
 typedef struct Tex {
     char pad0[2];
     u8 unk2;
@@ -14,8 +16,15 @@ typedef struct Obj {
     s32 unk4;
     Gfx *unk8;
     Tex *unkC;
+#ifdef TARGET_PC
+    /* PC: unk10 is the palette's address; the record is port_decls.h's TexPart. */
+    u16 *unk10;
+} Obj;
+_Static_assert(sizeof(Obj) == sizeof(TexPart) && offsetof(Obj, unk10) == offsetof(TexPart, pal), "Obj's layout");
+#else
     s32 unk10;
 } Obj;
+#endif
 typedef struct Blk { char pad[8]; s32 unk8; char padC[4]; } Blk;
 extern u16 D_80047EB0, D_80047EB2;
 #ifndef TARGET_PC /* on PC, port_decls.h declares these */
@@ -29,8 +38,22 @@ Gfx *func_800109E8(s32, s32);
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
+#ifdef TARGET_PC
+/* PC: a word is as wide as a pointer, so a 32-bit command word is cast to u32. */
+#define gDPWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
+#else
 #define gDPWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (b); }
+#endif
+#ifdef TARGET_PC
+/* PC: the second word is an address. */
+#define gDPSetTextureImage(pkt, f, s, w, i) { \
+    Gfx *_g = (Gfx *)(pkt); \
+    _g->w0 = _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w)-1, 0, 12); \
+    _g->w1 = DL_ADDR(i); \
+}
+#else
 #define gDPSetTextureImage(pkt, f, s, w, i) gDPWords(pkt, _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w)-1, 0, 12), (u32)(i))
+#endif
 #define gDPNoParam(pkt, c) gDPWords(pkt, _SHIFTL(c, 24, 8), 0)
 #define gDPSetTile(pkt, fmt, siz, line, tmem, tile, palette, cmt, maskt, shiftt, cms, masks, shifts) \
     gDPWords(pkt, _SHIFTL(0xF5, 24, 8) | _SHIFTL(fmt, 21, 3) | _SHIFTL(siz, 19, 2) | _SHIFTL(line, 9, 9) | _SHIFTL(tmem, 0, 9), \
@@ -76,13 +99,29 @@ Gfx *func_800109E8(s32, s32);
 }
 
 void func_8000D688(Obj *a, s16 arg1, s16 arg2) {
+#ifdef TARGET_PC
+    /* PC: func_80003C94 returns its descriptor, which the N64 callers give a buffer for in a0. */
+    ResDesc sp10, sp20;
+#else
     Blk sp10, sp20, sp30, sp40;
+#endif
     Gfx *g;
     Gfx *gfx;
     u8 cms, cmt, masks, maskt;
 
     if (arg1 != 0 && arg2 != 0) {
         func_80003BD0(&sp10, (u16)arg1);
+#ifdef TARGET_PC
+        a->unk4 = sp10.size;
+        a->unkC = func_800007D4(sp10.size);
+        func_80003C94((u16)arg1, a->unkC);
+        func_80003BD0(&sp20, (u16)arg2);
+        a->unk10 = func_800007D4(sp20.size);
+        func_80003C94((u16)arg2, a->unk10);
+        if (D_80047EB0 == 1) {
+            func_8000C674(a->unk10, (u16)(sp20.size / 2));
+        }
+#else
         a->unk4 = sp10.unk8;
         a->unkC = (Tex *)func_800007D4(sp10.unk8);
         func_80003C94(&sp30, (u16)arg1, (s32)a->unkC);
@@ -92,6 +131,7 @@ void func_8000D688(Obj *a, s16 arg1, s16 arg2) {
         if (D_80047EB0 == 1) {
             func_8000C674(a->unk10, (u16)(sp20.unk8 / 2));
         }
+#endif
         gfx = func_800109E8(0, 0x18);
         a->unk8 = gfx;
         g = gfx;
@@ -111,11 +151,21 @@ void func_8000D688(Obj *a, s16 arg1, s16 arg2) {
         }
         gDPWords(g++, 0xE3001001, 0x8000);
         if (a->unkC->unk2 != 1) {
+#ifdef TARGET_PC
+            gDPLoadTLUT(g++, 15, a->unk10);
+            gDPLoadTextureBlock_4b(g++, (u8 *)a->unkC + 8, 2, a->unk0, a->unk2, 0, cms, cmt, masks, maskt, 0, 0);
+#else
             gDPLoadTLUT(g++, 15, a->unk10 - 0x80000000);
             gDPLoadTextureBlock_4b(g++, (s32)a->unkC + 8 - 0x80000000, 2, a->unk0, a->unk2, 0, cms, cmt, masks, maskt, 0, 0);
+#endif
         } else {
+#ifdef TARGET_PC
+            gDPLoadTLUT(g++, 255, a->unk10);
+            gDPLoadTextureBlock_8b(g++, (u8 *)a->unkC + 8, 2, a->unk0, a->unk2, 0, cms, cmt, masks, maskt, 0, 0);
+#else
             gDPLoadTLUT(g++, 255, a->unk10 - 0x80000000);
             gDPLoadTextureBlock_8b(g++, (s32)a->unkC + 8 - 0x80000000, 2, a->unk0, a->unk2, 0, cms, cmt, masks, maskt, 0, 0);
+#endif
         }
         gDPNoParam(g++, 0xDF);
     }

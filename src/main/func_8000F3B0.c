@@ -1,7 +1,14 @@
 #include "common.h"
 
 #define SHL(v, s, w) (((u32)(v) & ((1 << (w)) - 1)) << (s))
+#ifdef TARGET_PC
+/* PC: a command word is pointer-wide; a word that holds no address is cast to u32 (port.h), and GW_IMG writes the one
+ * that holds the texels' address. */
+#define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
+#define GW_IMG(pkt, a, p) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = DL_ADDR(p); }
+#else
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (b); }
+#endif
 #ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct 
 {
@@ -9,7 +16,12 @@ typedef struct
   u32 w1;
 } Gfx;
 #endif
+#ifdef TARGET_PC /* on PC, img is the address of the texels */
+void func_8000F3B0(Gfx **dl, const void *img, char fmt, u32 siz, u32 width, s32 height, u32 stepx, u32 stepy, s32 x0,
+                   s32 y0, s32 x1, s32 y1, f32 sx, f32 sy)
+#else
 void func_8000F3B0(Gfx **dl, u32 img, char fmt, u32 siz, u32 width, s32 height, u32 stepx, u32 stepy, s32 x0, s32 y0, s32 x1, s32 y1, f32 sx, f32 sy)
+#endif
 {
   Gfx *g = *dl;
   s32 x;
@@ -26,6 +38,9 @@ void func_8000F3B0(Gfx **dl, u32 img, char fmt, u32 siz, u32 width, s32 height, 
   f32 ft;
   u32 xlim;
   u32 ylim;
+#ifdef TARGET_PC
+  (void)height;
+#endif
   ty = sy;
   for (y = y0; y < y1; y += stepy, ty += stepy)
   {
@@ -59,7 +74,11 @@ void func_8000F3B0(Gfx **dl, u32 img, char fmt, u32 siz, u32 width, s32 height, 
       switch (siz)
       {
         case 0:
+#ifdef TARGET_PC
+          GW_IMG(g++, ((SHL(0xFD, 24, 8) | SHL(fmt, 21, 3)) | SHL(1, 19, 2)) | SHL((width >> 1) - 1, 0, 12), img);
+#else
           GW(g++, ((SHL(0xFD, 24, 8) | SHL(fmt, 21, 3)) | SHL(1, 19, 2)) | SHL((width >> 1) - 1, 0, 12), img - 0x80000000);
+#endif
           GW(g++, ((SHL(0xF5, 24, 8) | SHL(fmt, 21, 3)) | SHL(1, 19, 2)) | SHL(((((lrs - uls) + 1) >> 1) + 7) >> 3, 9, 9), 0x07080200);
           GW(g++, 0xE6000000, 0);
           GW(g++, (SHL(0xF4, 24, 8) | SHL(uls << 1, 12, 12)) | SHL(ult << 2, 0, 12), (SHL(7, 24, 3) | SHL(lrs << 1, 12, 12)) | SHL(lrt << 2, 0, 12));
@@ -69,7 +88,11 @@ void func_8000F3B0(Gfx **dl, u32 img, char fmt, u32 siz, u32 width, s32 height, 
           break;
 
         case 1:
+#ifdef TARGET_PC
+          GW_IMG(g++, ((SHL(0xFD, 24, 8) | SHL(fmt, 21, 3)) | SHL(1, 19, 2)) | SHL(width - 1, 0, 12), img);
+#else
           GW(g++, ((SHL(0xFD, 24, 8) | SHL(fmt, 21, 3)) | SHL(1, 19, 2)) | SHL(width - 1, 0, 12), img - 0x80000000);
+#endif
           GW(g++, ((SHL(0xF5, 24, 8) | SHL(fmt, 21, 3)) | SHL(1, 19, 2)) | SHL((((lrs - uls) + 1) + 7) >> 3, 9, 9), 0x07080200);
           GW(g++, 0xE6000000, 0);
           GW(g++, (SHL(0xF4, 24, 8) | SHL(uls << 2, 12, 12)) | SHL(ult << 2, 0, 12), (SHL(7, 24, 3) | SHL(lrs << 2, 12, 12)) | SHL(lrt << 2, 0, 12));
@@ -79,7 +102,11 @@ void func_8000F3B0(Gfx **dl, u32 img, char fmt, u32 siz, u32 width, s32 height, 
           break;
 
         case 2:
+#ifdef TARGET_PC
+          GW_IMG(g++, ((SHL(0xFD, 24, 8) | SHL(fmt, 21, 3)) | SHL(2, 19, 2)) | SHL(width - 1, 0, 12), img);
+#else
           GW(g++, ((SHL(0xFD, 24, 8) | SHL(fmt, 21, 3)) | SHL(2, 19, 2)) | SHL(width - 1, 0, 12), img - 0x80000000);
+#endif
           GW(g++, ((SHL(0xF5, 24, 8) | SHL(fmt, 21, 3)) | SHL(2, 19, 2)) | SHL(((((lrs - uls) + 1) * 2) + 7) >> 3, 9, 9), 0x07080200);
           GW(g++, 0xE6000000, 0);
           GW(g++, (SHL(0xF4, 24, 8) | SHL(uls << 2, 12, 12)) | SHL(ult << 2, 0, 12), (SHL(7, 24, 3) | SHL(lrs << 2, 12, 12)) | SHL(lrt << 2, 0, 12));

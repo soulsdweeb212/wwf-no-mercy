@@ -8,7 +8,14 @@ extern float func_8012EA74(void *, void *);
 extern int func_801128C8(void *, int, int);
 #endif
 
+#ifdef TARGET_PC
+int func_80110880(void *arg0, void *arg1, int c) {
+    /* PC: port_decls.h declares the records void *, because each caller has types of its own for them. */
+    char *a = arg0;
+    char *b = arg1;
+#else
 int func_80110880(char *a, char *b, int c) {
+#endif
     float f;
     int v;
     if (*(u16 *)(a + 0x82) & 1) {

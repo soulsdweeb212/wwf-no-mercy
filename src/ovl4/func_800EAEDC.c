@@ -9,7 +9,9 @@ extern Ent D_80159A10[], D_80159A14[], D_80159A44[];
 void func_800EB6D4(void *, s32);
 #endif
 s32 func_8012BF50(void *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C00C */
 void func_8012C00C(void *, f32);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C928 */
 void func_8012C928(void *, f32, s32, s32);
 #endif

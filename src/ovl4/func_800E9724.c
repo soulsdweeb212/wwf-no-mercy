@@ -16,11 +16,15 @@ void func_800ED6E8(void *);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800EE1E4 */
 void func_800EE1E4(void *);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801227A4 */
 s32 func_801227A4(Man *, Man *, Man *, s32);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012CA7C */
 u16 func_8012CA7C(void *, s32 *, s32 *, u16);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012FFF0 */
 void func_8012FFF0(Man *);
+#endif
 
 void func_800E9724(Task *task) {
     func_8012CA7C(task->unk2C, task->unk30, 0, 0);

@@ -15,7 +15,12 @@ s32 func_80142E24(void);
 void func_80143840(A *a) {
     switch (a->q->st) {
     case 0:
+#ifdef TARGET_PC
+        /* PC: the N64 call passes no argument: a->q is still in a0, where the callee reads it. The PC passes it. */
+        func_8012F848(a->q, func_80142E24((u8 *)a->q) + 0x30AD, 2);
+#else
         func_8012F848(a->q, func_80142E24() + 0x30AD, 2);
+#endif
         func_80134420(a->q, 0, 0);
         a->q->st++;
     case 1:

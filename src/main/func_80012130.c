@@ -24,6 +24,10 @@ typedef struct {
 } Part;
 
 /* The animation stream of a wrestler. */
+#ifdef TARGET_PC
+/* PC: port_decls.h declares the record, whose addresses take 8 bytes each. */
+typedef AnimChannel Stream;
+#else
 typedef struct {
     u8 unk0;
     u8 unk1;
@@ -34,6 +38,7 @@ typedef struct {
     Mtx4 mtx;
     u8 pad58[0x68];
 } Stream;
+#endif
 
 typedef struct Model {
     struct Model *parent;

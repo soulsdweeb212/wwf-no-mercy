@@ -4,8 +4,15 @@
 typedef struct VecAA70_800135D0 { f32 x, y, z; } VecAA70;
 extern VecAA70 D_80069F10;
 
+#ifdef TARGET_PC
+/* PC: port_decls.h declares the vector void *, because the callers have views of their own. */
+u8 *func_800135D0(u8 *p, f32 *out, void *pos)
+{
+    VecAA70 *vec = pos;
+#else
 u8 *func_800135D0(u8 *p, f32 *out, VecAA70 *vec)
 {
+#endif
     s32 x, y, z;
     s32 hasVec, absVec;
 

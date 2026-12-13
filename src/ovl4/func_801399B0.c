@@ -73,7 +73,14 @@ void func_80131BD0(Man *, Vec3 *);
 void func_80138F54(Man *, Man *);
 
 /* the flight of a dive: turns and moves the man between two frames of the animation */
+#ifdef TARGET_PC
+void func_801399B0(void *arg0, void *arg1, s32 start) {
+    /* PC: port_decls.h declares the records void *, because each caller has types of its own for them. */
+    Man *man = arg0;
+    Man *other = arg1;
+#else
 void func_801399B0(Man *man, Man *other, s32 start) {
+#endif
     Delta delta;
     Vec3 pos;
     Vec3 rel;

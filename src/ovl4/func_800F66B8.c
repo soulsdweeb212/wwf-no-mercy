@@ -1,6 +1,10 @@
 #include "common.h"
 
+#ifdef TARGET_PC /* on PC, the number at +0x20 is an s32: an 8-byte pointer there would move the fields behind it */
+typedef struct { u8 pad0[0x20]; s32 p20; u8 pad1[0x24]; s32 s48; u8 padx[4]; s16 s50; u8 pad2[0x30]; u16 f82; } P;
+#else
 typedef struct { u8 pad0[0x20]; void *p20; u8 pad1[0x24]; s32 s48; u8 padx[4]; s16 s50; u8 pad2[0x30]; u16 f82; } P;
+#endif
 typedef struct { u8 pad[0x38]; u32 flags; } Q;
 typedef struct { u8 pad[0x2E4]; Q *q; } R;
 extern P *D_8015A6F0;

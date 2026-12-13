@@ -2,7 +2,12 @@
 
 typedef struct {
     u8 *f0;
+#ifdef TARGET_PC
+    /* PC: an address, 4 bytes on the N64 (port_decls.h, TextSlot). */
+    char p4[sizeof(u8 *)];
+#else
     char p4[4];
+#endif
     s32 f8;
     s16 fC;
     s16 fE;

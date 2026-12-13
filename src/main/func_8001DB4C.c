@@ -12,9 +12,14 @@ typedef struct Item {
     u8 unk18;
     char pad19[0xC3];
 } Item;
+#ifdef TARGET_PC
+/* PC: the records are port.h's ModelPart, which is larger than on the N64. */
+typedef ModelPart Item34;
+#else
 typedef struct Item34 {
     char pad0[0x34];
 } Item34;
+#endif
 typedef struct Vec3f {
     f32 x, y, z;
 } Vec3f;

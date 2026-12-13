@@ -13,7 +13,12 @@ s32 func_8012ECA0(void *, s32, void *);
 f32 func_8012ECD4(void *);
 #endif
 f32 func_8012EEE4(void *, void *);
+#ifdef TARGET_PC
+/* PC: c is the address of a vector, as a and b are, and an s32 cannot hold it on PC. */
+f32 func_8012F000(void *a, void *b, void *c) {
+#else
 f32 func_8012F000(void *a, void *b, s32 c) {
+#endif
     f32 sp[4];
     f32 t;
     func_8012ECA0(a, c, sp);

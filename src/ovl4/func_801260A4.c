@@ -44,7 +44,9 @@ s32 func_80130878(Man *, s32);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800EC698 */
 void func_800EC698(Man *, s32, s32);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 void func_8012F848(Man *, s32, s32);
+#endif
 
 /* two men hold the same opponent: the double-team move starts */
 s32 func_801260A4(Task *task) {

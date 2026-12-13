@@ -29,7 +29,13 @@ extern s16 D_801593A0[];
 extern s32 D_801593D8[];
 void func_80011BD8(Anim *, s16);
 
+#ifdef TARGET_PC
+void func_8012F848(void *arg0, s32 anim, s32 blend) {
+    Man *man = arg0; /* PC: port_decls.h declares the record void *, as each caller has a type of its own for it */
+
+#else
 void func_8012F848(Man *man, s32 anim, s32 blend) {
+#endif
     D_801593A0[man->unk9E] = man->unkA6;
     man->unkA6 = anim;
     if (man->unkA6 != D_801593A0[man->unk9E]) {

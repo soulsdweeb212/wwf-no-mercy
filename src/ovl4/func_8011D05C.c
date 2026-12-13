@@ -18,7 +18,13 @@ int func_8011D3C0(int a);
 
 int func_8011D328(int a, s16 *p, s16 *q);
 
+#ifdef TARGET_PC
+void func_8011D05C(void *arg0, int d) {
+    /* PC: port_decls.h declares the record void *, because each caller has a type of its own for it. */
+    Ent *e = arg0;
+#else
 void func_8011D05C(Ent *e, int d) {
+#endif
     int m = (-((e->f82 & 0x400) == 0) & 7) | 5;
     if (!(e->fEE & m)) {
         e->fAE += d;

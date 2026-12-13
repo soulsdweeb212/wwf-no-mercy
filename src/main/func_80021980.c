@@ -43,8 +43,12 @@ void func_80021980(S80021980 *arg0, s16 arg1)
     for (j = 0; j < 3; j++)
     {
       k = 0;
+#ifdef TARGET_PC
+      r = D_80052860[2][idx];
+#else
       u = (s32)D_80052860[2];
       r = (u8 *)u + idx * 4;
+#endif
       q = D_80052860[1][idx];
       p = p0;
       for (; k < 4; k++)

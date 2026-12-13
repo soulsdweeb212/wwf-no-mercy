@@ -47,7 +47,9 @@ extern u8 D_800A5720[][0x224];
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
 void func_800EB6D4(Man *, s32);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB760 */
 void func_800EB760(Man *);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800EC698 */
 void func_800EC698(Man *, s32, s32);
 #endif
@@ -63,8 +65,12 @@ void func_8011D05C(Man *, s32);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012CA7C */
 u16 func_8012CA7C(Man *, Man *, s32, s32);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 void func_8012F848(Man *, s32, s32);
+#endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012FFF0 */
 void func_8012FFF0(Man *);
+#endif
 s32 func_80130878(Man *, s32);
 
 /* state 48: the partner is in state 49 */

@@ -92,11 +92,17 @@ s32 func_8012EA9C(Vec3 *, Vec3 *);
 void func_8012EAC4(s32, f32, Vec3 *);
 #endif
 s32 func_8012F660(Task *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 void func_8012F848(Man *, s32, s32);
+#endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012FFF0 */
 void func_8012FFF0(Man *);
+#endif
 s32 func_80130878(Man *, s32);
 void func_80138F54(Man *, Man *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801399B0 */
 void func_801399B0(Man *, Man *, s32);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80139E74 */
 void func_80139E74(Man *);
 #endif

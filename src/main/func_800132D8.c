@@ -21,13 +21,17 @@ extern s8 D_80047EF8[];
 extern s8 D_80047F0C[];
 extern f32 D_8004800C[];
 extern const f64 D_80055BF0;
+#ifndef TARGET_PC /* on PC, port_decls.h's AnimChannel has the buffers */
 extern u8 D_80069F22[][0xC0];
 extern void *D_80069F28[][0x30];
+#endif
 extern Bone D_800A1130[][23];
 void func_800132D8(s16 id, s32 speed)
 {
   f32 pos[20][3];
+#ifndef TARGET_PC /* on PC, port_decls.h's AnimChannel has the buffers */
   void *(*new_var)[0x30];
+#endif
   f32 rot[20][3];
   u32 i;
   u32 j;
@@ -38,8 +42,16 @@ void func_800132D8(s16 id, s32 speed)
   s32 s = (s16) speed;
   r = s % 3;
   func_80012B24(id, s / 3);
+#ifndef TARGET_PC /* on PC, port_decls.h's AnimChannel has the buffers */
   new_var = D_80069F28;
+#endif
+#ifdef TARGET_PC
+  /* PC: the record is port_decls.h's AnimChannel, whose addresses take 8 bytes each. D_80069F22 and D_80069F28 are
+   * names for fields of D_80069F20's records on the N64; the PC names the fields. */
+  p = D_80069F20[id].buf[D_80069F20[id].cur];
+#else
   p = new_var[id][D_80069F22[id][0]];
+#endif
   for (i = 1; i < 20; i++)
   {
     p = func_800135D0(p, rot[i], pos[i]);

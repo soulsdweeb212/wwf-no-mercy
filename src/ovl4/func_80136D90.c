@@ -18,7 +18,9 @@ typedef struct W {
     S *unk2E4;
 } W;
 extern s16 D_8014DC90[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EC698 */
 void func_800EC698(W *, s32, s32);
+#endif
 
 s32 func_80136D90(W *arg0, W *arg1) {
     s32 flags;

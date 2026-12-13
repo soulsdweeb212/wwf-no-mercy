@@ -9,9 +9,21 @@ typedef struct Sprite {
     void *unk1C;
     void *unk20;
     void *unk24;
+#ifdef TARGET_PC
+    char pad28[offsetof(ModelPart, pool) - offsetof(ModelPart, unk28)];
+#else
     char pad28[8];
+#endif
+#ifdef TARGET_PC
+    /* PC: unk30 is the address of a pool; the record is a model part (port.h's ModelPart). */
+    void *unk30;
+} Sprite;
+_Static_assert(sizeof(Sprite) == sizeof(ModelPart) && offsetof(Sprite, unk24) == offsetof(ModelPart, pal),
+               "Sprite's layout");
+#else
     s32 unk30;
 } Sprite;
+#endif
 
 void func_8000093C(void *);
 

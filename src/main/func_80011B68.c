@@ -20,9 +20,18 @@ void func_800119A4(void);
 u8 func_80011AE8(s16 a);
 
 void func_80011B68(void) {
+#ifdef TARGET_PC
+    /* PC: func_80003C94 returns its descriptor, which the N64 callers give a buffer for in a0. */
+    ResDesc a;
+
+    func_80003BD0(&a, 0x2BF);
+    D_8006A224 = func_800007D4(a.size);
+    func_80003C94(0x2BF, D_8006A224);
+#else
     s32 a[4];
     s32 b[4];
     func_80003BD0(a, 0x2BF);
     D_8006A224 = func_800007D4(a[2]);
     func_80003C94(b, 0x2BF, D_8006A224);
+#endif
 }

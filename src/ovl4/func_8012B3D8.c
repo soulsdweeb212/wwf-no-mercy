@@ -14,7 +14,9 @@ s32 func_8012069C(Man *, s32, s32);
 void func_80121330(void *, s32, u32);
 s32 func_8012A400(Man *);
 s32 func_8012F660(void *, u16);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 void func_8012F848(Man *, s32, s32);
+#endif
 
 void func_8012B3D8(Task *task) {
     s32 hit;

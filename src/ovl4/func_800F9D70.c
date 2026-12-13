@@ -18,7 +18,11 @@ int func_800F9D70(int arg0) {
     }
     if (D_8015A6F0->f82 & 1) {
         if (D_8015A6F0->st == 0xF && a2 < D_8015A6F0->s50 && (D_8016B8E8->q->flags & a3)) {
+#ifdef TARGET_PC /* on PC, only the argument that func_800FCEB4 reads: it writes a1 before it reads it, and no a2, a3 */
+            func_800FCEB4(a0);
+#else
             func_800FCEB4(a0, D_8015A6F0, a2, a3);
+#endif
             return 1;
         }
         return 0;

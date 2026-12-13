@@ -18,7 +18,11 @@ void func_8001E3A8(void) {
         s0 = D_8007AC40;
         do {
             func_8000D3F8(s0, s1);
+#ifdef TARGET_PC
+            s1 += sizeof(ModelPart); /* PC: a model part is larger than on the N64 (port.h's ModelPart). */
+#else
             s1 += 0x34;
+#endif
             s3 += 1;
             s0 += 0xDC;
         } while (s3 < 4);
@@ -31,11 +35,19 @@ void func_8001E3A8(void) {
             s0 = s4;
             do {
                 func_8000D3F8(s0, s1);
+#ifdef TARGET_PC
+                s1 += sizeof(ModelPart); /* PC: a model part is larger than on the N64 (port.h's ModelPart). */
+#else
                 s1 += 0x34;
+#endif
                 s2 += 1;
                 s0 += 0xDC;
             } while (s2 < 3);
+#ifdef TARGET_PC
+            s5 += 3 * sizeof(ModelPart);
+#else
             s5 += 0x9C;
+#endif
             s3 += 1;
             s4 += 0x294;
         } while (s3 < 2);

@@ -18,8 +18,15 @@ extern Ent D_8016AE10[];
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA74 */
 f32 func_8012EA74(s32, void *);
 #endif
+#ifdef TARGET_PC
+/* PC: arg0 is the address of a vector, which an s32 cannot hold on PC. */
+void func_80142CB4(void *arg0, void *list)
+{
+  Pair *arg1 = list;
+#else
 void func_80142CB4(s32 arg0, Pair *arg1)
 {
+#endif
   Pair tmp;
   int new_var2;
   Ent *e;

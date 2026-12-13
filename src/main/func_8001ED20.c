@@ -3,8 +3,10 @@
 typedef struct { char p0[0x18]; u8 f18; char p19[3]; char f1C[0xC0]; } A;
 extern A D_800771D0[];
 extern f32 D_80077E90[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80050878 as three commands */
 extern s32 D_80050878;
 extern s32 D_8005087C;
+#endif
 extern f64 D_80055D58;
 extern f64 D_80055D60;
 extern f64 D_80055D68;
@@ -50,8 +52,13 @@ void func_8001ED20(void) {
     }
     i = 0;
     if (t > 0.0f) {
+#ifdef TARGET_PC
+        D_80050878[0].w0 = 0xFA000000;
+        D_80050878[0].w1 = val & 0xFF;
+#else
         D_80050878 = 0xFA000000;
         D_8005087C = val & 0xFF;
+#endif
         for (; i < 12; i++) {
             a = &base[i];
             a->f18 = 5;

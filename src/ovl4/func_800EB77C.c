@@ -21,7 +21,13 @@ extern void func_800EE1E4(void *);
 #endif
 
 void func_800EB77C(void *arg0, s32 arg1, void *arg2, s32 arg3) {
+#ifdef TARGET_PC
+    /* PC: the N64 call names three arguments, but func_800EB824 reads a fourth in a3, where this function's arg3 still
+     * is (no instruction before the jal writes a3). The PC passes it. */
+    func_800EB824(arg0, arg1, arg2, arg3);
+#else
     func_800EB824(arg0, arg1, arg2);
+#endif
     F(arg0, u16, 0x80) |= 1;
     F(arg2, u16, 0x80) |= 1;
     F(arg0, u16, 0x88) |= 2;

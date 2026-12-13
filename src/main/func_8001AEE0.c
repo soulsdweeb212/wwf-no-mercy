@@ -1,6 +1,11 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: a command is port.h's Gfx. */
+typedef Gfx G;
+#else
 typedef struct G_8001AEE0 { u32 w0, w1; } G;
+#endif
 extern u16 D_80047EB2;
 
 void func_8001AEE0(G *g) {

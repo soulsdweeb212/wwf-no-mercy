@@ -16,7 +16,12 @@ extern B D_8016AE10[];
 void func_801439C0(u8 *a) {
     s32 id;
 
+#ifdef TARGET_PC
+    /* PC: 0x40800000 is the bits of 4.0f, which the N64 passes in a1. The PC must pass the float itself. */
+    func_8012C928(*(void **)(a + 0x2C), 4.0f, 0, 0xFFFFE);
+#else
     func_8012C928(*(void **)(a + 0x2C), 0x40800000, 0, 0xFFFFE);
+#endif
     switch (*(s8 *)(*(u8 **)(a + 0x2C) + 0x331)) {
     case 0:
         id = 0x30AA;

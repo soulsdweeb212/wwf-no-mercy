@@ -13,7 +13,13 @@ extern int func_8012EA9C();
 extern int func_80132F28();
 #endif
 
+#ifdef TARGET_PC
+int func_8011B168(void *arg0) {
+    /* PC: port_decls.h declares the record void *, because each caller has a type of its own for it. */
+    T *t = arg0;
+#else
 int func_8011B168(T *t) {
+#endif
     int r, s1, s2, s4, s6, v, tmp;
     int *p;
     s2 = 0x800;

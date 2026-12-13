@@ -28,7 +28,12 @@ s32 func_8014291C(void *, void *, s32);
 void func_80142AE4(void *, void *);
 
 void func_800E9680(Task *task) {
+#ifdef TARGET_PC
+    /* PC: the N64 call passes no argument: task is still in a0, where the callee reads it. The PC passes it. */
+    if (func_800ED5AC((struct C *)task) == 0) {
+#else
     if (func_800ED5AC() == 0) {
+#endif
         func_8012CA7C(task->unk2C, task->unk30, 0, 0);
         if (task->unk2C->unkA2 == 1 && (task->unk2C->unk310->unk20 & 0x80000)) {
             task->unk30->unk8C |= 0x400;

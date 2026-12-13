@@ -18,6 +18,30 @@ f32 func_80011270(f32 x);
 u8 *func_80011D30(s16 i);
 #endif
 
+#ifdef TARGET_PC
+/* PC: the same steps with the blocks as addresses. The N64 code reads D_80069F00 as the second row of D_80069EF0. */
+extern void *D_80069F00[4];
+
+void func_80010BD8(void) {
+    u32 i;
+
+    if (D_80047EB8 == 0) {
+        for (i = 0; i < 4; i++) {
+            if (D_80069EF0[i] != NULL) {
+                func_8000093C(D_80069EF0[i]);
+                D_80069EF0[i] = NULL;
+            }
+        }
+        for (i = 0; i < 4; i++) {
+            if (D_80069F00[i] != NULL) {
+                func_8000093C(D_80069F00[i]);
+                D_80069F00[i] = NULL;
+            }
+        }
+        D_80047EB8 = 1;
+    }
+}
+#else
 void func_80010BD8(void) {
     u32 i;
     s16 j;
@@ -33,3 +57,4 @@ void func_80010BD8(void) {
         D_80047EB8 = 1;
     }
 }
+#endif

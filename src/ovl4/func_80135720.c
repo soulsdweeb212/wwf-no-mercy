@@ -55,7 +55,9 @@ void func_800EBA84(Man *, s32, s32, s32);
 u16 func_8012C928(Man *, f32, s32, s32);
 #endif
 s32 func_8012F660(Task *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 void func_8012F848(Man *, s32, s32);
+#endif
 
 /* state A6: counts to three while unk30 is in state 44 / 4A or is held by such a man */
 void func_80135720(Task *arg0) {

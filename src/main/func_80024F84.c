@@ -15,7 +15,12 @@ typedef struct V { f32 a, b, c; s32 d, e, f, g; } V;
 extern R D_800A9C70[];
 extern Obj D_80084630[];
 extern u8 D_800528F0[], D_80052CE4[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80052D24 and D_80084DF0 */
 extern s32 D_80052D24[], D_80084DF0[];
+#endif
+#ifdef TARGET_PC
+extern void *D_80052D24[]; /* PC: the table's entries are addresses, s32 on the N64. */
+#endif
 extern s8 D_800A98C0, D_80088268[];
 extern u8 D_80092B5C[];
 extern Q D_800A11A8[], D_800A196C[], D_800A1970[], D_800A1974[];

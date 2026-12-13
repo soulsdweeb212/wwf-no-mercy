@@ -1,5 +1,34 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the same steps on port_decls.h's MeshPart, whose vertices, list and pool are addresses (ints on the N64).
+ * func_80003C94 returns its descriptor, which the N64 callers give a buffer for in a0. The N64 code names two bytes of
+ * the mesh buffer D_800698F0 as symbols of their own; here they are its elements 1 and 2. */
+void func_8000C02C(void *, u8 *);
+
+void func_8000D514(void *part, void *arg1, int arg2) {
+    MeshPart *arg0 = part;
+
+    func_80003C94(arg2 & 0xFFFF, D_800698F0);
+    D_800698F0[1] &= 0x7F;
+    arg0->loaded = 1;
+    arg0->vtxCount = D_800698F0[1];
+    arg0->pool = arg1;
+    arg0->triCount = D_800698F0[2];
+    if (arg0->vtxCount > 0) {
+        arg0->vtx = func_80010980(arg1, arg0->vtxCount & 0xFFFF);
+    }
+    if ((s8)arg0->triCount > 0) {
+        arg0->tri = func_800109E8(arg0->pool, (u16)((s8)arg0->triCount / 2 + 5));
+    }
+    if (arg0->vtxCount > 0) {
+        func_8000C1A8(arg0->vtx, D_800698F0);
+    }
+    if ((s8)arg0->triCount > 0) {
+        func_8000C02C(arg0, D_800698F0);
+    }
+}
+#else
 typedef struct S_8000D514 
 {
   unsigned char f0;
@@ -50,3 +79,4 @@ void func_8000D514(S *arg0, int arg1, int arg2)
     func_8000C02C(arg0, &D_800698F0);
   }
 }
+#endif

@@ -22,7 +22,12 @@ extern s32 D_80060B20;
 extern s32 D_80060B3C;
 #endif
 
+#ifdef TARGET_PC
+/* PC: arg0 is the address of a frame record, an s32 on the N64. */
+void func_80003050(void *arg0) {
+#else
 void func_80003050(s32 arg0) {
+#endif
     D_80060B3C = arg0;
     func_80036E00(&D_80060B00, 0, 1);
     func_80036CD0(&D_80060B20, 0, 1);

@@ -1,6 +1,12 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: port_decls.h declares D_800A4050, whose records are larger than on the N64. D_800A4460 is its entry [0][20],
+ * and 0x374 bytes before that is entry [0][3]. */
+extern u8 D_800A9458[];
+#else
 extern u8 D_800A4050[], D_800A4460[], D_800A9458[];
+#endif
 extern u8 D_8004FD94[], D_8004FD50[], D_8004FD70[], D_8004FDC0[], D_8004FDBC[], D_8004FDD0[], D_8004FDE0[];
 extern u8 D_8004FDF8[][8];
 extern u8 D_8004FDB4[], D_8004FDB8[], D_8004FDC4[], D_8004FDC8[], D_8004FDAC[], D_8004FD7C[], D_8004FDD8[], D_8004FD90[], D_8004FD28[];
@@ -21,12 +27,24 @@ void func_80019D88(s16 arg0, u8 *b) {
     s32 s0, a2, t;
     u32 s2;
     u8 *s4;
+#ifdef TARGET_PC
+    ModelPart *s6;
+#else
     u8 *s6;
+#endif
 
     s0 = (s16)arg0;
+#ifdef TARGET_PC
+    s6 = D_800A4050[s0];
+#else
     s6 = D_800A4050 + s0 * 0x5B0;
+#endif
     if (BS16(0x250) > 0) {
+#ifdef TARGET_PC
+        func_8000CAF8(&s6[20], BS16(0x250), BS16(0x252), 0x60, 0x20, B8(0x26C), 0);
+#else
         func_8000CAF8(s6 + 0x410, BS16(0x250), BS16(0x252), 0x60, 0x20, B8(0x26C), 0);
+#endif
     }
     func_80019C54(s0, b + 0x1E0, D_8004FD94, BU8(0x255));
     s2 = 0;
@@ -63,7 +81,9 @@ void func_80019D88(s16 arg0, u8 *b) {
         }
     }
     if (BU8(0x254) & 0x20) {
+#ifndef TARGET_PC /* on PC, the code below indexes the parts */
         s32 off;
+#endif
         switch (D_800A9458[(s16)arg0]) {
         case 0: a2 = 0xE; t = 0xF; break;
         case 1: a2 = 0x10; t = 0x11; break;
@@ -75,21 +95,36 @@ void func_80019D88(s16 arg0, u8 *b) {
         case 7:
         default: a2 = 0xA; t = 0xB; break;
         }
+#ifndef TARGET_PC /* on PC, the code below indexes the parts */
         off = (s16)arg0 * 0x5B0;
+#endif
+#ifdef TARGET_PC
+        func_8000CAF8(&s6[20], 0x1A, a2, 0xC0, 0x20, 0, 0);
+        func_8000CAF8(&s6[3], 0x1B, t, 0xC0, 0x20, 0, 0);
+#else
         func_8000CAF8(off + D_800A4460, 0x1A, a2, 0xC0, 0x20, 0, 0);
         func_8000CAF8(off + D_800A4460 - 0x374, 0x1B, t, 0xC0, 0x20, 0, 0);
+#endif
     }
     if (BU8(0x257) & 0x80) {
         s32 i1 = (s16)arg0;
         func_800199CC(i1, b + 0x150, D_8004FD7C, 0xE0, 0);
         if (BS16(0x24C) > 0) {
+#ifdef TARGET_PC
+            func_8000CAF8(&s6[20], BS16(0x24C), BS16(0x24E), 0x80, 0x20, 0, 0);
+#else
             func_8000CAF8(s6 + 0x410, BS16(0x24C), BS16(0x24E), 0x80, 0x20, 0, 0);
+#endif
         }
         func_80019B38(i1, b + 0x218, D_8004FDD8, B8(0x256));
     } else {
         s32 i1;
         if (BS16(0x24C) > 0) {
+#ifdef TARGET_PC
+            func_8000CAF8(&s6[20], BS16(0x24C), BS16(0x24E), 0x80, 0x20, 0, 0);
+#else
             func_8000CAF8(s6 + 0x410, BS16(0x24C), BS16(0x24E), 0x80, 0x20, 0, 0);
+#endif
         }
         i1 = (s16)arg0;
         func_80019B38(i1, b + 0x218, D_8004FDD8, B8(0x256));

@@ -30,7 +30,11 @@ s32 func_801269DC(B *a, B *b) {
     B *s2;
     s32 x;
     u16 h;
+#ifdef TARGET_PC /* on PC, the arguments are passed: on the N64, a and b are still in a0 and a1 at the call */
+    if (func_8012E2D8((struct Man *)a, (struct Man *)b) & 8) a->u78 |= 0x80;
+#else
     if (func_8012E2D8() & 8) a->u78 |= 0x80;
+#endif
     if (b->u14 == 0x1B) func_8011D05C(b, -0xA);
     h = b->u80;
     if (h & 8) return 0;

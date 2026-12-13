@@ -18,7 +18,13 @@ typedef struct EE {
 } EE;
 extern EE D_80159990[];
 
+#ifdef TARGET_PC
+s32 func_8011D100(void *arg0, u32 mode) {
+    /* PC: port_decls.h declares the record void *, because each caller has a type of its own for it. */
+    E *e = arg0;
+#else
 s32 func_8011D100(E *e, u32 mode) {
+#endif
     s16 ae;
     char pad[1];
 

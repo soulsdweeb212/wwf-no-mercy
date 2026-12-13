@@ -15,7 +15,15 @@ typedef struct Obj8010EEE8 {
     s32 val;
 } Obj8010EEE8;
 
+#ifdef TARGET_PC
+/* PC: the N64 function returns nothing, but both of its paths leave v, the word they load last, in v0, and a caller
+ * reads it there. The PC returns it. port_decls.h declares the record void *, as each caller has a type of its own
+ * for it. */
+s32 func_8010EEE8(void *obj, s32 arg1, s32 arg2) {
+    Obj8010EEE8 *arg0 = obj;
+#else
 void func_8010EEE8(Obj8010EEE8 *arg0, s32 arg1, s32 arg2) {
+#endif
     s32 v;
     if (arg0->flags & 1) {
         arg0->v = D_80146130[arg1];
@@ -25,4 +33,7 @@ void func_8010EEE8(Obj8010EEE8 *arg0, s32 arg1, s32 arg2) {
         v = D_8014D208[arg1];
     }
     if (arg2) arg0->val = v;
+#ifdef TARGET_PC
+    return v;
+#endif
 }

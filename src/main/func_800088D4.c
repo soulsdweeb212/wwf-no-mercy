@@ -18,13 +18,23 @@ s32 func_80008824(s32);
 u8 *func_8000A888(s32, s32);
 #endif
 
+#ifdef TARGET_PC
+/* PC: the first parameter is the address of the name code, an s32 on the N64. */
+s32 func_800088D4(u8 *arg0, s32 arg1) {
+#else
 s32 func_800088D4(s32 arg0, s32 arg1) {
+#endif
     s32 id;
     s32 w;
     s32 width;
     u8 *p;
 
+#ifdef TARGET_PC
+    /* PC: the N64 code leaves arg0 in a0 for func_80008720. */
+    id = func_80008720(arg0);
+#else
     id = func_80008720();
+#endif
     p = func_8000A888(id, func_80008824(arg0));
     width = 0;
     if (*p != 0) {

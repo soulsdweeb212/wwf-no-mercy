@@ -27,7 +27,14 @@ typedef struct S_800EB5E0 {
     s32 f350;
 } S;
 
+#ifdef TARGET_PC
+void func_800EB5E0(void *arg0, s32 b) {
+    /* PC: port_decls.h declares the record void *, because each caller has a type of its own for it. */
+    S *a = arg0;
+
+#else
 void func_800EB5E0(S *a, s32 b) {
+#endif
     if (a->f14 != 0x30) {
         a->f1C = a->f14;
         a->f20 = a->f18;

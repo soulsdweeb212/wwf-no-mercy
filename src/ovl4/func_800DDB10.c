@@ -121,10 +121,12 @@ void func_800E1830(s16);
 
 void func_800DDB10(u8 men) {
     SprParam p;
+#ifndef TARGET_PC /* on PC, func_80003C94 returns its descriptors, which nothing here reads */
     s32 file0[4];
     s32 file1[4];
     s32 file2[4];
     s32 file3[4];
+#endif
     u32 i;
     u32 j;
     u16 save = D_80047EB0;
@@ -291,11 +293,21 @@ void func_800DDB10(u8 men) {
             func_800DC818(&D_80155508[i], &D_80155178[2]);
         }
     }
+#ifdef TARGET_PC
+    func_80003C94(0x396, D_80155F90);
+    func_80003C94(0x394, D_80156860);
+    func_80003C94(0x395, D_80156880[4]);
+#else
     func_80003C94(file0, 0x396, D_80155F90);
     func_80003C94(file1, 0x394, D_80156860);
     func_80003C94(file2, 0x395, D_80156880[4]);
+#endif
     for (i = 0; i < 4; i++) {
+#ifdef TARGET_PC
+        func_80003C94(0x395, D_80156880[i]);
+#else
         func_80003C94(file3, 0x395, D_80156880[i]);
+#endif
         D_80155B30[i].picture = D_80156880[i];
         D_80155B30[i].palette = D_80156860;
         func_800DC3F8(&D_80155B50[i]);

@@ -54,7 +54,12 @@ s32 func_8011C5AC(Task *task) {
     if (D_80097EC0 & 0x10000) {
         return 0;
     }
+#ifdef TARGET_PC
+    /* PC: the N64 call passes no argument: task is still in a0, where the callee reads it. The PC passes it. */
+    func_8012EAC4(D_8014D238[func_8011B168(task)], 100.0f, &v.x);
+#else
     func_8012EAC4(D_8014D238[func_8011B168()], 100.0f, &v);
+#endif
     if (func_8012D58C(task->unk2C, &v)) {
         func_8012EAC4(task->unk2C->unk10C, 1.0f, &front);
         if (func_8012EF14(&front, &task->unk2C->unk348->unk18) > -0.707106781) {

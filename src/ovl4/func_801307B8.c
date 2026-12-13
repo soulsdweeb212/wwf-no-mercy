@@ -17,7 +17,11 @@ s32 func_801307B8(Man *man, s32 arg1, s32 kind) {
     s32 anim;
     s32 n;
 
+#ifdef TARGET_PC /* on PC, 0 for the a1 that the N64 leaves unset: no result of func_8013061C depends on it */
+    n = func_8013061C((u8 *)man, 0);
+#else
     n = func_8013061C(man);
+#endif
     switch (kind) {
     case 1:
         if (man->unkEF & 1) {

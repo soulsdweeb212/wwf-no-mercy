@@ -1,8 +1,15 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the matrices hold floats, as port_decls.h declares the functions that take them. */
+typedef struct Mtx40 {
+    f32 m[4][4];
+} Mtx40;
+#else
 typedef struct Mtx40 {
     s32 m[16];
 } Mtx40;
+#endif
 typedef struct Bone {
     f32 pos[3];
     f32 rot[3];
@@ -57,24 +64,41 @@ void func_80012BE0(s16 p) {
         j = D_80047EF8[i];
         k = p * 0x1810;
         t = &D_80091CC0[j];
+#ifdef TARGET_PC
+        /* PC: an address stays a pointer. */
+        joint = (Joint *)((u8 *)t + k);
+#else
         joint = (Joint *)(k + (s32)t);
+#endif
         b = &D_800A1130[p][j];
         rot = b->rot;
         parent = D_80047F0C[j];
         if (parent != 0) {
+#ifdef TARGET_PC
+            func_80038B20(mats[parent].m, D_80047ED0[j * 2] - D_80047ED0[parent * 2],
+#else
             func_80038B20(&mats[parent], D_80047ED0[j * 2] - D_80047ED0[parent * 2],
+#endif
                           D_80047ED0[j * 2 + 1] - D_80047ED0[parent * 2 + 1], 0.0f, rot, &b->rot[1], &b->rot[2]);
         }
         func_80010E50(&mats[j], b->pos[0], b->pos[1], b->pos[2]);
         func_80010FC4(&mats[j], b->rot[0], b->rot[1], b->rot[2]);
         if (D_80047F40[j] == -1) {
+#ifdef TARGET_PC
+            func_80038AC0(m.m, -D_80047ED0[j * 2], -D_80047ED0[j * 2 + 1], 0.0f);
+#else
             func_80038AC0(&m, -D_80047ED0[j * 2], -D_80047ED0[j * 2 + 1], 0.0f);
+#endif
         } else {
             func_80038A00(&m, D_80047F54[D_8006A268[p]], D_80047F68[D_8006A268[p]], D_80047F7C[D_8006A268[p]]);
             func_80010FC4(&m, D_80047FE0[D_80047F40[j]][D_8006A268[p]] - D_80047ED0[j * 2],
                           D_80047FB8[D_8006A268[p]] - D_80047ED0[j * 2 + 1], D_80047FCC[D_8006A268[p]]);
         }
+#ifdef TARGET_PC
+        func_80001E08(m.m, mats[j].m, joint->mtx.m);
+#else
         func_80001E08(&m, &mats[j], &joint->mtx);
+#endif
         {
             Bone *e = &D_800A1130[p][j];
             e->prevRot[0] = e->rot[0];

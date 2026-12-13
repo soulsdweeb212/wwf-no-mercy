@@ -13,7 +13,15 @@
 #define ROW(i) \
     x0 = a[i][0]; x1 = a[i][1]; x2 = a[i][2]; x3 = a[i][3]; \
     COL(i, 0) COL(i, 1) COL(i, 2) COL(i, 3)
+#ifdef TARGET_PC
+/* PC: port_decls.h declares the matrices void *, because the callers have several types for them. */
+void func_80001E08(void *aIn, void *bIn, void *out) {
+    f32 (*a)[4] = aIn;
+    f32 (*b)[4] = bIn;
+    f32 (*c)[4] = out;
+#else
 void func_80001E08(f32 a[4][4], f32 b[4][4], f32 c[4][4]) {
+#endif
     f32 x0, x1, x2, x3, s;
     ROW(0)
     ROW(1)

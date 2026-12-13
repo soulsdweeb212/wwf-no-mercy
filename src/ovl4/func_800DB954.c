@@ -4,7 +4,11 @@ extern s16 D_801531A4;
 extern s16 D_801531A6;
 extern s16 D_801531A8;
 extern s16 D_801531AA;
+#ifdef TARGET_PC /* on PC, a pointer: it holds an address */
+extern void *D_801531AC;
+#else
 extern s32 D_801531AC;
+#endif
 extern s8 D_801531B0;
 extern s16 D_801532B0;
 extern s16 D_801532B2;

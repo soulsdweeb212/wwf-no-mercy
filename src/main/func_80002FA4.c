@@ -18,7 +18,9 @@ void bcopy(void *, s32, s16);
 extern s32 D_80062DB0;
 extern s32 D_80062C20;
 
+#ifndef TARGET_PC /* on PC, declared below, with the types of its definition */
 s16 func_800028B4(s32 *, s16, s16);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80002BB4 */
 s32 func_80002BB4(s32, s32);
 #endif
@@ -30,8 +32,16 @@ extern s32 *D_80061D40[];
 
 s16 func_80004B7C(s16 a, s16 b, s16 c);
 
+#ifdef TARGET_PC
+/* PC: the frame record and the display list are addresses, s32 on the N64. */
+s16 func_800028B4(Gfx **, s16, s16);
+
+s16 func_80002FA4(void *a, s16 b, s16 c) {
+    Gfx *sp10;
+#else
 s16 func_80002FA4(s32 a, s16 b, s16 c) {
     s32 sp10;
+#endif
     s32 t;
     s16 r;
     sp10 = func_80002BB4(a, c == 0);

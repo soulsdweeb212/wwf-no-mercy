@@ -20,6 +20,27 @@ void func_8000161C(void *);
 s32 func_80010980(S88 *p, s32 cnt);
 #endif
 
+#ifdef TARGET_PC
+/* PC: the record is port.h's ModelPool, whose two blocks are addresses. A command has 8 bytes on the N64, 16 here. */
+void func_8001089C(void *pool, u16 a, u16 b) {
+    ModelPool *p = pool;
+
+    if (p->vtx != NULL) {
+        func_8000093C(p->vtx);
+        p->vtx = NULL;
+    }
+    p->vtxUsed = 0;
+    p->vtxCap = a;
+    p->vtx = func_800007D4(a * 16);
+    if (p->cmd != NULL) {
+        func_8000093C(p->cmd);
+        p->cmd = NULL;
+    }
+    p->cmdUsed = 0;
+    p->cmdCap = b;
+    p->cmd = func_800007D4(b * sizeof(Gfx));
+}
+#else
 void func_8001089C(S88 *p, u16 a, u16 b) {
     if (p->a != 0) {
         func_8000093C(p->a);
@@ -36,6 +57,7 @@ void func_8001089C(S88 *p, u16 a, u16 b) {
     p->m = b;
     p->b = func_800007D4(b * 8);
 }
+#endif
 
 
 typedef struct A2 {

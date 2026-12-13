@@ -23,7 +23,13 @@ void initIdentityMatrix4x4(void *);
  * row vectors, so view x proj takes a point from the world into clip space. func_800022D8 multiplies each object's
  * matrix (+0x5C) by D_80062BA8 into the object's +0x9C; func_8000214C reads it too. The first parameter is not used
  * (the assembly never reads a0): the callers pass their frame record there, which func_800015A4 then writes. */
+#ifdef TARGET_PC
+/* PC: the three parameters are addresses, s32 on the N64: the frame record, which is not used, and two matrices. */
+void func_80001580(void *arg0, void *arg1, void *arg2) {
+    (void)arg0;
+#else
 void func_80001580(s32 arg0, s32 arg1, s32 arg2) {
+#endif
     func_80001E08(arg2, arg1, D_80062BA8);
 }
 

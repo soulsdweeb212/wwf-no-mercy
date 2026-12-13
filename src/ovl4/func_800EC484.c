@@ -33,7 +33,13 @@ f32 func_8012EA74(void *, void *);
 #endif
 void func_800E144C(s8, s8);
 
+#ifdef TARGET_PC
+s32 func_800EC484(void *arg0, s32 flag) {
+    /* PC: port_decls.h declares the record void *, because each caller has a type of its own for it. */
+    Wrestler *w = arg0;
+#else
 s32 func_800EC484(Wrestler *w, s32 flag) {
+#endif
     Cand c[4];
     Cand tmp;
     s32 i, j, n, id;

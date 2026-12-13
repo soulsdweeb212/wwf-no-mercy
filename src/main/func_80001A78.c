@@ -13,6 +13,11 @@ s32 func_80001918(u8, s32, s32);
 #endif
 extern u8 D_80043611;
 
+#ifdef TARGET_PC
+/* PC: arg1 is the address of four bytes, an s32 on the N64. */
+void func_80001A78(s32 arg0, u8 *arg1) {
+#else
 void func_80001A78(s32 arg0, s32 arg1) {
+#endif
     func_80001918(D_80043611, arg0 & 0xFF, arg1);
 }

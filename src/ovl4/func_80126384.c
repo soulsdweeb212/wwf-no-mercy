@@ -60,12 +60,19 @@ s32 func_80126384(Man *man) {
     s32 part;
     f32 reach;
     f32 dist;
+#ifndef TARGET_PC
     f32 unset;
+#endif
 
     if (man->unkA4 < man->unk2F0 || man->unk2F1 < man->unkA4) {
         return -1;
     }
+#ifdef TARGET_PC
+    /* PC: func_80120D98 reads the man in a0; the PC passes him. */
+    func_80120D98(man, 0, 0, list);
+#else
     func_80120D98(unset, 0, 0, list);    /* the ROM does not set a0 (it still holds man) */
+#endif
     if (man->unk78 & 8) {
         for (i = 0; list[i] != -1; i++) {
             if (list[i] < 100) {

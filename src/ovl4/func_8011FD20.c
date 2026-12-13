@@ -18,7 +18,13 @@ extern void func_80131BD0(s32, f32 *);
 extern f32 func_80131C40(s32, s32);
 #endif
 
+#ifdef TARGET_PC
+u16 func_8011FD20(void *rec0, s32 arg1) {
+    /* PC: port_decls.h declares the record void *, because each caller has a type of its own for it. */
+    u8 *arg0 = rec0;
+#else
 u16 func_8011FD20(u8 *arg0, s32 arg1) {
+#endif
     f32 v[3];
     f32 f;
     f = func_80131C40(*(s32 *)(arg0 + 0x2C), 2);

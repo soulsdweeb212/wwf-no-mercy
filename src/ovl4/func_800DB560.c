@@ -1,6 +1,10 @@
 #include "common.h"
 
+#ifdef TARGET_PC /* on PC, a command is port.h's Gfx: two pointer-wide words, 16 bytes */
+typedef Gfx G;
+#else
 typedef struct G_800DB560 { u32 w0; u32 w1; } G;
+#endif
 
 void func_800DB560(G **p, s32 a1, s32 a2, s32 a3, s32 a4) {
     G *g = *p;

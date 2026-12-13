@@ -22,10 +22,20 @@ void func_8000B280(void) {
     bzero(&D_800696C0, 0xD8);
     if (D_80047E90 == NULL) {
         buf = func_800007D4(0x46E0);
+#ifdef TARGET_PC
+        /* PC: port_decls.h declares D_80047E94 as a byte pointer. */
+        D_80047E94 = (u8 *)buf;
+#else
         D_80047E94 = buf;
+#endif
         bzero(buf, 0xD8);
         buf2 = func_800007D4(0x6660);
+#ifdef TARGET_PC
+        /* PC: port_decls.h declares D_80047E90 as a byte pointer. */
+        D_80047E90 = (u8 *)buf2;
+#else
         D_80047E90 = buf2;
+#endif
         bzero(buf2, 0x4E);
     }
     func_8000B1FC();

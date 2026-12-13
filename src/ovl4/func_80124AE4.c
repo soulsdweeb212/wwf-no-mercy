@@ -88,7 +88,13 @@ void func_80124AE4(A *a)
     case 0:
       if (!(top->unk74 & 0x80000))
     {
+#ifdef TARGET_PC
+      /* PC: the N64 call names one argument, but func_80112074 reads a second in a1, where top still is. The PC passes
+       * it. */
+      func_80112074(a->unk38, a->unk2C);
+#else
       func_80112074(a->unk38);
+#endif
     }
       if (a->unk2C->unk70 & 0x800)
     {
@@ -173,7 +179,14 @@ void func_80124AE4(A *a)
       p = a->unk2C;
       if (p->unk74 & 0x20040)
       {
+#ifdef TARGET_PC
+        /* PC: the N64 call passes no argument: p is still in a0, where func_801250C4 reads it, and a1, its second
+         * parameter, is not set. func_801250C4 sets that one itself when unk74 has one of the bits 0x1F00000, and the
+         * functions that set the bits tested here set one of those too, so the PC can pass any value. */
+        new_var = func_801250C4((struct Man *)p, 0);
+#else
         new_var = func_801250C4();
+#endif
         p = a->unk2C;
       }
       v1 = p->unk74;

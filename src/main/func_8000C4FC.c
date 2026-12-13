@@ -1,5 +1,31 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the record is a model part (port.h's ModelPart), whose addresses take 8 bytes each. As on the N64, everything
+ * but its last field, the pool, is cleared. */
+void func_8000C4FC(void *part) {
+    ModelPart *model = part;
+
+    model->loaded = 0;
+    model->triCount = 0;
+    model->vtxCount = 0;
+    model->firstVtx = 0;
+    model->unk4 = 0;
+    model->unk5 = 0;
+    model->unk6 = 0;
+    model->texWidth = 0;
+    model->texHeight = 0;
+    model->texSize = 0;
+    model->block = NULL;
+    model->vtx = NULL;
+    model->dl = NULL;
+    model->tri = NULL;
+    model->tex = NULL;
+    model->pal = NULL;
+    model->unk28 = 0;
+    model->unk2C = 0;
+}
+#else
 typedef struct Model {
     s8 unk0;
     s8 unk1;
@@ -42,3 +68,4 @@ void func_8000C4FC(Model *model) {
     model->unk28 = 0;
     model->unk2C = 0;
 }
+#endif

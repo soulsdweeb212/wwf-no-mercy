@@ -15,7 +15,13 @@ extern u16 D_80159458[4];
 
 s32 func_801128C8(Man *, Man *, s32);
 
+#ifdef TARGET_PC
+s32 func_80132FFC(void *arg0, s32 buttons, s32 attack, s32 mode) {
+    /* PC: port_decls.h declares the record void *, because each caller has a type of its own for it. */
+    Man *man = arg0;
+#else
 s32 func_80132FFC(Man *man, s32 buttons, s32 attack, s32 mode) {
+#endif
     s32 ready;
     s32 bits;
     s32 kind;

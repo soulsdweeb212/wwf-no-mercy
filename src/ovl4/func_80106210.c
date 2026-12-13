@@ -22,7 +22,9 @@ extern Vec3 D_8016B9C0;
 f32 func_8012EA74(Vec3 *, Vec3 *);
 s32 func_8012EA9C(Vec3 *, Vec3 *);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80132700 */
 void func_80132700(Vec3 *, s32, Vec3 *);
+#endif
 
 s32 func_80106210(void) {
     Vec3 tmp;

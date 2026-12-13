@@ -26,7 +26,9 @@ void func_800EB6D4(void *, s32);
 void func_800EC990(void *, void *, s32);
 #endif
 void func_8012265C(void *, void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80132FFC */
 s32 func_80132FFC(Man *, s32, s32, s32);
+#endif
 
 s32 func_8013A1A4(Man *man, Man *other) {
     func_8012265C(other, man, 0);

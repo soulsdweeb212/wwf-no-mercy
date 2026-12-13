@@ -69,7 +69,14 @@ typedef struct Cfg {
 
 u64 bits_read(u8 *, int, int);
 
+#ifdef TARGET_PC
+/* PC: arg1 is the address of the packed bytes, an s32 on the N64. port_decls.h declares the record void *, because
+ * the callers have views of their own. */
+void func_800063BC(void *dst, u8 *arg1) {
+    Cfg *cfg = dst;
+#else
 void func_800063BC(Cfg *cfg, s32 arg1) {
+#endif
     bits_read(0, 0, 0);
     cfg->unk0 = bits_read(arg1, 3, 1);
     cfg->unk1 = bits_read(arg1, 4, 1);

@@ -76,6 +76,12 @@ void func_80001340(void) {
 
     if (D_80043614 == 1) {
         D_80043614 = 0;
+#ifdef TARGET_PC
+        /* PC: D_57270 and D_57310 are ROM addresses, which the N64 build has as linker symbols. The PC does not link
+         * those, so they are numbers here, as in port.h. */
+        D_800BD94C = func_800007D4(0x57310 - 0x57270);
+        func_8000062C(0x57270, D_800BD94C, 0x57310 - 0x57270);
+#else
         {
             char *e = D_57310;
             char *s = D_57270;
@@ -83,6 +89,7 @@ void func_80001340(void) {
             D_800BD94C = func_800007D4(n);
             func_8000062C(s, D_800BD94C, n);
         }
+#endif
         func_80036B60(D_80060AA8, D_80060AC0, 0x10);
         func_80000590(D_80060AA0, D_80060AA8);
         func_80037520(D_8005E8F0, 3, func_80003138, 0, D_8005EAA0 + 0x2000, 0x46);

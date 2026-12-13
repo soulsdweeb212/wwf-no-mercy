@@ -18,7 +18,11 @@ extern u8 D_80158F11;
 extern s16 D_80158F12;
 extern u8 D_80158F13;
 extern char D_80158F18[];
+#ifdef TARGET_PC /* on PC, the floats that they are: func_8000E098 takes f32, and the N64 passes their bits */
+extern f32 D_80158FF4[3];
+#else
 extern s32 D_80158FF4[3];
+#endif
 extern f32 D_80159000[3];
 extern char D_8015900C[];
 extern f32 D_8015901C;

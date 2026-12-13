@@ -36,7 +36,12 @@ void func_80129F04(T *t) {
         t->b->st++;
         break;
     case 1:
+#ifdef TARGET_PC
+        /* PC: the N64 call passes no argument: t->b is still in a0, where the callee reads it. The PC passes it. */
+        func_800EE1E4((u8 *)t->b);
+#else
         func_800EE1E4();
+#endif
         func_8012F660(t, 0x480);
         break;
     }

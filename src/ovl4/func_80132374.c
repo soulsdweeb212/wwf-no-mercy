@@ -34,7 +34,14 @@ s32 func_8012E294(s32, s32);
 void func_8012E374(Vec3 *, Vec3 *, s32, Vec3 *);
 f32 func_8012EB34(Vec3 *, Vec3 *, Delta *);
 
+#ifdef TARGET_PC
+s16 func_80132374(void *arg0, void *arg1, s32 step) {
+    /* PC: port_decls.h declares the records void *, because each caller has types of its own for them. */
+    Task *task = arg0;
+    Vec3 *target = arg1;
+#else
 s16 func_80132374(Task *task, Vec3 *target, s32 step) {
+#endif
     f32 weight[3];
     Vec3 off;
     Delta delta;

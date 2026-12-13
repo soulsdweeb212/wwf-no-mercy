@@ -20,7 +20,9 @@ s32 func_8012A400(Man *);
 s32 func_8012E0DC(s32);
 s32 func_8012E294(s32, s32);
 s32 func_8012F660(void *, u16);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 void func_8012F848(Man *, s32, s32);
+#endif
 
 void func_8012B4B0(Task *task) {
     s32 angle;

@@ -32,7 +32,11 @@ int func_801203D0(F *a) {
     if (!(D_80097EC0 & 0x2000)) return 0;
     if (a->fE9 & 0x10) return 1;
     if (!(a->h82 & 4) || a->f14 == 3) {
+#ifdef TARGET_PC /* on PC, the argument is passed: on the N64, a is still in a0 at the call */
+        if (func_80138BE0((u8 *)a) == 0) return 0;
+#else
         if (func_80138BE0() == 0) return 0;
+#endif
     }
     return 1;
 }

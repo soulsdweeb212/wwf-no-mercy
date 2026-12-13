@@ -23,12 +23,23 @@ s32 func_80010980(S88 *p, s32 cnt);
 void func_80010800(u16 *p, u8 mode);
 #endif
 
+#ifdef TARGET_PC
+/* PC: z is the vertices' address (port_decls.h, MeshPart). */
+typedef struct A2 {
+    u8 pad[2];
+    s8 x;
+    s8 y;
+    void *z;
+} A2;
+_Static_assert(offsetof(A2, z) == offsetof(MeshPart, vtx), "A2's layout");
+#else
 typedef struct A2 {
     u8 pad[2];
     s8 x;
     s8 y;
     s32 z;
 } A2;
+#endif
 typedef struct B0 {
     u8 pad[0x2C];
     s16 x;
@@ -42,10 +53,18 @@ typedef struct A0 {
     s32 pad2;
     B0 *d;
 } A0;
+#ifdef TARGET_PC
+/* PC: the record is a model part (port.h's ModelPart); q is its list's address. */
+typedef struct A1 {
+    u8 pad[offsetof(ModelPart, dl)];
+    Gfx *q;
+} A1;
+#else
 typedef struct A1 {
     u8 pad[0x18];
     s32 q;
 } A1;
+#endif
 
 void func_8000E014(A0 *a, A1 *b, A2 *c) {
     B0 *d;

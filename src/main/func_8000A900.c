@@ -10,6 +10,20 @@ extern u8 D_800980D1[];
 
 s32 func_8000A9A8(u32 a);
 
+#ifdef TARGET_PC
+/* PC: the N64 function takes no parameters: its caller's a0 and a1 reach func_8000B530 and func_8000A690 unchanged,
+ * as their two arguments (no instruction before either jal writes a0 or a1). The PC takes them and passes them on.
+ * D_800980DC is the address of D_80097FE0 + 0xFC, inside the same records of 0x114 bytes; the PC names it so, because
+ * a variable of its own would be other memory. */
+extern u8 D_80097FE0[];
+
+u8 *func_8000A900(s32 a, s32 b) {
+    if (D_80047E90 != NULL) {
+        return func_8000B530(a, b) + 0x31;
+    }
+    return D_80097FE0 + 0xFC + func_8000A690(a, b) * 0x114;
+}
+#else
 u8 *func_8000A900(void) {
     u8 *p;
     if (D_80047E90 != 0) {
@@ -19,4 +33,5 @@ u8 *func_8000A900(void) {
     }
     return p;
 }
+#endif
 

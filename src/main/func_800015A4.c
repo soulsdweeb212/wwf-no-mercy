@@ -16,6 +16,12 @@ typedef struct Obj {
     s16 unk4;
 } Obj;
 
+#ifdef TARGET_PC
+/* PC: port_decls.h declares the record void *, because each file reads it through a view of its own. */
+void func_800015A4(void *frame, s16 arg1) {
+    Obj *obj = frame;
+#else
 void func_800015A4(Obj *obj, s16 arg1) {
+#endif
     obj->unk4 = arg1;
 }

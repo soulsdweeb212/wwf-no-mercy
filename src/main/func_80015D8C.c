@@ -30,11 +30,15 @@ typedef struct V16 { char pad[16]; } V16;
 typedef struct B16 { u8 b; char pad[15]; } B16;
 typedef struct W16 { s32 w; char pad[12]; } W16;
 extern Node D_80091CC0[][28];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_800A4050 and D_80070D20 */
 extern Rec D_800A4050[][28];
 extern V16 D_80070D20[];
+#endif
 extern s8 D_800484E0[];
+#ifndef TARGET_PC /* on PC, these are fields of port_decls.h's D_80076BC0 */
 extern B16 D_80076BC2[][4], D_80076BC3[][4];
 extern W16 D_80076BC4[][4];
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8000C58C and func_8000D284 */
 void func_8000C58C(Node *, Rec *, V16 *, s16, Node *, s32, Node *);
 void func_8000D284(Node *, Rec *, Node *, Node *);
@@ -46,7 +50,12 @@ s32 func_80018510(s16, s32);
 
 void func_80015D8C(Arg *arg0, s16 arg1) {
     Node *base;
+#ifdef TARGET_PC
+    /* PC: the records are port.h's ModelPart, which is larger than on the N64. */
+    ModelPart *rb;
+#else
     Rec *rb;
+#endif
     Arg *p;
     u32 i;
 
@@ -62,7 +71,11 @@ void func_80015D8C(Arg *arg0, s16 arg1) {
     base[19].unk8 = NULL;
     for (i = 22; i < 25; i++) {
         Node *n = &base[i];
+#ifdef TARGET_PC
+        Node *q = &base[i - 21];
+#else
         Node *q = (Node *)((i - 21) * sizeof(Node) + (u32)base);
+#endif
         n->unk18 = q->unk18;
         func_8000C58C(n, &rb[i], &D_80070D20[arg1], p->e[i].id, q, 0, NULL);
         q->unk4 = n;
@@ -94,7 +107,11 @@ void func_80015D8C(Arg *arg0, s16 arg1) {
             if ((arg0->unk254 & 0x80) && (s16)a == 0) {
             } else {
                 Node *n = &base[(s16)a + 25];
+#ifdef TARGET_PC
+                ModelPart *r = &rb[(s16)a + 25];
+#else
                 Rec *r = &rb[(s16)a + 25];
+#endif
                 Node *par = &base[(s16)b];
                 func_8000C58C(n, r, &D_80070D20[arg1], (p->e + 25)[(s16)a].id, par, 0, NULL);
                 base[(s16)a + 25].unk8 = par->unk4;
@@ -130,8 +147,15 @@ void func_80015D8C(Arg *arg0, s16 arg1) {
     base[26].unk14->unk24 = -5.0f;
     base[27].unk14->unk24 = -7.0f;
     for (i = 0; i < 4; i++) {
+#ifdef TARGET_PC
+        /* PC: on the N64, D_80076BC2 to D_80076BC4 are names for three fields of D_80076BC0's records. */
+        D_80076BC0[arg1][i].vtxCount = D_800A4050[arg1][D_800484E0[i]].vtxCount;
+        D_80076BC0[arg1][i].firstVtx = D_800A4050[arg1][D_800484E0[i]].firstVtx;
+        D_80076BC0[arg1][i].vtx = D_800A4050[arg1][D_800484E0[i]].vtx;
+#else
         D_80076BC2[arg1][i].b = D_800A4050[arg1][D_800484E0[i]].unk2;
         D_80076BC3[arg1][i].b = D_800A4050[arg1][D_800484E0[i]].unk3;
         D_80076BC4[arg1][i].w = D_800A4050[arg1][D_800484E0[i]].unk14;
+#endif
     }
 }

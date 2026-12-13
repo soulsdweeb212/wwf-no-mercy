@@ -83,13 +83,23 @@ void func_80123BD4(A *a) {
     switch (a->e->f18) {
     case 0:
         if (a->e->f14 == 0x62 && (a->e->fEF & 1)) {
+#ifdef TARGET_PC
+            /* PC: the N64 call passes no argument: a->e is still in a0, where the callee reads it. The PC passes it. */
+            func_8012F848(a->e, func_80142E24((u8 *)a->e) * 5 + 0x30CE, 3);
+#else
             func_8012F848(a->e, func_80142E24() * 5 + 0x30CE, 3);
+#endif
             func_800EC880(a->e, 0x68);
         } else {
             E *e = a->e;
             s32 sel = e->f14;
             if (sel == 0x28) {
+#ifdef TARGET_PC
+                /* PC: a->e is still in a0 here too. */
+                func_8012F848(a->e, func_80142E24((u8 *)a->e) * 5 + 0x30CD, 3);
+#else
                 func_8012F848(a->e, func_80142E24() * 5 + 0x30CD, 3);
+#endif
                 func_800EC880(a->e, 0x6E);
             } else {
                 v1 = D_801469B0;

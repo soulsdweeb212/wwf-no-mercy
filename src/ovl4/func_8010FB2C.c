@@ -39,7 +39,13 @@ void func_8010FB2C(Arg *arg0) {
                 if (func_8012E040(0x12C) != 0) {
                     if (func_8012E040(0x1F4) != 0) {
                         arg0->unk2C->unk74 = 0x100000;
+#ifdef TARGET_PC
+                        /* PC: the N64 call leaves func_801250C4's second argument unset. unk74 is 0x100000 here, and
+                         * for that func_801250C4 sets it itself before it reads it: the PC can pass any value. */
+                        func_8012F848(arg0->unk2C, func_801250C4((struct Man *)arg0->unk2C, 0), 3);
+#else
                         func_8012F848(arg0->unk2C, func_801250C4(arg0->unk2C), 3);
+#endif
                         arg0->unk2C->unk18 = 2;
                         return;
                     }

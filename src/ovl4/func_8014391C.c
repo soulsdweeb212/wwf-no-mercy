@@ -14,10 +14,20 @@ void func_80141880(void *, s32);
 s32 func_80142E24(void);
 #endif
 void func_8014391C(S *s) {
+#ifdef TARGET_PC
+    /* PC: 0x40800000 is the bits of 4.0f, which the N64 passes in a1. The PC must pass the float itself. */
+    func_8012C928(s->o, 4.0f, 0, 0xFFFFE);
+#else
     func_8012C928(s->o, 0x40800000, 0, 0xFFFFE);
+#endif
     switch (s->o->k) {
     case 0:
+#ifdef TARGET_PC
+        /* PC: the N64 call passes no argument: s->o is still in a0, where the callee reads it. The PC passes it. */
+        func_8012F848(s->o, func_80142E24((u8 *)s->o) + 0x30E3, 3);
+#else
         func_8012F848(s->o, func_80142E24() + 0x30E3, 3);
+#endif
         s->o->k++;
         break;
     case 1:

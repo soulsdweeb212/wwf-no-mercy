@@ -10,7 +10,12 @@ typedef struct Spr {
     char pad0[8];
     s16 unk8;
     s16 unkA;
+#ifdef TARGET_PC
+    /* PC: the record is a model part (port.h's ModelPart). */
+    char padC[offsetof(ModelPart, tex) - 0xC];
+#else
     char padC[0x14];
+#endif
     Tex *unk20;
     u8 *unk24;
 } Spr;
@@ -31,10 +36,21 @@ void func_80003C94(FileInfo *, u16, void *);
 void func_8000C674(void *, u16);
 #endif
 
+#ifdef TARGET_PC
+/* PC: the callers have views of their own of the record. */
+void func_8000CAF8(void *part, s16 tex, s16 pal, u8 off, u8 n, s8 a, s8 b) {
+    Spr *spr = part;
+#else
 void func_8000CAF8(Spr *spr, s16 tex, s16 pal, u8 off, u8 n, s8 a, s8 b) {
+#endif
+#ifdef TARGET_PC
+    /* PC: func_80003C94 returns its descriptor, which the N64 callers give a buffer for in a0. */
+    ResDesc info;
+#else
     FileInfo info;
     FileInfo sp20;
     FileInfo sp30;
+#endif
     Tex *buf1;
     u16 *buf2;
     s16 w, h;
@@ -57,10 +73,18 @@ void func_8000CAF8(Spr *spr, s16 tex, s16 pal, u8 off, u8 n, s8 a, s8 b) {
     if (tex != 0 && pal != 0) {
         func_80003BD0(&info, tex);
         buf1 = func_800007D4(info.size);
+#ifdef TARGET_PC
+        func_80003C94(tex, buf1);
+#else
         func_80003C94(&sp20, tex, buf1);
+#endif
         func_80003BD0(&info, pal);
         buf2 = (u16 *)func_800007D4(info.size);
+#ifdef TARGET_PC
+        func_80003C94(pal, buf2);
+#else
         func_80003C94(&sp30, pal, buf2);
+#endif
         w = 1 << buf1->unk6;
         h = 1 << buf1->unk7;
         h2 = h;
@@ -130,7 +154,11 @@ void func_8000CAF8(Spr *spr, s16 tex, s16 pal, u8 off, u8 n, s8 a, s8 b) {
             }
             d = spr->unk24 + off * 2;
             if (D_80047EB0 == 1) {
+#ifdef TARGET_PC
+                func_8000C674((u16 *)d, rows / 2);
+#else
                 func_8000C674(d, rows / 2);
+#endif
             }
         }
         func_8000093C(buf2);

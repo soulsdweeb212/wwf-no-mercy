@@ -17,7 +17,9 @@ typedef struct Task {
     Man *unk2C;
 } Task;
 s32 func_800ED9C4(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 void func_8012F848(Man *, s32, s32);
+#endif
 
 s32 func_80128770(Task *arg0) {
     s32 anim;

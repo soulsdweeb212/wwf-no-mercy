@@ -32,8 +32,12 @@ typedef struct S40 {
 } S40;
 extern u16 D_800484F0;
 extern s16 D_80070D12[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80070D20 */
 extern S10 D_80070D20[];
+#endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80070D60 */
 extern S410 D_80070D60[];
+#endif
 extern S1130 D_80071DA0[];
 extern s8 D_80076260[];
 extern s16 D_80076264[];
@@ -41,12 +45,16 @@ extern u8 D_8007626C[];
 extern s16 D_80076270[];
 extern s8 D_80076278[];
 extern s8 D_80076CF0[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80076CF8 */
 extern s32 D_80076CF8[][2];
+#endif
 extern s8 D_80091CB4;
 extern SDC D_80091CC0[][28];
 extern u8 D_80097FD8;
 extern s8 D_800A10D9[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_800A4050 */
 extern S34 D_800A4050[][28];
+#endif
 extern s8 D_800A84F0[];
 extern s8 D_800A8970;
 extern S270 D_800A8980[];
@@ -58,13 +66,23 @@ void func_80001684(SDC *, s32);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8000A900 */
 s32 func_8000A900(s16, s16);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000AA24 */
 s16 func_8000AA24(s16, s16);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8000C548 */
 void func_8000C548(SDC *, S34 *, s32, f32, f32, f32);
 #endif
+#ifdef TARGET_PC
+void func_8001089C(void *, u16, u16);
+#else
 void func_8001089C(S10 *, s32, s32);
+#endif
 void func_800148F0(s16, S40 *, s16);
+#ifdef TARGET_PC
+void func_80015388(void *, void *);
+#else
 void func_80015388(S1130 *, S410 *);
+#endif
 void func_80016464(S270 *, s16, s32);
 void func_8001A4A4(s16, s16, S40 *, s32);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8001AC44 */
@@ -76,7 +94,11 @@ void func_800140B4(s16 p, s16 arg1, s16 arg2) {
     u32 i;
     u32 j;
     SDC *joint;
+#ifdef TARGET_PC
+    ModelPart *o;
+#else
     S34 *o;
+#endif
     S270 *e;
 
     if (D_800484F0 != 0) {
@@ -88,11 +110,24 @@ void func_800140B4(s16 p, s16 arg1, s16 arg2) {
             D_80076278[i] = -1;
             D_800A10D9[i] = 0;
             D_800A84F0[i] = 0x32;
+#ifdef TARGET_PC
+            D_80070D20[i].vtx = NULL;
+            D_80070D20[i].cmd = NULL;
+#else
             D_80070D20[i].unk0 = 0;
             D_80070D20[i].unk8 = 0;
+#endif
             D_80070D12[i] = 0;
             for (j = 0; j < 2; j++) {
+#ifdef TARGET_PC
+                /* PC: the N64 code runs i to 3, so it also clears the next row, and for p 3 the eight bytes behind
+                 * the table, which no symbol names. The PC stays inside the table. */
+                if (p * 2 + i < 8) {
+                    D_80076CF8[p + i / 2][i % 2] = NULL;
+                }
+#else
                 D_80076CF8[p][i] = 0;
+#endif
             }
             D_80076CF0[p] = 0;
         }
@@ -141,6 +176,10 @@ void func_800140B4(s16 p, s16 arg1, s16 arg2) {
     e = &D_800A8980[p];
     func_80016464(e, p, 0);
     func_80016464(e, p, 1);
+#ifdef TARGET_PC
+    func_80015388(&D_80071DA0[p], D_80070D60[p]);
+#else
     func_80015388(&D_80071DA0[p], &D_80070D60[p]);
+#endif
     D_80076260[p] = 1;
 }

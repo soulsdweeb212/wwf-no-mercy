@@ -11,10 +11,17 @@ void func_800173C0(s32);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800DB560 */
 void func_800DB560(s32 *, s16, s16, s16, s32);
 #endif
+#ifdef TARGET_PC /* on PC, the display list's address takes 8 bytes: an s32 would keep half of it */
+void func_800DBE60(Gfx **, void *);
+
+void func_800DB6C0(Gfx **arg0) {
+    Gfx *sp18;
+#else
 void func_800DBE60(s32 *, s16 *);
 
 void func_800DB6C0(s32 *arg0) {
     s32 sp18;
+#endif
     s16 *p;
 
     if (D_801531A0 >= 0) {

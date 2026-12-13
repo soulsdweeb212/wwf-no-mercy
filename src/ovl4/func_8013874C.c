@@ -44,7 +44,12 @@ void func_8013874C(T *t) {
         break;
     case 3:
         if (t->b->hA2 <= 0) {
+#ifdef TARGET_PC
+            /* PC: the N64 call passes no argument: t->b is still in a0, where the callee reads it. The PC passes it. */
+            func_80138994((struct F_80138994 *)t->b);
+#else
             func_80138994();
+#endif
             func_8012F848(t->b, 0x2F3C, 2);
             func_800EB6D4(t->b, 0xA);
             t->b->st = s;

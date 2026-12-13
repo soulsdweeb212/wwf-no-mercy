@@ -18,7 +18,12 @@ void initializeTransformNode(void *arg0, u8 arg1, s32 arg2, s32 arg3, f32 arg4);
 /* Registers the transform node's +0x14 value in the D_80060BA0 table (no-op if
  * already present). */
 void func_8000161C(void *arg0) {
+#ifdef TARGET_PC
+    /* PC: the node's +0x14 value is an address (func_80001684 stores it as a pointer). */
+    void *v = *(void **)((u8 *)arg0 + 0x14);
+#else
     s32 v = *(s32 *)((u8 *)arg0 + 0x14);
+#endif
     u32 i;
 
     for (i = 0; i < D_800619B2; i++) {

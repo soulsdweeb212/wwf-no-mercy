@@ -34,8 +34,12 @@ typedef struct Task {
 extern u16 D_80159250[];
 extern s32 D_8014D1D8[];
 s32 func_8011BF68(Man *, Man *, u16 *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 void func_8012F848(Man *, s32, s32);
+#endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80134420 */
 void func_80134420(Man *, Man *, s32);
+#endif
 s32 func_801356A4(Man *, Man *);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E13C and func_80132EEC */
 s32 func_8012E13C(s32, s32);

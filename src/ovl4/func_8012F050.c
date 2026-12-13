@@ -31,7 +31,15 @@ f32 func_8012F000(void *, Vec3f *, Vec3f *);
 #endif
 s32 func_8012F328(Tri *, Vec3f *);
 
+#ifdef TARGET_PC
+s32 func_8012F050(void *arg0, void *arg1, void *arg2, void *outN, f32 *outD, s32 mode) {
+    /* PC: port_decls.h declares the records void *, because each caller has types of its own for them. */
+    Vec3f *a = arg0;
+    Vec3f *b = arg1;
+    Tri *src = arg2;
+#else
 s32 func_8012F050(Vec3f *a, Vec3f *b, Tri *src, Vec3f *outN, f32 *outD, s32 mode) {
+#endif
     Vec3f sp10;
     Vec3f sp20;
     Vec3f sp30;

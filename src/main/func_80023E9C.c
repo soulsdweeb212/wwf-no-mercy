@@ -1,10 +1,17 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the records are port.h's SpritePair, two addresses. */
+typedef SpritePair P8;
+#else
 typedef struct P8 { s32 a, b; } P8;
+#endif
 typedef struct O2 { u32 f0; u8 p[0x20]; f32 f24; } O2;
 typedef struct Ob { u8 p[0x14]; O2 *f14; u8 q[0xC4]; } Ob;
 typedef struct Q8C { s32 fm4; u8 f0, p1; s8 f2, f3; s32 f4, f8, fC, f10, f14, f18, f1C, f20, f24, f28; u8 pad[0x5C]; } Q8C;
+#ifndef TARGET_PC /* on PC, port_decls.h's D_80085720 has these records */
 typedef struct B608 { u8 f0; u8 p[0x607]; } B608;
+#endif
 typedef struct V16 { u8 p[16]; } V16;
 extern u8 D_80052B84[], D_80052B88[], D_80052B8C[], D_80052B90[], D_80052B94[], D_80052B98[], D_80052B9C[], D_80052BA0[], D_80052BA4[];
 extern u8 D_80052BA8[], D_80052BAC[], D_80052BB0[], D_80052BB4[], D_80052BB8[], D_80052BBC[], D_80052BC0[], D_80052BC4[], D_80052BC8[];
@@ -14,15 +21,61 @@ extern u8 D_80052C14[], D_80052C18[], D_80052C1C[], D_80052C20[], D_80052C24[], 
 extern u8 D_80052C38[], D_80052C3C[], D_80052C40[], D_80052C44[], D_80052C48[], D_80052C4C[], D_80052C50[], D_80052C54[], D_80052C58[];
 extern u8 D_80052C5C[], D_80052C60[], D_80052C64[], D_80052C68[], D_80052C6C[], D_80052C70[], D_80052C74[], D_80052C78[];
 extern u8 D_80052C8C[], D_80052C90[], D_80052C94[], D_80052C98[], D_80052C9C[], D_80052CA0[], D_80052CA4[], D_80052CA8[];
+#ifdef TARGET_PC
+/* PC: port_decls.h declares D_80084DF0, the table of these display lists; the N64 code names its other entries as
+ * symbols of their own. */
+#define D_80084DF4 (D_80084DF0[1])
+#define D_80084DF8 (D_80084DF0[2])
+#define D_80084DFC (D_80084DF0[3])
+#define D_80084E00 (D_80084DF0[4])
+#define D_80084E04 (D_80084DF0[5])
+#define D_80084E08 (D_80084DF0[6])
+#define D_80084E0C (D_80084DF0[7])
+#define D_80084E10 (D_80084DF0[8])
+#define D_80084E14 (D_80084DF0[9])
+#define D_80084E18 (D_80084DF0[10])
+#define D_80084E1C (D_80084DF0[11])
+#define D_80084E20 (D_80084DF0[12])
+#define D_80084E24 (D_80084DF0[13])
+#define D_80084E28 (D_80084DF0[14])
+#define D_80084E2C (D_80084DF0[15])
+#define D_80084E30 (D_80084DF0[16])
+#define D_80084E34 (D_80084DF0[17])
+#define D_80084E38 (D_80084DF0[18])
+#define D_80084E3C (D_80084DF0[19])
+#define D_80084E40 (D_80084DF0[20])
+#define D_80084E44 (D_80084DF0[21])
+#define D_80084E48 (D_80084DF0[22])
+#define D_80084E4C (D_80084DF0[23])
+#define D_80084E50 (D_80084DF0[24])
+#define D_80084E58 (D_80084DF0[26])
+#define D_80084E5C (D_80084DF0[27])
+#define D_80084E60 (D_80084DF0[28])
+#define D_80084E64 (D_80084DF0[29])
+#else
 extern s32 D_80084DF0, D_80084DF4, D_80084DF8, D_80084DFC, D_80084E00, D_80084E04, D_80084E08, D_80084E0C, D_80084E10, D_80084E14;
 extern s32 D_80084E18, D_80084E1C, D_80084E20, D_80084E24, D_80084E28, D_80084E2C, D_80084E30, D_80084E34, D_80084E38, D_80084E3C;
 extern s32 D_80084E40, D_80084E44, D_80084E48, D_80084E4C, D_80084E50, D_80084E58, D_80084E5C, D_80084E60, D_80084E64;
+#endif
 extern u8 D_80084E78[], D_80084EE0[], D_80084F48[], D_80084F80[], D_80084FE8[], D_80085020[], D_80085058[], D_80085090[], D_800850C8[];
 extern u8 D_80085100[], D_80085138[], D_80085170[], D_800851A8[], D_80085210[], D_80085248[], D_80085280[], D_800852B8[], D_800852F0[];
 extern u8 D_80085328[], D_80085360[], D_80085398[], D_800853D0[], D_80085408[], D_80085440[], D_800854A8[], D_800855E0[], D_80085618[];
 extern u8 D_80085680[], D_800856B8[];
+#ifndef TARGET_PC /* on PC, D_80085D20 is a field of D_80085720's first record (port_decls.h) */
 extern B608 D_80085D20[];
+#endif
+#ifdef TARGET_PC
+/* PC: these records and commands are larger than on the N64, whose sizes the N64 code steps by. */
+extern u8 D_80088268[];
+extern MeshRing D_800885E8[4];
+extern MeshPart D_80088678[4];
+extern TexPart D_800886B8[4];
+extern ModelPool D_80088708[4];
+extern SpritePair D_80088AB8[2];
+extern Gfx D_80088AD0[2][0x40];
+#else
 extern u8 D_80088268[], D_800885E8[], D_80088678[], D_800886B8[], D_80088708[], D_80088AB8[], D_80088AD0[];
+#endif
 extern V16 D_80088158[], D_80088ED0[];
 extern P8 D_80088198[];
 extern s8 D_8008826F[], D_80088F11[];
@@ -66,7 +119,11 @@ void func_80023E9C(void) {
     Ob *o;
 
     if ((D_8009EDB0 & 0x1000) && D_80097FD8 == 1) {
+#ifdef TARGET_PC
+        D_80084DF0[0] = func_80010314(D_80084E78, D_80052B88, D_80052B8C, 2);
+#else
         D_80084DF0 = func_80010314(D_80084E78, D_80052B88, D_80052B8C, 2);
+#endif
         D_80084DF4 = func_80010314(D_80084EE0, D_80052B94, D_80052B98, 2);
         D_80084DF8 = func_80010314(D_80084F48, D_80052BA0, D_80052BA4, 1);
         D_80084DFC = func_80010314(D_80084F80, D_80052BAC, D_80052BB0, 2);
@@ -79,7 +136,11 @@ void func_80023E9C(void) {
         D_80084E18 = func_80010314(D_80085138, D_80052C00, D_80052C04, 1);
         D_80084E44 = func_80010314(D_80085398, D_80052C5C, D_80052C60, 1);
     } else {
+#ifdef TARGET_PC
+        D_80084DF0[0] = func_80010314(D_80084E78, D_80052B84, D_80052B8C, 2);
+#else
         D_80084DF0 = func_80010314(D_80084E78, D_80052B84, D_80052B8C, 2);
+#endif
         D_80084DF4 = func_80010314(D_80084EE0, D_80052B90, D_80052B98, 2);
         D_80084DF8 = func_80010314(D_80084F48, D_80052B9C, D_80052BA4, 1);
         D_80084DFC = func_80010314(D_80084F80, D_80052BA8, D_80052BB0, 2);
@@ -119,7 +180,11 @@ void func_80023E9C(void) {
     for (i = 0; i < 0x1A; i++) {
         if (i < 0xC) func_8000F944(&D_80088198[i], 0x10AF + i, 0x10A2 + i);
         else func_8000F944(&D_80088198[i], 0x10AF + i, 0x10AE);
+#ifdef TARGET_PC
+        func_80010800(D_80088198[i].pal, 1);
+#else
         func_80010800(D_80088198[i].b, 1);
+#endif
     }
     lim = ((D_80097FD8 == 3) ? 0x1E : 0) | 6;
     for (i = 0; i < 7; i++) {
@@ -127,7 +192,11 @@ void func_80023E9C(void) {
             if (i != 6) {
                 o = &D_80084630[i];
                 func_800015B4(o, 3, 0.0f, 0.0f, 0.0f);
+#ifdef TARGET_PC
+                func_80010688(o, D_80084E78, D_80084DF0[0], 0);
+#else
                 func_80010688(o, D_80084E78, D_80084DF0, 0);
+#endif
                 func_8000161C(o);
                 o->f14->f0 |= 0x80;
             }
@@ -144,15 +213,32 @@ void func_80023E9C(void) {
         D_800A9C6C[i].f20 = 0;
         D_800A9C6C[i].f24 = 0;
         D_800A9C6C[i].f28 = 0;
+#ifdef TARGET_PC
+        D_80085720[i].frame = 0;
+#else
         D_80085D20[i].f0 = 0;
+#endif
         D_80088268[i] = 0;
     }
+#ifdef TARGET_PC
+    for (i = 0; i < 4; i++) func_8000DDA4(&D_800885E8[i]);
+#else
     for (i = 0; i < 4; i++) func_8000DDA4(D_800885E8 + i * 0x24);
+#endif
     for (i = 0; i < 4; i++) {
+#ifdef TARGET_PC
+        func_8001089C(&D_80088708[i], 0x24, 0x16);
+        func_8000D514(&D_80088678[i], &D_80088708[i], 0x1C);
+#else
         func_8001089C(D_80088708 + i * 0x10, 0x24, 0x16);
         func_8000D514(D_80088678 + i * 0x10, D_80088708 + i * 0x10, 0x1C);
+#endif
     }
+#ifdef TARGET_PC
+    for (i = 0; i < 4; i++) func_8000D688(&D_800886B8[i], 0x28, 0x27);
+#else
     for (i = 0; i < 4; i++) func_8000D688(D_800886B8 + i * 0x14, 0x28, 0x27);
+#endif
     for (i = 0; i < 4; i++) {
         o = &D_80088278[i];
         func_800015B4(o, 3, 0.0f, 0.0f, 0.0f);
@@ -168,10 +254,17 @@ void func_80023E9C(void) {
     func_8001072C(p++, 0x1C, -0x1A, 0x1E7, 0x1E7, 0, 0, 0, 0xFF);
     func_8001072C(p++, -0x1C, 0x1A, 7, 7, 0, 0, 0, 0xFF);
     func_8001072C(p, 0x1C, 0x1A, 0x1E7, 7, 0, 0, 0, 0xFF);
+#ifdef TARGET_PC
+    func_8000F944(&D_80088AB8[0], 0x10E9, 0x10E8);
+    func_8000F944(&D_80088AB8[1], 0x10EB, 0x10EA);
+    func_80023AC4(&D_80088AB8[0], D_80088AD0[0], base);
+    func_80023AC4(&D_80088AB8[1], D_80088AD0[1], base);
+#else
     func_8000F944(D_80088AB8, 0x10E9, 0x10E8);
     func_8000F944(D_80088AB8 + 8, 0x10EB, 0x10EA);
     func_80023AC4(D_80088AB8, D_80088AD0, base);
     func_80023AC4(D_80088AB8 + 8, D_80088AD0 + 0x200, base);
+#endif
     for (i = 0; i < 4; i++) {
         o = &D_80088748[i];
         func_800015B4(o, 3, 0.0f, 0.0f, 0.0f);

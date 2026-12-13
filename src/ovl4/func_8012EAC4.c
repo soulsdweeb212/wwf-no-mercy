@@ -3,7 +3,9 @@
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012ECA0 */
 void func_8012ECA0(f32 *);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012ED0C */
 void func_8012ED0C(f32, f32);
+#endif
 f32 func_8012E158(s32);
 f32 func_80036460(f32);
 f32 func_80034EF0(f32);

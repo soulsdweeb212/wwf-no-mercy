@@ -63,12 +63,21 @@ typedef struct Bits {
     u16 pos;
 } Bits;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800266D0 */
 void func_800266D0(Bits *, u8 *, u8);
+#endif
 u32 func_80026798(Bits *, u32);
 
 /* unpacks a set of looks, 0x17 bytes of bit fields */
+#ifdef TARGET_PC
+/* PC: port_decls.h declares the record void *, because the callers have views of their own. */
+void func_8001AC44(u8 *packed, void *dst) {
+    Looks *looks = dst;
+    Bits bits;
+#else
 void func_8001AC44(u8 *packed, Looks *looks) {
     Bits bits;
+#endif
 
     func_800266D0(&bits, packed, 0x17);
     looks->unk0 = func_80026798(&bits, 5);

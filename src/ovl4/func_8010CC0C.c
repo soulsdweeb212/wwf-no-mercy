@@ -112,7 +112,11 @@ void func_8010CC0C(void) {
                 break;
             }
             func_80143B94(6, buf);
+#ifdef TARGET_PC
+            b = &buf[D_8015A6F0->v9C]; /* PC: the N64 adds the offset to the address in a u32, which is too narrow */
+#else
             b = (B30 *)(D_8015A6F0->v9C * sizeof(B30) + (u32)buf);
+#endif
             dx = s->x44 + b->x * D_80150718 - D_8016B8E8->px;
             dz = s->x4C + b->z * D_80150718 - D_8016B8E8->pz;
             if (func_8012ED0C(dx, dz) < 20.0f) {

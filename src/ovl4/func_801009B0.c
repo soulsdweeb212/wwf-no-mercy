@@ -207,7 +207,13 @@ void func_801009B0(void) {
                         func_800FCEB4(0x6F);
                         return;
                     }
+#ifdef TARGET_PC
+                    /* PC: func_80102120 writes a0 and a1 before it reads them, and passes a2 and a3 on to
+                     * func_801022F0, which reads neither, so any value does. */
+                    if (func_80102120(NULL, 0, NULL, 0)) {
+#else
                     if (func_80102120()) {
+#endif
                         func_800FCEB4(0x70);
                         return;
                     }

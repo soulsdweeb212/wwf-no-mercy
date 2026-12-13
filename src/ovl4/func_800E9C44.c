@@ -7,7 +7,9 @@ struct A { char p[0x2C]; struct B *b; struct B *e; };
 extern int func_80130878(void *, int);
 #endif
 extern void func_800EB948(void *, int);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C00C */
 extern void func_8012C00C(void *, float);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C928 and func_8012CA7C */
 extern void func_8012C928(void *, float, int, int);
 extern void func_8012CA7C(void *, void *, int, int);

@@ -1,8 +1,17 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: a display-list command is two pointer-wide words (port.h's Gfx); the tag G is the one that port_decls.h gives
+ * the entries of D_80151FDC. */
+typedef struct G {
+    uintptr_t w0, w1;
+} G;
+_Static_assert(sizeof(G) == sizeof(Gfx), "G must be as large as port.h's Gfx");
+#else
 typedef struct G {
     u32 w0, w1;
 } G;
+#endif
 
 typedef struct Node {
     s32 flags;
@@ -44,9 +53,11 @@ extern s8 D_80151FEC[6];
 extern s16 D_80151FF2;
 extern s16 D_80151FF4;
 extern s16 D_80151FF8;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80152000 and func_800007D4 */
 extern void *D_80152000[0x29];
 
 void *func_800007D4(u32);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800015B4 */
 void func_800015B4(Model *, s32, f32, f32, f32);
 #endif
@@ -63,10 +74,16 @@ void func_800E4B48(s32);
 s16 func_800E4B54(void);
 
 void func_800DAAE4(void) {
+#ifdef TARGET_PC
+    ResDesc desc;
+#else
     s32 desc[4];
+#endif
     f32 proj[4][4];
     f32 view[4][4];
+#ifndef TARGET_PC /* on PC, func_80003C94 returns its descriptor, which nothing here reads */
     s32 buf[4];
+#endif
     u32 i;
     s32 id;
     G *g;
@@ -83,17 +100,28 @@ void func_800DAAE4(void) {
     D_80151F00.node->unk24 = -5000.0f;
     D_80151F00.node->unk20 = 100.0f;
     for (i = 0; i < 3; i++) {
+#ifdef TARGET_PC /* on PC, room for the same 0x200 commands, which are 16 bytes each, not 8 */
+        g = func_800007D4(0x200 * (u32)sizeof(G));
+#else
         g = func_800007D4(0x1000);
+#endif
         D_80151FDC[i] = g;
         g->w0 = 0xDF000000;
         g->w1 = 0;
     }
     for (i = 0; i < 0x29; i++) {
         id = i + 0x4C5;
+#ifdef TARGET_PC
+        func_80003BD0(&desc, id);
+        p = func_800007D4(desc.size);
+        D_80152000[i] = p;
+        func_80003C94(id, p);
+#else
         func_80003BD0(desc, id);
         p = func_800007D4(desc[2]);
         D_80152000[i] = p;
         func_80003C94(buf, id, p);
+#endif
     }
     for (i = 0; i < 6; i++) {
         D_80151FEC[i] = 0;

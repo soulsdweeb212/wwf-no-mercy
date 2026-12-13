@@ -27,7 +27,14 @@ s32 func_8012E294(s32, s32);
 s32 func_8012EA9C(Vec3 *, Vec3 *);
 #endif
 
+#ifdef TARGET_PC
+s32 func_801117E4(void *arg0, void *arg1, s32 flags) {
+    /* PC: port_decls.h declares the records void *, because each caller has types of its own for them. */
+    Man *man = arg0;
+    Man *other = arg1;
+#else
 s32 func_801117E4(Man *man, Man *other, s32 flags) {
+#endif
     s32 angle;
 
     if (!(man->unk86 & 0x20)) {

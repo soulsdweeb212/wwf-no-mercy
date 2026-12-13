@@ -7,7 +7,11 @@ s32 func_800E15E0(void *, s32, s32);
 u8 func_800E161C(s32);
 extern char D_80155F90;
 
+#ifdef TARGET_PC /* on PC, arg0 is the address of the picture that func_800E1540 writes to */
+s32 func_800E1658(u8 *arg0, s32 arg1, u8 arg2) {
+#else
 s32 func_800E1658(s32 arg0, s32 arg1, u8 arg2) {
+#endif
     s32 b, a, i, j, x, y;
     s32 v;
     b = 0;

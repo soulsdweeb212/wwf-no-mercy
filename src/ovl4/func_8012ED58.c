@@ -8,7 +8,17 @@ extern char D_8014D19C;
 extern f64 D_80151108;
 extern f64 D_80151110;
 
+#ifdef TARGET_PC
+/* PC: a is the address of a vector, which an s32 cannot hold on PC. */
+s32 func_8012ED58(void *a) {
+#else
+#ifdef TARGET_PC
+/* PC: a is the address of a vector, which an s32 cannot hold on PC. */
+s32 func_8012ED58(void *a) {
+#else
 s32 func_8012ED58(s32 a) {
+#endif
+#endif
     f64 t;
     s32 r;
     r = 0xF00;

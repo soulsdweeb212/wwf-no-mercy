@@ -21,7 +21,11 @@ extern R2 D_800785C8[];
 extern u8 D_800785CC[], D_8007885C, D_8007A2A8[], D_8007A3B0[], D_8007AB28[], D_8007AB40[], D_8007AC08[];
 extern u8 D_8005089C;
 extern s8 D_8005089D;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_8007AC04 */
 extern s32 D_8007AC04, D_80097EC0;
+#else
+extern s32 D_80097EC0;
+#endif
 extern u8 D_80097FD8;
 extern u16 D_8009FDE0;
 extern Q D_800A1204[];

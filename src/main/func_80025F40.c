@@ -26,7 +26,13 @@ typedef struct Flash { u8 frame; s8 on; } Flash;
 extern s8 D_80052914[][8], D_800529E4[][8], D_80052AB4[][8];
 extern Obj D_80084630[], D_80088278[], D_80088748[], D_80088F18;
 extern Hold D_8008826F[];
+#ifdef TARGET_PC
+/* PC: D_80088AD0 holds two display lists, whose commands have 8 bytes on the N64 and 16 here. */
+extern Gfx D_80088AD0[2][0x40];
+extern u8 D_80088ED0[];
+#else
 extern u8 D_80088AD0[], D_80088ED0[];
+#endif
 extern Flash D_80088F10[];
 extern u8 D_80089037;
 extern Wrestler D_80091CC0[];
@@ -144,7 +150,11 @@ void func_80025F40(void) {
         if (D_80088F10[i].on != -1) {
             o = &D_80088748[i];
             o->pal = D_80091CC0[i].part[1].pal;
+#ifdef TARGET_PC
+            func_80023598(o, D_80088ED0, D_80088AD0[(D_80088F10[i].frame >> 1) & 1], 4);
+#else
             func_80023598(o, D_80088ED0, &D_80088AD0[(D_80088F10[i].frame << 8) & 0x200], 4);
+#endif
             func_80034B50(o->mtx, 0.0f, -D_800A11A8[i].pos.x - x, D_800A11A8[i].pos.y - y, D_800A11A8[i].pos.z - z);
             func_80010FC4(o->mtx, -D_800A11A8[i].pos.x, D_800A11A8[i].pos.y, D_800A11A8[i].pos.z);
             func_80002268(o);

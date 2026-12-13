@@ -35,7 +35,11 @@ void func_801057BC(void) {
         break;
     case 1:
         if (D_8015A6F0->unk48 == 0x10 || D_8015A6F0->unk24 != step || D_8015A6F0->unk56 != D_80159618->unk14 || --D_8015A6F0->unk18 < 0) {
+#ifdef TARGET_PC /* on PC, only the argument that func_800FCEB4 reads: it writes a1 before it reads it */
+            func_800FCEB4(0);
+#else
             func_800FCEB4(0, step);
+#endif
         }
         break;
     }

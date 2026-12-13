@@ -5,7 +5,13 @@ typedef struct B_ {
     char p8c[0x18]; s16 hA4; char pa6[0x253]; u8 b2F9;
 } B;
 typedef struct { char p0[0x2C]; B *b; B *c; } T;
+#ifdef TARGET_PC
+/* PC: func_8012C474's third argument. The N64 loads the word and passes it in a2 as it is (lw a2); the ROM's words here
+ * are floats (1.0f to 10.0f), and the PC must pass a float as one. */
+extern f32 D_8014D268[];
+#else
 extern int D_8014D268[];
+#endif
 extern int func_80130170();
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C474 */
 extern void func_8012C474();

@@ -22,7 +22,11 @@ s32 func_80130690(Man *man, s32 arg1, s32 angle) {
     s32 diff;
     s32 n;
 
+#ifdef TARGET_PC /* on PC, 0 for the a1 that the N64 leaves unset: no result of func_8013061C depends on it */
+    anim = func_8013061C((u8 *)man, 0);
+#else
     anim = func_8013061C(man);
+#endif
     if (man->unkEF & 1) {
         anim = func_80142E24(man) * 7 + 0x306D;
     } else if (func_8011CC80(man, man->unkE7) < 15.0) {

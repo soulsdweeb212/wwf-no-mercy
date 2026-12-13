@@ -2,7 +2,12 @@
 
 typedef struct { char pad[0x24]; float f; } F;
 typedef struct E { char p0[4]; struct E *u4; char p1[0xC]; F *u14; u8 u18; char p2[0xDC - 0x19]; } E;
+#ifdef TARGET_PC
+/* PC: the records are port.h's ModelPart, which is larger than on the N64. */
+typedef ModelPart G;
+#else
 typedef struct { char p[0x34]; } G;
+#endif
 extern u8 D_8004804C[];
 extern u8 D_80048060[];
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8000C548 and func_8000C58C */

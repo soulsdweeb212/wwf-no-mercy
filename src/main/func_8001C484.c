@@ -1,7 +1,12 @@
 #include "common.h"
 
 typedef struct { u8 x[0xDC]; } A_t;
+#ifdef TARGET_PC
+/* PC: the records are port.h's ModelPart, which is larger than on the N64. */
+typedef ModelPart B_t;
+#else
 typedef struct { u8 x[0x34]; } B_t;
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8000D3F8 */
 extern int func_8000D3F8(A_t *, B_t *);
 #endif
@@ -15,7 +20,9 @@ extern int func_8001EF40();
 extern A_t D_800785B0[], D_8007A3B0[];
 extern B_t D_80079B30[], D_8007A9B8[];
 extern u8 D_8007A048[], D_8007A080[], D_8007A228[], D_8007A370[], D_8007AC08[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_8007A044, D_8007A07C, D_8007A220, D_8007A36C and D_8007AC04 */
 extern s32 D_8007A044, D_8007A07C, D_8007A220, D_8007A36C, D_8007AC04;
+#endif
 extern u32 D_8007D790;
 extern s16 D_8007D798;
 extern u8 D_80097FD8;

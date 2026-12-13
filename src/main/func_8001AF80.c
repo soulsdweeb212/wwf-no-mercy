@@ -3,14 +3,24 @@
 extern u8 D_800A8BD4[];
 s32 func_8001A948(s16 arg0);
 
+#ifdef TARGET_PC
+/* PC: a command is port.h's Gfx. */
+typedef Gfx G;
+#else
 typedef struct { u32 w0, w1; } G;
+#endif
 extern u16 D_80047EB2;
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8001AEE0 */
 void func_8001AEE0(G *arg0);
 #endif
 
 struct E { u8 p0[2]; s16 x; u8 p1[11]; u8 y; };
+#ifdef TARGET_PC
+/* PC: the record is a model part (port.h's ModelPart); e is its vertices' address. */
+struct V { u8 pad[2]; s8 n; u8 pad2[offsetof(ModelPart, vtx) - 3]; struct E *e; };
+#else
 struct V { u8 pad[2]; s8 n; u8 pad2[0x11]; struct E *e; };
+#endif
 void func_8001AF80(struct V *arg0, s8 arg1, s32 arg2) {
     s8 i = 0;
     struct E *e = arg0->e;

@@ -39,11 +39,19 @@ void func_8012FA78(void) {
             }
             if (*q <= 0) {
                 if (AT(off)->f2ED == 0) {
+#ifdef TARGET_PC
+                    cur = AT(off); /* PC: the N64 adds the offset to the address in an s32, which is too narrow */
+#else
                     cur = (E *)(off + (s32)base);
+#endif
                     func_8012F9CC(cur, v, *w);
                     continue;
                 }
+#ifdef TARGET_PC
+                cur = AT(off); /* PC: as above */
+#else
                 cur = (E *)(off + (s32)base);
+#endif
                 func_8012F980(cur, AT(off)->fA6, 0);
             }
             func_8012F9CC(&base[i], v, *w);

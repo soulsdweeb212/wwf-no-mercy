@@ -31,9 +31,17 @@ void func_800220D0(S220D0 *p, s16 a, s16 b, s32 c, f32 x, f32 y);
 #endif
 
 void func_8002360C(s16 a, u8 b) {
+#ifdef TARGET_PC
+    /* PC: D_80085D21 to D_80085D23 are state bytes of the first record of D_80085720 (port_decls.h), which is larger
+     * than on the N64. */
+    D_80085720[a].type = b;
+    D_80085720[a].idx = 0;
+    D_80085720[a].timer = 0;
+#else
     D_80085D21[a * 0x608] = b;
     D_80085D22[a * 0x608] = 0;
     D_80085D23[a * 0x608] = 0;
+#endif
     D_8009FF78[a] = b;
 }
 

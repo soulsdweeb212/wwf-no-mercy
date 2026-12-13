@@ -42,11 +42,15 @@ extern TexIdx D_80048040[];
 extern u16 D_80048A48[];
 extern s8 D_80048A49[][2];
 extern s16 D_80070D0A[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80070D20 */
 extern S10 D_80070D20[];
+#endif
 extern u8 D_80076CF0[];
 extern S1810 D_80092E0C[];
 extern u8 D_80097FD8;
+#ifndef TARGET_PC /* on PC, the code uses port_decls.h's D_800A4050 */
 extern S5B0 D_800A4460[];
+#endif
 extern Player D_800A8980[];
 
 void func_8001092C(void *);
@@ -103,9 +107,18 @@ void func_800148F0(s16 arg0, Attire *x, s16 arg2) {
         D_80070D0A[n] = D_80048A48[x->unk0];
         if (D_80097FD8 == 3) {
             if (D_800A8980[n].unk254 & 2) {
+#ifdef TARGET_PC
+                /* PC: D_800A4460 is D_800A4050[0][20], whose records are larger than on the N64. */
+                func_80010A50(n, &D_800A4050[n][20], D_80048040[idx].b, D_80048040[idx].c);
+#else
                 func_80010A50(n, &D_800A4460[n], D_80048040[idx].b, D_80048040[idx].c);
+#endif
                 func_80038A00(&D_80092E0C[n], 0.025f, 0.025f, 0.025f);
+#ifdef TARGET_PC
+                func_80010C84(n, &D_800A4050[n][20], 0.0f);
+#else
                 func_80010C84(n, &D_800A4460[n], 0);
+#endif
                 D_80076CF0[n] = 1;
             } else if (D_80076CF0[n] == 1) {
                 D_80076CF0[n] = 0;

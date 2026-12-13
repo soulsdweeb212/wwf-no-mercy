@@ -14,7 +14,13 @@ f32 func_8012EA74(void *, void *);
 s32 func_8012F050(Vec *, Vec *, void *, s32, s32, s32);
 #endif
 void func_80143B94(s32, void *);
+#ifdef TARGET_PC
+s32 func_80144098(void *rec0, f32 arg1) {
+    /* PC: port_decls.h declares the record void *, because each caller has a type of its own for it. */
+    Vec *arg0 = rec0;
+#else
 s32 func_80144098(Vec *arg0, f32 arg1) {
+#endif
     u8 buf[0x60];
     Vec a, b;
     s32 i;

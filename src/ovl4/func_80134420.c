@@ -65,7 +65,14 @@ void func_801351E4(Man *, s32, s32, f32);
 void func_8013533C(Man *, Man *);
 
 /* where a state starts: the position and the angle the man is moved to, in how many frames */
+#ifdef TARGET_PC
+void func_80134420(void *arg0, void *arg1, s32 dirs) {
+    /* PC: port_decls.h declares the records void *, because each caller has types of its own for them. */
+    Man *man = arg0;
+    Man *other = arg1;
+#else
 void func_80134420(Man *man, Man *other, s32 dirs) {
+#endif
     Vec3 base;
     Vec3 off;
     Vec3 pos;

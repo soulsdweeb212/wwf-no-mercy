@@ -17,6 +17,13 @@ extern s32 D_80057188;
  * both set by func_80000A90. Its only caller, func_80001340, registers D_80060AA0 with the queue D_80060AA8
  * (16 messages), which the render thread func_80003138 reads. func_800005BC removes a client again.
  * The comment here used to say "push a message onto the event list", which was wrong. */
+#ifdef TARGET_PC
+/* PC: both parameters are addresses (the client record and its message queue), s32 on the N64. */
+void func_80000590(void *client, void *mq) {
+    func_80000D38(&D_80057188, client, mq);
+}
+#else
 void func_80000590(s32 arg0, s32 arg1) {
     func_80000D38(&D_80057188, arg0, arg1);
 }
+#endif

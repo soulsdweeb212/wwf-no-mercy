@@ -6,13 +6,22 @@ typedef struct { char p0[2]; s16 f2; u16 f4; char p6[0xA]; } Ent;
 #ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct { u32 w0; u32 w1; } Gfx;
 #endif
+#ifdef TARGET_PC
+/* PC: the record is a model part (port.h's ModelPart). */
+typedef struct { char p0[2]; s8 f2; char p3[offsetof(ModelPart, vtx) - 3]; Ent *f14; Gfx *f18;
+                 char p1c[sizeof(ModelPart) - offsetof(ModelPart, tri)]; } B;
+_Static_assert(sizeof(B) == sizeof(ModelPart) && offsetof(B, f18) == offsetof(ModelPart, dl), "B's layout");
+#else
 typedef struct { char p0[2]; s8 f2; char p3[0x11]; Ent *f14; Gfx *f18; char p1c[0x18]; } B;
+#endif
 extern A D_800771D0[];
 extern B D_80077C20[];
 extern f32 D_80077E90[];
 extern s32 D_80077EC0;
 extern u16 D_80050860[];
+#ifndef TARGET_PC /* on PC, the code uses port_decls.h's D_80050878, whose physical address D_50878 is */
 extern char D_50878;
+#endif
 extern void func_80002268(void *);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8000C548 and func_8000C58C */
 extern void func_8000C548(void *, void *, s32, f32, f32, f32);
@@ -38,7 +47,11 @@ void func_8001EB18(void) {
         g = bbase[i].f18;
         { Gfx *_g = g++; _g->w0 = 0xE200001C; _g->w1 = 0x504240; }
         { Gfx *_g = g++; _g->w0 = 0xE3000A01; _g->w1 = 0; }
+#ifdef TARGET_PC
+        { Gfx *_g = g++; _g->w0 = 0xDE000000; _g->w1 = DL_ADDR(D_80050878); }
+#else
         { Gfx *_g = g++; _g->w0 = 0xDE000000; _g->w1 = (u32)&D_50878; }
+#endif
         base[i].f14->f0 = 0;
         base[i].f14->f24 = -3000.0f;
         e = bbase[i].f14;

@@ -40,7 +40,12 @@ void func_800025B0(s16 arg0, unsigned char arg1, s8 arg2)
     tbl = D_80061D40;
     off = (arg0 << 6) + 0x38;
     flag = D_800619B8;
+#ifdef TARGET_PC
+    /* PC: the table's entries are addresses of records that each file reads through a view of its own. */
+    pp = (N **)D_80060BA0;
+#else
     pp = D_80060BA0;
+#endif
     do
     {
       if ((*flag) == (arg1 & 0xFF))

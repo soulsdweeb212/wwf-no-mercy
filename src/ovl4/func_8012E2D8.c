@@ -17,7 +17,14 @@ s32 func_8012E0DC(s32);
 s32 func_8012E13C(s32, s32);
 #endif
 
+#ifdef TARGET_PC
+u16 func_8012E2D8(void *arg0, void *arg1) {
+    /* PC: port_decls.h declares the records void *, because each caller has types of its own for them. */
+    Man *a = arg0;
+    Man *b = arg1;
+#else
 u16 func_8012E2D8(Man *a, Man *b) {
+#endif
     s32 angle = func_8012EA9C(&a->unk120, &b->unk120);
     u16 flags = 0;
 

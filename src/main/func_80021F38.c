@@ -39,7 +39,12 @@ void func_80021F38(s32 arg0, s16 arg1) {
         o->f0 = 1;
         o->f2C = 0x18;
         o->f2E = 0;
+#ifdef TARGET_PC
+        /* PC: f30 is an address. The record is a work block, whose PC layout is still to be made. */
+        o->f30 = e->f0C + i * 0xC0;
+#else
         o->f30 = (s32)(e->f0C + i * 0xC0);
+#endif
         o->fC = -0xBB + i * 0x4A;
         o->f10 = 200.0f;
         row[i] = o;

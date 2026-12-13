@@ -26,11 +26,15 @@ void func_800E2110(void) {
             func_80014678(i);
             D_800A10CC[i] = 0;
         } while (0);
+#ifdef TARGET_PC /* on PC, no test of the address: both branches do the same */
+        p++;
+#else
         if ((s32)p < 0) {
             p++;
         } else {
             p++;
         }
+#endif
     }
     func_80024AE4();
     func_80025B4C();

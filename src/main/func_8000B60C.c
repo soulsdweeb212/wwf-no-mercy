@@ -1,9 +1,19 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, declared below, with the types of its definition */
 s32 func_8001A9A0();
+#endif
 s32 bzero();
 
+#ifdef TARGET_PC
+/* PC: the first parameter is an address, an s32 on the N64. */
+void func_8001A9A0(s8 *, u8 *);
+
+void func_8000B60C(void *record, u8 *a) {
+    u8 *arg0 = record;
+#else
 void func_8000B60C(s32 arg0, u8 *a) {
+#endif
     u8 b[0x3F];
     bzero(b, 0x3F);
     b[0] = a[0];
@@ -44,5 +54,9 @@ void func_8000B60C(s32 arg0, u8 *a) {
     b[0x37] = a[0x24];
     b[0x39] = a[0xB];
     b[0x3C] = a[0x25];
+#ifdef TARGET_PC
+    func_8001A9A0((s8 *)b, arg0 + 0x31);
+#else
     func_8001A9A0(b, arg0 + 0x31);
+#endif
 }

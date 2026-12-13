@@ -6,10 +6,19 @@ typedef struct Gfx {
     u32 w1;
 } Gfx;
 #endif
+#ifdef TARGET_PC
+/* PC: the records are port.h's SpritePair, two addresses. */
+typedef SpritePair Tex;
+#else
 typedef struct Tex {
     u8 *unk0;
     u32 unk4;
 } Tex;
+#endif
+#ifdef TARGET_PC
+/* PC: port_decls.h declares the record and D_80085720. */
+typedef EffectLists Fx;
+#else
 typedef struct Fx {
     Gfx dl[3][0x40];
     u8 frame;
@@ -18,6 +27,7 @@ typedef struct Fx {
     s8 timer;
     char pad604[4];
 } Fx;
+#endif
 typedef struct S8C {
     u8 unk0;
     char pad1[2];
@@ -27,7 +37,14 @@ typedef struct S8C {
 typedef struct SDC {
     char pad0[0xDC];
 } SDC;
+#ifdef TARGET_PC
+/* PC: a word is as wide as a pointer, so a 32-bit command word is cast to u32, and an address goes through DL_ADDR.
+ * */
+#define GFX(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
+#define GFX_ADDR(pkt, a, p) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = DL_ADDR(p); }
+#else
 #define GFX(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (b); }
+#endif
 extern u16 D_80047EB0;
 extern u8 D_80052CB4[];
 extern u8 D_80052CBC[];
@@ -83,7 +100,11 @@ void func_8002365C(s16 n) {
             gfx = func_80023250(&D_80088198[idx + D_80052CBC[type]], gfx, type);
             GFX(gfx++, 0xD9DFFFFB, 0);
             GFX(gfx++, 0xE3001001, 0xC000);
+#ifdef TARGET_PC
+            GFX_ADDR(gfx++, 0x01004008, &D_80088158);
+#else
             GFX(gfx++, 0x01004008, func_80034AE0(&D_80088158));
+#endif
             GFX(gfx++, 0x06000204, 0x40206);
             GFX(gfx++, 0xE7000000, 0);
             GFX(gfx++, 0xD9FFFFFF, 0x200004);

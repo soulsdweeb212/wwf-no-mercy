@@ -4,14 +4,26 @@ extern u8 D_80144820[];
 
 s32 func_800E161C(u8 c);
 
+#ifdef TARGET_PC /* on PC, port.h's SpritePair: func_800DDB10 stores a picture's and a palette's address in each */
+extern SpritePair D_80155B30[];
+#else
 typedef struct { s32 a; s32 b; } P8;
 extern P8 D_80155B30[];
+#endif
 extern u8 D_801578C0[];
+#ifdef TARGET_PC /* on PC, as src/main/bcopy.c defines it */
+void *bcopy(const void *, void *, s32);
+#else
 void bcopy(void *, s32, s32);
+#endif
 void func_800E1830(s16);
 
 void func_800E1930(s16 arg0) {
+#ifdef TARGET_PC
+    bcopy(D_801578C0, D_80155B30[arg0].tex, 0x410);
+#else
     bcopy(D_801578C0, D_80155B30[arg0].a, 0x410);
+#endif
     func_800E1830(arg0);
 }
 

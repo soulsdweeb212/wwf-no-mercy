@@ -19,7 +19,13 @@ typedef struct
 typedef struct 
 {
   Pair *pp;
+#ifdef TARGET_PC
+  /* PC: a row of D_80047124 is four addresses (func_8000B834.c), so the three words after the first are pointers too.
+   * */
+  Pair *x[3];
+#else
   s32 x[3];
+#endif
 } Tab;
 extern Ent D_800A9990[12];
 extern Src D_80047784[12];
@@ -64,10 +70,19 @@ void func_8000B004(void)
       e->p[j].a = 0;
     }
   }
+#ifdef TARGET_PC
+  base = (u16 *)D_80047EA4;
+#else
   base = D_80047EA4;
+#endif
   for (k = 0; k < 10; k++)
   {
+#ifdef TARGET_PC
+    /* PC: the second argument is an address; D_80047EA4 is a byte pointer here (port_decls.h). */
+    func_80007F94((u8 *)D_80069798[k], D_80047EA4 + base[D_8004709C[k]]);
+#else
     func_80007F94(D_80069798[k], ((s32) D_80047EA4) + base[D_8004709C[k]]);
+#endif
   }
 
 }

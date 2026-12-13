@@ -14,10 +14,19 @@ void func_800EBBB4(u8 *arg0);
 
 void func_800EBB28(u8 *arg0, void *arg1, void *arg2, s32 arg3);
 
+#ifdef TARGET_PC
+/* PC: the N64 function names one parameter, but func_8012E294 reads its second argument in a1, where the caller of this
+ * function left its own second argument (no instruction before that jal writes a1). The PC takes it and passes it. */
+s32 func_800EBCA8(u8 *arg0, s32 arg1) {
+    s32 t;
+    s32 v;
+    t = func_8012E294(*(s32 *)(arg0 + 0x10C), arg1);
+#else
 s32 func_800EBCA8(u8 *arg0) {
     s32 t;
     s32 v;
     t = func_8012E294(*(s32 *)(arg0 + 0x10C));
+#endif
     if (func_8012E0DC(t) > 0x600) {
         v = 2;
     } else if (func_8012E0DC(t) < 0x200) {

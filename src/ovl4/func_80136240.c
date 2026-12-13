@@ -99,7 +99,9 @@ void func_8012EB34(Vec3 *, Vec3 *, Delta *);
 void func_8012ECA0(Vec3 *, Vec3 *, Vec3 *);
 #endif
 s32 func_8012F660(Task *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 void func_8012F848(Man *, s32, s32);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F980 */
 void func_8012F980(Man *, s32, s32);
 #endif

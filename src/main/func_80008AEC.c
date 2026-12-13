@@ -4,7 +4,12 @@ extern u8 D_80069661;
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800084E0 */
 extern u8 *func_800084E0(s32, s32);
 #endif
+#ifdef TARGET_PC
+/* PC: arg0 is the address of the character, an s32 on the N64. */
+s32 func_80008AEC(u8 *arg0, u8 *dst, s32 x, s32 y, s32 pitch, s32 flags)
+#else
 s32 func_80008AEC(s32 arg0, u8 *dst, s32 x, s32 y, s32 pitch, s32 flags)
+#endif
 {
   u8 sp[2];
   u8 *t1;

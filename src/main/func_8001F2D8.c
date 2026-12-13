@@ -2,24 +2,48 @@
 
 typedef struct Sub { u8 p[0x24]; f32 f24; } Sub;
 typedef struct Obj { void *f0; u8 p4[4]; s32 f8; u8 pc[8]; Sub *f14; u8 f18; u8 p19[3]; f32 mtx[0x30]; } Obj;
+#ifdef TARGET_PC
+/* PC: the records are port.h's ModelPart, which is larger than on the N64. */
+typedef ModelPart S34;
+#else
 typedef struct S34 { u8 p[0x34]; } S34;
+#endif
 typedef struct V3 { f32 x, y, z; } V3;
 typedef struct Vec { f32 x, y, z, w; } Vec;
 extern s16 D_80083FDE, D_80083FDC, D_80083FE0, D_80083FE2, D_80052334[];
 extern V3 D_80083FE8;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_8007D88C and D_8007E944 */
 extern s32 D_80083FD8, D_8007D88C, D_8007E944, D_800A9950;
+#else
+extern s32 D_80083FD8, D_800A9950;
+#endif
 extern u8 D_80097FD8;
 extern void *D_80052280[], *D_800522BC[], *D_80052354[], *D_800526C0[], *D_80052758[];
+#ifdef TARGET_PC
+/* PC: the first two tables' entries are addresses, s32 on the N64. */
+extern void *D_800522F8[], *D_80052390[];
+extern s32 D_800527EC[];
+#else
 extern s32 D_800522F8[], D_80052390[], D_800527EC[];
+#endif
 extern s16 D_800523CC[];
 extern V3 D_800523EC[];
 extern V3 D_80051C7C[], D_800525D0[];
+#ifdef TARGET_PC
+/* PC: the rows' entries are addresses, s32 on the N64. */
+extern void **D_800526FC[], **D_80052790[];
+#else
 extern s32 *D_800526FC[], *D_80052790[];
+#endif
 extern u16 D_80052738[], D_800527CC[], D_80052518[], D_800525B0[];
 extern s16 *D_800524A0[], *D_80052538[];
 extern u16 *D_800524DC[], *D_80052574[];
 extern s32 D_80052684[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_800837B8 and D_80083C58 */
 extern s32 D_8007D890[], D_8007E948[], D_800837B8[], D_80083C58[];
+#else
+extern s32 D_8007D890[], D_8007E948[];
+#endif
 extern S34 D_80083800[], D_80083C98[], D_800820D0[], D_80083500[];
 extern Obj D_8007D7B0, D_8007E868, D_800836D8, D_80083B78, D_8007EC60[], D_80082D40[];
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800015B4 */
@@ -35,7 +59,9 @@ void func_80038900(void *, void *, void *);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80010314 */
 s32 func_80010314(void *, void *, s32, s16);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8001062C */
 void func_8001062C(void *, void *, s32, s32);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80038AC0 */
 void func_80038AC0(void *, f32, f32, f32);
 #endif

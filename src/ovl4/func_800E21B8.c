@@ -1,6 +1,10 @@
 #include "common.h"
 
+#ifdef TARGET_PC /* on PC, w is the float that it is: func_80010FD4 takes an f32, and the N64 passes its bits */
+typedef struct { f32 x, y, z, w; } V4;
+#else
 typedef struct { f32 x, y, z; s32 w; } V4;
+#endif
 typedef struct { u8 pad[0x1C]; u8 sub[1]; } O;
 s32 func_800147DC(f32, f32);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80010FD4 */

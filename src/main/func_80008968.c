@@ -20,14 +20,24 @@ s32 func_80008AEC(u8 *, s32, s32, s32, s32, s32);
 u8 *func_8000A888(s32, s32);
 #endif
 
+#ifdef TARGET_PC
+/* PC: arg0 and arg1 are addresses (the name code and the image), s32 on the N64. */
+s32 func_80008968(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+#else
 s32 func_80008968(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+#endif
     s32 id;
     s32 w;
     s32 width;
     u8 *p;
     s32 x;
 
+#ifdef TARGET_PC
+    /* PC: the N64 code leaves arg0 in a0 for func_80008720. */
+    id = func_80008720(arg0);
+#else
     id = func_80008720();
+#endif
     p = func_8000A888(id, func_80008824(arg0));
     width = 0;
     x = arg2;

@@ -15,7 +15,11 @@ void func_8000A1BC(s32, s16);
 s32 func_8000A830(s16, s16, s16);
 #endif
 extern s16 D_80153194;
+#ifdef TARGET_PC /* on PC, a pointer: it holds an address */
+extern void *D_8015319C;
+#else
 extern s32 D_8015319C;
+#endif
 extern s16 D_801531A0;
 extern s16 D_801531A2;
 

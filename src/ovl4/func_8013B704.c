@@ -41,10 +41,19 @@ void func_8013B704(T *t) {
         func_801399B0(t->b, t->f30, 1);
         b = t->b;
         if (b->hA2 <= 0) {
+#ifdef TARGET_PC
+            /* PC: the N64 call passes no argument: b is still in a0, where the callee reads it. The PC passes it. */
+            func_8012FFF0(b);
+#else
             func_8012FFF0();
+#endif
             b = t->b;
             if (b->fEA & 8) func_800EB6D4(b, 0x30);
+#ifdef TARGET_PC
+            else func_80139E74((u8 *)b); /* PC: b is still in a0 here too */
+#else
             else func_80139E74();
+#endif
         }
         break;
     }

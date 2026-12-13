@@ -47,12 +47,19 @@ extern u16 D_80052C84[];
 extern s16 D_80052CAC[];
 extern u16 D_80052CB0[];
 extern Obj D_80084B58[3];
+#ifdef TARGET_PC
+/* PC: D_80084E54 is the name of D_80084DF0's entry 25 on the N64 (port_decls.h). */
+#define D_80084E54 (D_80084DF0[25])
+#else
 extern s32 D_80084E54;
+#endif
 extern u8 D_80085510[];
 extern u8 D_8008826E[];
 extern Obj D_80088F18;
 extern u8 D_80088FF8[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_8008902C */
 extern s32 D_8008902C;
+#endif
 extern s16 D_80089034;
 extern u8 D_80089037;
 extern StateA D_800A9FB8;
@@ -62,7 +69,12 @@ void func_8002585C(void) {
     Obj *o;
     Obj *r;
     u8 *data;
+#ifdef TARGET_PC
+    /* PC: the display list is an address, an s32 on the N64. */
+    Gfx **model;
+#else
     s32 *model;
+#endif
 
     data = D_80085510;
     model = &D_80084E54;

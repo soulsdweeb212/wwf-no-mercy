@@ -12,7 +12,9 @@ extern char D_8014D19C;
 extern f64 D_80151108;
 extern f64 D_80151110;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA9C */
 void func_8012EA9C(s32 a, s32 b);
+#endif
 
 void func_8012ED50(void);
 

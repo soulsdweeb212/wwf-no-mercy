@@ -32,7 +32,12 @@ void func_80013860(s16 arg0, s32 arg1) {
     f32 ft0, ft1;
     s32 fv1;
 
+#ifdef TARGET_PC
+    /* PC: D_80069F24 is a field of D_80069F20's records (port_decls.h, AnimChannel). */
+    e = (Cmd2 *)func_80011D30(D_80069F20[arg0].anim);
+#else
     e = func_80011D30(*(s16 *)(D_80069F24 + arg0 * 0xC0));
+#endif
     if (e == 0) return;
     cnt = 0;
     id = arg0;

@@ -8,7 +8,15 @@ typedef struct Obj {
     s32 unk30;
 } Obj;
 
+#ifdef TARGET_PC
+/* PC: vertices is an address, an s32 on the N64, and so is unk30. port_decls.h declares the record parameters void *,
+ * because each file reads the records through views of its own. */
+void func_8000D24C(void *block, void *vertices, s16 arg2, s16 arg3) {
+    Obj *obj = block;
+    u8 *arg1 = vertices;
+#else
 void func_8000D24C(Obj *obj, s32 arg1, s16 arg2, s16 arg3) {
+#endif
     obj->unk2C = arg2;
     obj->unk0 = 1;
     obj->unk2E = arg3;

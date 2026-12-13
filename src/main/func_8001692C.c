@@ -15,11 +15,13 @@ extern s16 *D_80048418[2];
 extern s16 **D_80048460[2];
 extern u16 D_80048468[4];
 extern s32 D_800484EC;
+#ifndef TARGET_PC /* on PC, port_decls.h declares the arrays, whose records are larger than on the N64 */
 extern u8 D_80076578[];
 extern S24 D_800765A0[4][4];
 extern S14 D_800767E0[4][4];
 extern S10 D_80076920[2][2][5];
 extern S10 D_80076A60[2][11];
+#endif
 
 void func_8001692C(s16 arg0) {
     u32 i, j, k;

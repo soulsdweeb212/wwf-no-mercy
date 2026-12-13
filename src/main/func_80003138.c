@@ -30,6 +30,9 @@ void func_80003138(void) {
     s32 toggle;
     u32 pending;
     u32 retrace;
+#ifdef TARGET_PC
+    u32 slot = 0;
+#endif
 
     toggle = 0;
     retrace = 2;
@@ -49,9 +52,20 @@ void func_80003138(void) {
             toggle ^= 1;
             func_80002730(field);
         }
+#ifdef TARGET_PC
+        /* PC: the message is a 32-bit word (port_decls.h). */
+        func_80036E00(D_80060B20, 0, 1);
+#else
         func_80036E00(D_80060B20, NULL, 1);
+#endif
         while (retrace < 2) {
+#ifdef TARGET_PC
+            /* PC: a message has 4 bytes and holds the address as a handle (port.h). */
+            func_80036CD0(D_80060AA8, &slot, 1);
+            msg = SLOT_TO_PTR(slot);
+#else
             func_80036CD0(D_80060AA8, &msg, 1);
+#endif
             switch (*msg) {
             case 1:
                 retrace++;
@@ -79,7 +93,13 @@ void func_80003138(void) {
                 count = func_80002FA4(fb, field, count);
                 pending++;
             }
+#ifdef TARGET_PC
+            /* PC: a message has 4 bytes and holds the address as a handle (port.h). */
+            func_80036CD0(D_80060AA8, &slot, 1);
+            msg = SLOT_TO_PTR(slot);
+#else
             func_80036CD0(D_80060AA8, &msg, 1);
+#endif
             switch (*msg) {
             case 1:
                 retrace++;

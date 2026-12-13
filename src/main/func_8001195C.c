@@ -14,7 +14,13 @@ extern s32 func_80003C94(s32 *, s32, void *);
 #endif
 
 s16 func_8001195C(s16 a) {
+#ifdef TARGET_PC
+    /* PC: the record is port_decls.h's AnimChannel, whose addresses take 8 bytes each. D_80069F24 is a name for a
+     * field of D_80069F20's records on the N64; the PC names the field. */
+    return D_80069F20[a].anim;
+#else
     return *(s16 *)((char *)&D_80069F24 + a * 0xC0);
+#endif
 }
 
 

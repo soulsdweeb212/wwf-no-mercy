@@ -8,7 +8,14 @@ s32 func_800EC7D8(void *, void *, s32);
 void func_800EC990(void *, void *, s32);
 #endif
 #define F(p, t, o) (*(t *)((char *)(p) + (o)))
+#ifdef TARGET_PC
+/* PC: no a2. The calls, all in func_8012888C, pass two arguments, and a2 is read before it is set only where none of
+ * the bits 0x100 to 0x800 is set in the word at a0 + 0x78; each call stands behind a test that one of them is set. */
+s32 func_80128F5C(void *a0, void *a1) {
+    s32 a2 = 0;
+#else
 s32 func_80128F5C(void *a0, void *a1, s32 a2) {
+#endif
     s32 v;
     u8 f = F(a1, u8, 0xF0);
     if (f & 4) {

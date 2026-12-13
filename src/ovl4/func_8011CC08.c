@@ -11,7 +11,9 @@ typedef struct Task {
     Man *unk2C;
 } Task;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 void func_8012F848(Man *, s32, s32);
+#endif
 
 void func_8011CC08(Task *task) {
     switch (task->unk2C->unk18) {

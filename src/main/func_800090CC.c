@@ -2,7 +2,12 @@
 
 typedef struct TextWin {
     u8 *unk0;
+#ifdef TARGET_PC
+    /* PC: the image's address; the record's layout is TextSlot's (port_decls.h). */
+    u8 *unk4;
+#else
     s32 unk4;
+#endif
     s32 unk8;
     s16 unkC;
     s16 unkE;

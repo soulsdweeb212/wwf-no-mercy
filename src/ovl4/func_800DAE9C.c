@@ -14,9 +14,11 @@ extern s32 D_80151F10, D_8015202C, D_80150CEC[];
 #define XT(i) (((u16 *)((u8 *)func_80143B94 + 0x152))[i])
 #define YT(i) (((u16 *)((u8 *)func_80143B94 + 0x19E))[i])
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800DA6B4 and func_800DA630 */
 void func_800DA6B4(s32 arg0, s16 arg1);
 
 void func_800DA630(s32 arg0, s16 arg1, s16 arg2);
+#endif
 
 void func_800DAE9C(void) {
     u32 i;

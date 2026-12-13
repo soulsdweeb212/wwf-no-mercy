@@ -35,7 +35,14 @@ void func_8013A2F0(Man *, Man *);
 void func_80141D70(s32, s32, Vec3 *);
 
 /* did the dive hit a man or an item? n stays unset for the other moves */
+#ifdef TARGET_PC
+s32 func_80139F10(void *arg0, void *arg1) {
+    /* PC: port_decls.h declares the two records void *, because each caller has a type of its own for them. */
+    Man *man = arg0;
+    Man *opp = arg1;
+#else
 s32 func_80139F10(Man *man, Man *opp) {
+#endif
     Vec3 v;
     s32 n;
     s32 hit;

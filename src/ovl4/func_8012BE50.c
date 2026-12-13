@@ -5,7 +5,12 @@ extern f32 func_8012EA74(void *, s32);
 #endif
 extern char D_8014D1A8[];
 
+#ifdef TARGET_PC
+/* PC: arg0 is the address of a vector, which an s32 cannot hold on PC. */
+s32 func_8012BE50(void *arg0, s32 arg1) {
+#else
 s32 func_8012BE50(s32 arg0, s32 arg1) {
+#endif
     f32 t;
     s32 i;
 

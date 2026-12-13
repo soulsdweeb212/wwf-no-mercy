@@ -7,6 +7,21 @@ s32 func_8000093C(s32);
 
 /* Release the two heap allocations referenced by arg0 (+0 and +4) and clear the
  * pointers. */
+#ifdef TARGET_PC
+/* PC: the record is port.h's SpritePair, two addresses. */
+void func_80010120(void *arg0) {
+    SpritePair *pair = arg0;
+
+    if (pair->tex != NULL) {
+        func_8000093C(pair->tex);
+        pair->tex = NULL;
+    }
+    if (pair->pal != NULL) {
+        func_8000093C(pair->pal);
+        pair->pal = NULL;
+    }
+}
+#else
 void func_80010120(void *arg0) {
     s32 a;
     s32 b;
@@ -22,3 +37,4 @@ void func_80010120(void *arg0) {
         *(s32 *)((s8 *)arg0 + 4) = 0;
     }
 }
+#endif

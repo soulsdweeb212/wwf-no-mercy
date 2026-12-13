@@ -39,7 +39,13 @@ f32 func_8012EF14(f32 *, f32 *);
 #endif
 void func_80141880(P110 *, s32);
 
+#ifdef TARGET_PC
+/* PC: arg1 is an angle, an s32 (func_8012EAC4's first argument), which the N64 declaration calls a void *. */
+s32 func_80110A90(void *task, s32 arg1) {
+    A110 *arg0 = task;
+#else
 s32 func_80110A90(A110 *arg0, void *arg1) {
+#endif
     f32 sp10[3];
     P110 *s = arg0->unk2C;
 

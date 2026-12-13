@@ -32,7 +32,12 @@ void func_800EFE90(char *arg0) {
         o = *(char **)(arg0 + 0x2C);
         if (*(s16 *)(o + 0xA4) > *(u8 *)(o + 0x2F9)) {
             *(s16 *)(o + 0x82) = 1;
+#ifdef TARGET_PC
+            /* PC: 0x40800000 is the bits of 4.0f, which the N64 passes in a1. The PC must pass the float itself. */
+            func_8012C928(*(char **)(arg0 + 0x2C), 4.0f, 0, 0xFFFFE);
+#else
             func_8012C928(*(char **)(arg0 + 0x2C), 0x40800000, 0, 0xFFFFE);
+#endif
         }
         func_8012F660(arg0, 0x266);
         break;

@@ -50,7 +50,14 @@ extern s32 D_800A9950;
 s32 func_801128C8(Man *, Man *, s32);
 void func_800EB730(Man *, s32);
 
+#ifdef TARGET_PC /* on PC, void pointers: the callers pass pointers to record types of their own */
+s32 func_801227A4(void *arg0, void *arg1, void *arg2, s32 mode) {
+    Man *a = arg0;
+    Man *b = arg1;
+    Man *c = arg2;
+#else
 s32 func_801227A4(Man *a, Man *b, Man *c, s32 mode) {
+#endif
     u16 flags = 0;
 
     c->unkD6 = D_8008F99C[a->unk304].unkD4[a->unk308];

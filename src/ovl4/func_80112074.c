@@ -50,7 +50,14 @@ void func_8011CF9C(SE *, SE *, SE *);
 void func_8011D100(SE *, s32);
 #endif
 
+#ifdef TARGET_PC
+s32 func_80112074(void *arg0, void *arg1) {
+    /* PC: port_decls.h declares the records void *, because each caller has types of its own for them. */
+    SE *o = arg0;
+    SE *e = arg1;
+#else
 s32 func_80112074(SE *o, SE *e) {
+#endif
     s32 st[3];
     s32 v;
     s32 t;
