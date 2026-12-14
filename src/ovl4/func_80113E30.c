@@ -1,3 +1,8 @@
+/* func_80113E30: sets up a match. With arg0 = 0 it loads the match's tables and clears the men; with 1 it only moves the
+ * men to another arena (D_80159670) and runs phase 0 of func_80114514. Suggested name: initMatch(arenaChange).
+ *
+ * The resources 0x1EE, 0x1F0, 0x1F2 to 0x1F7, 0x1EF and 0x1F1, in this order, are the first ones that every match loads
+ * (also seen in an emulator). */
 #include "common.h"
 
 typedef struct { s32 a, b, c, d; } FileInfo;

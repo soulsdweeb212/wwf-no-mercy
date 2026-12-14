@@ -1,3 +1,15 @@
+/* func_800D9990: runs a match: loads it, runs its frames until D_80151ED6 is set, and frees what it made. Suggested name:
+ * runMatch(). func_800D9960 calls it again while D_80151EF0 is set.
+ *
+ *     D_80151ED6    1 = leave the loop. Set when D_8016B599 bit 0x80 is set and func_800E5750 has finished the fade
+ *     D_80151EDC    what the pause menu func_800DAF18 returned; the match only moves while it is 0
+ *     D_80151EDE    the controller that has paused the match, from 1; 0 = not paused
+ *     D_80151EE2    not 0 = the match is being left without a decision: the frames until D_8016B599 bit 0x80 is set
+ *
+ * The pause menu's choices: 2 goes on; 3 starts the match again (D_80151EF0 = 1); 4 leaves it; 5 gives up a match with
+ * D_80097EC0 bit 0x400000 and keeps the result (D_80151ED5 = 1). 3, 4 and 5 set D_80151EE2 to 60. The match goes on in
+ * those frames, so a decision can still come and run phases 3 and 4 of func_80114514, but the result D_800A10E4 + 8 is set
+ * to 0 at the end, except after 5. In the attract demo (bit 0x2000000) a button press sets D_80151EE2 to 5. */
 #include "common.h"
 
 typedef struct Pad {

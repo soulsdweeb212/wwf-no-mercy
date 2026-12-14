@@ -1,3 +1,13 @@
+/* func_80026888: the game's main loop. Suggested name: mainLoop().
+ *
+ * Every pass loads overlay 1 first, then runs overlay 2 (title, entrances, results), overlay 3 (the menus), overlay 5
+ * (create-a-wrestler) and overlay 4 (the match), each if D_800A10B0 allows it: bit 0x1 skips overlay 2, bit 0x8 overlay 3
+ * and bit 0x2 the match; bit 0x40 asks for overlay 5. D_80097FD8 says which one runs: 3, 0, 2 and 1 in the order above.
+ *
+ * Overlay 4 is loaded over overlay 1, and brings its own variables; the main program's stay. Two matches in a row with the
+ * same seed and the same settings play the same, but about 160 variables of the main program differ before the second
+ * one's first frame, and its first frame is drawn a little differently (seen by running the ROM's code without menus in
+ * between). */
 #include "common.h"
 
 typedef struct S24 {

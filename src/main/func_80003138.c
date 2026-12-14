@@ -1,3 +1,12 @@
+/* func_80003138: the render thread. Each time func_80003050, func_80003094 or func_800030F4 wakes it, it takes the
+ * frame record D_80060B3C, answers, and draws the record's meshes. Suggested name: renderThread().
+ *
+ *     D_80060B00    the queue that wakes it; D_80060B20 the queue of its answer
+ *     D_80060AA8    the scheduler's messages: 1 a retrace, 2 a task is done, 4 the reset button (the screen goes black)
+ *
+ * A frame record gets one of the two frame buffers in turn before the answer. After it the thread waits until two retraces
+ * have passed since it began to draw the frame before, so a frame takes at least two retraces (30 frames a second at 60
+ * retraces), and more when drawing takes longer. No more than two graphics tasks are pending at a time. */
 #include "common.h"
 
 void func_8000071C(s32);
