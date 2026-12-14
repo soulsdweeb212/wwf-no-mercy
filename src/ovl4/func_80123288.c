@@ -96,7 +96,13 @@ void func_80123288(Arg *a)
     {
       return;
     }
+#ifdef TARGET_PC
+      /* PC: the N64 reads the four bytes at +0xEC as one number. 0xC0000 and 0x40000 lie in its second highest byte,
+       * the one at +0xED: 0xC and 4 there. */
+      if ((((u8 *) SLOT_PTR(Obj, a->unk2C))[0xED] & 0xC) == 4)
+#else
       if ((SLOT_PTR(Obj, a->unk2C)->unkEC & 0xC0000) == 0x40000)
+#endif
     {
       func_800EB6D4(SLOT_PTR(void, a->unk2C), 0x50);
       SLOT_PTR(Obj, a->unk2C)->unk18 = 1;

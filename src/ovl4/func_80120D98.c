@@ -219,7 +219,13 @@ void func_80120D98(Man *man, s32 item, s32 kind, s32 *list) {
     if (kind != 0x19 && kind != 0x1A) {
         for (i = 0; i < 7; i++) {
             obj = &D_8016AE10[i];
+#ifdef TARGET_PC
+            /* PC: the field at +0x20 has 16 bits, and the N64 reads it with the two bytes behind it as one number.
+             * 0x41040000 and 0x1040000 lie in the high half, the field itself: 0x4104 and 0x104 there. */
+            if (obj->unk4 == 0x19 && (*(u16 *)&obj->unk20 & 0x4104) == 0x104 &&
+#else
             if (obj->unk4 == 0x19 && (obj->unk20 & 0x41040000) == 0x1040000 &&
+#endif
                 (func_8012E0F0(obj->unk44.y - man->unkFC.y) < 150.0 || kind == 0x18)) {
                 list[n++] = i + 100;
             }

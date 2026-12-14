@@ -1,7 +1,16 @@
 #include "common.h"
 
 typedef struct A1 { u8 p0[0xC]; s8 c; u8 p1[5]; s8 d; } A1;
+#ifdef TARGET_PC
+extern u8 D_8004A040[10], D_8004A04C[10], D_8004A058[0x22];
+/* PC: D_8004A045 and D_8004A05A name addresses before a table, which the code reaches with its smallest index there.
+ * D_8004A045 lies 7 bytes before D_8004A04C and is read with 7 to 9; D_8004A05A lies 22 bytes before 0x8004A070, which
+ * has no name of its own, and is read with 22 to 31. The PC counts from the objects that hold those bytes. */
+#define D_8004A045 ((u8 *)((uptr)D_8004A04C - 7))
+#define D_8004A05A (D_8004A058 + 2)
+#else
 extern u8 D_8004A040[], D_8004A045[], D_8004A04C[], D_8004A058[], D_8004A05A[];
+#endif
 extern u16 ***D_8004A07C[];
 #ifndef TARGET_PC /* on PC, D_8004A0A0 is declared below */
 extern s32 D_8004A0A0[];

@@ -78,7 +78,9 @@ These exist only under `TARGET_PC`:
   - `strchr`, `ldiv` and `lldiv`, which libultra's `printf` code (`_Printf`, `_Ldtob`, `_Litob`) calls, become
     `n64_strchr`, `n64_ldiv` and `n64_lldiv`;
   - `__udivdi3` and `__umoddi3` (the N64 compiler's runtime for 64-bit unsigned division) become `port_udivdi3` and
-    `port_umoddi3`.
+    `port_umoddi3`;
+  - `osCartRomInit` and `osInvalDCache` (libultra's own names) become `port_osCartRomInit` and `port_osInvalDCache`,
+    because LibUltraShip defines functions of the same names. The port supplies its versions.
 
 The renames apply only to text that comes after `port.h`, which `common.h` includes last. So a game file that needs a
 system header includes it before `common.h`; otherwise the renames would also rename the header's declarations.
@@ -223,6 +225,30 @@ in use, is kept on the PC too.
 
 The port's `rom_loader` test loads every resource with these functions and compares them with a second reader of the
 ROM, written separately in Python (the port's `docs/GAME_CODE.md`).
+
+### The resources' byte order
+
+Resources are big-endian, like everything in the ROM. The game's files read them in one of three ways:
+
+- **Byte by byte**, or through bit fields put together from bytes: the packed costumes, moves and looks, the animations'
+  poses (`func_800135D0`) and their 0x24-byte rows, the fonts. They need nothing.
+- **Big-endian on the PC too**: meshes, textures and palettes. LibUltraShip's renderer reads textures and palettes
+  that way, so the files that look at their 16-bit values use `READ_BE16`, and those that change them `WRITE_BE16`:
+  `func_8000C1A8` (a mesh's 16-bit texture coordinates), `func_8000C674`, `func_80010800`, `func_80019550`,
+  `func_800196F0`, `func_800DC52C` and `func_800DC5A8` (palettes), `func_800E1540` (a texture's header).
+  `func_800119A4` reads the animations' first four bytes straight from the ROM, also with `READ_BE16`.
+- **As plain integers**: five resources, whose numbers the port turns into the PC's order once, when
+  `func_80003C94` reports them to `port_res_loaded`. Files that read them have no PC code for it.
+
+| Resource | Numbers that the port turns | Read by |
+| :-- | :-- | :-- |
+| 0x2 | 0x200 16-bit offsets at its start; strings follow | `func_8000AFD4`, `func_8000B004`, `func_8000B780` |
+| 0x1EE, 0x1EF | in each 0x24-byte row: 16-bit at +0, +2, +4 and +0x1C, 32-bit at +0x20 | the copies and rows at `D_800AA050`, `D_800A5FB8` and a man's +0x320 |
+| 0x1F0, 0x1F1 | all, 16-bit | `func_80130878` and six more; `func_8013CBAC` |
+
+So a file that reads one of those five uses the field's whole width, as the N64 does: a single byte of a 16-bit field,
+or two fields as one word, would be wrong on the PC. The port's `src/res_convert.c` lists the ids of every kind, and
+its `res_convert` test runs these functions beside the ROM's own instructions.
 
 ## The hand-written routines on the PC
 
@@ -818,7 +844,7 @@ python3 tools/port_layouts.py --jobs 2 --self-test            # the tool's own c
 
 It needs clang (checked with clang 18), Python 3.8 or later with only its standard library, `tools/port_calls.py`
 beside it, and the ROM's data that the first run of `build.py` extracts (`asm/data/` and `assets/`). A run takes about
-a minute with two jobs on a quiet machine, and the self-test about two and a half. It always reads all files: `--record`
+a minute with two jobs on a quiet machine, and the self-test about four. It always reads all files: `--record`
 and `--only` choose what it reports. The exit status is 0 without a finding, 1 with one, and 2 when it cannot run.
 
 ### The records and their rules
@@ -847,6 +873,7 @@ like any other. The names in the table are the tool's own.
 | c | An access outside its object on the PC: past the end of a heap block, a local, or a variable as its declarations size it; into another variable that holds addresses, reached by its distance on the N64; or an 8-byte address stored over a neighbour that the code uses. |
 | d | A record that keeps the N64's layout has another offset, width or row size on the PC. |
 | e | A handle field gets an address without `PTR_TO_SLOT`, or a handle is used as an address without `SLOT_TO_PTR`, moved by arithmetic, or converted twice. |
+| f | Two widths: the same bytes are read or written as numbers of different sizes, in one file or in two. Or a struct has bit-fields (below). |
 
 A finding covers one file, one field and one kind of mistake, and lists the lines. The allow file holds findings that
 wait for a later step, one per line, separated by tabs: the file, what the finding names (`man +0x310`, `node row`), the
@@ -863,6 +890,39 @@ in full, as rows of class `port data` and `note`:
 - Variables that the code reaches from one another by their distance on the N64, and names for places inside records
   that keep the N64's layout. The port must give them that place.
 
+### Two widths for the same bytes
+
+The N64 keeps the highest byte of a number first, a PC the lowest. A number that is written and read in one width is the
+same on both. Code that writes two `u16` and reads them as one `u32`, or reads the last byte of an `s32` as a `u8`, gets
+other bits on the PC. Data that the port fills from the ROM has the same problem, because the port can turn each place
+around in one width only. Class f finds these places, through structs, unions, casts, pointers in tables, copies between
+structs of different types, and loops over the bytes of wider numbers.
+
+The PC text of such a place names the part of the value that is meant, worked out from the number and not from its bytes
+in memory. The line above it says which part that is:
+
+```c
+#ifdef TARGET_PC
+            /* PC: the N64 reads the two 16-bit fields at +0x80 and +0x82 as one number. 0x2400000 and 0x400000 lie
+             * in its high half, which is h80: 0x240 and 0x40 there. */
+            if ((q->bF6 & 5) || (q->h80 & 0x240) == 0x40) {
+#else
+            if ((q->bF6 & 5) || (*(s32 *)&q->h80 & 0x2400000) == 0x400000) {
+#endif
+```
+
+A finding is given to the files that use the rarer width, and names the files with the usual one. It is not always a
+mistake. Three forms are right and left out: places that only take numbers whose bytes are all the same (0 and -1),
+where that number covers the whole place; bytes of data that `READ_BE16` and its relatives read, which keeps the N64's
+order; and the commands of the PC's display lists, which have a layout of their own. Other right places stand in the
+allow file, each with its reason: a colour that is copied as it is, or an array that a file declares longer than its
+index goes.
+
+Bit-fields are reported as they stand. The N64's compiler gives the first field of a storage unit its highest bits, gcc
+and clang the lowest, so a struct with bit-fields means other bits as soon as anything else sees the unit: the ROM, a
+file that uses masks, or a copy to a wider field. None of the developer program's files has one. The only struct with
+bit-fields in this tree is in `src/main/func_8000CEEC.c`, which that program does not compile.
+
 ### How this check works
 
 1. clang prints each file's syntax tree twice, as the N64's compiler and as the PC's see it. The tool works out the
@@ -875,13 +935,21 @@ in full, as rows of class `port data` and `note`:
 4. Each read, write, step to another row and address of a field in the N64's view is paired with the same one in the
    PC's, and the PC's offset, width and row size are judged by the record's rule. Code that only the PC has is judged
    by itself.
+5. For class f, every use in the PC's view is put at its place in its object: the rows of an array of records are laid
+   on one another, and the steps of indexes and loops give the elements of smaller arrays. Where two uses share bytes
+   and differ in width or start, the rarer width is reported.
 
 The summary says how many uses of memory were followed to an object, and names the files with uses that were not, the
 files with compile errors, and the variables that name places inside records.
 
 ### What this check cannot see
 
-- Arithmetic: a right field with a wrong value, and the byte order of data from the ROM.
+- Arithmetic: a right field with a wrong value.
+- Whether the port turns the ROM's data around in the width that the files read. Class f only proves that the files
+  agree on one; `READ_BE16` on data that the port has turned already, where no file reads it plainly, is not seen
+  either.
+- Two widths in an array whose steps have no known end: the tool then takes every element up to the next variable, so it
+  reports more than there is, and the allow file holds those places. What code outside the set does is not seen.
 - The order of the code. It knows where an address can go, not when, so a field that holds an address on one path and a
   number on another counts as holding an address.
 - Who spoils a handle field: while one file still stores whole addresses there, a 4-byte read of the field in another
@@ -897,5 +965,110 @@ files with compile errors, and the variables that name places inside records.
 
 `--self-test` copies the sources to a temporary folder. The unchanged copy must give the same findings as the
 decompilation. Then each control plants one mistake in the copy, at least one for each class, and the finding must
-appear; two controls also hold the right form of the code, in which nothing may be found. Three controls change a line
+appear; six controls also hold the right form of the code, in which nothing may be found. Three controls change a line
 of an existing file. When such a line is gone, the self-test fails and names the control to correct.
+
+## The game's variables: tools/port_data.py
+
+The game files declare the game's variables and do not define them: on the N64 the linker finds them in the ROM's data
+and in zeroed memory. The PC port defines them in C that it makes when it configures, and fills them from the player's
+ROM when it starts, and overlay 4's again each time the game loads that overlay.
+[`port/game_vars.tsv`](../port/game_vars.tsv) says how. It holds names, addresses, sizes, widths and counts, and no
+value from the ROM. [`tools/port_data.py`](../tools/port_data.py) writes it:
+
+```
+python3 tools/port_data.py --jobs 2                      # write port/game_vars.tsv
+python3 tools/port_data.py --jobs 2 --check              # compare instead: exit status 1 when the file is out of date
+python3 tools/port_data.py --jobs 2 --verify             # also look at the values in the ROM and print hints
+python3 tools/port_data.py --jobs 2 --explain D_8014521C # a variable's size, declarations and every use
+python3 tools/port_data.py --jobs 2 --self-test          # the tool's own check, on a copy
+```
+
+Run it after a change to a game file's declaration or use of a variable, to the PC types in `include/`, or to
+`tools/port_tables.py`, and commit the new table with the change. It needs clang, Python 3.8 or later with only its
+standard library, `baserom.z64` and the data that the first run of `build.py` extracts. A run takes about 90 seconds
+with two jobs, the self-test about four minutes. The exit status is 0 when the table is written or up to date, 1 for
+`--check` when it is not and for `--self-test` when a control failed, and 2 when the tool cannot write a right table;
+it then lists every problem. `--output` and `--tables` name other files, for trying something.
+
+Each object is one variable of its whole size (see "Names inside other objects" [above](#what-porth-provides)), so the
+table has one row for each, and no two overlap.
+
+### The columns
+
+Numbers are hexadecimal, without `0x`. Comment lines start with `#`; those with `section` give each section's name,
+first address, end and ROM offset (`-`: it starts as zero).
+
+| Column | Meaning |
+| :-- | :-- |
+| name | The C name. `D_XXXXXXXX`: a variable that game files use. `rom_XXXXXXXX`: data that no game file names, only an address in one of the ROM's tables. |
+| address | The N64 address of its first byte. It is the name's number, except for `D_80143CE6` and `D_80143D32`. |
+| section | `main.data` or `ovl4.data` (filled from the ROM), `main.bss` or `ovl4.bss` (start as zero), `code`, or `other` (the port defines it by hand). |
+| n64_bytes, pc_bytes | Its size on the two machines. |
+| align | The alignment it needs on the PC: 16 bytes for an object of 16 bytes or more, because compilers expect that of arrays. |
+| kind | `zero`: starts as zero. `data`: values. `raw`: data that stays in the N64's byte order, such as a palette. `table`: holds addresses. `gfx`: a display list. `func`: not an object, but a function that a table names (its C name is in the layout column). `port`: defined by the port. |
+| layout | How the bytes are turned (below), or `-`. |
+| pc_type | The type that `port_decls.h` or a file gives an object with addresses, for reading; otherwise `-`. |
+
+A layout is one or more parts, separated by `;`, which follow one another and fill the object on both machines. A part
+is `count:n64_row:pc_row:fields`: so many rows, their size on the N64 and on the PC, and the fields of one row as
+`n64_offset.pc_offset.code`, separated by commas. The codes:
+
+| Code | On the N64 | On the PC |
+| :-- | :-- | :-- |
+| `1`, `2`, `4`, `8` | a value of that many bytes, big-endian | the same value in the PC's byte order |
+| `p` | the address of data, or 0 | a pointer, or NULL |
+| `f` | the address of a function, or 0 | a pointer to the function |
+| `h` | the address of data, or 0, in a record that keeps the N64's layout | a 4-byte handle ([port.h](#what-porth-provides)) |
+| `n` | a number or an address | a number as wide as a pointer |
+| `g` | a display-list command of 8 bytes | `port.h`'s `Gfx` of 16 |
+
+So `3e:1:1:0.0.1;2d:2:2:0.0.2` is 62 bytes and then 45 values of 16 bits, and `f:4:8:0.0.p` is 15 pointers. A `zero`
+row has a layout only when it holds addresses, so that an address inside the object can be turned into a PC pointer.
+
+### How the tool works it out
+
+1. **The names** are those that the PC text of the files in `tools/port_filelist.py --set match` uses and none of them
+   defines. An address comes from the name or from `build.json`.
+2. **The size** is the largest that a file declares. When a file declares an array without a size, when the code steps
+   on from a single value, reads behind it or gives its address to another file or to Nintendo's code, the object goes
+   on to the next variable, to data that an address in the ROM's tables names, or to a switch's jump table. (A name
+   that only other files use is no end: some stand for a place inside an object, and an object that ends too early
+   makes the PC read another variable. So some objects have more bytes than they need.) What the code reaches must lie
+   inside. `SIZES` in the tool holds the exceptions, each with its reason.
+3. **The widths** come from what the code reads, as `tools/port_layouts.py` follows it through casts, pointers and
+   calls: a table that every file declares as bytes and that the code reads as 16-bit values holds 16-bit values. A
+   struct that the code copies as a whole counts as a read of its fields. A declared type decides where it fits all
+   reads. When reads of one width step through the object, every step must find that width. `LAYOUTS` holds the
+   objects whose reads leave a choice, each with its reason.
+4. **Addresses** are described by hand in [`tools/port_tables.py`](../tools/port_tables.py), with the words that
+   [`tools/port_shapes.py`](../tools/port_shapes.py) explains. The tool follows every address of a table in the ROM
+   and gives the data behind it a row, or finds the row it lies in; the code's reads must agree with the description.
+
+It stops when a read or a declaration goes past its object, when two reads need the same bytes at two widths, when a
+name has no address or no size, when two objects overlap, when an object with addresses has no description, when a
+description names an address that leads nowhere or a function that the port does not compile, and when two
+descriptions disagree.
+
+`--verify` prints hints, not errors: floats that are no usual numbers, 16-bit and 32-bit values that would be much
+smaller with their bytes turned round, bytes that look like 16-bit values, and values that look like addresses. It
+also lists the data that lies in no object: jump tables, constants that the C writes as literals, and data of code
+that the port does not compile. The hints today: `D_80056470` is a NaN on purpose, and five tables of flag bits look
+swapped.
+
+The self-test changes a copy of the sources, the descriptions or the ROM's bytes in memory, one mistake at a time, and
+each must stop the tool with the right message, or change the row as it should.
+
+### What this check cannot see
+
+- A read whose object the solver does not know (`tools/port_layouts.py` counts those), or data that code outside the
+  set (the SDK) reads. An object without any read takes its declared type.
+- An index that runs past a declared size or below 0, unless its range is a constant. The N64 then reads the variable
+  that its linker put next to the table, and the PC another one.
+- A name that stands for an address before its table (see "Names inside other objects" [above](#what-porth-provides))
+  in a file without a macro for it. The tool takes the name for an object of its own, so on the PC the code reads
+  another variable, and the object in front of the name ends there, although its own table may go on. A sign of one is
+  a variable whose first bytes no file reads, with numbers of another kind in them. A run beside the ROM's own
+  instructions finds it when it reaches the code.
+- Whether a description's record has the right fields where the code reads none of them.
+- Two files that use the same bytes of zeroed memory at two widths. The table has no widths for such memory.

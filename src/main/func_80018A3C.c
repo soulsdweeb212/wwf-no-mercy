@@ -21,7 +21,14 @@ extern s8 D_8004D4DC[], D_8004F26C[], D_8004F004[];
 extern void *D_80048A78[], *D_80048AD4[], *D_8004918C[], *D_8004D234[], *D_8004D508[], *D_8004FC48[];
 extern void *D_8004FCDC[], *D_8004EE4C[], *D_8004F2C8[], *D_8004EF84[];
 extern void **D_8004CF64[], **D_8004D4E8[], **D_8004EB60[], **D_8004F824[], **D_8004F278[];
+#ifdef TARGET_PC
+/* PC: the 20 addresses at D_8004913C are one table. The code reads its entries 0 to 9 by that name, and entries 10 to
+ * 19 as D_80049148 with 7 to 16, so D_80049148 is entry 3 of it. */
+extern u16 **D_8004913C[20];
+#define D_80049148 (D_8004913C + 3)
+#else
 extern u16 **D_8004913C[], **D_80049148[];
+#endif
 extern u8 *D_8004D018[], *D_8004EC18[], *D_8004F89C[];
 extern u8 D_8004FDD8[], D_8004FD40[], D_8004FD50[], D_8004FD64[], D_8004FD70[], D_8004FD7C[], D_8004FDA4[], D_8004FDAC[];
 extern u8 D_8004FDB4[], D_8004FDB8[], D_8004FDBC[], D_8004FDC4[], D_8004FDC8[], D_8004FDCC[], D_8004FDD0[], D_8004FDE0[];
@@ -95,12 +102,22 @@ void func_80018A3C(void *src, E *e) {
     sp56 = D_8004CF98[type];
     func_800187B0(e, D_8004CF64[sp56][mode], D_8004FD40);
     func_80018808(&s[3], (u8 *)e + 0xE0, D_8004D018[type], D_8004FD50);
+#ifdef TARGET_PC
+    /* PC: the low byte of the list's number at +0x22, whatever the byte order. */
+    func_8001858C(e, &s[4], mode & 0xFF, ((u16 *)D_8004D018[type])[0x11] & 0xFF);
+#else
     func_8001858C(e, &s[4], mode & 0xFF, D_8004D018[type][0x23]);
+#endif
     sp5E = D_8004EB98[a];
     if (a != 0) {
         func_800187B0(e, D_8004EB60[sp5E][mode], D_8004FD64);
         func_80018808(&s[6], (u8 *)e + 0x124, D_8004EC18[a], D_8004FD70);
+#ifdef TARGET_PC
+        /* PC: the low byte of the list's number at +0x16, whatever the byte order. */
+        func_8001858C(e, &s[7], mode & 0xFF, ((u16 *)D_8004EC18[a])[0xB] & 0xFF);
+#else
         func_8001858C(e, &s[7], mode & 0xFF, D_8004EC18[a][0x17]);
+#endif
     }
     if ((u32)(s[0x1E] - 1) < 7) {
         func_800187B0(e, D_8004D4E8[(s8)s[0x1E]][D_8004D4DC[mode]], D_8004FDA4);
@@ -110,7 +127,12 @@ void func_80018A3C(void *src, E *e) {
     if (c != 0) {
         func_800187B0(e, D_8004F824[D_8004F85C[c]][mode], D_8004FD7C);
         func_80018808(&s[9], (u8 *)e + 0x150, D_8004F89C[c], D_8004FD7C);
+#ifdef TARGET_PC
+        /* PC: the low byte of the list's number at +0x22, whatever the byte order. */
+        func_8001858C(e, &s[0xA], mode & 0xFF, ((u16 *)D_8004F89C[c])[0x11] & 0xFF);
+#else
         func_8001858C(e, &s[0xA], mode & 0xFF, D_8004F89C[c][0x23]);
+#endif
         k = *(s16 *)(D_8004F89C[c] + 0x22);
         if (k >= 0x48) func_800188FC(e, s, mode, k - 0x41);
         if (c == 0x1C || c == 0x1E || c == 0x1F) {

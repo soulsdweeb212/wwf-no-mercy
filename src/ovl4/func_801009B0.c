@@ -55,7 +55,13 @@ void func_801009B0(void) {
         }
         if ((D_8016B8E8->u78 & 5) == 5) {
             c = SLOT_PTR(C2E4, D_8016B8E8->u2E4);
+#ifdef TARGET_PC
+            /* PC: the N64 reads the 16-bit number at +0x3C and the two bytes behind it as one number. 0x30000 lies
+             * in its high half, the number at +0x3C: 3 there. */
+            if (((c->f.h & 1) && (c->f.h & 2)) || !(c->f.h & 3)) {
+#else
             if (((c->f.h & 1) && (c->f.h & 2)) || !(c->f.w & 0x30000)) {
+#endif
                 if (func_8012E040(200) && !(D_8016B8E8->u78 & 0x700)) {
                     D_8015A6F0->uC = D_8015A6F0->uE = 0x20;
                     D_8015A6F0->st = 3;

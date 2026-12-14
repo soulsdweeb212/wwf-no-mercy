@@ -34,9 +34,19 @@ void func_80022178(void)
       {
         if ((mask & 3) == 3)
         {
+#ifdef TARGET_PC
+          /* PC: the N64 text stores to x twice in one expression, and C does not say which store comes last. */
+          x = D_800A1184[idx][D_80052840[(s16) (mask & (~1))]][0] + D_800A1184[idx][D_80052840[(s16) (mask & (~2))]][0];
+#else
           x = (x = D_800A1184[idx][D_80052840[(s16) (mask & (~1))]][0]) + D_800A1184[idx][D_80052840[(s16) (mask & (~2))]][0];
+#endif
           x = x * half;
+#ifdef TARGET_PC
+          /* PC: the N64 text stores to z twice in one expression, and C does not say which store comes last. */
+          z = D_800A1184[idx][D_80052840[(s16) (mask & (~1))]][2] + D_800A1184[idx][D_80052840[(s16) (mask & (~2))]][2];
+#else
           z = (z = D_800A1184[idx][D_80052840[(s16) (mask & (~1))]][2]) + D_800A1184[idx][D_80052840[(s16) (mask & (~2))]][2];
+#endif
           z = z * half;
           y = D_800A1184[idx][D_80052840[(s16) (mask & (~1))]][1] - two;
           y = y + (D_800A1184[idx][D_80052840[(s16) (mask & (~2))]][1] - two);

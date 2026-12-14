@@ -22,7 +22,12 @@ void func_800E1540(u8 *arg0, s32 arg1, s32 arg2, s32 arg3)
   {
     return;
   }
+#ifdef TARGET_PC
+  /* PC: a texture stays in the N64's byte order, its 8-byte header too. */
+  if (READ_BE16(arg0 + 2) == 0x100)
+#else
   if ((*((u16 *) (arg0 + 2))) == 0x100)
+#endif
   {
     do
     {

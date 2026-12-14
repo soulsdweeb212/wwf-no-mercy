@@ -55,7 +55,11 @@ void func_80021B10(V *arg0, s32 a)
                 arg0++;
             }
         }
+#ifdef TARGET_PC
+        D_80084370[a].v[i] = (s32)y; /* PC: y can be below 0, which C does not define for a conversion to u32 */
+#else
         D_80084370[a].v[i] = (u32)y;
+#endif
         i++;
     } while (i < 7);
     for (j = 0; j < 6; j++) {

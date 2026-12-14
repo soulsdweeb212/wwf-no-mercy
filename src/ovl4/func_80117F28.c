@@ -63,11 +63,19 @@ void func_80117F28(s32 mode) {
                     func_80118368(i);
                     for (j = 0; j < 2; j++) {
                         id = D_80159990[i].unk30[j];
+#ifdef TARGET_PC
+                        /* PC: id can be -1. The N64 then reads memory before the first record and does nothing with
+                         * it. On the PC another variable or none is there, so the PC looks at id first. */
+                        if (id != -1 && !(D_80159990[id].unk88 & 2)) {
+                            func_80118368(id);
+                        }
+#else
                         if (!(D_80159990[id].unk88 & 2)) {
                             if (id != -1) {
                                 func_80118368(id);
                             }
                         }
+#endif
                     }
                 }
             }

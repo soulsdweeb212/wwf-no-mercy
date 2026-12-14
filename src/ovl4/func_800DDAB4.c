@@ -1,6 +1,11 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: port_decls.h declares D_80158E90 as a pointer to u32, and it is compared with this variable's address. */
+extern u32 D_80144890;
+#else
 extern s32 D_80144890;
+#endif
 extern s16 D_80154630;
 #ifndef TARGET_PC /* on PC, port_decls.h declares D_80158E90 */
 extern s32 D_80158E90;

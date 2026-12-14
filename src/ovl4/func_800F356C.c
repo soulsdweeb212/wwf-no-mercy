@@ -167,7 +167,13 @@ void func_800F356C(void) {
             if (D_8016B8E8->bEE & 4) {
                 if (func_8012E040(t)) {
                     P *q = SLOT_PTR(P, D_8016B8E8->p2E4);
+#ifdef TARGET_PC
+                    /* PC: the N64 reads the 16-bit number at +0x3C and the two bytes behind it as one number.
+                     * 0xA000000 lies in its high half, the number at +0x3C: 0xA00 there. */
+                    if ((q->u3C.h & 0xA00) == 0xA00) {
+#else
                     if ((q->u3C.w & 0xA000000) == 0xA000000) {
+#endif
                         if (!func_8012E040(0x1F4)) {
                             func_800FCEB4(0x43);
                             return;

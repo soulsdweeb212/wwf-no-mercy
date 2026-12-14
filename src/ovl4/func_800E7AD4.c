@@ -23,8 +23,12 @@ typedef struct {
 } Man;
 
 typedef struct {
+#ifdef TARGET_PC
+    s32 unk0; /* PC: the other files' 32-bit number, whose low half the N64 reads as unk2 */
+#else
     u8 pad0[2];
     s16 unk2;
+#endif
     u8 pad4[0x28];
     SLOT_OF(Man) man;
 } Task;
@@ -60,7 +64,12 @@ void func_800E7AD4(Task *arg0) {
     case 0:
         SLOT_PTR(Man, arg0->man)->unk80 |= 1;
         SLOT_PTR(Man, arg0->man)->unkF3 |= 2;
+#ifdef TARGET_PC
+        /* PC: the N64 reads the low half of the 32-bit number at +0x0 through a field at +0x2. */
+        func_8001A6AC((s16)arg0->unk0);
+#else
         func_8001A6AC(arg0->unk2);
+#endif
         if (SLOT_PTR(Man, arg0->man)->unk92 & 4) {
             id = 0x314E;
         } else if (SLOT_PTR(Man, arg0->man)->unk92 & 8) {

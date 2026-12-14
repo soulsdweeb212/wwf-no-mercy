@@ -4,3 +4,62 @@
 src/main/func_80009F6C.c	tmp in func_80009F6C	c	false alarm: tmp's address stays in the text slot only until the function puts the argument or NULL there, and func_8000A1BC passes func_80008214 only an address inside D_8009EDD8's block; the tool does not follow the order of the code
 src/ovl4/func_800DA6B4.c	D_80143CE6	a	false alarm: on the PC the name is the table itself, which starts 0x98A bytes behind the name's N64 address
 src/ovl4/func_800DA6B4.c	D_80143D32	a	false alarm: on the PC the name is the table itself, which starts 0x98A bytes behind the name's N64 address
+# The entries of class f (two widths): each place was read, and the PC gives what the N64 gives.
+src/main/func_80003D64.c	D_80076D20 +0x0	f	right: the unpacker writes a resource's bytes as the ROM has them; what holds wider numbers is turned around after the load
+src/main/func_80007F94.c	D_80097FE0 +0x2 to +0x3	f	false alarm: the function copies a text up to its 0; the tool does not know where a text ends, and the number lies behind it
+src/main/func_800096D0.c	D_800A9990 +0x24 to +0x25	f	false alarm: the function writes a text; the tool does not know where a text ends
+src/main/func_8000AA80.c	D_80069670 +0x48	f	false alarm: every file has a 16-bit number at +0x48; the bytes are those of the text functions, which stop at the text's 0 before it
+src/main/func_8000B004.c	D_800A9990 +0x0 to +0x34	f	false alarm: the pairs of 16-bit numbers; the bytes are those of the text at +0x26 of the same records
+src/main/func_8000B004.c	D_800A9990 +0x2 to +0x36	f	false alarm: the pairs of 16-bit numbers; the bytes are those of the text at +0x26 of the same records
+src/main/func_8000B834.c	heap block 2 of func_8000B280 +0x48	f	false alarm: every file has a 16-bit number at +0x48; the bytes are those of the text functions, which stop at the text's 0 before it
+src/main/func_8000CAF8.c	heap block 2 of func_8000CAF8 +0x0	f	right: the colour is only compared with 0, which is the same in both byte orders
+src/main/func_80016464.c	D_800A8980 +0x2	f	false alarm: the records at +0xC8 have 8 bytes and those at +0xE0 have 4; a file that declares the first kind to the record's end makes the tool mix them
+src/main/func_80016464.c	D_800A8980 +0x3	f	false alarm: the records at +0xC8 have 8 bytes and those at +0xE0 have 4; a file that declares the first kind to the record's end makes the tool mix them
+src/main/func_80016464.c	D_800A8980 +0x6	f	false alarm: the records at +0xC8 have 8 bytes and those at +0xE0 have 4; a file that declares the first kind to the record's end makes the tool mix them
+src/main/func_8001858C.c	D_800A8980 +0x26C	f	false alarm: k is at most 2, so the three numbers end at +0x260
+src/main/func_80018808.c	D_800A8980 +0x2	f	false alarm: as in func_80016464.c: records of 4 bytes behind records of 8
+src/main/func_80018A3C.c	D_800A8980 +0x6	f	false alarm: as in func_80016464.c: records of 4 bytes behind records of 8
+src/main/func_80019550.c	D_800A8980 +0x2	f	false alarm: as in func_80016464.c: records of 4 bytes behind records of 8
+src/main/func_80019550.c	D_80156860 +0x0	f	right: a colour is copied as it is from one big-endian palette to another
+src/main/func_80019D88.c	D_800A8980 +0x6	f	false alarm: as in func_80016464.c: records of 4 bytes behind records of 8
+src/main/func_8001A7B0.c	D_8009FF78 +0x18 to +0x260	f	false alarm: the index is that of one of seven things, below the 0x18 bytes at the start
+src/main/func_8002360C.c	D_8009FF78 +0x18 to +0x260	f	false alarm: the index is that of one of seven things, below the 0x18 bytes at the start
+src/main/func_80023E9C.c	linked +0x18	f	false alarm: the first bytes of the records at D_800A9C70; only the vectors at +0x2C are copied on from there
+src/main/func_80023E9C.c	linked +0x1A	f	false alarm: the first bytes of the records at D_800A9C70; only the vectors at +0x2C are copied on from there
+src/main/func_80023E9C.c	linked +0x1B	f	false alarm: the first bytes of the records at D_800A9C70; only the vectors at +0x2C are copied on from there
+src/ovl4/func_800DAAE4.c	D_800A5FB8 +0x8C to +0xA0	f	right: the index ends at 4 at the most, before the records at +0x88
+src/ovl4/func_800DEA00.c	D_80156880 +0x8	f	right: the pixels are copied as they are from one picture to another
+src/ovl4/func_800DEDE0.c	D_80156860 +0x0 to +0x8	f	right: a palette is copied as it is, two colours at a time
+src/ovl4/func_800E01A4.c	D_80144C1C +0x2	f	false alarm: the index starts at 1, so the 16-bit numbers start at +0x4, behind the three bytes that the other files read
+src/ovl4/func_800E5890.c	D_80159518 +0x30	f	false alarm: the 16-bit numbers that func_80132AE8 walks through end before +0x30, which is a byte in every other file
+src/ovl4/func_800ECA54.c	D_800A5FB8 +0x8A	f	right: the field of the records of 0x24 bytes at +0x88 (D_800A5FB8) and +0x40 (D_800AA050), which every file reads so; the other file's s32 array is declared longer than its index goes
+src/ovl4/func_800ECEEC.c	D_800A5FB8 +0x8C	f	right: the field of the records of 0x24 bytes at +0x88 (D_800A5FB8) and +0x40 (D_800AA050), which every file reads so; the other file's s32 array is declared longer than its index goes
+src/ovl4/func_80101BDC.c	D_80145E58 +0x0	f	false alarm: func_8012ECA0 gets the vectors at +0x18 and behind, through D_80145D74, a name before that table; the tool does not know the smallest index
+src/ovl4/func_80101BDC.c	D_80145E58 +0x1	f	false alarm: func_8012ECA0 gets the vectors at +0x18 and behind, through D_80145D74, a name before that table; the tool does not know the smallest index
+src/ovl4/func_80101BDC.c	D_80145E58 +0x2	f	false alarm: func_8012ECA0 gets the vectors at +0x18 and behind, through D_80145D74, a name before that table; the tool does not know the smallest index
+src/ovl4/func_80105934.c	brain +0x80 to +0x84	f	right: the index is one of four, so the numbers end at +0x7C; the declared array is longer
+src/ovl4/func_80112074.c	man +0x33C	f	false alarm: a 16-bit number in every file that names it; the others step through the numbers at +0x2C4, which end long before
+src/ovl4/func_801161E8.c	man +0x2EC to +0x30C	f	right: the index ends before +0x2EC; the declared array of 19 is longer
+src/ovl4/func_80118368.c	D_80159518 +0x30	f	false alarm: the 16-bit numbers that func_80132AE8 walks through end before +0x30, which is a byte in every other file
+src/ovl4/func_801199F0.c	D_800A98C8 +0x7E to +0x7F	f	right: the index counts men who wait, and stays below the 16-bit numbers at +0x7E
+src/ovl4/func_8011CC80.c	man +0x2EC to +0x338	f	right: the index ends before +0x2EC; the code gives no limit
+src/ovl4/func_8011D5D0.c	D_800AA050 +0x44 to +0x58	f	right: arg1 is a man's number (0 to 3), so the numbers end at +0x38
+src/ovl4/func_80122D24.c	D_800A5FB8 +0x8C	f	right: the field of the records of 0x24 bytes at +0x88 (D_800A5FB8) and +0x40 (D_800AA050), which every file reads so; the other file's s32 array is declared longer than its index goes
+src/ovl4/func_801237A4.c	D_800A5FB8 +0x8C	f	right: the field of the records of 0x24 bytes at +0x88 (D_800A5FB8) and +0x40 (D_800AA050), which every file reads so; the other file's s32 array is declared longer than its index goes
+src/ovl4/func_80129F04.c	D_800A5FB8 +0x8C	f	right: the field of the records of 0x24 bytes at +0x88 (D_800A5FB8) and +0x40 (D_800AA050), which every file reads so; the other file's s32 array is declared longer than its index goes
+src/ovl4/func_8013092C.c	heap block 1 of func_80113E30 +0x0	f	right: the block holds two kinds of records in separate parts, 600 places of the men's and then the items' of 0xC bytes; the tool sees one block
+src/ovl4/func_8013092C.c	heap block 1 of func_80113E30 +0x1	f	right: the block holds two kinds of records in separate parts, 600 places of the men's and then the items' of 0xC bytes; the tool sees one block
+src/ovl4/func_8013092C.c	heap block 1 of func_80113E30 +0x8	f	right: the block holds two kinds of records in separate parts, 600 places of the men's and then the items' of 0xC bytes; the tool sees one block
+src/ovl4/func_8013092C.c	heap block 1 of func_80113E30 +0x9	f	right: the block holds two kinds of records in separate parts, 600 places of the men's and then the items' of 0xC bytes; the tool sees one block
+src/ovl4/func_8013092C.c	heap block 1 of func_80113E30 +0xA	f	right: the block holds two kinds of records in separate parts, 600 places of the men's and then the items' of 0xC bytes; the tool sees one block
+src/ovl4/func_8013092C.c	heap block 1 of func_80113E30 +0xB	f	right: the block holds two kinds of records in separate parts, 600 places of the men's and then the items' of 0xC bytes; the tool sees one block
+src/ovl4/func_8013140C.c	heap block 1 of func_80113E30 +0x0	f	right: the block holds two kinds of records in separate parts, 600 places of the men's and then the items' of 0xC bytes; the tool sees one block
+src/ovl4/func_8013140C.c	heap block 1 of func_80113E30 +0x1	f	right: the block holds two kinds of records in separate parts, 600 places of the men's and then the items' of 0xC bytes; the tool sees one block
+src/ovl4/func_8013140C.c	heap block 1 of func_80113E30 +0x8	f	right: the block holds two kinds of records in separate parts, 600 places of the men's and then the items' of 0xC bytes; the tool sees one block
+src/ovl4/func_8013140C.c	heap block 1 of func_80113E30 +0x9	f	right: the block holds two kinds of records in separate parts, 600 places of the men's and then the items' of 0xC bytes; the tool sees one block
+src/ovl4/func_8013140C.c	heap block 1 of func_80113E30 +0xA	f	right: the block holds two kinds of records in separate parts, 600 places of the men's and then the items' of 0xC bytes; the tool sees one block
+src/ovl4/func_8013140C.c	heap block 1 of func_80113E30 +0xB	f	right: the block holds two kinds of records in separate parts, 600 places of the men's and then the items' of 0xC bytes; the tool sees one block
+src/ovl4/func_80132940.c	D_800A875C +0x4 to +0x5	f	right: arg0 is a pad's number (0 to 3), so the bytes end at +0x27, before the 16-bit number at +0x28
+src/ovl4/func_80138F54.c	D_800A5FB8 +0x8A	f	right: the field of the records of 0x24 bytes at +0x88 (D_800A5FB8) and +0x40 (D_800AA050), which every file reads so; the other file's s32 array is declared longer than its index goes
+src/ovl4/func_8013CBAC.c	D_800AA050 +0x40	f	right: the field of the records of 0x24 bytes at +0x88 (D_800A5FB8) and +0x40 (D_800AA050), which every file reads so; the other file's s32 array is declared longer than its index goes
+src/ovl4/func_8013CBAC.c	D_800AA050 +0x42	f	right: the field of the records of 0x24 bytes at +0x88 (D_800A5FB8) and +0x40 (D_800AA050), which every file reads so; the other file's s32 array is declared longer than its index goes

@@ -192,6 +192,12 @@ void port_res_loaded(u32 id, void *buf, s32 size);
 void *port_heap_alloc(u32 bytes);
 void port_heap_free(void *block);
 
+/* Loading an overlay on PC, implemented by the port; func_8000073C calls it. row is the overlay's row of the overlay
+ * table, nine words: where it starts and ends in the ROM, the N64 address it is loaded at, and where its code, its data
+ * and its variables that start as zeros begin and end in N64 memory. The overlay's code is part of the PC program, so
+ * this only gives the overlay's variables the values that the N64's load gives them: those of the ROM, and zeros. */
+void port_overlay_load(const s32 *row);
+
 /* ---- PC only: the layouts of game records that hold addresses ----
  * On N64 an address field is 4 bytes, on PC 8, so in these records every field from the first address on moves. Game
  * files read each record through views of their own; on PC those views follow the layouts here, which _Static_assert
@@ -328,7 +334,10 @@ typedef struct GfxBuffer {
  *   ldiv, _Litob.c calls lldiv). No Mercy's ldiv and lldiv return the game's own structs.
  * - __udivdi3, __umoddi3: the N64 compiler's runtime routines for unsigned 64-bit division and remainder
  *   (src/main/__udivdi3.c, __umoddi3.c). The N64's compiler calls them for 64-bit '/' and '%'; a PC divides by
- *   itself, but a PC compiler's runtime may define the same names. */
+ *   itself, but a PC compiler's runtime may define the same names.
+ * - osCartRomInit, osInvalDCache: libultra's, the only other functions of the N64's system library that the game's
+ *   files call by the library's own names. The port supplies its versions, and LibUltraShip defines functions of the
+ *   same names for itself. */
 #define sqrtf n64_sqrtf
 #define bcopy port_bcopy
 #define bzero port_bzero
@@ -337,6 +346,8 @@ typedef struct GfxBuffer {
 #define lldiv n64_lldiv
 #define __udivdi3 port_udivdi3
 #define __umoddi3 port_umoddi3
+#define osCartRomInit port_osCartRomInit
+#define osInvalDCache port_osInvalDCache
 #endif /* TARGET_PC */
 
 #endif /* PORT_H */

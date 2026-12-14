@@ -45,7 +45,13 @@ extern Step D_8014620C[];
 extern StepF D_80146224[];
 extern Step D_8014624C[];
 extern StepF D_80146264[];
+#ifdef TARGET_PC
+/* PC: D_80146270 names an address inside the object at D_80146264: the second number of its second row. The code reads
+ * it with 1 to 5, the five numbers behind that row. */
+#define D_80146270 ((f32 *)((uptr)D_80146264 + 0xC))
+#else
 extern f32 D_80146270[];
+#endif
 extern s8 D_80146288[];
 extern Step D_8014628C[][5];
 extern Step D_801462F0[];
@@ -176,6 +182,14 @@ s32 func_801128C8(Man *arg0, Man *arg1, int kind) { /* int, not s32: the call wi
         }
         break;
     case 12:
+#ifdef TARGET_PC
+        /* PC: unkB4 can be below 0, which no row of the table takes. The N64 then goes on through the numbers behind
+         * the table, and the first pair it takes there gives 0. The PC has other variables there. */
+        if (arg0->unkB4 < 0) {
+            chance = 0;
+            break;
+        }
+#endif
         for (i = 0;; i++) {
             if (arg0->unkB4 >= D_80146304[i].limit) {
                 chance = D_80146304[i].value;

@@ -36,8 +36,15 @@ void func_800119A4(void) {
         for (i = 0; i < 0x169B; i++) {
             func_80003BD0(sp10, (i + 0x2DD9) & 0xFFFF);
             func_8000062C(sp10[0], p, 4);
+#ifdef TARGET_PC
+            /* PC: these bytes come straight from the ROM, not through func_80003C94, so nothing has turned them into
+             * the PC's byte order. The table holds plain numbers. */
+            D_8006A220[i].a = READ_BE16(&p->a);
+            D_8006A220[i].b = READ_BE16(&p->b);
+#else
             D_8006A220[i].a = p->a;
             D_8006A220[i].b = p->b;
+#endif
         }
         func_8000093C(p);
         D_80047FF4 = 0;

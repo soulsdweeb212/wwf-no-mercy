@@ -31,6 +31,12 @@ typedef struct Task {
 } Task;
 
 extern s32 D_8014D238[];
+#ifdef TARGET_PC
+/* PC: func_80132F28 returns 0 for buttons that name two opposite directions, and the N64 then reads the word before the
+ * table at D_8014D238. It is the second half of the object at D_8014D230, which holds 16-bit numbers. */
+extern u16 D_8014D230[4];
+#define ANGLE_OF(dir) (((dir) != 0) ? D_8014D238[(dir) - 1] : (s32)(((u32)D_8014D230[2] << 16) | D_8014D230[3]))
+#endif
 
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800EE768, func_8012C00C and func_8012C928 */
 u16 func_800EE768(Task *, u16);
@@ -146,7 +152,7 @@ u16 func_80131E08(Task *task, u16 buttons, u16 flags) {
             if (SLOT_PTR(Man, task->unk2C)->unk8A & 0x20) {
 #ifdef TARGET_PC
                 /* PC: the same text on more lines, because the handle macros make it longer. */
-                if (func_8012E0DC(func_8012E294(SLOT_PTR(Man, task->unk2C)->unk10C, D_8014D238[dir - 1])) <= 0x100 &&
+                if (func_8012E0DC(func_8012E294(SLOT_PTR(Man, task->unk2C)->unk10C, ANGLE_OF(dir))) <= 0x100 &&
                     SLOT_PTR(Man, task->unk30)->unk14 == 0x32) {
 #else
                 if (func_8012E0DC(func_8012E294(task->unk2C->unk10C, D_8014D238[dir - 1])) <= 0x100 && task->unk30->unk14 == 0x32) {
@@ -173,7 +179,7 @@ u16 func_80131E08(Task *task, u16 buttons, u16 flags) {
                                                         func_8012EA9C(&SLOT_PTR(Man, task->unk2C)->unk120,
                                                                       &SLOT_PTR(Man, task->unk30)->unk120))) <= 0x16
                             && func_8012E0DC(func_8012E294(SLOT_PTR(Man, task->unk2C)->unk10C,
-                                                           D_8014D238[dir - 1])) <= 0x100) {
+                                                           ANGLE_OF(dir))) <= 0x100) {
 #else
                     if ((task->unk2C->unk68 = func_8012C00C(task->unk2C, 4.0f)) == task->unk2C->unk8 && task->unk30->unk14 == 0x32 && !(task->unk2C->unkEF & 1)) {
                         if (func_8012E0DC(func_8012E294(task->unk2C->unk10C, func_8012EA9C(&task->unk2C->unk120, &task->unk30->unk120))) <= 0x16

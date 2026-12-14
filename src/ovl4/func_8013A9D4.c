@@ -136,7 +136,12 @@ void func_8013A9D4(Task *arg0) {
         man->unk84 |= 1;
         func_800EC698(man, arg0->unk0, man->unk308);
         n = (SLOT_PTR(Move, man->unk310)->unk20 & 8) ? 0 : 2;
+#ifdef TARGET_PC
+        /* PC: the number at +0x34 has 32 bits, and the N64 reads its highest byte through a field at +0x34. */
+        n += (*(u32 *)&SLOT_PTR(Looks, man->unk2E4)->unk34 >> 24) & 1;
+#else
         n += SLOT_PTR(Looks, man->unk2E4)->unk34 & 1;
+#endif
         man->unkD0 = n;
         func_8012F848(man, n + 0x2F34, 2);
         if (SLOT_PTR(Man, arg0->unk30)->unk80 & 8) {

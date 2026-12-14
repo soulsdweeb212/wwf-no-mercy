@@ -177,10 +177,19 @@ void func_8013092C(void) {
             itemRec->x = item->unk44.x * 10.0;
             itemRec->y = item->unk44.y * 10.0;
             itemRec->z = item->unk44.z * 10.0;
+#ifdef TARGET_PC
+            /* PC: the values go up to 256. C does not define a float's conversion to 8 bits that cannot hold it, so the
+             * PC converts to 32 bits first, as the N64's CPU does. */
+            itemRec->ang[0] = (s32)(item->unk50 * 0.0625);
+            itemRec->ang[1] = (s32)(item->unk54 * 0.0625);
+            itemRec->ang[2] = (s32)(item->unk58 * 0.0625);
+            itemRec->ang[3] = (s32)(item->unk5C * 0.0625);
+#else
             itemRec->ang[0] = item->unk50 * 0.0625;
             itemRec->ang[1] = item->unk54 * 0.0625;
             itemRec->ang[2] = item->unk58 * 0.0625;
             itemRec->ang[3] = item->unk5C * 0.0625;
+#endif
         }
         if (++D_801593F0.index >= 600) {
             D_801593F0.index = 0;

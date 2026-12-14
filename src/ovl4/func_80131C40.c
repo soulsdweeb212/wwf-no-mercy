@@ -14,7 +14,12 @@ extern f32 D_8014DBA4[];
 extern f32 D_8014DBB0[][2];
 static inline f32 inline_fn(s32 arg0)
 {
+#ifdef TARGET_PC
+  /* PC: the same element, without the comma in the index, which clang warns about. */
+  return D_8014DBB0[arg0][0];
+#else
   return D_8014DBB0[arg0][0, 0];
+#endif
 }
 
 f32 func_80131C40(Obj *arg0, s32 arg1)

@@ -5,7 +5,13 @@ typedef struct { s16 id; s8 flag; s8 pad; } FBOut;
 typedef struct { u8 pad[0x38]; u32 bits; } FBInfo;
 typedef struct { SLOT_OF(FBInfo) info; u8 pad[0x354]; } FBPlayer;
 typedef struct { u32 flags; u8 pad[0x20]; } FBEnt;
+#ifdef TARGET_PC
+/* PC: the same row with all its entries. The code goes past the first one, which a sanitizer build stops at. */
+typedef struct { u8 pad[0x60]; FBEnt e[0x221]; u8 pad2[0xC]; } FBRow;
+_Static_assert(sizeof(FBRow) == 0x4D10, "a row");
+#else
 typedef struct { u8 pad[0x60]; FBEnt e[1]; u8 pad2[0x4D10 - 0x60 - 0x24]; } FBRow;
+#endif
 #ifdef TARGET_PC
 /* PC: D_80159C74 is inside the records at D_80159990. A variable of its own would be other memory, and
  * the compiler takes two names for two objects, so the PC goes through the records. */

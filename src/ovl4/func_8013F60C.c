@@ -59,6 +59,13 @@ s32 func_8013F60C(Arg *arg0) {
         return 0;
     }
     s2 = SLOT_PTR(Obj, arg0->unk2C)->unk44 - 100;
+#ifdef TARGET_PC
+    /* PC: without an item in reach unk44 is below 100, and the row below would lie before the first record. On the N64
+     * it lies in D_80162A90, where no such row holds 0x19, so the function ends here too. */
+    if (s2 < 0) {
+        return 0;
+    }
+#endif
     s3 = s2 * 0xB4;
     if (*(s32 *)(D_8016AE14 + s3) != 0x19) {
         return 0;

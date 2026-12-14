@@ -10,6 +10,7 @@ extern u8 D_80048350[];
  * two would be separate variables, so the PC counts from that object. */
 extern u8 D_800484F8[];
 #define D_800484E4 ((u8 *)((uptr)D_800484F8 - 0x14))
+extern u8 *D_80048500;
 #else
 extern u8 D_800484E4[];
 #endif
@@ -68,7 +69,12 @@ void func_80017780(s16 arg0, s16 arg1) {
         if ((D_8009ED20[arg0] != 0) & ((u16)arg1 < 0x39)) {
             t = D_80048350[arg1];
             if (t != 0) {
+#ifdef TARGET_PC
+                /* PC: D_8016B9D0 holds 32-bit numbers, and the N64 reads the lowest byte of one as its fourth byte. */
+                func_80018480((s8)((s32 *)D_8016B9D0)[arg0], D_80048348[t], D_80048338[t], D_80048340[t]);
+#else
                 func_80018480(D_8016B9D0[arg0 * 4 + 3], D_80048348[t], D_80048338[t], D_80048340[t]);
+#endif
             }
         }
         if (func_800147DC(*(f32 *)(D_800A1200 + arg0 * 0xB24), *(f32 *)(D_800A1208 + arg0 * 0xB24)) == 0) {
@@ -110,7 +116,18 @@ void func_80017780(s16 arg0, s16 arg1) {
     if ((s32)((u16)s1 << 16) >= 0) {
         s7 = 0;
         if (D_800A8968 >= 0x14) {
+#ifdef TARGET_PC
+            /* PC: D_800484F8 has 8 numbers, for 0x14 to 0x1B. For 0x1E the N64 reads the third byte of the address in
+             * D_80048500 behind them, which is 0 or 0x8006A270. The PC's address is another one, so it gives the same
+             * byte by itself. */
+            if (D_800A8968 == 0x1E) {
+                s7 = (D_80048500 != NULL) ? (s8)0xA2 : 0;
+            } else {
+                s7 = (s8)D_800484E4[D_800A8968];
+            }
+#else
             s7 = (s8)D_800484E4[D_800A8968];
+#endif
         }
         if (s1 == 0x15) {
             s2 = 0x80;

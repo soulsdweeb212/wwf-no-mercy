@@ -150,7 +150,13 @@ void func_80114514(void) {
     case 4:
         if (!(D_8016B599 & 0x10)) {
             if ((D_8016B599 & 0x20) && D_80159628 < 10) {
+#ifdef TARGET_PC
+                /* PC: D_801591E8 is -1 when no man won. The N64 then reads the word before the table, whose low 16 bits
+                 * are 0, and D_801594D2 takes no more than those. The PC has another variable there. */
+                D_801594D2 = ((D_801591E8 >= 0) ? D_80146350[D_801591E8] : 0) | 0x20;
+#else
                 D_801594D2 = D_80146350[D_801591E8] | 0x20;
+#endif
             }
             if (D_80162A7C & 2) {
                 func_8013140C();

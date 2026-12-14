@@ -90,7 +90,13 @@ void func_800EF258(Task *arg0) {
         } else if (arg0->input.h[1] & 0xC030) {
             SLOT_PTR(Obj, arg0->obj)->timer--;
         }
+#ifdef TARGET_PC
+        /* PC: the N64 reads both 16-bit numbers as one. 0x4000000 is bit 0x400 of its high half, h[0], and 8 lies in
+         * its low half, h[1]. */
+        if ((arg0->input.h[0] & 0x400) && (arg0->input.h[1] & 8)) {
+#else
         if ((arg0->input.w & 0x4000008) == 0x4000008) {
+#endif
             func_8012F848(SLOT_PTR(Obj, arg0->obj), base + 0x3247, 0xE);
             SLOT_PTR(Obj, arg0->obj)->state++;
             break;

@@ -21,6 +21,8 @@ How it works:
    two views agree on which field is meant, and the PC's real offset, width and row size can be compared.
 4. Every use of memory in the N64's view is paired with the same one in the PC's (line, name, read or write), and
    judged. A finding is one line: FILE:LINES, the class, the record and field, and what is wrong.
+5. For class f, all uses of the PC's view are put side by side, whatever struct, union or cast they go through: where
+   each lies in its object, how wide it is, and the steps of the loops and indexes it goes through.
 
 Classes:
   a  two files disagree on the PC about a field's offset or width or about the row size of an object, or a file differs
@@ -33,6 +35,8 @@ Classes:
   d  a record that keeps the N64's layout has another offset, width or row size on the PC
   e  a handle field gets an address without PTR_TO_SLOT, or a handle is used as an address without SLOT_TO_PTR, moved by
      arithmetic, or made or resolved twice
+  f  the same bytes are read or written in two widths, which gives other bits on a little-endian PC; or a struct has
+     bit-fields
 
 What it cannot see: docs/port.md, "What this check cannot see".
 
@@ -410,6 +414,9 @@ COPIES = {"bcopy": (1, 0, 2), "port_bcopy": (1, 0, 2), "memcpy": (0, 1, 2), "mem
           "__builtin_memcpy": (0, 1, 2), "__builtin_memmove": (0, 1, 2)}
 CLEARS = {"bzero": (0, 1), "port_bzero": (0, 1), "memset": (0, 2), "__builtin_memset": (0, 2)}
 LARGEST_COPY = 0x200      # a longer copy moves a texture, a palette or text, not records with addresses
+# port.h's READ_BE and WRITE_BE macros: the data behind their argument keeps the N64's byte order on the PC.
+BIG_ENDIAN = {"port_be16": (2, "r"), "port_be32": (4, "r"), "port_be64": (8, "r"), "port_write_be16": (2, "w"),
+              "port_write_be32": (4, "w")}
 HEAP, FREE = "func_800007D4", "func_8000093C"     # their own code links the heap's blocks, and is not followed
 
 
@@ -429,11 +436,13 @@ def bare(node: dict) -> dict:
 
 class Value:
     """What an expression is: the solver's node of its value (None: no address can be in it), its literal part, and
-    how far it has moved from where it started: known bytes, and bytes for each step of a variable (a loop counter)."""
-    __slots__ = ("node", "literal", "moved", "steps")
+    how far it has moved from where it started: known bytes, and bytes for each step of a variable (a loop counter).
+    strides are the arrays that the address was stepped through: numbers of entries in out["strides"]."""
+    __slots__ = ("node", "literal", "moved", "steps", "strides")
 
-    def __init__(self, node=None, literal=0, moved=0, steps=None):
+    def __init__(self, node=None, literal=0, moved=0, steps=None, strides=()):
         self.node, self.literal, self.moved, self.steps = node, literal, moved, steps or {}
+        self.strides = strides
 
 
 class Reader:
@@ -461,10 +470,12 @@ class Reader:
         self.names: Counter = Counter()
         self.heap = 0
         self.line = 0
+        self.walked = defaultdict(set)    # id of a local pointer that the code moves -> its entries in out["strides"]
         self.pending: list = []           # places where a variable is added to an address: (node, steps, line, text)
         self.out = {"file": rel, "start": [], "copy": [], "add": [], "load": [], "store": [], "blocks": [],
                     "slots": [], "sites": [], "rows": [], "calls": [], "pointers": [], "functions": {},
-                    "externs": {}, "cells": [], "sizes": {}, "cuts": [], "uses": set(), "unread": 0}
+                    "externs": {}, "cells": [], "sizes": {}, "cuts": [], "uses": set(), "unread": 0,
+                    "strides": [], "big": [], "scalars": [], "moves": []}
 
     # -- Small helpers.
     def new(self) -> int:
@@ -554,17 +565,34 @@ class Reader:
         return n
 
     def site(self, address: Value, name: str, width: int, kind: str, rw: str, value=None) -> None:
-        """One use of memory. Its last entry is the steps of the variables, which the loops around it resolve."""
+        """One use of memory. Its last entries are the steps of the variables, which the loops around it resolve, and
+        the arrays it was stepped through."""
         if address.node is not None:
             self.out["sites"].append([address.node, self.line, name, width, kind, rw, self.function,
-                                      *self.shift.get(address.node, (0, 0)), address.moved, value, address.steps])
+                                      *self.shift.get(address.node, (0, 0)), address.moved, value, address.steps,
+                                      address.strides])
+
+    def stride(self, node: int | None, size: int, limit: int = 0, variable: str | None = None) -> tuple:
+        """The code steps through memory from node by size bytes (the N64's), up to limit if the array's size is
+        known. variable is the loop counter whose steps are counted as one so far."""
+        if node is None or not size:
+            return ()
+        self.out["strides"].append([node, abs(size), limit, variable])
+        return (len(self.out["strides"]) - 1,)
 
     def row(self, node: int | None, size: int, how: str) -> None:
         if node is not None and abs(size) >= 4:
             self.out["rows"].append((node, self.line, how, abs(size)))
 
-    def stepped(self, base: Value, by: Value, scale: int, how: str) -> None:
-        """base + by, where by holds variables: the sizes of the rows it can step over."""
+    def stepped(self, base: Value, by: Value, scale: int, how: str, flat: int = 0, limit: int = 0) -> tuple:
+        """base + by, where by holds variables: the sizes of the rows it can step over. flat is scale on the N64, and
+        limit the N64's size of the array at base (0: not known). Returns the strides."""
+        flat, strides = flat or scale, ()
+        if by.node is not None and not by.steps and by.node != base.node:
+            strides += self.stride(base.node, flat, limit)
+        for v, per in by.steps.items():
+            if len(by.steps) == 1 or not self.env.get(v, (0, None))[1]:     # (i = n * 42 steps as n does)
+                strides += self.stride(base.node, per * flat, limit, v)
         if by.node is not None and not by.steps and by.node != base.node and abs(scale) >= 4:
             self.row(base.node, scale, how)            # an index that is read from memory, or a function's result
         for v, per in by.steps.items():
@@ -572,6 +600,7 @@ class Reader:
                 self.row(base.node, per * scale, how)
             if base.node is not None and v is not None:
                 self.pending.append((base.node, v, per * scale, self.line, how))
+        return strides
 
     @staticmethod
     def join(a: dict, b: dict, scale: int = 1) -> dict:
@@ -620,7 +649,7 @@ class Reader:
             base, index = inner
             if self.type(base)[0] not in ("p", "a"):
                 base, index = index, base
-            return self.offset(self.value(base), self.value(index), self.type(e), 1, "[]")
+            return self.offset(self.value(base), self.value(index), self.type(e), 1, "[]", self.extent(base))
         if k == "MemberExpr" and inner:
             base = self.value(inner[0]) if e.get("isArrow") else self.address(inner[0])
             fid = e.get("referencedMemberDecl")
@@ -628,29 +657,36 @@ class Reader:
             if laid is None or fid not in laid[2]:
                 return Value()
             there = self.n64_fields.get((self.struct_name(fid), e.get("name")), flat[2][fid][0])
-            return Value(self.add(base.node, there, laid[2][fid][0]), 0, base.moved, base.steps)
+            return Value(self.add(base.node, there, laid[2][fid][0]), 0, base.moved, base.steps, base.strides)
         return self.value(e)
+
+    def extent(self, base: dict) -> int:
+        """The N64's size of the array that an expression is (0: no array, or one without a size)."""
+        while base.get("kind") in ("ParenExpr", "ImplicitCastExpr") and children(base):
+            base = children(base)[-1]
+        t = self.type(base)
+        return (self.flat.size(t) or 0) if t[0] == "a" and t[1] else 0
 
     def struct_name(self, fid: str) -> str:
         """The name of the struct that a field is in: its tag, or its typedef's name."""
         rid = self.types.field_of.get(fid)
         return self.types.called.get(rid) or ""
 
-    def offset(self, base: Value, by: Value, element: tuple, sign: int, how: str) -> Value:
+    def offset(self, base: Value, by: Value, element: tuple, sign: int, how: str, limit: int = 0) -> Value:
         """base moved by a number of elements."""
         size = self.size(element) if element[0] not in ("v", "f") else 1
         scale = sign * size
         steps = self.join(base.steps, by.steps, scale)
+        flat = (self.flat.size(element) or 0) if element[0] not in ("v", "f") else 1
         if self.rowlike(element):
             if by.literal:
                 self.row(base.node, size, how)
             node, moved = self.add(base.node, 0), base.moved + (by.literal + by.moved) * scale
         else:
-            flat = (self.flat.size(element) or 0) if element[0] not in ("v", "f") else 1
             node = self.add(base.node, by.literal * sign * flat, by.literal * scale)
             moved = base.moved + by.moved * scale
-        self.stepped(base, by, scale, how)
-        return Value(node, base.literal, moved, steps)
+        strides = self.stepped(base, by, scale, how, sign * flat, limit)
+        return Value(node, base.literal, moved, steps, base.strides + strides)
 
     def name(self, e: dict) -> str:
         e = bare(e)
@@ -750,7 +786,9 @@ class Reader:
         kind = e.get("castKind")
         if kind in ("ArrayToPointerDecay", "FunctionToPointerDecay"):
             if bare(x).get("kind") == "StringLiteral":
-                return Value()
+                place = self.local("a text")
+                self.out["scalars"].append((place, 0, 1, "a text", self.line))
+                return Value(self.at(place))
             return self.address(x)
         c = self.constant(e)
         if c is not None:
@@ -781,6 +819,7 @@ class Reader:
             local = self.is_local(x)
             if t[0] == "p":
                 self.row(old.node, size, "++")
+                self.walk(local, self.stride(old.node, self.flat.size(t[1]) or 1))
             if local is None:
                 a = self.address(x)
                 self.site(a, self.name(x), self.size(t), t[0], "w")
@@ -788,7 +827,7 @@ class Reader:
             known = self.env.get(local, (0, {}))
             self.env[local] = (known[0] + sign * size, known[1])
             if not e.get("isPostfix"):
-                return Value(old.node, old.literal, old.moved + sign * size, old.steps)
+                return Value(old.node, old.literal, old.moved + sign * size, old.steps, old.strides)
             return old
         v = self.value(x)
         if op == "-" and v.steps:
@@ -809,10 +848,10 @@ class Reader:
             if ta[0] == "p" and tb[0] == "p":
                 return Value()
             if ta[0] == "p":
-                return self.offset(va, vb, ta[1], sign, "+")
+                return self.offset(va, vb, ta[1], sign, "+", self.extent(a))
             if tb[0] == "p":
-                return self.offset(vb, va, tb[1], 1, "+")
-            n = None
+                return self.offset(vb, va, tb[1], 1, "+", self.extent(b))
+            n, strides = None, va.strides + vb.strides
             if va.node is not None or (vb.node is not None and op == "+"):
                 n = self.new()
                 self.flow(self.add(va.node, sign * vb.literal), n)
@@ -822,11 +861,11 @@ class Reader:
                 more = sign * vb.literal if first is va else va.literal
                 at = self.shift.get(first.node, (0, 0))
                 self.shift[n] = (at[0] + more, at[1] + more)
-                self.stepped(va, vb, 1, "+")
+                strides += self.stepped(va, vb, 1, "+")
                 if op == "+":
-                    self.stepped(vb, va, 1, "+")
+                    strides += self.stepped(vb, va, 1, "+")
             return Value(n, va.literal + sign * vb.literal, va.moved + sign * vb.moved,
-                         self.join(va.steps, vb.steps, sign))
+                         self.join(va.steps, vb.steps, sign), strides)
         if op in ("*", "<<"):
             for x, y in ((va, self.constant(b)), (vb, self.constant(a) if op == "*" else None)):
                 if y is not None and (op == "*" or 0 <= y < 32):
@@ -854,10 +893,12 @@ class Reader:
         sign = -1 if op == "-=" else 1
         if op in ("+=", "-="):
             size = (self.size(t[1]) or 1) if t[0] == "p" else 1
+            flat = (self.flat.size(t[1]) or 1) if t[0] == "p" else 1
             if not by.steps:
                 self.row(old.node, (by.literal + by.moved) * size, "+=")
+                self.walk(local, self.stride(old.node, (by.literal + by.moved) * flat))
             else:
-                self.stepped(old, by, size, "+=")
+                self.walk(local, self.stepped(old, by, size, "+=", flat))
             if local is not None and not by.steps and local in self.env:
                 known = self.env[local]
                 self.env[local] = (known[0] + sign * size * (by.literal + by.moved), known[1])
@@ -874,6 +915,10 @@ class Reader:
                 self.out["store"].append((address.node, by.node))
         return Value(old.node)
 
+    def walk(self, local: str | None, strides: tuple) -> None:
+        if local is not None:
+            self.walked[local].update(strides)
+
     def taken(self, v: Value, e: dict) -> None:
         """An address that the code keeps or passes on: a place inside a record is a use of its layout."""
         if v.node is not None and self.shift.get(v.node, (0, 0))[0] > 0:
@@ -885,6 +930,7 @@ class Reader:
             to, source = self.address(a), self.value(b)
             if to.node is not None and source.node is not None:
                 self.out["blocks"].append((to.node, source.node, self.flat.size(t) or 0))
+                self.out["moves"].append((to.node, source.node, self.flat.size(t) or 0, self.line))
             return to
         v = self.value(b)
         local = self.is_local(a) if bare(a).get("kind") == "DeclRefExpr" else None
@@ -904,6 +950,7 @@ class Reader:
             if v.steps.get(local) == 1 and v.node is not None:      # p = p + c: a step, not a new address
                 size = v.literal if t[0] != "p" else self.shift.get(v.node, (0, 0))[1]
                 self.row(v.node, size, "p = p +")
+                self.walk(local, self.stride(v.node, v.literal if t[0] != "p" else self.shift.get(v.node, (0, 0))[0]))
                 rest = {k: s for k, s in v.steps.items() if k != local}
                 self.env[local] = (v.moved + size, rest)
                 return v
@@ -925,6 +972,12 @@ class Reader:
             self.out["slots"].append((self.new() if source is None else source, n,
                                       1 if name == "port_ptr_to_slot" else -1, self.line, self.function))
             return Value(n)
+        if name in BIG_ENDIAN:
+            width, rw = BIG_ENDIAN[name]
+            if values and values[0].node is not None:
+                self.out["big"].append([values[0].node, self.line, self.name(args[0]), width, rw,
+                                        values[0].steps, values[0].strides])
+            return Value()
         if name == "port_dl_addr":
             return values[0] if values else Value()
         if name == HEAP or name == "port_heap_alloc":
@@ -950,6 +1003,8 @@ class Reader:
                         self.site(source, self.name(args[order[1]]), size, "b", "b")
                     if to.node is not None and source.node is not None and (size or 0) <= LARGEST_COPY:
                         self.out["blocks"].append((to.node, source.node, size or 0))
+                    if to.node is not None and source.node is not None:
+                        self.out["moves"].append((to.node, source.node, size or 0, self.line))
                 return Value(to.node)
         self.recent = {}
         ret = self.new()
@@ -1032,6 +1087,7 @@ class Reader:
             self.statement(init)
         before = dict(self.env)
         first_site, first_use = len(self.out["sites"]), len(self.pending)
+        first_stride = len(self.out["strides"])
         test = self.test(cond) if kind != "DoStmt" else None
         self.line_of(cond)
         if cond.get("kind") and kind != "DoStmt":
@@ -1049,7 +1105,14 @@ class Reader:
         after = self.env
         delta = {v: after[v][0] - before[v][0] for v in before
                  if v in after and after[v][1] == before[v][1] and after[v][0] != before[v][0]}
-        trips = None if test is None or leaves(body) else self.trips(test, delta, kind)
+        most = None if test is None else self.trips(test, delta, kind)
+        trips = None if leaves(body) else most
+        for stride in self.out["strides"][first_stride:]:
+            v = stride[3]
+            if v in delta:                    # the counter moves by more than 1: so much longer is the step
+                if most and test[0] == v and delta[v] > 0 and before[v][0] >= 0 and not stride[2]:
+                    stride[2] = stride[1] * (before[v][0] + most * delta[v])
+                stride[1], stride[3] = stride[1] * abs(delta[v]), None
         for node, v, per, line, how in self.pending[first_use:]:
             if v in delta and abs(per) < 4 and abs(per * delta[v]) >= 4:
                 self.out["rows"].append((node, line, how, abs(per * delta[v])))
@@ -1117,6 +1180,8 @@ class Reader:
         place = self.locals[d["id"]] = self.local(d.get("name"))
         if self.types.size(t):
             self.out["sizes"][place] = (self.types.size(t), self.line)
+        if t[0] in ("i", "d", "p"):
+            self.out["scalars"].append((place, 0, 4 if t[0] == "p" else self.size(t), d.get("name"), self.line))
         inner = children(d)
         if not d.get("init") or not inner:
             self.env.pop(d["id"], None)
@@ -1130,6 +1195,7 @@ class Reader:
         if t[0] == "r":
             if v.node is not None:
                 self.out["blocks"].append((self.at(place), v.node, self.flat.size(t) or 0))
+                self.out["moves"].append((self.at(place), v.node, self.flat.size(t) or 0, self.line))
             return
         self.env[d["id"]] = (v.moved + (v.literal if v.node is None or self.size(t) <= 4 else 0), v.steps)
         if v.node is not None and self.size(t) >= 4:
@@ -1151,6 +1217,9 @@ class Reader:
                 self.initial(place, base + offset, ct, c)
             else:
                 v = self.value(c)
+                if ct[0] in ("i", "d", "p") and self.constant(c) != 0:
+                    self.out["scalars"].append((place, base + offset, 4 if ct[0] == "p" else self.size(ct), place[3],
+                                                self.line))
                 if v.node is not None and self.size(ct) >= 4:
                     self.out["store"].append((self.at(place, base + offset), v.node))
 
@@ -1192,15 +1261,34 @@ class Reader:
             parameters = []
             for p in children(node):
                 if p.get("kind") == "ParmVarDecl":
+                    self.where(p)
                     place = self.locals[p["id"]] = self.local(p.get("name"))
                     self.env[p["id"]] = (0, {})
+                    t = self.type(p)
+                    if t[0] in ("i", "d", "p"):
+                        self.out["scalars"].append((place, 0, 4 if t[0] == "p" else self.size(t), p.get("name"),
+                                                    self.line))
                     parameters.append(place)
             self.out["functions"][self.function] = (parameters, self.result, self.function in self.statics)
             self.statement(body[0])
         self.out["nodes"] = self.count
+        self.out["bit-fields"] = sorted({self.types.called.get(rid) or "a struct without a name" for rid, (_, _, fields)
+                                         in self.types.records.items() if any(f[3] is not None for f in fields)})
         for site in self.out["sites"]:
+            site[12] = self.stepped_through(site[11], site[12])
             site[11] = bool(site[11])
+        for site in self.out["big"]:
+            site[5:] = [self.stepped_through(site[5], site[6])]
+        self.out["strides"] = [tuple(s[:3]) for s in self.out["strides"]]
         return self.out
+
+
+    def stepped_through(self, steps: dict, strides: tuple) -> tuple:
+        """The entries of out["strides"] for a use of memory: its own, and those of the pointers it goes through."""
+        found = set(strides)
+        for v in steps:
+            found |= self.walked.get(v, set())
+        return tuple(sorted(found))
 
 
 def leaves(body: dict) -> bool:
@@ -1233,7 +1321,7 @@ class Memory:
                 a = int(symbol[2:], 16)
                 self.arrays.append((a, a + r["size"], name, r["size"]))
         self.others = {int(s[2:], 16) for r in RECORDS.values() for s in r.get("names", ())}
-        self.words, self.labels = rom_words(decomp)     # address -> the address that the ROM puts there
+        self.words, self.zeros, self.labels = rom_words(decomp)     # address -> the address that the ROM puts there
         for name, r in RECORDS.items():   # records that only lists of addresses in the ROM's data name
             for symbol in r.get("listed by", ()):
                 a = int(symbol[2:], 16)
@@ -1293,8 +1381,9 @@ class Memory:
 
 
 def rom_words(decomp) -> tuple:
-    """The data that the ROM fills: ({address: word} for the words that are addresses, the addresses of its labels)."""
-    words, labels = {}, set()
+    """The data that the ROM fills: ({address: word} for the words that are addresses, the addresses of the words that
+    are 0, the addresses of its labels)."""
+    words, zeros, labels = {}, set(), set()
     line = re.compile(r"\s*/\*\s*[0-9A-F]+\s+([0-9A-F]{8})\s+([0-9A-F]{8})\s*\*/")
     for name, area, files in decomp._data_blocks():
         for file in files:
@@ -1309,7 +1398,8 @@ def rom_words(decomp) -> tuple:
             starts, _, found = decomp._overlay_data(name, area, files[0])
             labels.update(starts.values())
         words.update({a: w for a, w in found if 0x80000400 <= w < 0x80200000})
-    return words, labels
+        zeros.update(a for a, w in found if w == 0)
+    return words, zeros, labels
 
 
 class Program:
@@ -1416,10 +1506,11 @@ class Program:
             obj, offset = here
             e = externs.get(obj[1]) if obj[0] == "g" else None
             # a table of addresses: any of them can be read through a variable index (a table without a size ends at the
-            # first word that is no address, but one of functions can have gaps)
+            # first word that is no address, after a first one that can be 0; but one of functions can have gaps)
             if e and e[4] == "p" and (there[0][0] == "F" or (
                     offset < e[0] // e[3] * 4 if e[0] else
-                    all(address - back in self.memory.words for back in range(0, offset + 4, 4)))):
+                    all(address - back in self.memory.words or back == offset and address - back in self.memory.zeros
+                        for back in range(0, offset + 4, 4)))):
                 self.points[self.cell((obj, 0))].add(there)
             self.points[self.cell((obj, offset))].add(there)
             i = bisect.bisect_right(starts, address) - 1
@@ -1645,6 +1736,7 @@ CLASSES = {
     "c": "outside the object",
     "d": "differs from the N64 layout that the record keeps",
     "e": "handle stored or used without PTR_TO_SLOT or SLOT_TO_PTR",
+    "f": "the same bytes in two widths, or a bit-field",
 }
 
 
@@ -1700,8 +1792,10 @@ class Checker:
                            for p in self.pc.holds((("R", name), field))}
         self.pc_symbols = sorted(int(m.group(1), 16) for m in
                                  map(_SYMBOL.match, set().union(*(f["uses"] for f in self.pc_files.values()))) if m)
+        self.widths = Widths(self)
         for file in self.n64_files:
             self._file(file)
+        self.widths.judge()
         self._disagreements()
         self._outside()
 
@@ -1804,6 +1898,7 @@ class Checker:
         self.only_pc += len(lonely)
         for s, q in [(s, q) for s, q in pairs if q] + [(None, q) for q in lonely]:
             places = self.pc.points[q[0] + b8]
+            self.widths.use(file, q, s)
             if s is None and not places:
                 self.no_object[file] += 1
             known = self.n64.points[s[0] + b4] if s else ()
@@ -1873,7 +1968,7 @@ class Checker:
     def _use(self, file: str, s: list | None, q: list | None, places, pc_places, b4: int, b8: int) -> None:
         """One use of memory: s in the N64's view, q in the PC's (None where only the other view has it). places are
         the objects it reaches, with their N64 offsets."""
-        _, line, _, width, kind, rw, _, shift, _, _, value, _ = s or q
+        _, line, _, width, kind, rw, _, shift, _, _, value, *_ = s or q
         seen, judged = set(), set()
         fits: dict = {}
         reached = {self.record(p[0]) or p[0] for p in pc_places}
@@ -1934,7 +2029,7 @@ class Checker:
     def _kept(self, file: str, s: list | None, q: list, record: str, field: int, pc_places, b4: int,
               b8: int) -> None:
         """A record that keeps the N64 layout: the same offset, the same width, and handles in its address fields."""
-        _, line, _, width, kind, rw, _, shift, _, _, value, _ = s or q
+        _, line, _, width, kind, rw, _, shift, _, _, value, *_ = s or q
         what = f"{record} {hexa(field)}"
         address = field in RECORDS[record]["fields"]
         if q[8] != shift and not any(
@@ -2024,7 +2119,7 @@ class Checker:
 
     def _bounds(self, file: str, q: list, s: list | None, places, from_start: int, b4: int) -> None:
         """The PC's code against the size of the object on the PC."""
-        _, line, _, width, _, rw, _, _, shift, moved, _, variable = q
+        _, line, _, width, _, rw, _, _, shift, moved, _, variable, _ = q
         if rw == "a":
             return
         out, many = [], Counter(p[0] for p in places)
@@ -2147,6 +2242,273 @@ class Checker:
             others = len({t[3] for t in tries}) - 1
             self.report("a", file, line, record, what, detail + (f"; {plural(others, 'other object')} too" if others
                                                                  else ""))
+# ---------------------------------------------------------------------------------------------------------------------
+# Mixed widths: the same bytes read or written in two widths
+# ---------------------------------------------------------------------------------------------------------------------
+class Widths:
+    """Which values lie where, and how wide. A PC keeps a number's lowest byte first, the N64 its highest. Code that
+    writes a place in one width and reads it in another gets other bits on a PC, and data that the port turns around
+    from the ROM can only be right for one of the widths."""
+    LONGEST = 0x14000         # no variable of the game is longer
+
+    def __init__(self, check: "Checker"):
+        self.check = check
+        self.units = defaultdict(lambda: defaultdict(list))      # object -> (offset, width, order) -> its uses
+        # object -> (first offset, end, step, width, order) -> its uses, for small arrays that the code steps through
+        self.runs = defaultdict(lambda: defaultdict(list))
+        self.raw: list = []
+        self.copies: list = []
+        self.targets = sorted(set(check.memory.words.values()))      # where the addresses in the ROM's data point to
+
+    def use(self, file: str, q: list, s: list | None) -> None:
+        """One use of memory in the PC's view, with its partner in the N64's."""
+        if q[5] not in "rw":
+            return
+        width = q[3]
+        if width == 8 and q[4] == "i" and q[2] in ("w0", "w1"):
+            return                            # a command (Gfx) of the PC's own layout, in a block beside other data
+        if width == 8 and (q[4] == "p" or (q[4] == "i" and s is not None and s[3] == 4)):
+            width = 4                         # an address: the places here are the N64's
+        base, types = self.check.pc.base[file], self.check.types
+        constant = q[10][1] if q[5] == "w" and q[10] else None
+        for obj, offset in self.check.pc.points[q[0] + base]:
+            t = types.get(self.check.record(obj))
+            field = t and not t.problem and t.field(offset % RECORDS[self.check.record(obj)]["size"])
+            narrow = width == 8 and field and field[1] == 4 and field[3] == 8       # an address in an integer's type
+            self.raw.append((obj, offset, 4 if narrow else width, "", q[12], (file, q[1], q[5], q[2], constant)))
+
+    def record(self, obj: tuple) -> str | None:
+        return self.check.record(obj)
+
+    def end(self, obj: tuple) -> int:
+        """Where an object ends, as far as it is known (the N64's size)."""
+        m = _SYMBOL.match(obj[1]) if obj[0] == "g" else None
+        if m:
+            start = int(m.group(1), 16)
+            i = bisect.bisect_right(self.check.pc_symbols, start)
+            following = self.check.pc_symbols[i] - start if i < len(self.check.pc_symbols) else self.LONGEST
+            return min(following, self.LONGEST)
+        return self.check.n64_size.get(obj) or self.LONGEST
+
+    def _arrays(self) -> None:
+        """For each object the arrays of records that the code steps through: (start, row, end), the longest rows
+        first."""
+        self.rows, self.from_stride = defaultdict(set), {}
+        for file, f in self.check.pc_files.items():
+            base = self.check.pc.base[file]
+            for n, (node, size, limit) in enumerate(f["strides"]):
+                places = self.from_stride[(file, n)] = defaultdict(list)
+                for obj, offset in self.check.pc.points[node + base]:
+                    if obj[0] in "FS":
+                        continue
+                    places[obj].append((offset, size, limit))
+                    if size >= 8:
+                        self.rows[obj].add((offset, size, offset + limit if limit else 0))
+        for obj, rows in self.rows.items():
+            record, end, kept = self.record(obj), self.end(obj), []
+            longest = RECORDS[record]["size"] if record else max(r[1] for r in rows)
+            for start, size, stop in sorted(rows, key=lambda r: (-r[1], r[0])):
+                if record and size >= longest or size < longest and not stop:
+                    continue                  # (an array in a record ends inside it, so its size must be known)
+                kept.append((start % size if start < 0 else start, size, stop or end))
+            self.rows[obj] = kept
+
+    def fold(self, obj: tuple, offset: int) -> tuple:
+        """(the offset in the first row of each array that it lies in, where the innermost row ends)"""
+        record = self.record(obj)
+        end = self.end(obj)
+        if record:
+            end = RECORDS[record]["size"]
+            offset %= end
+        rows = self.rows.get(obj, ())
+        if offset < 0 and rows:               # a name before its table, whose rows are counted from a larger number
+            offset %= rows[0][1]
+        for start, size, stop in rows:
+            if start <= offset < min(stop, end):
+                offset = start + (offset - start) % size
+                end = min(end, start + size)
+        return offset, end
+
+    def run(self, obj: tuple, offset: int, width: int, strides: list) -> tuple | None:
+        """(first offset, end, step) of the small array that a use steps through."""
+        at, end = self.fold(obj, offset)
+        folded, runs = {r[:2] for r in self.rows.get(obj, ())}, []
+        row = RECORDS[self.record(obj)]["size"] if self.record(obj) else self.LONGEST
+        for start, size, limit in strides:
+            if width <= size < row and (start, size) not in folded and start <= offset \
+                    and not (limit and offset >= start + limit):
+                last = min(at + start + limit - offset, end) if limit else end
+                if not limit and obj[0] == "g" and _SYMBOL.match(obj[1]):     # data without a name follows
+                    here = int(obj[1][2:], 16) + offset
+                    i = bisect.bisect_right(self.targets, here)
+                    last = min(last, at + self.targets[i] - here) if i < len(self.targets) else last
+                runs.append((at, last, size))
+        return min(runs, key=lambda r: r[2], default=None)
+
+    def judge(self) -> None:
+        self._arrays()
+        for file, f in self.check.pc_files.items():
+            for name in f["bit-fields"]:
+                self.check.report("f", file, 0, "", name, "has bit-fields: the N64's compiler fills a unit from its "
+                                  "highest bit, the PC's from the lowest. Use shifts and masks")
+            base = self.check.pc.base[file]
+            for node, line, name, width, rw, strides in f["big"]:
+                for obj, offset in self.check.pc.points[node + base]:
+                    self.raw.append((obj, offset, width, "big-endian", strides, (file, line, rw, name, None)))
+            for place, offset, width, name, line in f["scalars"]:
+                self.raw.append((place, offset, width, "", (), (file, line, "w", name, None)))
+            for to, source, size, line in f["moves"]:
+                for a in self.check.pc.points[to + base]:
+                    for b in self.check.pc.points[source + base]:
+                        if a[0][0] not in "FS" and b[0][0] not in "FS" and a != b:
+                            self.copies.append((a, b, size, file, line))
+        for obj, offset, width, order, strides, use in self.raw:
+            if obj[0] in "FSI":
+                continue
+            mine = [s for n in strides for s in self.from_stride[(use[0], n)].get(obj, ())]
+            key = self.record(obj)
+            key = ("R", key) if key else obj
+            run = self.run(obj, offset, width, mine)
+            if run:
+                self.runs[key][(*run, width, order)].append(use)
+            else:
+                self.units[key][(self.fold(obj, offset)[0], width, order)].append(use)
+        self._copied()
+        self._elements()
+        self.found = defaultdict(list)        # (file, lines, width, order) -> (record, what, detail) of each object
+        for obj, units in self.units.items():
+            self._compare(obj, units)
+        for (file, lines, _), objects in self.found.items():      # one finding for each place in the code
+            record, what, detail = min(objects, key=lambda o: ("through the copy" in o[2], not o[0],
+                                                               o[1].startswith("heap"), " in " in o[1], o[1]))
+            if len(objects) > 1:
+                detail += f"; {plural(len(objects) - 1, 'other object')} too"
+            for line in lines:
+                self.check.report("f", file, line, record, what, detail)
+
+    def _elements(self) -> None:
+        """The elements of the small arrays that share bytes with something else."""
+        for obj, runs in self.runs.items():
+            units, more = self.units[obj], defaultdict(list)
+            starts = [(o, w) for o, w, _ in units]
+            for a in runs:
+                starts += [(max(a[0], b[0]), 1) for b in runs
+                           if b[3:] != a[3:] or (b[0] - a[0]) % a[2] or b[2] != a[2]]
+            for (first, end, step, width, order), uses in runs.items():
+                found = {first}
+                for o, w in starts:
+                    n = max((o - first - width) // step + 1, 0)
+                    while (at := first + n * step) < min(o + w, end):
+                        found.add(at)
+                        n += 1
+                for at in found:
+                    more[(at, width, order)] += uses
+            for k, uses in more.items():
+                units[k] = units[k] + uses
+
+    def _copied(self) -> None:
+        """A copied block holds the values of its source: what lies where goes along each copy, both ways."""
+        links = set()
+        for (a, at), (b, there), size, file, line in self.copies:
+            ka, kb = ((("R", r) if (r := self.record(o)) else o) for o in (a, b))
+            (at, enda), (there, endb) = self.fold(a, at), self.fold(b, there)
+            size = min(size or self.LONGEST, max(enda - at, endb - there))
+            if (ka, at) != (kb, there):
+                links.add((ka, at, kb, there, size, a, b, file, line))
+        queue = deque(links)
+        by_source = defaultdict(set)
+        for n in links:
+            by_source[n[0]].add(n)
+            by_source[n[2]].add(n)
+        waiting = set(links)
+        while queue:
+            n = queue.popleft()
+            waiting.discard(n)
+            ka, at, kb, there, size, a, b, file, line = n
+            for k1, o1, k2, o2, obj in ((ka, at, kb, there, b), (kb, there, ka, at, a)):
+                grown = False
+                for (offset, width, order), uses in list(self.units.get(k1, {}).items()):
+                    if not o1 <= offset < o1 + size:
+                        continue
+                    key = (self.fold(obj, o2 + offset - o1)[0], width, order)
+                    if key not in self.units[k2]:
+                        self.units[k2][key] = [(*u, (file, line)) if len(u) == 5 else u for u in uses]
+                        grown = True
+                for (first, end, step, width, order), uses in list(self.runs.get(k1, {}).items()):
+                    if first >= o1 + size or end <= o1:
+                        continue
+                    if first < o1:
+                        first += -(-(o1 - first) // step) * step
+                    key = (self.fold(obj, o2 + first - o1)[0], o2 - o1 + min(end, o1 + size), step, width, order)
+                    if key not in self.runs[k2] and key[0] < key[1]:
+                        self.runs[k2][key] = [(*u, (file, line)) if len(u) == 5 else u for u in uses]
+                        grown = True
+                if grown:
+                    for other in by_source[k2]:
+                        if other not in waiting:
+                            waiting.add(other)
+                            queue.append(other)
+
+    @staticmethod
+    def same_bytes(width: int, constant: int | None) -> bool:
+        """Whether a number has the same byte everywhere, as 0 and -1 have: it is the same in both byte orders."""
+        if constant is None:
+            return False
+        return len(set((constant & (1 << 8 * width) - 1).to_bytes(width, "little"))) == 1
+
+    def _compare(self, obj: tuple, units: dict) -> None:
+        groups, end = [], None
+        for k in sorted(units):                # places that share bytes, directly or through a third
+            if end is None or k[0] >= end:
+                groups.append([])
+                end = k[0]
+            groups[-1].append(k)
+            end = max(end, k[0] + k[1])
+        found: dict = defaultdict(dict)       # (file, lines, width, order) -> place -> (the other places, through)
+        for group in groups:
+            files = defaultdict(set)          # (width, order) -> the files that use it
+            for k in group:
+                files[k[1:]].update(u[0] for u in units[k] if not self.same_bytes(k[1], u[4]))
+            usual = max(files, key=lambda w: (len(files[w]), w))
+            for k in group:
+                against = [o for o in group if o[1:] == usual and o != k and self.clash(k, o)]
+                if not against:
+                    continue
+                # a number whose bytes are all the same is right for every smaller part of its place
+                inside = all(o[0] <= k[0] and k[0] + k[1] <= o[0] + o[1] for o in against)
+                around = all(k[0] <= o[0] and o[0] + o[1] <= k[0] + k[1] for o in against)
+                others = [u for o in against for u in units[o] if not (inside and self.same_bytes(o[1], u[4]))]
+                direct = any(len(u) == 5 for u in others)
+                lines = defaultdict(set)
+                through: dict = {}
+                for file, line, _, _, constant, *copied in units[k]:
+                    if not others or around and self.same_bytes(k[1], constant):
+                        continue
+                    if direct or not copied:  # (both came here through copies: reported where they come from)
+                        lines[file].add(line)
+                        through.setdefault(file, copied)
+                for file, its in lines.items():
+                    found[(file, frozenset(its), k[1:])][k[0]] = (against, through[file])
+        for (file, lines, (width, order)), places in found.items():
+            first, last = min(places), max(places)
+            against, copied = places[first]
+            theirs = sorted({u[0] for o in against for u in units[o]})
+            _, other, other_order = against[0]
+            detail = (f"{plural(width, 'byte')} wide{' ' + order if order else ''} here, {other}"
+                      f"{' ' + other_order if other_order else ''} at " + " and ".join(hexa(o[0]) for o in against[:4])
+                      + (" and more" if len(against) > 4 else "") + f" in {self.check.those(theirs)}"
+                      + (f", through the copy in {short(copied[0][0])}:{copied[0][1]}" if copied else ""))
+            self.found[(file, lines, (width, order))].append((
+                obj[1] if obj[0] == "R" else "",
+                f"{self.check.show(obj)} {hexa(first)}" + (f" to {hexa(last)}" if last > first else ""), detail))
+
+    @staticmethod
+    def clash(a: tuple, b: tuple) -> bool:
+        """Whether two places share bytes and give them another order: two parts of data that stays big-endian, and a
+        byte of it, agree."""
+        if a[0] >= b[0] + b[1] or b[0] >= a[0] + a[1]:
+            return False
+        return not (a[2] and (b[2] or b[1] == 1) or b[2] and a[1] == 1)
 # ---------------------------------------------------------------------------------------------------------------------
 # The allow file, the report and the summary
 # ---------------------------------------------------------------------------------------------------------------------
@@ -2466,6 +2828,89 @@ u8 func_80FFFF08(void) {
 }
 """, "expect": [("e", "stored without PTR_TO_SLOT"), ("e", "used as an address without SLOT_TO_PTR")],
      "clean": ("func_80FFFF08",)},
+    {"title": "two 16-bit fields that other files write are read as one number", "file": CONTROL,
+     "add": """#include "common.h"
+typedef struct { u8 pad0[0x80]; s32 unk80; u16 unk84; u16 unk86; u8 pad88[0x2D0]; } Man;
+extern Man D_80159990[];
+s32 func_80FFFF00(void) {
+    return (D_80159990[0].unk80 & 0x2400000) == 0x400000;
+}
+s32 func_80FFFF04(void) {
+    D_80159990[0].unk80 = 0;
+    return (D_80159990[0].unk86 & 0xA) == 2;
+}
+""", "expect": [("f", "man +0x80: 4 bytes wide here, 2 at +0x80 and +0x82")], "clean": ("func_80FFFF04",)},
+    {"title": "a loop over the bytes of wider numbers, half of a local, and a struct copied as another type",
+     "file": CONTROL, "add": """#include "common.h"
+typedef struct { s32 a; s32 b; } Words;
+typedef struct { s16 a[4]; } Halves;
+extern u8 D_801590E0[];
+s32 func_80FFFF00(void) {
+    s32 numbers[2];
+    s32 sum = 0;
+    s32 i;
+    numbers[0] = D_801590E0[0];
+    numbers[1] = D_801590E0[1];
+    for (i = 0; i < 8; i++) {
+        sum += ((u8 *)numbers)[i];
+    }
+    return sum;
+}
+s16 func_80FFFF04(s32 number) {
+    return *(s16 *)&number;
+}
+s16 func_80FFFF08(void) {
+    Words from;
+    Halves to;
+    from.a = D_801590E0[2];
+    from.b = D_801590E0[3];
+    to = *(Halves *)&from;
+    return to.a[1];
+}
+s32 func_80FFFF0C(void) {
+    Words from;
+    Words to;
+    from.a = D_801590E0[2];
+    from.b = D_801590E0[3];
+    to = from;
+    return to.b;
+}
+""", "expect": [("f", "numbers in func_80FFFF00"), ("f", "number in func_80FFFF04"), ("f", "to in func_80FFFF08")],
+     "clean": ("func_80FFFF0C",)},
+    {"title": "a list of 16-bit numbers that only a table of addresses names is read by its bytes", "file": CONTROL,
+     "add": """#include "common.h"
+extern u8 *D_8004918C[];
+u8 func_80FFFF00(s32 i) {
+    return D_8004918C[i][3];
+}
+s32 func_80FFFF04(s32 i) {
+    return ((u16 *)D_8004918C[i])[1] & 0xFF;
+}
+""", "expect": [("f", "1 byte wide here, 2 at +0x2")], "clean": ("func_80FFFF04",)},
+    {"title": "a palette that stays big-endian is read as the PC's numbers", "file": CONTROL,
+     "add": """#include "common.h"
+s32 func_80FFFF00(void) {
+#ifdef TARGET_PC
+    return *(u16 *)D_80154A08[0].pal;
+#else
+    return 0;
+#endif
+}
+s32 func_80FFFF04(void) {
+#ifdef TARGET_PC
+    return READ_BE16(D_80154A08[0].pal);
+#else
+    return 0;
+#endif
+}
+""", "expect": [("f", "2 big-endian at +0x0")], "clean": ("func_80FFFF04",)},
+    {"title": "a struct with bit-fields", "file": CONTROL, "add": """#include "common.h"
+typedef struct { u8 high : 4; u8 low : 4; } Nibbles;
+extern Nibbles D_801590E0[];
+s32 func_80FFFF00(void) {
+    return D_801590E0[0].high;
+}
+""", "expect": [("f", "Nibbles: has bit-fields")]},
 ]
 
 
@@ -2538,4 +2983,7 @@ def self_test(a) -> int:
 
 
 if __name__ == "__main__":
+    if os.environ.get("PYTHONHASHSEED") != "0":    # the order of a set decides which addresses MOST_OFFSETS cuts off:
+        os.environ["PYTHONHASHSEED"] = "0"         # with Python's random order two runs could differ in a detail
+        os.execv(sys.executable, [sys.executable, *sys.argv])
     sys.exit(main())

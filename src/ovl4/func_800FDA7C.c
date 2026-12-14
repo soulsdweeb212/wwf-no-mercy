@@ -66,12 +66,23 @@ void func_800FDA7C(void) {
         case 0x14:
             if (D_8016B8E8->unkEE & 4) {
                 if (D_80159618->unk8A & 1) {
+#ifdef TARGET_PC
+                    /* PC: the N64 reads the 16-bit number at +0x3C and the two bytes behind it as one number.
+                     * 0x600000 and 0x200000 lie in its high half, the number at +0x3C: 0x60 and 0x20 there. */
+                    if ((SLOT_PTR(WSub, D_8016B8E8->unk2E4)->flags.h & 0x60) == 0x20) {
+#else
                     if ((SLOT_PTR(WSub, D_8016B8E8->unk2E4)->flags.w & 0x600000) == 0x200000) {
+#endif
                         D_8015A6F0->unk86 = D_8015A6F0->unk0;
                         func_800FCEB4(0x5E);
                         return;
                     }
+#ifdef TARGET_PC
+                /* PC: as above: 0x60 and 0x40 of the 16-bit number at +0x3C. */
+                } else if ((SLOT_PTR(WSub, D_8016B8E8->unk2E4)->flags.h & 0x60) == 0x40) {
+#else
                 } else if ((SLOT_PTR(WSub, D_8016B8E8->unk2E4)->flags.w & 0x600000) == 0x400000) {
+#endif
                     D_8015A6F0->unk86 = D_8015A6F0->unk0;
                     func_800FCEB4(0x5E);
                     return;

@@ -50,7 +50,14 @@ void func_80010688(Obj *, void *, s32, s32);
 #endif
 void func_80010E50(f32 (*)[4], f32, f32, f32);
 void func_80038900(f32 (*)[4], f32 *, f32 *);
+#ifdef TARGET_PC
+/* PC: D_80052909 is entry 0x19 of the table at D_800528F0, which func_80024F84 reads with numbers up to 0x20. A
+ * variable of its own would end the table there, so the PC goes through the table. */
+extern u8 D_800528F0[];
+#define D_80052909 (D_800528F0 + 0x19)
+#else
 extern u8 D_80052909[];
+#endif
 extern s16 D_80052C7C[];
 extern u16 D_80052C84[];
 extern s16 D_80052CAC[];

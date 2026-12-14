@@ -58,7 +58,13 @@ s32 func_80110410(A *a) {
         }
         if ((p->h82 & 1) && (SLOT_PTR(E, a->f30)->h82 & 0x44)) {
             s2 = 0;
+#ifdef TARGET_PC
+            /* PC: the N64 reads the two 16-bit fields at +0x84 and +0x86 as one number. 0xA lies in its low half,
+             * which is h86. */
+            if ((SLOT_PTR(Sub2E4, p->f2E4)->f38 & 0x800) && ((a->h20 & 0x8000) || a->f14) && (p->h86 & 0xA) == 2) {
+#else
             if ((SLOT_PTR(Sub2E4, p->f2E4)->f38 & 0x800) && ((a->h20 & 0x8000) || a->f14) && (*(s32 *)&p->h84 & 0xA) == 2) {
+#endif
                 s2 = 0x10B;
             }
             if ((SLOT_PTR(Sub2E4, p->f2E4)->f38 & 0x200) && (a->h20 & 0x8000) && !(p->h86 & 2)) {
@@ -91,7 +97,12 @@ s32 func_80110410(A *a) {
             }
         }
     }
+#ifdef TARGET_PC
+    /* PC: as above, 0xA lies in the low half of the number at +0x84, which is h86. */
+    if ((p->h82 & SLOT_PTR(E, a->f30)->h82 & 1) && (SLOT_PTR(Sub2E4, p->f2E4)->f38 & 0x80000) && (p->h86 & 0xA) == 2 &&
+#else
     if ((p->h82 & SLOT_PTR(E, a->f30)->h82 & 1) && (SLOT_PTR(Sub2E4, p->f2E4)->f38 & 0x80000) && (*(s32 *)&p->h84 & 0xA) == 2 &&
+#endif
         (a->h22 & 0x8000) && func_80111918(p, 0)) {
         func_800EB5E0(p, 0x78);
         return 1;
@@ -100,7 +111,13 @@ s32 func_80110410(A *a) {
         sp28 = func_8012E0DC(func_8012E294(sp28, p->f10C));
         if (sp28 < 0x200) {
             q = SLOT_PTR(E, a->f30);
+#ifdef TARGET_PC
+            /* PC: the N64 reads the two 16-bit fields at +0x80 and +0x82 as one number. 0x2400000 and 0x400000 lie
+             * in its high half, which is h80: 0x240 and 0x40 there. */
+            if ((q->bF6 & 5) || (q->h80 & 0x240) == 0x40) {
+#else
             if ((q->bF6 & 5) || (*(s32 *)&q->h80 & 0x2400000) == 0x400000) {
+#endif
                 func_800EB6D4(p, 0x2A);
                 return 1;
             }

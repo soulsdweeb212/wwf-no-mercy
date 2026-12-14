@@ -35,7 +35,13 @@ extern f32 D_800A11A8[][713];
 #endif
 extern s16 D_800A8968;
 extern s8 D_800A98C0;
+#ifdef TARGET_PC
+/* PC: D_80144C38 names an address before the 17 numbers at 0x80144C60, which the code reads with 0x14 to 0x24. They lie
+ * in the object at D_80144C5C, so the PC counts from that object. */
+#define D_80144C38 ((s16 *)((uptr)D_80144C5C - 0x24))
+#else
 extern s16 D_80144C38[];
+#endif
 extern s16 D_80144C5C[];
 extern f32 D_80144CB8[];
 extern f32 D_80144CC8[];

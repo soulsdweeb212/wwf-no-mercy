@@ -28,7 +28,13 @@ int func_80110880(char *a, char *b, int c) {
                 f = func_8012EA74(a + 0x120, D_8014D1A8 + *(s16 *)(a + 0xCC) * 12);
                 if (*(u16 *)(a + 0x86) & 0x20) {
                     if ((*(u8 *)(a + 0xEE) & 4) || !(*(u8 *)(b + 0xEE) & 4)) {
+#ifdef TARGET_PC
+                        /* PC: the N64 reads the two 16-bit fields at +0x84 and +0x86 as one number. 0x10000 is bit 0
+                         * of its high half, the field at +0x84, and 0x88 lies in its low half, the field at +0x86. */
+                        if (!(*(u16 *)(a + 0x84) & 1) && (*(u16 *)(a + 0x86) & 0x88) == 8) {
+#else
                         if ((*(int *)(a + 0x84) & 0x10088) == 8) {
+#endif
                             if (c & 0xC030) {
                                 if (D_80150888 <= f && f <= D_80150890) {
                                     *(u16 *)(a + 0x84) |= 1;

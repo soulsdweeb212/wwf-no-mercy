@@ -99,7 +99,13 @@ void func_800F75A8(void) {
             return;
         }
         if (!(D_8014F1B0 < f)) {
+#ifdef TARGET_PC
+            /* PC: the N64 reads the 16-bit number at +0x3C and the two bytes behind it as one number. 0x600000 lies
+             * in its high half, the number at +0x3C: 0x60 there. */
+            if (!(F(SLOT_PTR(u8, F(D_8016B8E8, SLOT_OF(u8), 0x2E4)), u16, 0x3C) & 0x60) && func_8012E040(0x12C) != 0) {
+#else
             if (!(F(SLOT_PTR(u8, F(D_8016B8E8, SLOT_OF(u8), 0x2E4)), u32, 0x3C) & 0x600000) && func_8012E040(0x12C) != 0) {
+#endif
                 func_800FCEB4(0x14);
                 return;
             }

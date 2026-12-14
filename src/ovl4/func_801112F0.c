@@ -146,7 +146,13 @@ s32 func_801112F0(W *a, s32 b, u16 c) {
             if ((a->unk86 & 0x80) && idx == a->unk0 && D_80159990[idx].unk14 == 0x1D) return 0;
             if (s1->unk14 == 0x1D && (s1->unk84 & 1)) return 0;
             if (a->unk80.h.h2 & 2) {
+#ifdef TARGET_PC
+                /* PC: the N64 reads the two 16-bit fields at +0x80 and +0x82 as one number. 0x10000 is bit 0 of its
+                 * high half, h0, and 0x800 lies in its low half, h2. */
+                if (!(s1->unk80.h.h0 & 1) && !(s1->unk80.h.h2 & 0x800)) {
+#else
                 if (!(s1->unk80.w & 0x10800)) {
+#endif
                     func_800EB704(a, 0x2D);
                     a->unk70 = 0;
                     a->unk74 = 0x80200;

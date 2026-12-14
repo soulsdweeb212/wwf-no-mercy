@@ -179,7 +179,13 @@ s32 func_80110D7C(A *a, s32 arg1)
             }
             if (q->unk26 & 2)
             {
+#ifdef TARGET_PC
+              /* PC: the N64 reads the two 16-bit fields at +0x84 and +0x86 as one number. 0x180 lies in its low
+               * half, the field at +0x86. */
+              if ((o->unk86 & 0x180) == 0x180)
+#else
               if (((*((u32 *) (&o->unk84))) & 0x180) == 0x180)
+#endif
               {
                 o->unk74 = 0x02000000;
                 if ((o->unkA4 < 0x14) && (func_801202F4(o) != 0))
