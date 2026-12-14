@@ -101,6 +101,29 @@ void *port_slot_to_ptr(u32 slot);
 #define SLOT_TO_PTR(s) (s)
 #endif
 
+/* SLOT_OF(T), SLOT_PTR(T, s) and PTR_SLOT(p): the same handles for a record that game files declare with a pointer
+ * field and that keeps its N64 layout on the PC. They stand in lines that both builds read, because such fields are
+ * used in hundreds of places:
+ *
+ *     typedef struct Task { u8 pad0[0x2C]; SLOT_OF(Man) man; } Task;     N64: Man * man;
+ *     hp = SLOT_PTR(Man, task->man)->hp;                                 N64: hp = task->man->hp;
+ *     task->man = PTR_SLOT(other);                                       N64: task->man = other;
+ *
+ * On the N64 each stands for exactly the original text, which tools/port_check.py proves: it puts that text back and
+ * compares it with the original. On the PC the field is a u32: following it without SLOT_PTR does not compile. But
+ * arithmetic on it, a comparison with another number and a call of a function without a prototype do compile, and would
+ * use the handle's number, so each needs the macro too. Each macro with its arguments stands on one line, and s is a
+ * plain field or element (no operator around it). */
+#ifdef TARGET_PC
+#define SLOT_OF(T) u32
+#define SLOT_PTR(T, s) ((T *)port_slot_to_ptr(s))
+#define PTR_SLOT(p) port_ptr_to_slot((void *)(p))
+#else
+#define SLOT_OF(T) T *
+#define SLOT_PTR(T, s) s
+#define PTR_SLOT(p) p
+#endif
+
 #ifdef TARGET_PC
 /* ---- PC only: display lists ----
  * Gfx: one display-list command. Adapted from the Revenge decompilation's port.h.
@@ -174,7 +197,7 @@ void port_heap_free(void *block);
  * files read each record through views of their own; on PC those views follow the layouts here, which _Static_assert
  * lines in the files check. */
 
-/* The display record of one model part, 0x34 bytes on N64 and 0x50 on PC. func_8000C398 loads a mesh into it, and
+/* The display record of one model part, 0x34 bytes on N64 and 0x58 on PC. func_8000C398 loads a mesh into it, and
  * func_8000BEB0, func_8000F278, func_8000C8CC and func_8000E784 build its display lists and load its texture. */
 typedef struct ModelPart {
     s8 loaded;   /* N64 +0x00: func_8000C398 sets it to 1, func_8000C4FC clears it */
@@ -194,11 +217,11 @@ typedef struct ModelPart {
     Gfx *tri;      /* +0x1C: the triangle list */
     u8 *tex;       /* +0x20: the texture: an 8-byte header, then the texels */
     u16 *pal;      /* +0x24: its palette, RGBA16 entries in the N64's byte order */
-    s32 unk28;     /* +0x28, +0x2C: no file with PC code reads them; whether either holds an address is not known */
-    s32 unk2C;
+    struct WorkBlock *unk28; /* +0x28, +0x2C: two work blocks (func_8000D284) */
+    struct WorkBlock *unk2C;
     struct ModelPool *pool; /* +0x30: the pool the vertices and lists come from (func_8000C398); NULL: the heap */
 } ModelPart;
-_Static_assert(sizeof(ModelPart) == 0x50, "ModelPart's PC layout");
+_Static_assert(sizeof(ModelPart) == 0x58, "ModelPart's PC layout");
 
 /* A pool of vertices and commands that model parts take theirs from (16 bytes on N64): func_80010980 hands out
  * vertices, func_800109E8 commands, each from the next unused one, and each gives NULL once the pool runs out. The
@@ -219,6 +242,77 @@ typedef struct SpritePair {
     u8 *tex;  /* the texture: an 8-byte header, then 4-bit texels */
     u16 *pal; /* its 16-entry palette, in the N64's byte order */
 } SpritePair;
+
+/* The records that a scene is drawn from. Game files declare them under many names, with N64 offsets; on the PC each
+ * has this one layout, because its addresses take 8 bytes. A file reaches a field by its name here, never by a number,
+ * and steps through an array by the type.
+ * SceneNode, 0xDC bytes on the N64: a transform in a tree, with what it draws. */
+typedef struct SceneNode {
+    struct SceneNode *parent; /* N64 +0x00 */
+    struct SceneNode *child;  /* +0x04: the first child */
+    struct SceneNode *next;   /* +0x08: the next sibling */
+    void *vtx;                /* +0x0C: the vertices; func_800017D0 computes their centre from them */
+    Gfx *dl;                  /* +0x10: the display list, copied into the work block */
+    struct WorkBlock *work;   /* +0x14: the first of a chain of work blocks */
+    u8 unk18;                 /* +0x18 */
+    u8 unk19;                 /* +0x19 */
+    u8 unk1A;                 /* +0x1A */
+    s8 unk1B;                 /* +0x1B */
+    f32 local[4][4];          /* +0x1C: against the parent */
+    f32 world[4][4];          /* +0x5C */
+    f32 unk9C[4][4];          /* +0x9C */
+} SceneNode;
+_Static_assert(sizeof(SceneNode) == 0xF8, "SceneNode's PC layout");
+
+/* WorkBlock, 0xB8 bytes on the N64 (the entries of D_80060B90): what func_800028B4 draws for a node. */
+typedef struct WorkBlock {
+    s32 key;                /* N64 +0x00 */
+    struct SceneNode *node; /* +0x04: the node it belongs to */
+    struct WorkBlock *next; /* +0x08: the next of the node's chain */
+    f32 unkC[6];            /* +0x0C to +0x20 */
+    f32 unk24;              /* +0x24 */
+    f32 unk28;              /* +0x28: func_80002400 sorts by it */
+    s16 vtxCount;           /* +0x2C */
+    s16 firstVtx;           /* +0x2E */
+    void *vtx;              /* +0x30 */
+    Gfx *dl;                /* +0x34 */
+    f32 mtx[2][16];         /* +0x38: a matrix for each of the two frames, in the N64's 0x40 bytes */
+} WorkBlock;
+_Static_assert(sizeof(WorkBlock) == 0xD0, "WorkBlock's PC layout");
+
+/* FrameRecord, 8 bytes on the N64 (D_80158EB0's entries, for one): a frame buffer and the perspective's scale. */
+typedef struct FrameRecord {
+    void *buffer;  /* N64 +0x00 */
+    u16 perspNorm; /* +0x04 */
+} FrameRecord;
+_Static_assert(sizeof(FrameRecord) == 0x10, "FrameRecord's PC layout");
+
+/* GfxBuffer, 0x2F58 bytes on the N64 (the two that D_8005D8E0 holds): the commands of a display list, and behind them
+ * the task that func_80002DE4 sends it with (Nintendo's OSScTask, with its OSTask) and the task's done message. There is
+ * room for as many commands as on the N64, 0x2EE0 bytes of 8 each there. */
+typedef struct GfxTask {
+    struct GfxTask *next; /* N64 +0x00 */
+    s32 state;            /* +0x04 */
+    s32 flags;            /* +0x08 */
+    void *framebuffer;    /* +0x0C */
+    struct {
+        u32 type, flags;
+        u32 *ucode_boot; u32 ucode_boot_size;
+        u32 *ucode; u32 ucode_size;
+        u32 *ucode_data; u32 ucode_data_size;
+        u32 *dram_stack; u32 dram_stack_size;
+        u32 *output_buff; u32 *output_buff_size;
+        void *data_ptr; u32 data_size;
+        void *yield_data_ptr; u32 yield_data_size;
+    } task;               /* +0x10 */
+    void *doneQueue;      /* +0x50: the message queue that gets doneMsg */
+    s16 *doneMsg;         /* +0x54 */
+} GfxTask;
+typedef struct GfxBuffer {
+    Gfx list[0x2EE0 / 8]; /* N64 +0x0000 */
+    GfxTask task;         /* +0x2EE0 */
+    s16 done;             /* +0x2F38: what doneMsg points at */
+} GfxBuffer;
 
 /* ---- PC only: the game's functions that have the name of a C library function ----
  * The game defines these itself (src/main/NAME.c), and its files call them by these names. Each name is renamed in

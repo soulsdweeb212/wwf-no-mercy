@@ -11,7 +11,7 @@ typedef struct {
     u8 pED[0xFC - 0xED]; V3i unkFC;
     u8 p108[4]; s32 unk10C;
 } Obj;
-typedef struct { u8 p0[0x14]; s32 unk14; u8 p18[0x22 - 0x18]; u16 unk22; u8 p24[8]; Obj *unk2C; } Arg;
+typedef struct { u8 p0[0x14]; s32 unk14; u8 p18[0x22 - 0x18]; u16 unk22; u8 p24[8]; SLOT_OF(Obj) unk2C; } Arg;
 extern V3i D_801460D0[];
 extern s32 D_8014D208[];
 extern u8 D_8016B599;
@@ -25,36 +25,36 @@ extern s32 func_80132E24(Obj *, u16);
 
 void func_8010ED30(Arg *arg0) {
     Obj *o;
-    switch (arg0->unk2C->unk18) {
+    switch (SLOT_PTR(Obj, arg0->unk2C)->unk18) {
     case 0:
-        arg0->unk2C->unkB4 = func_8011241C(arg0->unk2C, 0, 7);
-        arg0->unk2C->unkE4 = 0;
-        func_80132C30(arg0->unk2C, 0, 0);
-        arg0->unk2C->unk18++;
+        SLOT_PTR(Obj, arg0->unk2C)->unkB4 = func_8011241C(SLOT_PTR(Obj, arg0->unk2C), 0, 7);
+        SLOT_PTR(Obj, arg0->unk2C)->unkE4 = 0;
+        func_80132C30(SLOT_PTR(Obj, arg0->unk2C), 0, 0);
+        SLOT_PTR(Obj, arg0->unk2C)->unk18++;
     case 1:
-        arg0->unk2C->unkFC = D_801460D0[arg0->unk2C->unkCC];
-        arg0->unk2C->unk10C = D_8014D208[arg0->unk2C->unkCC];
-        func_8012F848(arg0->unk2C, 0x2F2C, 0);
-        arg0->unk2C->unkE4++;
-        arg0->unk2C->unk18++;
+        SLOT_PTR(Obj, arg0->unk2C)->unkFC = D_801460D0[SLOT_PTR(Obj, arg0->unk2C)->unkCC];
+        SLOT_PTR(Obj, arg0->unk2C)->unk10C = D_8014D208[SLOT_PTR(Obj, arg0->unk2C)->unkCC];
+        func_8012F848(SLOT_PTR(Obj, arg0->unk2C), 0x2F2C, 0);
+        SLOT_PTR(Obj, arg0->unk2C)->unkE4++;
+        SLOT_PTR(Obj, arg0->unk2C)->unk18++;
     case 2:
-        arg0->unk2C->unkEC |= 8;
+        SLOT_PTR(Obj, arg0->unk2C)->unkEC |= 8;
         if (D_8016B599 & 0x40) {
-            o = arg0->unk2C;
+            o = SLOT_PTR(Obj, arg0->unk2C);
             if (o->unk94 & 4) {
                 func_8012F848(o, 0x2F31, 2);
-                arg0->unk2C->unk18++;
+                SLOT_PTR(Obj, arg0->unk2C)->unk18++;
                 return;
             }
         }
-        if (func_80132E24(arg0->unk2C, arg0->unk22) != 0) {
+        if (func_80132E24(SLOT_PTR(Obj, arg0->unk2C), arg0->unk22) != 0) {
             if (arg0->unk14 != 0) {
-                arg0->unk2C->unkB4 = 0;
+                SLOT_PTR(Obj, arg0->unk2C)->unkB4 = 0;
                 return;
             }
-            o = arg0->unk2C;
+            o = SLOT_PTR(Obj, arg0->unk2C);
             func_8012F848(o, 0x2F31, 2);
-            arg0->unk2C->unk18++;
+            SLOT_PTR(Obj, arg0->unk2C)->unk18++;
         }
         return;
     case 3:

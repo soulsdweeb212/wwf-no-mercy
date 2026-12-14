@@ -10,7 +10,7 @@ typedef struct Inner {
 } Inner;
 typedef struct Outer {
     char pad0[0x2C];
-    Inner *p2C;
+    SLOT_OF(Inner) p2C;
     s32 u30;
 } Outer;
 s32 func_80130364(Outer *, s32, s32);
@@ -32,7 +32,7 @@ void func_80112074(Inner *, Inner *);
 #endif
 
 void func_800E8D28(Outer *arg0) {
-    Inner *p = arg0->p2C;
+    Inner *p = SLOT_PTR(Inner, arg0->p2C);
 
     switch (p->state) {
     case 0:
@@ -44,7 +44,12 @@ void func_800E8D28(Outer *arg0) {
         if (p->hA2 <= 0) {
             func_800EC880(p, 3);
             func_800EC8EC(p, p);
+#ifdef TARGET_PC
+            /* PC: port_decls.h declares the function with a record type of its own, so the PC passes void pointers. */
+            func_8011CF9C((void *)p, SLOT_PTR(void, arg0->u30), (void *)p);
+#else
             func_8011CF9C(p, arg0->u30, p);
+#endif
             func_8012F848(p, func_80130364(arg0, 2, 0), 3);
             func_800EB6D4(p, 0x4C);
             p->hB2 = 100;

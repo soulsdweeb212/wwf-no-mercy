@@ -19,8 +19,8 @@ void initializeTransformNode(void *arg0, u8 arg1, s32 arg2, s32 arg3, f32 arg4);
  * already present). */
 void func_8000161C(void *arg0) {
 #ifdef TARGET_PC
-    /* PC: the node's +0x14 value is an address (func_80001684 stores it as a pointer). */
-    void *v = *(void **)((u8 *)arg0 + 0x14);
+    /* PC: the node is port.h's SceneNode, and its +0x14 value is the address of a work block. */
+    WorkBlock *v = ((SceneNode *)arg0)->work;
 #else
     s32 v = *(s32 *)((u8 *)arg0 + 0x14);
 #endif

@@ -34,8 +34,8 @@ typedef struct Task {
     char pad4[0x1C];
     u16 unk20;
     char pad22[0xA];
-    Man *unk2C;
-    Man *unk30;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
 } Task;
 
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
@@ -65,8 +65,8 @@ void func_80134114(Task *task) {
     Man *man;
     Man *other;
 
-    man = task->unk2C;
-    other = task->unk30;
+    man = SLOT_PTR(Man, task->unk2C);
+    other = SLOT_PTR(Man, task->unk30);
     switch (man->unk18) {
     case 0:
         func_8013026C(man);

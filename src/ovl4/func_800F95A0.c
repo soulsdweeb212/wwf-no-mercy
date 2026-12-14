@@ -24,7 +24,11 @@ s32 func_800F95A0(void) {
         } else {
             idx = (-((*(u16 *)(D_80159618 + 0x80) & 0x10) != 0) & 6) | 2;
         }
+#ifdef TARGET_PC /* on PC, the field holds a 4-byte handle */
+        fl = *(s32 *)(SLOT_PTR(char, *(u32 *)(D_8015A6F0 + 0x88)) + D_8014581C[idx] * 0x24 + 0x20);
+#else
         fl = *(s32 *)(*(char **)(D_8015A6F0 + 0x88) + D_8014581C[idx] * 0x24 + 0x20);
+#endif
         if (fl & 0x200) {
             if (func_8012E040((fl & 0x8000) ? 0x3E8 : 0x1F4) != 0) {
                 return 1;

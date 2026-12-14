@@ -29,8 +29,8 @@ typedef struct Man {
 typedef struct Task {
     s32 unk0;
     char pad4[0x28];
-    Man *unk2C;
-    Man *unk30;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
 } Task;
 
 extern Man D_80159990[];
@@ -57,16 +57,25 @@ s32 func_801260A4(Task *task) {
     Man *a;
     Man *b;
 
-    if ((task->unk30->unk80 & 0x20) && !(task->unk30->unkEF & 1)) {
+    if ((SLOT_PTR(Man, task->unk30)->unk80 & 0x20) && !(SLOT_PTR(Man, task->unk30)->unkEF & 1)) {
         own = -1;
         count = 0;
         for (i = 0; i < 4; i++) {
+#ifdef TARGET_PC
+            /* PC: the same text on more lines, because the handle macros make it longer. */
+            if (i != SLOT_PTR(Man, task->unk30)->unk9E && D_80159990[i].unk8 == SLOT_PTR(Man, task->unk30)->unk9E &&
+                (D_80159990[i].unk82 & SLOT_PTR(Man, task->unk30)->unk82 & 0x3C5) &&
+                D_80159990[i].unk14 == 0x50 && D_80159990[i].unk18 == 2 &&
+                func_8012E0DC(func_8012E294(SLOT_PTR(Man, task->unk30)->unk10C, D_80159990[i].unk10C)) > 0x600 &&
+                func_8012EA74(&SLOT_PTR(Man, task->unk2C)->unkFC, &D_80159990[i].unkFC) < 180.0) {
+#else
             if (i != task->unk30->unk9E && D_80159990[i].unk8 == task->unk30->unk9E && (D_80159990[i].unk82 & task->unk30->unk82 & 0x3C5) &&
                 D_80159990[i].unk14 == 0x50 && D_80159990[i].unk18 == 2 &&
                 func_8012E0DC(func_8012E294(task->unk30->unk10C, D_80159990[i].unk10C)) > 0x600 &&
                 func_8012EA74(&task->unk2C->unkFC, &D_80159990[i].unkFC) < 180.0) {
+#endif
                 count++;
-                if (i == task->unk2C->unk9E) {
+                if (i == SLOT_PTR(Man, task->unk2C)->unk9E) {
                     own = i;
                 } else {
                     partner = i;
@@ -75,12 +84,12 @@ s32 func_801260A4(Task *task) {
         }
         if (own != -1) {
             if (count >= 2) {
-                if (task->unk2C->unkD0 >= D_80159990[partner].unkD0) {
-                    a = task->unk2C;
+                if (SLOT_PTR(Man, task->unk2C)->unkD0 >= D_80159990[partner].unkD0) {
+                    a = SLOT_PTR(Man, task->unk2C);
                     b = &D_80159990[partner];
                 } else {
                     a = &D_80159990[partner];
-                    b = task->unk2C;
+                    b = SLOT_PTR(Man, task->unk2C);
                 }
                 a->unk78 |= 0x1008;
                 b->unk78 |= 0x1008;

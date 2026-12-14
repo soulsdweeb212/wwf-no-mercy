@@ -18,7 +18,11 @@ s32 func_8012F848(void *, s32, s32);
 void func_8010A9F4(void);
 
 void func_8010EC90(u8 *a) {
+#ifdef TARGET_PC /* on PC, the field holds a 4-byte handle */
+    u8 *s = SLOT_PTR(u8, *(u32 *)(a + 0x2C));
+#else
     u8 *s = *(u8 **)(a + 0x2C);
+#endif
     switch (*(s32 *)(s + 0x18)) {
     case 0:
         func_8010EEE8(s, *(s16 *)(s + 0xCC), 0);

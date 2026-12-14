@@ -14,8 +14,8 @@ typedef struct Man {
 
 typedef struct Task {
     char pad0[0x2C];
-    Man *unk2C;
-    Man *unk30;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
 } Task;
 
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012CA7C */
@@ -29,33 +29,33 @@ void func_801333E4(Task *task) {
     s32 n;
     u16 flags;
 
-    task->unk2C->unk82 |= 0x1000;
-    switch (task->unk2C->unk18) {
+    SLOT_PTR(Man, task->unk2C)->unk82 |= 0x1000;
+    switch (SLOT_PTR(Man, task->unk2C)->unk18) {
     case 0:
         func_801336D4(task);
-        if (task->unk2C->unk84 & 6) {
-            task->unk2C->unk82 = 4;
+        if (SLOT_PTR(Man, task->unk2C)->unk84 & 6) {
+            SLOT_PTR(Man, task->unk2C)->unk82 = 4;
         }
-        task->unk2C->unk18++;
+        SLOT_PTR(Man, task->unk2C)->unk18++;
     case 1:
         if (func_80133C58(task)) {
-            task->unk2C->unk18++;
+            SLOT_PTR(Man, task->unk2C)->unk18++;
         }
         break;
     case 2:
-        if (!(task->unk2C->unk84 & 6)) {
+        if (!(SLOT_PTR(Man, task->unk2C)->unk84 & 6)) {
             n = 0;
-            if (!(task->unk2C->unk84 & 1) && !(task->unk2C->unk82 & 0x3C0)) {
-                if (task->unk30->unk60 & 1) {
+            if (!(SLOT_PTR(Man, task->unk2C)->unk84 & 1) && !(SLOT_PTR(Man, task->unk2C)->unk82 & 0x3C0)) {
+                if (SLOT_PTR(Man, task->unk30)->unk60 & 1) {
                     n = 0xC00;
                 } else {
                     n = 0x300;
                 }
             }
-            func_8012CA7C(task->unk2C, task->unk30, 0, n);
+            func_8012CA7C(SLOT_PTR(void, task->unk2C), SLOT_PTR(void, task->unk30), 0, n);
         }
         flags = 0x200;
-        switch (task->unk2C->unkA6) {
+        switch (SLOT_PTR(Man, task->unk2C)->unkA6) {
         case 0x2E73:
             flags |= 0x4F;
             break;

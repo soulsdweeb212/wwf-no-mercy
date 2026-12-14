@@ -1,14 +1,18 @@
 #include "common.h"
 
 extern s32 D_80084620[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80084000 */
 extern u8 D_80084000[];
+#endif
 extern u8 D_8005288C[];
 extern u8 D_800528BC[];
 s16 func_8000214C(void *, void *);
 void func_80022098(void *);
 void func_80001684(void *, s16);
 
+#ifndef TARGET_PC /* on PC, the records are port.h's SceneNode and WorkBlock */
 typedef struct T_80023598 { u8 p0[0xC]; s32 f0c; void *f10; s32 *f14; } T;
+#endif
 
 s32 func_80023234(s32 i);
 
@@ -17,15 +21,25 @@ void func_800231A4(void);
 void func_800230E4(void);
 
 #ifdef TARGET_PC
-/* PC: port_decls.h declares the record parameters void *, because each file reads the records through views of its
- * own. a and b are addresses (vertices and a display list), s32 on the N64, and so are the fields that they go to. */
+/* PC: port_decls.h declares the record parameters void *, because the callers have views of their own. a and b are
+ * addresses (vertices and a display list), s32 on the N64, and so are the fields that they go to. */
 void func_80023598(void *node, void *a, void *b, s16 c) {
-    T *t = node;
-    s32 *q;
+    SceneNode *t = node;
+    WorkBlock *q;
+
+    t->unk1A = 0;
+    t->vtx = a;
+    func_80001684(t, c);
+    q = t->work;
+    q->key = 1;
+    q->vtxCount = c;
+    q->firstVtx = 0;
+    q->vtx = a;
+    q->dl = b;
+}
 #else
 void func_80023598(T *t, s32 a, s32 b, s16 c) {
     s32 *q;
-#endif
     *((u8 *)t + 0x1A) = 0;
     t->f0c = a;
     func_80001684(t, c);
@@ -36,3 +50,4 @@ void func_80023598(T *t, s32 a, s32 b, s16 c) {
     q[0xC] = a;
     q[0xD] = b;
 }
+#endif

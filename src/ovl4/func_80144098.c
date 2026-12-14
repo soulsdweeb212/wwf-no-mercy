@@ -2,10 +2,20 @@
 
 typedef struct Vec_80144098 { f32 x, y, z; } Vec;
 typedef struct { s32 f0; u8 pad4[0x18]; u16 f1C; u8 pad1E[0x22]; f32 f3C; f32 f40; u8 pad44[0x6C]; } Ent;
+#ifdef TARGET_PC
+/* PC: these names are inside the records at D_8016AE10. Variables of their own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through the records. */
+extern u8 D_8016AE10[];
+#define D_8016AE18 ((Ent *)(D_8016AE10 + 0x8))
+#define D_8016AE30 ((Ent *)(D_8016AE10 + 0x20))
+#define D_8016AE54 ((Ent *)(D_8016AE10 + 0x44))
+#define D_8016AE58 ((Ent *)(D_8016AE10 + 0x48))
+#else
 extern Ent D_8016AE18[];
 extern Ent D_8016AE30[];
 extern Ent D_8016AE54[];
 extern Ent D_8016AE58[];
+#endif
 extern f64 D_80151EB0, D_80151EB8;
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA74 */
 f32 func_8012EA74(void *, void *);

@@ -8,7 +8,7 @@ typedef struct Man {
 } Man;
 typedef struct Task {
     char pad0[0x2C];
-    Man *unk2C;
+    SLOT_OF(Man) unk2C;
 } Task;
 extern u8 D_8016B599;
 
@@ -27,7 +27,7 @@ void func_8012F848(Man *, s32, s32);
 s32 func_8012F660(Task *, s32);
 
 void func_80136094(Task *arg0) {
-    Man *man = arg0->unk2C;
+    Man *man = SLOT_PTR(Man, arg0->unk2C);
     f32 speed = 4.0f;
 
     func_8012C00C(man, speed);

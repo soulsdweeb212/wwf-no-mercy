@@ -20,7 +20,11 @@ int func_80110880(char *a, char *b, int c) {
     int v;
     if (*(u16 *)(a + 0x82) & 1) {
         if (!(*(u8 *)(a + 0xE9) & 1)) {
+#ifdef TARGET_PC /* on PC, the field holds a 4-byte handle */
+            if ((*(int *)(SLOT_PTR(char, *(u32 *)(a + 0x2E4)) + 0x34) & 0x2000)) {
+#else
             if ((*(int *)(*(char **)(a + 0x2E4) + 0x34) & 0x2000)) {
+#endif
                 f = func_8012EA74(a + 0x120, D_8014D1A8 + *(s16 *)(a + 0xCC) * 12);
                 if (*(u16 *)(a + 0x86) & 0x20) {
                     if ((*(u8 *)(a + 0xEE) & 4) || !(*(u8 *)(b + 0xEE) & 4)) {

@@ -1,5 +1,10 @@
 #include "common.h"
 
+#ifdef TARGET_PC /* on PC, port.h's records: their addresses take 8 bytes each */
+typedef SceneNode Model;
+typedef ModelPart Sprite;
+typedef SpritePair Image;
+#else
 typedef struct Node {
     s32 flags;
 } Node;
@@ -19,6 +24,7 @@ typedef struct Image {
     void *picture;
     void *palette;
 } Image;
+#endif
 
 typedef struct SprParam {
     s16 x;
@@ -47,17 +53,23 @@ extern u16 D_80144B70[4];
 extern u16 D_80144B98[20];
 extern s8 D_80144BC0[8];
 extern s8 D_80144BC8[8];
+#ifndef TARGET_PC /* on PC, port_decls.h declares it */
 extern Model D_801532E0[5];
+#endif
 extern Image D_80153730[11];
+#ifndef TARGET_PC /* on PC, port_decls.h declares them */
 extern Model D_80153788;
 extern Model D_80153868;
 extern Sprite D_80153948[3];
 extern Sprite D_801539E8[3];
+#endif
 extern s16 D_80153A84;
+#ifndef TARGET_PC /* on PC, port_decls.h declares them */
 extern Model D_80153A88[2];
 extern Model D_80153C40[2];
 extern Sprite D_80153E00[2][10];
 extern Sprite D_80154210[2][10];
+#endif
 extern s16 D_80154620;
 extern s16 D_80154622;
 extern s16 D_8015462C;
@@ -65,39 +77,55 @@ extern s16 D_8015462E;
 extern s16 D_80154630;
 extern s16 D_80154632;
 extern s16 D_80154634;
+#ifndef TARGET_PC /* on PC, port_decls.h declares it */
 extern Model D_80154668[4];
+#endif
 extern Image D_801549D8[4];
 extern Image D_801549F8[2];
 extern Image D_80154A08[20];
+#ifndef TARGET_PC /* on PC, port_decls.h declares them */
 extern Sprite D_80154AA8[4];
 extern Model D_80154B80[4];
+#endif
 extern Image D_80154EF0;
 extern Image D_80154EF8;
 extern Image D_80154F00;
+#ifndef TARGET_PC /* on PC, port_decls.h declares them */
 extern Sprite D_80154F08[4];
 extern Sprite D_80154FD8[4];
 extern Sprite D_801550A8[4];
+#endif
 extern Image D_80155178[4];
+#ifndef TARGET_PC /* on PC, port_decls.h declares them */
 extern Model D_80155198[4];
 extern Sprite D_80155508[4];
 extern Model D_801555D8;
 extern Sprite D_801556B8;
 extern Model D_801556F0[4];
 extern Sprite D_80155A60[4];
+#endif
 extern Image D_80155B30[4];
+#ifndef TARGET_PC /* on PC, port_decls.h declares them */
 extern Model D_80155B50[4];
 extern Sprite D_80155EC0[4];
+#endif
 extern u8 D_80155F90[];
 extern u8 D_80156860[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares it */
 extern u8 D_80156880[5][0x410];
+#endif
 extern Image D_80157CD0[12];
+#ifndef TARGET_PC /* on PC, port_decls.h declares them */
 extern Model D_80157D30;
 extern Sprite D_80157E10;
 extern Model D_80157E48;
 extern Sprite D_80157F28;
+#endif
 extern s8 D_80157F5C;
 extern s8 D_80157F5D;
+#ifndef TARGET_PC /* on PC, port_decls.h declares it */
 extern Model D_80157F60[4][3];
+#endif
 extern s8 D_801589B0[4][3];
 extern u16 D_80158E98;
 extern s16 D_801594D0;
@@ -160,7 +188,11 @@ void func_800DDB10(u8 men) {
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 3; j++) {
             func_800DC100(&D_80157F60[i][j], 0x20);
+#ifdef TARGET_PC
+            D_80157F60[i][j].work->key |= 0x80;
+#else
             D_80157F60[i][j].node->flags |= 0x80;
+#endif
             D_801589B0[i][j] = -1;
         }
     }
@@ -207,13 +239,22 @@ void func_800DDB10(u8 men) {
     func_800DC818(&D_80157E10, &D_80157CD0[0]);
     func_800DC818(&D_80157F28, &D_80157CD0[11]);
     for (i = 0; i < 4; i++) {
+#ifdef TARGET_PC
+        D_801549D8[i].tex = NULL;
+        D_801549D8[i].pal = NULL;
+#else
         D_801549D8[i].picture = NULL;
         D_801549D8[i].palette = NULL;
+#endif
     }
     func_8000F944(&D_801549F8[0], 0x348, 0x33C);
     func_8000F944(&D_801549F8[1], 0x349, 0x33C);
     for (i = 0; i < 20; i++) {
+#ifdef TARGET_PC
+        D_80154A08[i].tex = NULL;
+#else
         D_80154A08[i].picture = NULL;
+#endif
         func_8000F944(&D_80154A08[i], 0, D_80144B98[i]);
     }
     func_8000F944(&D_80154EF0, 0x34B, 0x34A);
@@ -308,8 +349,13 @@ void func_800DDB10(u8 men) {
 #else
         func_80003C94(file3, 0x395, D_80156880[i]);
 #endif
+#ifdef TARGET_PC
+        D_80155B30[i].tex = (u8 *)D_80156880[i];
+        D_80155B30[i].pal = (u16 *)D_80156860;
+#else
         D_80155B30[i].picture = D_80156880[i];
         D_80155B30[i].palette = D_80156860;
+#endif
         func_800DC3F8(&D_80155B50[i]);
         func_800DC260(&D_80155EC0[i], 1);
         func_800DC818(&D_80155EC0[i], &D_80155B30[i]);

@@ -9,7 +9,7 @@ typedef struct Wall {
     u16 unk26;
     u16 unk28;
     s16 pad2A;
-    struct Wall *unk2C;
+    SLOT_OF(struct Wall) unk2C;
 } Wall;                         /* 0x30 */
 typedef struct Man {
     char pad0[0x60];
@@ -27,7 +27,7 @@ typedef struct Man {
     char pad12C[0x16C];
     s32 unk298;
     char pad29C[0xAC];
-    Wall *unk348;
+    SLOT_OF(Wall) unk348;
 } Man;
 
 void func_800EBB28(Man *, Vec3 *, Vec3 *, s32);
@@ -60,14 +60,20 @@ void func_8013533C(Man *man, Man *other) {
     f32 diff;
     s32 side;
 
-    dist = func_8012F000(func_8012EC5C(&man->unk348->unk0[0], &corner), &man->unk348->unk18, &man->unk120);
-    func_8012EE4C(&man->unk348->unk18, 60.0f, &off);
+    dist = func_8012F000(func_8012EC5C(&SLOT_PTR(Wall, man->unk348)->unk0[0], &corner), &SLOT_PTR(Wall, man->unk348)->unk18, &man->unk120);
+    func_8012EE4C(&SLOT_PTR(Wall, man->unk348)->unk18, 60.0f, &off);
     func_8012EE4C(&off, 1.0 - dist * (1.0 / 60), &off);
     func_8012EE14(&man->unk120, &off, &pos);
     func_800EBBB4(man);
     pos.y = man->unkFC.y;
     if (other->unk82 & 0x400) {
+#ifdef TARGET_PC
+        /* PC: the N64's statement; with the handle macros it needs more than one line. */
+        side = func_8012E1B4(func_8012E13C(func_8012ED34(SLOT_PTR(Wall, man->unk348)->unk18.x,
+                                                         SLOT_PTR(Wall, man->unk348)->unk18.z), 0x800));
+#else
         side = func_8012E1B4(func_8012E13C(func_8012ED34(man->unk348->unk18.x, man->unk348->unk18.z), 0x800));
+#endif
         if (other->unk60 == side && other->unk120.y < 400.0) {
             if (side & 1) {
                 diff = other->unk120.z - man->unk120.z;
@@ -109,6 +115,13 @@ void func_8013533C(Man *man, Man *other) {
         }
     }
     func_800EBB28(man, &man->unkFC, &pos, 6);
+#ifdef TARGET_PC
+    /* PC: the N64's statement; with the handle macros it needs more than one line. */
+    man->unk298 = func_8012E294(func_8012E13C(func_8012ED34(SLOT_PTR(Wall, man->unk348)->unk18.x,
+                                                            SLOT_PTR(Wall, man->unk348)->unk18.z), 0x800),
+                                man->unk10C) / 6;
+#else
     man->unk298 = func_8012E294(func_8012E13C(func_8012ED34(man->unk348->unk18.x, man->unk348->unk18.z), 0x800), man->unk10C) / 6;
+#endif
     man->unkB2 = 6;
 }

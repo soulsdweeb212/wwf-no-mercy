@@ -10,7 +10,15 @@ extern Pl *D_8016B8E8, *D_8016B8EC;
 extern Q *D_80159618;
 extern R *D_8015A6F0;
 extern s32 D_80097EC0, D_800A9950, D_8016B594;
+#ifdef TARGET_PC
+/* PC: D_800A9462 is inside the object at D_800A945C. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+extern u8 D_800A945C[];
+extern s8 D_8016B9E0, D_8016B9E1, D_8016B9CE;
+#define D_800A9462 (*(s8 *)(D_800A945C + 0x6))
+#else
 extern s8 D_800A9462, D_8016B9E0, D_8016B9E1, D_8016B9CE;
+#endif
 extern s16 D_8014526C[], D_80145278[], D_801453F4[], D_80145400[], D_8014540C[], D_80145414[], D_801453E0[];
 extern f64 D_8014EE40, D_8014EE48, D_8014EE78;
 s32 func_800F4B30();

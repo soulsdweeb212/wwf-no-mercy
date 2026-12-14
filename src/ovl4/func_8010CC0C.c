@@ -10,7 +10,14 @@ typedef struct P {
 } P;
 typedef struct S { char p0[0x20]; u16 f20; char p22[0x22]; f32 x44; f32 x48; f32 x4C; } S;
 typedef struct B30 { f32 p[6]; f32 x; f32 y; f32 z; f32 q[3]; } B30;
+#ifdef TARGET_PC
+/* PC: D_8016B248 is inside the records at D_8016AE10. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through the records. */
+extern u8 D_8016AE10[];
+#define D_8016B248 (*(S *)(D_8016AE10 + 0x438))
+#else
 extern S D_8016B248;
+#endif
 extern P *D_8015A6F0;
 extern E *D_8016B8E8, *D_8016B8EC;
 extern const f64 D_80150700, D_80150708, D_80150710, D_80150718;

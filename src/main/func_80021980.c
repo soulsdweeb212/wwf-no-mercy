@@ -12,18 +12,27 @@ typedef union
   Vtx_t v;
   long long force_align;
 } Vtx;
+#ifdef TARGET_PC
+/* PC: the record is port.h's SceneNode. */
+typedef SceneNode S80021980;
+#else
 typedef struct 
 {
   char pad[0xC];
   Vtx *v;
 } S80021980;
+#endif
 s32 func_80036110();
 extern s8 D_80052850[];
 extern u8 D_80052854[];
 extern u8 D_80052860[3][3][4];
 void func_80021980(S80021980 *arg0, s16 arg1)
 {
+#ifdef TARGET_PC
+  Vtx *v = arg0->vtx;
+#else
   Vtx *v = arg0->v;
+#endif
   s16 i;
   s32 j;
   s32 k;

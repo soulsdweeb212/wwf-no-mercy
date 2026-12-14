@@ -34,9 +34,14 @@ typedef struct S8C {
     s8 unk3;
     char pad4[0x88];
 } S8C;
+#ifdef TARGET_PC
+/* PC: the records are port.h's SceneNode, which is larger than on the N64. */
+typedef SceneNode SDC;
+#else
 typedef struct SDC {
     char pad0[0xDC];
 } SDC;
+#endif
 #ifdef TARGET_PC
 /* PC: a word is as wide as a pointer, so a 32-bit command word is cast to u32, and an address goes through DL_ADDR.
  * */
@@ -52,7 +57,9 @@ extern u8 D_80052CC4[];
 extern u8 D_80052CCC[];
 extern u8 D_80052CD4[];
 extern u8 D_80052CDC[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80084630 */
 extern SDC D_80084630[];
+#endif
 extern Fx D_80085720[];
 extern s32 D_80088158;
 extern Tex D_80088198[];

@@ -21,7 +21,7 @@ typedef struct SA {
     char pad64[0x1C];
     u8 unk80;
     char pad81[0xB];
-    struct SA *unk8C;
+    SLOT_OF(struct SA) unk8C;
 } SA;
 typedef struct SB {
     char pad0[0x14];
@@ -175,7 +175,7 @@ void func_801068AC(void) {
             return;
         }
         a3 = D_8015A6F0;
-        if (a3->unk60 < a3->unk8C->unk60 + D_801502F8 && a3->unk60 > D_80150300 && c->unk14 != 3) {
+        if (a3->unk60 < SLOT_PTR(struct SA, a3->unk8C)->unk60 + D_801502F8 && a3->unk60 > D_80150300 && c->unk14 != 3) {
             return;
         }
         D_8015A6F0->unkC = 4;

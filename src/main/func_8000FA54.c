@@ -9,7 +9,11 @@ typedef struct { u8 *hdr; u16 *pal; } Img;
 #else
 typedef struct { u8 *hdr; u32 pal; } Img;
 #endif
+#ifdef TARGET_PC
+typedef SceneNode DLObj; /* PC: port.h's record, whose addresses take 8 bytes each */
+#else
 typedef struct { char pad[0x10]; Gfx * volatile dl; char pad14[5]; u8 unk19; } DLObj;
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800007D4 */
 Gfx *func_800007D4(u32);
 #endif

@@ -37,7 +37,7 @@ typedef struct Wr {
     f32 unk100;
     f32 unk104;
     char pad108[0x240];
-    Box *unk348;
+    SLOT_OF(Box) unk348;
 } Wr;
 extern Ctl *D_8015A6F0;
 extern Wr *D_80159618;
@@ -49,7 +49,11 @@ extern u16 D_8014D258[];
 extern const f64 D_801500E0;
 void func_800FCEB4(s32);
 u16 func_800FD934(void);
+#ifdef TARGET_PC
+s32 func_8012D82C(void *, void *, f32 *, void **);
+#else
 s32 func_8012D82C(Wr *, Vec3 *, f32 *, f32 *);
+#endif
 s32 func_8012DFF4(void);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E1E4 */
 s32 func_8012E1E4(Vec3 *, Vec3 *);
@@ -58,6 +62,9 @@ s32 func_8012E1E4(Vec3 *, Vec3 *);
 void func_80103AA8(void) {
     Vec3 a;
     f32 b[3];
+#ifdef TARGET_PC
+    void *hit; /* PC: func_8012D82C stores an address there, 8 bytes; the N64 puts it into b[1], which nothing reads */
+#endif
     Vec3 c;
     Vec3 d;
     Box *bx;
@@ -71,7 +78,11 @@ void func_80103AA8(void) {
         a.x = D_80159618->unkFC - D_8016B8E8->unkFC;
         a.z = D_80159618->unk104 - D_8016B8E8->unk104;
         a.y = 0.0f;
+#ifdef TARGET_PC
+        if (func_8012D82C(D_8016B8E8, &a, &b[0], &hit)) {
+#else
         if (func_8012D82C(D_8016B8E8, &a, &b[0], &b[1])) {
+#endif
             D_8015A6F0->unk10 = 0;
             a.z = 0.0f;
             if (D_8016B8E8->unkFC < a.z) {
@@ -81,7 +92,11 @@ void func_80103AA8(void) {
                 a.x = -300.0f;
                 D_8015A6F0->unk10 = 0x200;
             }
+#ifdef TARGET_PC
+            if (!func_8012D82C(D_8016B8E8, &a, &b[0], &hit)) b[0] = 300.0f;
+#else
             if (!func_8012D82C(D_8016B8E8, &a, &b[0], &b[1])) b[0] = 300.0f;
+#endif
             a.x = 0.0f;
             if (D_8016B8E8->unk104 < a.x) {
                 a.z = 300.0f;
@@ -90,7 +105,11 @@ void func_80103AA8(void) {
                 a.z = -300.0f;
                 D_8015A6F0->unk10 |= 0x400;
             }
+#ifdef TARGET_PC
+            if (!func_8012D82C(D_8016B8E8, &a, &b[2], &hit)) b[2] = 300.0f;
+#else
             if (!func_8012D82C(D_8016B8E8, &a, &b[2], &b[1])) b[2] = 300.0f;
+#endif
             if (b[0] > b[2]) {
                 D_8015A6F0->unk10 &= 0x300;
             } else {
@@ -111,14 +130,14 @@ void func_80103AA8(void) {
         if (p->unk60 < D_801500E0 && p->unk9C == 0) func_800FCEB4(0);
         if (D_8015A6F0->unk56 != D_80159618->unk14) func_800FCEB4(0);
         if ((D_8016B8E8->unk82 & 4) && D_8015A6F0->unk9C == 0 && D_8016B8E8->unk98 != 0) break;
-        if (!(D_800A9950 & 0x2000) && (bx = D_8016B8E8->unk348) != NULL) {
+        if (!(D_800A9950 & 0x2000) && (bx = SLOT_PTR(Box, D_8016B8E8->unk348)) != NULL) {
             t = bx->unk24;
             if (t - 0x2E < 3 || t - 0x33 < 3 || t - 0xBC < 8) {
                 c.x = D_8016B8E8->unkFC;
                 c.z = D_8016B8E8->unk104;
                 c.y = 0.0f;
-                d.x = (f32)(D_8016B8E8->unk348->x0 + D_8016B8E8->unk348->x1) * 0.5f;
-                d.z = (f32)(D_8016B8E8->unk348->z0 + D_8016B8E8->unk348->z1) * 0.5f;
+                d.x = (f32)(SLOT_PTR(Box, D_8016B8E8->unk348)->x0 + SLOT_PTR(Box, D_8016B8E8->unk348)->x1) * 0.5f;
+                d.z = (f32)(SLOT_PTR(Box, D_8016B8E8->unk348)->z0 + SLOT_PTR(Box, D_8016B8E8->unk348)->z1) * 0.5f;
                 d.y = 0.0f;
                 D_8015A6F0->unk10 = D_8014D258[func_8012E1E4(&c, &d)];
                 D_8015A6F0->unkE |= 2;

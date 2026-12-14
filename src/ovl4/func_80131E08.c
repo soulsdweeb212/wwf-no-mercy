@@ -26,8 +26,8 @@ typedef struct Man {
 
 typedef struct Task {
     char pad0[0x2C];
-    Man *unk2C;
-    Man *unk30;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
 } Task;
 
 extern s32 D_8014D238[];
@@ -69,16 +69,16 @@ u16 func_80131E08(Task *task, u16 buttons, u16 flags) {
     s32 angle;
     s32 anim;
 
-    if (task->unk2C->unk82 & 0x400) {
+    if (SLOT_PTR(Man, task->unk2C)->unk82 & 0x400) {
         return func_800EE768(task, buttons);
     }
     if (buttons & 0xF00) {
         move.x = 0.0f;
         move.y = 0.0f;
         move.z = 0.0f;
-        fast = func_80131C40(task->unk2C, 2);
-        slow = func_80131C40(task->unk2C, 3);
-        if (task->unk2C->unk82 & 2) {
+        fast = func_80131C40(SLOT_PTR(void, task->unk2C), 2);
+        slow = func_80131C40(SLOT_PTR(void, task->unk2C), 3);
+        if (SLOT_PTR(Man, task->unk2C)->unk82 & 2) {
             if (buttons & 0x800) {
                 move.z = fast;
             }
@@ -91,8 +91,8 @@ u16 func_80131E08(Task *task, u16 buttons, u16 flags) {
             if (buttons & 0x200) {
                 move.x = -fast;
             }
-            func_80131BD0(task->unk2C, &move);
-            dir = func_80131DC8(task->unk2C, buttons);
+            func_80131BD0(SLOT_PTR(void, task->unk2C), &move);
+            dir = func_80131DC8(SLOT_PTR(void, task->unk2C), buttons);
             if (dir != 0) {
                 /* the same animation for both directions */
                 if (dir == 1) {
@@ -103,32 +103,32 @@ u16 func_80131E08(Task *task, u16 buttons, u16 flags) {
             } else {
                 anim = 0x2DE1;
             }
-            func_8012F848(task->unk2C, anim, 2);
-            task->unk2C->unk68 = func_8012C00C(task->unk2C, 4.0f);
+            func_8012F848(SLOT_PTR(void, task->unk2C), anim, 2);
+            SLOT_PTR(Man, task->unk2C)->unk68 = func_8012C00C(SLOT_PTR(void, task->unk2C), 4.0f);
         } else {
             if (buttons & 0x800) {
-                if (task->unk30->unk120.z > task->unk2C->unk120.z) {
+                if (SLOT_PTR(Man, task->unk30)->unk120.z > SLOT_PTR(Man, task->unk2C)->unk120.z) {
                     move.z = fast;
                 } else {
                     move.z = slow;
                 }
             }
             if (buttons & 0x100) {
-                if (task->unk30->unk120.x > task->unk2C->unk120.x) {
+                if (SLOT_PTR(Man, task->unk30)->unk120.x > SLOT_PTR(Man, task->unk2C)->unk120.x) {
                     move.x = fast;
                 } else {
                     move.x = slow;
                 }
             }
             if (buttons & 0x400) {
-                if (task->unk30->unk120.z < task->unk2C->unk120.z) {
+                if (SLOT_PTR(Man, task->unk30)->unk120.z < SLOT_PTR(Man, task->unk2C)->unk120.z) {
                     move.z = -fast;
                 } else {
                     move.z = -slow;
                 }
             }
             if (buttons & 0x200) {
-                if (task->unk30->unk120.x < task->unk2C->unk120.x) {
+                if (SLOT_PTR(Man, task->unk30)->unk120.x < SLOT_PTR(Man, task->unk2C)->unk120.x) {
                     move.x = -fast;
                 } else {
                     move.x = -slow;
@@ -143,51 +143,69 @@ u16 func_80131E08(Task *task, u16 buttons, u16 flags) {
                 move.x *= 0.125;
                 move.z *= 0.125;
             }
-            if (task->unk2C->unk8A & 0x20) {
+            if (SLOT_PTR(Man, task->unk2C)->unk8A & 0x20) {
+#ifdef TARGET_PC
+                /* PC: the same text on more lines, because the handle macros make it longer. */
+                if (func_8012E0DC(func_8012E294(SLOT_PTR(Man, task->unk2C)->unk10C, D_8014D238[dir - 1])) <= 0x100 &&
+                    SLOT_PTR(Man, task->unk30)->unk14 == 0x32) {
+#else
                 if (func_8012E0DC(func_8012E294(task->unk2C->unk10C, D_8014D238[dir - 1])) <= 0x100 && task->unk30->unk14 == 0x32) {
+#endif
                     move.x *= 0.5;
                     move.z *= 0.5;
-                    func_80131BD0(task->unk2C, &move);
-                    func_80131BD0(task->unk30, &move);
+                    func_80131BD0(SLOT_PTR(void, task->unk2C), &move);
+                    func_80131BD0(SLOT_PTR(void, task->unk30), &move);
                 } else {
-                    task->unk2C->unk8A &= ~0x20;
-                    func_80131BD0(task->unk2C, &move);
-                    func_8012F848(task->unk2C, func_80130364(task, 0, 0), 1);
+                    SLOT_PTR(Man, task->unk2C)->unk8A &= ~0x20;
+                    func_80131BD0(SLOT_PTR(void, task->unk2C), &move);
+                    func_8012F848(SLOT_PTR(void, task->unk2C), func_80130364(task, 0, 0), 1);
                 }
             } else {
                 angle = func_8012ED34(move.x, move.z);
-                func_80131BD0(task->unk2C, &move);
+                func_80131BD0(SLOT_PTR(void, task->unk2C), &move);
                 if (flags & 2) {
+#ifdef TARGET_PC
+                    /* PC: the same text on more lines, because the handle macros make it longer. */
+                    if ((SLOT_PTR(Man, task->unk2C)->unk68 = func_8012C00C(SLOT_PTR(void, task->unk2C), 4.0f))
+                            == SLOT_PTR(Man, task->unk2C)->unk8 &&
+                        SLOT_PTR(Man, task->unk30)->unk14 == 0x32 && !(SLOT_PTR(Man, task->unk2C)->unkEF & 1)) {
+                        if (func_8012E0DC(func_8012E294(SLOT_PTR(Man, task->unk2C)->unk10C,
+                                                        func_8012EA9C(&SLOT_PTR(Man, task->unk2C)->unk120,
+                                                                      &SLOT_PTR(Man, task->unk30)->unk120))) <= 0x16
+                            && func_8012E0DC(func_8012E294(SLOT_PTR(Man, task->unk2C)->unk10C,
+                                                           D_8014D238[dir - 1])) <= 0x100) {
+#else
                     if ((task->unk2C->unk68 = func_8012C00C(task->unk2C, 4.0f)) == task->unk2C->unk8 && task->unk30->unk14 == 0x32 && !(task->unk2C->unkEF & 1)) {
                         if (func_8012E0DC(func_8012E294(task->unk2C->unk10C, func_8012EA9C(&task->unk2C->unk120, &task->unk30->unk120))) <= 0x16
                             && func_8012E0DC(func_8012E294(task->unk2C->unk10C, D_8014D238[dir - 1])) <= 0x100) {
-                            task->unk2C->unk8A |= 0x20;
+#endif
+                            SLOT_PTR(Man, task->unk2C)->unk8A |= 0x20;
                         }
                     }
-                    if (task->unk2C->unk8A & 0x20) {
-                        func_8012F848(task->unk2C, 0x2E2D, 3);
+                    if (SLOT_PTR(Man, task->unk2C)->unk8A & 0x20) {
+                        func_8012F848(SLOT_PTR(void, task->unk2C), 0x2E2D, 3);
                     } else {
-                        func_8012F848(task->unk2C, func_80130364(task, 0, angle), 3);
+                        func_8012F848(SLOT_PTR(void, task->unk2C), func_80130364(task, 0, angle), 3);
                     }
-                    if (!(task->unk2C->unk8E & 1) || task->unk2C->unkA4 == 1) {
-                        func_80144260(task->unk2C);
-                        task->unk2C->unk8E |= 1;
+                    if (!(SLOT_PTR(Man, task->unk2C)->unk8E & 1) || SLOT_PTR(Man, task->unk2C)->unkA4 == 1) {
+                        func_80144260(SLOT_PTR(Man, task->unk2C));
+                        SLOT_PTR(Man, task->unk2C)->unk8E |= 1;
                     }
                 }
             }
         }
     } else {
-        task->unk2C->unk8A &= ~0x20;
-        if (!(task->unk2C->unk82 & 1) || !(task->unk30->unk82 & 0x400)) {
-            task->unk2C->unk68 = func_8012C00C(task->unk2C, 4.0f);
+        SLOT_PTR(Man, task->unk2C)->unk8A &= ~0x20;
+        if (!(SLOT_PTR(Man, task->unk2C)->unk82 & 1) || !(SLOT_PTR(Man, task->unk30)->unk82 & 0x400)) {
+            SLOT_PTR(Man, task->unk2C)->unk68 = func_8012C00C(SLOT_PTR(void, task->unk2C), 4.0f);
         }
         if (flags & 2) {
-            if (task->unk2C->unk82 & 2) {
-                func_8012F848(task->unk2C, 0x2DE1, 2);
-            } else if (func_801302E0(task->unk2C) == 0) {
-                func_8012F848(task->unk2C, func_80130364(task, 1, 0), 3);
+            if (SLOT_PTR(Man, task->unk2C)->unk82 & 2) {
+                func_8012F848(SLOT_PTR(void, task->unk2C), 0x2DE1, 2);
+            } else if (func_801302E0(SLOT_PTR(Man, task->unk2C)) == 0) {
+                func_8012F848(SLOT_PTR(void, task->unk2C), func_80130364(task, 1, 0), 3);
             }
         }
     }
-    return func_8012C928(task->unk2C, 1.0f, 0, 2);
+    return func_8012C928(SLOT_PTR(void, task->unk2C), 1.0f, 0, 2);
 }

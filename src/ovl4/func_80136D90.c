@@ -15,7 +15,7 @@ typedef struct W {
     char padEC[2];
     u8 unkEE;
     char padEF[0x1F5];
-    S *unk2E4;
+    SLOT_OF(S) unk2E4;
 } W;
 extern s16 D_8014DC90[];
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800EC698 */
@@ -45,22 +45,22 @@ s32 func_80136D90(W *arg0, W *arg1) {
         if (!alt) {
             switch (sel) {
                 case 0xEC:
-                    if (arg0->unk2E4->unk3C & 0x1000) {
+                    if (SLOT_PTR(S, arg0->unk2E4)->unk3C & 0x1000) {
                         anim = 0x9B;
                     }
                     break;
                 case 0xEE:
-                    if (arg0->unk2E4->unk3C & 0x2000) {
+                    if (SLOT_PTR(S, arg0->unk2E4)->unk3C & 0x2000) {
                         anim = 0x9C;
                     }
                     break;
                 case 0xF0:
-                    if (arg0->unk2E4->unk3C & 0x4000) {
+                    if (SLOT_PTR(S, arg0->unk2E4)->unk3C & 0x4000) {
                         anim = 0x9D;
                     }
                     break;
                 case 0xF2:
-                    if (arg0->unk2E4->unk3C & 0x8000) {
+                    if (SLOT_PTR(S, arg0->unk2E4)->unk3C & 0x8000) {
                         anim = 0x9E;
                     }
                     break;
@@ -71,22 +71,22 @@ s32 func_80136D90(W *arg0, W *arg1) {
         anim = sel;
         switch (sel) {
             case 0xEC:
-                if (arg1->unk2E4->unk3C & 0x1000) {
+                if (SLOT_PTR(S, arg1->unk2E4)->unk3C & 0x1000) {
                     anim = 0x9B;
                 }
                 break;
             case 0xEE:
-                if (arg1->unk2E4->unk3C & 0x2000) {
+                if (SLOT_PTR(S, arg1->unk2E4)->unk3C & 0x2000) {
                     anim = 0x9C;
                 }
                 break;
             case 0xF0:
-                if (arg1->unk2E4->unk3C & 0x4000) {
+                if (SLOT_PTR(S, arg1->unk2E4)->unk3C & 0x4000) {
                     anim = 0x9D;
                 }
                 break;
             case 0xF2:
-                if (arg1->unk2E4->unk3C & 0x8000) {
+                if (SLOT_PTR(S, arg1->unk2E4)->unk3C & 0x8000) {
                     anim = 0x9E;
                 }
                 break;

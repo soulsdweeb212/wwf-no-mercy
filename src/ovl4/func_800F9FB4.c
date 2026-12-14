@@ -14,7 +14,7 @@ typedef struct W {
     u8 padB2[0xEE - 0xB2];
     u8 unkEE;
     u8 padEF[0x2E4 - 0xEF];
-    WSub *unk2E4;
+    SLOT_OF(WSub) unk2E4;
 } W;
 typedef struct Ctl {
     u8 pad0[0x2444];
@@ -29,7 +29,7 @@ typedef struct St {
     u8 pad4E[0x68 - 0x4E];
     f32 unk68;
     u8 pad6C[0x88 - 0x6C];
-    Ctl *unk88;
+    SLOT_OF(Ctl) unk88;
 } St;
 extern St *D_8015A6F0;
 extern W *D_8016B8E8;
@@ -76,8 +76,8 @@ void func_800F9FB4(void) {
             }
         }
         if (D_8016B8E8->unkEE & 4) {
-            if (D_8016B8E8->unkB0 > 300 && pick == 2 && (D_8016B8E8->unk2E4->unk3C & 0x200) &&
-                func_8012E040((D_8015A6F0->unk88->unk2444 & 0x8000) ? 0x1C2 : 200)) {
+            if (D_8016B8E8->unkB0 > 300 && pick == 2 && (SLOT_PTR(WSub, D_8016B8E8->unk2E4)->unk3C & 0x200) &&
+                func_8012E040((SLOT_PTR(Ctl, D_8015A6F0->unk88)->unk2444 & 0x8000) ? 0x1C2 : 200)) {
                 func_800FCEB4(0x41);
             } else if (D_8015A6F0->unk68 > D_8014F2F0) {
                 func_800FCEB4(0x30);

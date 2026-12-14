@@ -34,7 +34,7 @@ typedef struct Man {
     char padEB[0x21];
     s32 unk10C;
     char pad110[0x200];
-    Move *unk310;
+    SLOT_OF(Move) unk310;
     char pad314[0x12];
     s8 unk326;
     char pad327[0x31];
@@ -46,10 +46,10 @@ typedef struct {
     char pad18[0xA];
     u16 unk22;
     char pad24[8];
-    Man *unk2C;
-    Man *unk30;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
     char pad34[4];
-    Man *unk38;
+    SLOT_OF(Man) unk38;
 } Task;
 
 extern s32 D_80097EC0;
@@ -90,8 +90,8 @@ s32 func_80130878(Man *, s32);
 s32 func_80132C30(Man *, s32, s32);
 
 void func_80113860(Task *arg0) {
-    Man *man = arg0->unk2C;
-    Man *other = arg0->unk30;
+    Man *man = SLOT_PTR(Man, arg0->unk2C);
+    Man *other = SLOT_PTR(Man, arg0->unk30);
     u16 near = func_8012CA7C(man, other, 0, 0);
     s32 n;
     s32 r;
@@ -199,7 +199,7 @@ void func_80113860(Task *arg0) {
                     func_800EB6D4(man, 0x30);
                 }
             } else {
-                if ((man->unk82 & 0x3C4) || (other->unk310->unk20 & 4) || (man->unk9C & 0x40) || (man->unk94 & 1)) {
+                if ((man->unk82 & 0x3C4) || (SLOT_PTR(Move, other->unk310)->unk20 & 4) || (man->unk9C & 0x40) || (man->unk94 & 1)) {
                     func_800ED6E8(man);
                 } else {
                     man->unk8A |= 0x10;
@@ -211,11 +211,11 @@ void func_80113860(Task *arg0) {
     case 3:
         man->unk80 |= 9;
         func_8012F848(man, 0x3265, 1);
-        func_800EC8EC(arg0->unk38, man);
-        if (arg0->unk38->unkEA & 0x80) {
+        func_800EC8EC(SLOT_PTR(Man, arg0->unk38), man);
+        if (SLOT_PTR(Man, arg0->unk38)->unkEA & 0x80) {
             man->unk326 = man->unk326 * 1.25;
         }
-        func_80112074(arg0->unk38, man);
+        func_80112074(SLOT_PTR(Man, arg0->unk38), man);
         man->unk18++;
         break;
     case 4:

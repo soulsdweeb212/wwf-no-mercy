@@ -2,7 +2,7 @@
 
 typedef struct { char pad0[4]; s32 unk4; char pad8[4]; u16 unkC; u16 unkE; char pad10[0x14]; s32 unk24; char pad28[0x20]; s32 unk48; char pad4C[8]; s16 unk54; } State8015A6F0;
 typedef struct { char pad0[0x38]; s32 unk38; } Sub2E4;
-typedef struct { char pad0[0xEE]; u8 unkEE; char padEF[0x1F5]; Sub2E4 *unk2E4; } Obj8016B8E8;
+typedef struct { char pad0[0xEE]; u8 unkEE; char padEF[0x1F5]; SLOT_OF(Sub2E4) unk2E4; } Obj8016B8E8;
 typedef struct { char pad0[0x82]; u16 unk82; } Obj80159618;
 void func_800FCEB4(s32);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800FD5FC */
@@ -22,7 +22,7 @@ void func_80105FC8(void) {
     switch (D_8015A6F0->unk4) {
     case 0:
         if ((D_80159618->unk82 & 4) && D_8015A6F0->unk48 != 0x30) {
-            if (D_8016B8E8->unk2E4->unk38 & 4) {
+            if (SLOT_PTR(Sub2E4, D_8016B8E8->unk2E4)->unk38 & 4) {
                 if (func_80106210() == 0) {
                     func_800FCEB4(0);
                 }

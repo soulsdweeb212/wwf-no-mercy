@@ -8,6 +8,19 @@ s32 func_8000093C(s32);
 /* Release the two heap allocations referenced by arg0 (+0xC and +0x10) and clear
  * the pointers. */
 void func_8000FFE4(void *arg0) {
+#ifdef TARGET_PC
+    /* PC: the record is port.h's SceneNode, whose addresses take 8 bytes each. */
+    SceneNode *node = arg0;
+
+    if (node->vtx != NULL) {
+        func_8000093C(node->vtx);
+        node->vtx = NULL;
+    }
+    if (node->dl != NULL) {
+        func_8000093C(node->dl);
+        node->dl = NULL;
+    }
+#else
     s32 a;
     s32 b;
 
@@ -21,4 +34,5 @@ void func_8000FFE4(void *arg0) {
         func_8000093C(b);
         *(s32 *)((s8 *)arg0 + 0x10) = 0;
     }
+#endif
 }

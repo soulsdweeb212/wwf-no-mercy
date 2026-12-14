@@ -13,7 +13,7 @@ typedef struct Obj {
     char pad4c[0x14];
     f32 f60;
     char pad64[0x28];
-    struct Obj *p8c;
+    SLOT_OF(struct Obj) p8c;
 } Obj;
 extern Obj *D_8015A6F0;
 void func_800FCEB4(int);
@@ -27,7 +27,7 @@ void func_801085D8(void) {
         break;
     case 1:
         if (o->f24 == 2) {
-            if (o->f60 < o->p8c->f60) {
+            if (o->f60 < SLOT_PTR(struct Obj, o->p8c)->f60) {
                 if (o->f48 == 0x30) {
                     o->e = 0xF00;
                 } else {

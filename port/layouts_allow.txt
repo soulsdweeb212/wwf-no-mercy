@@ -1,0 +1,6 @@
+# Findings of tools/port_layouts.py that are known to be harmless, or that wait for a later step.
+# One per line: the file, what the finding names, the class and the reason, separated by tabs (docs/port.md, "Checking
+# the records the files share"). Run: python3 tools/port_layouts.py --jobs 2 --allow port/layouts_allow.txt
+src/main/func_80009F6C.c	tmp in func_80009F6C	c	false alarm: tmp's address stays in the text slot only until the function puts the argument or NULL there, and func_8000A1BC passes func_80008214 only an address inside D_8009EDD8's block; the tool does not follow the order of the code
+src/ovl4/func_800DA6B4.c	D_80143CE6	a	false alarm: on the PC the name is the table itself, which starts 0x98A bytes behind the name's N64 address
+src/ovl4/func_800DA6B4.c	D_80143D32	a	false alarm: on the PC the name is the table itself, which starts 0x98A bytes behind the name's N64 address

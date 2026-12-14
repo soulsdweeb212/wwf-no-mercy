@@ -42,9 +42,23 @@ typedef struct { char pad0[0x18]; u64 unk18; u64 unk20; } S800AA050;
 
 extern Man D_80159990[];
 extern S8009FDEC D_8009FDEC;
+#ifdef TARGET_PC
+/* PC: D_800A10EC is inside the object at D_800A10E4. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+extern u8 D_800A10E4[];
+#define D_800A10EC (*(s32 *)(D_800A10E4 + 0x8))
+#else
 extern s32 D_800A10EC;                  /* flags of the last decision */
+#endif
 extern S800A8458 D_800A8458;
+#ifdef TARGET_PC
+/* PC: D_800A8784 is inside the object at D_800A875C. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+extern u8 D_800A875C[];
+#define D_800A8784 (*(s16 *)(D_800A875C + 0x28))
+#else
 extern s16 D_800A8784;                  /* number of decisions */
+#endif
 extern S800AA050 D_800AA050;
 extern s32 D_80097EC0;
 extern s32 D_800A10E0;

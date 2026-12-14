@@ -26,10 +26,17 @@ typedef struct {
     u8 pad0[2];
     s16 unk2;
     u8 pad4[0x28];
-    Man *man;
+    SLOT_OF(Man) man;
 } Task;
 
+#ifdef TARGET_PC
+/* PC: D_8014DA98 names an address before the object at D_8014DAC0, which the code reaches through it. On the PC the
+ * two would be separate variables, so the PC counts from that object. */
+extern u8 D_8014DAC0[];
+#define D_8014DA98 ((s16 *)((uptr)D_8014DAC0 - 0x28))
+#else
 extern s16 D_8014DA98[];
+#endif
 extern s32 D_80097EC0;
 extern s32 D_800A9950;
 
@@ -48,39 +55,39 @@ void func_8012F848(Man *, s32, s32);
 void func_800E7AD4(Task *arg0) {
     s32 id;
 
-    func_8012C928(arg0->man, 2.0f, 0, 0xFFFFE);
-    switch (arg0->man->state) {
+    func_8012C928(SLOT_PTR(Man, arg0->man), 2.0f, 0, 0xFFFFE);
+    switch (SLOT_PTR(Man, arg0->man)->state) {
     case 0:
-        arg0->man->unk80 |= 1;
-        arg0->man->unkF3 |= 2;
+        SLOT_PTR(Man, arg0->man)->unk80 |= 1;
+        SLOT_PTR(Man, arg0->man)->unkF3 |= 2;
         func_8001A6AC(arg0->unk2);
-        if (arg0->man->unk92 & 4) {
+        if (SLOT_PTR(Man, arg0->man)->unk92 & 4) {
             id = 0x314E;
-        } else if (arg0->man->unk92 & 8) {
-            func_8012F848(arg0->man, D_8014DA98[arg0->man->unkE2], 1);
-            arg0->man->state++;
+        } else if (SLOT_PTR(Man, arg0->man)->unk92 & 8) {
+            func_8012F848(SLOT_PTR(Man, arg0->man), D_8014DA98[SLOT_PTR(Man, arg0->man)->unkE2], 1);
+            SLOT_PTR(Man, arg0->man)->state++;
             break;
         } else {
-            id = (arg0->man->unk8A & 2) ? 0x314E : 0x314D;
+            id = (SLOT_PTR(Man, arg0->man)->unk8A & 2) ? 0x314E : 0x314D;
         }
-        func_8012F848(arg0->man, id, 3);
-        arg0->man->state = 2;
+        func_8012F848(SLOT_PTR(Man, arg0->man), id, 3);
+        SLOT_PTR(Man, arg0->man)->state = 2;
         break;
     case 1:
-        func_8012F848(arg0->man, (arg0->man->unk8A & 1) ? 0x3150 : 0x314F, 6);
-        arg0->man->state++;
+        func_8012F848(SLOT_PTR(Man, arg0->man), (SLOT_PTR(Man, arg0->man)->unk8A & 1) ? 0x3150 : 0x314F, 6);
+        SLOT_PTR(Man, arg0->man)->state++;
         break;
     case 2:
-        if (arg0->man->unk92 & 0x80) {
-            if (arg0->man->unkA4 == arg0->man->unk2EC - 2) {
+        if (SLOT_PTR(Man, arg0->man)->unk92 & 0x80) {
+            if (SLOT_PTR(Man, arg0->man)->unkA4 == SLOT_PTR(Man, arg0->man)->unk2EC - 2) {
                 func_800173C0(1);
             }
-            if (arg0->man->unkA2 == 1) {
-                arg0->man->unk94 |= 0xC0;
+            if (SLOT_PTR(Man, arg0->man)->unkA2 == 1) {
+                SLOT_PTR(Man, arg0->man)->unk94 |= 0xC0;
             }
         }
         if (func_8012F660(arg0, 0x200) && (D_80097EC0 & 0x80000) && (D_800A9950 & 0x1000)) {
-            arg0->man->unk8C |= 0x800;
+            SLOT_PTR(Man, arg0->man)->unk8C |= 0x800;
         }
         break;
     }

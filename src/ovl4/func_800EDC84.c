@@ -1,6 +1,14 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: these names are inside the records at D_80159990. Variables of their own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through the records. */
+extern u8 D_80159990[];
+#define D_801599A4 ((char *)(D_80159990 + 0x14))
+#define D_80159A14 ((char *)(D_80159990 + 0x84))
+#else
 extern char D_801599A4[], D_80159A14[];
+#endif
 
 s32 func_800EDC84(s32 arg0) {
     s32 i = 0;

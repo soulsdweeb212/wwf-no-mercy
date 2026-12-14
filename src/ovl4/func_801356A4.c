@@ -30,7 +30,7 @@ s32 func_801356A4(S356 *arg0, void *arg1) {
 
 typedef struct S361 {
     char pad0[0x2C];
-    s32 *unk2C;
+    SLOT_OF(s32) unk2C;
 } S361;
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C00C */
 extern void func_8012C00C(void *, f32);

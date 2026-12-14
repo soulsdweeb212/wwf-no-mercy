@@ -20,7 +20,7 @@ s32 func_800EC7D8(void *arg0, void *arg1, s32 arg2) {
         a3 = row[arg2];
     }
     b = D_80090B90 + 0x10;
-    q = b + F(F(arg1, void *, 0x2E4), s8, 1) * 0x2D0;
+    q = b + F(SLOT_PTR(void, F(arg1, SLOT_OF(void), 0x2E4)), s8, 1) * 0x2D0;
     r = ((q[a3 / 4] >> (6 - (a3 & 3) * 2)) & 3) + 1;
     return arg2 + r;
 }

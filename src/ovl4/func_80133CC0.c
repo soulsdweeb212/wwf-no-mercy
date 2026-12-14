@@ -20,7 +20,7 @@ typedef struct Man {
     char pad9E[0x4];
     s16 unkA2;
     char padA4[0x20];
-    s16 *unkC4;
+    SLOT_OF(s16) unkC4;
     char padC8[0x34];
     Vec3 unkFC;
     char pad108[0x4];
@@ -35,8 +35,8 @@ typedef struct Task {
     char pad0[0x20];
     u16 unk20;
     char pad22[0xA];
-    Man *unk2C;
-    Man *unk30;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
 } Task;
 
 extern s16 D_8014DC50[4][5];
@@ -70,6 +70,16 @@ s32 func_80130878(Man *, s32);
 s32 func_80132374(Task *, Vec3 *, s32);
 #endif
 
+#ifdef TARGET_PC
+/* PC: unkC4 holds a handle, which cannot be stepped. This moves the address behind it by n entries, stores the new
+ * one's handle and gives the old address. */
+static s16 *step_unkC4(Man *man, s32 n) {
+    s16 *p = SLOT_PTR(s16, man->unkC4);
+    man->unkC4 = PTR_SLOT(p + n);
+    return p;
+}
+
+#endif
 void func_80133CC0(Task *task) {
     Man *man;
     Man *other;
@@ -79,8 +89,8 @@ void func_80133CC0(Task *task) {
     s32 n;
     s32 done;
 
-    man = task->unk2C;
-    other = task->unk30;
+    man = SLOT_PTR(Man, task->unk2C);
+    other = SLOT_PTR(Man, task->unk30);
     switch (man->unk18) {
     case 0:
         man->unk80 |= 1;
@@ -118,15 +128,15 @@ void func_80133CC0(Task *task) {
         func_80132374(task, &pos, 0);
         man->unk2C = func_8012E13C(other->unk10C, angle);
         if (other->unk80 & 0x10) {
-            man->unkC4 = D_8014DC78[n];
+            man->unkC4 = PTR_SLOT(D_8014DC78[n]);
         } else {
-            man->unkC4 = D_8014DC50[n];
+            man->unkC4 = PTR_SLOT(D_8014DC50[n]);
         }
         man->unk18++;
     case 2:
         man->unk80 |= 1;
         man->unk8A |= 0x100;
-        func_8012CA34(man, other, 2.0f, &task->unk2C->unk264, 2);
+        func_8012CA34(man, other, 2.0f, &SLOT_PTR(Man, task->unk2C)->unk264, 2);
         done = func_80132374(task, NULL, 1);
         done += func_800EBA84(man, man->unk2C, 0x38, 0);
         if (done == 2) {
@@ -136,7 +146,11 @@ void func_80133CC0(Task *task) {
             } else {
                 man->unk18++;
             }
+#ifdef TARGET_PC
+            func_8012F848(man, *step_unkC4(man, 1), 2);
+#else
             func_8012F848(man, *man->unkC4++, 2);
+#endif
             man->unk9C |= 1;
         }
         break;
@@ -146,11 +160,19 @@ void func_80133CC0(Task *task) {
             if (task->unk20 & 0x10) {
                 man->unk18++;
             } else {
+#ifdef TARGET_PC
+                step_unkC4(man, 3);
+#else
                 man->unkC4 += 3;
+#endif
                 man->unk9C |= 4;
                 man->unk18 = 7;
             }
+#ifdef TARGET_PC
+            func_8012F848(man, *step_unkC4(man, 1), 0);
+#else
             func_8012F848(man, *man->unkC4++, 0);
+#endif
         }
         break;
     case 4:
@@ -160,9 +182,17 @@ void func_80133CC0(Task *task) {
                 if (other->unk8A & 1) {
                     man->unk9C |= 0x10;
                 }
+#ifdef TARGET_PC
+                step_unkC4(man, 1);
+#else
                 man->unkC4++;
+#endif
             }
+#ifdef TARGET_PC
+            func_8012F848(man, *step_unkC4(man, 1), 0);
+#else
             func_8012F848(man, *man->unkC4++, 0);
+#endif
             man->unk18++;
         }
         break;

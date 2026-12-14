@@ -23,7 +23,7 @@ typedef struct Task {
     char pad0[0x20];
     u16 unk20;
     char pad22[0xA];
-    Man *unk2C;
+    SLOT_OF(Man) unk2C;
 } Task;
 extern Man D_80159990[];
 
@@ -34,7 +34,7 @@ s32 func_80131DC8(Man *, u16);
 s32 func_8013D9FC(Man *);
 
 s32 func_8013D8BC(Task *arg0) {
-    Man *man = arg0->unk2C;
+    Man *man = SLOT_PTR(Man, arg0->unk2C);
     s32 dir;
     s32 side;
     s32 i;

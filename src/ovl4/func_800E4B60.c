@@ -23,8 +23,16 @@ void func_800E27C0(f32 *, f32 *);
 void func_800E2284(Camera *);
 
 extern s32 D_80097EC0;
+#ifdef TARGET_PC
+/* PC: these names are inside the object at D_800A1130. Variables of their own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+extern u8 D_800A1130[];
+#define D_800A1140 ((f32 (*)[713])(D_800A1130 + 0x10))
+#define D_800A11A8 ((f32 (*)[713])(D_800A1130 + 0x78))
+#else
 extern f32 D_800A1140[][713];
 extern f32 D_800A11A8[][713];
+#endif
 extern s16 D_800A8968;
 extern s8 D_800A98C0;
 extern s16 D_80144C38[];

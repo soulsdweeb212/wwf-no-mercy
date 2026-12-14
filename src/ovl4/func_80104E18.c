@@ -20,7 +20,7 @@ typedef struct {
     char pad64[4];
     f32 unk68;
     char pad6C[0x20];
-    Pair8 *unk8C;
+    SLOT_OF(Pair8) unk8C;
     char pad90[0x10];
     f32 unkA0;
 } StateA6F0;
@@ -71,14 +71,14 @@ void func_80104E18(void) {
             } else {
                 p->unk10 = 0x4000;
             }
-            D_8015A6F0->unkA0 = D_8015A6F0->unk8C[0xE].a;
+            D_8015A6F0->unkA0 = SLOT_PTR(Pair8, D_8015A6F0->unk8C)[0xE].a;
         } else {
             if (D_80159618->unkEC & 8) {
                 D_8015A6F0->unk10 = func_800FE7C8(1, 7, &sp10);
             } else {
                 D_8015A6F0->unk10 = func_800FE7C8(1, 6, &sp10);
             }
-            D_8015A6F0->unkA0 = D_8015A6F0->unk8C[sp10].a;
+            D_8015A6F0->unkA0 = SLOT_PTR(Pair8, D_8015A6F0->unk8C)[sp10].a;
         }
         D_8015A6F0->unk4++;
         break;

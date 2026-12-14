@@ -28,8 +28,8 @@ typedef struct {
     u16 unk20;
     u16 unk22;
     char pad24[8];
-    Man *unk2C;
-    Man *unk30;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
 } Task;
 
 void func_800EB948(Man *, s32);
@@ -50,8 +50,8 @@ void func_80134420(Man *, Man *, s32);
 s32 func_801356A4(Man *, s32);
 
 void func_8011A06C(Task *arg0) {
-    Man *man = arg0->unk2C;
-    Man *other = arg0->unk30;
+    Man *man = SLOT_PTR(Man, arg0->unk2C);
+    Man *other = SLOT_PTR(Man, arg0->unk30);
     s32 anim;
 
     switch (man->unk18) {

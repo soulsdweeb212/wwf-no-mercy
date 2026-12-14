@@ -10,7 +10,7 @@ typedef struct {
 } E;
 typedef struct {
     u8 pad0[0x2C];
-    E *e;
+    SLOT_OF(E) e;
 } S;
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
 s32 func_800EB6D4(E *, s32);
@@ -23,26 +23,26 @@ s32 func_8012F848(E *, s32, s32);
 s32 func_80132C30(E *, s32, s32);
 
 void func_800EFB70(S *s) {
-    E *e = s->e;
+    E *e = SLOT_PTR(E, s->e);
     switch (e->f18) {
     case 0:
         func_8012F848(e, 0x323B, 0xE);
-        s->e->f18++;
+        SLOT_PTR(E, s->e)->f18++;
         break;
     case 1:
         func_8012F660(s, 0);
         break;
     case 2:
         func_8012F848(e, 0x323C, 9);
-        s->e->f18++;
+        SLOT_PTR(E, s->e)->f18++;
         break;
     case 3:
         if (e->fA2 <= 0) {
             func_80132C30(e, 0, 0);
-            s->e->fB4 = func_8011241C(s->e, 0, 10);
-            func_8012F848(s->e, 0x323E, 9);
-            func_800EB6D4(s->e, 0xC6);
-            s->e->f18 = 1;
+            SLOT_PTR(E, s->e)->fB4 = func_8011241C(SLOT_PTR(E, s->e), 0, 10);
+            func_8012F848(SLOT_PTR(E, s->e), 0x323E, 9);
+            func_800EB6D4(SLOT_PTR(E, s->e), 0xC6);
+            SLOT_PTR(E, s->e)->f18 = 1;
         }
         break;
     }

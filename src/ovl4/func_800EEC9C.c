@@ -12,7 +12,7 @@ typedef struct
   u8 pad1[0x234];
   f32 f2B8;
   u8 pad2[0x8C];
-  T *p348;
+  SLOT_OF(T) p348;
 } A;
 typedef struct 
 {
@@ -27,8 +27,8 @@ typedef struct
   u16 f20;
   u16 f22;
   u8 pad1[8];
-  A *a;
-  B *b;
+  SLOT_OF(A) a;
+  SLOT_OF(B) b;
 } S;
 extern u32 D_80097EC0;
 extern f64 D_8014E9B0;
@@ -44,7 +44,7 @@ s32 func_800EEC9C(S *arg0)
   new_var = 0xF00;
   if (D_80097EC0 & 0x10000)
   {
-    a = s->a;
+    a = SLOT_PTR(A, s->a);
     if (a->f82 & 1)
     {
       if (!(s->f22 & 1))
@@ -53,15 +53,15 @@ s32 func_800EEC9C(S *arg0)
         {
           return 0;
         }
-        if (!(s->b->f82 & 0x400))
+        if (!(SLOT_PTR(B, s->b)->f82 & 0x400))
         {
           return 0;
         }
-        if (!((D_8014E9B0 < a->f2B8) || (D_8014E9B8 < s->b->f100)))
+        if (!((D_8014E9B0 < a->f2B8) || (D_8014E9B8 < SLOT_PTR(B, s->b)->f100)))
         {
           return 0;
         }
-        if (!(a->p348->s26 & (s->f20 & new_var)))
+        if (!(SLOT_PTR(T, a->p348)->s26 & (s->f20 & new_var)))
         {
           return 0;
         }

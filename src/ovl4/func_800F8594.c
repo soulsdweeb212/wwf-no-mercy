@@ -2,7 +2,7 @@
 
 typedef struct { f32 x, y, z; } Vec3f;
 typedef struct { u8 pad[0x68]; f32 unk68; } Unk8C;
-typedef struct { u8 pad[0x8C]; Unk8C *unk8C; } Unk8015A6F0;
+typedef struct { u8 pad[0x8C]; SLOT_OF(Unk8C) unk8C; } Unk8015A6F0;
 typedef struct { s32 dir; s32 val; } Out;
 
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800FD5FC */
@@ -61,7 +61,7 @@ s32 func_800F8594(Out *out) {
         }
         v.y = 0.0f;
         if (func_8012E0DC(func_8012E294(func_8012EA9C(&v, &D_8016B9C0), D_8014D1E8[dir])) < 0xE3 &&
-            func_8012EA74(&v, &D_8016B9C0) < D_8015A6F0->unk8C->unk68 + D_8014F220) {
+            func_8012EA74(&v, &D_8016B9C0) < SLOT_PTR(Unk8C, D_8015A6F0->unk8C)->unk68 + D_8014F220) {
             if (out != NULL) {
                 out->dir = dir;
                 out->val = (d - D_8014F228) / scale;

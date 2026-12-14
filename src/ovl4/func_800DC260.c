@@ -1,5 +1,45 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the record is port.h's ModelPart, and its triangle list holds port.h's 16-byte Gfx. A command word is cast to
+ * u32, and the vertices' address goes through DL_ADDR. */
+#define GW(g, a, b) { Gfx *_g = (g)++; _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
+#define GW_ADDR(g, a, p) { Gfx *_g = (g)++; _g->w0 = (u32)(a); _g->w1 = DL_ADDR(p); }
+
+void func_800DC1B4(ModelPart *);
+
+void func_800DC260(ModelPart *part, u16 mode) {
+    Gfx *g;
+
+    func_8000C4FC(part);
+    part->loaded = 1;
+    part->vtxCount = 4;
+    part->triCount = 2;
+    func_8000C314(part, part->vtxCount, 0x18, 0x18);
+    g = part->tri;
+    if (mode != 0) {
+        if (mode == 2) {
+            GW(g, 0xE3001001, 0xC000);
+        } else {
+            GW(g, 0xE3001201, 0);
+        }
+    }
+    GW(g, 0xD9DFFFFF, 0);
+    GW_ADDR(g, 0x01004008, part->vtx);
+    GW(g, 0x06000204, 0x40206);
+    GW(g, 0xE7000000, 0);
+    GW(g, 0xD9FFFFFF, 0x200000);
+    if (mode != 0) {
+        if (mode == 2) {
+            GW(g, 0xE3001001, 0x8000);
+        } else {
+            GW(g, 0xE3001201, 0x2000);
+        }
+    }
+    GW(g, 0xDF000000, 0);
+    func_800DC1B4(part);
+}
+#else
 typedef struct {
     u32 w0;
     u32 w1;
@@ -20,10 +60,8 @@ typedef struct {
 
 #define GW(g, a, b) { Cmd *_g = (g)++; _g->w0 = (a); _g->w1 = (b); }
 
-#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000C314 and func_8000C4FC */
 void func_8000C314(Quad *, s16, s16, s16);
 void func_8000C4FC(Quad *);
-#endif
 u32 func_80034AE0(void *);
 void func_800DC1B4(Quad *);
 
@@ -58,3 +96,4 @@ void func_800DC260(Quad *arg0, u16 mode) {
     GW(g, 0xDF000000, 0);
     func_800DC1B4(arg0);
 }
+#endif

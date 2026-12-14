@@ -1,5 +1,10 @@
 #include "common.h"
 
+#ifdef TARGET_PC /* on PC, port.h's records: their addresses take 8 bytes each */
+typedef SceneNode Model;
+typedef ModelPart Sprite;
+typedef SpritePair Image;
+#else
 typedef struct Node {
     s32 flags;
 } Node;
@@ -19,6 +24,7 @@ typedef struct Image {
     u32 *picture;
     u32 *palette;
 } Image;
+#endif
 
 typedef struct SprParam {
     s16 x;
@@ -61,10 +67,13 @@ extern u16 D_80144C10[4];
 extern u8 D_80144C18[];
 extern u32 D_801532C4;
 extern Meter D_80154638[4];
+#ifndef TARGET_PC /* on PC, port_decls.h declares it */
 extern Model D_80154668[4];
+#endif
 extern Image D_801549D8[4];
 extern Image D_80154A08[20];
 extern u8 D_80154B78[4];
+#ifndef TARGET_PC /* on PC, port_decls.h declares them */
 extern Model D_80154B80[4];
 extern Sprite D_80154F08[4];
 extern Sprite D_80154FD8[4];
@@ -73,6 +82,7 @@ extern Model D_80155198[4];
 extern Model D_801556F0[4];
 extern Sprite D_80155A60[4];
 extern Model D_80155B50[4];
+#endif
 extern u16 D_80158E96;
 extern u16 D_80158E98;
 extern s16 D_801594D0;
@@ -123,8 +133,13 @@ void func_800DEDE0(s32 arg0) {
                 pal += 10;
             }
             if (pal != D_80154B78[i]) {
+#ifdef TARGET_PC
+                src = (u32 *)D_80154A08[pal].pal;
+                dst = (u32 *)D_801549D8[i].pal;
+#else
                 src = D_80154A08[pal].palette;
                 dst = D_801549D8[i].palette;
+#endif
                 for (j = 0; j < 8; j++) {
                     *dst++ = *src++;
                 }
@@ -138,8 +153,13 @@ void func_800DEDE0(s32 arg0) {
                 pal += 10;
             }
             if (pal != D_80154B78[i]) {
+#ifdef TARGET_PC
+                src = (u32 *)D_80154A08[pal].pal;
+                dst = (u32 *)D_801549D8[i].pal;
+#else
                 src = D_80154A08[pal].palette;
                 dst = D_801549D8[i].palette;
+#endif
                 for (j = 0; j < 8; j++) {
                     *dst++ = *src++;
                 }
@@ -214,7 +234,11 @@ void func_800DEDE0(s32 arg0) {
         p.b = 0xFF;
         p.a = 0xFF;
         if ((func_800EE5D8() >> i) & 1) {
+#ifdef TARGET_PC
+            D_80154B80[i].work->key &= ~0x80;
+#else
             D_80154B80[i].node->flags &= ~0x80;
+#endif
             p.y -= 5;
             p.ax = 0.47f;
             p.ay = 0.0f;
@@ -223,7 +247,11 @@ void func_800DEDE0(s32 arg0) {
             func_800DC85C(&D_80154B80[i], &D_80154F08[i], &p);
             off = 0;
         } else if (D_80154638[i].spirit == 100 || D_80154638[i].spirit == 0) {
+#ifdef TARGET_PC
+            D_80154B80[i].work->key &= ~0x80;
+#else
             D_80154B80[i].node->flags &= ~0x80;
+#endif
             if (D_80154638[i].spirit == 100) {
                 p.y += 2;
                 p.ax = 0.5f;
@@ -234,7 +262,11 @@ void func_800DEDE0(s32 arg0) {
                 off = 10;
                 if (D_80154638[i].special < 150) {
                     if (D_80154638[i].blink == 0) {
+#ifdef TARGET_PC
+                        D_80154B80[i].work->key |= 0x80;
+#else
                         D_80154B80[i].node->flags |= 0x80;
+#endif
                     }
                     D_80154638[i].blink++;
                     if (D_80154638[i].blink > D_80144C18[(s16) (D_80154638[i].special / 60)]) {
@@ -251,7 +283,11 @@ void func_800DEDE0(s32 arg0) {
                 off = 0;
             }
         } else {
+#ifdef TARGET_PC
+            D_80154B80[i].work->key |= 0x80;
+#else
             D_80154B80[i].node->flags |= 0x80;
+#endif
         }
         p.x = D_80144BF0[D_80154638[i].id & 3];
         p.y = D_80144C10[D_80154638[i].id & 3];
@@ -265,27 +301,50 @@ void func_800DEDE0(s32 arg0) {
         p.b = b;
         p.a = 0xFF;
         func_800DC85C(&D_801556F0[i], &D_80155A60[i], &p);
+#ifdef TARGET_PC
+        if (D_80154668[i].work->key & 0x80) {
+            D_80154668[i].work->key &= ~0x80;
+            D_80155B50[i].work->key &= ~0x80;
+            D_801556F0[i].work->key &= ~0x80;
+#else
         if (D_80154668[i].node->flags & 0x80) {
             D_80154668[i].node->flags &= ~0x80;
             D_80155B50[i].node->flags &= ~0x80;
             D_801556F0[i].node->flags &= ~0x80;
+#endif
         }
         /* the picture next to the meter: shown while a partner or a run-in is possible (inferred; two copies of the hide line,
          * as the ROM's register choice needs; they end up as one) */
         if (D_801594D0 != 0) {
+#ifdef TARGET_PC
+            D_80155198[i].work->key |= 0x80;
+#else
             D_80155198[i].node->flags |= 0x80;
+#endif
             continue;
         }
         if (!(D_80097EC0 & 0x110000)) {
             if (!(D_801532C4 & 8) && func_80138B14(i) && D_800A8968 < 10) {
+#ifdef TARGET_PC
+                D_80155198[i].work->key &= ~0x80;
+#else
                 D_80155198[i].node->flags &= ~0x80;
+#endif
                 continue;
             }
         } else if ((func_800EE130() & (0x11 << i)) && D_801532C4 % 6 >= 4) {
+#ifdef TARGET_PC
+            D_80155198[i].work->key &= ~0x80;
+#else
             D_80155198[i].node->flags &= ~0x80;
+#endif
             continue;
         }
+#ifdef TARGET_PC
+        D_80155198[i].work->key |= 0x80;
+#else
         D_80155198[i].node->flags |= 0x80;
+#endif
     }
     D_801532C4++;
 }

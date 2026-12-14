@@ -23,8 +23,8 @@ typedef struct Task {
     char pad0[0x20];
     u16 unk20;
     char pad22[0x2C - 0x22];
-    Man *unk2C;
-    Man *unk30;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
 } Task;
 s32 func_800EB970(Man *, Man *, f32, s32 *, s32);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
@@ -39,47 +39,60 @@ void func_8013E6C0(Task *);
 s32 func_8013E4C4(Task *arg0) {
     s32 angle;
 
-    arg0->unk2C->unk8A &= ~0x80;
+    SLOT_PTR(Man, arg0->unk2C)->unk8A &= ~0x80;
     if (!(arg0->unk20 & 0x4000)) {
         return 0;
     }
-    if (arg0->unk2C->unk82 & 0x3C5) {
-        if (arg0->unk2C->unk82 & arg0->unk30->unk82 & 0x3C5) {
+    if (SLOT_PTR(Man, arg0->unk2C)->unk82 & 0x3C5) {
+        if (SLOT_PTR(Man, arg0->unk2C)->unk82 & SLOT_PTR(Man, arg0->unk30)->unk82 & 0x3C5) {
+#ifdef TARGET_PC
+            /* PC: the N64's statement; with the handle macros it needs more than one line. */
+            if ((SLOT_PTR(Man, arg0->unk30)->unk80 & 8)
+                && func_800EB970(SLOT_PTR(Man, arg0->unk2C), SLOT_PTR(Man, arg0->unk30), 120.0f, &angle, 0)) {
+#else
             if ((arg0->unk30->unk80 & 8) && func_800EB970(arg0->unk2C, arg0->unk30, 120.0f, &angle, 0)) {
-                func_801301F4(arg0->unk30, 0);
-                angle = func_8012E0DC(func_8012E294(arg0->unk2C->unk10C, angle));
+#endif
+                func_801301F4(SLOT_PTR(Man, arg0->unk30), 0);
+                angle = func_8012E0DC(func_8012E294(SLOT_PTR(Man, arg0->unk2C)->unk10C, angle));
                 if (angle < 0x155) {
-                    if (arg0->unk2C->unkEF & 1) {
-                        func_800EB6D4(arg0->unk2C, 0x28);
+                    if (SLOT_PTR(Man, arg0->unk2C)->unkEF & 1) {
+                        func_800EB6D4(SLOT_PTR(void, arg0->unk2C), 0x28);
                     } else {
-                        func_800EB6D4(arg0->unk2C, 0x61);
+                        func_800EB6D4(SLOT_PTR(void, arg0->unk2C), 0x61);
                     }
                     return 1;
                 }
             }
-            if ((arg0->unk2C->unk82 & arg0->unk30->unk82 & 0x3C5)
-                && func_800EB970(arg0->unk2C, arg0->unk30, 120.0f, &angle, 1)) {
-                angle = func_8012E0DC(func_8012E294(angle, arg0->unk2C->unk10C));
+            if ((SLOT_PTR(Man, arg0->unk2C)->unk82 & SLOT_PTR(Man, arg0->unk30)->unk82 & 0x3C5)
+                && func_800EB970(SLOT_PTR(Man, arg0->unk2C), SLOT_PTR(Man, arg0->unk30), 120.0f, &angle, 1)) {
+                angle = func_8012E0DC(func_8012E294(angle, SLOT_PTR(Man, arg0->unk2C)->unk10C));
                 if (angle < 0x200
+#ifdef TARGET_PC
+                    /* PC: the N64's statement; with the handle macros it needs more than one line. */
+                    && ((SLOT_PTR(Man, arg0->unk30)->unkF6 & 5)
+                        || ((SLOT_PTR(Man, arg0->unk30)->unk80 & 0x40)
+                            && !(SLOT_PTR(Man, arg0->unk30)->unk80 & 0x200)))) {
+#else
                     && ((arg0->unk30->unkF6 & 5) || ((arg0->unk30->unk80 & 0x40) && !(arg0->unk30->unk80 & 0x200)))) {
-                    func_800EB6D4(arg0->unk2C, 0x29);
+#endif
+                    func_800EB6D4(SLOT_PTR(void, arg0->unk2C), 0x29);
                     return 1;
                 }
             }
         }
-        if (arg0->unk2C->unk14 == 0x1B) {
-            arg0->unk2C->unk8A |= 0x80;
+        if (SLOT_PTR(Man, arg0->unk2C)->unk14 == 0x1B) {
+            SLOT_PTR(Man, arg0->unk2C)->unk8A |= 0x80;
         }
-        func_800EB6D4(arg0->unk2C, 0x22);
+        func_800EB6D4(SLOT_PTR(void, arg0->unk2C), 0x22);
         return 1;
     }
-    if (arg0->unk2C->unk82 & 2) {
+    if (SLOT_PTR(Man, arg0->unk2C)->unk82 & 2) {
         func_8013E6C0(arg0);
         return 1;
     }
-    if (arg0->unk2C->unk82 & 0x400) {
-        if (arg0->unk30->unk82 & 1) {
-            func_800EB6D4(arg0->unk2C, 0xCC);
+    if (SLOT_PTR(Man, arg0->unk2C)->unk82 & 0x400) {
+        if (SLOT_PTR(Man, arg0->unk30)->unk82 & 1) {
+            func_800EB6D4(SLOT_PTR(void, arg0->unk2C), 0xCC);
             return 1;
         }
     }

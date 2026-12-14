@@ -23,7 +23,11 @@ s32 func_800FA7C8(void) {
     }
     if (*(s16 *)(P + 0x4C) < 0x64) {
         if ((*(u16 *)(P + 0x82) & 1) && func_8012E040(0xFA)) {
+#ifdef TARGET_PC /* on PC, the field holds a 4-byte handle */
+            q = SLOT_PTR(u8, *(u32 *)(P + 0x88));
+#else
             q = *(u8 **)(P + 0x88);
+#endif
             if (*(u32 *)(q + 0xEC0) & 0x8000) { func_800FCEB4(4); return 1; }
             if (*(u32 *)(q + 0xEE4) & 0x8000) { func_800FCEB4(5); return 1; }
         }

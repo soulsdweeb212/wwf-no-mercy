@@ -1,9 +1,9 @@
 #include "common.h"
 
 typedef struct { char p0[0x24F8]; s32 f24F8; } Sub88;
-typedef struct { char p0[0x20]; s32 f20; char p24[0x28]; s16 h4C; s16 h4E; char p50[0x38]; Sub88 *f88; } S;
+typedef struct { char p0[0x20]; s32 f20; char p24[0x28]; s16 h4C; s16 h4E; char p50[0x38]; SLOT_OF(Sub88) f88; } S;
 typedef struct { char p0[0x3C]; u16 h3C; } Sub2E4;
-typedef struct { char p0[0x82]; u16 h82; char p84[0x1A]; s16 h9E; char pA0[0x10]; s16 hB0; char pB2[0x3C]; u8 bEE; char pEF[0x1F5]; Sub2E4 *f2E4; } E;
+typedef struct { char p0[0x82]; u16 h82; char p84[0x1A]; s16 h9E; char pA0[0x10]; s16 hB0; char pB2[0x3C]; u8 bEE; char pEF[0x1F5]; SLOT_OF(Sub2E4) f2E4; } E;
 s32 func_800F9288(void);
 void func_800F96CC(s32);
 s32 func_800F9894(s32);
@@ -64,9 +64,9 @@ void func_800F8F48(void) {
             if (D_8016B8E8->hB0 < 0x96 && func_800F9288()) {
                 return;
             }
-            if (D_8016B8E8->hB0 >= 0x12D && s0 == 2 && (D_8016B8E8->f2E4->h3C & 0x400)) {
+            if (D_8016B8E8->hB0 >= 0x12D && s0 == 2 && (SLOT_PTR(Sub2E4, D_8016B8E8->f2E4)->h3C & 0x400)) {
                 x = 0xC8;
-                if (D_8015A6F0->f88->f24F8 & 0x8000) {
+                if (SLOT_PTR(Sub88, D_8015A6F0->f88)->f24F8 & 0x8000) {
                     x = 0x1C2;
                 }
                 if (func_8012E040(x)) {

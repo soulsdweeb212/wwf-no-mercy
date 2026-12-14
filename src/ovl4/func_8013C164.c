@@ -48,7 +48,7 @@ typedef struct Man {
     char pad110[0x10];
     Vec3 unk120;
     char pad12C[0x1E4];
-    Move *unk310;
+    SLOT_OF(Move) unk310;
     char pad314[0x12];
     s8 unk326;
     char pad327[0x31];
@@ -57,13 +57,20 @@ typedef struct Task {
     s32 unk0;
     s32 unk4;
     char pad8[0x24];
-    Man *unk2C;
-    Man *unk30;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
 } Task;
 extern s32 D_8014DB60[];
 extern Man D_80159990[];
 extern s32 D_80162A7C;
+#ifdef TARGET_PC
+/* PC: D_801667C0 names a place 100 rows before the records at D_8016AE10, whose numbers start at 100. On the PC the
+ * two would be separate variables, so the PC counts from the records. */
+extern u8 D_8016AE10[];
+#define D_801667C0 ((Item *)((uptr)D_8016AE10 - 0x4650))
+#else
 extern Item D_801667C0[];               /* entry 100 is the first of the items D_8016AE10 */
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB5E0 */
 void func_800EB5E0(Man *, s32);
 #endif
@@ -113,8 +120,8 @@ void func_80141D70(s32, s32, Vec3 *);
 
 /* states 79 to 7D */
 void func_8013C164(Task *arg0) {
-    Man *man = arg0->unk2C;
-    Man *opp = arg0->unk30;
+    Man *man = SLOT_PTR(Man, arg0->unk2C);
+    Man *opp = SLOT_PTR(Man, arg0->unk30);
     Man *other;
     Vec3 dir;
     s32 angle;
@@ -235,14 +242,14 @@ void func_8013C164(Task *arg0) {
                         func_800EB6D4(other, 0x31);
                         other->unk18 = 7;
                         other->unk8 = arg0->unk0;
-                        if (!(other->unk8A & 1) && (man->unk310->unk20 & 0x10)) {
+                        if (!(other->unk8A & 1) && (SLOT_PTR(Move, man->unk310)->unk20 & 0x10)) {
                             func_8012F848(man, func_80130878(man, 2), 1);
                             man->unk18 = 6;
                         } else {
                             func_8012F848(man, func_80130878(man, 3), 1);
                             man->unk18 = 5;
                         }
-                    } else if (man->unk310->unk20 & 0x200) {
+                    } else if (SLOT_PTR(Move, man->unk310)->unk20 & 0x200) {
                         if (man->unkEA & 0x20) {
                             func_8012F848(man, func_80130878(man, 4), 1);
                             man->unk18 = 4;

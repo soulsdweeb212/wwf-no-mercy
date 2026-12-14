@@ -13,14 +13,14 @@ typedef struct P110 {
     u16 unk84;
     u16 unk86;
     char pad88[0x348 - 0x88];
-    E8 *unk348;
+    SLOT_OF(E8) unk348;
 } P110;
 typedef struct A110 {
     char pad0[0x20];
     u16 unk20;
     char pad22[0xA];
-    P110 *unk2C;
-    P110 *unk30;
+    SLOT_OF(P110) unk2C;
+    SLOT_OF(P110) unk30;
 } A110;
 extern u32 D_80097EC0;
 extern f64 D_80150898;
@@ -47,7 +47,7 @@ s32 func_80110A90(void *task, s32 arg1) {
 s32 func_80110A90(A110 *arg0, void *arg1) {
 #endif
     f32 sp10[3];
-    P110 *s = arg0->unk2C;
+    P110 *s = SLOT_PTR(P110, arg0->unk2C);
 
     if ((D_80097EC0 & 0x10000) && (s->unk82 & 1) && !(s->unk86 & 0x20) && (arg0->unk20 & 1)) {
         func_8012EAC4(arg1, 45.0f, sp10);
@@ -66,7 +66,7 @@ s32 func_80110A90(A110 *arg0, void *arg1) {
     if (func_8012C884(s, 2, sp10) == 0) {
         return 0;
     }
-    if (!(s->unk348->unk28 & 0x10)) {
+    if (!(SLOT_PTR(E8, s->unk348)->unk28 & 0x10)) {
         return 0;
     }
     if ((arg0->unk20 & 8) && (s->unk86 & 2)) {
@@ -74,11 +74,11 @@ s32 func_80110A90(A110 *arg0, void *arg1) {
             func_800EB6D4(s, 0x6E);
             return 1;
         }
-        if ((s->unk348->unk26 & 2) ||
-            ((s->unk348->unk26 & 0x10) && (func_801203D0(s) || (D_80097EC0 & 0x2000)))) {
-            if (func_8012EF14(sp10, s->unk348->unk18) < D_80150898) {
+        if ((SLOT_PTR(E8, s->unk348)->unk26 & 2) ||
+            ((SLOT_PTR(E8, s->unk348)->unk26 & 0x10) && (func_801203D0(s) || (D_80097EC0 & 0x2000)))) {
+            if (func_8012EF14(sp10, SLOT_PTR(E8, s->unk348)->unk18) < D_80150898) {
                 func_80141880(s, 0);
-                func_800EB6D4(s, (s->unk348->unk26 & 2) ? 0x9A : 0x9B);
+                func_800EB6D4(s, (SLOT_PTR(E8, s->unk348)->unk26 & 2) ? 0x9A : 0x9B);
                 s->unk84 |= 1;
                 return 1;
             }
@@ -88,11 +88,11 @@ s32 func_80110A90(A110 *arg0, void *arg1) {
         return 0;
     }
     if (arg0->unk20 & 4) {
-        if (func_8012EF14(sp10, s->unk348->unk18) < D_801508A0) {
-            if (((s->unk348->unk26 & 2) && func_80120398(s) && (arg0->unk30->unk82 & 0x66)) ||
-                ((s->unk348->unk26 & 0x10) && func_801203D0(s)) ||
-                (s->unk348->unk26 & 0x30E8)) {
-                func_800EB6D4(s, (s->unk348->unk26 & 0x10E2) ? 0x9A : 0x9B);
+        if (func_8012EF14(sp10, SLOT_PTR(E8, s->unk348)->unk18) < D_801508A0) {
+            if (((SLOT_PTR(E8, s->unk348)->unk26 & 2) && func_80120398(s) && (SLOT_PTR(P110, arg0->unk30)->unk82 & 0x66)) ||
+                ((SLOT_PTR(E8, s->unk348)->unk26 & 0x10) && func_801203D0(s)) ||
+                (SLOT_PTR(E8, s->unk348)->unk26 & 0x30E8)) {
+                func_800EB6D4(s, (SLOT_PTR(E8, s->unk348)->unk26 & 0x10E2) ? 0x9A : 0x9B);
                 return 1;
             }
         }

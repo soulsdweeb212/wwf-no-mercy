@@ -23,7 +23,7 @@ typedef struct {
     u16 held;
     u16 pressed;
     u8 pad24[8];
-    Man *man;
+    SLOT_OF(Man) man;
 } Task;
 
 extern s32 D_8014D1E8[];
@@ -44,7 +44,7 @@ void func_80132FFC(Man *, u16, u16, s32);
 #endif
 
 void func_800E848C(Task *arg0) {
-    Man *man = arg0->man;
+    Man *man = SLOT_PTR(Man, arg0->man);
 
     func_8012C00C(man, 4.0f);
     func_8012C928(man, 2.0f, 0, 2);

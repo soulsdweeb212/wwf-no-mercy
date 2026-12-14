@@ -9,6 +9,21 @@ typedef struct T15D54 {
     u8 pad[0x2C];
     s16 f2C; s16 f2E; s32 f30; s32 f34;
 } T15D54;
+#ifdef TARGET_PC
+/* PC: the records are port.h's SceneNode and WorkBlock, whose addresses take 8 bytes each. */
+void func_80015D54(void *a) {
+    SceneNode *p = a;
+
+    p->unk18 = 0x80;
+    p->parent = NULL;
+    if (p->work != NULL) {
+        p->work->vtx = NULL;
+        p->work->vtxCount = 0;
+        p->work->firstVtx = 0;
+        p->work->dl = NULL;
+    }
+}
+#else
 void func_80015D54(void *a) {
     struct { s32 f0; s32 p[4]; T15D54 *f14; u8 f18; } *p = a;
     p->f18 = 0x80;
@@ -20,6 +35,7 @@ void func_80015D54(void *a) {
         p->f14->f34 = 0;
     }
 }
+#endif
 
 extern s8 D_80076278[];
 extern s16 D_80070D12[];

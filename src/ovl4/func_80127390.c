@@ -33,7 +33,7 @@ typedef struct Man {
     char padF1[0x1B];
     s32 unk10C;
     char pad110[0x200];
-    Move *unk310;
+    SLOT_OF(Move) unk310;
     char pad314[0x44];
 } Man;                                  /* 0x358 */
 typedef struct Task {
@@ -41,8 +41,8 @@ typedef struct Task {
     char pad4[0x1C];
     u16 unk20;
     char pad22[0xA];
-    Man *unk2C;
-    Man *unk30;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
 } Task;
 typedef struct Place {
     Vec3 offset;
@@ -86,7 +86,7 @@ s32 func_80130878(Man *, s32);
 
 /* state 51: the man who holds another */
 void func_80127390(Task *arg0) {
-    Man *man = arg0->unk2C;
+    Man *man = SLOT_PTR(Man, arg0->unk2C);
     s32 result;
     s32 anim;
 
@@ -94,7 +94,7 @@ void func_80127390(Task *arg0) {
     switch (man->unk18) {
     case 0:
         man->unkF0 &= 0xF0;
-        func_80127DCC(man, arg0->unk30);
+        func_80127DCC(man, SLOT_PTR(Man, arg0->unk30));
         man->unk18++;
         /* fall through */
     case 1:
@@ -148,13 +148,13 @@ void func_80127390(Task *arg0) {
             }
             if (result == 3) {
                 man->unk9C |= 4;
-                func_8012F848(man, func_80130878(arg0->unk30, 1), 1);
+                func_8012F848(man, func_80130878(SLOT_PTR(Man, arg0->unk30), 1), 1);
             }
             if (result == 4) {
                 man->unk18 = 10;
                 man->unk9C |= 8;
             }
-        } else if ((man->unk78 & 0x100) && (man->unk310->unk20 & 0x100000)) {
+        } else if ((man->unk78 & 0x100) && (SLOT_PTR(Move, man->unk310)->unk20 & 0x100000)) {
             func_8012F848(man, (man->unk78 & 0x80) ? 0x2F45 : 0x2F43, 1);
             man->unk18++;
         } else {
@@ -176,7 +176,7 @@ void func_80127390(Task *arg0) {
         break;
     case 7:
         if (!(man->unk78 & 0x700)) {
-            func_8012C9B0(man, arg0->unk30, 0, 1.0f, 0, 2);
+            func_8012C9B0(man, SLOT_PTR(Man, arg0->unk30), 0, 1.0f, 0, 2);
         }
         if (man->unkA2 <= 0) {
             func_8012FFF0(man);
@@ -193,7 +193,7 @@ void func_80127390(Task *arg0) {
         if (man->unkA2 <= 0) {
             func_800EC880(man, 0);
             func_800EC8EC(man, man);
-            func_80112074(arg0->unk30, man);
+            func_80112074(SLOT_PTR(void, arg0->unk30), man);
             func_8012FFF0(man);
             func_8012F848(man, 0x2E86, 1);
         }
@@ -213,7 +213,7 @@ void func_80127390(Task *arg0) {
         man->unk18++;
         break;
     case 11:
-        func_8012C9B0(man, arg0->unk30, 0, 1.0f, 0, 2);
+        func_8012C9B0(man, SLOT_PTR(Man, arg0->unk30), 0, 1.0f, 0, 2);
         if (man->unkA2 <= 0) {
             func_8012FFF0(man);
             if (man->unk78 & 0x80) {
@@ -224,7 +224,7 @@ void func_80127390(Task *arg0) {
                 anim = 0x2E85;
             }
             func_8012F848(man, anim, 1);
-            man->unkB2 = func_80128328(man, arg0->unk30);
+            man->unkB2 = func_80128328(man, SLOT_PTR(Man, arg0->unk30));
             man->unk18 = 2;
         }
         break;

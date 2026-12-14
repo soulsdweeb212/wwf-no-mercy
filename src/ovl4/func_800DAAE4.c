@@ -1,18 +1,17 @@
 #include "common.h"
 
 #ifdef TARGET_PC
-/* PC: a display-list command is two pointer-wide words (port.h's Gfx); the tag G is the one that port_decls.h gives
- * the entries of D_80151FDC. */
-typedef struct G {
-    uintptr_t w0, w1;
-} G;
-_Static_assert(sizeof(G) == sizeof(Gfx), "G must be as large as port.h's Gfx");
+/* PC: a display-list command is port.h's Gfx, two pointer-wide words. */
+typedef Gfx G;
 #else
 typedef struct G {
     u32 w0, w1;
 } G;
 #endif
 
+#ifdef TARGET_PC /* on PC, port.h's SceneNode, whose addresses take 8 bytes each */
+typedef SceneNode Model;
+#else
 typedef struct Node {
     s32 flags;
     u8 pad4[0x1C];
@@ -28,6 +27,7 @@ typedef struct Model {
     u8 pad1A[0x9C - 0x1A];
     f32 mtx[4][4];
 } Model;
+#endif
 
 typedef struct S800A945C {
     u8 pad0[0xF];
@@ -45,7 +45,9 @@ extern S800A5FB8 D_800A5FB8;
 extern s16 D_800A8968;
 extern s32 D_80097EC0;
 extern u8 D_80144728[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares it */
 extern Model D_80151F00;
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares D_80151FDC */
 extern G *D_80151FDC[3];
 #endif
@@ -94,18 +96,29 @@ void func_800DAAE4(void) {
     func_8000161C(&D_80151F00);
     func_80035750(proj, 0.0f, 480.0f, 0.0f, 240.0f, -1.0f, 10.0f, 1.0f);
     func_80035040(view, 0.0f, 240.0f, -1.0f, 0.0f, 240.0f, 0.0f, 0.0f, -1.0f, 0.0f);
+#ifdef TARGET_PC
+    func_80001E08(view, proj, D_80151F00.unk9C);
+#else
     func_80001E08(view, proj, D_80151F00.mtx);
+#endif
     D_80151F00.unk19 = 1;
+#ifdef TARGET_PC
+    D_80151F00.work->key |= 0x80;
+    D_80151F00.work->unk24 = -5000.0f;
+    D_80151F00.work->unkC[5] = 100.0f;
+#else
     D_80151F00.node->flags |= 0x80;
     D_80151F00.node->unk24 = -5000.0f;
     D_80151F00.node->unk20 = 100.0f;
+#endif
     for (i = 0; i < 3; i++) {
 #ifdef TARGET_PC /* on PC, room for the same 0x200 commands, which are 16 bytes each, not 8 */
         g = func_800007D4(0x200 * (u32)sizeof(G));
+        D_80151FDC[i] = (void *)g;
 #else
         g = func_800007D4(0x1000);
-#endif
         D_80151FDC[i] = g;
+#endif
         g->w0 = 0xDF000000;
         g->w1 = 0;
     }

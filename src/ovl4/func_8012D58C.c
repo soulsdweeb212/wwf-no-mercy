@@ -9,7 +9,7 @@ typedef struct Wall {
     u16 unk26;
     u16 unk28;
     s16 pad2A;
-    struct Wall *unk2C;
+    SLOT_OF(struct Wall) unk2C;
 } Wall;                                  /* 0x30 */
 typedef struct { Wall *first; Wall *last; } Seg;
 typedef struct Man {
@@ -24,10 +24,10 @@ typedef struct Man {
     char pad108[0x18];
     Vec3 unk120;
     char pad12C[0x21C];
-    Wall *unk348;
-    Wall *unk34C;
-    Seg **unk350;
-    Wall *unk354;
+    SLOT_OF(Wall) unk348;
+    SLOT_OF(Wall) unk34C;
+    SLOT_OF(Seg *) unk350;
+    SLOT_OF(Wall) unk354;
 } Man;                                   /* 0x358 */
 
 extern Seg *D_80146BF0[];
@@ -73,8 +73,8 @@ s32 func_8012D58C(Man *man, Vec3 *move) {
         from.y = man->unkFC.y + 10.0;
     }
     func_8012EE14(&from, move, &to);
-    if (man->unk350 != NULL) {
-        list = man->unk350;
+    if (SLOT_PTR(Seg *, man->unk350) != NULL) {
+        list = SLOT_PTR(Seg *, man->unk350);
     } else if (man->unk82 & 1) {
         list = D_80146BF0;
     } else if (man->unk82 & 2) {
@@ -110,7 +110,7 @@ s32 func_8012D58C(Man *man, Vec3 *move) {
             if (wall == seg->last) {
                 break;
             }
-            wall = wall->unk2C;
+            wall = SLOT_PTR(struct Wall, wall->unk2C);
         }
         if (hit != NULL) {
             break;
@@ -119,8 +119,8 @@ s32 func_8012D58C(Man *man, Vec3 *move) {
         seg = *list;
     }
     if (hit != NULL) {
-        man->unk348 = hit;
-        man->unk34C = hit;
+        man->unk348 = PTR_SLOT(hit);
+        man->unk34C = PTR_SLOT(hit);
         return hit->unk26 & 0xF00;
     }
     return 0;

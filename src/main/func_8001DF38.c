@@ -1,5 +1,11 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the record is port.h's SceneNode, whose fields have other names than here. */
+typedef SceneNode Elem;
+#define unk14 work
+#define unk1C local
+#else
 typedef struct { char pad[0x28]; f32 unk28; } Obj;
 typedef struct Elem {
     char pad0[0x14];
@@ -9,10 +15,13 @@ typedef struct Elem {
     char unk1C[0xC0];
 } Elem;
 typedef struct { Elem e[3]; } Group;
+#endif
 extern f32 D_800500B8[4][3];
+#ifndef TARGET_PC /* on PC, port_decls.h declares the arrays; D_800785C4 is D_800785B0[0].work */
 extern Obj *D_800785C4;
 extern Elem D_8007AC40[4];
 extern Group D_8007B080[2];
+#endif
 extern u8 D_8007D78C;
 extern u8 D_8007D78D;
 extern u8 D_8007D78E;
@@ -80,7 +89,11 @@ void func_8001DF38(void) {
             }
         case 0:
             v = 0;
+#ifdef TARGET_PC
+            if (D_800785B0[0].work->unk28 > D_8007AC40[0].work->unk28) {
+#else
             if (D_800785C4->unk28 > D_8007AC40[0].unk14->unk28) {
+#endif
                 v = 5;
             }
             break;
@@ -106,18 +119,34 @@ void func_8001DF38(void) {
         }
         func_80002268(D_8007AC40);
         for (i = 0; i < 2; i++) {
+#ifdef TARGET_PC
+            if (D_8007B080[i * 3].unk18 & 0x80) {
+#else
             if (D_8007B080[i].e[0].unk18 & 0x80) {
+#endif
                 v = 0x80;
             } else {
                 v = 0;
+#ifdef TARGET_PC
+                if (D_800785B0[0].work->unk28 > D_8007B080[i * 3].work->unk28) {
+#else
                 if (D_800785C4->unk28 > D_8007B080[i].e[0].unk14->unk28) {
+#endif
                     v = 4;
                 }
             }
             for (j = 0; j < 3; j++) {
+#ifdef TARGET_PC
+                D_8007B080[i * 3 + j].unk18 = v;
+#else
                 D_8007B080[i].e[j].unk18 = v;
+#endif
             }
+#ifdef TARGET_PC
+            func_80002268(&D_8007B080[i * 3]);
+#else
             func_80002268(&D_8007B080[i]);
+#endif
         }
     }
 }

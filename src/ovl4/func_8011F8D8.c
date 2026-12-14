@@ -29,21 +29,30 @@ typedef struct Man {
     char padEA[0x36];
     Vec3 unk120;
     char pad12C[0x21C];
-    Wall *unk348;
+    SLOT_OF(Wall) unk348;
     char pad34C[0xC];
 } Man;                          /* 0x358 */
 
 typedef struct Task {
     char pad0[0x2C];
-    Man *unk2C;
-    Man *unk30;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
 } Task;
 
 extern Vec3 D_8014D1A8[];
+#ifdef TARGET_PC
+/* PC: these names are records of the array D_801475A0. A variable of its own would be other memory. */
+extern Wall D_801475A0[26];
+#define D_801475D0 (D_801475A0[1])
+#define D_80147660 (D_801475A0[4])
+#define D_801476F0 (D_801475A0[7])
+#define D_80147780 (D_801475A0[10])
+#else
 extern Wall D_801475D0;
 extern Wall D_80147660;
 extern Wall D_801476F0;
 extern Wall D_80147780;
+#endif
 
 #ifndef TARGET_PC /* on PC, port_decls.h declares these */
 void func_800EB6D4(Man *, s32);
@@ -72,7 +81,7 @@ void func_80141880(Man *, s32);
 
 /* state 92: the partner walks to his place on the apron */
 void func_8011F8D8(Task *task) {
-    Man *man = task->unk2C;
+    Man *man = SLOT_PTR(Man, task->unk2C);
     Wall *wall;
     s32 side;
     s32 angle;
@@ -110,8 +119,8 @@ void func_8011F8D8(Task *task) {
         func_800EBA84(man, angle, 0x155, 0);
         func_8012C0A0(man, 2.0f);
         if (func_8012C928(man, 1.0f, 0, 2) && func_8012BE50(&man->unk120, 3) == side) {
-            if (((man->unkE9 & 0x20) && (man->unk348->unk24 == 1 || man->unk348->unk24 == 2)) ||
-                (!(man->unkE9 & 0x20) && (man->unk348->unk24 == 3 || man->unk348->unk24 == 4))) {
+            if (((man->unkE9 & 0x20) && (SLOT_PTR(Wall, man->unk348)->unk24 == 1 || SLOT_PTR(Wall, man->unk348)->unk24 == 2)) ||
+                (!(man->unkE9 & 0x20) && (SLOT_PTR(Wall, man->unk348)->unk24 == 3 || SLOT_PTR(Wall, man->unk348)->unk24 == 4))) {
                 func_800EB6D4(man, 0x6E);
                 func_80141880(man, 0);
             }
@@ -166,7 +175,7 @@ void func_8011F8D8(Task *task) {
         pos.y = 0.0f;
         func_8012EB34(&man->unk120, &pos, &delta);
         if (!(man->unk94 & 1) && delta.len.y < 10.0) {
-            man->unk348 = wall;
+            man->unk348 = PTR_SLOT(wall);
             func_800EB6D4(man, 0x6F);
         } else if (func_8011FD20(task, delta.ang.y) && (man->unk82 & 0x40)) {
             func_800EB6D4(man, 0x6E);

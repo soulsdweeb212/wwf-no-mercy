@@ -38,7 +38,7 @@ typedef struct Man {
     char pad2BC[0x1C];
     f32 unk2D8;
     char pad2DC[0x34];
-    Move *unk310;
+    SLOT_OF(Move) unk310;
     char pad314[0x44];
 } Man;                                  /* 0x358 */
 typedef struct Task {
@@ -50,8 +50,8 @@ typedef struct Task {
     u16 unk22;
     u16 unk24;
     char pad26[0x6];
-    Man *unk2C;
-    Man *unk30;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
 } Task;
 extern Man D_80159990[4];
 void func_800E14A8(void);
@@ -71,17 +71,17 @@ void func_80131BD0(Man *, Vec3 *);
 
 /* state A7: the same for the hold of state 48 */
 void func_80135C1C(Task *arg0) {
-    Man *man = arg0->unk2C;
+    Man *man = SLOT_PTR(Man, arg0->unk2C);
     Man *own;
     Man *opp;
     Vec3 v;
     s32 n;
 
-    if (arg0->unk30->unk14 == 0x48) {
-        own = arg0->unk30;
+    if (SLOT_PTR(Man, arg0->unk30)->unk14 == 0x48) {
+        own = SLOT_PTR(Man, arg0->unk30);
         opp = &D_80159990[own->unk8];
     } else {
-        opp = arg0->unk30;
+        opp = SLOT_PTR(Man, arg0->unk30);
         own = &D_80159990[opp->unk8];
     }
     man->unkF6 &= ~2;
@@ -90,7 +90,7 @@ void func_80135C1C(Task *arg0) {
     }
     switch (man->unk18) {
     case 0:
-        if (own->unk310->unk20 & 0x800000) {
+        if (SLOT_PTR(Move, own->unk310)->unk20 & 0x800000) {
             man->unk5C = 0x3294;
         } else {
             man->unk5C = 0x328D;

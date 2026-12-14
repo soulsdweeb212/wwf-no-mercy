@@ -23,8 +23,8 @@ typedef struct Task {
     char pad0[0x20];
     u16 unk20;
     char pad22[0x2C - 0x22];
-    Man *unk2C;
-    Man *unk30;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
 } Task;
 s32 func_800EB970(Man *, Man *, f32, s32 *, s32);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
@@ -33,35 +33,41 @@ void func_800EB6D4(Man *, s32);
 void func_800EB77C(Man *, s32, Man *, s32);
 
 s32 func_8013E9C4(Task *arg0) {
-    if ((arg0->unk20 & 0x10) && !(arg0->unk2C->unk82 & 0x400)) {
-        if (arg0->unk2C->unk82 & 2) {
-            func_800EB6D4(arg0->unk2C, 9);
+    if ((arg0->unk20 & 0x10) && !(SLOT_PTR(Man, arg0->unk2C)->unk82 & 0x400)) {
+        if (SLOT_PTR(Man, arg0->unk2C)->unk82 & 2) {
+            func_800EB6D4(SLOT_PTR(void, arg0->unk2C), 9);
             return 1;
         }
-        if (arg0->unk2C->unkEF & 1) {
-            func_800EB6D4(arg0->unk2C, 0x8B);
+        if (SLOT_PTR(Man, arg0->unk2C)->unkEF & 1) {
+            func_800EB6D4(SLOT_PTR(void, arg0->unk2C), 0x8B);
             return 1;
         }
-        if (arg0->unk30->unk80 & 8) {
-            if (!(arg0->unk30->unk80 & 1)) {
-                if ((arg0->unk2C->unk82 & arg0->unk30->unk82 & 0x3C5)
-                    && func_800EB970(arg0->unk2C, arg0->unk30, 100.0f, NULL, 0)) {
-                    func_800EB77C(arg0->unk2C, 0x38, arg0->unk30, 0x39);
+        if (SLOT_PTR(Man, arg0->unk30)->unk80 & 8) {
+            if (!(SLOT_PTR(Man, arg0->unk30)->unk80 & 1)) {
+                if ((SLOT_PTR(Man, arg0->unk2C)->unk82 & SLOT_PTR(Man, arg0->unk30)->unk82 & 0x3C5)
+                    && func_800EB970(SLOT_PTR(Man, arg0->unk2C), SLOT_PTR(Man, arg0->unk30), 100.0f, NULL, 0)) {
+                    func_800EB77C(SLOT_PTR(Man, arg0->unk2C), 0x38, SLOT_PTR(Man, arg0->unk30), 0x39);
                     return 1;
                 }
             }
         }
-        if (arg0->unk2C->unk82 & arg0->unk30->unk82 & 1) {
+        if (SLOT_PTR(Man, arg0->unk2C)->unk82 & SLOT_PTR(Man, arg0->unk30)->unk82 & 1) {
+#ifdef TARGET_PC
+            /* PC: the N64's statement; with the handle macros it needs more than one line. */
+            if ((SLOT_PTR(Man, arg0->unk30)->unkEC & 1) && !(SLOT_PTR(Man, arg0->unk30)->unkEC & 2)
+                && SLOT_PTR(Man, arg0->unk2C)->unk2B8 < 120.0) {
+#else
             if ((arg0->unk30->unkEC & 1) && !(arg0->unk30->unkEC & 2) && arg0->unk2C->unk2B8 < 120.0) {
-                func_800EB77C(arg0->unk2C, 0x3A, arg0->unk30, 0x3B);
+#endif
+                func_800EB77C(SLOT_PTR(Man, arg0->unk2C), 0x3A, SLOT_PTR(Man, arg0->unk30), 0x3B);
                 return 1;
             }
-            if ((arg0->unk30->unkEC & 8) && arg0->unk2C->unk2B8 < 120.0) {
-                func_800EB77C(arg0->unk2C, 0x40, arg0->unk30, 0x41);
+            if ((SLOT_PTR(Man, arg0->unk30)->unkEC & 8) && SLOT_PTR(Man, arg0->unk2C)->unk2B8 < 120.0) {
+                func_800EB77C(SLOT_PTR(Man, arg0->unk2C), 0x40, SLOT_PTR(Man, arg0->unk30), 0x41);
                 return 1;
             }
         }
-        func_800EB6D4(arg0->unk2C, 0x4C);
+        func_800EB6D4(SLOT_PTR(void, arg0->unk2C), 0x4C);
         return 1;
     }
     return 0;

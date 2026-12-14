@@ -12,7 +12,14 @@ void func_80010FC4(void *, s32, s32, s32);
 void func_800E21B8(u8 *a, V4 *v);
 
 typedef struct { f32 x, y, z; u8 pad[0xB24 - 12]; } T;
+#ifdef TARGET_PC
+/* PC: D_800A1200 is inside the object at D_800A1130. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+extern u8 D_800A1130[];
+#define D_800A1200 ((T *)(D_800A1130 + 0xD0))
+#else
 extern T D_800A1200[];
+#endif
 
 void func_800E2230(V4 *o, s32 i) {
     o->x = -D_800A1200[i].x;

@@ -9,7 +9,7 @@ typedef struct Tri {
     u16 unk26;
     u16 unk28;
     char pad2A[2];
-    struct Tri *next;
+    SLOT_OF(struct Tri) next;
 } Tri;
 extern f64 D_80151118;
 f32 func_8012E0F0(f32);

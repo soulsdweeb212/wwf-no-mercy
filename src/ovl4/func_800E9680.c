@@ -10,12 +10,12 @@ typedef struct Man {
     char pad8E[0x14];
     s16 unkA2;
     char padA4[0x26C];
-    Move *unk310;
+    SLOT_OF(Move) unk310;
 } Man;
 typedef struct Task {
     char pad0[0x2C];
-    Man *unk2C;
-    Man *unk30;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
 } Task;
 
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800ED5AC, func_800EE1E4 and func_8012CA7C */
@@ -34,13 +34,13 @@ void func_800E9680(Task *task) {
 #else
     if (func_800ED5AC() == 0) {
 #endif
-        func_8012CA7C(task->unk2C, task->unk30, 0, 0);
-        if (task->unk2C->unkA2 == 1 && (task->unk2C->unk310->unk20 & 0x80000)) {
-            task->unk30->unk8C |= 0x400;
+        func_8012CA7C(SLOT_PTR(Man, task->unk2C), SLOT_PTR(Man, task->unk30), 0, 0);
+        if (SLOT_PTR(Man, task->unk2C)->unkA2 == 1 && (SLOT_PTR(Move, SLOT_PTR(Man, task->unk2C)->unk310)->unk20 & 0x80000)) {
+            SLOT_PTR(Man, task->unk30)->unk8C |= 0x400;
         }
-        func_8014291C(task->unk2C, task->unk30, 0);
-        func_80142AE4(task->unk2C, task->unk30);
-        func_800EE1E4(task->unk2C);
+        func_8014291C(SLOT_PTR(Man, task->unk2C), SLOT_PTR(Man, task->unk30), 0);
+        func_80142AE4(SLOT_PTR(Man, task->unk2C), SLOT_PTR(Man, task->unk30));
+        func_800EE1E4(SLOT_PTR(void, task->unk2C));
         func_8012F660(task, 0x2480);
     }
 }

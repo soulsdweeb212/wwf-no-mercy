@@ -2,13 +2,20 @@
 
 typedef struct { u8 idx, b1, b2, b3; char pad4[4]; u16 w, h; } Slot;
 typedef struct { u16 w, h; s32 x, y; f32 sx, sy; u8 r, g, b, a; } Sprite;
+#ifdef TARGET_PC /* on PC, port.h's records: their addresses take 8 bytes each */
+typedef SceneNode Big;
+typedef ModelPart Small;
+#else
 typedef struct { char d[0xDC]; } Big;
 typedef struct { char d[0x34]; } Small;
+#endif
 extern s32 D_80097EC0;
 extern u16 D_80144B78[], D_80144BD0[], D_80144BD8[], D_80144BE0[], D_80144BE8[];
 extern Slot D_80154638[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares them */
 extern Big D_80154668[], D_80155198[], D_80155B50[];
 extern Small D_80154AA8[], D_80155508[], D_80155EC0[];
+#endif
 extern u8 D_80154B78[];
 extern u16 D_80158E96, D_80158E98;
 void func_800DC85C(Big *, Small *, Sprite *);

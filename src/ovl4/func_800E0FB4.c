@@ -1,5 +1,9 @@
 #include "common.h"
 
+#ifdef TARGET_PC /* on PC, port.h's records: their addresses take 8 bytes each */
+typedef ModelPart Sprite;
+typedef SceneNode Model;
+#else
 typedef struct Sprite {
     u8 pad0[0x34];
 } Sprite;
@@ -10,6 +14,7 @@ typedef struct Model {
     u32 *flags;
     u8 pad18[0xDC - 0x18];
 } Model;
+#endif
 
 typedef struct SprParam {
     s16 x;
@@ -26,10 +31,12 @@ typedef struct SprParam {
 
 extern u16 D_80144B60[];
 extern s16 D_80144C32[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares them */
 extern Model D_80153A88[];
 extern Model D_80153C40[];
 extern Sprite D_80153E00[][10];
 extern Sprite D_80154210[][10];
+#endif
 extern s16 D_80154620;
 extern s16 D_80154622;
 extern s16 D_80154624[];
@@ -75,12 +82,22 @@ void func_800E0FB4(s16 n) {
                         p.b = 0;
                         func_800DC85C(&D_80153C40[i], &D_80154210[i][D_80154628[i]], &p);
                     }
+#ifdef TARGET_PC
+                    D_80153A88[i].work->key &= ~0x80;
+                    D_80153C40[i].work->key &= ~0x80;
+#else
                     *D_80153A88[i].flags &= ~0x80;
                     *D_80153C40[i].flags &= ~0x80;
+#endif
                 }
             } else {
+#ifdef TARGET_PC
+                D_80153A88[0].work->key |= 0x80;
+                D_80153C40[0].work->key |= 0x80;
+#else
                 *D_80153A88[0].flags |= 0x80;
                 *D_80153C40[0].flags |= 0x80;
+#endif
                 if (D_80154628[1] != d[1]) {
                     D_80154628[1] = d[1];
                     D_80154624[1] = 2;
@@ -89,8 +106,13 @@ void func_800E0FB4(s16 n) {
                     p.g = 0;
                     p.b = 0;
                     func_800DC85C(&D_80153C40[1], &D_80154210[1][D_80154628[1]], &p);
+#ifdef TARGET_PC
+                    D_80153A88[1].work->key &= ~0x80;
+                    D_80153C40[1].work->key &= ~0x80;
+#else
                     *D_80153A88[1].flags &= ~0x80;
                     *D_80153C40[1].flags &= ~0x80;
+#endif
                 }
             }
         }

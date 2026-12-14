@@ -8,8 +8,8 @@ typedef struct Man {
 } Man;
 typedef struct Task {
     char pad0[0x2C];
-    Man *unk2C;
-    Man *unk30;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
 } Task;
 
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800EE1E4 and func_8012CA7C */
@@ -26,20 +26,20 @@ void func_80134420(Man *, Man *, s32);
 s32 func_801356A4(void *, void *);
 
 void func_8012A034(Task *task) {
-    func_8012CA7C(task->unk2C, task->unk30, 0, 0);
-    switch (task->unk2C->unk18) {
+    func_8012CA7C(SLOT_PTR(void, task->unk2C), SLOT_PTR(void, task->unk30), 0, 0);
+    switch (SLOT_PTR(Man, task->unk2C)->unk18) {
     case 0:
-        func_80134420(task->unk2C, task->unk30, 0);
-        func_8012F848(task->unk2C, task->unk30->unkA6 + 1, 2);
-        task->unk2C->unk18++;
+        func_80134420(SLOT_PTR(void, task->unk2C), SLOT_PTR(void, task->unk30), 0);
+        func_8012F848(SLOT_PTR(void, task->unk2C), SLOT_PTR(Man, task->unk30)->unkA6 + 1, 2);
+        SLOT_PTR(Man, task->unk2C)->unk18++;
     case 1:
-        if (func_801356A4(task->unk2C, 0) != 0) {
-            task->unk2C->unk18++;
+        if (func_801356A4(SLOT_PTR(void, task->unk2C), 0) != 0) {
+            SLOT_PTR(Man, task->unk2C)->unk18++;
             return;
         }
         break;
     case 2:
-        func_800EE1E4(task->unk2C);
+        func_800EE1E4(SLOT_PTR(void, task->unk2C));
         func_8012F660(task, 0x7A00);
         break;
     }

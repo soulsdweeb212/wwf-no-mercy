@@ -10,7 +10,7 @@ typedef struct P
   char pad0[0x308];
   s16 unk308;
   char pad30A[6];
-  R *unk310;
+  SLOT_OF(R) unk310;
 } P;
 typedef struct O
 {
@@ -42,14 +42,14 @@ typedef struct O
   char pad332[5];
   s8 unk337;
   char pad338[0x10];
-  void *unk348;
+  SLOT_OF(void) unk348;
 } O;
 typedef struct A
 {
   char pad0[0x2C];
-  O *unk2C;
+  SLOT_OF(O) unk2C;
   char pad30[8];
-  P *unk38;
+  SLOT_OF(P) unk38;
 } A;
 extern s32 D_8014D1E8[];
 extern f64 D_80150E50;
@@ -82,7 +82,7 @@ void func_80124AE4(A *a)
 {
   int new_var;
   u32 v1;
-  O *top = a->unk2C;
+  O *top = SLOT_PTR(O, a->unk2C);
   switch (top->unk18)
   {
     case 0:
@@ -91,14 +91,14 @@ void func_80124AE4(A *a)
 #ifdef TARGET_PC
       /* PC: the N64 call names one argument, but func_80112074 reads a second in a1, where top still is. The PC passes
        * it. */
-      func_80112074(a->unk38, a->unk2C);
+      func_80112074(SLOT_PTR(void, a->unk38), SLOT_PTR(void, a->unk2C));
 #else
       func_80112074(a->unk38);
 #endif
     }
-      if (a->unk2C->unk70 & 0x800)
+      if (SLOT_PTR(O, a->unk2C)->unk70 & 0x800)
     {
-      switch (a->unk38->unk308)
+      switch (SLOT_PTR(P, a->unk38)->unk308)
       {
         case 0x107:
         case 0x10C:
@@ -110,51 +110,53 @@ void func_80124AE4(A *a)
         case 0x117:
         case 0x118:
         case 0x119:
+#ifndef TARGET_PC /* the statement does nothing; on the PC it would be a call */
           a->unk2C;
+#endif
         case 0x3D:
         case 0x4B:
         case 0x100:
         case 0x101:
-          a->unk2C->unk74 |= 0x20000;
-          if (a->unk38->unk310->unk20 & 0x40)
+          SLOT_PTR(O, a->unk2C)->unk74 |= 0x20000;
+          if (SLOT_PTR(R, SLOT_PTR(P, a->unk38)->unk310)->unk20 & 0x40)
         {
           new_var = 0x3152;
-          a->unk2C->unk74 |= 0x400000;
+          SLOT_PTR(O, a->unk2C)->unk74 |= 0x400000;
         }
         else
         {
           new_var = 0x3115;
-          a->unk2C->unk74 |= 0x100000;
+          SLOT_PTR(O, a->unk2C)->unk74 |= 0x100000;
         }
           break;
         case 0x109:
         case 0x10A:
           new_var = 0x3152;
-          a->unk2C->unk74 |= 0x420000;
+          SLOT_PTR(O, a->unk2C)->unk74 |= 0x420000;
           break;
         case 0x105:
         case 0x106:
         case 0x108:
         case 0x10D:
         case 0x112:
-          a->unk2C->unk74 |= 0x190000;
-          func_800EB6D4(a->unk2C, 0x35);
+          SLOT_PTR(O, a->unk2C)->unk74 |= 0x190000;
+          func_800EB6D4(SLOT_PTR(void, a->unk2C), 0x35);
           return;
       }
-      if ((a->unk2C->unk82 & 1) && func_8012E040(100))
+      if ((SLOT_PTR(O, a->unk2C)->unk82 & 1) && func_8012E040(100))
       {
-        a->unk2C->unk74 |= 0x190000;
-        func_800EB6D4(a->unk2C, 0x35);
+        SLOT_PTR(O, a->unk2C)->unk74 |= 0x190000;
+        func_800EB6D4(SLOT_PTR(void, a->unk2C), 0x35);
         return;
       }
-      func_8012F848(a->unk2C, new_var + ((a->unk2C->unk74 >> 25) & 1), 3);
+      func_8012F848(SLOT_PTR(void, a->unk2C), new_var + ((SLOT_PTR(O, a->unk2C)->unk74 >> 25) & 1), 3);
     }
     else
     {
       O *p;
-      if (a->unk2C->unk74 & 0x40000)
+      if (SLOT_PTR(O, a->unk2C)->unk74 & 0x40000)
       {
-        switch (a->unk2C->unk331)
+        switch (SLOT_PTR(O, a->unk2C)->unk331)
         {
           case 1:
             new_var = 0x30F5;
@@ -176,7 +178,7 @@ void func_80124AE4(A *a)
             break;
         }
       }
-      p = a->unk2C;
+      p = SLOT_PTR(O, a->unk2C);
       if (p->unk74 & 0x20040)
       {
 #ifdef TARGET_PC
@@ -187,7 +189,7 @@ void func_80124AE4(A *a)
 #else
         new_var = func_801250C4();
 #endif
-        p = a->unk2C;
+        p = SLOT_PTR(O, a->unk2C);
       }
       v1 = p->unk74;
       if (v1 & 0x8000)
@@ -217,15 +219,15 @@ void func_80124AE4(A *a)
           }
         }
       }
-      if (a->unk2C->unk74 & 0x10)
+      if (SLOT_PTR(O, a->unk2C)->unk74 & 0x10)
       {
-        new_var = (func_801128C8(a->unk2C, 0, 0x10)) ? (0x2F20) : (0x2F1E);
+        new_var = (func_801128C8(SLOT_PTR(void, a->unk2C), 0, 0x10)) ? (0x2F20) : (0x2F1E);
       }
-      if (a->unk2C->unk74 & 1)
+      if (SLOT_PTR(O, a->unk2C)->unk74 & 1)
       {
-        new_var = (func_801128C8(a->unk2C, 0, 0x11)) ? (0x2F30) : (0x2F2F);
+        new_var = (func_801128C8(SLOT_PTR(void, a->unk2C), 0, 0x11)) ? (0x2F30) : (0x2F2F);
       }
-      v1 = a->unk2C->unk74;
+      v1 = SLOT_PTR(O, a->unk2C)->unk74;
       if (v1 & 2)
       {
         new_var = 0x2F30;
@@ -237,20 +239,20 @@ void func_80124AE4(A *a)
       if (v1 & 0x8000000)
       {
         new_var = 0x3244;
-        func_80017780(a->unk2C->unk9E, (s16) func_800EE4D4(a->unk2C->unk348));
+        func_80017780(SLOT_PTR(O, a->unk2C)->unk9E, (s16) func_800EE4D4(SLOT_PTR(void, SLOT_PTR(O, a->unk2C)->unk348)));
       }
-      v1 = a->unk2C->unk74;
+      v1 = SLOT_PTR(O, a->unk2C)->unk74;
       if (v1 & 0x200)
       {
-        a->unk2C->unk10C = D_8014D1E8[a->unk2C->unk60];
-        func_800EBBF4(a->unk2C, ((u8 *) a->unk2C) + 0xFC);
-        func_8012F848(a->unk2C, 0x326B, 2);
+        SLOT_PTR(O, a->unk2C)->unk10C = D_8014D1E8[SLOT_PTR(O, a->unk2C)->unk60];
+        func_800EBBF4(SLOT_PTR(O, a->unk2C), ((u8 *) SLOT_PTR(O, a->unk2C)) + 0xFC);
+        func_8012F848(SLOT_PTR(void, a->unk2C), 0x326B, 2);
       }
       else
       {
         if (v1 & 0x1C00)
         {
-          func_800EB6D4(a->unk2C, 0x70);
+          func_800EB6D4(SLOT_PTR(void, a->unk2C), 0x70);
           return;
         }
         if (!(v1 & 0x201C3))
@@ -259,47 +261,54 @@ void func_80124AE4(A *a)
         }
         if (v1 & 0x13)
         {
-          func_8012F848(a->unk2C, new_var, 2);
+          func_8012F848(SLOT_PTR(void, a->unk2C), new_var, 2);
         }
         else
         {
-          func_8012F848(a->unk2C, new_var, 3);
+          func_8012F848(SLOT_PTR(void, a->unk2C), new_var, 3);
         }
       }
     }
-      a->unk2C->unk18 = a->unk2C->unk18 + 1;
+      SLOT_PTR(O, a->unk2C)->unk18 = SLOT_PTR(O, a->unk2C)->unk18 + 1;
       break;
     case 1:
       if (func_80130170(top))
       {
-        top = a->unk2C;
+        top = SLOT_PTR(O, a->unk2C);
         if (top->unkA4 >= (s32) (top->unk2EC * D_80150E50))
         {
           top->unk8A |= 0x2000;
         }
       }
-      if (a->unk2C->unkA6 == 0x2F2F)
+      if (SLOT_PTR(O, a->unk2C)->unkA6 == 0x2F2F)
       {
-        a->unk2C->unkEC |= 8;
+        SLOT_PTR(O, a->unk2C)->unkEC |= 8;
       }
-      if (((u16) (a->unk2C->unkA6 - 0x2F1E)) < 2)
+      if (((u16) (SLOT_PTR(O, a->unk2C)->unkA6 - 0x2F1E)) < 2)
       {
-        a->unk2C->unkEC |= 1;
+        SLOT_PTR(O, a->unk2C)->unkEC |= 1;
       }
-      if ((((u16) (a->unk2C->unkA6 - 0x311F)) < 2) || (((u16) (a->unk2C->unkA6 - 0x3136)) < 2))
+      if ((((u16) (SLOT_PTR(O, a->unk2C)->unkA6 - 0x311F)) < 2) || (((u16) (SLOT_PTR(O, a->unk2C)->unkA6 - 0x3136)) < 2))
       {
-        a->unk2C->unk8C |= 0x20;
+        SLOT_PTR(O, a->unk2C)->unk8C |= 0x20;
       }
-      if (!(a->unk2C->unk74 & 0x13))
+      if (!(SLOT_PTR(O, a->unk2C)->unk74 & 0x13))
       {
-        func_8012C00C(a->unk2C, 4.0f);
-        if (!(a->unk2C->unk74 & 0x13))
+        func_8012C00C(SLOT_PTR(void, a->unk2C), 4.0f);
+        if (!(SLOT_PTR(O, a->unk2C)->unk74 & 0x13))
         {
-          if ((u16)func_8012C928(a->unk2C, 2.0f, 0, 0xFFFFE) != 0)
+          if ((u16)func_8012C928(SLOT_PTR(void, a->unk2C), 2.0f, 0, 0xFFFFE) != 0)
           {
+#ifdef TARGET_PC
+            /* PC: the same text on more lines, because the handle macros make it longer. */
+            if ((SLOT_PTR(O, a->unk2C)->unk82 & 1) && (SLOT_PTR(O, a->unk2C)->unk74 & 0x281C0) &&
+                (SLOT_PTR(O, a->unk2C)->unkA4 < 5) && !(D_80097EC0 & 0x10000) &&
+                func_801202F4(SLOT_PTR(O, a->unk2C)))
+#else
             if ((a->unk2C->unk82 & 1) && (a->unk2C->unk74 & 0x281C0) && (a->unk2C->unkA4 < 5) && !(D_80097EC0 & 0x10000) && func_801202F4(a->unk2C))
+#endif
             {
-              func_800EB6D4(a->unk2C, 0x70);
+              func_800EB6D4(SLOT_PTR(void, a->unk2C), 0x70);
               return;
             }
           }

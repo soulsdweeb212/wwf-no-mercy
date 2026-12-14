@@ -1,7 +1,16 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the record is port.h's SceneNode, whose fields have other names than here. */
+typedef SceneNode A;
+#define f18 unk18
+#define f1C local
+#else
 typedef struct { char p0[0x18]; u8 f18; char p19[3]; char f1C[0xC0]; } A;
+#endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_800771D0 */
 extern A D_800771D0[];
+#endif
 extern f32 D_80077E90[];
 #ifndef TARGET_PC /* on PC, port_decls.h declares D_80050878 as three commands */
 extern s32 D_80050878;

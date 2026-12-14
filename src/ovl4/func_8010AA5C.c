@@ -26,7 +26,14 @@ typedef struct {
     s16 unk2A4;
     char pad2A6[0x448 - 0x2A6];
 } E448;
+#ifdef TARGET_PC
+/* PC: D_8008F99C names an address before the object at D_8008FA70, which the code reaches through it. On the PC the
+ * two would be separate variables, so the PC counts from that object. */
+extern u8 D_8008FA70[];
+#define D_8008F99C ((E448 *)((uptr)D_8008FA70 - 0xD4))
+#else
 extern E448 D_8008F99C[];
+#endif
 extern u16 D_8014D230[];
 extern StateA6F0 *D_8015A6F0;
 extern s16 D_8015A700[];

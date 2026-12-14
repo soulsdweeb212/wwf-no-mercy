@@ -1,5 +1,13 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the records are port.h's SceneNode and WorkBlock, whose fields have other names than here. */
+typedef SceneNode Obj;
+#define sub work
+#define pos local[0]
+#define flags key
+#define f24 unk24
+#else
 typedef struct {
     s32 flags;
     u8 pad4[0x24 - 0x4];
@@ -16,6 +24,7 @@ typedef struct Obj {
     f32 pos[3];
     u8 pad28[0xDC - 0x28];
 } Obj;
+#endif
 
 typedef struct {
     u8 b0;
@@ -46,29 +55,60 @@ extern s16 D_80052C7C[];
 extern u16 D_80052C84[];
 extern s16 D_80052CAC[];
 extern u16 D_80052CB0[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80084B58 */
 extern Obj D_80084B58[3];
+#endif
 #ifdef TARGET_PC
 /* PC: D_80084E54 is the name of D_80084DF0's entry 25 on the N64 (port_decls.h). */
 #define D_80084E54 (D_80084DF0[25])
 #else
 extern s32 D_80084E54;
 #endif
+#ifdef TARGET_PC
+/* PC: the records are port.h's ModelPart, which is larger than on the N64. */
+extern ModelPart D_80085510[4];
+#else
 extern u8 D_80085510[];
+#endif
+#ifdef TARGET_PC
+/* PC: D_8008826E is inside the object at D_80088268. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+extern u8 D_80088268[];
+#define D_8008826E (D_80088268 + 0x6)
+#else
 extern u8 D_8008826E[];
+#endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80088F18 */
 extern Obj D_80088F18;
+#endif
+#ifdef TARGET_PC
+extern ModelPart D_80088FF8[1];
+#else
 extern u8 D_80088FF8[];
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares D_8008902C */
 extern s32 D_8008902C;
 #endif
 extern s16 D_80089034;
 extern u8 D_80089037;
+#ifdef TARGET_PC
+/* PC: D_800A9FB8 is inside the object at D_800A9C70. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+extern u8 D_800A9C70[];
+#define D_800A9FB8 (*(StateA *)(D_800A9C70 + 0x348))
+#else
 extern StateA D_800A9FB8;
+#endif
 
 void func_8002585C(void) {
     f32 mtx[4][4];
     Obj *o;
     Obj *r;
+#ifdef TARGET_PC
+    ModelPart *data;
+#else
     u8 *data;
+#endif
 #ifdef TARGET_PC
     /* PC: the display list is an address, an s32 on the N64. */
     Gfx **model;

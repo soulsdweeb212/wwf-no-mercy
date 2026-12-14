@@ -32,7 +32,7 @@ typedef struct Man { /* 0x358 bytes, D_80159990[] */
     u8 padE4[0xD];
     u8 unkF1;
     u8 padF2[0x21E];
-    Move *unk310;
+    SLOT_OF(Move) unk310;
 } Man;
 
 typedef struct Task {
@@ -42,12 +42,19 @@ typedef struct Task {
     u16 unk20;
     u16 unk22;
     u8 pad24[8];
-    Man *unk2C;
-    Man *unk30;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
 } Task;
 
 extern s32 D_800A9950;
+#ifdef TARGET_PC
+/* PC: D_8014DA98 names an address before the object at D_8014DAC0, which the code reaches through it. On the PC the
+ * two would be separate variables, so the PC counts from that object. */
+extern u8 D_8014DAC0[];
+#define D_8014DA98 ((s16 *)((uptr)D_8014DAC0 - 0x28))
+#else
 extern s16 D_8014DA98[];
+#endif
 extern u8 D_8016B599;
 
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
@@ -70,7 +77,7 @@ s32 func_80132E24(Man *, u16);
 s32 func_80138E90(Man *);
 
 void func_800E7FC0(Task *arg0) {
-    Man *man = arg0->unk2C;
+    Man *man = SLOT_PTR(Man, arg0->unk2C);
     Man *other;
 
     switch (man->unk18) {
@@ -79,7 +86,7 @@ void func_800E7FC0(Task *arg0) {
         man->unkB8 = 0;
         man->unkBC = -1;
         man->unkCE++;
-        man->unkB4 = func_8011241C(man, arg0->unk30, 0);
+        man->unkB4 = func_8011241C(man, SLOT_PTR(Man, arg0->unk30), 0);
         if ((man->unk94 & 0x79) && !(man->unk94 & 2)) {
             man->unkB4 = 15;
         }
@@ -144,7 +151,7 @@ void func_800E7FC0(Task *arg0) {
                 }
             }
         } else {
-            other = arg0->unk30;
+            other = SLOT_PTR(Man, arg0->unk30);
             if (other->unk14 == 0x1B && (other->unk84 & 0x10)) {
                 break;
             }
@@ -180,7 +187,13 @@ void func_800E7FC0(Task *arg0) {
         func_8012F660(arg0, 0x200);
         break;
     case 7:
+#ifdef TARGET_PC
+        /* PC: the same text on more lines, because the macros of port.h make it long. */
+        func_8012F848(man, (man->unk8A & 1) ? 0x2F4C :
+                      (SLOT_PTR(Move, SLOT_PTR(Man, arg0->unk30)->unk310)->unk20 & 0x10) ? 0x2F4A : 0x2F4B, 6);
+#else
         func_8012F848(man, (man->unk8A & 1) ? 0x2F4C : (arg0->unk30->unk310->unk20 & 0x10) ? 0x2F4A : 0x2F4B, 6);
+#endif
         man->unk18++;
         /* fallthrough */
     case 8:

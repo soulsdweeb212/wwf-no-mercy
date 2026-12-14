@@ -13,7 +13,9 @@ typedef struct { char pad[0x10]; } S10;
 typedef struct { S10 a[5]; } S50;
 typedef struct { S50 a[2]; } SA0;
 typedef struct { S10 a[11]; } SB0;
+#ifndef TARGET_PC /* on PC, port_decls.h declares the array of these records */
 typedef struct { char pad[0xDC]; } SDC;
+#endif
 typedef struct { char pad[0x34]; } S34;
 typedef struct { char pad[0x270]; } S270;
 extern s32 D_800484EC;
@@ -32,11 +34,13 @@ extern SA0 D_800768D0[];
 extern SB0 D_80076A50[];
 extern S10 D_80076BC0[4][4];
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares the arrays, whose records are larger than on the N64 */
 extern SDC D_80091CC0[4][28];
-#ifndef TARGET_PC /* on PC, port_decls.h declares the array, whose records are larger than on the N64 */
 extern S34 D_800A4050[4][28];
 #endif
+#ifndef TARGET_PC /* on PC, D_800A8BD4 is byte 0x254 of D_800A8980's first row (port_decls.h) */
 extern u8 D_800A8BD4[4][0x270];
+#endif
 void func_8000DEC4(void *, void *, void *, void *);
 void func_8000E014(void *, void *, void *);
 void func_8000CAF8(void *, s32, s32, s32, s32, s32, s32);
@@ -55,7 +59,11 @@ void func_80016D2C(void) {
 
     if (D_800484EC != 0) {
         for (i = 0; i < 4; i++) {
+#ifdef TARGET_PC
+            if (D_800A8980[i][0x254] & 8) {
+#else
             if (D_800A8BD4[i][0] & 8) {
+#endif
                 continue;
             }
             t = D_80076588[i];
@@ -97,7 +105,11 @@ void func_80016D2C(void) {
                     func_8000CAF8(&D_800A4050[i][16], 7, 6, 0xC0, 0x20, 0, 0);
                     func_8000CAF8(&D_800A4050[i][17], 9, 8, 0xC0, 0x20, 0, 0);
                     func_8000CAF8(&D_800A4050[i][18], 9, 8, 0xC0, 0x20, 0, 0);
+#ifdef TARGET_PC
+                    D_800A8980[i][0x254] |= 8;
+#else
                     D_800A8BD4[i][0] |= 8;
+#endif
                 }
             }
         }

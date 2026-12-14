@@ -24,8 +24,8 @@ typedef struct
   u8 p18[8];
   u16 unk20;
   u8 p22[0xA];
-  Obj *unk2C;
-  Obj *unk30;
+  SLOT_OF(Obj) unk2C;
+  SLOT_OF(Obj) unk30;
 } Arg;
 extern s32 func_8013FEF4(Obj *);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 and func_8012FFF0 */
@@ -50,15 +50,15 @@ extern void func_8012C928(Obj *, f32, s32, s32);
 void func_8013F9DC(Arg *arg0)
 {
   Obj *o;
-  switch (arg0->unk2C->unk18)
+  switch (SLOT_PTR(Obj, arg0->unk2C)->unk18)
   {
     case 0:
-      func_8012F848(arg0->unk2C, func_8013FEF4(arg0->unk2C), 6);
-      arg0->unk2C->unk18++;
+      func_8012F848(SLOT_PTR(void, arg0->unk2C), func_8013FEF4(SLOT_PTR(Obj, arg0->unk2C)), 6);
+      SLOT_PTR(Obj, arg0->unk2C)->unk18++;
       break;
 
     case 1:
-      o = arg0->unk2C;
+      o = SLOT_PTR(Obj, arg0->unk2C);
       if (o->unkA2 == 1)
     {
 #ifdef TARGET_PC
@@ -67,29 +67,29 @@ void func_8013F9DC(Arg *arg0)
 #else
       func_8012FFF0();
 #endif
-      func_8012F848(arg0->unk2C, 0x2F8B, 1);
-      arg0->unk2C->unk18 = 3;
-      o = arg0->unk2C;
+      func_8012F848(SLOT_PTR(void, arg0->unk2C), 0x2F8B, 1);
+      SLOT_PTR(Obj, arg0->unk2C)->unk18 = 3;
+      o = SLOT_PTR(Obj, arg0->unk2C);
     }
       func_8012C00C(o, 4.0f);
-      func_8012C928(arg0->unk2C, 2.0f, 0, 0xFFFFE);
+      func_8012C928(SLOT_PTR(void, arg0->unk2C), 2.0f, 0, 0xFFFFE);
       return;
 
     case 2:
-      arg0->unk2C->unk18++;
+      SLOT_PTR(Obj, arg0->unk2C)->unk18++;
     case 3:
       if (func_800ED9C4() == 0)
     {
-      if (func_8013E870(arg0->unk2C, arg0->unk30, arg0->unk20))
+      if (func_8013E870(SLOT_PTR(void, arg0->unk2C), SLOT_PTR(void, arg0->unk30), arg0->unk20))
       {
-        arg0->unk2C->unk8A |= 8;
+        SLOT_PTR(Obj, arg0->unk2C)->unk8A |= 8;
         return;
       }
       else
         if (arg0->unk14 != 0)
       {
-        func_800EB6D4(arg0->unk2C, 0x1B);
-        arg0->unk2C->unk18 = 2;
+        func_800EB6D4(SLOT_PTR(void, arg0->unk2C), 0x1B);
+        SLOT_PTR(Obj, arg0->unk2C)->unk18 = 2;
         return;
       }
       else
@@ -98,17 +98,24 @@ void func_8013F9DC(Arg *arg0)
         return;
       }
     }
-      func_8012F848(arg0->unk2C, 0x2F7D, 1);
+      func_8012F848(SLOT_PTR(void, arg0->unk2C), 0x2F7D, 1);
+#ifdef TARGET_PC
+      /* PC: the N64's statement; with the handle macros it needs more than one line. */
+      SLOT_PTR(Obj, arg0->unk2C)->unk298 = func_8012E294(SLOT_PTR(Obj, arg0->unk2C)->unk24,
+                                                         SLOT_PTR(Obj, arg0->unk2C)->unk10C)
+                                           / SLOT_PTR(Obj, arg0->unk2C)->unk2EC;
+#else
       arg0->unk2C->unk298 = func_8012E294(arg0->unk2C->unk24, arg0->unk2C->unk10C) / arg0->unk2C->unk2EC;
-      arg0->unk2C->unk18++;
+#endif
+      SLOT_PTR(Obj, arg0->unk2C)->unk18++;
       break;
 
     case 4:
-      arg0->unk2C->unk10C = func_8012E13C(arg0->unk2C->unk10C, arg0->unk2C->unk298);
+      SLOT_PTR(Obj, arg0->unk2C)->unk10C = func_8012E13C(SLOT_PTR(Obj, arg0->unk2C)->unk10C, SLOT_PTR(Obj, arg0->unk2C)->unk298);
       func_8012F660(arg0, 0);
       break;
   }
 
-  func_8012C00C(arg0->unk2C, 4.0f);
-  func_8012C928(arg0->unk2C, 2.0f, 0, 0xFFFFE);
+  func_8012C00C(SLOT_PTR(void, arg0->unk2C), 4.0f);
+  func_8012C928(SLOT_PTR(void, arg0->unk2C), 2.0f, 0, 0xFFFFE);
 }

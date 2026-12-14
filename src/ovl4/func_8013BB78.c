@@ -24,12 +24,12 @@ typedef struct W13 {
     char pad2F2[0x16];
     s16 unk308;
     char pad30A[0x46];
-    void *unk350;
+    SLOT_OF(void) unk350;
 } W13;
 typedef struct A13 {
     s32 unk0;
     char pad4[0x28];
-    W13 *unk2C;
+    SLOT_OF(W13) unk2C;
     s32 unk30;
 } A13;
 extern s32 D_80146C30[];
@@ -59,7 +59,7 @@ s32 func_80139F10(W13 *, s32);
 void func_8013A63C(W13 *, s32);
 
 void func_8013BB78(A13 *arg0) {
-    W13 *s = arg0->unk2C;
+    W13 *s = SLOT_PTR(W13, arg0->unk2C);
 
     switch (s->unk18) {
     case 0:
@@ -68,10 +68,10 @@ void func_8013BB78(A13 *arg0) {
         func_8012F848(s, func_80130878(s, 0), 1);
         if (s->unkDA & 1) {
             s->unk9A = 0xC00;
-            s->unk350 = D_80146C30;
+            s->unk350 = PTR_SLOT(D_80146C30);
         } else {
             s->unk9A = 0x300;
-            s->unk350 = D_80146C28;
+            s->unk350 = PTR_SLOT(D_80146C28);
         }
         if (s->unk308 == 0x10B) {
             s->unk18 = 4;
@@ -90,9 +90,9 @@ void func_8013BB78(A13 *arg0) {
         if (s->unkA4 >= s->unk2F0) {
             s->unk82 = (s->unk82 & 0xFFFE) | 4;
         }
-        if (func_80139F10(s, arg0->unk30)) {
+        if (func_80139F10(s, SLOT_PTR(void, arg0->unk30))) {
             if (s->unkEA & 8) {
-                func_800EC990(s, arg0->unk30, 0);
+                func_800EC990(s, SLOT_PTR(void, arg0->unk30), 0);
             }
             s->unk18++;
         }

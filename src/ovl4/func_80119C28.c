@@ -4,7 +4,14 @@ extern int D_80097EC0;
 extern struct { int a, b, c; } D_800A10E4;
 extern u16 D_8014637C[], D_80146384[];
 typedef struct { u16 f0; u8 p2[0x12]; u16 f14; u8 p16[0x53]; u8 b69; u8 p6a[0x2EE]; } E;
+#ifdef TARGET_PC
+/* PC: D_80159A10 is inside the records at D_80159990. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through the records. */
+extern u8 D_80159990[];
+#define D_80159A10 ((E *)(D_80159990 + 0x80))
+#else
 extern E D_80159A10[];
+#endif
 
 int func_80119C28(void) {
     int s[12];

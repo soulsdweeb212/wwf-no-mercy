@@ -4,6 +4,12 @@ typedef struct {
     f32 x, y, z;
 } Vec3;
 
+#ifdef TARGET_PC
+/* PC: the record is port.h's SceneNode, whose fields have other names than here. */
+typedef SceneNode Model;
+#define flags unk18
+#define mtx local
+#else
 typedef struct {
     s32 unk0;
     char pad4[0x20];
@@ -22,6 +28,7 @@ typedef struct Model {
     f32 mtx[4][4]; /* 0x1C */
     char pad5C[0x80];
 } Model;
+#endif
 
 void func_80002268(Model *);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8000D3F0 */
@@ -32,7 +39,9 @@ void func_80010E50(f32 (*)[4], f32, f32, f32);
 void func_80010FC4(f32 (*)[4], f32, f32, f32);
 #endif
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares these */
 extern Model D_8007D7B0, D_8007E868, D_8007EC60[], D_80082D40[], D_800836D8, D_80083B78;
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares D_800837B8 and D_80083C58 */
 extern s32 D_800837B8[], D_80083C58[];
 #endif

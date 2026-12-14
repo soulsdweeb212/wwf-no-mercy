@@ -26,11 +26,11 @@ typedef struct Actor {
     u16 unk82;
     u16 pad84;
     u16 unk86;
-    Sub88 *unk88;
+    SLOT_OF(Sub88) unk88;
     u8 pad8C[0x9E - 0x8C];
     s16 unk9E;
     u8 padA0[0x2E4 - 0xA0];
-    Sub2E4 *unk2E4;
+    SLOT_OF(Sub2E4) unk2E4;
 } Actor;
 
 extern s32 D_80097EC0;
@@ -89,14 +89,14 @@ void func_800FFB98(void) {
                 return;
             }
             if (((D_80097EC0 & 0x1000) || (D_8015A6F0->unk80 & 0x40))
-                && (D_8016B8E8->unk2E4->unk34 & 0x700000)
+                && (SLOT_PTR(Sub2E4, D_8016B8E8->unk2E4)->unk34 & 0x700000)
                 && !func_800F0E0C(0x72, 5)
                 && func_800FD5FC(func_8012E1E4(&D_80159674, &D_8016B9C0) / 2, &D_80159674) > D_8014FD60
                 && D_8015A6F0->unk1C >= 2) {
                 arg = 0x1C2;
                 if (!(D_8015A6F0->unk80 & 0x40)) {
                     arg = 0x96;
-                    if (D_8016B8E8->unk2E4->unk18 == 2) {
+                    if (SLOT_PTR(Sub2E4, D_8016B8E8->unk2E4)->unk18 == 2) {
                         arg = 0x1C2;
                     }
                 }
@@ -105,11 +105,11 @@ void func_800FFB98(void) {
                     return;
                 }
             }
-            if ((D_8016B8E8->unk2E4->unk38 & 0x80000) && func_800F847C(0)) {
+            if ((SLOT_PTR(Sub2E4, D_8016B8E8->unk2E4)->unk38 & 0x80000) && func_800F847C(0)) {
                 idx = D_8016B8E8->unk9E;
                 if (D_8016B718[idx] && D_8016B580[idx] == 0x116) {
                     arg = 1000;
-                } else if (D_8015A6F0->unk88->unk2738 & 0x8000) {
+                } else if (SLOT_PTR(Sub88, D_8015A6F0->unk88)->unk2738 & 0x8000) {
                     arg = 400;
                 } else {
                     arg = 200;

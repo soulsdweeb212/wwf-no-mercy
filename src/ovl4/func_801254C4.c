@@ -8,7 +8,7 @@ typedef struct Actor {
 } Actor;
 typedef struct Task {
     s32 unk0; char pad4[0x10]; s32 unk14; char pad18[0xA]; u16 unk22; char pad24[8];
-    Actor *unk2C; Sub9C *unk30;
+    SLOT_OF(Actor) unk2C; SLOT_OF(Sub9C) unk30;
 } Task;
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012F848 */
 void func_8012F848(Actor *, s32, s32);
@@ -31,8 +31,8 @@ void func_8012CA7C(Actor *, Sub9C *, s32, s32);
 #endif
 
 void func_801254C4(Task *t) {
-    Actor *a = t->unk2C;
-    Sub9C *b = t->unk30;
+    Actor *a = SLOT_PTR(Actor, t->unk2C);
+    Sub9C *b = SLOT_PTR(Sub9C, t->unk30);
     s32 anim;
     u16 f;
 

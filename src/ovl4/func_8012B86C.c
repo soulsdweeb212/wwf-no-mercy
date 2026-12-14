@@ -21,10 +21,17 @@ typedef struct Man {
 } Man;
 typedef struct Task {
     char pad0[0x2C];
-    Man *unk2C;
+    SLOT_OF(Man) unk2C;
 } Task;
 typedef struct Row { s32 v[45]; } Row;
+#ifdef TARGET_PC
+/* PC: D_8016AE24 is inside the records at D_8016AE10. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through the records. */
+extern u8 D_8016AE10[];
+#define D_8016AE24 ((Row *)(D_8016AE10 + 0x14))
+#else
 extern Row D_8016AE24[];
+#endif
 void func_800EB948(Man *, s32);
 void func_800EC880(Man *, s32);
 void func_800EC8EC(Man *, Man *);
@@ -42,7 +49,7 @@ void func_80131BD0(Man *, Vec3 *);
 #endif
 
 void func_8012B86C(Task *arg0) {
-    Man *man = arg0->unk2C;
+    Man *man = SLOT_PTR(Man, arg0->unk2C);
     f32 y;
     s32 n;
 

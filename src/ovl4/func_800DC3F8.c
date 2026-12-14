@@ -23,9 +23,17 @@ void func_800DC3F8(void *arg0) {
     func_8000161C(arg0);
     func_80035750(sp28, z, 480.0f, z, a, b, 10.0f, 1.0f);
     func_80035040(sp68, z, a, b, z, a, z, z, b, z);
+#ifdef TARGET_PC
+    func_80001E08(sp68, sp28, ((SceneNode *)arg0)->unk9C);
+    ((SceneNode *)arg0)->unk19 = 1;
+    ((SceneNode *)arg0)->work->key |= 0x80;
+    ((SceneNode *)arg0)->work->unk24 = -5000.0f;
+    ((SceneNode *)arg0)->work->unkC[5] = 100.0f;
+#else
     func_80001E08(sp68, sp28, (char *)arg0 + 0x9C);
     *((s8 *)arg0 + 0x19) = 1;
     **(u32 **)((char *)arg0 + 0x14) |= 0x80;
     *(f32 *)(*(char **)((char *)arg0 + 0x14) + 0x24) = -5000.0f;
     *(f32 *)(*(char **)((char *)arg0 + 0x14) + 0x20) = 100.0f;
+#endif
 }

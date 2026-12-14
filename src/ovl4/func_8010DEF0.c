@@ -38,13 +38,20 @@ typedef struct SB {
     char pad100[4];
     f32 unk104;
     char pad108[0x1DC];
-    SC *unk2E4;
+    SLOT_OF(SC) unk2E4;
 } SB;
 extern SA *D_8015A6F0;
 extern SB *D_8016B8E8;
 extern SB *D_80159618;
 extern s32 D_800A9950;
+#ifdef TARGET_PC
+/* PC: D_8015967C is inside the object at D_80159674. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+extern f32 D_80159674[3];
+#define D_8015967C D_80159674[2]
+#else
 extern f32 D_8015967C;
+#endif
 extern f64 D_80150740;
 extern f64 D_80150748;
 extern f64 D_80150750;
@@ -111,7 +118,7 @@ void func_8010DEF0(void) {
                 D_8015A6F0->unk4++;
                 return;
             }
-            if (func_8012E040(D_80145FA8[D_8016B8E8->unk2E4->unk6])) {
+            if (func_8012E040(D_80145FA8[SLOT_PTR(SC, D_8016B8E8->unk2E4)->unk6])) {
                 D_8015A6F0->unk4 = 1;
                 return;
             }

@@ -25,7 +25,9 @@ Turnbuckle Dive).
 HEAD is git's last commit, the state that build.py last proved identical. Every file gets four checks:
 1. N64 view. The text the N64 compiler reads, which never defines TARGET_PC: each "#ifdef TARGET_PC" block is dropped
    and its #else branch kept, each "#ifndef TARGET_PC" block is kept, and the directive lines themselves are dropped.
-   It must equal the same view of HEAD's version byte for byte: then every change sits inside TARGET_PC blocks. Only
+   It must equal the same view of HEAD's version byte for byte: then every change sits inside TARGET_PC blocks. One
+   kind of change may stand outside them: port.h's handle macros SLOT_OF, SLOT_PTR and PTR_SLOT, each of which is put
+   back to the text it stands for on the N64 first, and must then give HEAD's line but for blanks. Only
    plain tests of TARGET_PC are accepted (#ifdef, #ifndef, #if defined(TARGET_PC), #if !defined(TARGET_PC)); #elif and
    other conditions on TARGET_PC are refused with a message, because the view could not follow them. Then KMC GCC's
    own preprocessor (-E in place of -c in build.py's command) must read the file without an error and give the same
@@ -487,6 +489,56 @@ def check_pc_only_header(rel: str) -> Result:
                            "no file includes it outside TARGET_PC")
 
 
+# port.h's macros for handles in records that keep their N64 layout. They stand in lines that the N64 reads too, where
+# each is the original text: SLOT_OF(T) is "T *", SLOT_PTR(T, s) is s, PTR_SLOT(p) is p.
+SLOT_MACRO = re.compile(r"\b(SLOT_OF|SLOT_PTR|PTR_SLOT)\(")
+# C's tokens, a string or character constant as one: what must be the same when only the blanks of a line differ.
+C_TOKEN = re.compile(r"""\"(?:\\.|[^"\\])*\"|'(?:\\.|[^'\\])*'|[A-Za-z_]\w*|\.?\d(?:[eEpP][+-]|[\w.])*"""
+                     r"""|<<=|>>=|->|\+\+|--|<<|>>|[-+*/%&|^<>=!]=|&&|\|\||##|\S""")
+
+
+def without_slot_macros(line: str) -> str:
+    """The line with each of port.h's handle macros replaced by its N64 text. Raises ValueError when a macro does not
+    close on the line, has the wrong number of arguments, or would change the meaning on the N64: s in SLOT_PTR must
+    be a plain name, field or element, because the macro puts no parentheses around it."""
+    while m := next(reversed(list(SLOT_MACRO.finditer(line))), None):     # the last one holds no other
+        depth, args, start = 1, [], m.end()
+        for i in range(m.end(), len(line)):
+            c = line[i]
+            depth += (c in "([{") - (c in ")]}")
+            if depth == 0 or (c == "," and depth == 1):
+                args.append(line[start:i].strip())
+                start = i + 1
+            if depth == 0:
+                break
+        else:
+            raise ValueError(f"{m.group(1)}( does not close on its line")
+        name = m.group(1)
+        if len(args) != (2 if name == "SLOT_PTR" else 1) or not all(args):
+            raise ValueError(f"{name} has {len(args)} arguments")
+        if name == "SLOT_PTR" and re.search(r"[-+*/%&|^~!<>=?:,\s]", re.sub(r"\[[^\[\]]*\]|\([^()]*\)", "",
+                                                                          args[1].replace("->", "."))):
+            raise ValueError(f"SLOT_PTR's second argument is not a plain field: {args[1]}")
+        line = line[:m.start()] + (args[0] + " *" if name == "SLOT_OF" else args[-1]) + line[i + 1:]
+    return line
+
+
+def put_back_slots(view: bytes, head_view: bytes) -> tuple[bytes, int]:
+    """The N64 view with the original text in place of the handle macros, and how many lines had one. A line that had
+    one counts as HEAD's when the two are the same but for blanks, and then takes HEAD's spelling."""
+    if not SLOT_MACRO.search(view.decode("latin-1")):
+        return view, 0
+    mine, theirs = view.decode("latin-1").split("\n"), head_view.decode("latin-1").split("\n")
+    count = 0
+    for i, line in enumerate(mine):
+        if SLOT_MACRO.search(line):
+            count += 1
+            mine[i] = without_slot_macros(line)
+            if i < len(theirs) and C_TOKEN.findall(mine[i]) == C_TOKEN.findall(theirs[i]):
+                mine[i] = theirs[i]
+    return "\n".join(mine).encode("latin-1"), count
+
+
 def check_view(ctx: Context | None, rel: str, head: bytes | None, work: bytes | None) -> Result:
     """Check 1: the N64 view, then (with ctx, for a C file or a header) KMC GCC's own preprocessed text."""
     if work is None:
@@ -503,14 +555,24 @@ def check_view(ctx: Context | None, rel: str, head: bytes | None, work: bytes | 
         head_view, head_kept = n64_view(head)
     except ViewError as e:
         return Result(1, FAIL, f"HEAD's version, line {e.line}: {e.message}")
+    slots = 0
+    if rel.endswith(".c"):
+        try:
+            # HEAD's own macros go first, so that a later edit of a converted file is compared text against text.
+            head_view = "\n".join(map(without_slot_macros, head_view.decode("latin-1").split("\n"))).encode("latin-1")
+            view, slots = put_back_slots(view, head_view)
+        except ValueError as e:
+            return Result(1, FAIL, str(e))
     if view == head_view:
         if work == head:
             return Result(1, PASS, "the file is the same as HEAD's")
         added, removed = line_changes(head, work)
         what = f"the edit adds {added} and removes {removed} lines, all of them PC-only or TARGET_PC directives"
+        if slots:
+            what += f", or lines with port.h's handle macros ({slots}), each HEAD's line once its N64 text is put back"
         if ctx is None or not rel.endswith((".c", ".h")):
             return Result(1, PASS, f"the N64 view equals HEAD's; {what}")
-        problem = check_kmc_text(ctx, rel, head)
+        problem = check_kmc_text(ctx, rel, head, slots > 0 or bool(SLOT_MACRO.search(head.decode("latin-1"))))
         if problem is not None:
             return problem
         return Result(1, PASS, f"the N64 view equals HEAD's, and so does KMC GCC's preprocessed text; {what}")
@@ -564,7 +626,7 @@ def kmc_preprocess(ctx: Context, tree: Path, rel: str) -> tuple[list[str] | None
     return " ".join(line for line in text.split("\n") if not CPP_LINE_MARKER.match(line)).split(), log
 
 
-def check_kmc_text(ctx: Context, rel: str, head: bytes) -> Result | None:
+def check_kmc_text(ctx: Context, rel: str, head: bytes, slots: bool = False) -> Result | None:
     """The second half of check 1: KMC GCC's preprocessor must read this version without an error and give the same
     words as for HEAD's version. Returns the failure, or None. The view above follows today's C rules, and the N64's
     preprocessor (GCC 2.7.2's) reads a few things differently: a quote that does not close on its line stops it even
@@ -581,7 +643,8 @@ def check_kmc_text(ctx: Context, rel: str, head: bytes) -> Result | None:
     old, old_log = kmc_preprocess(ctx, ctx.head_tree, rel)
     if old is None:
         return Result(1, FAIL, "KMC GCC's preprocessor stops on HEAD's version", old_log.strip().splitlines())
-    if new == old:
+    # A macro's text can have other blanks around it, so only the tokens count in a file that uses one.
+    if new == old or (slots and C_TOKEN.findall(" ".join(new)) == C_TOKEN.findall(" ".join(old))):
         return None
     k = next((k for k in range(min(len(new), len(old))) if new[k] != old[k]), min(len(new), len(old)))
     near = " ".join(new[max(0, k - 6):k + 6])
@@ -948,6 +1011,10 @@ def message_keys(found: list[tuple[str, int, str, str]], tree: Path, wanted: str
             except OSError:
                 texts[file] = []
         src = texts[file][line - 1].strip() if 0 < line <= len(texts[file]) else ""
+        try:
+            src = "".join(without_slot_macros(src).split())     # a handle macro on the line does not make it another
+        except ValueError:
+            pass
         keys[(file, text, src)] += 1
     return keys
 

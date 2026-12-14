@@ -11,7 +11,9 @@ typedef struct {
     f32 vx, vy;
 } Spring;
 extern Spring D_80084410[4][3];
+#ifndef TARGET_PC /* on PC, the code uses D_80084000's vtx fields, which D_8008400C names */
 extern struct { s32 a; char pad[0xD8]; } D_8008400C[4];
+#endif
 extern f64 D_80055E38, D_80055E40;
 f32 func_8000567C(f32);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80021B10 */
@@ -78,6 +80,10 @@ void func_80022CEC(void) {
                 }
             }
         }
+#ifdef TARGET_PC
+        func_80021B10(D_80084000[i].vtx, i);
+#else
         func_80021B10(D_8008400C[i].a, i);
+#endif
     }
 }

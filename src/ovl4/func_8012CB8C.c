@@ -9,7 +9,7 @@ typedef struct Wall {
     u16 unk26;
     u16 unk28;
     s16 pad2A;
-    struct Wall *unk2C;
+    SLOT_OF(struct Wall) unk2C;
 } Wall;                                  /* 0x30 */
 typedef struct { Wall *first; Wall *last; } Seg;
 typedef struct Anim {
@@ -35,10 +35,10 @@ typedef struct Man {
     char pad110[4];
     Vec3 unk114[34];
     char pad2AC[0x9C];
-    Wall *unk348;
-    Wall *unk34C;
-    Seg **unk350;
-    Wall *unk354;
+    SLOT_OF(Wall) unk348;
+    SLOT_OF(Wall) unk34C;
+    SLOT_OF(Seg *) unk350;
+    SLOT_OF(Wall) unk354;
 } Man;                                   /* 0x358 */
 
 extern Seg *D_80146BF0[];
@@ -165,8 +165,8 @@ u16 func_8012CB8C(Man *man, Man *partner, Man *third, f32 scale, Anim *anim, Vec
         }
         pos.y = man->unkFC.y + 10.0;
     }
-    if (man->unk350 != NULL) {
-        list = man->unk350;
+    if (SLOT_PTR(Seg *, man->unk350) != NULL) {
+        list = SLOT_PTR(Seg *, man->unk350);
     } else if (man->unk82 & 1) {
         list = D_80146BF0;
     } else if (man->unk82 & 2) {
@@ -209,7 +209,7 @@ u16 func_8012CB8C(Man *man, Man *partner, Man *third, f32 scale, Anim *anim, Vec
             if (wall == seg->last) {
                 break;
             }
-            wall = wall->unk2C;
+            wall = SLOT_PTR(struct Wall, wall->unk2C);
         }
         list++;
         seg = *list;
@@ -231,7 +231,7 @@ u16 func_8012CB8C(Man *man, Man *partner, Man *third, f32 scale, Anim *anim, Vec
                 if (wall == seg->last) {
                     break;
                 }
-                wall = wall->unk2C;
+                wall = SLOT_PTR(struct Wall, wall->unk2C);
             }
             list++;
             seg = *list;
@@ -283,16 +283,16 @@ u16 func_8012CB8C(Man *man, Man *partner, Man *third, f32 scale, Anim *anim, Vec
     }
     if (hit1 != NULL) {
         if (hit2 == NULL) {
-            man->unk348 = hit1;
-            man->unk34C = hit1;
+            man->unk348 = PTR_SLOT(hit1);
+            man->unk34C = PTR_SLOT(hit1);
         } else {
             func_8012EAC4(man->unk10C, 1.0f, &push);
             if (func_8012E0F0(func_8012EF14(&push, &hit1->unk18)) >= func_8012E0F0(func_8012EF14(&push, &hit2->unk18))) {
-                man->unk348 = hit1;
-                man->unk34C = hit2;
+                man->unk348 = PTR_SLOT(hit1);
+                man->unk34C = PTR_SLOT(hit2);
             } else {
-                man->unk348 = hit2;
-                man->unk34C = hit1;
+                man->unk348 = PTR_SLOT(hit2);
+                man->unk34C = PTR_SLOT(hit1);
             }
         }
     }

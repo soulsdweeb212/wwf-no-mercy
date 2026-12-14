@@ -40,18 +40,28 @@ typedef struct { char pad[0x10]; } S10;
 extern u8 D_8004803C[];
 extern TexIdx D_80048040[];
 extern u16 D_80048A48[];
+#ifndef TARGET_PC /* on PC, the byte is taken from D_80048A48 */
 extern s8 D_80048A49[][2];
+#endif
 extern s16 D_80070D0A[];
 #ifndef TARGET_PC /* on PC, port_decls.h declares D_80070D20 */
 extern S10 D_80070D20[];
 #endif
 extern u8 D_80076CF0[];
+#ifndef TARGET_PC /* on PC, the code uses port_decls.h's D_80091CC0: D_80092E0C is the matrix local of [0][20] */
 extern S1810 D_80092E0C[];
+#endif
 extern u8 D_80097FD8;
 #ifndef TARGET_PC /* on PC, the code uses port_decls.h's D_800A4050 */
 extern S5B0 D_800A4460[];
 #endif
+#ifdef TARGET_PC
+/* PC: port_decls.h declares D_800A8980, whose records hold no address and have the N64's layout. The name inside the
+ * macro is that array. */
+#define D_800A8980 ((Player *)D_800A8980)
+#else
 extern Player D_800A8980[];
+#endif
 
 void func_8001092C(void *);
 void func_80010A50(s32, void *, s16, s16);
@@ -103,7 +113,12 @@ void func_800148F0(s16 arg0, Attire *x, s16 arg2) {
         func_80015D8C(&D_800A8980[n], n);
         func_80011FB8(n);
         func_80013F48(n, arg2);
+#ifdef TARGET_PC
+        /* PC: D_80048A49 is the second byte of D_80048A48, which holds the low byte of each entry on the N64. */
+        func_80011528(n, (s8)D_80048A48[x->unk0]);
+#else
         func_80011528(n, D_80048A49[x->unk0][0]);
+#endif
         D_80070D0A[n] = D_80048A48[x->unk0];
         if (D_80097FD8 == 3) {
             if (D_800A8980[n].unk254 & 2) {
@@ -113,16 +128,21 @@ void func_800148F0(s16 arg0, Attire *x, s16 arg2) {
 #else
                 func_80010A50(n, &D_800A4460[n], D_80048040[idx].b, D_80048040[idx].c);
 #endif
-                func_80038A00(&D_80092E0C[n], 0.025f, 0.025f, 0.025f);
 #ifdef TARGET_PC
+                func_80038A00(D_80091CC0[n][20].local, 0.025f, 0.025f, 0.025f);
                 func_80010C84(n, &D_800A4050[n][20], 0.0f);
 #else
+                func_80038A00(&D_80092E0C[n], 0.025f, 0.025f, 0.025f);
                 func_80010C84(n, &D_800A4460[n], 0);
 #endif
                 D_80076CF0[n] = 1;
             } else if (D_80076CF0[n] == 1) {
                 D_80076CF0[n] = 0;
+#ifdef TARGET_PC
+                func_80038A00(D_80091CC0[n][20].local, 1.0f, 1.0f, 1.0f);
+#else
                 func_80038A00(&D_80092E0C[n], 1.0f, 1.0f, 1.0f);
+#endif
             }
         }
     }

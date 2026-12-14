@@ -24,8 +24,8 @@ typedef struct {
     u16 unk20;
     u16 unk22;
     char pad24[8];
-    Man *unk2C;
-    Man *unk30;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
 } Task;
 
 extern f32 D_80159240[];
@@ -47,7 +47,7 @@ void func_80134420(Man *, Man *, s32);
 s32 func_801356A4(Man *, s32);
 
 void func_80119E00(Task *arg0) {
-    Man *man = arg0->unk2C;
+    Man *man = SLOT_PTR(Man, arg0->unk2C);
     s32 anim;
 
     switch (man->unk18) {
@@ -59,7 +59,7 @@ void func_80119E00(Task *arg0) {
         }
         if ((man->unk78 & 0x180) == 0x180) {
             man->unk84 |= 0x20;
-            func_80134420(man, arg0->unk30, 0);
+            func_80134420(man, SLOT_PTR(Man, arg0->unk30), 0);
         }
         func_8012F848(man, anim, 2);
         man->unk18++;
@@ -68,7 +68,7 @@ void func_80119E00(Task *arg0) {
             func_801356A4(man, 0);
         }
         if (man->unkA2 <= 0) {
-            D_80159240[arg0->unk0] = func_8012EA74(&man->unkFC, &arg0->unk30->unkFC);
+            D_80159240[arg0->unk0] = func_8012EA74(&man->unkFC, &SLOT_PTR(Man, arg0->unk30)->unkFC);
             anim = 0x3163;
             if (man->unk78 & 0x20) {
                 anim = 0x315D;
@@ -81,12 +81,12 @@ void func_80119E00(Task *arg0) {
         if (!(man->unk78 & 0x20)) {
             man->unk80 |= 0x240;
         }
-        if (arg0->unk30->unk14 != 0x80) {
+        if (SLOT_PTR(Man, arg0->unk30)->unk14 != 0x80) {
             func_800EB760(man);
             man->unk18++;
             break;
         }
-        func_8011A2E4(man, arg0->unk30, arg0->unk20, D_80159240[arg0->unk0]);
+        func_8011A2E4(man, SLOT_PTR(Man, arg0->unk30), arg0->unk20, D_80159240[arg0->unk0]);
         if ((arg0->unk22 & 0x10) || func_800ED9C4()) {
             man->unk9C |= 1;
         }
@@ -98,7 +98,7 @@ void func_80119E00(Task *arg0) {
     case 3:
         if (man->unk78 & 0x20) {
             anim = 0x315F;
-        } else if (arg0->unk30->unk14 == 0x80) {
+        } else if (SLOT_PTR(Man, arg0->unk30)->unk14 == 0x80) {
             anim = (man->unk9C & 1) ? 0x3165 : 0x3167;
         } else {
             anim = 0x3167;

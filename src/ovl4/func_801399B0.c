@@ -52,7 +52,7 @@ typedef struct Man {
     u8 unk2FA;
     u8 unk2FB;
     char pad2FC[0x14];
-    Move *unk310;
+    SLOT_OF(Move) unk310;
     char pad314[0x44];
 } Man;                                  /* 0x358 */
 extern Item D_8016AE10[7];
@@ -111,8 +111,8 @@ void func_801399B0(Man *man, Man *other, s32 start) {
                 man->unkD2--;
             }
             if (man->unkD0 > 0) {
-                if (man->unk310->unkD >= 0x14) {
-                    if (man->unk310->unkD == 0x14) {
+                if (SLOT_PTR(Move, man->unk310)->unkD >= 0x14) {
+                    if (SLOT_PTR(Move, man->unk310)->unkD == 0x14) {
                         a = 0x11;
                         b = 9;
                     } else {
@@ -122,8 +122,8 @@ void func_801399B0(Man *man, Man *other, s32 start) {
                     pos.x = (man->unk114[a].x - man->unk114[b].x) * 0.5 + man->unk114[b].x;
                     pos.z = (man->unk114[a].z - man->unk114[b].z) * 0.5 + man->unk114[b].z;
                 } else {
-                    pos.x = man->unk114[man->unk310->unkD].x;
-                    pos.z = man->unk114[man->unk310->unkD].z;
+                    pos.x = man->unk114[SLOT_PTR(Move, man->unk310)->unkD].x;
+                    pos.z = man->unk114[SLOT_PTR(Move, man->unk310)->unkD].z;
                 }
                 pos.y = 0;
                 func_8012EB34(&pos, &man->unk2A0, &delta);

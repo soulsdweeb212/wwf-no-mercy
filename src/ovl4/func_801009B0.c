@@ -1,8 +1,8 @@
 #include "common.h"
 
 typedef struct C2E4 { char p0[0x15]; s8 u15; char p16[0x1E]; u32 u34; char p38[4]; union { u32 w; u16 h; } f; } C2E4;
-typedef struct B8E8 { char p0[0x18]; s32 u18; char p1C[0x5C]; u32 u78; char p7C[0x22]; s16 u9E; char pA0[0x244]; C2E4 *u2E4; } B8E8;
-typedef struct A6F0 { char p0[4]; s32 st; char p8[4]; u16 uC; u16 uE; u16 u10; u8 p12; u8 u13; u8 u14; char p15[3]; s32 u18; char p1C[8]; s32 u24; char p28[0x26]; s16 u4E; char p50[0x30]; u8 u80; char p81[7]; u8 *u88; } A6F0;
+typedef struct B8E8 { char p0[0x18]; s32 u18; char p1C[0x5C]; u32 u78; char p7C[0x22]; s16 u9E; char pA0[0x244]; SLOT_OF(C2E4) u2E4; } B8E8;
+typedef struct A6F0 { char p0[4]; s32 st; char p8[4]; u16 uC; u16 uE; u16 u10; u8 p12; u8 u13; u8 u14; char p15[3]; s32 u18; char p1C[8]; s32 u24; char p28[0x26]; s16 u4E; char p50[0x30]; u8 u80; char p81[7]; SLOT_OF(u8) u88; } A6F0;
 typedef struct P9618 { char p[0xEE]; u8 uEE; } P9618;
 extern A6F0 *D_8015A6F0;
 extern B8E8 *D_8016B8E8;
@@ -35,7 +35,7 @@ void func_801009B0(void) {
         if (D_80159618->uEE & 4) {
             s0 = 7;
         } else {
-            idx = D_8016B8E8->u2E4->u15 / 3;
+            idx = SLOT_PTR(C2E4, D_8016B8E8->u2E4)->u15 / 3;
             s1 = D_80145D84[idx];
             s0 = D_80145D90[idx];
             if (func_8012E040(100)) {
@@ -54,7 +54,7 @@ void func_801009B0(void) {
             if (func_801011E4() != 0) return;
         }
         if ((D_8016B8E8->u78 & 5) == 5) {
-            c = D_8016B8E8->u2E4;
+            c = SLOT_PTR(C2E4, D_8016B8E8->u2E4);
             if (((c->f.h & 1) && (c->f.h & 2)) || !(c->f.w & 0x30000)) {
                 if (func_8012E040(200) && !(D_8016B8E8->u78 & 0x700)) {
                     D_8015A6F0->uC = D_8015A6F0->uE = 0x20;
@@ -69,11 +69,11 @@ void func_801009B0(void) {
                     return;
                 }
                 if (D_8016B8E8->u78 & 0x80) {
-                    if (!(D_8016B8E8->u2E4->f.h & 0x40)) {
+                    if (!(SLOT_PTR(C2E4, D_8016B8E8->u2E4)->f.h & 0x40)) {
                         func_800FCEB4(0x1A);
                         return;
                     }
-                } else if (!(D_8016B8E8->u2E4->f.h & 0x20)) {
+                } else if (!(SLOT_PTR(C2E4, D_8016B8E8->u2E4)->f.h & 0x20)) {
                     func_800FCEB4(0x1A);
                     return;
                 }
@@ -81,7 +81,7 @@ void func_801009B0(void) {
                 D_8015A6F0->st++;
                 return;
             } else if (D_8016B8E8->u78 & 0x200) {
-                if (D_8016B8E8->u2E4->f.h & 0x80) {
+                if (SLOT_PTR(C2E4, D_8016B8E8->u2E4)->f.h & 0x80) {
                     D_8015A6F0->u14 = 0x50;
                 } else {
                     D_8015A6F0->u10 = 0x8000;
@@ -89,7 +89,7 @@ void func_801009B0(void) {
                 D_8015A6F0->st++;
                 return;
             } else if (D_8016B8E8->u78 & 0x400) {
-                if (D_8016B8E8->u2E4->f.h & 0x100) {
+                if (SLOT_PTR(C2E4, D_8016B8E8->u2E4)->f.h & 0x100) {
                     D_8015A6F0->u14 = 0x50;
                 } else {
                     D_8015A6F0->u10 = 0x8000;
@@ -97,7 +97,7 @@ void func_801009B0(void) {
                 D_8015A6F0->st++;
                 return;
             } else {
-                if ((D_8016B8E8->u2E4->u34 & 2) && !(D_8016B8E8->u78 & 0x80)) {
+                if ((SLOT_PTR(C2E4, D_8016B8E8->u2E4)->u34 & 2) && !(D_8016B8E8->u78 & 0x80)) {
                     if (func_8012E040(0x2BC)) {
                         D_8015A6F0->u10 = 0x4000;
                         D_8015A6F0->st++;
@@ -108,9 +108,9 @@ void func_801009B0(void) {
                     D_8015A6F0->u10 = 0xC000;
                 } else {
                     if (D_8016B8E8->u78 & 0x80) {
-                        m = D_8016B8E8->u2E4->f.h & 2;
+                        m = SLOT_PTR(C2E4, D_8016B8E8->u2E4)->f.h & 2;
                     } else {
-                        m = D_8016B8E8->u2E4->f.h & 1;
+                        m = SLOT_PTR(C2E4, D_8016B8E8->u2E4)->f.h & 1;
                     }
                     if (m) {
                         D_8015A6F0->u14 = 0x50;
@@ -130,7 +130,7 @@ void func_801009B0(void) {
                 return;
             }
             if ((D_8016B8E8->u78 & 0x180) == 0x100) {
-                u8 *p = D_8015A6F0->u88;
+                u8 *p = SLOT_PTR(u8, D_8015A6F0->u88);
                 if ((*(u32 *)(p + 0x1928) & 0x8000) || (*(u32 *)(p + 0x194C) & 0x8000) || (*(u32 *)(p + 0x1CD0) & 0x8000)) n = 300;
                 else n = 100;
                 if (func_8012E040(n)) {
@@ -221,7 +221,7 @@ void func_801009B0(void) {
                     return;
                 }
                 if (x & 4) {
-                    if (D_8016B8E8->u2E4->u34 & 2) {
+                    if (SLOT_PTR(C2E4, D_8016B8E8->u2E4)->u34 & 2) {
                         if (func_8012E040(0x2BC)) {
                             D_8015A6F0->u10 = 0x4000;
                             D_8015A6F0->st++;

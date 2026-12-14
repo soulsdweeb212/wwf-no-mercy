@@ -7,7 +7,7 @@ typedef struct Obj_80102120 {
     u8 p84[0x94 - 0x84]; u16 unk94;
     u8 p96[0x9E - 0x96]; s16 unk9E; s16 unkA0;
     u8 pA2[0xF1 - 0xA2]; u8 unkF1;
-    u8 pF2[0x2E4 - 0xF2]; Sub *unk2E4;
+    u8 pF2[0x2E4 - 0xF2]; SLOT_OF(Sub) unk2E4;
 } Obj;
 extern s32 D_80097EC0;
 extern Obj *D_80159618;
@@ -33,12 +33,12 @@ s32 func_80102120(Obj *p, s32 arg1, Obj *a2, s32 a3) {
                 return 0;
             }
             if (D_8016B8E8->unk82 & 1) {
-                if (!(D_8016B92C->unk2E4->unk38 & 0x500000)) {
+                if (!(SLOT_PTR(Sub, D_8016B92C->unk2E4)->unk38 & 0x500000)) {
                     return 0;
                 }
             }
             if (D_8016B8E8->unk82 & 4) {
-                if (!(D_8016B92C->unk2E4->unk38 & 0x200000)) {
+                if (!(SLOT_PTR(Sub, D_8016B92C->unk2E4)->unk38 & 0x200000)) {
                     return 0;
                 }
             }
@@ -58,9 +58,9 @@ s32 func_80102120(Obj *p, s32 arg1, Obj *a2, s32 a3) {
                 if (p->unkF1 & 1) continue;
                 if (t != 1) continue;
                 if (!(p->unk82 & 1)) continue;
-                if ((a2->unk82 & 1) && (p->unk2E4->unk38 & 0x500000)) break;
+                if ((a2->unk82 & 1) && (SLOT_PTR(Sub, p->unk2E4)->unk38 & 0x500000)) break;
                 if (!(a2->unk82 & 4)) continue;
-                if (p->unk2E4->unk38 & 0x200000) break;
+                if (SLOT_PTR(Sub, p->unk2E4)->unk38 & 0x200000) break;
             }
             if (i == 4) {
                 return 0;

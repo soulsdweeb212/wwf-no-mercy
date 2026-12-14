@@ -1,6 +1,10 @@
 #include "common.h"
 
 typedef struct { s16 id; s16 flags; } Tbl;
+#ifdef TARGET_PC
+/* PC: SLOT_OF and SLOT_PTR need a name for the type that the field points to. */
+typedef struct { char pad[0x24]; s16 unk24; } P348;
+#endif
 typedef struct {
     char pad0[0x1C];
     s32 unk1C;
@@ -15,7 +19,11 @@ typedef struct {
     char padD2[0x2A];
     f32 pos[3];
     char pad108[0x240];
+#ifdef TARGET_PC
+    SLOT_OF(P348) unk348;
+#else
     struct { char pad[0x24]; s16 unk24; } *unk348;
+#endif
 } En;
 extern s32 D_80097EC0, D_800A9950;
 extern Tbl D_80145140[];
@@ -50,7 +58,7 @@ s32 func_800EDCF4(En *p, En *q) {
     p->unk8C |= 0x8000;
     D_8016B348 = D_80159628;
     for (t = 0; D_80145140[t].id != -1; t++) {
-        if (D_80145140[t].id != p->unk348->unk24) {
+        if (D_80145140[t].id != SLOT_PTR(P348, p->unk348)->unk24) {
             continue;
         }
         f = D_80145140[t].flags;

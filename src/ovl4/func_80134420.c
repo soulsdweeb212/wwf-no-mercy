@@ -42,7 +42,7 @@ typedef struct Man {
     char pad2ED[0x1B];
     s16 unk308;
     char pad30A[0x6];
-    Move *unk310;
+    SLOT_OF(Move) unk310;
     char pad314[0x44];
 } Man;                                  /* 0x358 */
 extern Vec3 D_8014D1A8[4];
@@ -339,7 +339,7 @@ void func_80134420(Man *man, Man *other, s32 dirs) {
         base.z = D_8014D1A8[man->unkCC].z;
         ang2 = D_8014D208[man->unkCC];
         frames = 8;
-        if (man->unk310->unk20 & 0x18) {
+        if (SLOT_PTR(Move, man->unk310)->unk20 & 0x18) {
             angle = ang2;
         } else {
             angle = D_8014D1F8[man->unkCC];
@@ -400,7 +400,7 @@ void func_80134420(Man *man, Man *other, s32 dirs) {
         break;
     case 0xA1:
         if (other->unk308 == 0x68) {
-            switch (other->unk310->unk17) {
+            switch (SLOT_PTR(Move, other->unk310)->unk17) {
             case 0:
                 off.x = 0.0f;
                 off.z = 100.0f;
@@ -415,7 +415,7 @@ void func_80134420(Man *man, Man *other, s32 dirs) {
                 break;
             }
         } else {
-            switch (other->unk310->unk17) {
+            switch (SLOT_PTR(Move, other->unk310)->unk17) {
             case 0:
                 off.x = 0.0f;
                 off.z = 70.0f;

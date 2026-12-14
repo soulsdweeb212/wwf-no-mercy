@@ -3,7 +3,7 @@
 typedef struct { f32 x, y, z; } Vec3f;
 typedef struct Node {
     char pad0[0x2C];
-    struct Node *next;
+    SLOT_OF(struct Node) next;
 } Node;
 typedef struct { Node *first; Node *last; } Seg;
 typedef struct {
@@ -100,7 +100,7 @@ s32 func_8012D82C(E *e, void *arg1, f32 *arg2, Node **arg3) {
             if (n == seg->last) {
                 break;
             }
-            n = n->next;
+            n = SLOT_PTR(struct Node, n->next);
         }
         list++;
         seg = *list;

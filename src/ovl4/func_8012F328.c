@@ -9,7 +9,7 @@ typedef struct Wall {
     u16 unk26;
     u16 unk28;
     s16 pad2A;
-    struct Wall *unk2C;
+    SLOT_OF(struct Wall) unk2C;
 } Wall;                         /* 0x30 */
 
 f32 sqrtf(f32);

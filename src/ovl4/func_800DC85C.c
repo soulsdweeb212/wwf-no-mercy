@@ -7,6 +7,10 @@ typedef struct
   s16 tc[2];
   u8 cn[4];
 } Vtx;
+#ifdef TARGET_PC /* on PC, port.h's records: their addresses take 8 bytes each */
+typedef ModelPart Sprite;
+typedef SceneNode SprOut;
+#else
 typedef struct 
 {
   u8 pad0[8];
@@ -16,6 +20,7 @@ typedef struct
   Vtx *vtx;
   s32 tex;
 } Sprite;
+#endif
 typedef struct 
 {
   s16 x;
@@ -29,11 +34,13 @@ typedef struct
   u8 b;
   u8 a;
 } SprParam;
+#ifndef TARGET_PC /* on PC, defined above */
 typedef struct 
 {
   u8 pad0[0x10];
   s32 tex;
 } SprOut;
+#endif
 extern f64 D_8014E178;
 inline static void setv(Vtx *v, s16 x, s16 y, s16 s, s16 t, u8 r, u8 g, u8 b, u8 a)
 {
@@ -65,8 +72,13 @@ inline static void setv2(Vtx *v, s16 x, s16 y, s16 s, s16 t, u8 r, u8 g, u8 b, u
 void func_800DC85C(SprOut *out, Sprite *spr, SprParam *p)
 {
   Vtx *v = spr->vtx;
+#ifdef TARGET_PC
+  s16 sw = spr->texWidth;
+  s16 sh = spr->texHeight;
+#else
   s16 sw = spr->w;
   s16 sh = spr->h;
+#endif
   f32 w = sw * p->sx;
   f32 h = sh * p->sy;
   s32 x = p->x;
@@ -91,6 +103,10 @@ void func_800DC85C(SprOut *out, Sprite *spr, SprParam *p)
   setv(v++, x1, y1, s, t, p->r, p->g, p->b, p->a);
   if (out != NULL)
   {
+#ifdef TARGET_PC
+    out->dl = spr->dl;
+#else
     out->tex = spr->tex;
+#endif
   }
 }

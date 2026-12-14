@@ -19,8 +19,8 @@ typedef struct SO {
     u16 unk20;
     u16 unk22;
     char pad24[8];
-    SE *unk2C;
-    Ent358 *unk30;
+    SLOT_OF(SE) unk2C;
+    SLOT_OF(Ent358) unk30;
     char pad34[4];
     s32 unk38;
 } SO;
@@ -48,8 +48,8 @@ void func_80125190(SO *a) {
     Ent358 *s;
     s32 v;
 
-    e = a->unk2C;
-    s = a->unk30;
+    e = SLOT_PTR(SE, a->unk2C);
+    s = SLOT_PTR(Ent358, a->unk30);
     switch (e->unk18) {
     case 0:
         D_80159280[a->unk0] = a->unk4;
@@ -100,7 +100,7 @@ void func_80125190(SO *a) {
     case 5:
         func_8012CA7C(e, &D_80159990[D_80159280[a->unk0]], 0, 0);
         if (e->unkA2 == 1) {
-            func_80112074(a->unk38, e);
+            func_80112074(SLOT_PTR(void, a->unk38), e);
         }
         func_8012F660(a, 0x200);
         break;

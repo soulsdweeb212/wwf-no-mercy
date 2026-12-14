@@ -6,12 +6,16 @@ typedef struct V {
     s16 z;
     char pad6[0xA];
 } V;
+#ifdef TARGET_PC
+typedef SceneNode M; /* PC: port.h's record, whose addresses take 8 bytes each */
+#else
 typedef struct M {
     char pad0[0xC];
     V *unkC;
     char pad10[0xB];
     s8 unk1B;
 } M;
+#endif
 extern f64 D_80055BC8;
 f32 func_80040280(s64);
 
@@ -30,7 +34,11 @@ void func_80011554(M *m, f32 *sum, f32 *hi, f32 *lo) {
     sx = 0;
     sy = 0;
     sz = 0;
+#ifdef TARGET_PC
+    base = m->vtx;
+#else
     base = m->unkC;
+#endif
     if (n != 0) {
         minx = base[0].x;
         maxx = minx;

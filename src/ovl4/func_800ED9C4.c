@@ -2,8 +2,16 @@
 
 s32 func_800EE064(void);
 extern s32 D_80097EC0;
+#ifdef TARGET_PC
+/* PC: these names are inside the records at D_80159990. Variables of their own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through the records. */
+extern u8 D_80159990[];
+#define D_801599A4 ((char *)(D_80159990 + 0x14))
+#define D_80159A30 ((char *)(D_80159990 + 0xA0))
+#else
 extern char D_801599A4[];
 extern char D_80159A30[];
+#endif
 extern u8 D_8016B598;
 extern u8 D_8016B599;
 extern u16 D_8016B650;

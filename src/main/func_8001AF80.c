@@ -1,6 +1,8 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, D_800A8BD4 is byte 0x254 of D_800A8980's first row (port_decls.h) */
 extern u8 D_800A8BD4[];
+#endif
 s32 func_8001A948(s16 arg0);
 
 #ifdef TARGET_PC

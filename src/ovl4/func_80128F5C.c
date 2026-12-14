@@ -19,12 +19,21 @@ s32 func_80128F5C(void *a0, void *a1, s32 a2) {
     s32 v;
     u8 f = F(a1, u8, 0xF0);
     if (f & 4) {
+#ifdef TARGET_PC
+        /* PC: the fields at 0x310 and 0x2E4 hold handles. */
+        if (F(SLOT_TO_PTR(F(a0, u32, 0x310)), s32, 0x20) & 1) {
+#else
         if (F(F(a0, void *, 0x310), s32, 0x20) & 1) {
+#endif
             v = F(a0, s32, 0x78);
             if (v & 0x800) {
                 if (v & 0x80) {
                     a2 = 0xA2;
+#ifdef TARGET_PC
+                    if (!(F(SLOT_TO_PTR(F(a1, u32, 0x2E4)), s32, 0x34) & 0x1000)) {
+#else
                     if (!(F(F(a1, void *, 0x2E4), s32, 0x34) & 0x1000)) {
+#endif
                         if (v & 4) {
                             a2 = 0x55;
                             F(a1, s32, 0x78) = 4;

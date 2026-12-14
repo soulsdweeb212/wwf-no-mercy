@@ -1,7 +1,9 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_8007AC40 and D_8007B080, whose first unk18 field D_8007B098 is */
 extern u8 D_8007B098[];
 extern u8 D_8007AC40[];
+#endif
 extern s32 D_800500B8[];
 extern u8 D_8007D78C;
 extern f32 D_80050890[];

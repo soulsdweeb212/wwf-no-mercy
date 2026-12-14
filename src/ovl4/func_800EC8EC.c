@@ -10,7 +10,7 @@ typedef struct Man {
     u16 unk30A;
     u16 unk30C;
     u16 unk30E;
-    Move *unk310;
+    SLOT_OF(Move) unk310;
     u8 unk314;
     char pad315;
     u16 unk316;
@@ -30,5 +30,5 @@ void func_800EC8EC(Man *man, Man *other) {
     other->unk31A = man->unk30A;
     other->unk31C = man->unk30C;
     other->unk31E = man->unk30E;
-    bcopy(man->unk310, &other->unk320, sizeof(Move));
+    bcopy(SLOT_PTR(Move, man->unk310), &other->unk320, sizeof(Move));
 }

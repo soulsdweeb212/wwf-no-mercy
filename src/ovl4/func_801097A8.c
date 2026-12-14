@@ -29,14 +29,21 @@ typedef struct Q358 {
     char pad84[0x6B];
     u8 unkEF;
     char padF0[0x1F4];
-    Skill *unk2E4;
+    SLOT_OF(Skill) unk2E4;
 } Q358;
 
 extern S6F0 *D_8015A6F0;
 extern Q358 *D_8016B8E8;
 extern Q358 *D_80159618;
 extern s32 D_800A9950;
+#ifdef TARGET_PC
+/* PC: D_8015967C is inside the object at D_80159674. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+extern f32 D_80159674[3];
+#define D_8015967C D_80159674[2]
+#else
 extern f32 D_8015967C;
+#endif
 extern s16 D_80145F10[];
 extern u16 D_8014D218[];
 void func_800FCEB4(s32);
@@ -90,7 +97,7 @@ void func_801097A8(void)
     case 2:
         switch (D_8015A6F0->unk24) {
         case 1:
-            if (!(D_8016B8E8->unkEF & 1) && func_8012E040(D_80145F10[D_8016B8E8->unk2E4->unk6])) {
+            if (!(D_8016B8E8->unkEF & 1) && func_8012E040(D_80145F10[SLOT_PTR(Skill, D_8016B8E8->unk2E4)->unk6])) {
                 D_8015A6F0->state = 1;
             } else {
                 func_800FCEB4(0);

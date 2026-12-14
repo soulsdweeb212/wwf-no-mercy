@@ -18,7 +18,7 @@ typedef struct {
     char pad64[4];
     f32 unk68;
     char pad6C[0x20];
-    Pair8 *unk8C;
+    SLOT_OF(Pair8) unk8C;
     char pad90[0x10];
     f32 unkA0;
 } StateA6F0;
@@ -56,7 +56,7 @@ void func_8010A1D0(void) {
         } else {
             for (e = D_80145F20, i = 0; i < 4; i++, e++) {
                 if (e->a == p->unk0) {
-                    p->unkA0 = p->unk8C[e->b].a;
+                    p->unkA0 = SLOT_PTR(Pair8, p->unk8C)[e->b].a;
                     p->unk10 = e->c;
                     break;
                 }

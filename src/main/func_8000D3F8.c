@@ -1,9 +1,13 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+typedef SceneNode Obj; /* PC: port.h's record, whose addresses take 8 bytes each */
+#else
 typedef struct Obj {
     char pad0[0x10];
     void *unk10;
 } Obj;
+#endif
 typedef struct Model {
     u8 unk0;
     char pad1[0xF];
@@ -43,10 +47,17 @@ void func_8000D3F8(Obj *obj, Model *model) {
 #endif
     if (model->unk0 != 0) {
         model->unk0 = 0;
+#ifdef TARGET_PC
+        if (obj->dl != NULL) {
+            func_8000093C(obj->dl);
+            obj->dl = NULL;
+        }
+#else
         if (obj->unk10 != NULL) {
             func_8000093C(obj->unk10);
             obj->unk10 = NULL;
         }
+#endif
         func_80001684(obj, 0);
         if (model->unk10 != NULL) {
             func_8000093C(model->unk10);

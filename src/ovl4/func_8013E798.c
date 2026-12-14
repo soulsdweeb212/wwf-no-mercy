@@ -14,7 +14,7 @@ typedef struct Arg {
     char pad0[0x20];
     u16 f20;
     char pad22[0xa];
-    Inner *p2c;
+    SLOT_OF(Inner) p2c;
     s32 f30;
 } Arg;
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 and func_8013E870 */
@@ -24,8 +24,8 @@ s32 func_8013E870(Inner *, s32, u16);
 
 s32 func_8013E798(Arg *a) {
     Inner *p;
-    a->p2c->f8a &= 0xFF7F;
-    p = a->p2c;
+    SLOT_PTR(Inner, a->p2c)->f8a &= 0xFF7F;
+    p = SLOT_PTR(Inner, a->p2c);
     if (p->f82 & 0x400) {
         if (a->f20 & 0x8000) {
             func_800EB6D4(p, 0xCF);
@@ -35,12 +35,12 @@ s32 func_8013E798(Arg *a) {
         func_800EB6D4(p, 0x8B);
         return 1;
     }
-    if (func_8013E870(a->p2c, a->f30, a->f20)) return 1;
+    if (func_8013E870(SLOT_PTR(void, a->p2c), SLOT_PTR(void, a->f30), a->f20)) return 1;
     if (a->f20 & 0x8000) {
-        p = a->p2c;
+        p = SLOT_PTR(Inner, a->p2c);
         if (p->f14 == 0x1B) {
             p->f8a |= 0x80;
-            p = a->p2c;
+            p = SLOT_PTR(Inner, a->p2c);
         }
         func_800EB6D4(p, 0x50);
         return 1;

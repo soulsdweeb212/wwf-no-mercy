@@ -28,7 +28,7 @@ typedef struct Man {
     u8 unk2F0;
     u8 unk2F1;
     char pad2F2[0x1E];
-    Move *unk310;
+    SLOT_OF(Move) unk310;
     char pad314[0x44];
 } Man;                                  /* 0x358 */
 typedef struct Item {
@@ -126,7 +126,7 @@ s32 func_8012069C(Man *man, s32 item, s32 kind) {
                 if (func_8012EA74(&pos, &centre) <= 460.0) {
                     k = 0;
                     do {
-                        parts = D_80146844[man->unk310->unkD[k]];
+                        parts = D_80146844[SLOT_PTR(Move, man->unk310)->unkD[k]];
                         while (*parts != -1) {
                             part = *parts;
                             hand = man->unk114[part];
@@ -170,7 +170,7 @@ s32 func_8012069C(Man *man, s32 item, s32 kind) {
                         } else if (kind == 0x18) {
                             hand = pos;
                         } else {
-                            part = man->unk310->unkD[k];
+                            part = SLOT_PTR(Move, man->unk310)->unkD[k];
                             hand = man->unk114[part];
                             radius = D_8016B728[man->unk9E][part];
                         }

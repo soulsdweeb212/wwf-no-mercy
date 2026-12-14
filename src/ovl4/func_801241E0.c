@@ -16,8 +16,8 @@ typedef struct {
 typedef struct {
     s32 unk0;
     char pad4[0x28];
-    P *unk2C;
-    P *unk30;
+    SLOT_OF(P) unk2C;
+    SLOT_OF(P) unk30;
 } A;
 typedef struct {
     s32 unk0;
@@ -53,52 +53,52 @@ void func_80122B18(P *);
 void func_8012F660(A *, s32);
 
 void func_801241E0(A *a) {
-    P *p = a->unk2C;
+    P *p = SLOT_PTR(P, a->unk2C);
     s32 i;
 
     switch (p->unk18) {
     case 0:
         if (p->unkEF & 1) {
             func_800EC880(p, 0x68);
-            func_8012F848(a->unk2C, func_80142E24(a->unk2C) * 5 + 0x30CE, 3);
+            func_8012F848(SLOT_PTR(void, a->unk2C), func_80142E24(SLOT_PTR(void, a->unk2C)) * 5 + 0x30CE, 3);
         } else {
             func_800EC698(p, a->unk0, (p->unk14 == 0x2A) ? 0xDF : 0xDE);
-            func_8012F848(a->unk2C, func_80130878(a->unk2C, 0), 3);
+            func_8012F848(SLOT_PTR(void, a->unk2C), func_80130878(SLOT_PTR(void, a->unk2C), 0), 3);
         }
-        a->unk2C->unk18++;
+        SLOT_PTR(P, a->unk2C)->unk18++;
         break;
     case 1:
         D_80162A7C &= ~D_8014DB60[a->unk0];
-        if (a->unk30->unkE9 & 4) {
-            i = func_8012069C(a->unk2C, 0, 0x17);
+        if (SLOT_PTR(P, a->unk30)->unkE9 & 4) {
+            i = func_8012069C(SLOT_PTR(P, a->unk2C), 0, 0x17);
             if (i != -1) {
                 if (D_80159990[i].unkF6 & 5) {
-                    func_800EC990(a->unk2C, a->unk30, 0);
+                    func_800EC990(SLOT_PTR(void, a->unk2C), SLOT_PTR(void, a->unk30), 0);
                     D_80159990[i].unk84 |= 4;
                 }
-                a->unk2C->unkE3 = 0;
-                a->unk2C->unk18++;
+                SLOT_PTR(P, a->unk2C)->unkE3 = 0;
+                SLOT_PTR(P, a->unk2C)->unk18++;
             }
         } else {
-            i = func_8012069C(a->unk2C, 0, 0x14);
+            i = func_8012069C(SLOT_PTR(P, a->unk2C), 0, 0x14);
             if (i != -1) {
-                func_800EC990(a->unk2C, a->unk30, 0);
+                func_800EC990(SLOT_PTR(void, a->unk2C), SLOT_PTR(void, a->unk30), 0);
                 if (D_80159990[i].unk80 & 0x40) {
                     if (D_80159990[i].unk14 == 0x81) {
                         D_80159990[i].unk9C |= 4;
-                        D_80159990[i].unk0 = a->unk2C->unk9E;
+                        D_80159990[i].unk0 = SLOT_PTR(P, a->unk2C)->unk9E;
                     } else {
                         D_80159990[i].unk9C |= 0x10;
                     }
                 } else {
                     D_80159990[D_80159990[i].unk8].unk9C |= 0x10;
                 }
-                a->unk2C->unkE3 = 0;
-                a->unk2C->unk18++;
+                SLOT_PTR(P, a->unk2C)->unkE3 = 0;
+                SLOT_PTR(P, a->unk2C)->unk18++;
             }
         }
     case 2:
-        func_80122B18(a->unk2C);
+        func_80122B18(SLOT_PTR(P, a->unk2C));
         func_8012F660(a, 0);
         break;
     }

@@ -12,8 +12,8 @@ typedef struct W {
 } W;
 typedef struct P {
     u8 pad[0x2C];
-    W *a;
-    W *b;
+    SLOT_OF(W) a;
+    SLOT_OF(W) b;
 } P;
 extern u8 D_8014DB00[];
 extern u8 D_80159990[];
@@ -37,41 +37,41 @@ s32 func_8012FFF0(void *);
 s32 func_8012F660(P *p, u16 f) {
     W *w;
     u16 g = f;
-    if (p->a->unkA2 < 2) {
+    if (SLOT_PTR(W, p->a)->unkA2 < 2) {
     if (f & 0x40) {
-        func_800EC880(p->a, D_8014DB00[f & 0x3F]);
-        func_800EC8EC(p->a, p->a);
-        func_80112074(p->b, p->a);
+        func_800EC880(SLOT_PTR(void, p->a), D_8014DB00[f & 0x3F]);
+        func_800EC8EC(SLOT_PTR(void, p->a), SLOT_PTR(void, p->a));
+        func_80112074(SLOT_PTR(void, p->b), SLOT_PTR(void, p->a));
     }
     if (f & 0x2000) {
         if (f & 0x4000) {
-            func_800EC8EC(p->b, p->a);
-            func_80112074(p->b, p->a);
+            func_800EC8EC(SLOT_PTR(void, p->b), SLOT_PTR(void, p->a));
+            func_80112074(SLOT_PTR(void, p->b), SLOT_PTR(void, p->a));
         } else {
-            func_800EC8EC(p->a, p->b);
-            func_80112074(p->a, p->b);
+            func_800EC8EC(SLOT_PTR(void, p->a), SLOT_PTR(void, p->b));
+            func_80112074(SLOT_PTR(void, p->a), SLOT_PTR(void, p->b));
         }
     }
     if ((g & 0x400) && func_800ECEEC(p)) return 1;
     if (g & 0x80) {
-        w = (g & 0x100) ? p->b : p->a;
+        w = (g & 0x100) ? SLOT_PTR(W, p->b) : SLOT_PTR(W, p->a);
         func_800EC990(w, D_80159990 + w->id * 0x358, g & 0x3F);
     }
-    func_8012FFF0(p->a);
-    func_800EB760(p->a);
+    func_8012FFF0(SLOT_PTR(void, p->a));
+    func_800EB760(SLOT_PTR(void, p->a));
     if (g & 0x200) {
-        func_800ED6E8(p->a);
+        func_800ED6E8(SLOT_PTR(void, p->a));
         if (g & 0x800) {
-            w = (g & 0x1000) ? p->b : p->a;
-            func_801227A4(w, p->b, p->a, 2);
+            w = (g & 0x1000) ? SLOT_PTR(W, p->b) : SLOT_PTR(W, p->a);
+            func_801227A4(w, SLOT_PTR(void, p->b), SLOT_PTR(void, p->a), 2);
         }
         return 1;
     }
-    if (p->a->unk8E & 0x40) {
-        func_800EB6D4(p->a, 0x30);
-        p->a->unk8E |= 0x40;
+    if (SLOT_PTR(W, p->a)->unk8E & 0x40) {
+        func_800EB6D4(SLOT_PTR(void, p->a), 0x30);
+        SLOT_PTR(W, p->a)->unk8E |= 0x40;
     } else {
-        func_800EB6D4(p->a, 0x30);
+        func_800EB6D4(SLOT_PTR(void, p->a), 0x30);
     }
     return 1;
     }

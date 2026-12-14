@@ -19,7 +19,7 @@ typedef struct {
     u8 padA0[4];
     s16 unkA4;
     u8 padA6[0x2E4 - 0xA6];
-    Move *move;
+    SLOT_OF(Move) move;
     u8 pad2E8[8];
     u8 unk2F0;
     u8 unk2F1;
@@ -31,7 +31,7 @@ typedef struct {
     u16 held;
     u16 pressed;
     u8 pad24[8];
-    Man *man;
+    SLOT_OF(Man) man;
 } Task;
 
 extern Man D_80159990[];
@@ -50,7 +50,7 @@ void func_8012F848(Man *, s32, s32);
 #endif
 
 void func_800E7498(Task *arg0) {
-    Man *man = arg0->man;
+    Man *man = SLOT_PTR(Man, arg0->man);
     Man *other;
     s32 id;
     s32 c;
@@ -60,10 +60,10 @@ void func_800E7498(Task *arg0) {
     switch (man->state) {
     case 0:
         id = 0x2EC7;
-        if (arg0->man->move->unk34 & 0x400000) {
+        if (SLOT_PTR(Move, SLOT_PTR(Man, arg0->man)->move)->unk34 & 0x400000) {
             c = arg0->held & 0xF00;
         } else {
-            c = arg0->man->move->unk34 & 0x100000;
+            c = SLOT_PTR(Move, SLOT_PTR(Man, arg0->man)->move)->unk34 & 0x100000;
         }
         if (c != 0) {
             id = 0x2EC8;

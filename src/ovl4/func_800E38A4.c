@@ -50,7 +50,14 @@ extern f32 D_80159048;
 extern f32 D_8015904C;
 extern f32 D_80159050;
 extern Camera D_80159058;
+#ifdef TARGET_PC
+/* PC: D_800A1140 is inside the object at D_800A1130. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+extern u8 D_800A1130[];
+#define D_800A1140 ((f32 (*)[713])(D_800A1130 + 0x10))
+#else
 extern f32 D_800A1140[][713];
+#endif
 
 void func_800E38A4(s16 arg0, u16 *ids) {
     f32 x, y, z;

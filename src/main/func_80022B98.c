@@ -1,8 +1,14 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: port_decls.h declares D_80084000, whose records are port.h's SceneNode. */
+#else
 typedef struct { char pad[0x1C]; char m[0xC0]; } O;
+#endif
 typedef struct { s16 a; s16 b; } P;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80084000 */
 extern O D_80084000[];
+#endif
 extern P D_800845F0[][3];
 extern double D_80055E18;
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800015B4 */
@@ -25,7 +31,11 @@ void func_80022B98(int arg0)
         func_800225BC(0xB, i, 0.0f);
         func_800015B4(&D_80084000[i], 4, 0.0f, 0.0f, 230.0f);
         func_80010FD4(mtx, i * D_80055E18);
+#ifdef TARGET_PC
+        func_80038900(D_80084000[i].local, mtx, D_80084000[i].local);
+#else
         func_80038900(D_80084000[i].m, mtx, D_80084000[i].m);
+#endif
         func_80021F38(i, c);
         func_80002268(&D_80084000[i]);
         for (j = 0; j < 3; j++) {

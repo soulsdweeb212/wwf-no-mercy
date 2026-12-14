@@ -27,8 +27,8 @@ typedef struct {
     char pad18[0xA];
     u16 unk22;
     char pad24[8];
-    T *unk2C;
-    void *unk30;
+    SLOT_OF(T) unk2C;
+    SLOT_OF(void) unk30;
 } A;
 extern u8 D_8016B599;
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8010EEE8 */
@@ -56,7 +56,7 @@ void func_8012F660(A *, s32);
 #define ANIM(t, a, b) ((((t)->unk8A & 1) ? (a) : 0) | (b))
 
 void func_8010E9E8(A *arg0) {
-    T *t = arg0->unk2C;
+    T *t = SLOT_PTR(T, arg0->unk2C);
     s32 r;
 
     switch (t->unk18) {
@@ -78,7 +78,7 @@ void func_8010E9E8(A *arg0) {
         if (t->unkA2 <= 0) {
             func_800EC880(t, 0xD);
             func_800EC8EC(t, t);
-            func_80112074(arg0->unk30, t);
+            func_80112074(SLOT_PTR(void, arg0->unk30), t);
             func_800EB948(t, 2);
         }
         break;

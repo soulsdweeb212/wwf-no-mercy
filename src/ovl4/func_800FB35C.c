@@ -3,7 +3,14 @@
 extern int D_8016B580[];
 extern unsigned short D_80145924[];
 struct S { unsigned short v; char pad[0xAE]; };
+#ifdef TARGET_PC
+/* PC: D_80159744 is inside the records at D_801596C0. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through the records. */
+extern u8 D_801596C0[];
+#define D_80159744 ((struct S *)(D_801596C0 + 0x84))
+#else
 extern struct S D_80159744[];
+#endif
 
 void func_800FB35C(int i) {
     int r = -1;

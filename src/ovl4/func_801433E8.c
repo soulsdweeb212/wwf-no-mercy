@@ -31,7 +31,7 @@ typedef struct SE {
 } SE;
 typedef struct SO {
     char pad0[0x2C];
-    SE *unk2C;
+    SLOT_OF(SE) unk2C;
 } SO;
 extern SS D_8016AE10[];
 extern f32 D_8014E07C[][3];
@@ -66,7 +66,7 @@ void func_801433E8(SO *o) {
     u16 fl;
     u16 fl2;
 
-    e = o->unk2C;
+    e = SLOT_PTR(SE, o->unk2C);
     s = &D_8016AE10[e->unk3C];
     func_8012C928(e, 4.0f, 0, 0xFFFFE);
     switch (e->unk18) {

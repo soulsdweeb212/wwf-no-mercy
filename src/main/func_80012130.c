@@ -40,6 +40,9 @@ typedef struct {
 } Stream;
 #endif
 
+#ifdef TARGET_PC
+typedef SceneNode Model; /* PC: port.h's record, whose addresses take 8 bytes each */
+#else
 typedef struct Model {
     struct Model *parent;
     u8 pad4[0x18];
@@ -47,6 +50,7 @@ typedef struct Model {
     Mtx4 world;
     u8 pad9C[0x40];
 } Model;
+#endif
 
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80001E08 */
 void func_80001E08(Mtx4, Mtx4, Mtx4);
@@ -77,7 +81,9 @@ void func_80036140(Mtx4, f32, f32, f32);
 void func_80038B20(Mtx4, f32, f32, f32, f32 *, f32 *, f32 *);
 #endif
 extern Stream D_80069F20[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80091CC0 */
 extern Model D_80091CC0[][28];
+#endif
 extern u16 D_8009FDE0;
 extern Part D_800A1130[][23];
 extern u16 D_800A9352;

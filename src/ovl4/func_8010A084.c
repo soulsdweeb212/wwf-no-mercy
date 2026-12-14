@@ -10,7 +10,7 @@ typedef struct S6F0 {
     s8 unk12;
     s8 unk13;
     char pad14[0x74];
-    E24 *unk88;
+    SLOT_OF(E24) unk88;
 } S6F0;
 
 extern S6F0 *D_8015A6F0;
@@ -25,7 +25,7 @@ void func_8010A084(void)
 
     if (func_8012E040(400)) {
         for (i = 0; i < 4; i++) {
-            if (D_8015A6F0->unk88[D_80145F18[i]].unk20 & 0x8000) {
+            if (SLOT_PTR(E24, D_8015A6F0->unk88)[D_80145F18[i]].unk20 & 0x8000) {
                 dir = i;
                 break;
             }

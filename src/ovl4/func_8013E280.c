@@ -24,7 +24,7 @@ typedef struct Man {
     char padF0[0x30];
     Vec3 unk120;
     char pad12C[0x1B8];
-    Rec *unk2E4;
+    SLOT_OF(Rec) unk2E4;
     char pad2E8[0x20];
     s16 unk308;
 } Man;
@@ -35,8 +35,8 @@ typedef struct Task {
     u16 unk20;
     u16 unk22;
     char pad24[8];
-    Man *unk2C;
-    Man *unk30;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
 } Task;
 extern u16 D_8014D228[];
 extern u16 D_8014DF6C[];
@@ -55,41 +55,53 @@ void func_80141880(Man *, s32);
 s32 func_8013E280(Task *arg0) {
     s32 move;
 
-    if (arg0->unk2C->unk82 & 1) {
+    if (SLOT_PTR(Man, arg0->unk2C)->unk82 & 1) {
+#ifdef TARGET_PC
+        /* PC: the N64's statement; with the handle macros it needs more than one line. */
+        if ((SLOT_PTR(Man, arg0->unk2C)->unkCC = func_8012BE50(&SLOT_PTR(Man, arg0->unk2C)->unk120, 1)) != -1
+            && (arg0->unk20 & 0xF00) == D_8014D228[SLOT_PTR(Man, arg0->unk2C)->unkCC]
+#else
         if ((arg0->unk2C->unkCC = func_8012BE50(&arg0->unk2C->unk120, 1)) != -1 && (arg0->unk20 & 0xF00) == D_8014D228[arg0->unk2C->unkCC]
-            && func_8013F820(arg0->unk2C)) {
+#endif
+            && func_8013F820(SLOT_PTR(Man, arg0->unk2C))) {
             if (arg0->unk22 & 4) {
-                move = func_8013A738(arg0->unk2C, arg0->unk30);
+                move = func_8013A738(SLOT_PTR(void, arg0->unk2C), SLOT_PTR(void, arg0->unk30));
                 if (move != 0) {
-                    arg0->unk2C->unk308 = move;
-                    func_800EB6D4(arg0->unk2C, 0xA);
+                    SLOT_PTR(Man, arg0->unk2C)->unk308 = move;
+                    func_800EB6D4(SLOT_PTR(void, arg0->unk2C), 0xA);
                     return 1;
                 }
             }
+#ifdef TARGET_PC
+            /* PC: the N64's statement; with the handle macros it needs more than one line. */
+            if ((SLOT_PTR(Rec, SLOT_PTR(Man, arg0->unk2C)->unk2E4)->unk38 & 0x4000) && (arg0->unk22 & 0x8000)
+                && (SLOT_PTR(Man, arg0->unk30)->unk82 & 1) && (SLOT_PTR(Man, arg0->unk30)->unk80 & 8)) {
+#else
             if ((arg0->unk2C->unk2E4->unk38 & 0x4000) && (arg0->unk22 & 0x8000) && (arg0->unk30->unk82 & 1) && (arg0->unk30->unk80 & 8)) {
-                func_80141880(arg0->unk2C, 0);
-                func_800EB6D4(arg0->unk2C, 0x74);
+#endif
+                func_80141880(SLOT_PTR(Man, arg0->unk2C), 0);
+                func_800EB6D4(SLOT_PTR(void, arg0->unk2C), 0x74);
                 return 1;
             }
-            if (arg0->unk14 != 0 && !(arg0->unk2C->unkE9 & 1)) {
-                func_800EB6D4(arg0->unk2C, (arg0->unk2C->unkEF & 1) ? 0x1B : 0x1C);
+            if (arg0->unk14 != 0 && !(SLOT_PTR(Man, arg0->unk2C)->unkE9 & 1)) {
+                func_800EB6D4(SLOT_PTR(void, arg0->unk2C), (SLOT_PTR(Man, arg0->unk2C)->unkEF & 1) ? 0x1B : 0x1C);
                 return 1;
             }
         }
     }
-    if ((arg0->unk2C->unk82 & 2) && (arg0->unk22 & 4)) {
-        move = func_8013A738(arg0->unk2C, arg0->unk30);
-        if (move != 0 && (arg0->unk20 & (arg0->unk2C->unk98 & D_8014DF6C[arg0->unk2C->unk60]))) {
-            arg0->unk2C->unk8A &= 0xFFFB;
-            if (func_80131DC8(arg0->unk2C, arg0->unk2C->unk98) == 1) {
-                arg0->unk2C->unk8A |= 4;
-                arg0->unk2C->unkCC = (arg0->unk2C->unk60 - 1) & 3;
+    if ((SLOT_PTR(Man, arg0->unk2C)->unk82 & 2) && (arg0->unk22 & 4)) {
+        move = func_8013A738(SLOT_PTR(void, arg0->unk2C), SLOT_PTR(void, arg0->unk30));
+        if (move != 0 && (arg0->unk20 & (SLOT_PTR(Man, arg0->unk2C)->unk98 & D_8014DF6C[SLOT_PTR(Man, arg0->unk2C)->unk60]))) {
+            SLOT_PTR(Man, arg0->unk2C)->unk8A &= 0xFFFB;
+            if (func_80131DC8(SLOT_PTR(void, arg0->unk2C), SLOT_PTR(Man, arg0->unk2C)->unk98) == 1) {
+                SLOT_PTR(Man, arg0->unk2C)->unk8A |= 4;
+                SLOT_PTR(Man, arg0->unk2C)->unkCC = (SLOT_PTR(Man, arg0->unk2C)->unk60 - 1) & 3;
             } else {
-                arg0->unk2C->unkCC = arg0->unk2C->unk60;
+                SLOT_PTR(Man, arg0->unk2C)->unkCC = SLOT_PTR(Man, arg0->unk2C)->unk60;
             }
-            if (func_8013F820(arg0->unk2C)) {
-                arg0->unk2C->unk308 = move;
-                func_800EB6D4(arg0->unk2C, 0xA);
+            if (func_8013F820(SLOT_PTR(Man, arg0->unk2C))) {
+                SLOT_PTR(Man, arg0->unk2C)->unk308 = move;
+                func_800EB6D4(SLOT_PTR(void, arg0->unk2C), 0xA);
                 return 1;
             }
         }

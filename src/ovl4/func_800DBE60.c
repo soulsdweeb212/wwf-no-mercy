@@ -32,9 +32,11 @@ typedef struct Sprite {
     s16 scale;
     s16 x;
     s16 y;
-    Tex *tex;
+    SLOT_OF(Tex) tex;
 } Sprite;
 #ifdef TARGET_PC
+/* PC: the sprite's record keeps the N64's layout, with a handle for its address. */
+_Static_assert(sizeof(Sprite) == 0xC && offsetof(Sprite, tex) == 8, "Sprite's layout");
 /* PC: a word is as wide as a pointer, so a 32-bit command word is cast to u32 (-1 is 0xFFFFFFFF), and an address goes
  * through DL_ADDR. The table's entries are addresses. */
 #define GFX(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
@@ -55,7 +57,7 @@ void func_800DBE60(Gfx **dl, Sprite *spr) {
 
     if (spr->id != -1) {
         gfx = *dl;
-        tex = spr->tex;
+        tex = SLOT_PTR(Tex, spr->tex);
         scale = spr->scale * 0.5;
         GFX(gfx++, 0xFC5196A3, 0x112CFE7F);
         GFX(gfx++, 0xE200001C, 0x0F0A7008);

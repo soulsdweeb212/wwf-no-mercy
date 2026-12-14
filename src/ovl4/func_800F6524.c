@@ -19,7 +19,13 @@ extern s32 D_8016B594;
 extern u8 *D_8016B8E8;
 extern u8 *D_8016B92C;
 extern u8 D_8016B9C0[];
+#ifdef TARGET_PC
+/* PC: D_8016B9C8 is inside the object at D_8016B9C0. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+#define D_8016B9C8 (*(f32 *)(D_8016B9C0 + 0x8))
+#else
 extern f32 D_8016B9C8;
+#endif
 #define F(p, t, o) (*(t *)((u8 *)(p) + (o)))
 
 s32 func_800F6524(void) {
@@ -44,7 +50,7 @@ s32 func_800F6524(void) {
     }
     r = func_8012EA74(D_8016B9C0, &D_8014D1A8[F(D_8015A6F0, s16, 0x52)]);
     p = D_8015A6F0;
-    if (!(r < (f64)F(F(p, u8 *, 0x8C), f32, 0x58) + D_8014F0A0)) return 0;
+    if (!(r < (f64)F(SLOT_PTR(u8, F(p, SLOT_OF(u8), 0x8C)), f32, 0x58) + D_8014F0A0)) return 0;
     if (F(p, s16, 0x50) >= 0x3D || func_8012E040(0x64)) {
         func_800FCEB4(0x41);
         return 1;

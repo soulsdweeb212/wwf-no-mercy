@@ -32,9 +32,9 @@ typedef struct Man {
     char padA0[0x49];
     u8 unkE9;
     char padEA[0x1FA];
-    Looks *unk2E4;
+    SLOT_OF(Looks) unk2E4;
     char pad2E8[0x28];
-    Move *unk310;
+    SLOT_OF(Move) unk310;
     char pad314[0x44];
 } Man;                                  /* 0x358 */
 typedef struct Task {
@@ -45,9 +45,9 @@ typedef struct Task {
     char pad22[0x4];
     u16 unk26;
     char pad28[0x4];
-    Man *unk2C;
-    Man *unk30;
-    Man *unk34;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
+    SLOT_OF(Man) unk34;
 } Task;
 extern s32 D_80097EC0;
 extern s16 D_801469D0[2][2][4];
@@ -66,8 +66,8 @@ s32 func_80128F5C(Man *, Man *);
 
 /* picks the move of the man who holds another by the buttons; 1 = a new state, 2 = none, 3 = blocked, 4 = turns round */
 s32 func_8012888C(Task *arg0) {
-    Man *man = arg0->unk2C;
-    Man *opp = arg0->unk30;
+    Man *man = SLOT_PTR(Man, arg0->unk2C);
+    Man *opp = SLOT_PTR(Man, arg0->unk30);
     s32 move;
     s32 i;
     s32 j;
@@ -78,7 +78,7 @@ s32 func_8012888C(Task *arg0) {
         if (func_80128F5C(man, opp)) {
             return 3;
         }
-        if (man->unk310->unk20 & 0x1800) {
+        if (SLOT_PTR(Move, man->unk310)->unk20 & 0x1800) {
             if (man->unk82 & 2) {
                 func_800EB77C(man, 0x59, opp, 0x5A);
                 return 1;
@@ -110,7 +110,7 @@ s32 func_8012888C(Task *arg0) {
             if (func_80128F5C(man, opp)) {
                 return 3;
             }
-            if (man->unk310->unk20 & 0x1800) {
+            if (SLOT_PTR(Move, man->unk310)->unk20 & 0x1800) {
                 if (man->unk82 & 2) {
                     func_800EB77C(man, 0x59, opp, 0x5A);
                     return 1;
@@ -213,7 +213,7 @@ s32 func_8012888C(Task *arg0) {
             func_800EC698(man, arg0->unk4, move);
             return 0;
         }
-        if (!(arg0->unk2C->unk84 & 8) && (arg0->unk26 & 0x20)) {
+        if (!(SLOT_PTR(Man, arg0->unk2C)->unk84 & 8) && (arg0->unk26 & 0x20)) {
             return 4;
         }
         if (arg0->unk26 & 0xC000) {
@@ -259,7 +259,7 @@ s32 func_8012888C(Task *arg0) {
                 move = D_801469D0[i][j][k];
             }
             func_800EC698(man, arg0->unk0, move);
-            if ((opp->unk2E4->unk34 & 0x1000) && !(man->unk310->unk20 & 0x2000)) {
+            if ((SLOT_PTR(Looks, opp->unk2E4)->unk34 & 0x1000) && !(SLOT_PTR(Move, man->unk310)->unk20 & 0x2000)) {
                 move = (man->unk78 & 0x80) ? 0xA1 : 0x9F;
                 func_800EC698(man, arg0->unk0, move);
             }

@@ -24,7 +24,14 @@ typedef struct Man {
     char pad30A[0x4E];
 } Man;                                  /* 0x358 */
 extern Man D_80159990[4];
+#ifdef TARGET_PC
+/* PC: D_801667C0 names a place 100 rows before the records at D_8016AE10, whose numbers start at 100. On the PC the
+ * two would be separate variables, so the PC counts from the records. */
+extern u8 D_8016AE10[];
+#define D_801667C0 ((Item *)((uptr)D_8016AE10 - 0x4650))
+#else
 extern Item D_801667C0[];                /* items are numbered from 100: D_8016AE10 - 100 */
+#endif
 s32 func_8012069C(Man *, s32, s32);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA9C and func_8012EAC4 */
 s32 func_8012EA9C(Vec3 *, Vec3 *);

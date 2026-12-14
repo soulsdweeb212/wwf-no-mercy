@@ -23,13 +23,13 @@ typedef struct Actor {
     u8 padA4[0xEF - 0xA4];
     u8 unkEF;
     u8 padF0[0x2E4 - 0xF0];
-    Sub2E4 *unk2E4;
+    SLOT_OF(Sub2E4) unk2E4;
     u8 pad2E8[0x354 - 0x2E8];
-    Sub354 *unk354;
+    SLOT_OF(Sub354) unk354;
 } Actor;
 typedef struct Task {
     u8 pad0[0x2C];
-    Actor *unk2C;
+    SLOT_OF(Actor) unk2C;
 } Task;
 typedef struct Entry {
     s32 unk0;
@@ -59,7 +59,7 @@ s32 func_80142E24(Actor *);
 #endif
 
 void func_8014310C(Task *arg0) {
-    Actor *a = arg0->unk2C;
+    Actor *a = SLOT_PTR(Actor, arg0->unk2C);
     s32 anim;
 
     switch (a->unk18) {
@@ -77,10 +77,10 @@ void func_8014310C(Task *arg0) {
         }
         break;
     case 2:
-        if ((a->unk354->unk26 & 8)
-            || (a->unk354->unk24 >= 0xAE && a->unk354->unk24 <= 0xBB)
-            || (a->unk354->unk24 >= 0x16F && a->unk354->unk24 <= 0x17B)
-            || (s16)a->unk354->unk24 == 0x93) {
+        if ((SLOT_PTR(Sub354, a->unk354)->unk26 & 8)
+            || (SLOT_PTR(Sub354, a->unk354)->unk24 >= 0xAE && SLOT_PTR(Sub354, a->unk354)->unk24 <= 0xBB)
+            || (SLOT_PTR(Sub354, a->unk354)->unk24 >= 0x16F && SLOT_PTR(Sub354, a->unk354)->unk24 <= 0x17B)
+            || (s16)SLOT_PTR(Sub354, a->unk354)->unk24 == 0x93) {
             a->unk84 |= 1;
             anim = 0x3056;
         } else {
@@ -91,7 +91,11 @@ void func_8014310C(Task *arg0) {
             func_80141880(a, 4);
         }
         if (a->unkA2 <= 0) {
+#ifdef TARGET_PC
+            if (SLOT_PTR(Sub2E4, a->unk2E4)->unk6 && func_801128C8((struct Man *)a, 0, 9)) {
+#else
             if (a->unk2E4->unk6 && func_801128C8(a, 0, 9)) {
+#endif
                 func_80140694(a, 1);
             }
             func_800EB948(a, 3);

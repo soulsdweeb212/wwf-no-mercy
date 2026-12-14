@@ -8,8 +8,8 @@ typedef struct Man {
 } Man;
 typedef struct Task {
     char pad0[0x2C];
-    Man *unk2C;
-    Man *unk30;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
 } Task;
 
 s32 func_8012F660(void *, u16);
@@ -18,10 +18,10 @@ void func_8012F848(Man *, s32, s32);
 #endif
 
 void func_8010E660(Task *task) {
-    switch (task->unk2C->unk18) {
+    switch (SLOT_PTR(Man, task->unk2C)->unk18) {
     case 0:
-        func_8012F848(task->unk2C, task->unk30->unkA6 + 1, 2);
-        task->unk2C->unk18++;
+        func_8012F848(SLOT_PTR(Man, task->unk2C), SLOT_PTR(Man, task->unk30)->unkA6 + 1, 2);
+        SLOT_PTR(Man, task->unk2C)->unk18++;
         break;
     case 1:
         func_8012F660(task, 0x200);

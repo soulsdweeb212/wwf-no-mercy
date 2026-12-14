@@ -17,6 +17,9 @@ typedef struct {
     f32 unk44;
     char pad48[0x7C - 0x48];
 } Joint;
+#ifdef TARGET_PC
+typedef SceneNode Bone; /* PC: port.h's record, whose addresses take 8 bytes each */
+#else
 typedef struct {
     char pad0[0x18];
     u8 unk18;
@@ -24,15 +27,25 @@ typedef struct {
     char unk1C[0x40];
     char unk5C[0x80];
 } Bone;
+#endif
 
 extern u8 D_8004804C[];
 extern u8 D_80048074[];
 extern f32 D_80048088[];
 extern f64 D_80055C80;
 extern u8 D_80076260[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80091CC0 */
 extern Bone D_80091CC0[][28];
+#endif
 extern u8 D_80097FD8;
+#ifdef TARGET_PC
+/* PC: D_800A1160 is inside the object at D_800A1130. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+extern u8 D_800A1130[];
+#define D_800A1160 ((Joint (*)[23])(D_800A1130 + 0x30))
+#else
 extern Joint D_800A1160[][23];
+#endif
 
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80001E08 */
 void func_80001E08(void *, void *, void *);
@@ -81,11 +94,21 @@ void func_80015540(Bone *arg0, s16 n, f32 arg2, f32 arg3) {
                 z = D_800A1160[n][3].unk44;
                 break;
             case 3:
+#ifdef TARGET_PC
+                func_800111F4(b[j].world, D_800A1160[n][j].unk18, D_800A1160[n][j].unk1C, D_800A1160[n][j].unk8, &x,
+                              &z);
+#else
                 func_800111F4(b[j].unk5C, D_800A1160[n][j].unk18, D_800A1160[n][j].unk1C, D_800A1160[n][j].unk8, &x, &z);
+#endif
                 x = -x;
                 break;
             case 1:
+#ifdef TARGET_PC
+                func_800111F4(b[j].world, D_800A1160[n][j].unk0, D_800A1160[n][j].unk1C, D_800A1160[n][j].unk20, &x,
+                              &z);
+#else
                 func_800111F4(b[j].unk5C, D_800A1160[n][j].unk0, D_800A1160[n][j].unk1C, D_800A1160[n][j].unk20, &x, &z);
+#endif
                 x = -x;
                 break;
             }
@@ -117,11 +140,12 @@ void func_80015540(Bone *arg0, s16 n, f32 arg2, f32 arg3) {
             arg0[j].unk18 = b[j].unk18;
             func_80038A00(mtx1, (f32)s * 0.015625, 1.0f, (f32)D_80048074[j] * 0.015625);
             func_80010FD4(mtx2, ang);
-            t = arg0[j].unk1C;
 #ifdef TARGET_PC
+            t = arg0[j].local;
             /* PC: the prototype in port_decls.h takes f32 [4][4]; this file keeps its matrices as f32 [16]. */
             func_80001E08((f32 (*)[4])mtx1, (f32 (*)[4])mtx2, (f32 (*)[4])t);
 #else
+            t = arg0[j].unk1C;
             func_80001E08(mtx1, mtx2, t);
 #endif
             func_80010FC4(t, -D_800A1160[n][j].unk24, y, D_800A1160[n][j].unk2C);

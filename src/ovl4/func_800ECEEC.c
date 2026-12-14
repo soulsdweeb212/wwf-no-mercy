@@ -31,7 +31,7 @@ typedef struct Man { /* 0x358 bytes, D_80159990[] */
     char padD8[0x18];
     u8 unkF0;
     char padF1[0x1F3];
-    Looks *unk2E4;
+    SLOT_OF(Looks) unk2E4;
     char pad2E8[0x7];
     u8 unk2EF;
     char pad2F0[0x14];
@@ -39,14 +39,14 @@ typedef struct Man { /* 0x358 bytes, D_80159990[] */
     char pad305[0x3];
     s16 unk308;
     char pad30A[0x6];
-    Move *unk310;
+    SLOT_OF(Move) unk310;
     char pad314[0x44];
 } Man;
 
 typedef struct Task {
     char pad0[0x2C];
-    Man *unk2C;
-    Man *unk30;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
 } Task;
 
 extern u16 D_8008FA70[][0x224];
@@ -78,14 +78,14 @@ void func_8012F848(Man *, s32, s32);
 s32 func_80130878(Man *, s32);
 
 s32 func_800ECEEC(Task *arg0) {
-    Man *man = arg0->unk2C;
-    Man *other = arg0->unk30;
+    Man *man = SLOT_PTR(Man, arg0->unk2C);
+    Man *other = SLOT_PTR(Man, arg0->unk30);
     s32 move;
     s32 flag;
 
     man->unkF0 &= 0xF8;
     other->unkF0 &= 0xF8;
-    move = man->unk310->unk4;
+    move = SLOT_PTR(Move, man->unk310)->unk4;
     if (man->unk2EF == 6 && move == 0) {
         func_8012FFF0(man);
         func_8012FFF0(other);
@@ -105,11 +105,11 @@ s32 func_800ECEEC(Task *arg0) {
         func_8012F848(other, 0x2E86, 1);
         return 1;
     }
-    if (man->unk310->unk20 & 0x1E00) {
+    if (SLOT_PTR(Move, man->unk310)->unk20 & 0x1E00) {
         func_80130038(man);
         func_80130038(other);
         other->unkD6 = D_8008FA70[man->unk304][man->unk308];
-        if (man->unk310->unk20 & 0x200) {
+        if (SLOT_PTR(Move, man->unk310)->unk20 & 0x200) {
             func_800EB7DC(man, 0x4A, other, 0x4B);
         } else {
             func_800EB7DC(man, 0x48, other, 0x49);
@@ -188,8 +188,8 @@ s32 func_800ECEEC(Task *arg0) {
                 }
                 func_800EC698(man, man->unk9E, move);
                 if (move >= 0x49 && move < 0x51) {
-                    if (other->unk2E4->unk34 & 0x1000) {
-                        if (!(man->unk310->unk20 & 0x2000)) {
+                    if (SLOT_PTR(Looks, other->unk2E4)->unk34 & 0x1000) {
+                        if (!(SLOT_PTR(Move, man->unk310)->unk20 & 0x2000)) {
                             func_800EC698(man, man->unk9E, 0xA1);
                         }
                         if (func_800ED518(other, man)) {
@@ -211,8 +211,8 @@ s32 func_800ECEEC(Task *arg0) {
                         func_8012F848(other, func_80130878(man, 1), 1);
                         func_800EB77C(man, 0x5F, other, 0x60);
                     }
-                } else if (other->unk2E4->unk34 & 0x1000) {
-                    if (!(man->unk310->unk20 & 0x2000)) {
+                } else if (SLOT_PTR(Looks, other->unk2E4)->unk34 & 0x1000) {
+                    if (!(SLOT_PTR(Move, man->unk310)->unk20 & 0x2000)) {
                         func_800EC698(man, man->unk9E, 0x9F);
                     }
                     if (func_800ED518(other, man)) {

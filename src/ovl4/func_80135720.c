@@ -40,8 +40,8 @@ typedef struct Task {
     u16 unk22;
     u16 unk24;
     char pad26[0x6];
-    Man *unk2C;
-    Man *unk30;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
 } Task;
 extern s32 D_80146360[];
 extern Man D_80159990[4];
@@ -61,20 +61,20 @@ void func_8012F848(Man *, s32, s32);
 
 /* state A6: counts to three while unk30 is in state 44 / 4A or is held by such a man */
 void func_80135720(Task *arg0) {
-    Man *man = arg0->unk2C;
+    Man *man = SLOT_PTR(Man, arg0->unk2C);
     Man *own;
     Man *opp;
     s32 step;
     s32 anim;
 
-    switch (arg0->unk30->unk14) {
+    switch (SLOT_PTR(Man, arg0->unk30)->unk14) {
     case 0x44:
     case 0x4A:
-        own = arg0->unk30;
+        own = SLOT_PTR(Man, arg0->unk30);
         opp = &D_80159990[own->unk8];
         break;
     default:
-        opp = arg0->unk30;
+        opp = SLOT_PTR(Man, arg0->unk30);
         own = &D_80159990[opp->unk8];
         break;
     }

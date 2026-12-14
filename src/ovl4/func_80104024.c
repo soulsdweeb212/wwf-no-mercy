@@ -33,8 +33,16 @@ extern s32 D_8014D238[];
 extern u16 D_8014D258[];
 extern f64 D_801500F0;
 extern f64 D_801500F8;
+#ifdef TARGET_PC
+/* PC: D_8015967C is inside the object at D_80159674. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+extern f32 D_80159674[3];
+#define D_80159674 D_80159674[0]
+#define D_8015967C (&D_80159674)[2]
+#else
 extern f32 D_80159674;
 extern f32 D_8015967C;
+#endif
 extern f32 D_8016B9C0;
 extern s8 D_8016B9E0;
 void func_800F2968(s32);

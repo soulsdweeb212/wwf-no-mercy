@@ -11,7 +11,14 @@
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80001918 */
 s32 func_80001918(u8, s32, s32);
 #endif
+#ifdef TARGET_PC
+/* PC: D_80043611 is the second byte of the s16 D_80043610, which holds its low byte on the N64. The PC has the
+ * low byte first, and the compiler takes two names for two objects, so the PC takes it from the number. */
+extern s16 D_80043610;
+#define D_80043611 ((u8)D_80043610)
+#else
 extern u8 D_80043611;
+#endif
 
 #ifdef TARGET_PC
 /* PC: arg1 is the address of four bytes, an s32 on the N64. */

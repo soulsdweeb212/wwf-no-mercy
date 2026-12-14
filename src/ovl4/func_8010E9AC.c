@@ -11,6 +11,6 @@ void func_8012F848(void *, s32, s32);
 #endif
 
 void func_8010E9AC(Task *task) {
-    func_8012F848(task->unk2C, 0x3151, 3);
+    func_8012F848(SLOT_PTR(void, task->unk2C), 0x3151, 3);
     func_8012F660(task, 0xA4D);
 }

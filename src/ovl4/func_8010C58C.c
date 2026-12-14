@@ -48,13 +48,27 @@ typedef struct W358
   u16 f80;
   char pad82[0x358 - 0x82];
 } W358;
+#ifdef TARGET_PC
+/* PC: these names are inside the records at D_8016AE10. Variables of their own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through the records. */
+extern u8 D_8016AE10[];
+#define D_8016B28C (*(f32 *)(D_8016AE10 + 0x47C))
+#define D_8016B294 (*(f32 *)(D_8016AE10 + 0x484))
+#else
 extern f32 D_8016B28C;
 extern f32 D_8016B294;
+#endif
 extern f64 D_801506A8;
 extern f64 D_801506C8;
 extern f64 D_801506D0;
 extern f64 D_801506D8;
+#ifdef TARGET_PC
+/* PC: D_8016B248 is inside the records at D_8016AE10. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through the records. */
+#define D_8016B248 (*(Q *)(D_8016AE10 + 0x438))
+#else
 extern Q D_8016B248;
+#endif
 extern PS *D_8015A6F0;
 extern W *D_8016B8E8;
 extern W358 *D_8016B8EC;

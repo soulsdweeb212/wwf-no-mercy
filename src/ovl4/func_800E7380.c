@@ -4,8 +4,8 @@ typedef struct O {
     u8 pad0[0x18];
     s32 state;
     u8 pad1c[0x10];
-    struct O *p2C;
-    struct O *p30;
+    SLOT_OF(struct O) p2C;
+    SLOT_OF(struct O) p30;
     u8 pad34[0x4C];
     u16 f80;
     u8 pad82[8];
@@ -34,23 +34,23 @@ void func_80134420(O *, s32, s32);
 void func_801356A4(O *, s32);
 
 void func_800E7380(O *arg0) {
-    arg0->p2C->f80 |= 1;
-    switch (arg0->p2C->state) {
+    SLOT_PTR(struct O, arg0->p2C)->f80 |= 1;
+    switch (SLOT_PTR(struct O, arg0->p2C)->state) {
     case 0:
-        arg0->p2C->f8C &= 0xFF7F;
-        func_800EC698(arg0->p2C, arg0->p2C->f9E, 0xE8);
-        arg0->p2C->f8A &= 0xFFFE;
-        func_8012F848(arg0->p2C, func_80130878(arg0->p2C, 0), 2);
-        func_80134420(arg0->p2C, 0, 0);
-        func_8011D100(arg0->p2C, 5);
+        SLOT_PTR(struct O, arg0->p2C)->f8C &= 0xFF7F;
+        func_800EC698(SLOT_PTR(struct O, arg0->p2C), SLOT_PTR(struct O, arg0->p2C)->f9E, 0xE8);
+        SLOT_PTR(struct O, arg0->p2C)->f8A &= 0xFFFE;
+        func_8012F848(SLOT_PTR(struct O, arg0->p2C), func_80130878(SLOT_PTR(void, arg0->p2C), 0), 2);
+        func_80134420(SLOT_PTR(struct O, arg0->p2C), 0, 0);
+        func_8011D100(SLOT_PTR(struct O, arg0->p2C), 5);
         func_800EDA98(arg0);
-        arg0->p2C->state++;
+        SLOT_PTR(struct O, arg0->p2C)->state++;
     case 1:
-        func_801356A4(arg0->p2C, 0);
+        func_801356A4(SLOT_PTR(struct O, arg0->p2C), 0);
         if (func_8012F660(arg0, 0)) {
-            func_800EC8EC(arg0->p2C, arg0->p2C);
-            func_8011CF9C(arg0->p2C, arg0->p30, arg0->p2C);
-            arg0->p2C->f8C |= 0x80;
+            func_800EC8EC(SLOT_PTR(struct O, arg0->p2C), SLOT_PTR(struct O, arg0->p2C));
+            func_8011CF9C(SLOT_PTR(void, arg0->p2C), SLOT_PTR(void, arg0->p30), SLOT_PTR(void, arg0->p2C));
+            SLOT_PTR(struct O, arg0->p2C)->f8C |= 0x80;
         }
         break;
     }

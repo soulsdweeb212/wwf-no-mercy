@@ -1,10 +1,14 @@
 #include "common.h"
 
+#ifdef TARGET_PC /* on PC, port.h's SceneNode, whose addresses take 8 bytes each */
+typedef SceneNode Model;
+#else
 typedef struct {
     u8 pad0[0x14];
     u32 *flags;
     u8 pad18[0xDC - 0x18];
 } Model;
+#endif
 
 #ifdef TARGET_PC /* on PC, port.h's SpritePair: the two addresses take 8 bytes each */
 typedef SpritePair Image;
@@ -20,7 +24,9 @@ extern u16 D_80144B80[];
 extern u16 D_80144B88[];
 extern u16 D_80144B90[];
 extern Image D_80153730[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares it */
 extern Model D_80157F60[][3];
+#endif
 extern s8 D_801589B0[][3];
 extern s16 D_801594DC;
 
@@ -39,7 +45,11 @@ void func_800E0A0C(s16 *arg0) {
     if (func_80131BA0() || D_801594DC == 0) {
         for (i = 0; i < 4; i++) {
             for (j = 0; j < 3; j++) {
+#ifdef TARGET_PC
+                D_80157F60[i][j].work->key |= 0x80;
+#else
                 *D_80157F60[i][j].flags |= 0x80;
+#endif
             }
         }
         return;
@@ -75,11 +85,19 @@ void func_800E0A0C(s16 *arg0) {
                 x -= 14;
             }
             for (j = 0; j < 2; j++) {
+#ifdef TARGET_PC
+                D_80157F60[i][j].work->key &= ~0x80;
+#else
                 *D_80157F60[i][j].flags &= ~0x80;
+#endif
             }
         } else {
             for (j = 0; j < 2; j++) {
+#ifdef TARGET_PC
+                D_80157F60[i][j].work->key |= 0x80;
+#else
                 *D_80157F60[i][j].flags |= 0x80;
+#endif
             }
         }
     }

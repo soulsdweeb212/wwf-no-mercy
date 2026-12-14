@@ -1,5 +1,11 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the record is port.h's SceneNode, whose fields have other names than here. */
+typedef SceneNode Item;
+#define unk8 next
+#define unk14 work
+#else
 typedef struct Sub24 {
     char pad0[0x24];
     f32 unk24;
@@ -12,6 +18,7 @@ typedef struct Item {
     u8 unk18;
     char pad19[0xC3];
 } Item;
+#endif
 #ifdef TARGET_PC
 /* PC: the records are port.h's ModelPart, which is larger than on the N64. */
 typedef ModelPart Item34;
@@ -28,10 +35,12 @@ extern u16 D_80050058[2][3];
 extern Vec3f D_800500B8[];
 extern s16 D_800500E8[];
 extern u16 D_800500F0[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares these arrays; D_8007B080 is one row of six there */
 extern Item D_8007AC40[];
 extern Item34 D_8007AFB0[];
 extern Item D_8007B080[2][3];
 extern Item34 D_8007B5A8[2][3];
+#endif
 extern s8 D_8007D78C;
 extern u16 D_8007D79A;
 extern u32 D_80097EC0;
@@ -71,7 +80,11 @@ void func_8001DB4C(void) {
         }
         D_8007D78C = 3;
         for (i = 0; i < 2; i++) {
+#ifdef TARGET_PC
+            p = &D_8007B080[i * 3];
+#else
             p = &D_8007B080[i][0];
+#endif
             q = &D_8007B5A8[i][0];
             for (j = 0; j < 3; p++) {
                 func_8000C548(p, q, 0, f, f, f);
@@ -101,7 +114,11 @@ void func_8001DB4C(void) {
         func_80002268(D_8007AC40);
         f = 0.0f;
         for (i = 0; i < 2; i++) {
+#ifdef TARGET_PC
+            p = &D_8007B080[i * 3];
+#else
             p = &D_8007B080[i][0];
+#endif
             q = &D_8007B5A8[i][0];
             k = 0;
             m = 0;
@@ -118,7 +135,11 @@ void func_8001DB4C(void) {
                 p = next;
             }
             p[-1].unk8 = NULL;
+#ifdef TARGET_PC
+            func_80002268(&D_8007B080[i * 3]);
+#else
             func_80002268(D_8007B080[i]);
+#endif
         }
         D_8007D79A = 1;
     }

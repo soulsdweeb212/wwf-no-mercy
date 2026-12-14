@@ -4,13 +4,13 @@ typedef struct Vec3 { f32 x, y, z; } Vec3;
 typedef struct E {
     char p0[8]; s32 a; s32 b; char p10[4]; s32 st; char p18[0x68];
     u16 f80; u16 f82; u16 f84; u16 f86; u16 f88; char p8A[0x14]; s16 id; char pA0[0x49];
-    u8 fE9; char pEA[0x36]; Vec3 pos; char p12C[0x1B8]; u8 *q; char p2E8[0x70];
+    u8 fE9; char pEA[0x36]; Vec3 pos; char p12C[0x1B8]; SLOT_OF(u8) q; char p2E8[0x70];
 } E;
 typedef struct P {
     s32 v0; s32 v4; char p8[4]; s16 sC; s16 sE; char p10[2]; u8 b12; u8 b13; char p14[8];
     s32 v1C; char p20[4]; s32 v24; char p28[0x14]; s16 s3C; char p3E[2]; s16 s40; s16 s42; char p44[4];
     s32 v48; s16 s4C; s16 s4E; char p50[2]; s16 s52; s16 s54; char p56[2]; s32 v58; s16 s5C; char p5E[6];
-    s32 v64; f32 f68; f32 f6C[4]; f32 f7C; u16 u80; u16 u82; char p84[4]; void *v88; void *v8C; f32 f90; char p94[0x1C];
+    s32 v64; f32 f68; f32 f6C[4]; f32 f7C; u16 u80; u16 u82; char p84[4]; SLOT_OF(void) v88; SLOT_OF(void) v8C; f32 f90; char p94[0x1C];
 } P;
 typedef struct { char pad[0x40]; char f40[0x4D10 - 0x40]; } AA050;
 typedef struct { char pad[0x88]; } B350;
@@ -60,8 +60,8 @@ void func_800F03F0(s8 n) {
     p->sC = 0;
     p->sE = 0;
     D_8015A6F0->b13 = 0;
-    D_8015A6F0->v88 = D_800AA050[D_8016B8E8->id].f40;
-    D_8015A6F0->v8C = &D_8016B350[D_8016B8E8->id];
+    D_8015A6F0->v88 = PTR_SLOT(D_800AA050[D_8016B8E8->id].f40);
+    D_8015A6F0->v8C = PTR_SLOT(&D_8016B350[D_8016B8E8->id]);
     D_8015A6F0->f68 = func_8012EA74(&D_8016B8E8->pos, &D_80159618->pos);
     D_8015A6F0->v64 = func_8012EA9C(&D_8016B8E8->pos, &D_80159618->pos);
     D_8015A6F0->f90 = func_8012E0F0(D_8016B8E8->pos.y - D_80159618->pos.y);
@@ -79,7 +79,7 @@ void func_800F03F0(s8 n) {
     D_8015A6F0->s54 = func_8012EC28(&D_80159618->pos);
     D_80159674 = D_8016B8E8->pos;
     D_8016B9C0 = D_80159618->pos;
-    q = D_8016B8E8->q;
+    q = SLOT_PTR(u8, D_8016B8E8->q);
     D_80159624 = q[0x19];
     D_80159510 = q[0x1A];
     D_80162A78 = q[0x1E];

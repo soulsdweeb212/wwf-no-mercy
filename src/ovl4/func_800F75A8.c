@@ -99,7 +99,7 @@ void func_800F75A8(void) {
             return;
         }
         if (!(D_8014F1B0 < f)) {
-            if (!(F(F(D_8016B8E8, u8 *, 0x2E4), u32, 0x3C) & 0x600000) && func_8012E040(0x12C) != 0) {
+            if (!(F(SLOT_PTR(u8, F(D_8016B8E8, SLOT_OF(u8), 0x2E4)), u32, 0x3C) & 0x600000) && func_8012E040(0x12C) != 0) {
                 func_800FCEB4(0x14);
                 return;
             }

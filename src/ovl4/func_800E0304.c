@@ -1,5 +1,9 @@
 #include "common.h"
 
+#ifdef TARGET_PC /* on PC, port.h's records: their addresses take 8 bytes each */
+typedef ModelPart Sprite;
+typedef SceneNode Model;
+#else
 typedef struct Sprite {
     u8 pad0[0x34];
 } Sprite;
@@ -14,6 +18,7 @@ typedef struct Model {
     Node *node;
     u8 pad18[0xDC - 0x18];
 } Model;
+#endif
 
 typedef struct SprPair {
     Model *spr;
@@ -30,16 +35,20 @@ extern s32 D_80144B14[];
 extern s32 D_80144B34[];
 #endif
 extern u16 D_80144B60[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares them */
 extern Model D_80153788;
 extern Model D_80153868;
 extern Sprite D_80153914[];
 extern Sprite D_801539B4[];
+#endif
 extern s16 D_80153A84;
 extern s16 D_80153A86;
+#ifndef TARGET_PC /* on PC, port_decls.h declares them */
 extern Model D_80153A88[];
 extern Model D_80153C40[];
 extern Sprite D_80153E00[][10];
 extern Sprite D_80154210[][10];
+#endif
 extern s16 D_80154620;
 extern s16 D_80154622;
 extern s16 D_80154624[];
@@ -65,15 +74,33 @@ void func_800E0304(void) {
     u32 i;
 
     if (func_80131BA0()) {
+#ifdef TARGET_PC
+        D_80153788.work->key |= 0x80;
+        D_80153868.work->key |= 0x80;
+#else
         D_80153788.node->flags |= 0x80;
         D_80153868.node->flags |= 0x80;
+#endif
     } else if (D_80153A84 > 0) {
+#ifdef TARGET_PC
+        D_80153788.work->key &= ~0x80;
+        D_80153868.work->key &= ~0x80;
+#else
         D_80153788.node->flags &= ~0x80;
         D_80153868.node->flags &= ~0x80;
+#endif
         pair[0].spr = &D_80153788;
+#ifdef TARGET_PC
+        pair[0].tex = &D_80153948[D_80153A84 - 1];
+#else
         pair[0].tex = &D_80153914[D_80153A84];
+#endif
         pair[1].spr = &D_80153868;
+#ifdef TARGET_PC
+        pair[1].tex = &D_801539E8[D_80153A84 - 1];
+#else
         pair[1].tex = &D_801539B4[D_80153A84];
+#endif
         if (func_800DD340(pair, 10.0f, D_80153A86) == 0) {
             D_80153A86++;
         } else {
@@ -83,13 +110,23 @@ void func_800E0304(void) {
 
     if (func_80131BA0()) {
         for (i = 0; i < 2; i++) {
+#ifdef TARGET_PC
+            D_80153A88[i].work->key |= 0x80;
+            D_80153C40[i].work->key |= 0x80;
+#else
             D_80153A88[i].node->flags |= 0x80;
             D_80153C40[i].node->flags |= 0x80;
+#endif
         }
     } else {
         if (D_80154622 >= 10) {
+#ifdef TARGET_PC
+            D_80153A88[0].work->key &= ~0x80;
+            D_80153C40[0].work->key &= ~0x80;
+#else
             D_80153A88[0].node->flags &= ~0x80;
             D_80153C40[0].node->flags &= ~0x80;
+#endif
             pair[0].spr = &D_80153A88[0];
             pair[0].tex = &D_80153E00[0][D_80154628[0]];
             pair[1].spr = &D_80153C40[0];
@@ -97,8 +134,13 @@ void func_800E0304(void) {
             func_800DD5F4(pair, D_80144B60[D_80154624[0]], D_80154620, D_80154622);
         }
         if (D_80154622 > 0) {
+#ifdef TARGET_PC
+            D_80153A88[1].work->key &= ~0x80;
+            D_80153C40[1].work->key &= ~0x80;
+#else
             D_80153A88[1].node->flags &= ~0x80;
             D_80153C40[1].node->flags &= ~0x80;
+#endif
             pair[0].spr = &D_80153A88[1];
             pair[0].tex = &D_80153E00[1][D_80154628[1]];
             pair[1].spr = &D_80153C40[1];

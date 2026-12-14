@@ -19,8 +19,8 @@ typedef struct Obj {
 } Obj;
 typedef struct Task {
     u8 pad0[0x2C];
-    Obj *obj;
-    Obj *other;
+    SLOT_OF(Obj) obj;
+    SLOT_OF(Obj) other;
 } Task;
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
 void func_800EB6D4(Obj *, s32);
@@ -45,7 +45,7 @@ u16 func_800EE768(Task *arg0, s32 input) {
     Obj *o2;
 
     if (input & 0xF00) {
-        o = arg0->obj;
+        o = SLOT_PTR(Obj, arg0->obj);
         if (o->unkEE & 4) {
             base = 0x320E;
         } else {
@@ -68,62 +68,62 @@ u16 func_800EE768(Task *arg0, s32 input) {
                 dir ^= 1;
             }
         }
-        switch (arg0->obj->unkA6) {
+        switch (SLOT_PTR(Obj, arg0->obj)->unkA6) {
         case 0x3208 ... 0x320A:
         case 0x320E ... 0x3216:
-            func_80131BD0(arg0->obj, arg0->obj->unk288);
-            func_8012C00C(arg0->obj, 4.0f);
+            func_80131BD0(SLOT_PTR(Obj, arg0->obj), SLOT_PTR(Obj, arg0->obj)->unk288);
+            func_8012C00C(SLOT_PTR(Obj, arg0->obj), 4.0f);
             func_800EFFB8(arg0, 1);
-            o2 = arg0->obj;
+            o2 = SLOT_PTR(Obj, arg0->obj);
             if (o2->unkA2 > 0) {
                 return func_8012C928(o2, 1.0f, 0, 2);
             }
             if (o2->unkA6 != base + dir) {
                 o2->unkE0 = 0;
             }
-            func_8012F980(arg0->obj, base + dir, 0xE);
+            func_8012F980(SLOT_PTR(Obj, arg0->obj), base + dir, 0xE);
             break;
         }
-        func_8012F848(arg0->obj, func_800EEA14(arg0->obj, dir), 0xE);
-        func_80131BD0(arg0->obj, arg0->obj->unk288);
-        func_8012C00C(arg0->obj, 4.0f);
-        arg0->obj->unkE0 = 0;
-        switch (arg0->obj->unkA6) {
+        func_8012F848(SLOT_PTR(Obj, arg0->obj), func_800EEA14(SLOT_PTR(Obj, arg0->obj), dir), 0xE);
+        func_80131BD0(SLOT_PTR(Obj, arg0->obj), SLOT_PTR(Obj, arg0->obj)->unk288);
+        func_8012C00C(SLOT_PTR(Obj, arg0->obj), 4.0f);
+        SLOT_PTR(Obj, arg0->obj)->unkE0 = 0;
+        switch (SLOT_PTR(Obj, arg0->obj)->unkA6) {
         case 0x3207: case 0x3212: case 0x3213: case 0x3214: case 0x3215: case 0x3216:
-            func_8011D05C(arg0->obj, -5);
+            func_8011D05C(SLOT_PTR(Obj, arg0->obj), -5);
             break;
         case 0x3209: case 0x320A:
-            func_8011D05C(arg0->obj, -3);
+            func_8011D05C(SLOT_PTR(Obj, arg0->obj), -3);
             break;
         }
-        if (arg0->obj->unkEE & 1) {
-            func_8012F848(arg0->obj, 0x323D, 0xE);
-            func_800EB6D4(arg0->obj, 0xC6);
+        if (SLOT_PTR(Obj, arg0->obj)->unkEE & 1) {
+            func_8012F848(SLOT_PTR(Obj, arg0->obj), 0x323D, 0xE);
+            func_800EB6D4(SLOT_PTR(Obj, arg0->obj), 0xC6);
         }
     } else {
-        arg0->obj->unkE0 = 0;
-        if (arg0->obj->unkA6 != 0x3204) {
-            func_80131BD0(arg0->obj, arg0->obj->unk288);
-            func_8012C00C(arg0->obj, 4.0f);
-            if (arg0->obj->unkA2 <= 0) {
-                func_8012F848(arg0->obj, 0x3204, 0xE);
+        SLOT_PTR(Obj, arg0->obj)->unkE0 = 0;
+        if (SLOT_PTR(Obj, arg0->obj)->unkA6 != 0x3204) {
+            func_80131BD0(SLOT_PTR(Obj, arg0->obj), SLOT_PTR(Obj, arg0->obj)->unk288);
+            func_8012C00C(SLOT_PTR(Obj, arg0->obj), 4.0f);
+            if (SLOT_PTR(Obj, arg0->obj)->unkA2 <= 0) {
+                func_8012F848(SLOT_PTR(Obj, arg0->obj), 0x3204, 0xE);
             }
             func_800EFFB8(arg0, 1);
         } else {
-            if (arg0->obj->unkA2 == 1) {
-                func_8011D05C(arg0->obj, -2);
+            if (SLOT_PTR(Obj, arg0->obj)->unkA2 == 1) {
+                func_8011D05C(SLOT_PTR(Obj, arg0->obj), -2);
             }
-            if (arg0->obj->unkEE & 1) {
-                func_8012F848(arg0->obj, 0x323D, 0xE);
-                func_800EB6D4(arg0->obj, 0xC6);
+            if (SLOT_PTR(Obj, arg0->obj)->unkEE & 1) {
+                func_8012F848(SLOT_PTR(Obj, arg0->obj), 0x323D, 0xE);
+                func_800EB6D4(SLOT_PTR(Obj, arg0->obj), 0xC6);
             } else {
-                if (arg0->other->unk14 == 0x6E && arg0->obj->unk64 == arg0->other->unk64) {
-                    func_8012C00C(arg0->obj, 6.0f);
+                if (SLOT_PTR(Obj, arg0->other)->unk14 == 0x6E && SLOT_PTR(Obj, arg0->obj)->unk64 == SLOT_PTR(Obj, arg0->other)->unk64) {
+                    func_8012C00C(SLOT_PTR(Obj, arg0->obj), 6.0f);
                 }
                 func_800EFFB8(arg0, 0);
             }
         }
     }
-    o2 = arg0->obj;
+    o2 = SLOT_PTR(Obj, arg0->obj);
     return func_8012C928(o2, 1.0f, 0, 2);
 }

@@ -5,7 +5,7 @@ typedef struct Obj_80131C40
   u8 p0[0x82];
   u16 unk82;
   u8 p84[0x2E4 - 0x84];
-  s8 *unk2E4;
+  SLOT_OF(s8) unk2E4;
 } Obj;
 extern f32 func_8011CC80(void *, s32);
 extern f32 D_8014DB90[];
@@ -26,7 +26,7 @@ f32 func_80131C40(Obj *arg0, s32 arg1)
   f32 b;
   f32 v;
   s32 t;
-  s1 = *arg0->unk2E4;
+  s1 = *SLOT_PTR(s8, arg0->unk2E4);
   switch (s1)
   {
     case 1:
@@ -52,7 +52,11 @@ f32 func_80131C40(Obj *arg0, s32 arg1)
       break;
     }
     s1--;
+#ifdef TARGET_PC
+    new_var++; /* PC: C does not define the line below; a PC compiler leaves new_var as it is, the N64's steps it */
+#else
     new_var = new_var++;
+#endif
   }
 
   a = inline_fn(s1);

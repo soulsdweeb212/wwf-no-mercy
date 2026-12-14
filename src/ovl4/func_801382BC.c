@@ -21,7 +21,7 @@ typedef struct Task {
     char pad0[0x20];
     u16 unk20;
     char pad22[0xA];
-    Man *unk2C;
+    SLOT_OF(Man) unk2C;
 } Task;
 extern s32 D_80097EC0;
 extern s32 D_800A9950;
@@ -37,32 +37,32 @@ s32 func_801382BC(Task *arg0) {
     Man *partner;
     s32 side;
 
-    if ((D_80097EC0 & 0x2000) && !(D_800A9950 & 0x40) && arg0->unk2C->unkC != arg0->unk2C->unk9E) {
-        partner = &D_80159990[arg0->unk2C->unkC];
-        if ((arg0->unk2C->unk82 & 1) && (arg0->unk2C->unkE9 & 0x10)) {
-            if (func_801381E0(partner) && func_801384A0(arg0->unk2C, partner)) {
+    if ((D_80097EC0 & 0x2000) && !(D_800A9950 & 0x40) && SLOT_PTR(Man, arg0->unk2C)->unkC != SLOT_PTR(Man, arg0->unk2C)->unk9E) {
+        partner = &D_80159990[SLOT_PTR(Man, arg0->unk2C)->unkC];
+        if ((SLOT_PTR(Man, arg0->unk2C)->unk82 & 1) && (SLOT_PTR(Man, arg0->unk2C)->unkE9 & 0x10)) {
+            if (func_801381E0(partner) && func_801384A0(SLOT_PTR(Man, arg0->unk2C), partner)) {
                 if ((partner->unkF2 & 8) && (arg0->unk20 & D_8014D218[partner->unk60])) {
-                    func_801384E4(arg0->unk2C, partner, 0);
+                    func_801384E4(SLOT_PTR(Man, arg0->unk2C), partner, 0);
                     return 1;
                 }
                 if (partner->unkF2 & 0x10) {
-                    side = ((arg0->unk2C->unkE9 & 0x20) == 0) * 2;
+                    side = ((SLOT_PTR(Man, arg0->unk2C)->unkE9 & 0x20) == 0) * 2;
                     if ((arg0->unk20 & D_8014D228[side]) == D_8014D228[side]) {
-                        func_801384E4(arg0->unk2C, partner, 1);
+                        func_801384E4(SLOT_PTR(Man, arg0->unk2C), partner, 1);
                         return 1;
                     }
                 }
             }
         }
-        if (!(arg0->unk2C->unkE9 & 0x10)) {
-            if (func_801381E0(arg0->unk2C) && func_801384A0(arg0->unk2C, partner)) {
+        if (!(SLOT_PTR(Man, arg0->unk2C)->unkE9 & 0x10)) {
+            if (func_801381E0(SLOT_PTR(Man, arg0->unk2C)) && func_801384A0(SLOT_PTR(Man, arg0->unk2C), partner)) {
                 if (partner->unk14 == 1 && (partner->unk82 & 1)) {
-                    if (arg0->unk2C->unk14 == 0xA) {
-                        func_801384E4(arg0->unk2C, partner, 1);
+                    if (SLOT_PTR(Man, arg0->unk2C)->unk14 == 0xA) {
+                        func_801384E4(SLOT_PTR(Man, arg0->unk2C), partner, 1);
                         return 1;
                     }
-                    if (arg0->unk2C->unk82 & 2) {
-                        func_801384E4(arg0->unk2C, partner, 0);
+                    if (SLOT_PTR(Man, arg0->unk2C)->unk82 & 2) {
+                        func_801384E4(SLOT_PTR(Man, arg0->unk2C), partner, 0);
                         return 1;
                     }
                 }

@@ -16,13 +16,20 @@ typedef struct Task {
     u8 pad0[0x20];
     u16 unk20;
     u8 pad22[0x2C - 0x22];
-    Obj *obj;
+    SLOT_OF(Obj) obj;
 } Task;
 typedef struct Entry {
     u16 flags;
     u8 pad[0xB4 - 2];
 } Entry;
+#ifdef TARGET_PC
+/* PC: D_8016AE30 is inside the records at D_8016AE10. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through the records. */
+extern u8 D_8016AE10[];
+#define D_8016AE30 ((Entry *)(D_8016AE10 + 0x20))
+#else
 extern Entry D_8016AE30[];
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 and func_800EBA84 */
 void func_800EB6D4(Obj *, s32);
 void func_800EBA84(Obj *, s32, s32, s32);
@@ -40,7 +47,7 @@ void func_8012F848(Obj *, s32, s32);
 s32 func_80130364(Task *, s32, s32);
 
 void func_800E8A70(Task *arg0) {
-    Obj *o = arg0->obj;
+    Obj *o = SLOT_PTR(Obj, arg0->obj);
     s16 v;
 
     if (o->state < 5) {

@@ -57,8 +57,8 @@ typedef struct Brain {
     u16 unk82;
     u16 unk84;
     s16 unk86;
-    E24 *unk88;
-    Pair8 *unk8C;
+    SLOT_OF(E24) unk88;
+    SLOT_OF(Pair8) unk8C;
     f32 unk90;
     char pad94[6];
     s16 unk9A;
@@ -111,7 +111,7 @@ typedef struct Man {
     char pad110[0x10];
     Vec3 unk120;
     char pad12C[0x1B8];
-    Rec *unk2E4;
+    SLOT_OF(Rec) unk2E4;
     char pad2E8[0x70];
 } Man;
 
@@ -125,7 +125,14 @@ void func_800FCEB4(s32);
 s32 func_8012E040(s32);
 
 extern Man *D_8016B71C;
+#ifdef TARGET_PC
+/* PC: D_80145F58 is inside the object at D_80145F38. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+extern u8 D_80145F38[];
+#define D_80145F58 ((u16 *)(D_80145F38 + 0x20))
+#else
 extern u16 D_80145F58[];
+#endif
 extern u16 D_8014D220[];
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA74 */
 f32 func_8012EA74(Vec3 *, Vec3 *);

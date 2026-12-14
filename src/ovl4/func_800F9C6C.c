@@ -17,7 +17,7 @@ s32 func_800F9C6C(void) {
 }
 
 typedef struct { u8 pad0[0x38]; u32 f38; u16 f3C; } B2E4;
-typedef struct { u8 pad[0xEE]; u8 fEE; u8 pad2[0x2E4-0xEF]; B2E4 *f2E4; } B8E8;
+typedef struct { u8 pad[0xEE]; u8 fEE; u8 pad2[0x2E4-0xEF]; SLOT_OF(B2E4) f2E4; } B8E8;
 typedef struct { u8 pad[0x48]; s32 f48; s16 f50; u8 pad2[0x82-0x52]; u16 f82; } A6F0;
 extern A6F0 *D_8015A6F0;
 extern B8E8 *D_8016B8E8;

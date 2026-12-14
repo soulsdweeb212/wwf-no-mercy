@@ -19,10 +19,10 @@ typedef struct
 typedef struct 
 {
   u8 pad0[0x2C];
-  O *a;
-  O *b;
+  SLOT_OF(O) a;
+  SLOT_OF(O) b;
   u8 pad34[8];
-  void *f3C;
+  SLOT_OF(void) f3C;
 } P;
 typedef struct 
 {
@@ -44,18 +44,18 @@ s32 func_8012A308(P *p)
 {
   V sp18;
   V sp28;
-  if (p->a->fD0 >= 10)
+  if (SLOT_PTR(O, p->a)->fD0 >= 10)
   {
-    p->a->f10C = p->a->f2B0;
-    func_8012E374(((u8 *) p->b) + 0x2A0, ((u8 *) p->a) + 0x2A0, p->b->f10C, &sp18);
-    sp18.y = p->a->f100;
-    func_8012ECA0(&p->a->fFC, &sp18, &sp28);
-    func_80131BD0(p->a, &sp28);
+    SLOT_PTR(O, p->a)->f10C = SLOT_PTR(O, p->a)->f2B0;
+    func_8012E374(((u8 *) SLOT_PTR(O, p->b)) + 0x2A0, ((u8 *) SLOT_PTR(O, p->a)) + 0x2A0, SLOT_PTR(O, p->b)->f10C, &sp18);
+    sp18.y = SLOT_PTR(O, p->a)->f100;
+    func_8012ECA0(&SLOT_PTR(O, p->a)->fFC, &sp18, &sp28);
+    func_80131BD0(SLOT_PTR(void, p->a), &sp28);
     return 1;
   }
-  func_80131BD0(p->a, ((u8 *) p->a) + 0x288);
-  p->a->f10C = func_8012E13C(p->a->f10C, p->a->f298);
-  func_8012C9F4(p->a, p->a, p->f3C, 4.0f, ((u8 *) p->b) + 0x2A0, 0xFFFFE);
-  p->a->fD0++;
+  func_80131BD0(SLOT_PTR(void, p->a), ((u8 *) SLOT_PTR(O, p->a)) + 0x288);
+  SLOT_PTR(O, p->a)->f10C = func_8012E13C(SLOT_PTR(O, p->a)->f10C, SLOT_PTR(O, p->a)->f298);
+  func_8012C9F4(SLOT_PTR(void, p->a), SLOT_PTR(void, p->a), SLOT_PTR(void, p->f3C), 4.0f, ((u8 *) SLOT_PTR(O, p->b)) + 0x2A0, 0xFFFFE);
+  SLOT_PTR(O, p->a)->fD0++;
   return 0;
 }

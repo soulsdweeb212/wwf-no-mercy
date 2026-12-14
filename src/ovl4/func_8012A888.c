@@ -9,7 +9,7 @@ typedef struct Wall {
     u16 unk26;
     u16 unk28;
     s16 pad2A;
-    struct Wall *unk2C;
+    SLOT_OF(struct Wall) unk2C;
 } Wall;                                  /* 0x30 */
 typedef struct Item {
     s32 unk0;
@@ -49,7 +49,7 @@ typedef struct Man {
 } Man;                                   /* 0x358 */
 typedef struct Task {
     char pad0[0x2C];
-    Man *unk2C;
+    SLOT_OF(Man) unk2C;
 } Task;
 
 extern Item D_8016AE10[];
@@ -79,7 +79,7 @@ s32 func_80132374(Task *, Vec3 *, s32);
 void func_80143B94(s32, Wall *);
 
 void func_8012A888(Task *arg0) {
-    Man *man = arg0->unk2C;
+    Man *man = SLOT_PTR(Man, arg0->unk2C);
     Vec3 v;
     Vec3 target;
     Vec3 old;
@@ -115,17 +115,17 @@ void func_8012A888(Task *arg0) {
             man->unk18++;
         }
         old = man->unkFC;
-        func_8012C928(arg0->unk2C, 8.0f, 0, 2);
+        func_8012C928(SLOT_PTR(void, arg0->unk2C), 8.0f, 0, 2);
         func_8012ECA0(&old, &man->unkFC, &v);
         func_8012EE14(&D_8016AE10[man->unk3C].unk44, &v, &D_8016AE10[man->unk3C].unk44);
         break;
     case 2:
         man->unk82 |= 8;
         old = man->unkFC;
-        func_8012C928(arg0->unk2C, 8.0f, 0, 2);
+        func_8012C928(SLOT_PTR(void, arg0->unk2C), 8.0f, 0, 2);
         func_8012ECA0(&old, &man->unkFC, &v);
         func_8012EE14(&D_8016AE10[man->unk3C].unk44, &v, &D_8016AE10[man->unk3C].unk44);
-        if (!func_8012A400(arg0->unk2C) && func_8012F660(arg0, 0)) {
+        if (!func_8012A400(SLOT_PTR(Man, arg0->unk2C)) && func_8012F660(arg0, 0)) {
             man->unk48++;
         }
         break;

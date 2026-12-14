@@ -2,7 +2,11 @@
 
 extern s8 D_8014DB28[];
 s32 func_8013061C(u8 *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    s32 v = *(s32 *)((u8 *)SLOT_TO_PTR(*(u32 *)(arg0 + 0x2E4)) + 0x34); /* PC: the field at 0x2E4 holds a handle */
+#else
     s32 v = *(s32 *)(*(u8 **)(arg0 + 0x2E4) + 0x34);
+#endif
     s32 r = arg1;
     if (v & 0x3F8) {
         r = r & -((v & 8) == 0);

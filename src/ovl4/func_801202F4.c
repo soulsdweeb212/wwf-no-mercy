@@ -11,7 +11,11 @@ extern int func_8012ED34(float, float);
 #endif
 
 int func_801202F4(char *arg0) {
+#ifdef TARGET_PC
+    char *q = SLOT_PTR(char, *(u32 *)(arg0 + 0x348)); /* PC: the field holds a 4-byte handle of the address */
+#else
     char *q = *(char **)(arg0 + 0x348);
+#endif
     int a, d;
     u32 f;
     a = func_8012E13C(func_8012ED34(*(float *)(q + 0x18), *(float *)(q + 0x20)), 0x800);

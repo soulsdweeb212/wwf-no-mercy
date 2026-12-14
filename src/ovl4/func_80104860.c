@@ -27,7 +27,7 @@ typedef struct {
     char pad1C[0xF8];
     Vec3f unk114[0x10];
     char pad1D4[0x13C];
-    S310 *unk310;
+    SLOT_OF(S310) unk310;
 } S9618;
 typedef struct {
     char pad0[0x154];
@@ -70,7 +70,7 @@ void func_80104860(void) {
         D_8015A6F0->unk18 = func_80104B2C();
         D_8015A6F0->unk9A = 0;
         for (i = 0; i < 3; i++) {
-            s8 c = D_80159618->unk310->unkD[i];
+            s8 c = SLOT_PTR(S310, D_80159618->unk310)->unkD[i];
             if (c == 0x14) {
                 D_8015A6F0->unk94[D_8015A6F0->unk9A] = 9;
                 D_8015A6F0->unk94[++D_8015A6F0->unk9A] = 0x11;

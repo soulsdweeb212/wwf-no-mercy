@@ -34,9 +34,9 @@ typedef struct Man {
     char padE5[9];
     u8 unkEE;
     char padEF[0x1F5];
-    Looks *unk2E4;
+    SLOT_OF(Looks) unk2E4;
     char pad2E8[0x28];
-    Move *unk310;
+    SLOT_OF(Move) unk310;
     char pad314[0x44];
 } Man;                                  /* 0x358 */
 
@@ -71,7 +71,7 @@ s32 func_801128C8(Man *arg0, Man *arg1, int kind) { /* int, not s32: the call wi
         }
         break;
     case 1:
-        diff = (s8)(arg0->unk2E4->unk15 / 3) - (s8)(arg1->unk2E4->unk15 / 3);
+        diff = (s8)(SLOT_PTR(Looks, arg0->unk2E4)->unk15 / 3) - (s8)(SLOT_PTR(Looks, arg1->unk2E4)->unk15 / 3);
         for (i = 0;; i++) {
             if (arg0->unkAE >= D_8014620C[i].limit) {
                 chance = D_8014620C[i].value;
@@ -89,7 +89,7 @@ s32 func_801128C8(Man *arg0, Man *arg1, int kind) { /* int, not s32: the call wi
                 break;
             }
         }
-        if (arg0->unk2E4->unk34 & 0x1000) {
+        if (SLOT_PTR(Looks, arg0->unk2E4)->unk34 & 0x1000) {
             return func_801128C8(arg0, arg1, 8);
         }
         break;
@@ -113,18 +113,18 @@ s32 func_801128C8(Man *arg0, Man *arg1, int kind) { /* int, not s32: the call wi
         }
         break;
     case 4:
-        chance = 15 - arg0->unk310->unk9 - arg1->unk2E4->unk2 - (s16)(arg0->unkAE / 30);
+        chance = 15 - SLOT_PTR(Move, arg0->unk310)->unk9 - SLOT_PTR(Looks, arg1->unk2E4)->unk2 - (s16)(arg0->unkAE / 30);
         chance = 1.0 / chance * 1000.0;
         break;
     case 5:
         if (func_8011CD3C(arg1) >= 25) {
             chance = 0;
         } else {
-            chance = D_80146270[arg0->unk310->unkA];
+            chance = D_80146270[SLOT_PTR(Move, arg0->unk310)->unkA];
         }
         break;
     case 6:
-        chance = D_80146288[arg0->unk2E4->unk7] + (arg0->unk58 - 1) * 6;
+        chance = D_80146288[SLOT_PTR(Looks, arg0->unk2E4)->unk7] + (arg0->unk58 - 1) * 6;
         chance = 1.0 / (f32)chance * 1000.0;
         break;
     case 7:
@@ -146,13 +146,13 @@ s32 func_801128C8(Man *arg0, Man *arg1, int kind) { /* int, not s32: the call wi
         chance = 500 - chance * 10;
         break;
     case 9:
-        chance = 1.0 / (4 - arg0->unk2E4->unk6) * 1000.0;
+        chance = 1.0 / (4 - SLOT_PTR(Looks, arg0->unk2E4)->unk6) * 1000.0;
         break;
     case 10:
         if (arg0->unkEE & 4) {
             chance = 1000;
         } else {
-            diff = (s8)(arg1->unk2E4->unk15 / 3) - (s8)(arg0->unk2E4->unk15 / 3);
+            diff = (s8)(SLOT_PTR(Looks, arg1->unk2E4)->unk15 / 3) - (s8)(SLOT_PTR(Looks, arg0->unk2E4)->unk15 / 3);
             if (diff >= 0) {
                 diff++;
             } else {

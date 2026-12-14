@@ -32,7 +32,7 @@ typedef struct Man { /* 0x358 bytes, D_80159990[] */
     u8 pad110[0x10];
     Vec3 unk120;
     u8 pad12C[0x21C];
-    Wall *unk348;
+    SLOT_OF(Wall) unk348;
 } Man;
 
 typedef struct Task {
@@ -40,10 +40,10 @@ typedef struct Task {
     u16 unk20;
     u16 unk22;
     u8 pad24[8];
-    Man *unk2C;
-    Man *unk30;
-    Man *unk34;
-    Man *unk38;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
+    SLOT_OF(Man) unk34;
+    SLOT_OF(Man) unk38;
 } Task;
 
 extern s32 D_80097EC0;
@@ -83,7 +83,7 @@ void func_80132FFC(Man *, u16, u16, s32);
 s32 func_8013F820(Man *);
 
 void func_800E873C(Task *arg0) {
-    Man *man = arg0->unk2C;
+    Man *man = SLOT_PTR(Man, arg0->unk2C);
     Vec3 dir;
     f32 dot;
     s32 anim;
@@ -92,13 +92,13 @@ void func_800E873C(Task *arg0) {
     switch (man->unk18) {
     case 0:
         if (!(man->unk74 & 0x80000)) {
-            func_80112074(arg0->unk38, man);
+            func_80112074(SLOT_PTR(Man, arg0->unk38), man);
         }
         if (man->unk74 & 0x20) {
             anim = 0x2F1C;
         } else if (man->unk74 & 0x8000000) {
             anim = 0x3243;
-            func_80017780(man->unk9E, func_800EE4D4(man->unk348));
+            func_80017780(man->unk9E, func_800EE4D4(SLOT_PTR(Wall, man->unk348)));
         } else if (man->unk74 & 0x1300000) {
             anim = 0x30FD;
         } else if (man->unk74 & 0x400000) {
@@ -114,7 +114,7 @@ void func_800E873C(Task *arg0) {
         func_8012C00C(man, 4.0f);
         if (!(man->unk70 & 0x20000) && func_8012C928(man, 2.0f, 0, 0x4082)) {
             func_8012EAC4(man->unk10C, 1.0f, &dir);
-            dot = func_8012EF14(&man->unk348->unk18, &dir);
+            dot = func_8012EF14(&SLOT_PTR(Wall, man->unk348)->unk18, &dir);
             if ((man->unk82 & 1) && man->unkA4 < 0xB) {
                 if (man->unkA4 >= 5 && func_8012E040(0x320) && dot > 0.93969262) {
                     func_800EB6D4(man, 0x17);
@@ -139,7 +139,7 @@ void func_800E873C(Task *arg0) {
                     }
                 }
             }
-            if ((man->unk348->unk28 & 0x400) && func_8012E0F0(dot) > 0.707106781) {
+            if ((SLOT_PTR(Wall, man->unk348)->unk28 & 0x400) && func_8012E0F0(dot) > 0.707106781) {
                 func_800EB6D4(man, 0xC1);
                 if (dot < 0.0) {
                     man->unk84 |= 1;

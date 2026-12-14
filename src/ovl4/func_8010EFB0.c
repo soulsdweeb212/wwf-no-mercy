@@ -51,8 +51,8 @@ typedef struct A {
     char pad4[0x1C];
     u16 unk20;
     char pad22[0xA];
-    O *unk2C;
-    O *unk30;
+    SLOT_OF(O) unk2C;
+    SLOT_OF(O) unk30;
 } A;
 extern s32 D_801590D0[];
 extern V3 D_8014D1A8[];
@@ -98,7 +98,7 @@ void func_8010EFB0(A *a) {
     s32 s1;
     s32 r;
 
-    o = a->unk2C;
+    o = SLOT_PTR(O, a->unk2C);
     o->unk80 |= 0x20;
     func_80137FD0(o);
     switch (o->unk18) {
@@ -200,16 +200,16 @@ void func_8010EFB0(A *a) {
         func_80131BD0(o, o->unk288);
         func_8012C00C(o, 4.0f);
         func_8012C928(o, 1.0f, 0, 0x22);
-        if (o->unkA4 >= o->unk2F6 && (o->unk82 & a->unk30->unk82 & 5) && a->unk30->unk8 == o->unk9E) {
-            switch (a->unk30->unk14) {
+        if (o->unkA4 >= o->unk2F6 && (o->unk82 & SLOT_PTR(O, a->unk30)->unk82 & 5) && SLOT_PTR(O, a->unk30)->unk8 == o->unk9E) {
+            switch (SLOT_PTR(O, a->unk30)->unk14) {
             case 34:
-                if (a->unk30->unk18 < 2) break;
+                if (SLOT_PTR(O, a->unk30)->unk18 < 2) break;
             case 7: case 8: case 35: case 36: case 37: case 38: case 39:
-                if (a->unk30->unkA4 >= a->unk30->unk2F0 &&
-                    a->unk30->unk2F1 >= a->unk30->unkA4 && o->unk2B8 < D_80150838 &&
-                    func_8012E0DC(func_8012E294(o->unk10C, a->unk30->unk10C)) >= 0x2AB &&
+                if (SLOT_PTR(O, a->unk30)->unkA4 >= SLOT_PTR(O, a->unk30)->unk2F0 &&
+                    SLOT_PTR(O, a->unk30)->unk2F1 >= SLOT_PTR(O, a->unk30)->unkA4 && o->unk2B8 < D_80150838 &&
+                    func_8012E0DC(func_8012E294(o->unk10C, SLOT_PTR(O, a->unk30)->unk10C)) >= 0x2AB &&
                     (u32)(func_8012E294(o->unk10C, o->unk24) + 0x5FF) < 0x51C) {
-                    a->unk30->unk8E |= 0x40;
+                    SLOT_PTR(O, a->unk30)->unk8E |= 0x40;
                 }
                 break;
             }

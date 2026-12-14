@@ -2,8 +2,15 @@
 
 extern u8 D_80052884[];
 extern u8 D_80084410[];
+#ifdef TARGET_PC
+/* PC: these names are inside the object at D_80084410. Variables of their own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+#define D_80084438 (D_80084410 + 0x28)
+#define D_80084460 (D_80084410 + 0x50)
+#else
 extern u8 D_80084438[];
 extern u8 D_80084460[];
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800220D0 */
 void func_800220D0(void *, s32, s32, f32, f32, f32);
 #endif

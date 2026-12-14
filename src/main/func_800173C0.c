@@ -1,6 +1,13 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the smallest index, 0x401, is the table at 0x8004838E, 0x3E bytes into the data at D_80048350. On the PC the two
+ * names would be separate variables, so the PC counts from D_80048350. */
+extern u8 D_80048350[];
+#define D_80047B8C ((u16 *)((uptr)D_80048350 - 0x7C4))
+#else
 extern u16 D_80047B8C[];
+#endif
 extern s32 func_8000367C(s32, s32, s32, s32, s32);
 
 s32 func_800173C0(s32 a) {

@@ -1,5 +1,11 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the records are port.h's SceneNode and WorkBlock, whose fields have other names than here. */
+typedef SceneNode Model;
+#define node work
+#define flags unk18
+#else
 typedef struct {
     s32 unk0;
     char pad4[0x20];
@@ -18,6 +24,7 @@ typedef struct Model {
     f32 mtx[4][4]; /* 0x1C */
     char pad5C[0x80];
 } Model;
+#endif
 
 #ifdef TARGET_PC
 /* PC: the records are port.h's ModelPart, which is larger than on the N64. */
@@ -62,8 +69,10 @@ extern s16 D_80050040[], D_80050044[], D_80050064[], D_80050068[], D_80050070[],
 extern u16 D_80050048[], D_8005006C[], D_80050084[], D_8005009C[], D_800500B0[], D_8005034C[], D_8005035C[];
 extern s16 D_800507B4[], D_800507C4[];
 extern u16 *D_800507D4[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares these arrays and single records */
 extern Model D_800785B0[], D_8007A290, D_8007A3B0[], D_8007AB28;
 extern Sprite D_80079B30[], D_8007A048[], D_8007A080[], D_8007A228[], D_8007A370[], D_8007A9B8[], D_8007AC08[];
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares D_8007A044, D_8007A07C, D_8007A220, D_8007A36C and D_8007AC04 */
 extern s32 D_8007A044, D_8007A07C, D_8007A220, D_8007A36C, D_8007AC04;
 #endif
@@ -102,14 +111,28 @@ void func_8001B548(s16 arg0) {
         arena = arg0;
     }
     if (D_80097EC0 & 0x10000) {
+#ifdef TARGET_PC
+        D_8007A044 = func_80010314(&D_8007A048, D_80050044, D_80050048, 1);
+#else
         D_8007A044 = func_80010314(D_8007A048, D_80050044, D_80050048, 1);
+#endif
         D_8007A07C = func_80010314(D_8007A080, D_800507C4, D_800507D4[arena], 8);
         D_8007A220 = func_80010314(D_8007A228, D_80050068, D_8005006C, 2);
+#ifdef TARGET_PC
+        D_8007AC04 = func_80010314(&D_8007AC08, D_80050348, D_8005035C, 1);
+        func_8001AEE0(D_8007AC04);
+        func_8001AF80(&D_8007AC08, 0xFF, 0);
+#else
         D_8007AC04 = func_80010314(D_8007AC08, D_80050348, D_8005035C, 1);
         func_8001AEE0(D_8007AC04);
         func_8001AF80(D_8007AC08, 0xFF, 0);
+#endif
     } else {
+#ifdef TARGET_PC
+        D_8007A044 = func_80010314(&D_8007A048, D_80050040, D_80050048, 1);
+#else
         D_8007A044 = func_80010314(D_8007A048, D_80050040, D_80050048, 1);
+#endif
         D_8007A07C = func_80010314(D_8007A080, D_800507B4, D_800507D4[arena], 8);
         if (D_8007D798 != 0x1E) {
             D_8007A220 = func_80010314(D_8007A228, D_80050064, D_8005006C, 2);
@@ -117,7 +140,11 @@ void func_8001B548(s16 arg0) {
         D_8007AC04 = 0;
     }
     func_8000C548(model, sprite++, 6, 0.0f, 0.0f, 0.0f);
+#ifdef TARGET_PC
+    func_8001062C(model, &D_8007A048, D_8007A044, 0);
+#else
     func_8001062C(model, D_8007A048, D_8007A044, 0);
+#endif
     func_8000161C(model);
     model->node->unk24 = 0.0f;
     model->next = model + 1;
@@ -152,7 +179,11 @@ void func_8001B548(s16 arg0) {
                 func_8000C58C(model, sprite, 0, D_800500A0[k], 0, 0, model + 1);
             }
             func_8000CA18(sprite, D_800500B0[k] + 1, D_800500B0[k]);
+#ifdef TARGET_PC
+            func_80038900(mtx, model->local, model->local);
+#else
             func_80038900(mtx, model->mtx, model->mtx);
+#endif
             if (((D_80097EC0 >> 16) & 1) & (k == 2)) {
                 model->flags |= 0x80;
             }
@@ -163,8 +194,13 @@ void func_8001B548(s16 arg0) {
     model = &D_8007A290;
     func_800015B4(model, 0, 0.0f, 0.0f, 0.0f);
     if (D_80097EC0 & 0x100000) {
+#ifdef TARGET_PC
+        D_8007A36C = func_80010314(&D_8007A370, D_80050098, D_8005009C, 1);
+        func_8001062C(model, &D_8007A370, D_8007A36C, 0);
+#else
         D_8007A36C = func_80010314(D_8007A370, D_80050098, D_8005009C, 1);
         func_8001062C(model, D_8007A370, D_8007A36C, 0);
+#endif
         func_8000161C(model);
         D_8007A290.node->unk24 = 0.0f;
         D_8007A290.next = NULL;
@@ -201,7 +237,11 @@ void func_8001B548(s16 arg0) {
         }
         func_80002268(D_8007A3B0);
         model = &D_8007AB28;
+#ifdef TARGET_PC
+        sprite = &D_8007AC08;
+#else
         sprite = D_8007AC08;
+#endif
         func_800015B4(model, 0, 0.0f, 0.0f, 0.0f);
         if (D_8007AC04 != 0) {
             func_8001062C(model, sprite, D_8007AC04, 0);

@@ -22,7 +22,7 @@ typedef struct {
     char pad81[1];
     u16 unk82;
     char pad84[8];
-    Tb *unk8C;
+    SLOT_OF(Tb) unk8C;
     char pad90[0x10];
     f32 unkA0;
 } Pl;
@@ -60,7 +60,7 @@ void func_800FEE64(void) {
             } else {
                 p->unk10 = 0x4000;
             }
-            D_8015A6F0->unkA0 = D_8015A6F0->unk8C[14].a;
+            D_8015A6F0->unkA0 = SLOT_PTR(Tb, D_8015A6F0->unk8C)[14].a;
         } else {
             s = func_800FF1B4();
             if (D_8016B718[D_8016B8E8->unk9E] != 0 || (D_8015A6F0->unk80 & 1)) {
@@ -81,7 +81,7 @@ void func_800FEE64(void) {
                 D_8015A6F0->unk10 = func_800FE7C8(2, 2, &t);
             }
             p = D_8015A6F0;
-            p->unkA0 = p->unk8C[t].a;
+            p->unkA0 = SLOT_PTR(Tb, p->unk8C)[t].a;
         }
         D_8015A6F0->state++;
         break;

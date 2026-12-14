@@ -11,11 +11,11 @@ typedef struct {
     u16 h80;
     u16 h82;
     char p84[0x310 - 0x84];
-    W *w310;
+    SLOT_OF(W) w310;
     char p314[0x358 - 0x314];
 } P;
 typedef struct { char p[0x38]; u32 f38; } H;
-typedef struct { char p[0x2E4]; H *h2E4; } G;
+typedef struct { char p[0x2E4]; SLOT_OF(H) h2E4; } G;
 extern P D_80159990[];
 s32 func_800EDACC(G *, P *, s32);
 
@@ -38,9 +38,9 @@ s32 func_8013B884(G *a, P *b) {
         case 0x4A:
         case 0x4B:
             if (b->h80 & 0x40) {
-                m = b->w310->fl;
+                m = SLOT_PTR(W, b->w310)->fl;
             } else {
-                m = D_80159990[b->id].w310->fl;
+                m = SLOT_PTR(W, D_80159990[b->id].w310)->fl;
             }
             if (m & 0x800000) {
                 v = 0x111;
@@ -67,7 +67,7 @@ s32 func_8013B884(G *a, P *b) {
     if (v == 0x111) m = 0x20000;
     if (v == 0x112) m = 0x40000;
     if (v == 0x119) m = 0x400000;
-    if (!(a->h2E4->f38 & m)) {
+    if (!(SLOT_PTR(H, a->h2E4)->f38 & m)) {
         v = 0;
     }
     return v;

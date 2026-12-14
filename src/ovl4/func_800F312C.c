@@ -57,8 +57,8 @@ typedef struct Brain {
     u16 unk82;
     u16 unk84;
     s16 unk86;
-    E24 *unk88;
-    Pair8 *unk8C;
+    SLOT_OF(E24) unk88;
+    SLOT_OF(Pair8) unk8C;
     f32 unk90;
     char pad94[6];
     s16 unk9A;
@@ -115,7 +115,7 @@ typedef struct Man {
     char pad110[0x10];
     Vec3 unk120;
     char pad12C[0x1B8];
-    Rec *unk2E4;
+    SLOT_OF(Rec) unk2E4;
     char pad2E8[0x70];
 } Man;
 
@@ -231,7 +231,7 @@ void func_800F312C(void) {
                     if (func_800F6798()) {
                         return;
                     }
-                } else if ((D_8016B8E8->unk2E4->unk38 & mask) && func_800F6524()) {
+                } else if ((SLOT_PTR(Rec, D_8016B8E8->unk2E4)->unk38 & mask) && func_800F6524()) {
                     return;
                 }
             }

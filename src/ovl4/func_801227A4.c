@@ -27,7 +27,7 @@ typedef struct Man {
     char padEF[0x4];
     u8 unkF3;
     char padF4[0x1F0];
-    Looks *unk2E4;
+    SLOT_OF(Looks) unk2E4;
     char pad2E8[0x7];
     u8 unk2EF;
     char pad2F0[0x14];
@@ -35,7 +35,7 @@ typedef struct Man {
     char pad305[0x3];
     s16 unk308;
     char pad30A[0x6];
-    Move *unk310;
+    SLOT_OF(Move) unk310;
     char pad314[0x44];
 } Man;                          /* 0x358 */
 typedef struct Setup {
@@ -43,7 +43,14 @@ typedef struct Setup {
     u16 unkD4[0x1BA];
 } Setup;                        /* 0x448 */
 
+#ifdef TARGET_PC
+/* PC: D_8008F99C names an address before the object at D_8008FA70, which the code reaches through it. On the PC the
+ * two would be separate variables, so the PC counts from that object. */
+extern u8 D_8008FA70[];
+#define D_8008F99C ((Setup *)((uptr)D_8008FA70 - 0xD4))
+#else
 extern Setup D_8008F99C[];
+#endif
 extern s32 D_80097EC0;
 extern s32 D_800A9950;
 
@@ -61,8 +68,15 @@ s32 func_801227A4(Man *a, Man *b, Man *c, s32 mode) {
     u16 flags = 0;
 
     c->unkD6 = D_8008F99C[a->unk304].unkD4[a->unk308];
+#ifdef TARGET_PC
+    /* PC: the same text on more lines, because the handle macros make it longer. */
+    if ((D_800A9950 & 0x800) && SLOT_PTR(Move, a->unk310)->unk9 != 0 && SLOT_PTR(Looks, c->unk2E4)->unk2 != 0 &&
+        b->unkC != c->unk9E && b->unk9E != c->unk9E &&
+        func_801128C8(b, c, 4)) {
+#else
     if ((D_800A9950 & 0x800) && a->unk310->unk9 != 0 && c->unk2E4->unk2 != 0 && b->unkC != c->unk9E && b->unk9E != c->unk9E &&
         func_801128C8(b, c, 4)) {
+#endif
         if (D_800A9950 & 0x1000) {
             if ((b->unkE9 & c->unkE9 & 0x10) || ((b->unkE9 & 4) && (c->unkE9 & 0x10))) {
                 flags = (D_80097EC0 & 0x80000) ? 2 : 0x82;
@@ -73,7 +87,7 @@ s32 func_801227A4(Man *a, Man *b, Man *c, s32 mode) {
             flags |= 2;
         }
     }
-    if (a->unk310->unkA != 0 && !(c->unk82 & 2) && !(c->unkEE & 4) && func_801128C8(b, c, 5)) {
+    if (SLOT_PTR(Move, a->unk310)->unkA != 0 && !(c->unk82 & 2) && !(c->unkEE & 4) && func_801128C8(b, c, 5)) {
         flags |= 1;
         if (b->unkEE & 4) {
             flags |= 0x20;

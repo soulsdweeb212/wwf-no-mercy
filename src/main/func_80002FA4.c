@@ -28,7 +28,9 @@ s32 func_80002BB4(s32, s32);
 void func_80002DE4(s32, s32, s32, s16);
 #endif
 extern s16 D_800619B4;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80061D40 */
 extern s32 *D_80061D40[];
+#endif
 
 s16 func_80004B7C(s16 a, s16 b, s16 c);
 
@@ -45,7 +47,11 @@ s16 func_80002FA4(s32 a, s16 b, s16 c) {
     s32 t;
     s16 r;
     sp10 = func_80002BB4(a, c == 0);
+#ifdef TARGET_PC
+    t = D_80061D40[c]->key;
+#else
     t = *D_80061D40[c];
+#endif
     r = func_800028B4(&sp10, b, c);
     func_80002DE4(a, sp10, r >= D_800619B4, (s16)t);
     return r;

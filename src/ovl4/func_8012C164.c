@@ -17,14 +17,14 @@ typedef struct T2C
 typedef struct T0
 {
   char pad[0x2C];
-  T2C *p;
+  SLOT_OF(T2C) p;
 } T0;
 extern s32 D_8014D3C0[];
 extern void func_8012C244();
 
 void func_8012C164(T0 *arg0)
 {
-  T2C *t = arg0->p;
+  T2C *t = SLOT_PTR(T2C, arg0->p);
   s32 a1;
   s32 a2;
   s32 a3;

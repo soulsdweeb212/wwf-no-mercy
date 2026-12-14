@@ -20,7 +20,7 @@ typedef struct SE {
     u8 unkEE;
     char padEF[0x1D5];
     f32 unk2C4[8];
-    SD *unk2E4;
+    SLOT_OF(SD) unk2E4;
     char pad2E8[0x36];
     s16 unk31E;
     char pad320[6];
@@ -78,7 +78,7 @@ s32 func_80112074(SE *o, SE *e) {
     t = e->unk32B;
     u = e->unk32C;
     st[0] = (func_8011CC80(o, t) + D_80150920) * v * D_80150928;
-    st[1] = (o->unk2E4->unkA[t] - e->unk2E4->unkF[u]) * v / 10;
+    st[1] = (SLOT_PTR(SD, o->unk2E4)->unkA[t] - SLOT_PTR(SD, e->unk2E4)->unkF[u]) * v / 10;
     if (v != 0) {
         st[2] = (o->unkAE - e->unkAE) / 20;
     } else {
@@ -124,7 +124,7 @@ s32 func_80112074(SE *o, SE *e) {
     for (i = 0; i < 5; i++) {
         f = e->unk332[i];
         if (e->unk14 == 0x49 && f != 0.0) {
-            f += D_801461C0[o->unk2E4->unk16][e->unk2E4->unk16];
+            f += D_801461C0[SLOT_PTR(SD, o->unk2E4)->unk16][SLOT_PTR(SD, e->unk2E4)->unk16];
         }
         func_8011CCAC(e, i, -f);
     }

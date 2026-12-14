@@ -12,7 +12,14 @@ s32 func_8012E294(s32, s32);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA9C */
 s32 func_8012EA9C(void *, void *);
 #endif
+#ifdef TARGET_PC
+/* PC: D_8014521E is inside the object at D_8014521C. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+extern u8 D_8014521C[];
+#define D_8014521E ((Tbl14 *)(D_8014521C + 0x2))
+#else
 extern Tbl14 D_8014521E[];
+#endif
 extern u16 D_8014D258[];
 extern f64 D_801503E8;
 extern char D_80159674[];

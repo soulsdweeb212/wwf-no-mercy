@@ -23,8 +23,8 @@ typedef struct
 typedef struct 
 {
   u8 pad[0x2C];
-  ObjA *a;
-  ObjB *b;
+  SLOT_OF(ObjA) a;
+  SLOT_OF(ObjB) b;
 } Ctl;
 extern s16 D_801451F0[];
 extern s16 D_801451F8[];
@@ -43,16 +43,16 @@ void func_800EFFB8(Ctl *arg0, s32 arg1)
 {
   s32 idx;
   short idx2;
-  if (arg0->a->f82 & 0x400)
+  if (SLOT_PTR(ObjA, arg0->a)->f82 & 0x400)
   {
-    if ((arg0->b->fF7 & 1) && (arg0->a->f60 == arg0->b->fCC))
+    if ((SLOT_PTR(ObjB, arg0->b)->fF7 & 1) && (SLOT_PTR(ObjA, arg0->a)->f60 == SLOT_PTR(ObjB, arg0->b)->fCC))
     {
-      arg0->b->fF7 &= 0xFE;
-      if (arg0->a->fF7 & 4)
+      SLOT_PTR(ObjB, arg0->b)->fF7 &= 0xFE;
+      if (SLOT_PTR(ObjA, arg0->a)->fF7 & 4)
       {
-        if (func_8012E040(*((s16 *) (((u8 *) D_80145200) + ((arg0->b->fEE >> 1) & 2)))))
+        if (func_8012E040(*((s16 *) (((u8 *) D_80145200) + ((SLOT_PTR(ObjB, arg0->b)->fEE >> 1) & 2)))))
         {
-          func_800EB6D4(arg0->a, 0xC7);
+          func_800EB6D4(SLOT_PTR(ObjA, arg0->a), 0xC7);
           return;
         }
       }
@@ -60,49 +60,49 @@ void func_800EFFB8(Ctl *arg0, s32 arg1)
       {
         idx = (arg1 != 0) * 2;
         idx2 = idx;
-        if (arg0->b->fEE & 4)
+        if (SLOT_PTR(ObjB, arg0->b)->fEE & 4)
         {
           idx2 = idx | 1;
         }
         if (func_8012E040(D_801451F0[idx2]))
         {
-          func_8012F848(arg0->a, func_800F01B4(arg0->a), 0xE);
-          func_800EB6D4(arg0->a, 0xC6);
+          func_8012F848(SLOT_PTR(ObjA, arg0->a), func_800F01B4(SLOT_PTR(ObjA, arg0->a)), 0xE);
+          func_800EB6D4(SLOT_PTR(ObjA, arg0->a), 0xC6);
           return;
         }
       }
     }
-    if (arg0->b->fF7 & 2)
+    if (SLOT_PTR(ObjB, arg0->b)->fF7 & 2)
     {
-      arg0->b->fF7 &= 0xFD;
-      func_80112074(arg0->b, arg0->a);
-      if (arg0->a->fF7 & 4)
+      SLOT_PTR(ObjB, arg0->b)->fF7 &= 0xFD;
+      func_80112074(SLOT_PTR(ObjB, arg0->b), SLOT_PTR(ObjA, arg0->a));
+      if (SLOT_PTR(ObjA, arg0->a)->fF7 & 4)
       {
-        if (func_8012E040(*((s16 *) (((u8 *) D_80145204) + ((arg0->b->fEE >> 1) & 2)))))
+        if (func_8012E040(*((s16 *) (((u8 *) D_80145204) + ((SLOT_PTR(ObjB, arg0->b)->fEE >> 1) & 2)))))
         {
-          func_800EB6D4(arg0->a, 0xC7);
+          func_800EB6D4(SLOT_PTR(ObjA, arg0->a), 0xC7);
           return;
         }
-        func_800EB6D4(arg0->a, 0xCA);
-        arg0->a->f18 = 2;
+        func_800EB6D4(SLOT_PTR(ObjA, arg0->a), 0xCA);
+        SLOT_PTR(ObjA, arg0->a)->f18 = 2;
         return;
       }
       else
       {
         idx = (arg1 != 0) * 2;
         idx2 = idx;
-        if (arg0->b->fEE & 4)
+        if (SLOT_PTR(ObjB, arg0->b)->fEE & 4)
         {
           idx2 = idx | 1;
         }
         if (func_8012E040(D_801451F8[idx2]))
         {
-          func_8012F848(arg0->a, func_800F01B4(arg0->a), 0xE);
-          func_800EB6D4(arg0->a, 0xC6);
+          func_8012F848(SLOT_PTR(ObjA, arg0->a), func_800F01B4(SLOT_PTR(ObjA, arg0->a)), 0xE);
+          func_800EB6D4(SLOT_PTR(ObjA, arg0->a), 0xC6);
           return;
         }
       }
-      func_800EB6D4(arg0->a, 0xCA);
+      func_800EB6D4(SLOT_PTR(ObjA, arg0->a), 0xCA);
     }
   }
 }

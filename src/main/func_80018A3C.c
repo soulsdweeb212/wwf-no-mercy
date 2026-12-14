@@ -9,7 +9,14 @@ typedef struct E {
 extern s16 D_80048A48[], D_80048AA4[], D_8004F85C[];
 extern u16 D_8004D254[], D_800490AC[], D_8004912C[], D_8004D528[], D_8004FE8C[];
 extern u8 D_8004CF98[], D_8004EB98[], D_8004F288[], D_8004D354[], D_8004D568[], D_8004D3CC[];
+#ifdef TARGET_PC
+extern u8 D_8004FE58[], D_8004FE68[], D_8004FE78[][6], D_8004FFD0[], D_8004FF90[], D_8004FFB0[];
+/* PC: D_8004FFAA names an address before a table at 0x8004FFF0, which the code reaches with its smallest index, 0x46.
+ * That table has no name of its own: it lies behind the 32 bytes at D_8004FFD0, so the PC counts from them. */
+#define D_8004FFAA ((u8 *)((uptr)D_8004FFD0 - 0x26))
+#else
 extern u8 D_8004FE58[], D_8004FE68[], D_8004FE78[][6], D_8004FFAA[], D_8004FFD0[], D_8004FF90[], D_8004FFB0[];
+#endif
 extern s8 D_8004D4DC[], D_8004F26C[], D_8004F004[];
 extern void *D_80048A78[], *D_80048AD4[], *D_8004918C[], *D_8004D234[], *D_8004D508[], *D_8004FC48[];
 extern void *D_8004FCDC[], *D_8004EE4C[], *D_8004F2C8[], *D_8004EF84[];

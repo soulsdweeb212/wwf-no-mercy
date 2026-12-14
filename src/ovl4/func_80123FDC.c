@@ -49,14 +49,14 @@ typedef struct Man {
     char pad110[0x1E1];
     u8 unk2F1;
     char pad2F2[0x1E];
-    Anim *unk310;
+    SLOT_OF(Anim) unk310;
     char pad314[0x44];
 } Man;                          /* 0x358 */
 typedef struct Task {
     s32 unk0;
     char pad4[0x28];
-    Man *unk2C;
-    Man *unk30;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
 } Task;
 
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80142E24 */
@@ -76,27 +76,27 @@ void func_80123FDC(Task *task) {
     s32 sound;
     s32 hit;
 
-    switch (task->unk2C->unk18) {
+    switch (SLOT_PTR(Man, task->unk2C)->unk18) {
     case 0:
-        anim = func_80142E24(task->unk2C) * 5 + 0x30CA;
-        if (task->unk2C->unk14 == 0x27) {
+        anim = func_80142E24(SLOT_PTR(void, task->unk2C)) * 5 + 0x30CA;
+        if (SLOT_PTR(Man, task->unk2C)->unk14 == 0x27) {
             anim++;
             sound = 0x6C;
         } else {
             sound = 0x6B;
         }
-        func_8012F848(task->unk2C, anim, 3);
-        func_800EC880(task->unk2C, sound);
-        task->unk2C->unk18++;
+        func_8012F848(SLOT_PTR(void, task->unk2C), anim, 3);
+        func_800EC880(SLOT_PTR(Man, task->unk2C), sound);
+        SLOT_PTR(Man, task->unk2C)->unk18++;
         break;
     case 1:
-        hit = func_8012069C(task->unk2C, 0, 3);
+        hit = func_8012069C(SLOT_PTR(Man, task->unk2C), 0, 3);
         if (hit != -1) {
-            task->unk2C->unk18++;
-            func_80121330(task->unk2C, hit, 0x200);
+            SLOT_PTR(Man, task->unk2C)->unk18++;
+            func_80121330(SLOT_PTR(Man, task->unk2C), hit, 0x200);
         }
     case 2:
-        func_80122B18(task->unk2C);
+        func_80122B18(SLOT_PTR(Man, task->unk2C));
         func_8012F660(task, 0);
         break;
     }

@@ -1,7 +1,18 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the records are port.h's SceneNode and WorkBlock, whose fields have other names than here. */
+typedef SceneNode Obj;
+#define f0 parent
+#define f8 next
+#define f14 work
+#define f18 unk18
+#define mtx local
+#define f24 unk24
+#else
 typedef struct Sub { u8 p[0x24]; f32 f24; } Sub;
 typedef struct Obj { void *f0; u8 p4[4]; s32 f8; u8 pc[8]; Sub *f14; u8 f18; u8 p19[3]; f32 mtx[0x30]; } Obj;
+#endif
 #ifdef TARGET_PC
 /* PC: the records are port.h's ModelPart, which is larger than on the N64. */
 typedef ModelPart S34;
@@ -42,10 +53,12 @@ extern s32 D_80052684[];
 #ifndef TARGET_PC /* on PC, port_decls.h declares D_800837B8 and D_80083C58 */
 extern s32 D_8007D890[], D_8007E948[], D_800837B8[], D_80083C58[];
 #else
-extern s32 D_8007D890[], D_8007E948[];
+extern ModelPart D_8007D890[78], D_8007E948[15];
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares these arrays and single records */
 extern S34 D_80083800[], D_80083C98[], D_800820D0[], D_80083500[];
 extern Obj D_8007D7B0, D_8007E868, D_800836D8, D_80083B78, D_8007EC60[], D_80082D40[];
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800015B4 */
 void func_800015B4(void *, s32, f32, f32, f32);
 #endif

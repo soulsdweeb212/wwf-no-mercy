@@ -1,5 +1,8 @@
 #include "common.h"
 
+#ifdef TARGET_PC /* on PC, the field holds a 4-byte handle, and the type it stands for needs a name */
+typedef struct { char pad[0x18]; f32 a; char pad1C[4]; f32 b; } Pl8C;
+#endif
 typedef struct {
     s32 unk0;
     s32 state;
@@ -17,7 +20,11 @@ typedef struct {
     char pad64[4];
     f32 unk68;
     char pad6C[0x20];
+#ifdef TARGET_PC
+    u32 unk8C;
+#else
     struct { char pad[0x18]; f32 a; char pad1C[4]; f32 b; } *unk8C;
+#endif
     char pad90[0x10];
     f32 unkA0;
 } Pl;
@@ -27,7 +34,15 @@ extern s32 D_8014D238[];
 extern u16 D_8014D258[];
 extern f64 D_8014FD00, D_8014FD08, D_8014FD10, D_8014FD18;
 extern En2 *D_80159618;
+#ifdef TARGET_PC
+/* PC: D_8015967C is inside the object at D_80159674. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+extern f32 D_80159674[3];
+#define D_80159674 D_80159674[0]
+#define D_8015967C (&D_80159674)[2]
+#else
 extern f32 D_80159674, D_8015967C;
+#endif
 extern Pl *D_8015A6F0;
 extern En *D_8016B8E8;
 extern char D_8016B9C0[];
@@ -75,10 +90,10 @@ void func_800FF288(void) {
             break;
         }
         if (D_8015A6F0->unk0 == 0xB) {
-            D_8015A6F0->unkA0 = D_8015A6F0->unk8C->a;
+            D_8015A6F0->unkA0 = SLOT_PTR(Pl8C, D_8015A6F0->unk8C)->a;
             D_8015A6F0->unk10 = 0x4000;
         } else {
-            D_8015A6F0->unkA0 = D_8015A6F0->unk8C->b;
+            D_8015A6F0->unkA0 = SLOT_PTR(Pl8C, D_8015A6F0->unk8C)->b;
             D_8015A6F0->unk10 = 0xC000;
         }
         D_8015A6F0->unkC = 4;

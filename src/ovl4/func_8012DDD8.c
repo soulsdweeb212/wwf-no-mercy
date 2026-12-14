@@ -6,7 +6,7 @@ typedef struct Wall {
     Vec3s v[4];
     Vec3 unk18;             /* normal */
     char pad24[8];
-    struct Wall *unk2C;     /* next */
+    SLOT_OF(struct Wall) unk2C;     /* next */
 } Wall;
 typedef struct { Wall *first; Wall *last; } Seg;
 typedef struct {
@@ -62,7 +62,7 @@ f32 func_8012DDD8(f32 x, f32 z, Seg ***out) {
                     if (wall == area->unk0->last) {
                         break;
                     }
-                    wall = wall->unk2C;
+                    wall = SLOT_PTR(struct Wall, wall->unk2C);
                 }
                 if (hit != NULL) {
                     break;

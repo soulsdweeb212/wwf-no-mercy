@@ -6,8 +6,13 @@ typedef SpritePair P8;
 #else
 typedef struct P8 { s32 a, b; } P8;
 #endif
+#ifdef TARGET_PC
+/* PC: the records are port.h's SceneNode, which is larger than on the N64. */
+typedef SceneNode Ob;
+#else
 typedef struct O2 { u32 f0; u8 p[0x20]; f32 f24; } O2;
 typedef struct Ob { u8 p[0x14]; O2 *f14; u8 q[0xC4]; } Ob;
+#endif
 typedef struct Q8C { s32 fm4; u8 f0, p1; s8 f2, f3; s32 f4, f8, fC, f10, f14, f18, f1C, f20, f24, f28; u8 pad[0x5C]; } Q8C;
 #ifndef TARGET_PC /* on PC, port_decls.h's D_80085720 has these records */
 typedef struct B608 { u8 f0; u8 p[0x607]; } B608;
@@ -57,10 +62,19 @@ extern s32 D_80084DF0, D_80084DF4, D_80084DF8, D_80084DFC, D_80084E00, D_80084E0
 extern s32 D_80084E18, D_80084E1C, D_80084E20, D_80084E24, D_80084E28, D_80084E2C, D_80084E30, D_80084E34, D_80084E38, D_80084E3C;
 extern s32 D_80084E40, D_80084E44, D_80084E48, D_80084E4C, D_80084E50, D_80084E58, D_80084E5C, D_80084E60, D_80084E64;
 #endif
+#ifdef TARGET_PC
+/* PC: the records are port.h's ModelPart, which is larger than on the N64. */
+extern ModelPart D_80084E78[2], D_80084EE0[2], D_80084F48[1], D_80084F80[2], D_80084FE8[1], D_80085020[1];
+extern ModelPart D_80085058[1], D_80085090[1], D_800850C8[1], D_80085100[1], D_80085138[1], D_80085170[1];
+extern ModelPart D_800851A8[2], D_80085210[1], D_80085248[1], D_80085280[1], D_800852B8[1], D_800852F0[1];
+extern ModelPart D_80085328[1], D_80085360[1], D_80085398[1], D_800853D0[1], D_80085408[1], D_80085440[2];
+extern ModelPart D_800854A8[2], D_800855E0[1], D_80085618[2], D_80085680[1], D_800856B8[2];
+#else
 extern u8 D_80084E78[], D_80084EE0[], D_80084F48[], D_80084F80[], D_80084FE8[], D_80085020[], D_80085058[], D_80085090[], D_800850C8[];
 extern u8 D_80085100[], D_80085138[], D_80085170[], D_800851A8[], D_80085210[], D_80085248[], D_80085280[], D_800852B8[], D_800852F0[];
 extern u8 D_80085328[], D_80085360[], D_80085398[], D_800853D0[], D_80085408[], D_80085440[], D_800854A8[], D_800855E0[], D_80085618[];
 extern u8 D_80085680[], D_800856B8[];
+#endif
 #ifndef TARGET_PC /* on PC, D_80085D20 is a field of D_80085720's first record (port_decls.h) */
 extern B608 D_80085D20[];
 #endif
@@ -78,11 +92,35 @@ extern u8 D_80088268[], D_800885E8[], D_80088678[], D_800886B8[], D_80088708[], 
 #endif
 extern V16 D_80088158[], D_80088ED0[];
 extern P8 D_80088198[];
+#ifdef TARGET_PC
+/* PC: D_80088F11 is inside the object at D_80088F10. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+extern u8 D_80088F10[];
+extern s8 D_8008826F[];
+#define D_80088F11 ((s8 *)(D_80088F10 + 0x1))
+#else
 extern s8 D_8008826F[], D_80088F11[];
+#endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80084630, D_80088278 and D_80088748 */
 extern Ob D_80084630[], D_80088278[], D_80088748[];
+#endif
 extern u8 D_80097FD8;
+#ifdef TARGET_PC
+/* PC: D_8009EDB0 is inside the object at D_8009EDA0. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+extern u8 D_8009EDA0[];
+#define D_8009EDB0 (*(u16 *)(D_8009EDA0 + 0x10))
+#else
 extern u16 D_8009EDB0;
+#endif
+#ifdef TARGET_PC
+/* PC: D_800A9C6C names an address before the object at D_800A9C70, which the code reaches through it. On the PC the
+ * two would be separate variables, so the PC counts from that object. */
+extern u8 D_800A9C70[];
+#define D_800A9C6C ((Q8C *)((uptr)D_800A9C70 - 0x4))
+#else
 extern Q8C D_800A9C6C[];
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800015B4 */
 void func_800015B4(void *, s32, f32, f32, f32);
 #endif
@@ -198,7 +236,11 @@ void func_80023E9C(void) {
                 func_80010688(o, D_80084E78, D_80084DF0, 0);
 #endif
                 func_8000161C(o);
+#ifdef TARGET_PC
+                o->work->key |= 0x80;
+#else
                 o->f14->f0 |= 0x80;
+#endif
             }
         }
         D_800A9C6C[i].f0 = 0;
@@ -244,7 +286,11 @@ void func_80023E9C(void) {
         func_800015B4(o, 3, 0.0f, 0.0f, 0.0f);
         func_80010688(o, D_80085408, D_80084E48, 0);
         func_8000161C(o);
+#ifdef TARGET_PC
+        o->work->key |= 0x80;
+#else
         o->f14->f0 |= 0x80;
+#endif
         k = i * 2;
         D_8008826F[k] = -1;
     }
@@ -270,8 +316,13 @@ void func_80023E9C(void) {
         func_800015B4(o, 3, 0.0f, 0.0f, 0.0f);
         func_80023598(o, D_80088ED0, D_80088AD0, 4);
         func_8000161C(o);
+#ifdef TARGET_PC
+        o->work->key |= 0x80;
+        o->work->unk24 = -2000.0f;
+#else
         o->f14->f0 |= 0x80;
         o->f14->f24 = -2000.0f;
+#endif
         k = i * 2;
         D_80088F11[k] = -1;
     }

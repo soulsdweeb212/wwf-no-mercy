@@ -23,6 +23,7 @@
 #ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct { u32 w0, w1; } Gfx;
 #endif
+#ifndef TARGET_PC /* on PC, the records are port.h's GfxBuffer and GfxTask */
 typedef struct {
     u32 type, flags;
     u32 *ucode_boot; u32 ucode_boot_size;
@@ -41,8 +42,11 @@ typedef struct {
     char pad[0x2EE0];
     Msg m;
 } Buf;
+#endif
 extern s16 D_80043610;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_8005D8E0 */
 extern Buf *D_8005D8E0[];
+#endif
 extern char D_8005D8F0[], D_8005DCF0[], D_800410B0[], D_80042450[], D_80054FD0[], D_800553F0[];
 extern char func_80040380[], func_80040450[];
 extern void func_80034440(void *, s32);
@@ -53,21 +57,32 @@ extern void func_800005E0(void *);
 #ifdef TARGET_PC
 /* PC: port_decls.h declares the frame record void *, because each file reads it through a view of its own. */
 void func_80002DE4(void *frame, Gfx *arg1, s16 arg2, s16 arg3) {
-    s32 *arg0 = frame;
-    Buf *buf;
+    FrameRecord *arg0 = frame;
+    GfxBuffer *buf;
+    GfxTask *m;
+    __typeof__(m->task) *t;
+    void *hold;
 #else
 void func_80002DE4(s32 *arg0, Gfx *arg1, s16 arg2, s16 arg3) {
     Buf *buf;
-#endif
     Msg *m;
     Task *t;
     s32 hold;
+#endif
 
     buf = D_8005D8E0[D_80043610];
+#ifdef TARGET_PC
+    hold = arg0->buffer;
+#else
     hold = *arg0;
+#endif
     { Gfx *_g = arg1++; _g->w0 = 0xE9000000; _g->w1 = 0; }
     { Gfx *_g = arg1++; _g->w0 = 0xDF000000; _g->w1 = 0; }
+#ifdef TARGET_PC
+    m = &buf->task;
+#else
     m = &buf->m;
+#endif
     t = &m->task;
     t->type = 1;
     t->flags = 2;
@@ -90,10 +105,20 @@ void func_80002DE4(s32 *arg0, Gfx *arg1, s16 arg2, s16 arg3) {
     t->dram_stack_size = 0x400;
     t->data_ptr = D_8005D8E0[D_80043610];
     t->data_size = (s16)(arg1 - (Gfx *)D_8005D8E0[D_80043610]) * sizeof(Gfx);
+#ifdef TARGET_PC
+    m->next = NULL;
+    m->flags = (arg2 != 0) ? 0x63 : 3;
+    m->framebuffer = hold;
+#else
     m->f0 = 0;
     m->f8 = (arg2 != 0) ? 0x63 : 3;
     m->fC = hold;
+#endif
+#ifdef TARGET_PC
+    func_80034440(&D_8005D8E0[D_80043610], sizeof(GfxBuffer));
+#else
     func_80034440(&D_8005D8E0[D_80043610], 0x2F58);
+#endif
     func_800005E0(m);
     D_80043610 = (s16)(D_80043610 + 1) % 2;
 }

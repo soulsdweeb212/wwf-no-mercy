@@ -5,7 +5,19 @@ extern const f64 D_80055C08, D_80055C10, D_80055C18, D_80055C20, D_80055C28;
 extern u8 D_80069F24[];
 extern u8 D_8006A228[][8], D_8006A248[][8];
 extern s16 D_8009EDD4;
+#ifdef TARGET_PC
+/* PC: these names are inside the object at D_800A1130. Variables of their own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+extern u8 D_800A1130[];
+#define D_800A1140 (D_800A1130 + 0x10)
+#define D_800A1184 (D_800A1130 + 0x54)
+#define D_800A118C (D_800A1130 + 0x5C)
+#define D_800A11A8 (D_800A1130 + 0x78)
+#define D_800A1200 (D_800A1130 + 0xD0)
+#define D_800A1208 (D_800A1130 + 0xD8)
+#else
 extern u8 D_800A1140[], D_800A1184[], D_800A118C[], D_800A11A8[], D_800A1200[], D_800A1208[];
+#endif
 typedef struct { u8 key; u8 cmd; } Cmd2;
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80011D30 */
 Cmd2 *func_80011D30(s16);

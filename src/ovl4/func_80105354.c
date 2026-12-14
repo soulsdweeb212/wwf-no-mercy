@@ -17,7 +17,7 @@ typedef struct Ctl {
     char pad68[0x1A];
     u16 unk82;
     char pad84[4];
-    u8 *unk88;
+    SLOT_OF(u8) unk88;
 } Ctl;
 typedef struct Wr {
     char pad0[0x18];
@@ -63,7 +63,7 @@ void func_80105354(void) {
                 if (p->unk82 & 0x101) {
                     p->unkC = 0x10;
                     if (func_8012E0DC(func_8012E294(w->unk10C, p->unk64)) >= 0xAA) return;
-                    s0 = (F(D_8015A6F0->unk88, u32, 0x1EA4) & 0x8000) ? 0x320 : 0x1F4;
+                    s0 = (F(SLOT_PTR(u8, D_8015A6F0->unk88), u32, 0x1EA4) & 0x8000) ? 0x320 : 0x1F4;
                     if (func_8012E040(D_8015A6F0->unk20)) {
                         switch (D_8015A6F0->unk48) {
                         case 11:

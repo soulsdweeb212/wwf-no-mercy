@@ -12,7 +12,14 @@ extern s8 D_80052848[];
 extern s8 D_8005284C[];
 extern u8 D_80052888[];
 extern S D_80084370[];
+#ifdef TARGET_PC
+/* PC: D_80084414 is inside the object at D_80084410. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+extern u8 D_80084410[];
+#define D_80084414 ((T (*)[3])(D_80084410 + 0x4))
+#else
 extern T D_80084414[][3];
+#endif
 
 #ifdef TARGET_PC
 /* PC: port_decls.h declares the vertices void *, because the callers have views of their own. */
@@ -58,6 +65,10 @@ void func_80021B10(V *arg0, s32 a)
         if (v < n) {
             v = n;
         }
+#ifdef TARGET_PC /* on PC, p is a WorkBlock, whose fields lie at other offsets */
+        ((WorkBlock *)p)->unkC[2] = v;
+#else
         *(f32 *)(p + 0x14) = v;
+#endif
     }
 }

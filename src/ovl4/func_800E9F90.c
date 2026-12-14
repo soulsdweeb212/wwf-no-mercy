@@ -23,14 +23,14 @@ extern void func_800EE1E4(void *);
 void func_800EB77C(void *arg0, s32 arg1, void *arg2, s32 arg3);
 
 void func_800E9F90(void *arg0) {
-    F(F(arg0, void *, 0x2C), u16, 0x80) |= 1;
-    switch (F(F(arg0, void *, 0x2C), s32, 0x18)) {
+    F(SLOT_PTR(void, F(arg0, SLOT_OF(void), 0x2C)), u16, 0x80) |= 1;
+    switch (F(SLOT_PTR(void, F(arg0, SLOT_OF(void), 0x2C)), s32, 0x18)) {
     case 0:
-        func_8012F848(F(arg0, void *, 0x2C), 0x2E6F, 3);
-        F(F(arg0, void *, 0x2C), s32, 0x18) = F(F(arg0, void *, 0x2C), s32, 0x18) + 1;
+        func_8012F848(SLOT_PTR(void, F(arg0, SLOT_OF(void), 0x2C)), 0x2E6F, 3);
+        F(SLOT_PTR(void, F(arg0, SLOT_OF(void), 0x2C)), s32, 0x18) = F(SLOT_PTR(void, F(arg0, SLOT_OF(void), 0x2C)), s32, 0x18) + 1;
         return;
     case 1:
-        func_8012C928(F(arg0, void *, 0x2C), 1.0f, 0, 0xFFFFE);
+        func_8012C928(SLOT_PTR(void, F(arg0, SLOT_OF(void), 0x2C)), 1.0f, 0, 0xFFFFE);
         func_8012F660(arg0, 0);
         return;
     }

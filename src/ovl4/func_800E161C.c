@@ -12,9 +12,11 @@ s32 func_800E161C(u8 c) {
     return 0;
 }
 
+#ifndef TARGET_PC /* nothing in this file uses them; on PC they are parts of port_decls.h's arrays */
 typedef struct { s32 a; s32 b; } P8;
 extern P8 D_80155B30[];
 extern u8 D_801578C0[];
+#endif
 void bcopy(void *, s32, s32);
 void func_800E1830(s16);
 
@@ -22,8 +24,10 @@ void func_800E1830(s16);
 extern s8 D_800A9462;
 extern s16 D_80154622;
 extern s16 D_80154628[];
+#ifndef TARGET_PC /* nothing in this file uses them; on PC they are parts of port_decls.h's arrays */
 extern s32 *D_80153A9C[];
 extern s32 *D_80153C54[];
+#endif
 
 
 void func_800030D8(void);
@@ -40,6 +44,8 @@ void func_800DE6EC(void);
 extern s16 D_80047EB0;
 #endif
 extern u8 D_800A10CC[];
+#ifndef TARGET_PC /* nothing in this file uses it; on PC it is port.h's SceneNode */
 extern u8 D_80158F18[];
+#endif
 extern u16 D_8016B920[];
 

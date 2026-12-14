@@ -6,7 +6,13 @@ void func_800105B4(void *, s32, u32);
 #ifndef TARGET_PC /* on PC, port_decls.h declares D_8007BBAC, D_8007BCB4 and D_8007BFC4 */
 extern s32 D_8007BBAC, D_8007BCB4, D_8007BFC4;
 #endif
+#ifdef TARGET_PC
+/* PC: the records are port.h's ModelPart, which is larger than on the N64. */
+extern u8 D_800501B0[];
+extern ModelPart D_8007BBB0[5], D_8007BCB8[15], D_8007BFC8[4];
+#else
 extern u8 D_800501B0[], D_8007BBB0[], D_8007BCB8[], D_8007BFC8[];
+#endif
 #ifndef TARGET_PC /* on PC, declared below as rows of model parts */
 extern u8 D_8007C0A0[2][0x9C];
 extern u8 D_8007C1E0[2][0x1D4];

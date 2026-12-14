@@ -10,10 +10,30 @@ extern u8 D_800A4050[], D_800A4460[], D_800A9458[];
 extern u8 D_8004FD94[], D_8004FD50[], D_8004FD70[], D_8004FDC0[], D_8004FDBC[], D_8004FDD0[], D_8004FDE0[];
 extern u8 D_8004FDF8[][8];
 extern u8 D_8004FDB4[], D_8004FDB8[], D_8004FDC4[], D_8004FDC8[], D_8004FDAC[], D_8004FD7C[], D_8004FDD8[], D_8004FD90[], D_8004FD28[];
+#ifdef TARGET_PC
+/* PC: these names are inside the object at D_80077120. Variables of their own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+extern u8 D_80077120[];
+extern u8 D_800771C8[];
+#define D_80077121 (D_80077120 + 0x1)
+#define D_80077122 (D_80077120 + 0x2)
+#define D_80077123 (D_80077120 + 0x3)
+#define D_80077124 (D_80077120 + 0x4)
+#define D_80077125 (D_80077120 + 0x5)
+#define D_80077126 (D_80077120 + 0x6)
+#define D_80077127 (D_80077120 + 0x7)
+#define D_80077128 (D_80077120 + 0x8)
+#define D_80077129 (D_80077120 + 0x9)
+#define D_8007712A (D_80077120 + 0xA)
+#define D_8007712C (D_80077120 + 0xC)
+#define D_8007713C (D_80077120 + 0x1C)
+#define D_80077134 (D_80077120 + 0x14)
+#else
 extern u8 D_80077120[], D_80077121[], D_80077122[], D_80077123[], D_80077124[], D_80077125[], D_80077126[];
 extern u8 D_80077127[], D_80077128[], D_80077129[], D_8007712A[];
 extern u8 D_8007712C[], D_8007713C[], D_800771C8[];
 extern u8 D_80077134[];
+#endif
 void func_8000CAF8(void *, s32, s32, s32, s32, s32, s32);
 u8 func_80019890(s32, void *, void *, void *, s32);
 void func_800199CC(s32, void *, void *, s32, s32);

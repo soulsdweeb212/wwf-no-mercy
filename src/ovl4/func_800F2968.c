@@ -18,15 +18,15 @@ void func_800F2968(s32 arg0) {
     u8 *base;
 
     if ((F(D_8015A6F0, u16, 0x82) & 0x101) && !(F(D_8016B8E8, u8, 0xEF) & 1)
-        && (F(F(D_8016B8E8, u8 *, 0x2E4), s32, 0x38) & 0x1800000)) {
+        && (F(SLOT_PTR(u8, F(D_8016B8E8, SLOT_OF(u8), 0x2E4)), s32, 0x38) & 0x1800000)) {
         a2 = 0;
-        for (i = 0, base = F(D_8015A6F0, u8 *, 0x88); i < 4; i++) {
+        for (i = 0, base = SLOT_PTR(u8, F(D_8015A6F0, SLOT_OF(u8), 0x88)); i < 4; i++) {
             if (F(base + D_801453B4[i] * 0x24, u32, 0x20) & 0x8000) {
                 a2 += 1;
                 break;
             }
         }
-        base = F(D_8015A6F0, u8 *, 0x88);
+        base = SLOT_PTR(u8, F(D_8015A6F0, SLOT_OF(u8), 0x88));
         for (i = 0; i < 2; i++) {
             if (F(base + D_801453BC[i] * 0x24, u32, 0x20) & 0x8000) {
                 a2 += 2;

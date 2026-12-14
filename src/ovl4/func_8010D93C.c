@@ -1,5 +1,8 @@
 #include "common.h"
 
+#ifdef TARGET_PC /* on PC, the field holds a 4-byte handle, and the type it stands for needs a name */
+typedef f32 S8C[2];
+#endif
 typedef struct S {
     char pad0[4];
     s32 unk4;
@@ -17,7 +20,11 @@ typedef struct S {
     char pad4C[0x14];
     f32 unk60;
     char pad64[0x28];
+#ifdef TARGET_PC
+    u32 unk8C;
+#else
     f32 (*unk8C)[2];
+#endif
     char pad90[0xC];
     s32 unk9C;
     f32 unkA0;
@@ -40,8 +47,17 @@ typedef struct E {
 extern S *D_8015A6F0;
 extern T *D_8016B8E8;
 extern E *D_8016B8EC;
+#ifdef TARGET_PC
+/* PC: these names are inside the records at D_8016AE10. Variables of their own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through the records. */
+extern u8 D_8016AE10[];
+#define D_8016B250 (*(s32 *)(D_8016AE10 + 0x440))
+#define D_8016B28C (*(f32 *)(D_8016AE10 + 0x47C))
+#define D_8016B294 (*(f32 *)(D_8016AE10 + 0x484))
+#else
 extern s32 D_8016B250;
 extern f32 D_8016B28C, D_8016B294;
+#endif
 extern f32 D_80145F94[];
 extern f64 D_80150720, D_80150728, D_80150730, D_80150738;
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012ED0C */
@@ -67,7 +83,7 @@ void func_8010D93C(void) {
         }
         D_8015A6F0->unk4 = D_8015A6F0->unk9C ? 2 : 1;
         D_8015A6F0->unk10 = func_800FE7C8(2, 2, &sp10);
-        D_8015A6F0->unkA0 = D_8015A6F0->unk8C[sp10][0];
+        D_8015A6F0->unkA0 = SLOT_PTR(S8C, D_8015A6F0->unk8C)[sp10][0];
         D_8015A6F0->unk18 = 0x3C;
         return;
     case 1:

@@ -49,14 +49,14 @@ typedef struct Man {
     char pad110[0x1E1];
     u8 unk2F1;
     char pad2F2[0x1E];
-    Anim *unk310;
+    SLOT_OF(Anim) unk310;
     char pad314[0x44];
 } Man;                          /* 0x358 */
 typedef struct Task {
     s32 unk0;
     char pad4[0x28];
-    Man *unk2C;
-    Man *unk30;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
 } Task;
 
 void func_800EB77C(Man *, s32, Man *, s32);

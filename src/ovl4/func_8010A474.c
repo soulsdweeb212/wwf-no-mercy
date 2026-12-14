@@ -57,8 +57,8 @@ typedef struct Brain {
     u16 unk82;
     u16 unk84;
     s16 unk86;
-    E24 *unk88;
-    Pair8 *unk8C;
+    SLOT_OF(E24) unk88;
+    SLOT_OF(Pair8) unk8C;
     f32 unk90;
     char pad94[6];
     s16 unk9A;
@@ -114,7 +114,7 @@ typedef struct Man {
     char pad110[0x10];
     Vec3 unk120;
     char pad12C[0x1B8];
-    Rec *unk2E4;
+    SLOT_OF(Rec) unk2E4;
     char pad2E8[0x70];
 } Man;
 
@@ -138,7 +138,14 @@ typedef struct MoveHandler {
     s16 handler;
 } MoveHandler;
 
+#ifdef TARGET_PC
+/* PC: D_8008F99C names an address before the object at D_8008FA70, which the code reaches through it. On the PC the
+ * two would be separate variables, so the PC counts from that object. */
+extern u8 D_8008FA70[];
+#define D_8008F99C ((E448 *)((uptr)D_8008FA70 - 0xD4))
+#else
 extern E448 D_8008F99C[];
+#endif
 extern s16 D_8015A700[];
 extern MoveHandler D_80145F38[12];
 extern s32 D_800A9950;
@@ -176,7 +183,7 @@ void func_8010A474(void) {
         }
         for (p = D_80145F38, i = 0; i < 12; i++, p++) {
             if (D_8015A6F0->unk86 == p->handler) {
-                if (D_8015A6F0->unk88[p->move].unk20 & 0x200) {
+                if (SLOT_PTR(E24, D_8015A6F0->unk88)[p->move].unk20 & 0x200) {
                     if (func_8010A94C()) {
                         D_8015A6F0->unk4++;
                         return;
@@ -216,7 +223,7 @@ void func_8010A474(void) {
             } else {
                 for (i = 0, p = D_80145F38; i < 12; i++, p++) {
                     if (D_8015A6F0->unk86 == p->handler) {
-                        if (D_8015A6F0->unk88[p->move].unk20 & 0x1E00) {
+                        if (SLOT_PTR(E24, D_8015A6F0->unk88)[p->move].unk20 & 0x1E00) {
                             if (D_8016B718[D_8016B8E8->unk9E]) {
                                 if (D_8016B580[D_8016B8E8->unk9E] == p->move) {
                                     chance = 1000;

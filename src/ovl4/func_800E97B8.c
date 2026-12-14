@@ -31,8 +31,8 @@ typedef struct Other {
 } Other;
 typedef struct Task {
     u8 pad0[0x2C];
-    Obj *obj;
-    Other *other;
+    SLOT_OF(Obj) obj;
+    SLOT_OF(Other) other;
     u8 pad34[4];
     s32 unk38;
 } Task;
@@ -61,7 +61,7 @@ void func_80130180(Obj *);
 void func_8013026C(Obj *, s32);
 
 void func_800E97B8(Task *arg0) {
-    Obj *obj = arg0->obj;
+    Obj *obj = SLOT_PTR(Obj, arg0->obj);
     s32 anim;
     s32 i;
     s32 t;
@@ -70,14 +70,14 @@ void func_800E97B8(Task *arg0) {
     obj->flags80 |= 9;
     switch (obj->state) {
     case 0:
-        obj->unkCA += func_80112074(arg0->unk38, obj);
+        obj->unkCA += func_80112074(SLOT_PTR(void, arg0->unk38), obj);
         t = obj->unkE5 + 1;
         obj->unkE5 = t;
         func_8013026C(obj, t);
         obj->state++;
         break;
     case 1:
-        if ((obj->flags80 & 0x10) && arg0->other->unk14 == 0x61 && (s8)obj->unkE5 < 5) {
+        if ((obj->flags80 & 0x10) && SLOT_PTR(Other, arg0->other)->unk14 == 0x61 && (s8)obj->unkE5 < 5) {
             i = 0;
             while (1) {
                 s32 limit = D_80145048[i].limit;
@@ -133,9 +133,9 @@ void func_800E97B8(Task *arg0) {
             func_800EB6D4(obj, 0x31);
             obj->state = 1;
             if (!(obj->flags84 & 1)) {
-                if (!func_801227A4(arg0->unk38, arg0->unk38, obj, 1)) {
+                if (!func_801227A4(SLOT_PTR(void, arg0->unk38), SLOT_PTR(void, arg0->unk38), obj, 1)) {
                     if (obj->unk8C & 0x4000) {
-                        obj->unkB4 = func_8011241C(obj, arg0->other, 0);
+                        obj->unkB4 = func_8011241C(obj, SLOT_PTR(Other, arg0->other), 0);
                     } else {
                         obj->unkB4 -= 15;
                     }

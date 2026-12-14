@@ -6,7 +6,7 @@ typedef struct Man {
 } Man;
 typedef struct Task {
     char pad0[0x2C];
-    Man *unk2C;
+    SLOT_OF(Man) unk2C;
 } Task;
 
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C928 */
@@ -22,7 +22,7 @@ void func_8012B17C(Task *task) {
     s32 kind;
     Man *man;
 
-    man = task->unk2C;
+    man = SLOT_PTR(Man, task->unk2C);
     kind = 2;
     if (man->unk82 & 2) {
         anim = 0x32B7;
@@ -31,6 +31,6 @@ void func_8012B17C(Task *task) {
         kind = 3;
     }
     func_8012F848(man, anim, kind);
-    func_8012C928(task->unk2C, 4.0f, 0, 0xFFFFE);
+    func_8012C928(SLOT_PTR(void, task->unk2C), 4.0f, 0, 0xFFFFE);
     func_8012F660(task, 0);
 }

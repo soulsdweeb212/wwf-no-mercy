@@ -104,6 +104,21 @@ typedef struct TextSlot {
     s32 sum;     /* +0x18: func_80008694's check sum of the text */
 } TextSlot;
 _Static_assert(sizeof(TextSlot) == 0x28, "TextSlot's PC layout");
+
+/* A text that func_800DBE60 draws: the text's entry, its place and its scale in halves. The N64 code names the fields
+ * of the two records by symbols of their own, D_80153194 to D_8015319C and D_801531A4 to D_801531AC; the PC reaches
+ * them through the records. They keep the N64's 0xC bytes, so they cover none of the variables behind them
+ * (D_801531A0, D_801531A2 and D_801531B0). */
+typedef struct TextSprite {
+    s16 id;              /* +0x00: the palette in D_80144800; -1: nothing is drawn */
+    s16 scale;           /* +0x02 */
+    s16 x;               /* +0x04: the middle */
+    s16 y;               /* +0x06: the top */
+    SLOT_OF(TextSlot) tex; /* +0x08: a handle */
+} TextSprite;
+_Static_assert(sizeof(TextSprite) == 0xC, "TextSprite keeps the N64's layout");
+extern TextSprite D_80153194;
+extern TextSprite D_801531A4;
 /* Where the N64 tests bit 30 of a text argument: a caller passes 0x40000000 | number to draw a number, and an N64
  * address (0x80xxxxxx) has that bit clear. A PC address may have it set, so the PC looks at the bits above it too. */
 #define TEXT_IS_NUMBER(text) (((uptr)(text) >> 30) == 1)
@@ -189,6 +204,101 @@ extern TexPart D_800767E0[4][4];
 extern MeshRing D_800765A0[4][4];
 extern u8 *D_80076CF8[4][2];        /* heap blocks */
 
+/* Arrays of port.h's SceneNode and ModelPart, and single ones. Game files declare each with a type of their own whose
+ * size is the N64's. Where they also name a field inside an array by a symbol of its own, the PC reaches the field
+ * through the array. Each array has as many rows as fill the N64's memory up to the next variable. */
+extern SceneNode D_80071DA0[4][20];
+extern SceneNode D_800771D0[12];
+extern SceneNode D_80077ED0[8];
+extern SceneNode D_800785B0[25];
+extern SceneNode D_8007A290;
+extern SceneNode D_8007A3B0[7];
+extern SceneNode D_8007AB28;
+extern SceneNode D_8007AC40[4];
+extern SceneNode D_8007B080[6];
+extern SceneNode D_8007B6E0[2];
+extern SceneNode D_8007D7B0;
+extern SceneNode D_8007E868;
+extern SceneNode D_8007EC60[61];
+extern SceneNode D_80082D40[9];
+extern SceneNode D_800836D8;
+extern SceneNode D_80083B78;
+extern SceneNode D_80084000[4];
+extern SceneNode D_80084630[9];
+#define D_80084B58 (&D_80084630[6]) /* a name of its own in the N64 code, which also steps through all nine */
+extern SceneNode D_80088278[4];
+extern SceneNode D_80088748[4];
+extern SceneNode D_80088F18;
+extern SceneNode D_80091CC0[4][28];
+extern SceneNode D_80151F00;
+extern SceneNode D_801520B0;
+extern SceneNode D_801532E0[5];
+extern SceneNode D_80153788;
+extern SceneNode D_80153868;
+extern SceneNode D_80153A88[2];
+extern SceneNode D_80153C40[2];
+extern SceneNode D_80154668[4];
+extern SceneNode D_80154B80[4];
+extern SceneNode D_80155198[4];
+extern SceneNode D_801555D8;
+extern SceneNode D_801556F0[4];
+extern SceneNode D_80155B50[4];
+extern SceneNode D_80157D30;
+extern SceneNode D_80157E48;
+extern SceneNode D_80157F60[4][3];
+extern SceneNode D_80158F18; /* the N64 code names its work field D_80158F2C */
+extern SceneNode D_801589C0[4];
+extern ModelPart D_80077C20[12];
+extern ModelPart D_80079B30[25];
+extern ModelPart D_8007A048;
+extern ModelPart D_8007A080[8];
+extern ModelPart D_8007A228[2];
+extern ModelPart D_8007A370;
+extern ModelPart D_8007A9B8[7];
+extern ModelPart D_8007AC08;
+extern ModelPart D_8007AFB0[4];
+extern ModelPart D_8007B5A8[2][3];
+extern ModelPart D_8007C0A0[2][3];
+extern ModelPart D_8007C1E0[2][9];
+extern ModelPart D_8007C590[2][22];
+extern ModelPart D_8007CE90[2][22];
+extern ModelPart D_800820D0[61];
+extern ModelPart D_80083500[9];
+extern ModelPart D_80083800[17];
+extern ModelPart D_80083C98[16];
+extern u8 D_800A8980[4][0x270]; /* four records without addresses, as on the N64; D_800A8BD4 is the first's +0x254 */
+extern ModelPart D_80153948[3];
+extern ModelPart D_801539E8[3];
+extern ModelPart D_80153E00[2][10];
+extern ModelPart D_80154210[2][10];
+extern ModelPart D_80154AA8[4];
+extern ModelPart D_80154F08[4];
+extern ModelPart D_80154FD8[4];
+extern ModelPart D_801550A8[4];
+extern ModelPart D_80155508[4];
+extern ModelPart D_801556B8;
+extern ModelPart D_80155A60[4];
+extern ModelPart D_80155EC0[4];
+extern ModelPart D_80157E10;
+extern ModelPart D_80157F28;
+extern ModelPart D_80158D30[4];
+
+/* Overlay 4's pairs of a picture and a palette (port.h's SpritePair), which func_800DDB10 loads and func_800DE6EC
+ * frees, the buffers of five pictures (resource 0x395; the N64 code names the last one D_801578C0), which are no model
+ * parts although 20 of those have the same size on the N64, and the two frame records. */
+extern SpritePair D_80153730[11];
+extern SpritePair D_801549D8[4];
+extern SpritePair D_801549F8[2];
+extern SpritePair D_80154A08[20];
+extern SpritePair D_80154EF0;
+extern SpritePair D_80154EF8;
+extern SpritePair D_80154F00;
+extern SpritePair D_80155178[4];
+extern SpritePair D_80155B30[4];
+extern SpritePair D_80157CD0[12];
+extern u8 D_80156880[5][0x410];
+extern FrameRecord D_80158EB0[2];
+
 /* The display lists that func_80010314 allocates and returns in several arrays, s32 in the game
  * files. Each belongs to an array of model parts. */
 extern Gfx *D_8007A044;
@@ -206,8 +316,8 @@ extern Gfx *D_8007C588[2];
 extern Gfx *D_8007CE80[2];
 extern Gfx *D_8007D88C;
 extern Gfx *D_8007E944;
-extern Gfx *D_800837B8[];
-extern Gfx *D_80083C58[];
+extern Gfx *D_800837B8[17];
+extern Gfx *D_80083C58[16];
 extern Gfx *D_80084DF0[34]; /* the N64 code also names its entries as symbols of their own, up to D_80084E64 */
 extern Gfx *D_8008902C;
 
@@ -433,14 +543,15 @@ extern void *D_80062BF4;
 extern void *D_80062BF8;
 extern void *D_80062BFC;                                             /* views int and s32 */
 extern void *D_80062C00;
-extern void *D_80060BA0[];                                           /* views s32[], void *[], Ent *[] (2) and N *[] */
+extern WorkBlock *D_80060BA0[900];                                   /* as many as work blocks, as on the N64 */
+extern WorkBlock *D_80061D40[900];
+extern GfxBuffer *D_8005D8E0[2];
 extern TextSlot *D_80091C84;                                         /* views s32 and pointers to five record types */
 extern void *D_80069EF0[4];                                          /* views s32[2][4] (2), void *[4] and s16 *[4] */
 extern char *D_800BD94C;                                             /* views char * and s32 */
 extern s32 D_8014D1D8[]; /* views s32[] (16) and void *[]; every file passes an entry to an s32 parameter */
 extern struct G *D_80151FDC[3];                                      /* views struct G *[3] (2) and s32[] */
 extern void *D_80152000[0x29];                                       /* views void *[0x29], s32[] and s32 */
-extern u8 *D_801520C0;                                               /* views u8 * and s32 */
 extern u32 *D_80158E90;                                              /* views s32 (3) and u32 *, which steps it */
 extern struct Move *D_8016B344;                                      /* views struct Move * (2) and s32 */
 extern void *D_8016B57C; /* views s32 (2) and void *; one file adds a byte offset to it */

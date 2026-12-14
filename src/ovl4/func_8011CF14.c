@@ -10,7 +10,7 @@ typedef struct {
     char padCA[0xF3 - 0xCA];
     u8 fF3;
     char padF4[0x2E4 - 0xF4];
-    s8 *f2E4;
+    SLOT_OF(s8) f2E4;
     char pad2E8[0x327 - 0x2E8];
     s8 f327;
     s8 f328;
@@ -35,10 +35,10 @@ void func_8011CF14(Ent2 *e, int m) {
     case 1:
         if (e->fF3 & 2) {
             lim = 90;
-            v = e->f2E4[4];
+            v = SLOT_PTR(s8, e->f2E4)[4];
         } else {
             lim = 60;
-            v = e->f2E4[3];
+            v = SLOT_PTR(s8, e->f2E4)[3];
         }
         e->fC8++;
         if ((s16)e->fC8 >= lim) {

@@ -32,7 +32,7 @@ typedef struct Man {
     char pad110[0x1A8];
     f32 unk2B8;
     char pad2BC[0x28];
-    Looks *unk2E4;
+    SLOT_OF(Looks) unk2E4;
     char pad2E8[0x70];
 } Man;                                  /* 0x358 */
 typedef struct Task {
@@ -44,9 +44,9 @@ typedef struct Task {
     char pad22[0x2];
     u16 unk24;
     char pad26[0x6];
-    Man *unk2C;
-    Man *unk30;
-    Man *unk34;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
+    SLOT_OF(Man) unk34;
 } Task;
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
 void func_800EB6D4(Man *, s32);
@@ -58,15 +58,15 @@ s32 func_8012E294(s32, s32);
 
 /* button 0x20: TRUE when it started a new state */
 s32 func_8013EB58(Task *arg0) {
-    Man *own = arg0->unk2C;
-    Man *opp = arg0->unk30;
+    Man *own = SLOT_PTR(Man, arg0->unk2C);
+    Man *opp = SLOT_PTR(Man, arg0->unk30);
 
     if (arg0->unk20 & 0x20) {
         if (own->unkEF & 1) {
             func_800EB6D4(own, 0x8B);
             return 1;
         }
-        if ((own->unk2E4->unk34 & 0x700000) && (own->unk82 & opp->unk82 & 1) && (opp->unk80 & 0x20) && (opp->unk86 & 0x20)
+        if ((SLOT_PTR(Looks, own->unk2E4)->unk34 & 0x700000) && (own->unk82 & opp->unk82 & 1) && (opp->unk80 & 0x20) && (opp->unk86 & 0x20)
             && (u32)(func_8012E0DC(func_8012E294(opp->unk10C, own->unk24)) - 0x71) >= 0x71F) {
             func_800EB6D4(own, 0x1D);
             return 1;

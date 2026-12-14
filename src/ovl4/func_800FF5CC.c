@@ -1,9 +1,16 @@
 #include "common.h"
 
+#ifdef TARGET_PC /* on PC, the field holds a 4-byte handle, and the type it stands for needs a name */
+typedef struct { char p0[0x28]; f32 f28; char p2C[4]; f32 f30; } S8C;
+#endif
 typedef struct S2 {
   s32 u0; s32 u4; char p8[4]; u16 uC; char pE[2]; u16 u10; char p12[6]; s32 u18; char p1C[4];
   s32 u20; s32 u24; char p28[0x20]; s32 u48; char p4C[0x14]; f32 u60; char p64[4]; f32 u68; char p6C[0x20];
+#ifdef TARGET_PC
+  u32 u8C;
+#else
   struct { char p0[0x28]; f32 f28; char p2C[4]; f32 f30; } *u8C;
+#endif
   char p90[0xC]; s32 u9C; f32 uA0;
 } S2;
 typedef struct P { char p0[0x18]; s32 u18; char p1C[0x7C]; u16 u98; } P;
@@ -11,7 +18,18 @@ typedef struct Q { char p0[0x80]; u16 u80; } Q;
 extern S2 *D_8015A6F0;
 extern P *D_8016B8E8;
 extern Q *D_80159618;
+#ifdef TARGET_PC
+/* PC: these names are inside the objects at D_8016B9C0 and D_80159674. Variables of their own would be other
+ * memory, and the compiler takes two names for two objects, so the PC goes through those objects. */
+extern f32 D_8016B9C0[3];
+extern f32 D_80159674[3];
+#define D_8016B9C0 D_8016B9C0[0]
+#define D_80159674 D_80159674[0]
+#define D_8016B9C8 (&D_8016B9C0)[2]
+#define D_8015967C (&D_80159674)[2]
+#else
 extern f32 D_8016B9C0, D_80159674, D_8016B9C8, D_8015967C;
+#endif
 extern s32 D_80145D24[];
 extern u16 D_80145D14[], D_80145D1C[], D_8014D218[];
 extern f64 D_8014FD40, D_8014FD48, D_8014FD50, D_8014FD58;
@@ -107,10 +125,10 @@ void func_800FF5CC(void)
         s = D_8015A6F0;
         s->uC = D_8014D218[s->u9C] | 4;
         if (s->u0 == 0xD) {
-          z = s->u8C->f28;
+          z = SLOT_PTR(S8C, s->u8C)->f28;
           s->u10 = 0x4000;
         } else {
-          z = s->u8C->f30;
+          z = SLOT_PTR(S8C, s->u8C)->f30;
           s->u10 = 0xC000;
         }
         pf = &s->uA0;

@@ -14,9 +14,16 @@ typedef struct {
 } Slot;
 typedef struct {
     u8 p0[0x20]; u16 unk20;
-    u8 p22[0x2C - 0x22]; Obj *unk2C;
+    u8 p22[0x2C - 0x22]; SLOT_OF(Obj) unk2C;
 } Arg;
+#ifdef TARGET_PC
+/* PC: D_8014D234 names an address before the object at D_8014D238, which the code reaches through it. On the PC the
+ * two would be separate variables, so the PC counts from that object. */
+extern u8 D_8014D238[];
+#define D_8014D234 ((u8 *)((uptr)D_8014D238 - 0x4))
+#else
 extern u8 D_8014D234[];
+#endif
 extern Slot D_80159990[];
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80132F28 */
 extern s32 func_80132F28(u16);
@@ -38,29 +45,35 @@ s32 func_8013E108(Arg *arg0) {
     Slot *p;
     Slot *base;
 
-    if ((arg0->unk20 & 4) && !(arg0->unk2C->unk82 & 0x400)) {
+    if ((arg0->unk20 & 4) && !(SLOT_PTR(Obj, arg0->unk2C)->unk82 & 0x400)) {
         t = func_80132F28(arg0->unk20);
         if (t == 0) {
-            arg0->unk2C->unk298 = arg0->unk2C->unk10C;
+            SLOT_PTR(Obj, arg0->unk2C)->unk298 = SLOT_PTR(Obj, arg0->unk2C)->unk10C;
         } else {
-            arg0->unk2C->unk298 = *(s32 *)(D_8014D234 + t * 4);
+            SLOT_PTR(Obj, arg0->unk2C)->unk298 = *(s32 *)(D_8014D234 + t * 4);
         }
         base = D_80159990;
         for (i = 0; i < 4; i++) {
-            if (i == arg0->unk2C->unk9E) continue;
-            if (i == arg0->unk2C->unk10) continue;
+            if (i == SLOT_PTR(Obj, arg0->unk2C)->unk9E) continue;
+            if (i == SLOT_PTR(Obj, arg0->unk2C)->unk10) continue;
             p = &base[i];
-            if (!(arg0->unk2C->unk82 & p->unk82 & 0x3C5)) continue;
+            if (!(SLOT_PTR(Obj, arg0->unk2C)->unk82 & p->unk82 & 0x3C5)) continue;
             if (!(p->unk80 & 8)) continue;
-            if (func_8012BF50(arg0->unk2C, (u8 *)arg0->unk2C + 0x288, -1) != p->unk9E) continue;
+            if (func_8012BF50(SLOT_PTR(Obj, arg0->unk2C), (u8 *)SLOT_PTR(Obj, arg0->unk2C) + 0x288, -1) != p->unk9E) continue;
+#ifdef TARGET_PC
+            /* PC: the N64's statement; with the handle macros it needs more than one line. */
+            if (func_8012E0DC(func_8012E294(func_8012EA9C((u8 *)SLOT_PTR(Obj, arg0->unk2C) + 0x120, (u8 *)p + 0x120),
+                                            SLOT_PTR(Obj, arg0->unk2C)->unk298)) < 0x38E) {
+#else
             if (func_8012E0DC(func_8012E294(func_8012EA9C((u8 *)arg0->unk2C + 0x120, (u8 *)p + 0x120), arg0->unk2C->unk298)) < 0x38E) {
-                arg0->unk2C->unk10 = p->unk9E;
-                func_800EB6D4(arg0->unk2C, 0x9E);
-                func_80141880(arg0->unk2C, 0);
+#endif
+                SLOT_PTR(Obj, arg0->unk2C)->unk10 = p->unk9E;
+                func_800EB6D4(SLOT_PTR(void, arg0->unk2C), 0x9E);
+                func_80141880(SLOT_PTR(Obj, arg0->unk2C), 0);
                 return 1;
             }
         }
-        func_800EB6D4(arg0->unk2C, 3);
+        func_800EB6D4(SLOT_PTR(void, arg0->unk2C), 3);
         return 1;
     }
     return 0;

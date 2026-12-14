@@ -1,5 +1,25 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the record is port.h's ModelPart. Its material list holds port.h's 16-byte Gfx;
+ * the fourth command goes on at the triangle list. */
+void func_800DC1B4(ModelPart *part) {
+    Gfx *g = part->dl;
+
+    part->texWidth = 1;
+    part->texHeight = 1;
+    g[0].w0 = 0xE200001C; g[0].w1 = 0x0F0A4000;
+    g[1].w0 = 0xFCFFFFFF; g[1].w1 = 0xFFFE793C;
+    g[2].w0 = 0xE3000A01; g[2].w1 = 0;
+    if (part->tri != NULL) {
+        g[3].w0 = 0xDE010000;
+        g[3].w1 = DL_ADDR(part->tri);
+    } else {
+        g[3].w0 = 0xDF000000;
+        g[3].w1 = 0;
+    }
+}
+#else
 typedef struct { u32 w0, w1; } Gfx_;
 
 void func_800DC1B4(u8 *arg0) {
@@ -23,3 +43,4 @@ void func_800DC1B4(u8 *arg0) {
         p4->w1 = 0;
     }
 }
+#endif

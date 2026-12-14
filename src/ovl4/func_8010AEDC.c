@@ -1,6 +1,6 @@
 #include "common.h"
 
-typedef struct { u8 p0[4]; s32 state; u8 p1[4]; s16 f0C; u8 p2[0x18 - 0xE]; s32 f18; u8 p3[0x24 - 0x1C]; s32 f24; u8 p4[0x48 - 0x28]; s32 f48; u8 p5[0x68 - 0x4C]; f32 f68; u8 p6[0x8C - 0x6C]; s16 *f8C; } St;
+typedef struct { u8 p0[4]; s32 state; u8 p1[4]; s16 f0C; u8 p2[0x18 - 0xE]; s32 f18; u8 p3[0x24 - 0x1C]; s32 f24; u8 p4[0x48 - 0x28]; s32 f48; u8 p5[0x68 - 0x4C]; f32 f68; u8 p6[0x8C - 0x6C]; SLOT_OF(s16) f8C; } St;
 typedef struct { u8 p[0x14]; s32 f14; } Q;
 typedef struct { u8 p[0xA2]; s16 fA2; } W;
 extern f64 D_801505A8;
@@ -18,7 +18,7 @@ void func_8010AEDC(void) {
             s->f18 = D_80159618->fA2;
             v = s->f18;
             v -= 6;
-            s->f18 = v - s->f8C[2];
+            s->f18 = v - SLOT_PTR(s16, s->f8C)[2];
             s->state++;
             return;
         }

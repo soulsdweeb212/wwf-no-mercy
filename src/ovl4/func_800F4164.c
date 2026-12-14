@@ -1,6 +1,13 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: SLOT_OF and SLOT_PTR need a name for the type that the field points to. */
+typedef struct { char p0[6]; s8 u6; } P2E4;
+typedef struct PP { char p0[0x94]; u16 u94; char p96[8]; s16 u9E; char pA0[0x49]; u8 uE9; char pEA[4]; u8 uEE; u8 uEF;
+    char pF0[0x2E4 - 0xF0]; SLOT_OF(P2E4) u2E4; } PP;
+#else
 typedef struct PP { char p0[0x94]; u16 u94; char p96[8]; s16 u9E; char pA0[0x49]; u8 uE9; char pEA[4]; u8 uEE; u8 uEF; char pF0[0x2E4 - 0xF0]; struct { char p0[6]; s8 u6; } *u2E4; } PP;
+#endif
 typedef struct Q { char p0[8]; s32 u8; char pC[0x74]; u16 u80; u16 u82; char p84[0x1A]; s16 u9E; char pA0[0x49]; u8 uE9; char pEA[7]; u8 uF1; } Q;
 typedef struct R { char p0[0x20]; s32 u20; char p24[0x1E]; s16 u42; char p44[4]; s32 u48; char p4C[8]; s16 u54; char p56[8]; f32 u60; char p64[0x1C]; u8 u80; } R;
 extern PP *D_8016B8E8;
@@ -135,7 +142,7 @@ void func_800F4164(void) {
             }
         }
         if (!(D_8016B8E8->uEF & 1)) {
-            s0 = (s16)(s32)((f32)D_801454F4[D_8016B9E0] * D_80145538[D_8016B8E8->u2E4->u6]);
+            s0 = (s16)(s32)((f32)D_801454F4[D_8016B9E0] * D_80145538[SLOT_PTR(P2E4, D_8016B8E8->u2E4)->u6]);
             s0 &= -((u32)(D_8016B8E8->u94 & 1) < 1);
             if (D_8015A6F0->u80 & 0x20) s0 &= -(func_80138B14(D_8016B8E8->u9E) != 0);
             if (func_8012E040(s0)) {

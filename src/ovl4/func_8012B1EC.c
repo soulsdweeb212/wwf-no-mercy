@@ -21,10 +21,17 @@ typedef struct {
 } Obj;
 typedef struct {
     u8 pad[0x2C];
-    Obj *obj;
+    SLOT_OF(Obj) obj;
 } Ctl;
 typedef struct { s32 v[45]; } Row;
+#ifdef TARGET_PC
+/* PC: D_8016AE24 is inside the records at D_8016AE10. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through the records. */
+extern u8 D_8016AE10[];
+#define D_8016AE24 ((Row *)(D_8016AE10 + 0x14))
+#else
 extern Row D_8016AE24[];
+#endif
 extern f64 D_80150F98, D_80150FA0;
 void func_800EB948(void *, s32);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C928 */
@@ -38,12 +45,12 @@ void func_80131BD0(void *, void *);
 void func_80141D70(s32, s32, s32);
 
 void func_8012B1EC(Ctl *arg0) {
-    Obj *o = arg0->obj;
+    Obj *o = SLOT_PTR(Obj, arg0->obj);
     f32 f;
     switch (o->state) {
     case 0:
         func_8012F848(o, 0x32AC, 9);
-        func_80141D70(arg0->obj->f3C, 1, 0);
+        func_80141D70(SLOT_PTR(Obj, arg0->obj)->f3C, 1, 0);
         o->f82 &= 0xFFE7;
         D_8016AE24[o->f3C].v[o->f40] = -1;
         o->state++;

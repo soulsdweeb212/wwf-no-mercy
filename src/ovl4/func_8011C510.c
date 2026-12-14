@@ -42,9 +42,9 @@ typedef struct Man {
     char pad294[0x44];
     f32 unk2D8;
     char pad2DC[0x6C];
-    struct { char pad0[0x18]; Vec3 unk18; char pad24[4]; u16 unk28; } *unk348;
+    SLOT_OF(struct { char pad0[0x18]; Vec3 unk18; char pad24[4]; u16 unk28; }) unk348;
     char pad34C[8];
-    void *unk354;
+    SLOT_OF(void) unk354;
 } Man;                                  /* 0x358 */
 extern Man D_80159990[];
 s32 func_8012BF50(Man *, Vec3 *, s32);

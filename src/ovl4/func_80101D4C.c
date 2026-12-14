@@ -5,7 +5,14 @@ f32 func_8012E0F0(f32);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012E1E4 */
 s32 func_8012E1E4(f32 *, void *);
 #endif
+#ifdef TARGET_PC
+/* PC: D_80145D74 names an address before the object at D_80145E58, which the code reaches through it. On the PC the
+ * two would be separate variables, so the PC counts from that object. */
+extern u8 D_80145E58[];
+#define D_80145D74 ((char *)((uptr)D_80145E58 - 0xE4))
+#else
 extern char D_80145D74[];
+#endif
 extern s32 D_80159628;
 extern char *D_8016B8E8;
 

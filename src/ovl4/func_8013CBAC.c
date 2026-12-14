@@ -56,9 +56,23 @@ extern Entry *D_800442DC[2];
 extern s16 D_800442E4[];
 extern s16 *D_80045500[];
 extern s16 D_8008FA70[][0x224];
+#ifdef TARGET_PC
+/* PC: D_8009FF90 is inside the object at D_8009FF78. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+extern u8 D_8009FF78[];
+#define D_8009FF90 ((s16 (*)[0x224])(D_8009FF78 + 0x18))
+#else
 extern s16 D_8009FF90[][0x224];
+#endif
 extern s8 D_800A5720[][0x224];
+#ifdef TARGET_PC
+/* PC: D_800AA090 is inside the object at D_800AA050. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+extern u8 D_800AA050[];
+#define D_800AA090 ((Move (*)[0x224])(D_800AA050 + 0x40))
+#else
 extern Move D_800AA090[][0x224];
+#endif
 extern Fixed D_8014DCE0[];
 extern Derived D_8014DD34[];
 extern Bit D_8014DE2C[];

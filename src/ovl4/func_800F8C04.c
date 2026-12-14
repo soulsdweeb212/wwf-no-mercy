@@ -22,7 +22,14 @@ typedef struct {
     u8 unkEF;
 } En;
 typedef struct { char pad[0x2AC]; s16 unk2AC; char pad2AE[0x19A]; } E448;
+#ifdef TARGET_PC
+/* PC: D_8008F99C names an address before the object at D_8008FA70, which the code reaches through it. On the PC the
+ * two would be separate variables, so the PC counts from that object. */
+extern u8 D_8008FA70[];
+#define D_8008F99C ((E448 *)((uptr)D_8008FA70 - 0xD4))
+#else
 extern E448 D_8008F99C[];
+#endif
 extern Pl *D_8015A6F0;
 extern s16 D_8015A700[];
 extern s32 D_8016B580[];

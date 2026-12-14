@@ -4,7 +4,14 @@ typedef struct Q { u8 pad[0x82]; u16 f82; } Q;
 typedef struct E { u8 pad[16]; } E;
 extern Q *D_80159618;
 extern E D_80159630[];
+#ifdef TARGET_PC
+/* PC: D_801594E4 is inside the object at D_801594E0. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+extern u8 D_801594E0[];
+#define D_801594E4 ((s16 *)(D_801594E0 + 0x4))
+#else
 extern s16 D_801594E4[];
+#endif
 extern s32 func_800F6524(void);
 extern s32 func_800F9D70(s32);
 extern s32 func_800FAFDC(s32, s32 *, s32 *, void *);

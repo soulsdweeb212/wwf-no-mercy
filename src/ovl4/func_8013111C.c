@@ -11,6 +11,19 @@ typedef struct Man {
 extern Man D_80159990[4];
 extern s32 D_80097EC0;
 extern s32 D_80162A7C;
+#ifdef TARGET_PC
+/* PC: these names are inside the object at D_801593F0. Variables of their own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+extern s32 D_801593F0[11];
+#define D_801593F0 D_801593F0[0]
+#define D_801593F4 (&D_801593F0)[1]
+#define D_801593F8 (&D_801593F0)[2]
+#define D_801593FC (&D_801593F0)[3]
+#define D_80159400 (&D_801593F0)[4]
+#define D_80159404 ((s32 *)((u8 *)&D_801593F0 + 0x14))
+#define D_8015940C (&D_801593F0)[7]
+#define D_80159414 (&D_801593F0)[9]
+#else
 extern s32 D_801593F0;
 extern s32 D_801593F4;
 extern s32 D_801593F8;
@@ -19,6 +32,7 @@ extern s32 D_80159400;
 extern s32 D_80159404[];        /* one value, but the ROM takes its address like an array element */
 extern s32 D_8015940C;
 extern s32 D_80159414;
+#endif
 
 void func_8013111C(s32 man, s32 other, u32 kind) {
     if (D_80097EC0 & 0x2000000) {

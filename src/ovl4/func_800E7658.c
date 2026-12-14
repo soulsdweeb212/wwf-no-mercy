@@ -16,8 +16,8 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x2C];
-    Man *man;
-    Man *other;
+    SLOT_OF(Man) man;
+    SLOT_OF(Man) other;
 } Task;
 
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
@@ -33,29 +33,29 @@ void func_8012F848(Man *, s32, s32);
 void func_80141880(Man *, s32);
 
 void func_800E7658(Task *arg0) {
-    switch (arg0->man->state) {
+    switch (SLOT_PTR(Man, arg0->man)->state) {
     case 0:
-        func_80141880(arg0->man, 0);
-        func_8012F848(arg0->man, 0x2ECA, 2);
-        arg0->man->unk86 |= 0x1A0;
-        func_800EC880(arg0->man, 0x1F);
-        func_800EC8EC(arg0->man, arg0->man);
-        func_80112074(arg0->other, arg0->man);
-        arg0->man->state++;
+        func_80141880(SLOT_PTR(Man, arg0->man), 0);
+        func_8012F848(SLOT_PTR(Man, arg0->man), 0x2ECA, 2);
+        SLOT_PTR(Man, arg0->man)->unk86 |= 0x1A0;
+        func_800EC880(SLOT_PTR(Man, arg0->man), 0x1F);
+        func_800EC8EC(SLOT_PTR(Man, arg0->man), SLOT_PTR(Man, arg0->man));
+        func_80112074(SLOT_PTR(Man, arg0->other), SLOT_PTR(Man, arg0->man));
+        SLOT_PTR(Man, arg0->man)->state++;
         /* fallthrough */
     case 1:
         func_80110D7C(arg0, 1);
-        if (arg0->man->unkA2 <= 0) {
-            arg0->man->unk86 &= ~0x100;
-            if (arg0->man->unkB8 <= 0) {
-                arg0->man->unkB6 = 0;
+        if (SLOT_PTR(Man, arg0->man)->unkA2 <= 0) {
+            SLOT_PTR(Man, arg0->man)->unk86 &= ~0x100;
+            if (SLOT_PTR(Man, arg0->man)->unkB8 <= 0) {
+                SLOT_PTR(Man, arg0->man)->unkB6 = 0;
             } else {
-                arg0->man->unk86 &= ~0x80;
+                SLOT_PTR(Man, arg0->man)->unk86 &= ~0x80;
             }
-            arg0->man->unkB8++;
-            func_800EB6D4(arg0->man, 3);
-            arg0->man->state = 2;
-            arg0->man->unkF0 &= ~2;
+            SLOT_PTR(Man, arg0->man)->unkB8++;
+            func_800EB6D4(SLOT_PTR(Man, arg0->man), 3);
+            SLOT_PTR(Man, arg0->man)->state = 2;
+            SLOT_PTR(Man, arg0->man)->unkF0 &= ~2;
         }
         break;
     }

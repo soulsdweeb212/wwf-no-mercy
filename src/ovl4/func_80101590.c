@@ -16,7 +16,7 @@ typedef struct
   char p12[0x12];
   int f24;
   char p28[0x60];
-  char *f88;
+  SLOT_OF(char) f88;
 } G;
 typedef struct 
 {
@@ -69,7 +69,7 @@ void func_80101590(void)
       {
         for (p = e, i = 0; i < n; p++, i++)
         {
-          if ((*((u32 *) ((D_8015A6F0->f88 + (p->id * 0x24)) + 0x20))) & 0x8000)
+          if ((*((u32 *) ((SLOT_PTR(char, D_8015A6F0->f88) + (p->id * 0x24)) + 0x20))) & 0x8000)
           {
             t = p->val;
             D_8015A6F0->state = one;

@@ -2,12 +2,27 @@
 
 typedef struct { char p[0x114]; } G;
 typedef struct { u8 a; char p[0x357]; } H;
+#ifdef TARGET_PC
+/* PC: D_80097FE2 is inside the object at D_80097FE0. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+extern u8 D_80097FE0[];
+#define D_80097FE2 ((char *)(D_80097FE0 + 0x2))
+#else
 extern char D_80097FE2[];
+#endif
 extern int D_80097EC0;
 extern u8 D_8009ED20[];
 extern char D_8009FE70[];
+#ifdef TARGET_PC
+/* PC: these names are inside the records at D_80159990. Variables of their own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through the records. */
+extern u8 D_80159990[];
+#define D_80159A88 ((H *)(D_80159990 + 0xF8))
+#define D_80159A89 ((H *)(D_80159990 + 0xF9))
+#else
 extern H D_80159A88[];
 extern H D_80159A89[];
+#endif
 extern short D_8016B570[];
 extern void func_8013CB38();
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8013CBAC */

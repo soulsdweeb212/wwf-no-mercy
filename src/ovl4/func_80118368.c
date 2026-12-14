@@ -54,10 +54,24 @@ typedef struct { u8 unk0; u8 unk1; char pad2[0x1A]; } Rec;
 typedef struct { char pad0[0x244C]; Rec unk244C[4]; } S800A1974;
 
 extern Man D_80159990[];
+#ifdef TARGET_PC
+/* PC: D_80159540 is inside the object at D_80159518. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+extern u8 D_80159518[];
+#define D_80159540 ((Pad *)(D_80159518 + 0x28))
+#else
 extern Pad D_80159540[];
+#endif
 extern Controller D_8009EDA0[];
 extern Brain D_801596C0[];
+#ifdef TARGET_PC
+/* PC: D_800A1974 names an address before the object at D_800A3DC0, which the code reaches through it. On the PC the
+ * two would be separate variables, so the PC counts from that object. */
+extern u8 D_800A3DC0[];
+#define D_800A1974 (*(S800A1974 *)((uptr)D_800A3DC0 - 0x244C))
+#else
 extern S800A1974 D_800A1974;
+#endif
 extern s32 D_80097EC0;
 extern s32 D_800A9950;
 extern u16 D_8016B9CC;

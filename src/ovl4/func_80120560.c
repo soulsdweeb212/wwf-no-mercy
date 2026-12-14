@@ -13,7 +13,14 @@ typedef struct Man {
     char pad0[0x9E];
     s16 unk9E;
 } Man;
+#ifdef TARGET_PC
+/* PC: D_800A1160 is inside the object at D_800A1130. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+extern u8 D_800A1130[];
+#define D_800A1160 ((Joint (*)[23])(D_800A1130 + 0x30))
+#else
 extern Joint D_800A1160[][23];
+#endif
 extern f32 D_801467A0[];
 extern f32 D_8016B728[][28];
 

@@ -7,7 +7,14 @@ extern void *D_801593EC;
 extern s32 D_801593E8;
 extern s32 D_801593EC;
 #endif
+#ifdef TARGET_PC
+/* PC: D_801593F8 is inside the object at D_801593F0. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+extern s32 D_801593F0[11];
+#define D_801593F8 D_801593F0[2]
+#else
 extern s32 D_801593F8;
+#endif
 extern s32 D_80162A7C;
 #ifndef TARGET_PC /* on PC, port_decls.h declares D_8016B57C */
 extern s32 D_8016B57C;

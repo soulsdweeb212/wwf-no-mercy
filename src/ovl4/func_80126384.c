@@ -30,7 +30,7 @@ typedef struct Man {
     u8 unk2F0;
     u8 unk2F1;
     char pad2F2[0x1E];
-    Move *unk310;
+    SLOT_OF(Move) unk310;
     char pad314[0x44];
 } Man;                                  /* 0x358 */
 extern Man D_80159990[];
@@ -91,7 +91,7 @@ s32 func_80126384(Man *man) {
             if (list[i] < 100) {
                 n = list[i];
                 for (k = 0; k < 3; k++) {
-                    part = man->unk310->unkD[k];
+                    part = SLOT_PTR(Move, man->unk310)->unkD[k];
                     dist = D_8016B728[man->unk9E][part] + D_8016B728[n][1];
                     if (func_8012EA74(&man->unk114[part], &D_80159990[n].unk114[1]) <= dist) {
                         return n;

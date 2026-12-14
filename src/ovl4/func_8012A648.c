@@ -18,13 +18,20 @@ typedef struct A {
     u16 unk20;
     u16 unk22;
     char pad24[8];
-    W *unk2C;
+    SLOT_OF(W) unk2C;
 } A;
 typedef struct T {
     u16 unk0;
     char pad2[0xB2];
 } T;
+#ifdef TARGET_PC
+/* PC: D_8016AE30 is inside the records at D_8016AE10. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through the records. */
+extern u8 D_8016AE10[];
+#define D_8016AE30 ((T *)(D_8016AE10 + 0x20))
+#else
 extern T D_8016AE30[];
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
 void func_800EB6D4(W *, s32);
 #endif
@@ -37,7 +44,7 @@ void func_8012F848(W *, s32, s32);
 #endif
 
 void func_8012A648(A *arg0) {
-    W *w = arg0->unk2C;
+    W *w = SLOT_PTR(W, arg0->unk2C);
     u16 btn;
 
     w->unk8A |= 0x100;

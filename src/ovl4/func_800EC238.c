@@ -3,7 +3,14 @@
 #define F(p, t, o) (*(t *)((u8 *)(p) + (o)))
 extern u8 D_8009FDEC[];
 extern u8 D_800A5FB8[];
+#ifdef TARGET_PC
+/* PC: D_8016AE14 is inside the records at D_8016AE10. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through the records. */
+extern u8 D_8016AE10[];
+#define D_8016AE14 ((u8 *)(D_8016AE10 + 0x4))
+#else
 extern u8 D_8016AE14[];
+#endif
 extern u8 D_80090B90[];
 extern u8 D_8009FF78[];
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */

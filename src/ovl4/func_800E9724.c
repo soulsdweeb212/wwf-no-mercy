@@ -8,7 +8,7 @@ typedef struct Man {
 } Man;
 typedef struct Task {
     char pad0[0x2C];
-    Man *unk2C;
+    SLOT_OF(Man) unk2C;
     s32 unk30;
 } Task;
 
@@ -27,14 +27,14 @@ void func_8012FFF0(Man *);
 #endif
 
 void func_800E9724(Task *task) {
-    func_8012CA7C(task->unk2C, task->unk30, 0, 0);
-    if (task->unk2C->unkA2 == 1) {
-        func_8012FFF0(task->unk2C);
-        func_800ED6E8(task->unk2C);
-        if (!(task->unk2C->unk8C & 0x400)) {
-            func_801227A4(task->unk30, task->unk30, task->unk2C, 2);
+    func_8012CA7C(SLOT_PTR(Man, task->unk2C), SLOT_PTR(void, task->unk30), 0, 0);
+    if (SLOT_PTR(Man, task->unk2C)->unkA2 == 1) {
+        func_8012FFF0(SLOT_PTR(Man, task->unk2C));
+        func_800ED6E8(SLOT_PTR(Man, task->unk2C));
+        if (!(SLOT_PTR(Man, task->unk2C)->unk8C & 0x400)) {
+            func_801227A4(SLOT_PTR(void, task->unk30), SLOT_PTR(void, task->unk30), SLOT_PTR(Man, task->unk2C), 2);
         }
-        task->unk2C->unk8C &= 0xFBFF;
+        SLOT_PTR(Man, task->unk2C)->unk8C &= 0xFBFF;
     }
-    func_800EE1E4(task->unk2C);
+    func_800EE1E4(SLOT_PTR(void, task->unk2C));
 }

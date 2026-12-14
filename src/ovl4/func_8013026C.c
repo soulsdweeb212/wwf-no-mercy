@@ -6,7 +6,14 @@ s32 func_8012FFF0(void *);
 #endif
 s32 func_80130180(void *);
 s32 func_801301F4(void *, s32);
+#ifdef TARGET_PC
+/* PC: D_8014DA98 names an address before the object at D_8014DAC0, which the code reaches through it. On the PC the
+ * two would be separate variables, so the PC counts from that object. */
+extern u8 D_8014DAC0[];
+#define D_8014DA98 ((s16 *)((uptr)D_8014DAC0 - 0x28))
+#else
 extern s16 D_8014DA98[];
+#endif
 void func_8013026C(u8 *arg0) {
     if (func_801301F4(arg0, 0) != 0) {
         *(u16 *)(arg0 + 0x88) |= 1;

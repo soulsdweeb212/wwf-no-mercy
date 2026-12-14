@@ -1,5 +1,9 @@
 #include "common.h"
 
+#ifdef TARGET_PC /* on PC, port.h's records: their addresses take 8 bytes each */
+typedef ModelPart Sprite;
+typedef SceneNode Spr;
+#else
 typedef struct Sprite {
     u8 pad0[8];
     s16 w;
@@ -11,6 +15,7 @@ typedef struct Spr {
     u8 pad0[0x14];
     s32 *flags;
 } Spr;
+#endif
 
 typedef struct SprParam {
     s16 x;
@@ -89,7 +94,11 @@ s32 func_800DD5F4(SprPair *arg0, f32 x, s16 t, s16 k) {
             dur = 0x58;
         }
     }
+#ifdef TARGET_PC
+    if (!(a->work->key & 0x80)) {
+#else
     if (!(*a->flags & 0x80)) {
+#endif
         r = 0;
         p.x = x;
         p.y = y;
@@ -130,8 +139,13 @@ s32 func_800DD5F4(SprPair *arg0, f32 x, s16 t, s16 k) {
             p.g = cg;
             p.b = cb;
             func_800DC85C(b, bt, &p);
+#ifdef TARGET_PC
+            a->work->key |= 0x80;
+            b->work->key |= 0x80;
+#else
             *a->flags |= 0x80;
             *b->flags |= 0x80;
+#endif
             r = 1;
         }
     }

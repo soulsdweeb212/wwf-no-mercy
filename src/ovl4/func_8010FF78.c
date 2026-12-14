@@ -3,9 +3,9 @@
 typedef struct { f32 x, y, z; } V;
 typedef struct { char p0[0x18]; V v18; char p24[4]; u16 h28; } Sub348;
 typedef struct {
-    char p0[0x24]; s32 f24; char p28[0x38]; s32 f60; char p64[0x1E]; u16 h82; char p84[2]; u16 h86; char p88[2]; u16 h8A; char p8C[0x40]; s16 hCC; char pCE[0x22]; u8 bF0; char pF1[0x2F]; V f120; char p12C[0x15C]; V f288; char p294[0xB4]; Sub348 *f348;
+    char p0[0x24]; s32 f24; char p28[0x38]; s32 f60; char p64[0x1E]; u16 h82; char p84[2]; u16 h86; char p88[2]; u16 h8A; char p8C[0x40]; s16 hCC; char pCE[0x22]; u8 bF0; char pF1[0x2F]; V f120; char p12C[0x15C]; V f288; char p294[0xB4]; SLOT_OF(Sub348) f348;
 } E;
-typedef struct { char p0[0x20]; u16 h20; char p22[0xA]; E *f2C; } A;
+typedef struct { char p0[0x20]; u16 h20; char p22[0xA]; SLOT_OF(E) f2C; } A;
 s32 func_80110308(E *);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012BE50 */
 s32 func_8012BE50(V *, s32);
@@ -43,7 +43,7 @@ s32 func_8010FF78(A *a, s32 *arg1) {
     V *q;
     Sub348 *t;
 
-    p = a->f2C;
+    p = SLOT_PTR(E, a->f2C);
     p->h86 = 0;
     p->h8A &= 0xFFFB;
     p->bF0 &= 0xFD;
@@ -132,7 +132,7 @@ s32 func_8010FF78(A *a, s32 *arg1) {
         if (!func_8012C884(p, 2, q)) {
             return 1;
         }
-        t = p->f348;
+        t = SLOT_PTR(Sub348, p->f348);
         if ((t->h28 & 0x10) && func_8012EF14(q, &t->v18) < D_80150860) {
             return 1;
         }

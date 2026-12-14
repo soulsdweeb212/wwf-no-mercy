@@ -20,8 +20,8 @@ typedef struct Man {
 
 typedef struct Task {
     char pad0[0x2C];
-    Man *unk2C;
-    Man *unk30;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
 } Task;
 
 extern f32 D_8014DBE0[19];
@@ -51,17 +51,17 @@ s16 func_80132374(Task *task, Vec3 *target, s32 step) {
     f32 dist;
     f32 frames;
 
-    man = task->unk2C;
+    man = SLOT_PTR(Man, task->unk2C);
     if (step == 0) {
-        func_8012EB34(&task->unk30->unkFC, &man->unkFC, &delta);
+        func_8012EB34(&SLOT_PTR(Man, task->unk30)->unkFC, &man->unkFC, &delta);
         angle = delta.unk18.y;
         dist = delta.unkC.y;
-        func_8012EB34(&task->unk30->unkFC, target, &delta);
+        func_8012EB34(&SLOT_PTR(Man, task->unk30)->unkFC, target, &delta);
         off.x = 0.0f;
         off.y = 0.0f;
         off.z = (dist + delta.unkC.y) * 0.5;
         angle = func_8012E13C(delta.unk18.y, func_8012E294(angle, delta.unk18.y) / 2);
-        func_8012E374(&task->unk30->unkFC, &off, angle, &man->unk270);
+        func_8012E374(&SLOT_PTR(Man, task->unk30)->unkFC, &off, angle, &man->unk270);
         man->unk270.y = man->unkFC.y;
 
         func_8012EB34(&man->unk270, &man->unkFC, &delta);

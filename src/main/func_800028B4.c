@@ -7,6 +7,9 @@ typedef struct {
 } Gfx;
 #endif
 
+#ifdef TARGET_PC
+typedef WorkBlock Mesh; /* PC: port.h's record, whose addresses take 8 bytes each */
+#else
 typedef struct {
     u8 pad0[0x19];
     u8 noColor;
@@ -24,6 +27,7 @@ typedef struct Mesh {
     u8 *dl;
     u8 mtx[1][0x40];
 } Mesh;
+#endif
 
 u32 func_80034AE0(void *);
 extern s16 D_80043610;
@@ -78,8 +82,13 @@ s16 func_800028B4(Gfx **gfxp, s16 mtxIdx, s16 first) {
             if (m->vtx != NULL) {
                 addr = func_80034AE0(m->vtx);
 #endif
+#ifdef TARGET_PC
+                n = m->vtxCount;
+                start = m->firstVtx;
+#else
                 n = m->count;
                 start = m->start;
+#endif
                 while (n > 32) {
 #ifdef TARGET_PC
                     GFX_ADDR((*gfxp)++, 0x01000000 | (32 << 12) | (((start + 32) & 0x7F) << 1), addr);
@@ -99,8 +108,13 @@ s16 func_800028B4(Gfx **gfxp, s16 mtxIdx, s16 first) {
         }
         for (m = D_80061D40[i]; m != NULL; m = m->next) {
             if (m->dl != NULL) {
+#ifdef TARGET_PC
+                if (m->node->unk19 == 0) {
+                    c = m->node->unk1A & 0xF;
+#else
                 if (m->owner->noColor == 0) {
                     c = m->owner->color & 0xF;
+#endif
                     GFX((*gfxp)++, 0xFA000000,
                         (D_80062B68[D_80043610][c][0] << 24) | (D_80062B68[D_80043610][c][1] << 16) |
                             (D_80062B68[D_80043610][c][2] << 8) | D_80062B68[D_80043610][c][3]);

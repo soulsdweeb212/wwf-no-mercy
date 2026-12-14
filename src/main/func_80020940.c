@@ -1,10 +1,7 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares the arrays of these records */
 typedef struct { char x[0xDC]; } A;
-#ifdef TARGET_PC
-/* PC: the records are port.h's ModelPart, which is larger than on the N64. */
-typedef ModelPart B;
-#else
 typedef struct { char x[0x34]; } B;
 #endif
 extern s16 D_80052334[];
@@ -16,13 +13,24 @@ extern u16 D_80052738[], D_800527CC[];
 #ifndef TARGET_PC /* on PC, port_decls.h declares D_8007D88C */
 extern int D_8007D88C;
 #endif
+#ifdef TARGET_PC
+/* PC: the records are port.h's ModelPart, which is larger than on the N64. */
+extern ModelPart D_8007D890[78];
+#else
 extern char D_8007D890[];
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares D_8007E944 */
 extern int D_8007E944;
 #endif
+#ifdef TARGET_PC
+extern ModelPart D_8007E948[15];
+#else
 extern char D_8007E948[];
+#endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares these arrays */
 extern A D_8007EC60[], D_80082D40[];
 extern B D_800820D0[], D_80083500[], D_80083800[], D_80083C98[];
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares D_800837B8 and D_80083C58 */
 extern int D_800837B8[], D_80083C58[];
 #endif

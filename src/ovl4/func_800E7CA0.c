@@ -26,11 +26,18 @@ typedef struct Man { /* 0x358 bytes, D_80159990[] */
 
 typedef struct Task {
     u8 pad0[0x2C];
-    Man *unk2C;
-    Man *unk30;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
 } Task;
 
+#ifdef TARGET_PC
+/* PC: D_8014DA98 names an address before the object at D_8014DAC0, which the code reaches through it. On the PC the
+ * two would be separate variables, so the PC counts from that object. */
+extern u8 D_8014DAC0[];
+#define D_8014DA98 ((s16 *)((uptr)D_8014DAC0 - 0x28))
+#else
 extern s16 D_8014DA98[];
+#endif
 
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
 void func_800EB6D4(Man *, s32);
@@ -42,7 +49,7 @@ s32 func_80130364(Task *, s32, s32);
 void func_8013F8E4(Man *);
 
 void func_800E7CA0(Task *arg0) {
-    Man *man = arg0->unk2C;
+    Man *man = SLOT_PTR(Man, arg0->unk2C);
     s32 anim;
 
     if (man->unk82 & 8) {
@@ -87,7 +94,7 @@ void func_800E7CA0(Task *arg0) {
             anim = 0x2F3C;
             break;
         case 0xC:
-            arg0->unk30->unk8C |= 0x200;
+            SLOT_PTR(Man, arg0->unk30)->unk8C |= 0x200;
             anim = func_80130364(arg0, 5, 0);
             break;
         default:
@@ -114,7 +121,7 @@ void func_800E7CA0(Task *arg0) {
         case 0xD:
         case 0x31:
             if (man->unk8E & 0x40) {
-                func_8012F848(arg0->unk2C, 0x3114, 3);
+                func_8012F848(SLOT_PTR(Man, arg0->unk2C), 0x3114, 3);
                 func_800EB6D4(man, 0x50);
                 man->unk18 = 5;
             } else {

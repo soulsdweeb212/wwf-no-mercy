@@ -26,7 +26,14 @@ typedef struct St {
 extern St *D_8015A6F0;
 extern W *D_8016B8E8;
 extern W *D_80159618;
+#ifdef TARGET_PC
+/* PC: D_8016B248 is inside the records at D_8016AE10. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through the records. */
+extern u8 D_8016AE10[];
+#define D_8016B248 (*(Ball *)(D_8016AE10 + 0x438))
+#else
 extern Ball D_8016B248;
+#endif
 extern u8 D_80145A00[];
 extern f64 D_8014F838;
 s32 func_800F0E0C(s32, s32);

@@ -5,7 +5,9 @@ void func_800DBE60(Gfx **, void *);
 #else
 s32 func_800DBE60(s32 *, s32 *);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_801531A4, the record that has all its fields */
 extern s32 D_801531A4;
+#endif
 extern s16 D_801532B0;
 extern s16 D_801532B2;
 

@@ -14,8 +14,8 @@ typedef struct {
 } Man;
 typedef struct {
     char pad0[0x2C];
-    Man *unk2C;
-    Man *unk30;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
 } Task;
 
 void func_800EB77C(Man *, s32, Man *, s32);
@@ -34,41 +34,41 @@ void func_8013026C(Man *);
 void func_80113308(Task *arg0) {
     s32 n;
 
-    arg0->unk2C->unk80 |= 9;
-    switch (arg0->unk2C->state) {
+    SLOT_PTR(Man, arg0->unk2C)->unk80 |= 9;
+    switch (SLOT_PTR(Man, arg0->unk2C)->state) {
     case 0:
-        func_8013026C(arg0->unk2C);
-        arg0->unk2C->state++;
+        func_8013026C(SLOT_PTR(Man, arg0->unk2C));
+        SLOT_PTR(Man, arg0->unk2C)->state++;
     case 1:
-        if (arg0->unk2C->unk9C & 2) {
-            func_800EB948(arg0->unk2C, 3);
-        } else if (arg0->unk2C->unk9C & 1) {
-            func_8012F848(arg0->unk2C, arg0->unk30->unkA6 + 1, 6);
-            arg0->unk2C->state++;
+        if (SLOT_PTR(Man, arg0->unk2C)->unk9C & 2) {
+            func_800EB948(SLOT_PTR(Man, arg0->unk2C), 3);
+        } else if (SLOT_PTR(Man, arg0->unk2C)->unk9C & 1) {
+            func_8012F848(SLOT_PTR(Man, arg0->unk2C), SLOT_PTR(Man, arg0->unk30)->unkA6 + 1, 6);
+            SLOT_PTR(Man, arg0->unk2C)->state++;
         }
         break;
     case 2:
-        if (arg0->unk2C->unkA2 <= 0) {
-            func_80130180(arg0->unk2C);
-            func_8012FFF0(arg0->unk2C);
-            func_800EB948(arg0->unk2C, -1);
+        if (SLOT_PTR(Man, arg0->unk2C)->unkA2 <= 0) {
+            func_80130180(SLOT_PTR(Man, arg0->unk2C));
+            func_8012FFF0(SLOT_PTR(Man, arg0->unk2C));
+            func_800EB948(SLOT_PTR(Man, arg0->unk2C), -1);
         }
         break;
     case 3:
-        if (arg0->unk2C->unk9C & 2) {
+        if (SLOT_PTR(Man, arg0->unk2C)->unk9C & 2) {
             n = 6;
-            if (arg0->unk2C->unk9C & 1) {
+            if (SLOT_PTR(Man, arg0->unk2C)->unk9C & 1) {
                 n = 1;
             }
-            func_8012F848(arg0->unk2C, arg0->unk30->unkA6 + 1, n);
-            arg0->unk2C->state++;
+            func_8012F848(SLOT_PTR(Man, arg0->unk2C), SLOT_PTR(Man, arg0->unk30)->unkA6 + 1, n);
+            SLOT_PTR(Man, arg0->unk2C)->state++;
         }
         break;
     case 4:
-        func_8012C974(arg0->unk2C, arg0->unk30, 0, 4.0f, 0xFFFFE);
-        func_800EE1E4(arg0->unk2C);
-        if (arg0->unk2C->unk9C & 4) {
-            func_800EB77C(arg0->unk30, 0x44, arg0->unk2C, 0x45);
+        func_8012C974(SLOT_PTR(Man, arg0->unk2C), SLOT_PTR(Man, arg0->unk30), 0, 4.0f, 0xFFFFE);
+        func_800EE1E4(SLOT_PTR(void, arg0->unk2C));
+        if (SLOT_PTR(Man, arg0->unk2C)->unk9C & 4) {
+            func_800EB77C(SLOT_PTR(Man, arg0->unk30), 0x44, SLOT_PTR(Man, arg0->unk2C), 0x45);
         }
         break;
     }

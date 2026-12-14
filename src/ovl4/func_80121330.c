@@ -6,14 +6,28 @@ typedef struct E {
     u32 x70; u32 x74; char p78[8]; u16 u80; u16 u82; u16 u84; char p86[4]; u16 u8A; char p8C[2]; u16 u8E;
     char p90[0xE]; s16 id; char pA0[0x12]; s16 hB2; char pB4[0x2F]; s8 bE3; char pE4[5]; u8 bE9; char pEA[2];
     u8 bEC; char pED; u8 bEE; char pEF[7]; u8 bF6; u8 bF7; char pF8[0x28]; f32 pos[3]; char p12C[0x205];
-    s8 b331; char p332[5]; s8 b337; char p338[0x1C]; U354 *p354;
+    s8 b331; char p332[5]; s8 b337; char p338[0x1C]; SLOT_OF(U354) p354;
 } E;
 typedef struct B4 { char p[0xB4]; } B4;
 extern E D_80159990[];
+#ifdef TARGET_PC
+/* PC: D_80166804 names a place 100 rows before the records at D_8016AE10, whose numbers start at 100. On the PC the
+ * two would be separate variables, so the PC counts from the records. */
+extern u8 D_8016AE10[];
+#define D_80166804 ((B4 *)((uptr)D_8016AE10 - 0x460C))
+#else
 extern B4 D_80166804[];
+#endif
 extern s16 D_801468A0[], D_80146980[], D_80146910[], D_80146920[], D_80146900[], D_80146924[];
 extern s16 D_80146938[], D_80146948[], D_80146928[], D_8014694C[], D_80146968[], D_80146978[], D_80146950[], D_8014697C[];
+#ifdef TARGET_PC
+/* PC: D_80146898 names an address before the object at D_801468A0, which the code reaches through it. On the PC the
+ * two would be separate variables, so the PC counts from that object. */
+extern s16 D_801468E8[], D_801468F8[], D_801468FC[];
+#define D_80146898 ((s16 (*)[8])((uptr)D_801468A0 - 0x8))
+#else
 extern s16 D_801468E8[], D_801468F8[], D_80146898[][8], D_801468FC[];
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA9C */
 s32 func_8012EA9C(void *, void *);
 #endif
@@ -221,7 +235,7 @@ void func_80121330(E *a, s32 idx, u32 flags) {
     }
     if ((e->x70 & 0x40000) && !(e->x74 & 1)) e->x74 |= 2;
     f = e->x70;
-    if ((f & 0x400000) && (e->p354->u28 & 4)) {
+    if ((f & 0x400000) && (SLOT_PTR(U354, e->p354)->u28 & 4)) {
         if (f & 1) e->x74 |= 0x2000;
         else e->x74 |= 0x4000;
         e->x18 = 4;

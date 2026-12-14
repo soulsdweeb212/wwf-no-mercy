@@ -30,8 +30,8 @@ typedef struct Task {
     u16 unk20;
     u16 unk22;
     char pad24[0x8];
-    Man *unk2C;
-    Man *unk30;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
 } Task;
 extern Man D_80159990[];
 extern u8 D_80162A80;
@@ -52,89 +52,101 @@ s32 func_8013EE00(Task *arg0) {
     s32 i;
 
     if (arg0->unk20 & 2) {
-        if (arg0->unk2C->unkE9 & 4) {
+        if (SLOT_PTR(Man, arg0->unk2C)->unkE9 & 4) {
             for (i = 0; i < 4; i++) {
-                if (D_80159990[i].unkA0 != -1 && i != arg0->unk2C->unk9E && (D_80159990[i].unkE9 & 0x10)
+                if (D_80159990[i].unkA0 != -1 && i != SLOT_PTR(Man, arg0->unk2C)->unk9E && (D_80159990[i].unkE9 & 0x10)
                     && !(D_80159990[i].unk8C & 0x800)) {
                     break;
                 }
             }
             if (i == 4) {
                 for (i = 0; i < 4; i++) {
-                    if (D_80159990[i].unkA0 != -1 && i != arg0->unk2C->unk9E && (D_80159990[i].unkE9 & 0x10)) {
+                    if (D_80159990[i].unkA0 != -1 && i != SLOT_PTR(Man, arg0->unk2C)->unk9E && (D_80159990[i].unkE9 & 0x10)) {
                         D_80159990[i].unk94 |= 0x200;
                     }
                 }
-                func_80141880(arg0->unk2C, 0);
-                func_800EB5E0(arg0->unk2C, 0xA9);
+                func_80141880(SLOT_PTR(Man, arg0->unk2C), 0);
+                func_800EB5E0(SLOT_PTR(void, arg0->unk2C), 0xA9);
                 return 1;
             }
         }
         if (func_80142B28(arg0)) {
             return 1;
         }
-        if (arg0->unk2C->unk82 & arg0->unk30->unk82 & 0x3C5) {
-            if (arg0->unk2C->unkE9 & 4) {
-                if ((arg0->unk30->unk8C & 0x800) && (arg0->unk30->unkE9 & 0x10)
-                    && func_800EB970(arg0->unk2C, arg0->unk30, 200.0f, NULL, 0)) {
-                    arg0->unk30->unk94 |= 0x200;
-                    func_80141880(arg0->unk2C, 0);
-                    func_800EB5E0(arg0->unk2C, 0xA9);
+        if (SLOT_PTR(Man, arg0->unk2C)->unk82 & SLOT_PTR(Man, arg0->unk30)->unk82 & 0x3C5) {
+            if (SLOT_PTR(Man, arg0->unk2C)->unkE9 & 4) {
+                if ((SLOT_PTR(Man, arg0->unk30)->unk8C & 0x800) && (SLOT_PTR(Man, arg0->unk30)->unkE9 & 0x10)
+                    && func_800EB970(SLOT_PTR(Man, arg0->unk2C), SLOT_PTR(Man, arg0->unk30), 200.0f, NULL, 0)) {
+                    SLOT_PTR(Man, arg0->unk30)->unk94 |= 0x200;
+                    func_80141880(SLOT_PTR(Man, arg0->unk2C), 0);
+                    func_800EB5E0(SLOT_PTR(void, arg0->unk2C), 0xA9);
                     return 1;
                 }
                 if (func_8013F2B4(arg0)) {
                     return 1;
                 }
             }
-            if ((arg0->unk30->unk80 & 8) && !(arg0->unk30->unk80 & 1)
-                && func_800EB970(arg0->unk2C, arg0->unk30, 100.0f, NULL, 0)) {
-                func_80141880(arg0->unk2C, 0);
-                func_800EB77C(arg0->unk2C, 0x36, arg0->unk30, 0x37);
+            if ((SLOT_PTR(Man, arg0->unk30)->unk80 & 8) && !(SLOT_PTR(Man, arg0->unk30)->unk80 & 1)
+                && func_800EB970(SLOT_PTR(Man, arg0->unk2C), SLOT_PTR(Man, arg0->unk30), 100.0f, NULL, 0)) {
+                func_80141880(SLOT_PTR(Man, arg0->unk2C), 0);
+                func_800EB77C(SLOT_PTR(Man, arg0->unk2C), 0x36, SLOT_PTR(Man, arg0->unk30), 0x37);
                 return 1;
             }
-            if (arg0->unk30->unk14 == 0x32 && arg0->unk2C->unk2B8 < 85.0) {
-                func_80141880(arg0->unk2C, 0);
-                func_800EB77C(arg0->unk2C, 0x97, arg0->unk30, 0x98);
+            if (SLOT_PTR(Man, arg0->unk30)->unk14 == 0x32 && SLOT_PTR(Man, arg0->unk2C)->unk2B8 < 85.0) {
+                func_80141880(SLOT_PTR(Man, arg0->unk2C), 0);
+                func_800EB77C(SLOT_PTR(Man, arg0->unk2C), 0x97, SLOT_PTR(Man, arg0->unk30), 0x98);
                 return 1;
             }
         }
-        if (arg0->unk2C->unk82 & arg0->unk30->unk82 & 1) {
+        if (SLOT_PTR(Man, arg0->unk2C)->unk82 & SLOT_PTR(Man, arg0->unk30)->unk82 & 1) {
+#ifdef TARGET_PC
+            /* PC: the N64's statement; with the handle macros it needs more than one line. */
+            if ((SLOT_PTR(Man, arg0->unk30)->unkEC & 1) && !(SLOT_PTR(Man, arg0->unk30)->unkEC & 2)
+                && SLOT_PTR(Man, arg0->unk2C)->unk2B8 < 120.0) {
+#else
             if ((arg0->unk30->unkEC & 1) && !(arg0->unk30->unkEC & 2) && arg0->unk2C->unk2B8 < 120.0) {
-                func_80141880(arg0->unk2C, 0);
-                func_800EB77C(arg0->unk2C, 0x3C, arg0->unk30, 0x3D);
+#endif
+                func_80141880(SLOT_PTR(Man, arg0->unk2C), 0);
+                func_800EB77C(SLOT_PTR(Man, arg0->unk2C), 0x3C, SLOT_PTR(Man, arg0->unk30), 0x3D);
                 return 1;
             }
         }
-        if (arg0->unk2C->unkE9 & 4) {
-            if ((arg0->unk30->unk8C | D_80159990[arg0->unk30->unk8].unk8C) & 0x3000) {
-                if (arg0->unk30->unk8C & 0x3000) {
-                    if (arg0->unk30->unk8C & 0x1000) {
-                        arg0->unk30->unk94 |= 0x400;
+        if (SLOT_PTR(Man, arg0->unk2C)->unkE9 & 4) {
+            if ((SLOT_PTR(Man, arg0->unk30)->unk8C | D_80159990[SLOT_PTR(Man, arg0->unk30)->unk8].unk8C) & 0x3000) {
+                if (SLOT_PTR(Man, arg0->unk30)->unk8C & 0x3000) {
+                    if (SLOT_PTR(Man, arg0->unk30)->unk8C & 0x1000) {
+                        SLOT_PTR(Man, arg0->unk30)->unk94 |= 0x400;
                     } else {
-                        D_80159990[arg0->unk30->unk8].unk94 |= 0x400;
+                        D_80159990[SLOT_PTR(Man, arg0->unk30)->unk8].unk94 |= 0x400;
                     }
                 } else {
-                    if (D_80159990[arg0->unk30->unk8].unk8C & 0x1000) {
-                        D_80159990[arg0->unk30->unk8].unk94 |= 0x400;
+                    if (D_80159990[SLOT_PTR(Man, arg0->unk30)->unk8].unk8C & 0x1000) {
+                        D_80159990[SLOT_PTR(Man, arg0->unk30)->unk8].unk94 |= 0x400;
                     } else {
-                        arg0->unk30->unk94 |= 0x400;
+                        SLOT_PTR(Man, arg0->unk30)->unk94 |= 0x400;
                     }
                 }
-                func_80141880(arg0->unk2C, 0);
-                func_800EB5E0(arg0->unk2C, 0xA9);
+                func_80141880(SLOT_PTR(Man, arg0->unk2C), 0);
+                func_800EB5E0(SLOT_PTR(void, arg0->unk2C), 0xA9);
                 func_800173C0(1);
                 return 1;
             }
+#ifdef TARGET_PC
+            /* PC: the N64's statement; with the handle macros it needs more than one line. */
+            if ((arg0->unk22 & 2) && (D_80162A80 & 1) && (SLOT_PTR(Man, arg0->unk2C)->unk82 & 1)
+                && (SLOT_PTR(Man, arg0->unk30)->unk82 & 0x3C4)
+#else
             if ((arg0->unk22 & 2) && (D_80162A80 & 1) && (arg0->unk2C->unk82 & 1) && (arg0->unk30->unk82 & 0x3C4)
-                && (arg0->unk30->unkE9 & 0x10)) {
-                func_80141880(arg0->unk2C, 0);
-                func_800EB5E0(arg0->unk2C, 0xA8);
+#endif
+                && (SLOT_PTR(Man, arg0->unk30)->unkE9 & 0x10)) {
+                func_80141880(SLOT_PTR(Man, arg0->unk2C), 0);
+                func_800EB5E0(SLOT_PTR(void, arg0->unk2C), 0xA8);
                 return 1;
             }
-            if (!(arg0->unk2C->unkF5 & 1) && (arg0->unk2C->unk82 & 0x3C5)) {
-                func_80141880(arg0->unk2C, 0);
-                func_800EB5E0(arg0->unk2C, 0x1B);
-                arg0->unk2C->unkF5 = 1;
+            if (!(SLOT_PTR(Man, arg0->unk2C)->unkF5 & 1) && (SLOT_PTR(Man, arg0->unk2C)->unk82 & 0x3C5)) {
+                func_80141880(SLOT_PTR(Man, arg0->unk2C), 0);
+                func_800EB5E0(SLOT_PTR(void, arg0->unk2C), 0x1B);
+                SLOT_PTR(Man, arg0->unk2C)->unkF5 = 1;
                 return 1;
             }
         }

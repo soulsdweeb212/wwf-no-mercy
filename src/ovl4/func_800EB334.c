@@ -17,14 +17,14 @@ typedef struct B
   u8 padA8[0x2A0];
   s32 f348;
   u8 pad34c[4];
-  void *f350;
+  SLOT_OF(void) f350;
   s32 f354;
 } B;
 typedef struct A
 {
   u8 pad0[0x2C];
-  B *a;
-  void *b;
+  SLOT_OF(B) a;
+  SLOT_OF(void) b;
 } A;
 extern u8 D_80147B7C[];
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C00C, func_8012C928 and func_8012F848 */
@@ -43,12 +43,12 @@ static inline u16 inline_fn(B *arg0)
 
 void func_800EB334(A *self)
 {
-  B *s0 = self->a;
+  B *s0 = SLOT_PTR(B, self->a);
   s32 v1;
   if (s0->state >= 5)
   {
     func_8012C00C(s0, 4.0f);
-    if (s0->f350 == 0)
+    if (SLOT_PTR(void, s0->f350) == 0)
     {
       if (s0->fA4 > 10)
       {
@@ -95,7 +95,7 @@ void func_800EB334(A *self)
       break;
 
     case 4:
-      func_80112074(self->b, s0);
+      func_80112074(SLOT_PTR(void, self->b), s0);
       v1 = 0x32FC;
       if (s0->f74 & 0x2000)
     {
@@ -104,7 +104,7 @@ void func_800EB334(A *self)
       func_8012F848(s0, v1 + (inline_fn(s0) & 1), 3);
       if (s0->f82 & 0x40)
     {
-      s0->f350 = D_80147B7C;
+      s0->f350 = PTR_SLOT(D_80147B7C);
     }
       s0->f80 = 4;
       s0->state++;

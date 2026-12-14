@@ -29,8 +29,8 @@ typedef struct {
 } Man;                                  /* 0x358 */
 typedef struct {
     char pad0[0x2C];
-    Man *unk2C;
-    Man *unk30;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
 } Task;
 extern Offset D_80146330[];
 extern s32 D_8014D1D8[];
@@ -61,8 +61,8 @@ void func_80112FE0(Task *arg0) {
     Vec3 offset;
     Vec3 pos;
     s32 done;
-    Man *man = arg0->unk2C;
-    Man *other = arg0->unk30;
+    Man *man = SLOT_PTR(Man, arg0->unk2C);
+    Man *other = SLOT_PTR(Man, arg0->unk30);
 
     switch (man->unk18) {
     case 0:
@@ -128,7 +128,7 @@ void func_80112FE0(Task *arg0) {
         break;
     case 6:
         func_8012C974(man, other, 0, 4.0f, 0xFFFFE);
-        func_800EE1E4(arg0->unk2C);
+        func_800EE1E4(SLOT_PTR(void, arg0->unk2C));
         if (man->unkA2 == 1) {
             other->unk9C |= 4;
         }

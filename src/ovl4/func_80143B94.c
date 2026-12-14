@@ -3,8 +3,16 @@
 typedef struct V6 { s16 x, y, z; } V6;
 typedef struct E8C { f32 v[8][3]; char pad[0x2C]; } E8C;
 typedef struct T8C { s8 type; char pad[0x8B]; } T8C;
+#ifdef TARGET_PC
+/* PC: these names are inside the object at D_800A9C70. Variables of their own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+extern u8 D_800A9C70[];
+#define D_800A9C71 ((T8C *)(D_800A9C70 + 0x1))
+#define D_800A9C9C ((E8C *)(D_800A9C70 + 0x2C))
+#else
 extern T8C D_800A9C71[];
 extern E8C D_800A9C9C[];
+#endif
 extern f64 D_80151EA8;
 void bzero();
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA74 and func_8012EA9C */

@@ -29,10 +29,21 @@ extern SB *D_8016B8E8;
 extern SB *D_80159618;
 extern u8 D_80162A80;
 extern s32 D_8016B594;
+#ifdef TARGET_PC
+/* PC: these names are inside the objects at D_80159674 and D_8016B9C0. Variables of their own would be other
+ * memory, and the compiler takes two names for two objects, so the PC goes through those objects. */
+extern f32 D_80159674[3];
+extern f32 D_8016B9C0[3];
+#define D_80159674 D_80159674[0]
+#define D_8015967C (&D_80159674)[2]
+#define D_8016B9C0 D_8016B9C0[0]
+#define D_8016B9C8 (&D_8016B9C0)[2]
+#else
 extern f32 D_80159674;
 extern f32 D_8015967C;
 extern f32 D_8016B9C0;
 extern f32 D_8016B9C8;
+#endif
 extern f64 D_801500C0;
 extern f64 D_801500C8;
 extern f64 D_801500D0;

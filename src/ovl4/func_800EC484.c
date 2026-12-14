@@ -26,8 +26,16 @@ typedef struct {
     u8 unkC[0x358 - 0xC];
 } StrideAA4;
 
+#ifdef TARGET_PC
+/* PC: these names are inside the records at D_80159990. Variables of their own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through the records. */
+extern u8 D_80159990[];
+#define D_80159A30 ((StrideA30 *)(D_80159990 + 0xA0))
+#define D_80159AA4 ((StrideAA4 *)(D_80159990 + 0x114))
+#else
 extern StrideA30 D_80159A30[];
 extern StrideAA4 D_80159AA4[];
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012EA74 */
 f32 func_8012EA74(void *, void *);
 #endif

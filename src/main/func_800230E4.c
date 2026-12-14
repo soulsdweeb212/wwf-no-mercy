@@ -1,7 +1,9 @@
 #include "common.h"
 
 extern s32 D_80084620[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80084000 */
 extern u8 D_80084000[];
+#endif
 extern u8 D_8005288C[];
 extern u8 D_800528BC[];
 s16 func_8000214C(void *, void *);
@@ -17,6 +19,10 @@ void func_800231A4(void);
 void func_800230E4(void) {
     int i;
     for (i = 0; i < 4; i++)
+#ifdef TARGET_PC
+        func_80022098(&D_80084000[i]);
+#else
         func_80022098(D_80084000 + i * 0xDC);
+#endif
 }
 

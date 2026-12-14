@@ -50,7 +50,14 @@ typedef struct Item {
 } Item;                                 /* 0xB4 */
 extern Man D_80159990[];
 extern Item D_8016AE10[];
+#ifdef TARGET_PC
+/* PC: D_800A6040 is inside the object at D_800A5FB8. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+extern u8 D_800A5FB8[];
+#define D_800A6040 ((Move *)(D_800A5FB8 + 0x88))
+#else
 extern Move D_800A6040[];
+#endif
 extern u8 D_8014DF80[];
 void bcopy(void *, void *, s32);
 s32 func_8012069C(Man *, s32, s32);

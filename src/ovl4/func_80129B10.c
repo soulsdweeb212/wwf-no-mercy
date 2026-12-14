@@ -31,7 +31,7 @@ typedef struct Man {
     char pad110[0x10];
     Vec3 unk120;
     char pad12C[0x1E4];
-    Move *unk310;
+    SLOT_OF(Move) unk310;
     char pad314[0x44];
 } Man;                                   /* 0x358 */
 
@@ -56,7 +56,7 @@ s32 func_80129B10(Man *own, Man *opp) {
     s32 i;
     s32 angle;
 
-    if (own->unk310->unk20 & 0x1000) {
+    if (SLOT_PTR(Move, own->unk310)->unk20 & 0x1000) {
         taken = 0;
         if (own->unkA6 == 0x41CF) {
             own->unk9C |= 0x40;
@@ -97,7 +97,7 @@ s32 func_80129B10(Man *own, Man *opp) {
                     side = i;
                 }
             }
-            if (own->unk310->unk20 & 0x20000) {
+            if (SLOT_PTR(Move, own->unk310)->unk20 & 0x20000) {
                 side = (side + 2) & 3;
             }
             if (((taken & 0xFF) >> side) & 1) {
@@ -112,14 +112,14 @@ s32 func_80129B10(Man *own, Man *opp) {
             own->unkCC = side;
             opp->unkCC = side;
             angle = func_8012EA9C(&own->unk120, &D_8014D1A8[side]);
-            if (own->unk310->unk20 & 0x20000) {
+            if (SLOT_PTR(Move, own->unk310)->unk20 & 0x20000) {
                 angle = func_8012E13C(angle, 0x800);
             }
         }
         return angle;
     }
     side = func_80132700(&own->unkFC, own->unk10C, NULL);
-    if (own->unk310->unk20 & 0x20000) {
+    if (SLOT_PTR(Move, own->unk310)->unk20 & 0x20000) {
         own->unkCC = (side + 2) & 3;
     } else {
         own->unkCC = side;

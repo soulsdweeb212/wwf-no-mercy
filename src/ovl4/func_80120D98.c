@@ -23,7 +23,7 @@ typedef struct Man {
     char pad108[0x1E9];
     u8 unk2F1;
     char pad2F2[0x1E];
-    Move *unk310;
+    SLOT_OF(Move) unk310;
     char pad314[0x44];
 } Man;                          /* 0x358 */
 
@@ -115,7 +115,7 @@ void func_80120D98(Man *man, s32 item, s32 kind, s32 *list) {
     case 0xC:
     case 0x1F:
         not80 = 5;
-        if (man->unkA4 < man->unk2F1 || (man->unk310->unk20 & 0x100)) {
+        if (man->unkA4 < man->unk2F1 || (SLOT_PTR(Move, man->unk310)->unk20 & 0x100)) {
             not80 = 0xD;
         } else if (man->unkA4 == man->unk2F1) {
             want = 8;

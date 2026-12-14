@@ -34,7 +34,7 @@ typedef struct W {
     char padEF[0x2C4 - 0xEF];
     f32 unk2C4[5];
     char pad2D8[0xC];
-    u32 *unk2E4;
+    SLOT_OF(u32) unk2E4;
 } W;
 extern W *D_8015A6F0;
 extern W *D_8016B8E8;
@@ -113,9 +113,9 @@ void func_800FD188(void) {
     p->unk80 &= 0xEF;
     p->unk82 |= a;
     f = 0;
-    if (D_8016B8E8->unk2E4[0x34 / 4] & 0x2000) {
+    if (SLOT_PTR(u32, D_8016B8E8->unk2E4)[0x34 / 4] & 0x2000) {
         f = (D_8016B8E8->unkEE << 2) & 0x10;
-        if (D_80159618->unk2E4[0x34 / 4] & 0x2000) {
+        if (SLOT_PTR(u32, D_80159618->unk2E4)[0x34 / 4] & 0x2000) {
             f = 0x10;
         }
     }

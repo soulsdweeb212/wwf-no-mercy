@@ -28,10 +28,21 @@ typedef struct Z {
     char pad9A[2];
     s32 unk9C;
     char padA0[0x244];
-    W *unk2E4;
+    SLOT_OF(W) unk2E4;
 } Z;
 extern Z *D_8015A6F0, *D_8016B8E8, *D_80159618;
+#ifdef TARGET_PC
+/* PC: these names are inside the objects at D_80159674 and D_8016B9C0. Variables of their own would be other
+ * memory, and the compiler takes two names for two objects, so the PC goes through those objects. */
+extern f32 D_80159674[3];
+extern f32 D_8016B9C0[3];
+#define D_80159674 D_80159674[0]
+#define D_8015967C (&D_80159674)[2]
+#define D_8016B9C0 D_8016B9C0[0]
+#define D_8016B9C8 (&D_8016B9C0)[2]
+#else
 extern f32 D_80159674, D_8015967C, D_8016B9C0, D_8016B9C8;
+#endif
 extern u16 D_80145C54[], D_80145C5C[], D_8014D218[];
 extern s32 D_80145C64[];
 extern const f64 D_8014FC80, D_8014FC88, D_8014FC90, D_8014FC98;
@@ -56,7 +67,7 @@ void func_800FDEB8(void) {
 
     switch (D_8015A6F0->unk4) {
     case 0:
-        if (!(D_8016B8E8->unk2E4->unk38 & 0x1800000)) break;
+        if (!(SLOT_PTR(W, D_8016B8E8->unk2E4)->unk38 & 0x1800000)) break;
         if (D_8015A6F0->unk48 == 0xF) break;
         v = func_8012E1B4(func_8012EA9C(&D_8016B9C0, &D_80159674));
         D_8015A6F0->unk9C = v;

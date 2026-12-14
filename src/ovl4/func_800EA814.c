@@ -9,7 +9,7 @@ typedef struct Inner {
     char p3[0x2A0 - 0x114]; V4 b; V2 b2;
 } Inner;
 typedef struct Obj {
-    char p0[0x2C]; Inner *in;
+    char p0[0x2C]; SLOT_OF(Inner) in;
     char p1[0x38 - 0x30]; int x38; int x3C;
 } Obj;
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80130878 */
@@ -27,19 +27,19 @@ extern void func_8012F848(Inner *, int, int);
 
 void func_800EA814(Obj *arg0) {
     Inner *p;
-    arg0->in->flags |= 0x2000;
-    switch (arg0->in->state) {
+    SLOT_PTR(Inner, arg0->in)->flags |= 0x2000;
+    switch (SLOT_PTR(Inner, arg0->in)->state) {
     case 0:
-        func_8012F848(arg0->in, func_80130878(arg0->x38, 2), 0);
-        func_800EBBB4(arg0->in);
-        p = arg0->in;
+        func_8012F848(SLOT_PTR(Inner, arg0->in), func_80130878(SLOT_PTR(void, arg0->x38), 2), 0);
+        func_800EBBB4(SLOT_PTR(Inner, arg0->in));
+        p = SLOT_PTR(Inner, arg0->in);
         p->b = p->a;
         p->b2 = p->a2;
-        arg0->in->state++;
+        SLOT_PTR(Inner, arg0->in)->state++;
         break;
     case 1:
-        func_8012CA7C(arg0->in, arg0->x38, arg0->x3C, 0);
-        func_800EE1E4(arg0->in);
+        func_8012CA7C(SLOT_PTR(Inner, arg0->in), SLOT_PTR(void, arg0->x38), SLOT_PTR(void, arg0->x3C), 0);
+        func_800EE1E4(SLOT_PTR(void, arg0->in));
         func_8012F660(arg0, 0x7A00);
         break;
     }

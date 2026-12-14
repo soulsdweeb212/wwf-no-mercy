@@ -40,6 +40,11 @@ typedef struct A2 {
     s32 z;
 } A2;
 #endif
+#ifdef TARGET_PC
+/* PC: these two are port.h's records, whose addresses take 8 bytes each. */
+typedef WorkBlock B0;
+typedef SceneNode A0;
+#else
 typedef struct B0 {
     u8 pad[0x2C];
     s16 x;
@@ -53,6 +58,7 @@ typedef struct A0 {
     s32 pad2;
     B0 *d;
 } A0;
+#endif
 #ifdef TARGET_PC
 /* PC: the record is a model part (port.h's ModelPart); q is its list's address. */
 typedef struct A1 {
@@ -68,6 +74,15 @@ typedef struct A1 {
 
 void func_8000E014(A0 *a, A1 *b, A2 *c) {
     B0 *d;
+#ifdef TARGET_PC
+    a->vtx = c->z;
+    func_80001684(a, c->x);
+    d = a->work;
+    d->vtx = c->z;
+    d->vtxCount = c->x;
+    d->firstVtx = c->y;
+    d->dl = b->q;
+#else
     a->c = c->z;
     func_80001684(a, c->x);
     d = a->d;
@@ -75,5 +90,6 @@ void func_8000E014(A0 *a, A1 *b, A2 *c) {
     d->x = c->x;
     d->y = c->y;
     d->w = b->q;
+#endif
     func_8000161C(a);
 }

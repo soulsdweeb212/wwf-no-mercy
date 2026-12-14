@@ -23,7 +23,14 @@ typedef struct R {
     Q ent[4];
 } R;
 extern P D_80159990[];
+#ifdef TARGET_PC
+/* PC: D_800A1974 names an address before the object at D_800A3DC0, which the code reaches through it. On the PC the
+ * two would be separate variables, so the PC counts from that object. */
+extern u8 D_800A3DC0[];
+#define D_800A1974 (*(R *)((uptr)D_800A3DC0 - 0x244C))
+#else
 extern R D_800A1974;
+#endif
 extern s32 D_80097EC0;
 extern s16 D_8009ED0C[];
 extern u8 D_800A9358[];

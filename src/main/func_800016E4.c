@@ -18,6 +18,21 @@ void *work_block_alloc();
  * func_8000D284, calls it twice: its C passes no argument the first time, but a0 still holds func_8000D284's own
  * first argument there, the same object it passes the second time. */
 void *func_800016E4(void *arg0) {
+#ifdef TARGET_PC
+    /* PC: the records are port.h's SceneNode and WorkBlock, whose addresses take 8 bytes each. */
+    SceneNode *node = arg0;
+    WorkBlock *block;
+    WorkBlock *tail;
+
+    block = work_block_alloc();
+    block->node = node;
+    tail = node->work;
+    while (tail->next != NULL) {
+        tail = tail->next;
+    }
+    tail->next = block;
+    return block;
+#else
     void *block;
     void *tail;
 
@@ -31,4 +46,5 @@ void *func_800016E4(void *arg0) {
     }
     *(void **)((s8 *)tail + 8) = block;
     return block;
+#endif
 }

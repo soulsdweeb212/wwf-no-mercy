@@ -10,7 +10,7 @@ typedef struct Ent2_8011CF9C {
     char padCA[0xF3 - 0xCA];
     u8 fF3;
     char padF4[0x2E4 - 0xF4];
-    s8 *f2E4;
+    SLOT_OF(s8) f2E4;
     char pad2E8[0x327 - 0x2E8];
     s8 f327;
     s8 f328;
@@ -28,13 +28,13 @@ void func_8011CF9C(Ent2 *a, Ent2 *b, Ent2 *c) {
         v += 3;
     }
     if (a->fF3 & 2) {
-        v += D_801465B4[a->f2E4[5]];
+        v += D_801465B4[SLOT_PTR(s8, a->f2E4)[5]];
         v = v & ~v >> 31;
     }
     func_8011D05C(a, v);
     w = c->f328;
     if (b->fF3 & 2) {
-        w += D_801465B4[b->f2E4[5]];
+        w += D_801465B4[SLOT_PTR(s8, b->f2E4)[5]];
     }
     func_8011D05C(b, w);
 }

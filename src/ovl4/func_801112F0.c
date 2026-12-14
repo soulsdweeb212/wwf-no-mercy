@@ -34,7 +34,14 @@ typedef struct W {
 } W;
 typedef struct B4 { s32 unk0; char pad4[0x3C]; u8 unk40[0x74]; } B4;
 extern W D_80159990[];
+#ifdef TARGET_PC
+/* PC: D_8016AE14 is inside the records at D_8016AE10. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through the records. */
+extern u8 D_8016AE10[];
+#define D_8016AE14 ((B4 *)(D_8016AE10 + 0x4))
+#else
 extern B4 D_8016AE14[];
+#endif
 void func_80141880(W *, s32);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB5E0 */
 void func_800EB5E0(W *, s32);

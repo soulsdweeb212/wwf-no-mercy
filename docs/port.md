@@ -42,7 +42,24 @@ N64 and a PC form:
 | :-- | :-- | :-- | :-- |
 | `uptr` | `u32` | `uintptr_t` | An integer as wide as a pointer, for arithmetic on addresses. A `u32` would cut a 64-bit address in half. |
 | `READ_BE16/32/64(p)` | `*(u16 *)(p)` and so on | reads the bytes one at a time, big-endian | ROM data is big-endian like the N64; a PC is little-endian. |
-| `PTR_TO_SLOT(p)`, `SLOT_TO_PTR(s)` | the argument itself | a 32-bit handle from the port's handle table, and back | For a pointer kept in a 4-byte field of a record whose layout other code depends on. Not used yet. |
+| `PTR_TO_SLOT(p)`, `SLOT_TO_PTR(s)` | the argument itself | a 32-bit handle from the port's handle table, and back | For a pointer kept in a 4-byte field of a record whose layout other code depends on. |
+| `SLOT_OF(T)`, `SLOT_PTR(T, s)`, `PTR_SLOT(p)` | `T *`, `s`, `p` | `u32`, the address behind a handle, a handle | The same handles in lines that both builds read (below). |
+
+**Handles in shared lines.** Some records keep their N64 layout on the PC, with a 4-byte handle in each field that holds
+an address, because hundreds of files read them by the N64's offsets. Their fields are used in so many places that PC
+blocks would repeat most functions. So these three macros stand in lines that both builds read:
+
+```c
+typedef struct Task { u8 pad0[0x2C]; SLOT_OF(Man) man; } Task;   /* N64: Man *man;             */
+hp = SLOT_PTR(Man, task->man)->hp;                               /* N64: hp = task->man->hp;   */
+task->man = PTR_SLOT(other);                                     /* N64: task->man = other;    */
+```
+
+On the N64 each stands for exactly the original text. `tools/port_check.py` proves it: it puts that text back, and the
+line must then have the same C tokens as HEAD's. On the PC the field is a `u32`: following it without `SLOT_PTR` does
+not compile. Arithmetic on it, a comparison with another number and a call of a function without a prototype do
+compile, and would use the handle's number. `SLOT_PTR(void, x)` also serves where the N64 code passes an `s32` field
+that holds an address. This is the only exception to the rule that PC code stands in `TARGET_PC` blocks.
 
 These exist only under `TARGET_PC`:
 
@@ -76,11 +93,43 @@ Also only under `TARGET_PC`, for display lists and the records that hold address
 - `DL_ADDR(p)`: the address of display-list data (another list, vertices, a texture, a palette) as a command word holds
   it. The N64 code writes the physical address; the PC writes the pointer itself, which must be even (an odd one stops
   the program, because the renderer would read it as a segment address).
-- The PC layouts of three records that hold addresses: `ModelPart` (a model part's display record, 0x34 bytes on the
-  N64 and 0x50 on the PC), `ModelPool` (a pool of vertices and commands, 0x10 and 0x20) and `SpritePair` (an effect
-  sprite's texture and palette). An address field is 4 bytes on the N64 and 8 on the PC, so every field after the
-  first address moves; game files read these records through views of their own, which follow these layouts on the
-  PC.
+- The PC layouts of the records that hold real addresses. An address field is 4 bytes on the N64 and 8 on the PC, so
+  every field after the first address moves:
+  - `ModelPart`: a model part's display record (0x34 bytes on the N64, 0x58 on the PC).
+  - `ModelPool`: a pool of vertices and commands (0x10 and 0x20).
+  - `SpritePair`: an effect sprite's texture and palette (8 and 0x10).
+  - `SceneNode`: a transform in a scene's tree, with the vertices and the display list it draws (0xDC and 0xF8).
+  - `WorkBlock`: what is drawn for a node, with its two matrices (0xB8 and 0xD0).
+  - `FrameRecord`: a frame buffer and the perspective's scale (8 and 0x10).
+  - `GfxBuffer`: the commands of one display list, with the `GfxTask` that sends it (0x2F58 and 0x5E68).
+
+  A game file uses these types on the PC, or a view of its own that follows them. An array of such records is declared
+  in `port_decls.h`, and a file steps through it by the type: no number stands for an offset or a row size.
+
+**Names inside other objects.** The N64 code often gives a place inside an array or a record a name of its own:
+`D_8015967C` is the third number of the vector `D_80159674`, and `D_8016AE24` the field at +0x14 of the records at
+`D_8016AE10`. Some names even stand for an address before a table, which the code only reaches with the table's
+smallest index (`D_801667C0` is 100 rows before `D_8016AE10`, whose numbers start at 100). On the PC two names are two
+variables, and the compiler assumes that a write through one does not change the other, so placing both in the same
+memory would not help: it could still use an old value. So the PC text makes such a name a macro that reaches the
+place through the object, and only the object is a variable:
+
+```c
+#ifdef TARGET_PC
+/* PC: D_8015967C is inside the object at D_80159674. ... */
+extern f32 D_80159674[3];
+#define D_8015967C D_80159674[2]
+#else
+extern f32 D_8015967C;
+#endif
+```
+
+Two names are an exception to the rule that a name `D_XXXXXXXX` stands for its address: on the PC `D_80143CE6` and
+`D_80143D32` are the tables that the N64 code reaches through them, 38 `u16` each at 0x80144670 and 0x801446BC.
+
+The port defines each object as one C variable of its whole size. One block of memory with the game's names placed in it
+at their N64 distances would not do, because the compiler also expects an array of 16 bytes or more to lie on a 16-byte
+boundary, and may clear or copy it with instructions that stop the program elsewhere.
 
 ## The PC declarations: port_decls.h
 
@@ -90,33 +139,37 @@ exact declarations. On a 64-bit PC such a call can go wrong: a pointer is 8 byte
 registers of their own. [`include/port_decls.h`](../include/port_decls.h) gives the PC one declaration per function or
 variable, with the types of its definition, and the game files keep their own declarations for the N64 only
 (`#ifndef TARGET_PC`). `common.h` includes it as its last line, on the PC only. It starts with `sqrtf`, which
-`common.h` declares static for the N64, and declares the ROM loader's functions and variables, and those of the
-model, sprite and picture builders that have PC code.
+`common.h` declares static for the N64, and declares the ROM loader's functions and variables, those of the model,
+sprite and picture builders that have PC code, and the arrays of records that hold addresses.
 
-The header now declares 254 functions and 25 variables, in these groups:
+The header now declares 257 functions and 154 variables, in these groups:
 
 - `sqrtf`, the ROM loader, the model parts and their pools, the effect sprites and the pictures: 25 functions and 9
   variables, the code that has PC code of its own, and the functions that code calls (the sections below).
-- The callees of the calls that `tools/port_calls.py` rates crash or wrong value: 178 functions, each with the types
-  of its definition as the PC compiles it. 81 are game functions of the main program, 90 of overlay 4, and 7 are SDK
+- 120 variables that hold addresses in records or arrays: the arrays of `port.h`'s `SceneNode`, `ModelPart`,
+  `ModelPool`, `SpritePair` and `FrameRecord`, each with as many rows as the N64's memory has room for; display lists
+  and the pointers to them; and arrays of records whose types the header itself defines (`TextSprite`, `MeshPart`,
+  `TexPart`, `MeshRing`, `AnimChannel` and `EffectLists`).
+- The callees of the calls that `tools/port_calls.py` rates crash or wrong value: 180 functions, each with the types
+  of its definition as the PC compiles it. 83 are game functions of the main program, 90 of overlay 4, and 7 are SDK
   functions that the port replaces. Where the definition's file declares an SDK record without a tag, the parameter
   is `void *`, so two of those definition files, `src/main/func_80000D38.c` and `src/main/func_80036E00.c`, do not
   compile against the header; the PC compiles none of the 7.
-- 20 forward-declared struct tags (`struct Man`, `struct Obj`, `struct C` and others), for the parameters that point
+- 16 forward-declared struct tags (`struct Man`, `struct Obj`, `struct C` and others), for the parameters that point
   to a struct which the definition's file defines under that tag. A tag names one type in each file. A caller whose
   file defines its own struct under the same tag, with another layout, passes it without a message; short tags such
   as `C`, `E` and `W` are defined in 10, 39 and 21 of the developer program's files.
-- 41 more such callees, in a block of their own. 35 of them take or return a record whose type only the definition's
-  file has. That type has a tag with the function's address in it (`struct E34_800105B4`), so a caller's own record
-  type never passes for it without a message. The other six, `func_800015B4`, `func_8000C548`, `func_8000E4BC`,
-  `func_8000E6C0`, `func_80010FC4` and `func_800DB420`, take `s32` on the N64 where their callers declare and pass a
-  float. There a float that follows an integer or pointer argument travels as an integer would, in an integer
-  register or, from the fifth argument on, in a stack slot, so the function receives the float's bits. Their PC
-  definitions take the floats. (An `s32` declaration would make the PC convert each float's value; no compiler says
+- 42 more such callees, in a block of their own. Most take a record whose type only the definition's file has. The
+  parameter is then `void *`, or a pointer to a tag with the function's address in it (`struct Place_80012130`), so a
+  caller's own record type never passes for it without a message. Six others, `func_800015B4`, `func_8000C548`,
+  `func_8000E4BC`, `func_8000E6C0`, `func_80010FC4` and `func_800DB420`, take `s32` on the N64 where their callers
+  declare and pass a float. There a float that follows an integer or pointer argument travels as an integer would, in
+  an integer register or, from the fifth argument on, in a stack slot, so the function receives the float's bits. Their
+  PC definitions take the floats. (An `s32` declaration would make the PC convert each float's value; no compiler says
   so, but `tools/port_calls.py` does, as class C1.)
-- 15 variables that game files declare both as a pointer and as an integer. Each is declared once, with a pointer
-  type that keeps every file's arithmetic on it as it was (for example a byte pointer where a file adds byte
-  offsets), except `D_8014D1D8`, which every file passes to an `s32` parameter: it is `s32[]`.
+- 24 variables that game files declare both as a pointer and as an integer. Each is declared once, with a pointer type
+  that keeps every file's arithmetic on it as it was (for example a byte pointer where a file adds byte offsets),
+  except `D_8014D1D8`, which every file passes to an `s32` parameter: it is `s32[]`.
 - 10 functions of the main program and the pointer `D_80047E90`: five whose PC definitions take the registers that
   their N64 versions pass on, the four functions they call (`func_8000AE78`, `func_8000B4B8`, `func_8000B560`,
   `func_8000A690`), and `func_8000BAD8`, which calls them. On the N64, `func_8000B530` and `func_8000B5E8` return
@@ -124,9 +177,9 @@ The header now declares 254 functions and 25 variables, in these groups:
   take fewer parameters than they pass on: their caller's `a0` (and `a1`) reach the next call unchanged. Their PC
   definitions take those parameters, and those of `func_8000B530` and `func_8000B5E8` return that address.
 
-Game files that declare one of these names with other types keep their own declaration for the N64 only. 717 files
-of the developer program's set (`tools/port_filelist.py --set match`) hold 1,340 such guards; the 10 files
-with hand-written PC code use `#ifdef TARGET_PC` blocks and guards of the same kind. Each guard holds only
+Game files that declare one of these names with other types keep their own declaration for the N64 only. 769 files
+of the developer program's set (`tools/port_filelist.py --set match`) hold 1,671 such guards; the files
+with PC code of their own use `#ifdef TARGET_PC` blocks and guards of the same kind. Each guard holds only
 declarations, starts with a comment that names what the PC declares instead, and ends with `#endif`. From
 `src/main/func_8000B4B8.c`:
 
@@ -141,9 +194,6 @@ void func_80003C94(s32 *, s32, s32);
 Where one line declares several names and only some of them have a declaration in the header, the guard has an
 `#else` branch that declares the others again, with their N64 types. A local `typedef ... Gfx` stands behind the same
 kind of guard, because `port.h` defines `Gfx` on the PC.
-
-`src/main/func_8000D688.c` keeps its own `Gfx`, which conflicts with `port.h`'s, because it uses members that
-`port.h`'s lacks. It does not compile for the PC yet.
 
 `D_800A945C` is deliberately not in the header. The heap counts its blocks in the `s32` there, and other files read and
 write single bytes behind it (+0x6 to +0x14) under the same name, as a record or as bytes. Each of those views is right
@@ -441,6 +491,7 @@ python3 tools/port_check.py --set match -j 2     # checks 3 and 4 for every file
 Every file gets four checks against git's last commit (HEAD):
 
 1. **N64 view.** The text the N64 compiler reads, with every `TARGET_PC` block taken out, must be the same as HEAD's.
+   The handle macros of `port.h` (above) are first put back to the text they stand for.
 2. **N64 object.** KMC GCC compiles the file and HEAD's version as `build.py` does; both objects must hold the same
    code, relocations, data and symbols.
 3. **PC compile.** gcc and clang compile the file with the port's flags (`PC_FLAGS` in the tool): no errors, and no
@@ -720,7 +771,7 @@ The allow file lists rows rated crash or wrong value that wait for a later step,
 (`src/main/x.c:12`), the callee as the report names it, the class (`D`) and the reason, separated by tabs:
 
 ```
-src/ovl4/func_800E5890.c:180	func_800E9A54	D	one of the nine flags is always set on this path
+src/ovl4/func_800E5890.c:195	func_800E9A54	D	one of the nine flags is always set on this path
 ```
 
 Lines that start with `#` are comments. A listed row is not printed and does not block; the summary counts it, and
@@ -746,3 +797,105 @@ kind, how many files declare it, and each type with its number of declarations a
 
 "None" is about the variable alone: a call that passes a same-width variable's `s32` view to a float parameter is a C1
 row in the call report.
+
+## Checking the records the files share: tools/port_layouts.py
+
+Most of the game's data is read by many files, each through a struct of its own or through plain offsets, such as
+`*(s32 *)(p + 0x2C)`. On the N64 all these views fit the same bytes. On a 64-bit PC an address takes 8 bytes, so a
+struct that holds one moves every field behind it, while a plain offset stays. A file that reads the old place or the
+old row size compiles without a message and reads other memory.
+
+[`tools/port_layouts.py`](../tools/port_layouts.py) finds those files. Run it in this folder:
+
+```
+python3 tools/port_layouts.py --jobs 2 --allow port/layouts_allow.txt    # every finding, and the summary
+python3 tools/port_layouts.py --jobs 2 --quiet                # the summary, with the counts for each record
+python3 tools/port_layouts.py --jobs 2 --record man           # one record; repeatable, "other" is everything else
+python3 tools/port_layouts.py --jobs 2 --only src/ovl4/x.c    # only what these files do
+python3 tools/port_layouts.py --jobs 2 --tsv FILE             # every finding as a table too
+python3 tools/port_layouts.py --jobs 2 --self-test            # the tool's own check, on a copy
+```
+
+It needs clang (checked with clang 18), Python 3.8 or later with only its standard library, `tools/port_calls.py`
+beside it, and the ROM's data that the first run of `build.py` extracts (`asm/data/` and `assets/`). A run takes about
+a minute with two jobs on a quiet machine, and the self-test about two and a half. It always reads all files: `--record`
+and `--only` choose what it reports. The exit status is 0 without a finding, 1 with one, and 2 when it cannot run.
+
+### The records and their rules
+
+The table `RECORDS` at the top of the script names the game's records that hold addresses: their size on the N64, the
+variables that hold them, their address fields, and one of two rules.
+
+- **The N64's layout, with handles.** Every offset, width and row size stays as on the N64. An address field stays 4
+  bytes wide and holds a handle, which `PTR_TO_SLOT` makes and `SLOT_TO_PTR` resolves ([port.h](#what-porth-provides)).
+  These are the records `man`, `task`, `brain`, `linked` and `sprite`; hundreds of files read the first two.
+- **A PC layout, with pointers.** One type in `include/port.h` or `include/port_decls.h`, which `"type"` names. The
+  tool lays that type out a second time with 4-byte addresses, which must give the N64's size, and so knows the PC
+  offset of every N64 one. While neither header has the type, it can only compare the files with each other, and the
+  summary says so. A field that does not follow the N64's size needs an entry in `"sizes"`, and bytes at the N64
+  record's end that the type leaves out one in `"tail"`.
+
+Records are found by address, not by name: a file that calls the man `Obj` or reads him through a `char *` is checked
+like any other. The names in the table are the tool's own.
+
+### Classes
+
+| Class | What is wrong |
+| :-- | :-- |
+| a | Two files disagree on the PC about a field's offset or width or an object's row size, or a file differs from the record's PC type. Also a variable that names a place inside records whose PC layout moves (`D_801532F4` is +0x14 of `D_801532E0`), and a place in a variable that is another address on the PC than on the N64 (a macro with a wrong offset). |
+| b | An address goes through fewer than 8 bytes: a narrower field, also when the code only clears it, or a cast. A handle field is right with 4 bytes; a file that keeps a whole address in it is of class d or e. |
+| c | An access outside its object on the PC: past the end of a heap block, a local, or a variable as its declarations size it; into another variable that holds addresses, reached by its distance on the N64; or an 8-byte address stored over a neighbour that the code uses. |
+| d | A record that keeps the N64's layout has another offset, width or row size on the PC. |
+| e | A handle field gets an address without `PTR_TO_SLOT`, or a handle is used as an address without `SLOT_TO_PTR`, moved by arithmetic, or converted twice. |
+
+A finding covers one file, one field and one kind of mistake, and lists the lines. The allow file holds findings that
+wait for a later step, one per line, separated by tabs: the file, what the finding names (`man +0x310`, `node row`), the
+class and the reason. It names no line numbers, so edits elsewhere in the file do not break it. An entry that matches
+nothing is printed on standard error. The decompilation's is [`port/layouts_allow.txt`](../port/layouts_allow.txt); with
+it the run should end with exit status 0.
+
+Two lists in the summary are no findings but tasks for the port, which defines the game's variables. `--tsv` has both
+in full, as rows of class `port data` and `note`:
+
+- Variables that a file declares as one value and passes by address to code that reads a table there. The code is right
+  when the port defines the table at its full size; the list gives the bytes that the tool sees used, which can be
+  fewer than the table has.
+- Variables that the code reaches from one another by their distance on the N64, and names for places inside records
+  that keep the N64's layout. The port must give them that place.
+
+### How this check works
+
+1. clang prints each file's syntax tree twice, as the N64's compiler and as the PC's see it. The tool works out the
+   structs' layouts itself.
+2. Every function becomes constraints about addresses: where they are made, and how assignments, arguments, results,
+   fields and struct copies move them. Solved for the whole program, they give the objects and offsets that each read
+   or write can reach. The ROM's tables of addresses and of functions take part.
+3. Both views name a place by its N64 offset, so that a disagreement on the PC does not blur which field is meant. What
+   an access reaches on the PC is read from the PC's view alone.
+4. Each read, write, step to another row and address of a field in the N64's view is paired with the same one in the
+   PC's, and the PC's offset, width and row size are judged by the record's rule. Code that only the PC has is judged
+   by itself.
+
+The summary says how many uses of memory were followed to an object, and names the files with uses that were not, the
+files with compile errors, and the variables that name places inside records.
+
+### What this check cannot see
+
+- Arithmetic: a right field with a wrong value, and the byte order of data from the ROM.
+- The order of the code. It knows where an address can go, not when, so a field that holds an address on one path and a
+  number on another counts as holding an address.
+- Who spoils a handle field: while one file still stores whole addresses there, a 4-byte read of the field in another
+  file is not reported. The file that stores them is.
+- How far a loop runs, unless its count is a constant. An overrun with a computed count, or in a block whose size is
+  computed, is not found.
+- Records inside resources, and what the code outside the set (the SDK, libmus) does with the addresses it gets.
+- Different elements of an array: all rows of one array count as one object.
+- Whether the port's own definitions are large enough and in the right place: the two lists above are to be checked
+  against them.
+
+### The self-test of port_layouts.py
+
+`--self-test` copies the sources to a temporary folder. The unchanged copy must give the same findings as the
+decompilation. Then each control plants one mistake in the copy, at least one for each class, and the finding must
+appear; two controls also hold the right form of the code, in which nothing may be found. Three controls change a line
+of an existing file. When such a line is gone, the self-test fails and names the control to correct.

@@ -15,18 +15,27 @@ void func_8000FE4C(void *arg0, u8 r, u8 g, u8 b, u8 a) {
 #endif
     u32 i;
     u32 cr = r, cg = g, cb = b, ca = a;
-    if (*(Gfx **)((u8 *)arg0 + 0x10) == NULL) {
-#ifdef TARGET_PC /* on PC, 0x60 commands of 16 bytes */
-        *(void **)((u8 *)arg0 + 0x10) = func_800007D4(0x60 * sizeof(Gfx));
+#ifdef TARGET_PC
+    /* PC: arg0 is port.h's SceneNode, whose addresses take 8 bytes each. A command has 16 bytes. */
+    SceneNode *node = arg0;
+    if (node->dl == NULL) {
+        node->dl = func_800007D4(0x60 * sizeof(Gfx));
+        func_80001684(node, 0);
+        func_8000161C(node);
+        node->work->unk24 = -60000.0f;
+        node->unk19 = 1;
+    }
+    gp = node->dl;
 #else
+    if (*(Gfx **)((u8 *)arg0 + 0x10) == NULL) {
         *(void **)((u8 *)arg0 + 0x10) = func_800007D4(0x300);
-#endif
         func_80001684(arg0, 0);
         func_8000161C(arg0);
         *(f32 *)(*(u8 **)((u8 *)arg0 + 0x14) + 0x24) = -60000.0f;
         *((u8 *)arg0 + 0x19) = 1;
     }
     gp = *(Gfx **)((u8 *)arg0 + 0x10);
+#endif
     p0 = gp++;
     p1 = gp++;
     p2 = gp++;

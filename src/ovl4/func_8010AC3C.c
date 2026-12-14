@@ -57,8 +57,8 @@ typedef struct Brain {
     u16 unk82;
     u16 unk84;
     s16 unk86;
-    E24 *unk88;
-    Pair8 *unk8C;
+    SLOT_OF(E24) unk88;
+    SLOT_OF(Pair8) unk8C;
     f32 unk90;
     char pad94[6];
     s16 unk9A;
@@ -111,7 +111,7 @@ typedef struct Man {
     char pad110[0x10];
     Vec3 unk120;
     char pad12C[0x1B8];
-    Rec *unk2E4;
+    SLOT_OF(Rec) unk2E4;
     char pad2E8[0x70];
 } Man;
 
@@ -155,10 +155,10 @@ void func_8010AC3C(void) {
             if (func_8012E0DC(func_8012E294(D_8016B8E8->unk10C, D_80159618->unk10C)) > 0x400) {
                 if (D_8015A6F0->unk60 < 260.0) {
                     D_8015A6F0->unkC = 0x20;
-                    if (D_8016B8E8->unk2E4->unk34 & 0x100000) {
+                    if (SLOT_PTR(Rec, D_8016B8E8->unk2E4)->unk34 & 0x100000) {
                         D_8015A6F0->unkC = D_8015A6F0->unk9C | 0x20;
                     }
-                    if ((D_8016B8E8->unk2E4->unk34 & 0x400000) && func_8012E040(500)) {
+                    if ((SLOT_PTR(Rec, D_8016B8E8->unk2E4)->unk34 & 0x400000) && func_8012E040(500)) {
                         D_8015A6F0->unkC |= D_8015A6F0->unk9C;
                     }
                     D_8015A6F0->unk4++;

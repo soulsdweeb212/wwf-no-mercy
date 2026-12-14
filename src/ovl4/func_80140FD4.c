@@ -9,7 +9,7 @@ typedef struct Wall {
     char pad0[0x26];
     u16 unk26;
     char pad28[0x4];
-    struct Wall *unk2C;                 /* next */
+    SLOT_OF(struct Wall) unk2C;                 /* next */
 } Wall;
 typedef struct Seg {
     Wall *first;
@@ -123,7 +123,7 @@ void func_80140FD4(s32 index, Vec3 *move) {
             for (j = 0; j < 3; j++) {
                 hit[j] = NULL;
                 for (p = list; (seg = *p) != NULL; p++) {
-                    for (wall = seg->first;; wall = wall->unk2C) {
+                    for (wall = seg->first;; wall = SLOT_PTR(struct Wall, wall->unk2C)) {
                         if (func_8012F050(&from, &cur, wall, &normal, NULL, mode)) {
                             hit[j] = wall;
                             func_8012EE14(&cur, &normal, &cur);

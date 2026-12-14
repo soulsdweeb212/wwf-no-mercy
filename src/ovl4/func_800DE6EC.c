@@ -1,5 +1,10 @@
 #include "common.h"
 
+#ifdef TARGET_PC /* on PC, port.h's records: their addresses take 8 bytes each */
+typedef SceneNode Model;
+typedef ModelPart Sprite;
+typedef SpritePair Image;
+#else
 /* scene object */
 typedef struct Model {
     u8 pad0[0xDC];
@@ -9,40 +14,49 @@ typedef struct Sprite {
     u8 pad0[0x34];
 } Sprite;
 
-#ifdef TARGET_PC /* on PC, port.h's SpritePair: the two addresses take 8 bytes each */
-typedef SpritePair Image;
-#else
 typedef struct Image {
     s32 unk0;
     s32 unk4;
 } Image;
 #endif
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares it */
 extern Model D_801532E0[];
+#endif
 extern Image D_80153730[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares them */
 extern Sprite D_80153948[];
 extern Sprite D_801539E8[];
 extern Sprite D_80153E00[][10];
 extern Sprite D_80154210[][10];
+#endif
 extern Image D_801549D8[];
 extern Image D_801549F8[];
 extern Image D_80154A08[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares it */
 extern Sprite D_80154AA8[];
+#endif
 extern Image D_80154EF0;
 extern Image D_80154EF8;
 extern Image D_80154F00;
+#ifndef TARGET_PC /* on PC, port_decls.h declares them */
 extern Sprite D_80154F08[];
 extern Sprite D_80154FD8[];
 extern Sprite D_801550A8[];
+#endif
 extern Image D_80155178[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares them */
 extern Sprite D_80155508[];
 extern Sprite D_801556B8;
 extern Sprite D_80155A60[];
 extern Sprite D_80155EC0[];
+#endif
 extern Image D_80157CD0[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares them */
 extern Sprite D_80157E10;
 extern Sprite D_80157F28;
 extern Model D_80157F60[][3];
+#endif
 
 void func_8000FFE4(Model *);
 void func_80010034(Sprite *);

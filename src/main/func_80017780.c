@@ -5,16 +5,37 @@ extern s8 D_80048338[];
 extern s8 D_80048340[];
 extern s8 D_80048348[];
 extern u8 D_80048350[];
+#ifdef TARGET_PC
+/* PC: D_800484E4 names an address before the object at D_800484F8, which the code reaches through it. On the PC the
+ * two would be separate variables, so the PC counts from that object. */
+extern u8 D_800484F8[];
+#define D_800484E4 ((u8 *)((uptr)D_800484F8 - 0x14))
+#else
 extern u8 D_800484E4[];
+#endif
 extern f64 D_80055C90;
 extern f64 D_80055C98;
 extern f64 D_80055CA0;
 extern f64 D_80055CA8;
 extern s32 D_80076280[];
+#ifdef TARGET_PC
+/* PC: D_80076338 is inside the object at D_80076280. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+#define D_80076338 D_80076280[46]
+#else
 extern s32 D_80076338;
+#endif
 extern u8 D_8009ED20[];
+#ifdef TARGET_PC
+/* PC: these names are inside the object at D_800A1130. Variables of their own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+extern u8 D_800A1130[];
+#define D_800A1200 ((char *)(D_800A1130 + 0xD0))
+#define D_800A1208 ((char *)(D_800A1130 + 0xD8))
+#else
 extern char D_800A1200[];
 extern char D_800A1208[];
+#endif
 extern s8 D_800A84F0[];
 extern s16 D_800A8968;
 extern s8 D_8016B9D0[];

@@ -6,7 +6,7 @@ typedef struct Man {
 } Man;
 typedef struct Task {
     char pad0[0x2C];
-    Man *unk2C;
+    SLOT_OF(Man) unk2C;
 } Task;
 
 void func_800EC880(void *, s32);
@@ -21,18 +21,18 @@ void func_8012F848(Man *, s32, s32);
 void func_8012B3D8(Task *task) {
     s32 hit;
 
-    if (func_8012A400(task->unk2C) == 0) {
-        switch (task->unk2C->unk18) {
+    if (func_8012A400(SLOT_PTR(Man, task->unk2C)) == 0) {
+        switch (SLOT_PTR(Man, task->unk2C)->unk18) {
         case 0:
-            func_800EC880(task->unk2C, 0x57);
-            func_8012F848(task->unk2C, 0x32C0, 6);
-            task->unk2C->unk18++;
+            func_800EC880(SLOT_PTR(void, task->unk2C), 0x57);
+            func_8012F848(SLOT_PTR(void, task->unk2C), 0x32C0, 6);
+            SLOT_PTR(Man, task->unk2C)->unk18++;
             return;
         case 1:
-            hit = func_8012069C(task->unk2C, 0, 0x1A);
+            hit = func_8012069C(SLOT_PTR(Man, task->unk2C), 0, 0x1A);
             if (hit != -1) {
-                task->unk2C->unk18++;
-                func_80121330(task->unk2C, hit, 1);
+                SLOT_PTR(Man, task->unk2C)->unk18++;
+                func_80121330(SLOT_PTR(void, task->unk2C), hit, 1);
             }
         case 2:
             func_8012F660(task, 0);

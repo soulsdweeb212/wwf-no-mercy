@@ -52,8 +52,8 @@ typedef struct Task {
     u16 unk20;
     u16 unk22;
     char pad24[8];
-    Man *unk2C;
-    Man *unk30;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
 } Task;
 
 extern Item D_8016AE10[];
@@ -76,7 +76,7 @@ void func_80141880(Man *, s32);
 void func_80141D70(s32, s32, Vec3 *);
 
 void func_8012BA50(Task *arg0) {
-    Man *man = arg0->unk2C;
+    Man *man = SLOT_PTR(Man, arg0->unk2C);
     s32 i;
 
     if (func_8012A400(man)) {
@@ -140,8 +140,8 @@ void func_8012BA50(Task *arg0) {
             }
         }
         if (man->unkA2 < 2) {
-            arg0->unk30->unk94 |= 0x800;
-            arg0->unk30->unk0 = man->unk9E;
+            SLOT_PTR(Man, arg0->unk30)->unk94 |= 0x800;
+            SLOT_PTR(Man, arg0->unk30)->unk0 = man->unk9E;
             man->unk82 &= 0xFFE7;
             D_8016AE10[man->unk3C].unk14[man->unk40] = -1;
             func_80141D70(man->unk3C, 1, NULL);

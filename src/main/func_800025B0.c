@@ -1,5 +1,8 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+typedef WorkBlock N; /* PC: port.h's record, whose addresses take 8 bytes each */
+#else
 typedef struct N
 {
   s32 type;
@@ -13,6 +16,7 @@ typedef struct M
   u8 pad[0x10];
   s32 f10;
 } M;
+#endif
 s32 func_800024F8(N *);
 void func_80038880(void *, void *);
 #ifndef TARGET_PC /* on PC, port_decls.h declares D_80060BA0 */
@@ -30,18 +34,25 @@ void func_800025B0(s16 arg0, unsigned char arg1, s8 arg2)
   u32 i = 0;
   N **pp;
   N **tbl;
+#ifdef TARGET_PC
+  s32 t;
+#else
   s32 off;
   s32 t;
+#endif
   s32 want;
   s32 pad[2];
   if (D_800619B2 != 0)
   {
     want = arg2;
     tbl = D_80061D40;
+#ifdef TARGET_PC
+    /* PC: where the N64 adds off to a record's address, its matrix is mtx[arg0]. */
+#else
     off = (arg0 << 6) + 0x38;
+#endif
     flag = D_800619B8;
 #ifdef TARGET_PC
-    /* PC: the table's entries are addresses of records that each file reads through a view of its own. */
     pp = (N **)D_80060BA0;
 #else
     pp = D_80060BA0;
@@ -51,7 +62,11 @@ void func_800025B0(s16 arg0, unsigned char arg1, s8 arg2)
       if ((*flag) == (arg1 & 0xFF))
       {
         n = *pp;
+#ifdef TARGET_PC
+        t = n->key;
+#else
         t = n->type;
+#endif
         if (t == want)
         {
           new_var = t;
@@ -63,7 +78,11 @@ void func_800025B0(s16 arg0, unsigned char arg1, s8 arg2)
             {
               for (; n != NULL; n = n->next)
               {
+#ifdef TARGET_PC
+                func_80038880(n->node->unk9C, n->mtx[arg0]);
+#else
                 func_80038880(((u8 *) n->m) + 0x9C, ((u8 *) n) + off);
+#endif
               }
 
               D_800619B4 = ((u16) D_800619B4) + 1;
@@ -73,12 +92,21 @@ void func_800025B0(s16 arg0, unsigned char arg1, s8 arg2)
           {
             for (; n != NULL; n = n->next)
             {
+#ifdef TARGET_PC
+              Gfx *v = n->node->dl;
+              if (v != NULL)
+              {
+                n->dl = v;
+              }
+              func_80038880(n->node->unk9C, n->mtx[arg0]);
+#else
               s32 v = n->m->f10;
               if (v != 0)
               {
                 n->f34 = v;
               }
               func_80038880(((u8 *) n->m) + 0x9C, ((u8 *) n) + off);
+#endif
             }
 
             if (i)

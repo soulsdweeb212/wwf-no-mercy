@@ -34,14 +34,18 @@ typedef struct Man {
     char pad294[0x44];
     f32 unk2D8;
     char pad2DC[0x6C];
+#ifdef TARGET_PC /* on PC, the field holds a 4-byte handle */
+    SLOT_OF(void) unk348;
+#else
     struct { char pad0[0x18]; Vec3 unk18; char pad24[4]; u16 unk28; } *unk348;
+#endif
     char pad34C[8];
-    void *unk354;
+    SLOT_OF(void) unk354;
 } Man;                                  /* 0x358 */
 typedef struct Task {
     char pad0[0x2C];
-    Man *unk2C;
-    Man *unk30;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
 } Task;
 extern u16 D_801465A0[];
 extern u16 D_801465A8[];

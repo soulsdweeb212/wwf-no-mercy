@@ -65,10 +65,17 @@ typedef struct Task {
     char pad4[0x20];
     u16 unk24;
     char pad26[0x6];
-    Man *unk2C;
+    SLOT_OF(Man) unk2C;
 } Task;
 extern s32 D_80097EC0;
+#ifdef TARGET_PC
+/* PC: D_80097FE2 is inside the object at D_80097FE0. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+extern u8 D_80097FE0[];
+#define D_80097FE2 (D_80097FE0 + 0x2)
+#else
 extern u8 D_80097FE2[];
+#endif
 extern u8 D_8009FE70[];
 extern s32 D_800A9950;
 extern Entry D_8014638C[];
@@ -139,7 +146,7 @@ void func_8013CBAC(s32, Setup *, Looks *);
 
 /* state A3: a new man is loaded and walks in */
 void func_8011D848(Task *task) {
-    Man *man = task->unk2C;
+    Man *man = SLOT_PTR(Man, task->unk2C);
     Vec3 move;
     s32 place;
     s32 done;

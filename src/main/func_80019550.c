@@ -62,7 +62,14 @@ void func_80019550(s16 arg0, s8 *arg1, s16 arg2, s32 arg3)
         e = (u16 *)((u8)j * 2 + (u32)base);
 #endif
         c15 = D_8005002C[i];
+#ifdef TARGET_PC
+        /* PC: the palette and the loaded rows of D_80076D20 stay in the N64's byte order (LibUltraShip's renderer reads
+         * palettes big-endian). So an entry is read and written big-endian, and one copied from D_80076D20 is copied
+         * as it is. */
+        v = READ_BE16(&e[16]);
+#else
         v = e[16];
+#endif
         m = c15;
         w = v;
         if ((w & (~m)) == 0)
@@ -78,7 +85,11 @@ void func_80019550(s16 arg0, s8 *arg1, s16 arg2, s32 arg3)
             }
             else
             {
+#ifdef TARGET_PC
+              WRITE_BE16(e, 1);
+#else
               *e = 1;
+#endif
             }
           }
         }

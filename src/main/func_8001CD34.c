@@ -1,5 +1,16 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the records are port.h's SceneNode and WorkBlock, whose fields have other names than here, and ModelPart. */
+#define SETF(n, v) ((n)->work->unk24 = (v))
+typedef SceneNode N;
+#define f0 parent
+#define f4 child
+#define f8 next
+extern ModelPart D_8007BBB0[5];
+extern ModelPart D_8007BCB8[15];
+extern ModelPart D_8007BFC8[4];
+#else
 #define SETF(n, v) (*(f32 *)((n)->f14 + 0x24) = (v))
 typedef struct N
 {
@@ -14,6 +25,7 @@ extern N D_80077ED0[];
 extern char D_8007BBB0[];
 extern char D_8007BCB8[];
 extern char D_8007BFC8[];
+#endif
 #ifndef TARGET_PC /* on PC, declared below as rows of model parts */
 extern char D_8007C0A0[];
 extern char D_8007C1E0[];

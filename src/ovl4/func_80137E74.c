@@ -2,7 +2,13 @@
 
 s32 func_80137D90(void *);
 extern s8 D_8014DCA0[];
+#ifdef TARGET_PC
+/* PC: D_8014DCA1 is inside the object at D_8014DCA0. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+#define D_8014DCA1 (D_8014DCA0 + 1)
+#else
 extern s8 D_8014DCA1[];
+#endif
 
 s32 func_80137E74(u8 *arg0) {
     s32 a;

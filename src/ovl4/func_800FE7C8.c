@@ -17,8 +17,8 @@ typedef struct Slot {
 } Slot;
 typedef struct St {
     u8 pad0[0x88];
-    Slot *unk88;
-    Rank *unk8C;
+    SLOT_OF(Slot) unk88;
+    SLOT_OF(Rank) unk8C;
 } St;
 typedef struct W {
     u8 pad0[0x9E];
@@ -89,7 +89,7 @@ u16 func_800FE7C8(u16 flags, s32 type, s32 *out) {
             }
         } else if (func_8012E040(300)) {
             for (i = 0; i < count; i++) {
-                if (D_8015A6F0->unk88[list[i].id].flags & 0x8000) {
+                if (SLOT_PTR(Slot, D_8015A6F0->unk88)[list[i].id].flags & 0x8000) {
                     sel = i;
                     break;
                 }
@@ -103,11 +103,11 @@ u16 func_800FE7C8(u16 flags, s32 type, s32 *out) {
         sel = 0;
         for (i = 1; i < count; i++) {
             if (list[i].idx != -1) {
-                a = D_8015A6F0->unk8C[list[i].idx].unk4;
-                if (a < D_8015A6F0->unk8C[list[sel].idx].unk4) {
+                a = SLOT_PTR(Rank, D_8015A6F0->unk8C)[list[i].idx].unk4;
+                if (a < SLOT_PTR(Rank, D_8015A6F0->unk8C)[list[sel].idx].unk4) {
                     sel = i;
                 }
-                if (a == D_8015A6F0->unk8C[list[sel].idx].unk4 && func_8012E040(0x1F4)) {
+                if (a == SLOT_PTR(Rank, D_8015A6F0->unk8C)[list[sel].idx].unk4 && func_8012E040(0x1F4)) {
                     sel = i;
                 }
             }

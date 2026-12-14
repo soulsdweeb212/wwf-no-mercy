@@ -17,6 +17,10 @@ typedef struct {
     u8 b;
 } Fade;
 
+#ifdef TARGET_PC /* on PC, port.h's records: their addresses take 8 bytes each */
+typedef ModelPart Quad;
+typedef SceneNode Model;
+#else
 typedef struct {
     u8 pad0[0x34];
 } Quad;
@@ -24,9 +28,12 @@ typedef struct {
 typedef struct {
     u8 pad0[0xDC];
 } Model;
+#endif
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares them */
 extern Model D_801589C0[4];
 extern Quad D_80158D30[4];
+#endif
 extern Fade D_80158E00[4];
 
 void func_800DC260(Quad *, u16);

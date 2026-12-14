@@ -17,7 +17,7 @@ typedef struct W {
     u8 padA0[0xEE - 0xA0];
     u8 unkEE;
     u8 padEF[0x2E4 - 0xEF];
-    WSub *unk2E4;
+    SLOT_OF(WSub) unk2E4;
 } W;
 typedef struct St {
     s32 unk0;
@@ -51,7 +51,7 @@ void func_800FDA7C(void) {
                 if (func_800FD694(D_8016B8E8, D_80159618)) {
                     break;
                 }
-                flags = D_8016B8E8->unk2E4->flags.h;
+                flags = SLOT_PTR(WSub, D_8016B8E8->unk2E4)->flags.h;
                 if (!(flags & 2) && (flags & 1)) {
                     D_8015A6F0->unk86 = D_8015A6F0->unk0;
                     func_800FCEB4(0x64);
@@ -66,12 +66,12 @@ void func_800FDA7C(void) {
         case 0x14:
             if (D_8016B8E8->unkEE & 4) {
                 if (D_80159618->unk8A & 1) {
-                    if ((D_8016B8E8->unk2E4->flags.w & 0x600000) == 0x200000) {
+                    if ((SLOT_PTR(WSub, D_8016B8E8->unk2E4)->flags.w & 0x600000) == 0x200000) {
                         D_8015A6F0->unk86 = D_8015A6F0->unk0;
                         func_800FCEB4(0x5E);
                         return;
                     }
-                } else if ((D_8016B8E8->unk2E4->flags.w & 0x600000) == 0x400000) {
+                } else if ((SLOT_PTR(WSub, D_8016B8E8->unk2E4)->flags.w & 0x600000) == 0x400000) {
                     D_8015A6F0->unk86 = D_8015A6F0->unk0;
                     func_800FCEB4(0x5E);
                     return;

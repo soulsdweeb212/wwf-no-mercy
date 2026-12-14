@@ -1,23 +1,53 @@
 #include "common.h"
 
 typedef struct { s32 a; f32 b; f32 c; s32 d; f32 e; s32 f; } Cam58;
+#ifndef TARGET_PC /* on PC, a row of port_decls.h's D_80091CC0 */
 typedef struct { u8 pad[0x1810]; } Obj1810;
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares D_80047EB0 */
 extern s16 D_80047EB0;
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares it */
 extern Obj1810 D_80091CC0[];
+#endif
+#ifdef TARGET_PC
+/* PC: D_80097D08 names an address before the object at D_80097EC0, which the code reaches through it. On the PC the
+ * two would be separate variables, so the PC counts from that object. */
+#define D_80097D08 ((u8 *)((uptr)&D_80097EC0 - 0x1B8))
+#else
 extern u8 D_80097D08[];
+#endif
 extern u32 D_80097EC0;
 extern s8 D_800A10CC[];
 extern u8 D_800A945C[];
 extern s16 D_800A98C8[];
+#ifdef TARGET_PC /* on PC, port.h's record, whose address takes 8 bytes */
+extern FrameRecord D_80158EB0[2];
+#else
 extern char D_80158EB0[];
+#endif
 extern s32 D_80158EC0[][5];
 extern u16 D_80158F10;
+#ifdef TARGET_PC
+/* PC: D_80158F11 is the second byte of the u16 D_80158F10, which holds its low byte on the N64. The PC has the
+ * low byte first, and the compiler takes two names for two objects, so the PC takes it from the number. */
+#define D_80158F11 ((u8)D_80158F10)
+#else
 extern u8 D_80158F11;
+#endif
 extern s16 D_80158F12;
+#ifdef TARGET_PC
+/* PC: D_80158F13 is the second byte of the s16 D_80158F12, which holds its low byte on the N64. The PC has the
+ * low byte first, and the compiler takes two names for two objects, so the PC takes it from the number. */
+#define D_80158F13 ((u8)D_80158F12)
+#else
 extern u8 D_80158F13;
+#endif
+#ifdef TARGET_PC /* on PC, port.h's SceneNode, whose addresses take 8 bytes each */
+extern SceneNode D_80158F18;
+#else
 extern char D_80158F18[];
+#endif
 #ifdef TARGET_PC /* on PC, the floats that they are: func_8000E098 takes f32, and the N64 passes their bits */
 extern f32 D_80158FF4[3];
 #else
@@ -84,10 +114,18 @@ void func_800E1980(s32 arg0)
   s16 *q;
   s32 s1;
   u16 a1;
+#ifdef TARGET_PC
+  SceneNode *s0;
+#else
   Obj1810 *s0;
+#endif
   D_80047EB0 = 0;
   func_80001340(0x1E0);
+#ifdef TARGET_PC
+  func_80003044(&D_80158EB0[0], &D_80158EB0[1]);
+#else
   func_80003044(D_80158EB0, D_80158EB0 + 8);
+#endif
   i = 0;
   func_80011D64();
   p = D_8016B920;
@@ -109,8 +147,15 @@ void func_800E1980(s32 arg0)
   D_80159058.c = 500.0f;
   D_80159058.e = 150.0f;
   func_800E2284(&D_80159058);
+#ifdef TARGET_PC
+  func_8000E098(&D_80158EB0[0], D_80158FF4[0], D_80158FF4[1], D_80158FF4[2],
+                D_80159000[0], D_80159000[1], D_80159000[2]);
+  func_8000E098(&D_80158EB0[1], D_80158FF4[0], D_80158FF4[1], D_80158FF4[2],
+                D_80159000[0], D_80159000[1], D_80159000[2]);
+#else
   func_8000E098(D_80158EB0, D_80158FF4[0], D_80158FF4[1], D_80158FF4[2], D_80159000[0], D_80159000[1], D_80159000[2]);
   func_8000E098(D_80158EB0 + 8, D_80158FF4[0], D_80158FF4[1], D_80158FF4[2], D_80159000[0], D_80159000[1], D_80159000[2]);
+#endif
   func_8000E6C0(D_8015900C, 0.0f, 400.0f, 0.0f);
   func_8000E70C();
   D_8015901C = 0.0f;
@@ -154,7 +199,11 @@ void func_800E1980(s32 arg0)
     D_80158EC0[i][3] = 0;
     D_80158EC0[i][4] = 0;
     func_800140B4(s1, a1, D_800A98C8[i + 0x3F]);
+#ifdef TARGET_PC
+    s0 = D_80091CC0[i];
+#else
     s0 = &D_80091CC0[i];
+#endif
     func_800E21B8(s0, D_80158EC0[i]);
     func_80002268(s0);
     func_80014494(s1, 90.0f, 0);
@@ -168,16 +217,32 @@ void func_800E1980(s32 arg0)
   }
   while (i < 4);
   D_80158F12 = 0xFF;
+#ifdef TARGET_PC
+  func_800015B4(&D_80158F18, 5, 0, 0, 0);
+#else
   func_800015B4(D_80158F18, 5, 0, 0, 0);
+#endif
   if (D_801594D8 != 0)
   {
+#ifdef TARGET_PC
+    func_8000FE4C(&D_80158F18, 0, 0, 0, D_80158F13);
+#else
     func_8000FE4C(D_80158F18, 0, 0, 0, D_80158F13);
+#endif
   }
   else
   {
+#ifdef TARGET_PC
+    func_8000FE4C(&D_80158F18, 0xFF, 0xFF, 0xFF, D_80158F13);
+#else
     func_8000FE4C(D_80158F18, 0xFF, 0xFF, 0xFF, D_80158F13);
+#endif
   }
+#ifdef TARGET_PC
+  func_80002268(&D_80158F18);
+#else
   func_80002268(D_80158F18);
+#endif
   func_80018258();
   func_800DDB10(D_80158F11);
   func_800DBB88();

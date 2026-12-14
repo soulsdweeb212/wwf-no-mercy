@@ -49,14 +49,14 @@ typedef struct Man {
     char pad294[0xC];
     Vec3 unk2A0;
     char pad2AC[0x38];
-    Looks *unk2E4;
+    SLOT_OF(Looks) unk2E4;
     char pad2E8[0x12];
     u8 unk2FA;
     u8 unk2FB;
     char pad2FC[0xC];
     s16 unk308;
     char pad30A[0x6];
-    Move *unk310;
+    SLOT_OF(Move) unk310;
     char pad314[0x44];
 } Man;                                  /* 0x358 */
 extern s32 D_8014D1E8[4];
@@ -159,7 +159,7 @@ void func_80138F54(Man *man, Man *other) {
         limit = 60.0f;
         break;
     }
-    func_8012EB34(&man->unk114[1], &other->unk114[man->unk310->unk10], &delta);
+    func_8012EB34(&man->unk114[1], &other->unk114[SLOT_PTR(Move, man->unk310)->unk10], &delta);
     switch (man->unk308) {
     case 0x110:
         if (man->unk8A & 4) {
@@ -247,7 +247,7 @@ void func_80138F54(Man *man, Man *other) {
             }
         }
         man->unk2C = delta.ang.y;
-        if (man->unk310->unk20 & 8) {
+        if (SLOT_PTR(Move, man->unk310)->unk20 & 8) {
             man->unk2C = func_8012E13C(man->unk2C, 0x800);
         }
         break;
@@ -268,7 +268,7 @@ void func_80138F54(Man *man, Man *other) {
             }
         }
         man->unk2C = delta.ang.y;
-        if (man->unk310->unk20 & 8) {
+        if (SLOT_PTR(Move, man->unk310)->unk20 & 8) {
             man->unk2C = func_8012E13C(man->unk2C, 0x800);
         }
         break;
@@ -276,7 +276,7 @@ void func_80138F54(Man *man, Man *other) {
         man->unk2C = delta.ang.y;
         break;
     }
-    reach = man->unk310->unk2 * 2.0 * D_8014DCC0[man->unk2E4->unk14];
+    reach = SLOT_PTR(Move, man->unk310)->unk2 * 2.0 * D_8014DCC0[SLOT_PTR(Looks, man->unk2E4)->unk14];
     if (reach <= delta.len.y) {
         delta.len.y = reach;
         man->unkEA |= 1;

@@ -12,7 +12,14 @@ typedef struct {
 extern s32 D_80097EC0;
 extern s32 D_80159210;
 extern s32 D_80159214;
+#ifdef TARGET_PC
+/* PC: D_80159A30 is inside the records at D_80159990. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through the records. */
+extern u8 D_80159990[];
+#define D_80159A30 ((P80119258 *)(D_80159990 + 0xA0))
+#else
 extern P80119258 D_80159A30[];
+#endif
 
 s32 func_80119258(s32 arg0) {
     s32 n;

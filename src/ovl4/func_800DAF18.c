@@ -1,5 +1,9 @@
 #include "common.h"
 
+#ifdef TARGET_PC /* on PC, port.h's command and scene node: their addresses take 8 bytes each */
+typedef Gfx G;
+typedef SceneNode Model;
+#else
 typedef struct G {
     u32 w0, w1;
 } G;
@@ -14,6 +18,7 @@ typedef struct Model {
     Node *node;
     u8 pad18[0xDC - 0x18];
 } Model;
+#endif
 
 typedef struct Pad {
     u8 pad0[6];
@@ -39,7 +44,9 @@ extern s32 D_80097EC0;
 extern s8 D_80144731;
 extern s8 D_80144732;
 extern s8 D_80144733;
+#ifndef TARGET_PC /* on PC, port_decls.h declares it */
 extern Model D_80151F00;
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares D_80151FDC */
 extern G *D_80151FDC[3];
 #endif
@@ -64,7 +71,11 @@ s16 func_800DAF18(s16 arg0) {
     s16 close = 0;
     s16 ret = 0;
 
+#ifdef TARGET_PC
+    g = (Gfx *)D_80151FDC[D_80144731];
+#else
     g = D_80151FDC[D_80144731];
+#endif
     if (arg0 != 0) {
         D_80151FF6 = arg0 - 1;
         if (func_800DA310(&g, 1) == 0) {
@@ -140,14 +151,26 @@ s16 func_800DAF18(s16 arg0) {
     g->w0 = 0xDF000000;
     g->w1 = 0;
     g++;
+#ifdef TARGET_PC
+    D_80151F00.dl = (Gfx *)D_80151FDC[D_80144731++];
+#else
     D_80151F00.dl = D_80151FDC[D_80144731++];
+#endif
     D_80144731 %= 3;
     if (close) {
+#ifdef TARGET_PC
+        if (!(D_80151F00.work->key & 0x80)) {
+#else
         if (!(D_80151F00.node->flags & 0x80)) {
+#endif
             func_800039BC(func_800181F4());
             D_80144733 = 3;
         }
+#ifdef TARGET_PC
+        D_80151F00.work->key |= 0x80;
+#else
         D_80151F00.node->flags |= 0x80;
+#endif
     } else {
         if (D_80144733 >= 0) {
             func_800176E8(0);
@@ -157,7 +180,11 @@ s16 func_800DAF18(s16 arg0) {
         } else {
             func_800039BC(0);
         }
+#ifdef TARGET_PC
+        D_80151F00.work->key &= ~0x80;
+#else
         D_80151F00.node->flags &= ~0x80;
+#endif
         if (ret == 0) {
             ret = 1;
         }

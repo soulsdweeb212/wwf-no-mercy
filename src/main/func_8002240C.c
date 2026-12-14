@@ -1,6 +1,12 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: D_800845F2 is inside the object at D_800845F0. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+#define D_800845F2 (D_800845F0 + 1)
+#else
 extern s16 D_800845F2[];
+#endif
 extern s16 D_800845F0[];
 extern u8 D_80085D21[];
 extern u8 D_80085D22[];

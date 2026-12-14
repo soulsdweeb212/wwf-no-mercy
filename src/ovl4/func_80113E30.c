@@ -15,7 +15,7 @@ typedef struct Man {
     char padEA[7];
     u8 unkF1;
     char padF2[0x1F2];
-    Looks *unk2E4;
+    SLOT_OF(Looks) unk2E4;
     char pad2E8[0x70];
 } Man;                                  /* 0x358 */
 typedef struct { char pad0[8]; Looks unk8[4]; } S8009FE70;
@@ -31,11 +31,25 @@ extern S8009FE70 D_8009FE70;
 extern S8009FDEC D_8009FDEC;
 extern S800A5FB8 D_800A5FB8;
 extern S80090B90 D_80090B90;
+#ifdef TARGET_PC
+/* PC: D_800A1974 names an address before the object at D_800A3DC0, which the code reaches through it. On the PC the
+ * two would be separate variables, so the PC counts from that object. */
+extern u8 D_800A3DC0[];
+#define D_800A1974 (*(S800A1974 *)((uptr)D_800A3DC0 - 0x244C))
+#else
 extern S800A1974 D_800A1974;
+#endif
 extern S8009ED0C D_8009ED0C;
 extern s32 D_80097EC0;
 extern u8 D_8009ED20[];
+#ifdef TARGET_PC
+/* PC: D_800A10F1 is inside the object at D_800A10E4. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+extern u8 D_800A10E4[];
+#define D_800A10F1 (*(u8 *)(D_800A10E4 + 0xD))
+#else
 extern u8 D_800A10F1;
+#endif
 extern s32 D_800A4038[];
 extern s32 D_800A8958[];
 extern u8 D_800BD5A0;
@@ -120,7 +134,7 @@ void func_80113E30(s32 arg0) {
         for (i = 0; i < 4; i++) {
             D_80159990[i].unkE9 = 0;
             D_80159990[i].unkF1 = 0;
-            D_80159990[i].unk2E4 = &D_8009FE70.unk8[i];
+            D_80159990[i].unk2E4 = PTR_SLOT(&D_8009FE70.unk8[i]);
             if (D_8016B920[i] != -1) {
                 func_80114CC4(&D_80159990[i], D_8016B920[i], D_8015961C[i]);
             }

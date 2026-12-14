@@ -1,6 +1,6 @@
 #include "common.h"
 
-typedef struct P { u8 pad0[0x48]; s32 f48; s16 f4C; u8 pad4e[0x12]; f32 f60; u8 pad64[0x1E]; u16 f82; u8 pad84[4]; u8 *f88; } P;
+typedef struct P { u8 pad0[0x48]; s32 f48; s16 f4C; u8 pad4e[0x12]; f32 f60; u8 pad64[0x1E]; u16 f82; u8 pad84[4]; SLOT_OF(u8) f88; } P;
 extern P *D_8015A6F0;
 extern s16 D_80145864[];
 extern s8 D_8016B93C;
@@ -27,7 +27,7 @@ s32 func_800FA5E0(void) {
     }
     if (D_8015A6F0->f4C < 100) {
         if ((D_8015A6F0->f82 & 1) && func_8012E040(0xFA)) {
-            u8 *t = D_8015A6F0->f88;
+            u8 *t = SLOT_PTR(u8, D_8015A6F0->f88);
             if (*(u32 *)(t + 0x1B20) & 0x8000) { func_800FCEB4(0xB); return 1; }
             if (*(u32 *)(t + 0x1B68) & 0x8000) { func_800FCEB4(0xC); return 1; }
             if (*(u32 *)(t + 0x1BB0) & 0x8000) { func_800FCEB4(0xD); return 1; }

@@ -2,7 +2,13 @@
 
 typedef struct P { char pad0[0x38]; s32 f38; union { s32 w; u16 h; } u3C; } P;
 typedef struct E {
+#ifdef TARGET_PC
+    /* PC: the same text on more lines, because the macros of port.h make it long. */
+    char p0[8]; s32 f8; char pC[0x92]; s16 h9E; s16 hA0; char pA2[0x47]; u8 bE9; char pEA[4]; u8 bEE; char pEF[2];
+    u8 bF1; char pF2[0x1F2]; SLOT_OF(P) p2E4; char p2E8[0x70];
+#else
     char p0[8]; s32 f8; char pC[0x92]; s16 h9E; s16 hA0; char pA2[0x47]; u8 bE9; char pEA[4]; u8 bEE; char pEF[2]; u8 bF1; char pF2[0x1F2]; P *p2E4; char p2E8[0x70];
+#endif
 } E;
 typedef struct S { char p0[0x20]; s32 f20; char p24[0x1A]; s16 h3E; char p40[8]; s32 f48; char p4C[4]; s16 h50; char p52[0xE]; f32 f60; char p64[0x1C]; u8 b80; } S;
 s8 func_800F0E0C(s32, s32);
@@ -125,7 +131,7 @@ void func_800F356C(void) {
     if (func_8012E040(D_8015A6F0->f20)) {
         if (D_8015A6F0->f48 == 0xF) {
             if (D_8016B8E8->bEE & 4) {
-                if (func_8012E040(t) && (D_8016B8E8->p2E4->u3C.h & 0x400) && func_800F6524()) {
+                if (func_8012E040(t) && (SLOT_PTR(P, D_8016B8E8->p2E4)->u3C.h & 0x400) && func_800F6524()) {
                     return;
                 }
                 if (D_8016B8E8->bE9 & 0x10) {
@@ -134,7 +140,7 @@ void func_800F356C(void) {
                 }
             }
             if (func_8012E040(D_8015A6F0->f20) && func_8012E040(t)) {
-                w = D_8016B8E8->p2E4->f38;
+                w = SLOT_PTR(P, D_8016B8E8->p2E4)->f38;
                 if ((w & 0x40040) == 0x40040) {
                     if (!func_8012E040(0x1F4)) {
                         func_800FCEB4(0x43);
@@ -147,7 +153,7 @@ void func_800F356C(void) {
                     if ((w & 0x40) && func_800F6524()) {
                         return;
                     }
-                    if (D_8016B8E8->p2E4->f38 & 0x40000) {
+                    if (SLOT_PTR(P, D_8016B8E8->p2E4)->f38 & 0x40000) {
                         func_800FCEB4(0x43);
                         return;
                     }
@@ -160,7 +166,7 @@ void func_800F356C(void) {
         } else {
             if (D_8016B8E8->bEE & 4) {
                 if (func_8012E040(t)) {
-                    P *q = D_8016B8E8->p2E4;
+                    P *q = SLOT_PTR(P, D_8016B8E8->p2E4);
                     if ((q->u3C.w & 0xA000000) == 0xA000000) {
                         if (!func_8012E040(0x1F4)) {
                             func_800FCEB4(0x43);
@@ -173,14 +179,14 @@ void func_800F356C(void) {
                         if ((q->u3C.h & 0x200) && func_800F6524()) {
                             return;
                         }
-                        if (D_8016B8E8->p2E4->u3C.h & 0x800) {
+                        if (SLOT_PTR(P, D_8016B8E8->p2E4)->u3C.h & 0x800) {
                             func_800FCEB4(0x43);
                             return;
                         }
                     }
                 }
                 if (D_8015A6F0->f48 == 0x10) {
-                    if (D_8016B8E8->p2E4->u3C.h & 0x100) {
+                    if (SLOT_PTR(P, D_8016B8E8->p2E4)->u3C.h & 0x100) {
                         func_800FCEB4(2);
                         return;
                     }
@@ -190,7 +196,7 @@ void func_800F356C(void) {
                 }
             }
             if (func_8012E040(D_8015A6F0->f20) && func_8012E040(t)) {
-                w = D_8016B8E8->p2E4->f38;
+                w = SLOT_PTR(P, D_8016B8E8->p2E4)->f38;
                 if ((w & 0x20020) == 0x20020) {
                     if (!func_8012E040(0x1F4)) {
                         func_800FCEB4(0x43);
@@ -203,7 +209,7 @@ void func_800F356C(void) {
                     if ((w & 0x20) && func_800F6524()) {
                         return;
                     }
-                    if (D_8016B8E8->p2E4->f38 & 0x20000) {
+                    if (SLOT_PTR(P, D_8016B8E8->p2E4)->f38 & 0x20000) {
                         func_800FCEB4(0x43);
                         return;
                     }

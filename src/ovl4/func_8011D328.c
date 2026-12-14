@@ -14,7 +14,7 @@ typedef struct {
     char padCA[0xF3 - 0xCA];
     u8 fF3;
     char padF4[0x2E4 - 0xF4];
-    s8 *f2E4;
+    SLOT_OF(s8) f2E4;
     char pad2E8[0x327 - 0x2E8];
     s8 f327;
     s8 f328;

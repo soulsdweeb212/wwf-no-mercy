@@ -22,7 +22,7 @@ typedef struct {
 } Unk80159C74Ptr;
 
 typedef struct {
-    Unk80159C74Ptr *unk0;
+    SLOT_OF(Unk80159C74Ptr) unk0;
     u8 pad4[0x358 - 4];
 } Unk80159C74;
 
@@ -33,8 +33,22 @@ typedef struct {
 } Unk8008F99C;
 
 extern Unk801596C0 D_801596C0[];
+#ifdef TARGET_PC
+/* PC: D_80159C74 is inside the records at D_80159990. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through the records. */
+extern u8 D_80159990[];
+#define D_80159C74 ((Unk80159C74 *)(D_80159990 + 0x2E4))
+#else
 extern Unk80159C74 D_80159C74[];
+#endif
+#ifdef TARGET_PC
+/* PC: D_8008F99C names an address before the object at D_8008FA70, which the code reaches through it. On the PC the
+ * two would be separate variables, so the PC counts from that object. */
+extern u8 D_8008FA70[];
+#define D_8008F99C ((Unk8008F99C *)((uptr)D_8008FA70 - 0xD4))
+#else
 extern Unk8008F99C D_8008F99C[];
+#endif
 extern s16 D_8009ED0C[];
 extern s32 D_80145284[];
 extern s16 D_8015A700[];
@@ -77,7 +91,7 @@ void func_800F01E0(s32 arg0) {
     }
     s->unk5E = func_8012DFF4() % 8;
     func_800FB038(arg0);
-    q = D_80159C74[arg0].unk0;
+    q = SLOT_PTR(Unk80159C74Ptr, D_80159C74[arg0].unk0);
     D_8016B580[arg0] = 0;
     if (q->unk1C != 0) {
         D_8016B580[arg0] = q->unk1C;

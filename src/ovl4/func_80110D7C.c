@@ -39,7 +39,7 @@ typedef struct O
   char unk288[0x80];
   s16 unk308;
   char pad30A[0x3E];
-  Q *unk348;
+  SLOT_OF(Q) unk348;
 } O;
 typedef struct A
 {
@@ -49,7 +49,7 @@ typedef struct A
   char pad18[8];
   u16 unk20;
   char pad22[0xA];
-  O *unk2C;
+  SLOT_OF(O) unk2C;
   s32 unk30;
 } A;
 extern s32 D_80097EC0;
@@ -92,7 +92,7 @@ s32 func_8012BE50(void *, s32);
 #endif
 s32 func_80110D7C(A *a, s32 arg1)
 {
-  O *o = a->unk2C;
+  O *o = SLOT_PTR(O, a->unk2C);
   char *p1 = o->unk288;
   V3 sv;
   s32 s5;
@@ -126,14 +126,14 @@ s32 func_80110D7C(A *a, s32 arg1)
       {
         if (o->unk86 & 0x20)
         {
-          if (((f64) func_8012EF14(p1, ((u8 *) o->unk348) + 0x18)) < D_801508A8)
+          if (((f64) func_8012EF14(p1, ((u8 *) SLOT_PTR(Q, o->unk348)) + 0x18)) < D_801508A8)
           {
-            if (((o->unk348->unk28 & 0x200) && (o->unkE9 & 0x10)) && (func_800EDCF4(o, 0) != 0))
+            if (((SLOT_PTR(Q, o->unk348)->unk28 & 0x200) && (o->unkE9 & 0x10)) && (func_800EDCF4(o, 0) != 0))
             {
               o->vec = sv;
               return 1;
             }
-            q = o->unk348;
+            q = SLOT_PTR(Q, o->unk348);
             if (q->unk26 & 0x30F8)
             {
               if (q->unk28 & 1)
@@ -206,9 +206,9 @@ s32 func_80110D7C(A *a, s32 arg1)
           }
         }
         else
-          if (((f64) func_8012EF14(p1, ((u8 *) o->unk348) + 0x18)) < D_801508B8)
+          if (((f64) func_8012EF14(p1, ((u8 *) SLOT_PTR(Q, o->unk348)) + 0x18)) < D_801508B8)
         {
-          v1 = o->unk348->unk26;
+          v1 = SLOT_PTR(Q, o->unk348)->unk26;
           if (v1 & 2)
           {
             func_800EB6D4(o, 4);
@@ -216,7 +216,11 @@ s32 func_80110D7C(A *a, s32 arg1)
           }
           if (v1 & 4)
           {
+#ifdef TARGET_PC /* unk30 holds a 4-byte handle, and port_decls.h declares both parameters as records */
+            s2 = func_8013A738((struct A_8013A738 *)o, SLOT_PTR(void, a->unk30));
+#else
             s2 = func_8013A738(o, a->unk30);
+#endif
             if ((s2 != 0) && (a->unk20 & 4))
             {
               s1 = *((s32 *) (((u8 *) o) + 0x60));
@@ -271,7 +275,11 @@ s32 func_80110D7C(A *a, s32 arg1)
         }
         if (a->unk20 & 4)
         {
+#ifdef TARGET_PC /* unk30 holds a 4-byte handle, and port_decls.h declares both parameters as records */
+          s2 = func_8013A738((struct A_8013A738 *)o, SLOT_PTR(void, a->unk30));
+#else
           s2 = func_8013A738(o, a->unk30);
+#endif
           if (s2 != 0)
           {
             o->unk308 = s2;

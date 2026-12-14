@@ -43,7 +43,7 @@ typedef struct Man { /* 0x358 bytes, D_80159990[] */
     char pad30A[0x2];
     u16 unk30C;
     char pad30E[0x2];
-    Move *unk310;
+    SLOT_OF(Move) unk310;
     char pad314[0x44];
 } Man;
 
@@ -56,9 +56,9 @@ typedef struct Task {
     u16 unk20;
     u16 unk22;
     char pad24[0x8];
-    Man *unk2C;
-    Man *unk30;
-    Man *unk34;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
+    SLOT_OF(Man) unk34;
 } Task;
 
 extern s32 D_801590C0[];
@@ -121,8 +121,8 @@ s32 func_80142E24(Man *);
 
 /* state 1B: the grapple attempt */
 void func_800E67F0(Task *arg0) {
-    Man *man = arg0->unk2C;
-    Man *other = arg0->unk30;
+    Man *man = SLOT_PTR(Man, arg0->unk2C);
+    Man *other = SLOT_PTR(Man, arg0->unk30);
     s32 move;
     s32 anim;
     s32 wait;
@@ -203,15 +203,22 @@ void func_800E67F0(Task *arg0) {
                     func_800EC698(man, arg0->unk0, move);
                     anim = func_80130878(man, 0);
                 }
+#ifdef TARGET_PC
+                /* PC: the same text on more lines, because the macros of port.h make it long. */
+                if (!(man->unk82 & 2) && man->unk9E != SLOT_PTR(Man, arg0->unk34)->unk9E &&
+                    !(SLOT_PTR(Man, arg0->unk34)->unkE9 & 1) && SLOT_PTR(Man, arg0->unk34)->unk14 == 0x1B &&
+                    SLOT_PTR(Man, arg0->unk34)->unkA4 < 10 && SLOT_PTR(Man, arg0->unk34)->unk308 == move) {
+#else
                 if (!(man->unk82 & 2) && man->unk9E != arg0->unk34->unk9E && !(arg0->unk34->unkE9 & 1) &&
                     arg0->unk34->unk14 == 0x1B && arg0->unk34->unkA4 < 10 && arg0->unk34->unk308 == move) {
+#endif
                     func_800EC698(man, man->unkC, move);
                     anim = func_80130878(man, 0);
                 }
             }
         }
         func_8012F848(man, anim, 3);
-        if (!(man->unk310->unk20 & 0x1000000)) {
+        if (!(SLOT_PTR(Move, man->unk310)->unk20 & 0x1000000)) {
             man->unk84 |= 4;
         }
         man->unkD0 = man->unk30C;
@@ -237,7 +244,7 @@ void func_800E67F0(Task *arg0) {
                 func_8012F848(man, func_80130878(man, 0), 3);
                 man->unk84 |= 1;
                 man->unk84 &= ~4;
-                if (!(man->unk310->unk20 & 0x1000000)) {
+                if (!(SLOT_PTR(Move, man->unk310)->unk20 & 0x1000000)) {
                     man->unk84 |= 4;
                 }
                 man->unkD0 = man->unk30C;
@@ -307,7 +314,7 @@ void func_800E67F0(Task *arg0) {
     case 2:
         func_800EC698(man, arg0->unk0, 0xE7);
         func_8012F848(man, func_80130878(man, 0), 1);
-        if (!(man->unk310->unk20 & 0x1000000)) {
+        if (!(SLOT_PTR(Move, man->unk310)->unk20 & 0x1000000)) {
             man->unk84 |= 4;
         }
         if (func_8011D100(man, 5)) {
@@ -362,7 +369,7 @@ void func_800E67F0(Task *arg0) {
     case 4:
         func_800EC698(man, man->unk9E, 0xEB);
         func_8012F848(man, func_80130878(man, 0), 3);
-        if (!(man->unk310->unk20 & 0x1000000)) {
+        if (!(SLOT_PTR(Move, man->unk310)->unk20 & 0x1000000)) {
             man->unk84 |= 4;
         }
         man->unkB2 = 0;

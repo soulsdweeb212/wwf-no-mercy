@@ -4,22 +4,39 @@ typedef struct Vec3 {
     f32 x, y, z;
 } Vec3;
 
+#ifdef TARGET_PC /* on PC, port.h's record, whose address takes 8 bytes */
+typedef FrameRecord View;
+#else
 typedef struct View {
     s32 unk0;
     s32 unk4;
 } View;
+#endif
 
+#ifdef TARGET_PC /* on PC, port.h's record: D_80091CC0 has a row of 28 */
+typedef SceneNode Part1810;
+#else
 typedef struct Part1810 {
     u8 pad0[0x1810];
 } Part1810;
+#endif
 
 typedef struct ManPos {
     f32 unk0;
     u8 pad4[0xB24 - 4];
 } ManPos;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares it */
 extern Part1810 D_80091CC0[];
+#endif
+#ifdef TARGET_PC
+/* PC: D_800A1144 is inside the object at D_800A1130. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+extern u8 D_800A1130[];
+#define D_800A1144 ((ManPos *)(D_800A1130 + 0x14))
+#else
 extern ManPos D_800A1144[];
+#endif
 extern s8 D_800A98C0;
 extern u8 D_80144CA6;
 extern u8 D_80144CA7;
@@ -84,7 +101,11 @@ void func_800E1E60(s16 arg0) {
             }
             func_80014494(m, 90.0f, y);
             if (D_80144CAC % D_80158F10 == n) {
+#ifdef TARGET_PC
+                func_80001AA4(D_80091CC0[i], D_8015900C, D_80144CA6, D_80144CA7);
+#else
                 func_80001AA4(&D_80091CC0[i], D_8015900C, D_80144CA6, D_80144CA7);
+#endif
             }
             n++;
         }

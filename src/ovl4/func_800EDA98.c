@@ -10,12 +10,12 @@ typedef struct Man {
 } Man;
 typedef struct Task {
     char pad0[0x2C];
-    Man *unk2C;
-    Man *unk30;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
 } Task;
 
 void func_800EDA98(Task *task) {
-    if (task->unk30->unk14 - 0x31 < 2U) {
-        task->unk30->unkB4 += task->unk2C->unk2EC;
+    if (SLOT_PTR(Man, task->unk30)->unk14 - 0x31 < 2U) {
+        SLOT_PTR(Man, task->unk30)->unkB4 += SLOT_PTR(Man, task->unk2C)->unk2EC;
     }
 }

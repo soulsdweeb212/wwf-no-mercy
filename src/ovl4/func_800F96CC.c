@@ -7,7 +7,14 @@ typedef struct
   char p6c[0x10];
   f32 f7C;
 } P;
+#ifdef TARGET_PC
+/* PC: D_801594E2 is inside the object at D_801594E0. A variable of its own would be other memory, and
+ * the compiler takes two names for two objects, so the PC goes through that object. */
+extern u8 D_801594E0[];
+#define D_801594E2 ((s16 *)(D_801594E0 + 0x2))
+#else
 extern s16 D_801594E2[];
+#endif
 extern char D_8016B940[];
 extern P *D_8015A6F0;
 s32 func_800FAFDC(s32, s32 *, s32 *, void *);

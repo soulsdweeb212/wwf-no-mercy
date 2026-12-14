@@ -20,7 +20,7 @@ typedef struct Man {
     char padF0[0x114 - 0xF0];
     Vec3 unk114[28];
     char pad264[0x2E4 - 0x264];
-    Looks *unk2E4;
+    SLOT_OF(Looks) unk2E4;
 } Man;
 typedef struct Item {
     s32 unk0;
@@ -65,12 +65,12 @@ s32 func_80140694(Man *man, s32 flags) {
         return 1;
     }
     if (flags & 4) {
-        if (man->unk2E4->unk8 == 0) {
+        if (SLOT_PTR(Looks, man->unk2E4)->unk8 == 0) {
             return 0;
         }
-        kind = D_8014E05C[man->unk2E4->unk8 - 1];
-    } else if (man->unk2E4->unk9 != 0 && func_8012E040(800)) {
-        kind = man->unk2E4->unk9 - 1;
+        kind = D_8014E05C[SLOT_PTR(Looks, man->unk2E4)->unk8 - 1];
+    } else if (SLOT_PTR(Looks, man->unk2E4)->unk9 != 0 && func_8012E040(800)) {
+        kind = SLOT_PTR(Looks, man->unk2E4)->unk9 - 1;
     } else {
         for (i = 0, n = 0; (kind = D_8014E064[i]) != -1; i++) {
             if (func_80025C48(kind)) {

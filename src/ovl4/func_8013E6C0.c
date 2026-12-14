@@ -16,8 +16,8 @@ typedef struct Task {
     char pad0[0x20];
     u16 unk20;
     char pad22[0x2C - 0x22];
-    Man *unk2C;
-    Man *unk30;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
 } Task;
 extern u16 D_8014D218[];
 extern u16 D_8014D220[];
@@ -27,27 +27,27 @@ void func_800EB6D4(Man *, s32);
 #endif
 
 void func_8013E6C0(Task *arg0) {
-    if (arg0->unk20 & D_8014D220[arg0->unk2C->unk60]) {
-        func_800EB6D4(arg0->unk2C, 0x1F);
+    if (arg0->unk20 & D_8014D220[SLOT_PTR(Man, arg0->unk2C)->unk60]) {
+        func_800EB6D4(SLOT_PTR(void, arg0->unk2C), 0x1F);
         return;
     }
-    if (arg0->unk20 & D_8014D218[arg0->unk2C->unk60]) {
-        func_800EB6D4(arg0->unk2C, 0x20);
+    if (arg0->unk20 & D_8014D218[SLOT_PTR(Man, arg0->unk2C)->unk60]) {
+        func_800EB6D4(SLOT_PTR(void, arg0->unk2C), 0x20);
         return;
     }
-    if (arg0->unk30->unk82 & 1) {
-        func_800EB6D4(arg0->unk2C, 0x1F);
+    if (SLOT_PTR(Man, arg0->unk30)->unk82 & 1) {
+        func_800EB6D4(SLOT_PTR(void, arg0->unk2C), 0x1F);
         return;
     }
-    if (arg0->unk30->unk82 & 0x3C4) {
-        func_800EB6D4(arg0->unk2C, 0x20);
+    if (SLOT_PTR(Man, arg0->unk30)->unk82 & 0x3C4) {
+        func_800EB6D4(SLOT_PTR(void, arg0->unk2C), 0x20);
         return;
     }
-    if (arg0->unk30->unk82 & 2) {
-        arg0->unk2C->unk8A &= ~4;
-        if (func_8012E294(arg0->unk2C->unk10C, arg0->unk2C->unk24) <= 0) {
-            arg0->unk2C->unk8A |= 4;
+    if (SLOT_PTR(Man, arg0->unk30)->unk82 & 2) {
+        SLOT_PTR(Man, arg0->unk2C)->unk8A &= ~4;
+        if (func_8012E294(SLOT_PTR(Man, arg0->unk2C)->unk10C, SLOT_PTR(Man, arg0->unk2C)->unk24) <= 0) {
+            SLOT_PTR(Man, arg0->unk2C)->unk8A |= 4;
         }
-        func_800EB6D4(arg0->unk2C, 0x21);
+        func_800EB6D4(SLOT_PTR(void, arg0->unk2C), 0x21);
     }
 }

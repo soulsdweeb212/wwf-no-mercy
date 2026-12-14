@@ -27,12 +27,12 @@ void func_800E9F90(void *arg0);
 s32 func_800ED518(u8 *arg0, u8 *arg1);
 
 void func_800E95E0(void *arg0) {
-    func_8012CA7C(F(arg0, void *, 0x2C), F(arg0, void *, 0x30), 0, 0);
-    if (F(F(arg0, u8 *, 0x30), u8, 0xF0) & 1) {
-        func_8012F848(F(arg0, void *, 0x2C), func_80130878(F(arg0, void *, 0x2C), 0), 1);
-        func_800EC990(F(arg0, void *, 0x2C), F(arg0, void *, 0x30), 1);
-        func_800EB77C(F(arg0, void *, 0x2C), 0x5D, F(arg0, void *, 0x30), 0x5E);
+    func_8012CA7C(SLOT_PTR(void, F(arg0, SLOT_OF(void), 0x2C)), SLOT_PTR(void, F(arg0, SLOT_OF(void), 0x30)), 0, 0);
+    if (F(SLOT_PTR(u8, F(arg0, SLOT_OF(u8), 0x30)), u8, 0xF0) & 1) {
+        func_8012F848(SLOT_PTR(void, F(arg0, SLOT_OF(void), 0x2C)), func_80130878(SLOT_PTR(void, F(arg0, SLOT_OF(void), 0x2C)), 0), 1);
+        func_800EC990(SLOT_PTR(void, F(arg0, SLOT_OF(void), 0x2C)), SLOT_PTR(void, F(arg0, SLOT_OF(void), 0x30)), 1);
+        func_800EB77C(SLOT_PTR(void, F(arg0, SLOT_OF(void), 0x2C)), 0x5D, SLOT_PTR(void, F(arg0, SLOT_OF(void), 0x30)), 0x5E);
     }
-    func_800EE1E4(F(arg0, void *, 0x2C));
+    func_800EE1E4(SLOT_PTR(void, F(arg0, SLOT_OF(void), 0x2C)));
     func_8012F660(arg0, 0x1A00);
 }

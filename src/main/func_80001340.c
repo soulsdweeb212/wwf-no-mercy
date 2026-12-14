@@ -36,7 +36,9 @@ extern u8 D_80043614;
 extern char D_80054990[];
 extern char D_800549E0[];
 extern char D_80054A30[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_8005D8E0 */
 extern Blk *D_8005D8E0[];
+#endif
 extern char D_8005E8F0[];
 extern char D_8005EAA0[];
 extern char D_80060AA0[];
@@ -47,7 +49,11 @@ extern char D_80060B18[];
 extern char D_80060B20[];
 extern char D_80060B38[];
 extern ViMode D_80060B40;
+#ifdef TARGET_PC
+extern WorkBlock *D_80060B90;
+#else
 extern char *D_80060B90;
+#endif
 extern s16 D_800619B0;
 extern s16 D_800619B2;
 extern s16 D_800619B4;
@@ -60,7 +66,11 @@ extern char *func_800007D4();
 extern void func_80001A04();
 extern int func_8002E980();
 extern void bcopy();
+#ifdef TARGET_PC
+void bzero(void *, s32); /* PC: the types of its definition */
+#else
 extern void bzero();
+#endif
 extern void func_80036B60();
 extern void func_80037520();
 extern void func_800376E0();
@@ -68,19 +78,50 @@ extern void func_80038250();
 extern void func_800382A0();
 extern void func_800387C0();
 extern void func_80003138();
+#ifdef TARGET_PC
+
+/* PC: the block that segment 1 points at. On the N64 it is 0xA0 bytes of ROM: a viewport (eight s16), then from +0x10
+ * the display list that each task calls first (func_80002BB4), in the N64's 8-byte commands. Both are big-endian, and
+ * LibUltraShip's renderer needs the viewport in the PC's byte order and port.h's 16-byte commands. The list's one
+ * address is the viewport's (DC080008, segment 1 offset 0), which becomes the block's own address. */
+static char *build_segment_1(void) {
+    u8 raw[0x57310 - 0x57270];
+    u32 count = (sizeof(raw) - 0x10) / 8;
+    char *block = func_800007D4(0x10 + count * sizeof(Gfx));
+    s16 *vp = (s16 *)block;
+    Gfx *dl = (Gfx *)(block + 0x10);
+    u32 i;
+
+    func_8000062C(0x57270, raw, sizeof(raw));
+    for (i = 0; i < 8; i++) {
+        vp[i] = (s16)READ_BE16(raw + 2 * i);
+    }
+    for (i = 0; i < count; i++) {
+        dl[i].w0 = READ_BE32(raw + 0x10 + 8 * i);
+        dl[i].w1 = READ_BE32(raw + 0x14 + 8 * i);
+        if (dl[i].w0 == 0xDC080008) {
+            dl[i].w1 = DL_ADDR(block);
+        }
+    }
+    return block;
+}
+#endif
 
 void func_80001340(void) {
     u32 i;
+#ifdef TARGET_PC
+    GfxBuffer *b;
+#else
     Blk *b;
+#endif
     int mask;
 
     if (D_80043614 == 1) {
         D_80043614 = 0;
 #ifdef TARGET_PC
         /* PC: D_57270 and D_57310 are ROM addresses, which the N64 build has as linker symbols. The PC does not link
-         * those, so they are numbers here, as in port.h. */
-        D_800BD94C = func_800007D4(0x57310 - 0x57270);
-        func_8000062C(0x57270, D_800BD94C, 0x57310 - 0x57270);
+         * those, so they are numbers in build_segment_1, as in port.h. */
+        D_800BD94C = build_segment_1();
 #else
         {
             char *e = D_57310;
@@ -113,14 +154,28 @@ void func_80001340(void) {
         func_800382A0(0x6A);
         func_800387C0(1);
         for (i = 0; i < 2; i++) {
+#ifdef TARGET_PC
+            b = func_800007D4(sizeof(GfxBuffer));
+            D_8005D8E0[i] = b;
+            b->done = 2;
+            b->task.doneQueue = D_80060AA8;
+            b->task.doneMsg = &b->done;
+#else
             b = (Blk *)func_800007D4(0x2F58);
             D_8005D8E0[i] = b;
             b->f2F38 = 2;
             b->f2F30 = D_80060AA8;
             b->f2F34 = (char *)D_8005D8E0[i] + 0x2F38;
+#endif
         }
+#ifdef TARGET_PC
+        /* PC: 900 work blocks, as on the N64 (0x286E0 bytes there), and as many as D_80060BA0 has entries. */
+        D_80060B90 = func_800007D4(900 * sizeof(WorkBlock));
+        bzero(D_80060B90, 900 * sizeof(WorkBlock));
+#else
         D_80060B90 = func_800007D4(0x286E0);
         bzero(D_80060B90, 0x286E0);
+#endif
         func_80001A04();
     }
     D_800619B0 = 0;

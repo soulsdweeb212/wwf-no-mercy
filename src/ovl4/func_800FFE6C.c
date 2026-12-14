@@ -19,13 +19,13 @@ typedef struct Actor {
     u16 unk82;
     u16 pad84;
     u16 unk86;
-    Sub88 *unk88;
+    SLOT_OF(Sub88) unk88;
     u8 pad8C[0x9E - 0x8C];
     s16 unk9E;
     u8 padA0[0xEE - 0xA0];
     u8 unkEE;
     u8 padEF[0x2E4 - 0xEF];
-    Sub2E4 *unk2E4;
+    SLOT_OF(Sub2E4) unk2E4;
 } Actor;
 typedef struct Pair {
     s16 a;
@@ -68,13 +68,13 @@ s32 func_800FFE6C(s32 arg0) {
             if (D_8016B580[idx] == 0x5E) {
                 return 0x12;
             }
-        } else if (D_8016B8E8->unk2E4->unk3C & 4) {
+        } else if (SLOT_PTR(Sub2E4, D_8016B8E8->unk2E4)->unk3C & 4) {
             return 0x12;
         }
     }
     if (D_8015A6F0->unk82 & 1) {
         f = func_800FD5FC((func_8012E1E4(&D_80159674, &D_8016B9C0) / 2) ^ 2, &D_80159674);
-        if (D_8016B8E8->unk2E4->unk38 & 0x1800000) {
+        if (SLOT_PTR(Sub2E4, D_8016B8E8->unk2E4)->unk38 & 0x1800000) {
             if (f < D_8014FD68) {
                 count = 8;
             } else {
@@ -112,7 +112,7 @@ s32 func_800FFE6C(s32 arg0) {
     if (func_8012E040(0x190)) {
         n = 0;
         for (i = 0; i < count; i++) {
-            if (D_8015A6F0->unk88[table[i].a].unk20 & 0x8000) {
+            if (SLOT_PTR(Sub88, D_8015A6F0->unk88)[table[i].a].unk20 & 0x8000) {
                 buf[n++] = table[i].b;
             }
         }

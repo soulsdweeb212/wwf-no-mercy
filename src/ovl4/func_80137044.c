@@ -29,7 +29,7 @@ typedef struct Man {
     char pad305[0x3];
     s16 unk308;
     char pad30A[0x6];
-    Move *unk310;
+    SLOT_OF(Move) unk310;
     char pad314[0x44];
 } Man;                                  /* 0x358 */
 typedef struct Task {
@@ -40,8 +40,8 @@ typedef struct Task {
     u16 unk20;
     u16 unk22;
     char pad24[0x8];
-    Man *unk2C;
-    Man *unk30;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
 } Task;
 extern u8 D_800A5720[][0x224];
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800EB6D4 */
@@ -75,7 +75,7 @@ s32 func_80130878(Man *, s32);
 
 /* state 48: the partner is in state 49 */
 void func_80137044(Task *arg0) {
-    Man *man = arg0->unk2C;
+    Man *man = SLOT_PTR(Man, arg0->unk2C);
     s32 n;
 
     switch (man->unk18) {
@@ -83,14 +83,14 @@ void func_80137044(Task *arg0) {
         man->unk80 |= 0x140;
         func_800EC698(man, man->unk304, D_800A5720[man->unk304][man->unk308] + 0x124);
         func_8012F848(man, func_80130878(man, 0), 1);
-        if (man->unk310->unk20 & 8) {
+        if (SLOT_PTR(Move, man->unk310)->unk20 & 8) {
             man->unk80 |= 0x400;
         }
         man->unk18++;
         break;
     case 1:
         man->unk80 |= 0x140;
-        if (man->unk310->unk20 & 8) {
+        if (SLOT_PTR(Move, man->unk310)->unk20 & 8) {
             man->unk80 |= 0x400;
         }
         if (arg0->unk14) {
@@ -98,13 +98,13 @@ void func_80137044(Task *arg0) {
         } else {
             man->unk9C &= ~0x100;
         }
-        if (!(man->unk310->unk20 & 0x400000)) {
-            man->unk98 = func_8012CA7C(man, arg0->unk30, 0, 0);
+        if (!(SLOT_PTR(Move, man->unk310)->unk20 & 0x400000)) {
+            man->unk98 = func_8012CA7C(man, SLOT_PTR(void, arg0->unk30), 0, 0);
         }
         if (!(man->unk9C & 0x1F)) {
             if ((arg0->unk22 & 0x10) || func_800ED9C4()) {
                 man->unk9C |= 1;
-                arg0->unk30->unk9C |= 1;
+                SLOT_PTR(Man, arg0->unk30)->unk9C |= 1;
             }
         }
         if (man->unk9C & 8) {
@@ -113,7 +113,7 @@ void func_80137044(Task *arg0) {
             } else {
                 man->unk9C = 8;
             }
-            arg0->unk30->unk9C = man->unk9C;
+            SLOT_PTR(Man, arg0->unk30)->unk9C = man->unk9C;
         }
         if (man->unkA2 <= 0 || (man->unk9C & 0x10)) {
             if (man->unk9C & 0x1F) {
@@ -136,8 +136,8 @@ void func_80137044(Task *arg0) {
         }
         break;
     case 2:
-        if (!(man->unk310->unk20 & 0x400000) || man->unkA4 > man->unk2F9) {
-            func_8012CA7C(man, arg0->unk30, 0, 0);
+        if (!(SLOT_PTR(Move, man->unk310)->unk20 & 0x400000) || man->unkA4 > man->unk2F9) {
+            func_8012CA7C(man, SLOT_PTR(void, arg0->unk30), 0, 0);
         }
         func_800EE1E4(man);
         if (man->unkA2 <= 0) {
@@ -146,7 +146,7 @@ void func_80137044(Task *arg0) {
             if (func_8011CD3C(man) < 0x31) {
                 func_8011D05C(man, 3);
             }
-            if ((man->unk310->unk20 & 2) || (man->unk9C & 0x10)) {
+            if ((SLOT_PTR(Move, man->unk310)->unk20 & 2) || (man->unk9C & 0x10)) {
                 func_800ED6E8(man);
             } else {
                 func_800EB6D4(man, 0x30);

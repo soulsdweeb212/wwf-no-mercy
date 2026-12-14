@@ -43,7 +43,7 @@ typedef struct Man { /* 0x358 bytes, D_80159990[] */
     char pad294[0x4];
     s32 unk298;
     char pad29C[0x48];
-    Looks *unk2E4;
+    SLOT_OF(Looks) unk2E4;
     char pad2E8[0x70];
 } Man;
 
@@ -51,8 +51,8 @@ typedef struct Task {
     char pad0[0x22];
     u16 unk22;
     char pad24[0x8];
-    Man *unk2C;
-    Man *unk30;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
 } Task;
 
 extern s32 D_8014D1D8[];
@@ -86,7 +86,7 @@ u16 func_8012C928(Man *, f32, s32, s32);
 #endif
 
 void func_8010F624(Task *arg0) {
-    Man *man = arg0->unk2C;
+    Man *man = SLOT_PTR(Man, arg0->unk2C);
     s32 anim;
     u16 hit;
 
@@ -107,8 +107,8 @@ void func_8010F624(Task *arg0) {
     case 1:
         func_801211F8(man, 0x800);
         func_800EC2B0(man);
-        if (!(man->unkE9 & 1) && !(man->unkEF & 1) && (man->unk2E4->unk34 & 0x2000) && (man->unk86 & 0x20)) {
-            if (!(man->unk86 & 0x280) && man->unkB6 == 1 && ((man->unkEE & 4) || !(arg0->unk30->unkEE & 4)) &&
+        if (!(man->unkE9 & 1) && !(man->unkEF & 1) && (SLOT_PTR(Looks, man->unk2E4)->unk34 & 0x2000) && (man->unk86 & 0x20)) {
+            if (!(man->unk86 & 0x280) && man->unkB6 == 1 && ((man->unkEE & 4) || !(SLOT_PTR(Man, arg0->unk30)->unkEE & 4)) &&
                 man->unkA4 < 3 && (arg0->unk22 & 0xC030) && func_801128C8(man, 0, 3)) {
                 if (!(arg0->unk22 & 0x8000)) {
                     func_8012F848(man, 0x2EB3, 1);

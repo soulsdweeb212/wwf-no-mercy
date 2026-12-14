@@ -18,7 +18,7 @@ s32 func_801356A4(S356 *arg0, void *arg1);
 
 typedef struct S361 {
     char pad0[0x2C];
-    s32 *unk2C;
+    SLOT_OF(s32) unk2C;
 } S361;
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8012C00C */
 extern void func_8012C00C(void *, f32);
@@ -31,10 +31,10 @@ extern void func_8012F660(void *, s32);
 
 void func_801361C0(S361 *arg0) {
     f32 f = 4.0f;
-    func_8012C00C(arg0->unk2C, f);
-    func_8012C928(arg0->unk2C, f, 0, 0xFFFFE);
-    if (arg0->unk2C[6] == 0) {
-        func_8012F848(arg0->unk2C, 0x329D, 3);
+    func_8012C00C(SLOT_PTR(void, arg0->unk2C), f);
+    func_8012C928(SLOT_PTR(void, arg0->unk2C), f, 0, 0xFFFFE);
+    if (SLOT_PTR(s32, arg0->unk2C)[6] == 0) {
+        func_8012F848(SLOT_PTR(void, arg0->unk2C), 0x329D, 3);
         func_8012F660(arg0, 0);
     }
 }

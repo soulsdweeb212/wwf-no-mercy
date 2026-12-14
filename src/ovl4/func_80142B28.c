@@ -14,7 +14,7 @@ typedef struct Man {
 } Man;
 typedef struct Task {
     char pad0[0x2C];
-    Man *unk2C;
+    SLOT_OF(Man) unk2C;
 } Task;
 typedef struct Near {
     s32 id;
@@ -45,14 +45,14 @@ s32 func_80142B28(Task *arg0) {
     f32 y;
     s32 i;
 
-    if (arg0->unk2C->unk82 & 2) {
+    if (SLOT_PTR(Man, arg0->unk2C)->unk82 & 2) {
         return 0;
     }
-    if (arg0->unk2C->unkEF & 1) {
-        func_800EB5E0(arg0->unk2C, (func_80142E24(arg0->unk2C) == 3) ? 0x8D : 0x8F);
+    if (SLOT_PTR(Man, arg0->unk2C)->unkEF & 1) {
+        func_800EB5E0(SLOT_PTR(void, arg0->unk2C), (func_80142E24(SLOT_PTR(void, arg0->unk2C)) == 3) ? 0x8D : 0x8F);
         return 1;
     }
-    func_80142CB4(&arg0->unk2C->unkFC, list);
+    func_80142CB4(&SLOT_PTR(Man, arg0->unk2C)->unkFC, list);
     for (i = 0; list[i].id != -1; i++) {
         if (list[i].dist < 100.0) {
             item = &D_8016AE10[list[i].id];
@@ -60,10 +60,10 @@ s32 func_80142B28(Task *arg0) {
             if (item->unk20 & 0x100) {
                 y -= 124.0;
             }
-            y -= arg0->unk2C->unk100;
+            y -= SLOT_PTR(Man, arg0->unk2C)->unk100;
             if (y > -15.0 && y < 80.0 && item->unk14 == -1 && item->unk18 == -1) {
-                arg0->unk2C->unk3C = list[i].id;
-                func_800EB5E0(arg0->unk2C, 0x8C);
+                SLOT_PTR(Man, arg0->unk2C)->unk3C = list[i].id;
+                func_800EB5E0(SLOT_PTR(void, arg0->unk2C), 0x8C);
                 return 1;
             }
         }

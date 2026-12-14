@@ -49,14 +49,14 @@ typedef struct Man {
     char pad110[0x1E1];
     u8 unk2F1;
     char pad2F2[0x1E];
-    Anim *unk310;
+    SLOT_OF(Anim) unk310;
     char pad314[0x44];
 } Man;                          /* 0x358 */
 typedef struct Task {
     s32 unk0;
     char pad4[0x28];
-    Man *unk2C;
-    Man *unk30;
+    SLOT_OF(Man) unk2C;
+    SLOT_OF(Man) unk30;
 } Task;
 
 extern s32 D_8014D1D8[];
@@ -80,29 +80,29 @@ void func_80124974(Task *task) {
     s16 anim;
     s32 angle;
 
-    switch (task->unk2C->unk18) {
+    switch (SLOT_PTR(Man, task->unk2C)->unk18) {
     case 0:
-        angle = func_8012E294(D_8014D1D8[task->unk2C->unk60], task->unk2C->unk24);
+        angle = func_8012E294(D_8014D1D8[SLOT_PTR(Man, task->unk2C)->unk60], SLOT_PTR(Man, task->unk2C)->unk24);
         if (func_8012E0DC(angle) >= 0x71D) {
             anim = 0x3235;
         } else {
             anim = (angle >= 0) ? 0x3236 : 0x3234;
         }
-        func_800EC880(task->unk2C, anim - 0x31F3);
-        func_8012F848(task->unk2C, anim, 0xE);
-        task->unk2C->unk18++;
+        func_800EC880(SLOT_PTR(Man, task->unk2C), anim - 0x31F3);
+        func_8012F848(SLOT_PTR(void, task->unk2C), anim, 0xE);
+        SLOT_PTR(Man, task->unk2C)->unk18++;
         break;
     case 1:
         D_80162A7C &= ~D_8014DB60[task->unk0];
-        hit = func_8012069C(task->unk2C, 0, 0x1E);
+        hit = func_8012069C(SLOT_PTR(Man, task->unk2C), 0, 0x1E);
         if (hit != -1) {
-            task->unk2C->unk18++;
-            func_80121330(task->unk2C, hit, 0x1000000);
+            SLOT_PTR(Man, task->unk2C)->unk18++;
+            func_80121330(SLOT_PTR(Man, task->unk2C), hit, 0x1000000);
         }
     case 2:
-        if (task->unk2C->unkA2 == 1) {
-            func_8012F848(task->unk2C, 0x3204, 0xE);
-            func_800EB6D4(task->unk2C, 1);
+        if (SLOT_PTR(Man, task->unk2C)->unkA2 == 1) {
+            func_8012F848(SLOT_PTR(void, task->unk2C), 0x3204, 0xE);
+            func_800EB6D4(SLOT_PTR(void, task->unk2C), 1);
         }
         break;
     }

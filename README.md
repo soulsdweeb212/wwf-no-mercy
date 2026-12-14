@@ -121,7 +121,9 @@ some value to the wrong body: `python3 tools/relabel_switch.py NAME` renumbers t
 | `tools/port_check.py` | Proves for one file that a PC edit leaves the N64 build as it was and compiles on a PC. |
 | `tools/port_filelist.py` | Lists the C files of the port's first program (the main program and overlay 4), by following names from its roots. |
 | `tools/port_calls.py` | Rates every call between those files: where the caller's declaration and the definition disagree, and what the PC would do. |
+| `tools/port_layouts.py` | Finds the files that read or write a shared record at another offset, width or row size than the rest on the PC, and addresses cut to 4 bytes. |
 | `port/calls_allow.txt` | The calls that `tools/port_calls.py` flags and that are known to be harmless, each with its reason. |
+| `port/layouts_allow.txt` | The same for the findings of `tools/port_layouts.py`. |
 | `docs/port.md` | How one set of files builds both the N64 ROM and the PC port. |
 | `docs/sdk_functions.md` | Every Nintendo SDK and compiler-runtime function of the main program, with its library and SDK name. |
 | `game.ld` | Places every function and data block at its original address. |
