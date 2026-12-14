@@ -1,3 +1,6 @@
+/* func_800D9960: overlay 4's entry: runs the match, and runs it again while the pause menu's "start again" has set
+ * D_80151EF0. Overlay 4 is not loaded again for that, so func_800D9990 sets its own variables back itself. Suggested name:
+ * matchMain(). */
 #include "common.h"
 
 s32 func_800D9990();

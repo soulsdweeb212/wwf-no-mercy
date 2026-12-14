@@ -1,3 +1,9 @@
+/* func_8013111C: prepares the replay of a decision: man is the winner, other the loser, kind how the match ended. It sets
+ * D_80162A7C bit 0x100, with which func_80114514 waits for a button after the match, and one bit more for the kind;
+ * the replay's first frame depends on the kind. Suggested name: setDecisionReplay(man, other, kind).
+ *
+ * Its only caller is func_80116CDC, for a decision that one man wins over another (a pin or a submission, for example). The
+ * time limit (func_80116AC4) does not come here. Does nothing in the attract demo (D_80097EC0 bit 0x2000000). */
 #include "common.h"
 
 typedef struct Man {

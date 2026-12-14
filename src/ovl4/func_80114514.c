@@ -1,3 +1,18 @@
+/* func_80114514: runs one frame of the match, by its phase D_801591FC. Suggested name: updateMatch().
+ *
+ *     0    set-up; also run by func_80113E30(1) when the men move to another arena
+ *     1    31 frames before the match runs (D_801591E0 counts down from 30)
+ *     2    the match, until func_80116AC4 (the time limit), func_801166B8 or func_80116CDC reports a decision
+ *     3    one frame: func_80119C28 looks up the winner
+ *     4    after the decision, until D_8016B599 bit 0x80 tells func_800D9990 to fade out and leave
+ *
+ * In phase 4, D_801591E4 counts the frames, from 0, or from 150 with D_8016B599 bit 0x10. From 91 on, a new press of A, B,
+ * Start or a C button (0xD00F) on any of the four pads counts:
+ *     - without D_80162A7C bit 0x100 a press ends the phase, and the phase ends by itself when the counter passes 270;
+ *     - with it (func_8013111C sets it) the phase waits for a press. The first one sets bit 1, with which func_8013092C
+ *       starts the replay of the decision (func_8013140C, while bit 2 is set); a press during the replay ends the phase.
+ * The attract demo (D_80097EC0 bit 0x2000000) takes no press here and ends when the counter passes 180. At the end, each
+ * man's health and body values go to D_80097EC0 + 0xF8, unless the match was left by the pause menu (D_8015920C). */
 #include "common.h"
 
 typedef struct Man {

@@ -22,7 +22,14 @@ typedef int s32_bool;
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
 
-/* 0x358-byte entries of the array at D_80159990 (fields seen in func_8011D5D0) */
+/* 0x358-byte entries of the array at D_80159990, one for each of the match's four men (fields seen in func_8011D5D0).
+ * Other fields, from the code and a running match:
+ *     +0x8    number of the man he fights; +0xC his partner's, or his own (func_80115000)
+ *     +0xA0   the wrestler's id, -1 = no man (1 = The Rock, 2 = Steve Austin)
+ *     +0xAA   health, at most +0xAC (func_8011CD60), which falls too during a match (func_80112074); both normally
+ *             start at 255
+ *     +0x10C  the angle he faces, 0x1000 for a full turn
+ *     +0x2C4  five floats that normally start at 50 and fall with hits (func_80114DBC) */
 typedef struct Ent358 {
     char pad0[0x18];
     s32 unk18;

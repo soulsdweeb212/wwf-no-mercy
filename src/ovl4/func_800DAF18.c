@@ -1,3 +1,9 @@
+/* func_800DAF18: draws and runs the pause menu for one frame. arg0 is the controller that has paused the match, from 1,
+ * or 0 when nobody has. Suggested name: updatePauseMenu(controller).
+ *
+ * Returns 0 while the menu is closed, 1 while it is on the screen, and once the player's choice: 2 go on, 3 start the match
+ * again, 4 leave it, 5 give up (the second line when D_80097EC0 bit 0x400000 is set). 3 to 5 are asked again before they
+ * count. func_800D9990, the only caller, acts on the choice. */
 #include "common.h"
 
 typedef struct G {
