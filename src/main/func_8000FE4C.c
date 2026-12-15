@@ -5,6 +5,16 @@ void *func_800007D4(s32);
 void func_8000161C(void *);
 void func_80001684(void *, s32);
 
+/* func_8000FE4C - name: writeScreenFill(model, r, g, b, a)
+ *
+ * Writes a display list that covers the whole screen in one colour, used for fades (overlay 4 calls it with black
+ * and with white, the alpha from D_80158F13). The list goes into a 0x300-byte block at the model's +0x10, made on the
+ * first call; that call also gives the model its work block and puts it on the draw list (func_80001684,
+ * func_8000161C), puts -60000.0 at +0x24 of the work block (meaning not checked) and sets +0x19 to 1.
+ *
+ * The list: one-cycle mode (the RDP's normal pixel mode), the colour (r, g, b, a) as the combiner's output, then 60
+ * rectangles from column 0 to 479, 4 lines each. In one-cycle mode a rectangle's right edge is not painted, so column
+ * 479 still shows the picture under the fade (seen at a match's start and end and before the replay). */
 void func_8000FE4C(void *arg0, u8 r, u8 g, u8 b, u8 a) {
     Gfx *gp;
     Gfx *p0, *p1, *p2, *p3, *p4, *e0, *e1;

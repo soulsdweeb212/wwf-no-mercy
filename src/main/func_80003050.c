@@ -1,15 +1,14 @@
-/* func_80003050: hands a frame to the render thread and waits until the thread has taken it. Suggested name:
- * submitFrame(frame).
+/* func_80003050 - name: submitFrame(frame)
  *
- *     D_80060B3C = frame;
- *     func_80036E00(&D_80060B00, 0, 1);    osSendMesg: wakes the render thread func_80003138
- *     func_80036CD0(&D_80060B20, 0, 1);    osRecvMesg: waits for its answer
+ * Hands a finished frame to the drawing thread func_80003138, and waits only until the thread has taken it, not until
+ * it is drawn. The thread answers before it draws, so the game can build the next frame meanwhile (what that does:
+ * see func_80003138). PortPlanNoMercy.md calls this one of the frame hand-offs.
  *
- * When D_80060B3C is not NULL the render thread gives the record the next of its two frame buffers (D_8038F800,
- * D_803C7C00) and does its set-up for the frame (func_8000071C, func_80002730) before it answers; then it draws the
- * meshes (func_80002FA4) while the caller goes on. frame is an 8-byte frame record (func_800015A4). Callers:
- * func_800DA568_ovl1 (&D_801059E0[D_800F2974]) and overlay 4's func_800E1E60 (&D_80158EB0[D_80144CA8]).
- * PortPlanNoMercy.md calls this one of the frame hand-offs. */
+ *     D_80060B3C = frame;                  frame: an 8-byte frame record (func_800015A4)
+ *     func_80036E00(&D_80060B00, 0, 1);    osSendMesg: puts a message in the thread's mailbox, which wakes it
+ *     func_80036CD0(&D_80060B20, 0, 1);    osRecvMesg: waits for the thread's answer
+ *
+ * Callers: func_800DA568_ovl1 (&D_801059E0[D_800F2974]) and overlay 4's func_800E1E60 (&D_80158EB0[D_80144CA8]). */
 #include "common.h"
 
 s32 func_80036CD0(s32 *, s32, s32);

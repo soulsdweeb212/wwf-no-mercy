@@ -72,18 +72,31 @@ extern u16 D_80047EB2;
     gDPSetTileSize(pkt, 0, 0, 0, ((width) - 1) << 2, ((height) - 1) << 2); \
 }
 
-/* func_8000E784: writes the material list of a textured model part a (func_8000C398.c), at its +0x18, and returns the
- * address of its last command. Suggested name: writeTexturedMaterialList(part, loadsOnly).
- * With arg1 0 it turns texturing on and sets the render mode and one of four colour combiners (by D_80047EB2, and by
+/* func_8000E784 - name: writeTexturedMaterialList(part, loadsOnly)
+ *
+ * Writes the material list of a textured model part (func_8000C398.c) at its +0x18: the commands that set how it is
+ * painted and load its texture, and returns the address of its last command. Callers: func_8000CA18 (loadsOnly 0),
+ * func_8000CA58 and func_80010314.
+ *
+ * Terms:
+ *   TMEM      the RDP's 4 KB texture memory; a texture is copied ("loaded") into it before triangles can use it.
+ *   palette   a colour table; a colour-indexed texture (CI4: 4 bits a texel, 16 colours; CI8: 8 bits, 256) stores
+ *             numbers into it. A texel is one pixel of a texture.
+ *   tile      the RDP's description of how to read a texture out of TMEM (row length, size, wrap or clamp).
+ *
+ * With loadsOnly 0 it turns texturing on and sets the render mode and one of four combiners (by D_80047EB2, and by
  * +0x06: the combiner FC15FE2B FFFFF3F9 uses the vertices' alpha as a colour); otherwise it writes only the cull
- * command (as func_8000F278). Then it turns on RGBA16 palettes and loads the palette (+0x24) and the
- * colour-indexed texture (+0x20): 16 entries and 4-bit texels, or 256 entries and 8-bit texels when the texture's
- * header byte 2 is 1. The texture's header (Tex, 8 bytes, then the texels) gives in its bytes 4 to 7 cms, cmt, masks
- * and maskt; its width and height are 1 << masks and 1 << maskt (kept at +0x08 and +0x0A). The list ends with a
- * branch to the triangle list (+0x1C), or its end when there is none.
+ * command (as func_8000F278). Then RGBA16 palettes on, the palette (+0x24) and the texture (+0x20): CI4, or CI8 when
+ * the texture's header byte 2 is 1. The texture's 8-byte header gives cms, cmt, masks, maskt in bytes 4 to 7; its
+ * width and height are 1 << masks and 1 << maskt (kept at +0x08 and +0x0A). The list ends with a branch to the
+ * triangle list (+0x1C), or its end when there is none.
  * D_80047EB2 is the tint mode (func_800018E0, func_8000F278): when it is 1 the combiner has a second cycle that blends
- * towards the environment colour by the primitive colour, and the cycle type is 2-cycle (E3000A01 0x100000) instead
- * of 1-cycle. Callers: func_8000CA18 (arg1 0), func_8000CA58 and func_80010314. */
+ * towards the environment colour by the primitive colour, and the cycle type is 2-cycle (E3000A01 0x100000).
+ *
+ * A quirk with narrow textures: a CI4 texture 8 texels wide is loaded with one LoadBlock of its size (32, 64 or 256
+ * bytes for 8x8, 8x16, 8x64) and read with a tile of 8 bytes a row. The load puts each 4-byte row into a whole TMEM
+ * row, so it fills only half of what the tile reads; the rest shows what earlier loads left in TMEM. Backstage arenas
+ * 13, 17 and 24 have such textures; on the N64 those texels come out dark or see-through. */
 Gfx *func_8000E784(Img *a, s16 arg1) {
     Gfx *g;
     u8 cms, cmt, masks, maskt;

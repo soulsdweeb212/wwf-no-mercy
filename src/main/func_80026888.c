@@ -1,13 +1,21 @@
-/* func_80026888: the game's main loop. Suggested name: mainLoop().
+/* func_80026888 - name: mainLoop()
+ *
+ * The game's main loop, which runs forever. The game is split into overlays: pieces of code that take turns in the
+ * same memory, because they do not all fit at once.
  *
  * Every pass loads overlay 1 first, then runs overlay 2 (title, entrances, results), overlay 3 (the menus), overlay 5
- * (create-a-wrestler) and overlay 4 (the match), each if D_800A10B0 allows it: bit 0x1 skips overlay 2, bit 0x8 overlay 3
- * and bit 0x2 the match; bit 0x40 asks for overlay 5. D_80097FD8 says which one runs: 3, 0, 2 and 1 in the order above.
+ * (create-a-wrestler) and overlay 4 (the match), each when the bits of D_800A10B0 allow it: 0x1 skips overlay 2, 0x8
+ * skips overlay 3, 0x2 skips the match, 0x40 asks for overlay 5. D_80097FD8 says which one runs: 3, 0, 2 and 1 in
+ * that order. Overlay 4 is loaded over overlay 1 and brings its own variables; the main program's stay.
  *
- * Overlay 4 is loaded over overlay 1, and brings its own variables; the main program's stay. Two matches in a row with the
- * same seed and the same settings play the same, but about 160 variables of the main program differ before the second
- * one's first frame, and its first frame is drawn a little differently (seen by running the ROM's code without menus in
- * between). */
+ * Worth knowing:
+ *   - Two matches in a row with the same seed and settings play the same, but about 160 variables of the main program
+ *     differ before the second one's first frame, and that frame is drawn a little differently (seen by running the
+ *     ROM's code without menus in between).
+ *   - The loop can start the match in its first pass, with D_800A10B0 = 9 and the match's records made by hand, before
+ *     overlays 1 to 3 have run: the match then starts with 12 heap blocks (pieces of the game's memory pool) in use,
+ *     as on the natural route, and plays the same on every run (seen in Project64; PortPlanNoMercy.md section 8.2
+ *     lists what to write). */
 #include "common.h"
 
 typedef struct S24 {

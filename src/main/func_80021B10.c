@@ -9,6 +9,16 @@ extern u8 D_80052888[];
 extern S D_80084370[];
 extern T D_80084414[][3];
 
+/* func_80021B10 - name: updateRopeVertices(vertices, side)
+ *
+ * Moves a ring side's ropes to where they are pushed (a wrestler running into them). The ropes rest at height y 140,
+ * 175 and 210 (D_80052888) and depth z 0. D_80084414[side][rope] says where along the side the rope is pushed (a)
+ * and how far it moves up or down (b) and in or out (c) there; the move shrinks evenly to 0 at both corner posts
+ * (x = -224 and 224).
+ * Of each joint's 4 vertices per rope, the first two are 2 above and below the rope at z 0 (the standing strip), the
+ * other two 2 in front of and behind it (the flat strip).
+ * Last, each rope piece's work block gets the larger in/out offset of the top rope at its two joints as the z of its
+ * centre (+0x14; func_80021F38 set x and y), probably its place when meshes are sorted by distance. */
 void func_80021B10(V *arg0, s32 a)
 {
     s16 i;

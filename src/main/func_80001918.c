@@ -1,16 +1,20 @@
-/* func_80001918: sets one of the four tint colours of the display list being built. Suggested name:
- * setTintSlot(check, slot, rgba).
+/* func_80001918 - name: setTintSlot(check, slot, rgba)
+ *
+ * Sets one of four tint colours. (A tint is a colour the game mixes onto a mesh, for example to flash a wrestler.)
+ * Each byte of rgba is a channel; 0x80 leaves the colour as it is (func_800018E0).
  *
  *     if (slot < 4 && check < 2)
  *         for k in 0..3: func_800018E0(&D_80062B68[D_80043610][slot][k], &D_80062B88[D_80043610][slot][k], rgba[k]);
  *
- * D_80062B68 holds primitive colours and D_80062B88 environment colours, [2][4][4] bytes each: one table for each of
- * the two display-list buffers (D_80043610, the buffer index that func_80002DE4 flips after every task), four slots,
- * R G B A. func_800028B4 writes slot (owner's colour & 0xF) of the current table as G_SETPRIMCOLOR and G_SETENVCOLOR
- * before it calls a mesh's list. Each byte of rgba is a tint channel (func_800018E0: 0x80 leaves the colour alone).
- * The first parameter is only range-checked, never used as an index. func_80001A04 calls this for check 0 and 1 and
- * every slot with {0x80, 0x80, 0x80, 0xFF}, which looks meant to reset both tables (inferred), but both calls write
- * the table that D_80043610 picks. The other caller is func_80001A78. */
+ * D_80062B68 holds primitive colours and D_80062B88 environment colours (two colour inputs of the combiner), [2][4][4]
+ * bytes each: one table for each of the two display-list buffers (D_80043610, which func_80002DE4 flips after every
+ * task), four slots, R G B A. func_800028B4 sends the current table's slot (owner's colour & 0xF) before a mesh.
+ *
+ * A slip in the game: check is only range-checked, never used as an index. func_80001A04 calls this for check 0 and 1
+ * and every slot with {0x80, 0x80, 0x80, 0xFF}, apparently to reset both tables, but both calls write the current
+ * one. So table 1 stays zero until a tint is set while buffer 1 is current: in Project64 every second task has
+ * primitive and environment colour 0 instead of 000000FE and FFFFFFFF. It is not visible, because the combiners used
+ * without a tint do not read them (inferred from the pictures). Other caller: func_80001A78. */
 #include "common.h"
 
 extern s16 D_80043610;

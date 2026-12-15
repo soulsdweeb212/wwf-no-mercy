@@ -4,9 +4,16 @@
 void *work_block_alloc(void);
 s32 func_800018A4(void *);
 
-/* Attach the object's scratch/work block (allocating it on first use), record the
- * new mode byte at +0x1B, reset the block's +8, point it back at the object at +4,
- * copy the object's +0x10 into the block's +0x34, then refresh the object. */
+/* func_80001684 - name: setFirstWorkBlock(object, mode)
+ *
+ * Gives a drawable object its first work block and fills it in. A work block is the 0xB8-byte record that the
+ * renderer draws as one mesh (layout in func_800016E4; there is room for 900, made by func_80001340).
+ *   - A block is taken only if the object has none yet (+0x14; work_block_alloc).
+ *   - object +0x1B = mode; block +0x08 (next block) = 0; block +0x04 (owner) = object.
+ *   - block +0x34 (the display list to call) = object +0x10.
+ *   - Then func_800018A4 works out the centre of each block's vertices (func_800017D0), which the game likely uses
+ *     to sort meshes by distance (inferred).
+ * Usually followed by func_8000161C, which puts the object on the list of things to draw. */
 void func_80001684(void *object, s8 mode) {
     void *work;
 
