@@ -9,7 +9,20 @@
  * The pause menu's choices: 2 goes on; 3 starts the match again (D_80151EF0 = 1); 4 leaves it; 5 gives up a match with
  * D_80097EC0 bit 0x400000 and keeps the result (D_80151ED5 = 1). 3, 4 and 5 set D_80151EE2 to 60. The match goes on in
  * those frames, so a decision can still come and run phases 3 and 4 of func_80114514, but the result D_800A10E4 + 8 is set
- * to 0 at the end, except after 5. In the attract demo (bit 0x2000000) a button press sets D_80151EE2 to 5. */
+ * to 0 at the end, except after 5. In the attract demo (bit 0x2000000) a button press sets D_80151EE2 to 5.
+ *
+ * Controllers:
+ *   - At the start: func_80005DA4(0) (all rumble off) and func_80005BD8(0xF) (all four ports in use).
+ *   - D_80151EE0, the ports that may pause: bit (controller - 1) for each man who has a controller (D_800A6028),
+ *     all four when none has one; in a 0x80000 match shifted up one with bit 0 set. Only the first D_80151ED7 ports
+ *     (the number of men) are looked at. So with one player, Start on controller 2 does not pause; with two it does
+ *     (checked on the PC, and in Project64 with two players).
+ *   - The pausing controller closes the menu with Start or B (0x5000).
+ *   - func_80005818 once per pass of the loop and three times after it: a match of N frames makes N + 3 reads.
+ *   - The pause menu's "start again" runs this function once more (func_800D9960): at that frame 4 reads happen, the
+ *     3 after this loop and the new run's first (seen on the PC and in Project64).
+ *   - All rumble is stopped (func_80005DA4(1)) after a move to another area (D_80151EF8, set by func_800DA2F0;
+ *     func_80113E30(1)), and when func_800EE0B8 answers not 0, with a fade to black (role not looked up). */
 #include "common.h"
 
 typedef struct Pad {

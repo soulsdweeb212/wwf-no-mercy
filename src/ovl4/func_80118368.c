@@ -1,3 +1,16 @@
+/* func_80118368 - name: readManInput(slot)
+ *
+ * Once a frame per man: copies the held and pressed buttons and the stick of port D_8016B9D0[slot] (func_80115000)
+ * from D_8009EDA0 into the man's input record D_80159540[slot], through the button map func_80132940. Not in the
+ * attract demo (D_80097EC0 bit 0x2000000).
+ * Z pressed while a C button is held switches the man between the computer and the player (man +0xE9 bit 0x08), in
+ * the kinds of match that allow it. When bit 0x08 is set, the brain func_800F03F0 then replaces the input.
+ * Then +8 of the record says whether the stick is pushed past 40, and the man's move goes on (func_800E5890).
+ *
+ * Worth knowing: a press does not always matter. In a recorded match one A press at frame 1000 changed nothing, while
+ * the same press at frame 1200 started a move at frame 1201 (seen in Project64 and on the PC; inferred: at 1000 the
+ * man was in a state that ignores A). A test that changes one read to prove a difference must pick a read that
+ * matters. */
 #include "common.h"
 
 typedef struct Man {

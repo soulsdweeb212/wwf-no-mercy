@@ -1,3 +1,9 @@
+/* func_80034618 - name: osContGetReadData(pads)
+ *
+ * The N64 library's "copy the controllers' last answers into the game's array": for each controller, 6 bytes at pads:
+ * u16 buttons, s8 stick x, s8 stick y, u8 error (0 = it answered), u8 unused. The game's array is D_80063350
+ * (func_80005818). The error is the top two bits of the third byte of the controller's answer; buttons and stick are
+ * copied only when there is no error. */
 #include "common.h"
 
 /* identical to func_80023058 in WCW / nWo  REVENGE (matched), with its names changed by decompdecomp */
@@ -17,10 +23,7 @@ typedef struct {
 
 extern Cmd8 D_8009ECD0[];
 
-/* Copy each 8-byte command/controller record from D_8009ECD0 into a packed
- * 6-byte destination array: the destination's f4 gets the top two bits of the
- * source's b2 shifted down, and when those bits are zero the source's f4/b6/b7
- * are copied to the destination's f0/f2/f3. D_800A10E4 is the record count. */
+/* D_8009ECD0: the controllers' raw answers, 8 bytes each, one per controller the loop counts. */
 void func_80034618(u16 *out) {
     Rec6 *dst;
     Cmd8 *src;

@@ -8,16 +8,19 @@ extern s8 D_8006353C[];
 extern s8 D_80063540[];
 extern s8 D_80063544[];
 
-/* Absolute value of x. */
 f32 func_80003CF0(f32 x);
-
-/* Mark slot i active. */
 void func_8000439C(s16 i);
-
-/* Deactivate slot i and invalidate its cached value. */
 void func_800043CC(s16 i);
 
-/* Initialize the four slots with the given kind byte. */
+/* func_80005DA4 - name: stopAllRumble(lookAgain)
+ * Lets all four Rumble Pak motors go: not wanted (D_8006353C = 0), counter -1 (three off calls follow, func_80005818),
+ * and D_80063540 = lookAgain (1: look for the pak again before each off call, so a pak plugged in meanwhile is
+ * stopped too).
+ * Callers: func_800D9990 (the match) with 0 at its start, with 1 after its loop, and with 1 at two places inside it,
+ * one right after a move to another area such as backstage, one when func_800EE0B8 answers not 0 (with a fade to
+ * black; role not looked up);
+ * func_80018338 with 1 when its argument changes to a value that is not 0 (inferred: the pause); func_80005818 with 1
+ * on every read while D_80043612 is not 0. */
 void func_80005DA4(s8 arg0) {
     u32 i;
     for (i = 0; i < 4; i++) {

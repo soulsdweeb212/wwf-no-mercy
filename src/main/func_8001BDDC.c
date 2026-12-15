@@ -117,6 +117,8 @@ void func_8001BDDC(void) {
 #else
         if (!(D_8007885C & 0x80)) {
 #endif
+            /* The sort key of meshes 3 to 12: 0 when the mesh's +0x20 is below mesh 0's +0x20 minus D_80055D48, else 1.
+             * The key picks the graphics task the mesh is drawn in (func_80002FA4). */
             for (i = 0; i < 10; i++) {
 #ifdef TARGET_PC
                 ref = (f64)D_800785B0[0].work->unkC[5] - D_80055D48;

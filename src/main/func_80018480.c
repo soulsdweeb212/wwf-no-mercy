@@ -1,3 +1,11 @@
+/* func_80018480 - name: setRumbleEffect(port, count, onFrames, offFrames) (inferred names)
+ *
+ * Writes one port's rumble effect into the table D_80076568 (4 bytes per port: count, on time, off time, timer), which
+ * func_80018338 then plays: the motor on for onFrames, off for offFrames, count times. A port of -1 is skipped. When
+ * D_800A10CC[port] is set (inferred: a stronger rumble setting), the effect grows: a count of 2 or more gets one more
+ * round and one more frame on and off; a count of 0 or 1 gets two more rounds.
+ * Its caller is func_80017780 (inferred: a man's sound effect, with its rumble), which overlay 4 calls from 31 places,
+ * so a match does use the Rumble Pak. */
 #include "common.h"
 
 extern s16 D_80048178[];

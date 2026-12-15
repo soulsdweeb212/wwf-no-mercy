@@ -53,6 +53,9 @@ void func_8001B080(s32);
 void func_80027A50(s32, s16);
 f32 sqrtf(f32);
 
+/* func_80017780: plays a sound effect for man arg0 (inferred). For effects 0x100 and up it also starts a rumble on the
+ * port that man reads (D_8016B9D0, func_80115000), through func_80018480, when D_8009ED20[arg0] is set and the
+ * effect has a rumble in the table D_80048350. Overlay 4 calls it from 31 places. */
 void func_80017780(s16 arg0, s16 arg1) {
     f32 sp18;
     f32 sp1C;

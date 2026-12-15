@@ -168,6 +168,12 @@ void func_80001340(void) {
             b->f2F34 = (char *)D_8005D8E0[i] + 0x2F38;
 #endif
         }
+        /* The work-block pool: 900 blocks of 0xB8 bytes, one per mesh the game draws, sort key at +0x00. It is made and
+         * cleared only here, once at boot; nothing clears it again (a block handed out gets only its key, node and
+         * next cleared). So a second match finds what the first left in it: at its first frame three of the ten
+         * meshes func_8001BDDC sorts (indices 4, 5, 7) still have the key 0 of the first match's last frame, and are
+         * drawn in a later graphics task (func_80002FA4 makes one task per run of equal keys). From frame 2 on the
+         * keys are equal again. (measured on the PC) */
 #ifdef TARGET_PC
         /* PC: 900 work blocks, as on the N64 (0x286E0 bytes there), and as many as D_80060BA0 has entries. */
         D_80060B90 = func_800007D4(900 * sizeof(WorkBlock));

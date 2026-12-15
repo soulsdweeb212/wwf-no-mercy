@@ -2,7 +2,10 @@
  * men to another arena (D_80159670) and runs phase 0 of func_80114514. Suggested name: initMatch(arenaChange).
  *
  * The resources 0x1EE, 0x1F0, 0x1F2 to 0x1F7, 0x1EF and 0x1F1, in this order, are the first ones that every match loads
- * (also seen in an emulator). */
+ * (also seen in an emulator).
+ *
+ * Who plays each man: D_8016B9D0[slot] = D_800A6028[slot] (from the menus: 1 to 4 a controller, 0 the computer, -1
+ * empty); func_80115000 then turns it into the port that man reads. */
 #include "common.h"
 
 typedef struct { s32 a, b, c, d; } FileInfo;

@@ -3,7 +3,13 @@
  *
  * Returns 0 while the menu is closed, 1 while it is on the screen, and once the player's choice: 2 go on, 3 start the match
  * again, 4 leave it, 5 give up (the second line when D_80097EC0 bit 0x400000 is set). 3 to 5 are asked again before they
- * count. func_800D9990, the only caller, acts on the choice. */
+ * count. func_800D9990, the only caller, acts on the choice.
+ *
+ * Items 0 to 5 (D_80151FEA): go on, start again (or give up), leave, then three on/off switches (D_800A945C +0xD,
+ * D_80151FF8 through func_800E4B48, D_800A945C +0xE). Items whose D_80151FEC entry is below 0 are skipped. D-up and
+ * d-down move, A chooses. "start again" and "leave" ask once more with "no" first (D_80151FE8 = 2): d-up or d-down
+ * switches between yes and no, A confirms. Checked on the PC with a script: Start at frame 600, d-down 660, A 700, d-up
+ * 740, A 780; the default match starts again at frame 874. */
 #include "common.h"
 
 #ifdef TARGET_PC /* on PC, port.h's command and scene node: their addresses take 8 bytes each */

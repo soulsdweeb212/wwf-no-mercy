@@ -1,3 +1,7 @@
+/* func_8000E70C - name: resetTints()
+ * Sets the four tint slots (func_80001A78, func_80001918) to {0x80, 0x80, 0x80, 0xFF}, "no tint", and clears
+ * D_80047EB2. Only the current display-list buffer's table is written (see func_80001918). Called at a match's start
+ * by func_800E1980, and by func_8001692C. */
 #include "common.h"
 
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80001A78 and D_80047EB2 */

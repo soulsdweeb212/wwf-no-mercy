@@ -1,3 +1,52 @@
+/* func_80005818 - name: readControllers(mode)
+ *
+ * Once a frame: takes the answers of the read it started at the end of its previous call, works out each port's
+ * buttons, and drives the Rumble Pak motors. Then it starts the next read.
+ *
+ *   1. Waits for the read (D_80063368's message), keeps a copy of the old answers, and copies the new ones into
+ *      D_80063350 with func_80034618 (osContGetReadData). The jal is at 0x8000589C; at 0x800058A4, right after it,
+ *      D_80063350 holds the read. Then D_80063538 (the ports the game uses) is set from D_80063539 (func_80005BD8).
+ *   2. mode 1 (with D_80043612 = 0): only asks which controllers are plugged in (func_800344F0 starts the query,
+ *      inferred; func_80034570, osContGetQuery, puts the answer into D_80063388), no motors and no pak look (inferred: used before a long load).
+ *   3. Otherwise the motors, for each port. With a Rumble Pak (D_8006353B bit):
+ *        - wanted and counter 0 or more: switch the motor on when the counter is 0, then count up every frame;
+ *        - counter below 0 (being stopped, wanted or not): an off call, with a pak look first if D_80063540 is 1;
+ *          the counter goes one lower, and after the third off call (below -3) back to 0, with D_80063540 = 0.
+ *          An off call that answers 4 is tried again next frame (the counter does not move). Other answers are
+ *          ignored.
+ *      Without a Rumble Pak only a motor that is being stopped with D_80063540 = 1 gets its pak look and off call.
+ *      So a motor wanted right after func_80005DA4 first gets three off calls, then the on call. While D_80043612 is
+ *      not 0, every read stops all motors (func_80005DA4(1)).
+ *      Then one pak look per read, for ports 0, 1, 2, 3 in turn (func_80005C54, counter D_80043660), and every fifth
+ *      read a query of the plugged controllers instead (into D_80063388). So a controller plugged in or pulled out
+ *      reaches the game a few reads later.
+ *   4. Starts the next read (func_80034590, osContStartReadData).
+ *   5. For each port into D_8009EDA0[port]: the held buttons, the newly pressed ones, the released ones and the stick.
+ *      All zero for a port whose read has an error or that is not in D_80063538.
+ *
+ * The whole function does nothing while D_8006353A is 1.
+ *
+ * Worth knowing:
+ *   - The buttons the game uses in a frame were sampled at the end of the previous call. A match of N frames makes
+ *     N + 3 reads (func_800D9990 calls this once per pass of its loop and three more times after it); the read made
+ *     when F frames have been handed over is the one frame F + 1 is computed with. Seen read for read in the original
+ *     game in Project64, and in the PC port.
+ *   - Writing four answers into D_80063350 at 0x800058A4 is enough to play the game from an emulator script
+ *     (notes/pj64/Scripts/nm_lockstep.js does it): everything below computes from D_80063350.
+ *
+ * Terms:
+ *   - port: one of the N64's four controller sockets, 0 to 3 (controller 1 is port 0).
+ *   - read: one time the game fetches the four controllers' buttons and sticks.
+ *   - Rumble Pak: the accessory that plugs into a controller and shakes it with a small motor.
+ *   - motor call: func_80039890 (__osMotorAccess), the library call that switches a Rumble Pak's motor on (1) or off
+ *     (0). It answers 0 when it worked, 4 when the controller did not answer right.
+ *   - pak look: func_800399D4 (osMotorInit), the library call that asks a controller whether a Rumble Pak is in it and
+ *     fills the pak's record. It answers 0 when one is there.
+ *   - the motor arrays, one entry per port: D_8006353B (a bit per port: "the last pak look found a Rumble Pak"),
+ *     D_8006353C ("the game wants this motor running", 1 or 0), D_80063544 (the motor's counter: 0 or more = frames it
+ *     has run, 0 = start it now; -1 to -3 = it is being stopped), D_80063540 (1 = look for the pak again before each
+ *     off call), D_80063398 (the four pak records, 0x68 bytes each).
+ */
 #include "common.h"
 
 typedef struct OSContPad {
