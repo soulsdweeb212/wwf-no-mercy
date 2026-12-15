@@ -1,3 +1,19 @@
+/* func_80115000 - name: placeMen() (inferred name)
+ *
+ * At a match's start it sets each man up: his role bits (man +0xE9), where he stands and whom he faces. When an area
+ * change is under way (D_8016B598 bit 2) it only puts the men at the new area's entry points.
+ *
+ * Who plays each man:
+ *   - man +0xE9 bit 0x08, "the computer plays him", is set when bit D_80146440[slot] (1, 2, 4, 8) of the match flags
+ *     D_80097EC0 is set. (In 0x22000 matches also for a teammate who shares a controller.) At frame 1 +0xE9 is 0x18
+ *     for a computer man and 0x10 for a played one, the same in Project64 and the PC port.
+ *   - D_8016B9D0[slot] (func_80113E30) becomes the port to read: controller minus 1, and below 0 (the computer) becomes
+ *     0. So a computer man reads port 0. In 0x1000 matches without 0x80000 and 0x400000, slots 2 and 3 are then set to
+ *     ports 2 and 3. In 0xC000 matches the computer's men get ports above the highest controller instead, one each.
+ *   - Seen in Project64: D_80097EC0 = 0x1002 and D_800A6028 = 1, 0, -1, -1 give ports 0, 0, 2, 3 at frame 1; 0x1000
+ *     with 1, 2, -1, -1 gives 0, 1, 2, 3.
+ * Terms: slot = one of the four men of a match, 0 to 3, index into D_80159990 (0x358 bytes each); port = a controller
+ * socket, 0 to 3 (controller 1 is port 0). */
 #include "common.h"
 
 typedef struct { f32 x, y, z; } Vec3;

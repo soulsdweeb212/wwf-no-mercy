@@ -9,9 +9,13 @@
  * that order. Overlay 4 is loaded over overlay 1 and brings its own variables; the main program's stay.
  *
  * Worth knowing:
- *   - Two matches in a row with the same seed and settings play the same, but about 160 variables of the main program
- *     differ before the second one's first frame, and that frame is drawn a little differently (seen by running the
- *     ROM's code without menus in between).
+ *   - Two matches in a row with the same seed and settings play the same, but 155 variables of the main program
+ *     differ before the second one's first frame (seen by running the ROM's code without menus in between). Its
+ *     drawing differs at every frame: the tint table of display-list buffer 1 (func_80001918), and at the first frame
+ *     also the split into graphics tasks (the work-block pool, func_80001340). Put back as they were, those two, the
+ *     buffer number D_80043610 and the sound handle counter (func_800297AC) make the second match equal to the first
+ *     in every frame (measured on the PC; the N64 keeps the same memory between passes, so it should do the same,
+ *     inferred).
  *   - The loop can start the match in its first pass, with D_800A10B0 = 9 and the match's records made by hand, before
  *     overlays 1 to 3 have run: the match then starts with 12 heap blocks (pieces of the game's memory pool) in use,
  *     as on the natural route, and plays the same on every run (seen in Project64; PortPlanNoMercy.md section 8.2

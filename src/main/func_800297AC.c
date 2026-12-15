@@ -1,5 +1,9 @@
 #include "common.h"
 
+/* D_8008D2A0: the next sound handle. Set to 1 by func_80026F60 (the sound set-up at boot, called by func_80003420)
+ * and only counted up after that: by this function, func_8002985C and func_80029A04, once per effect started. So the
+ * handles of a second match are not those of the first, for example the crowd's looping sound D_800484E4 (func_8001749C);
+ * this is the last thing that makes a second match's log differ from the first's (measured on the PC). */
 #define F(p, t, o) (*(t *)((u8 *)(p) + (o)))
 void func_80029470();
 extern s32 D_8008D2A0;

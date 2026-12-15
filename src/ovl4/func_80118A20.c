@@ -64,6 +64,13 @@ void func_80119328(s32 *, s32 *, s32);
 s32 func_801199F0(s32);
 void func_80119C20(void);
 
+/* func_80118A20 - name: recordDecision(winners, losers, flags, count)
+ *
+ * Writes down a decision of the match. D_800A10EC (the result bits; func_800D9990 calls them D_800A10E4 + 8) gets
+ * flags: the kind of decision from func_80116CDC (its reason 8 gives 0x4000, 0x20 gives 0x2000, 0x40 gives 0x10000
+ * and so on; 0x400 when it ends the match), then a bit per winner (D_8014637C) and per loser (D_80146384). Only for
+ * 0x2000 and 0x4000 does it keep the loser's last move (inferred: pinfall and submission). Seen on the PC: the default
+ * match ends with 0x4421. With 0x400 it also keeps the time, the arena and each man's score in D_8009FDEC. */
 void func_80118A20(s32 *winners, s32 *losers, s32 flags, s32 count) {
     s32 i;
     s32 wins;

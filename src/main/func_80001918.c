@@ -14,7 +14,14 @@
  * and every slot with {0x80, 0x80, 0x80, 0xFF}, apparently to reset both tables, but both calls write the current
  * one. So table 1 stays zero until a tint is set while buffer 1 is current: in Project64 every second task has
  * primitive and environment colour 0 instead of 000000FE and FFFFFFFF. It is not visible, because the combiners used
- * without a tint do not read them (inferred from the pictures). Other caller: func_80001A78. */
+ * without a tint do not read them (inferred from the pictures). Other caller: func_80001A78.
+ *
+ * Why a second match draws differently from the first (measured on the PC, the game's own code): at the match's start
+ * func_800E1980 calls func_8000E70C, which sets the four slots of the *current* table to {0x80, 0x80, 0x80, 0xFF}.
+ * The first match after boot starts on buffer 0, so table 1 stays zero for the whole match; the next one starts on
+ * buffer 1 (D_80043610 at its start), so both tables then hold the same colours. The second match therefore differs
+ * from the first in every frame's drawing, though not in the game. On the natural route the menus may already have set
+ * table 1, so the first real match may draw like the second one here (inferred). */
 #include "common.h"
 
 extern s16 D_80043610;
