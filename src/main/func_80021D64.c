@@ -9,6 +9,15 @@ extern u16 D_80047EB2;
     CMD(g, ((((a) & 0xFF) << 16) | (((b) & 0xFF) << 8) | ((c) & 0xFF)) | 0x06000000, \
         (((d) & 0xFF) << 16) | (((e) & 0xFF) << 8) | ((f) & 0xFF))
 
+/* func_80021D64 - name: writeRopeTriangles(list)
+ *
+ * Writes the triangle list of a rope piece (func_80021F38): which vertices make which triangles. Each of the three
+ * ropes is two flat strips crossed like a "+": one standing up and one lying flat (func_80021B10), so it looks round
+ * from any angle.
+ * Settings: no culling (culling = skipping triangles that face away), render mode G_RM_OPA_SURF (solid) without a
+ * depth test (a check that hides what is behind something already drawn).
+ * Without a depth test, where two pieces meet the flat strip of the piece drawn later lies over the standing strip
+ * of the other: a small dark triangle on a rope near the camera. It is in the original's picture too. */
 void func_80021D64(Gfx *g) {
     s32 i;
 

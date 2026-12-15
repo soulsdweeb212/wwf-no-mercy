@@ -15,8 +15,11 @@ void initIdentityMatrix4x4(void *);
  * the position (arg2/arg3/arg4) and builds its two identity matrices. */
 void initializeTransformNode(void *arg0, u8 arg1, s32 arg2, s32 arg3, f32 arg4);
 
-/* Registers the transform node's +0x14 value in the D_80060BA0 table (no-op if
- * already present). */
+/* func_8000161C - name: addToDrawList(object)
+ *
+ * Puts an object's first work block (+0x14) on the list of things to draw, D_80060BA0 (D_800619B2 entries), unless
+ * it is there already. Each frame the render thread's set-up (func_80002730) walks that list to choose the meshes it
+ * sends (D_80061D40). func_80001340 empties the list (D_800619B2 = 0). */
 void func_8000161C(void *arg0) {
 #ifdef TARGET_PC
     /* PC: the node is port.h's SceneNode, and its +0x14 value is the address of a work block. */

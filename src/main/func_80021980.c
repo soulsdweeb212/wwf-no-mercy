@@ -26,6 +26,14 @@ s32 func_80036110();
 extern s8 D_80052850[];
 extern u8 D_80052854[];
 extern u8 D_80052860[3][3][4];
+/* func_80021980 - name: initRopeVertices(side, colours)
+ *
+ * Fills the parts of a ring side's 84 rope vertices that never change: for each of the 7 joints (x = -224 + 74 * i)
+ * and 3 ropes, 4 vertices with the place along the side (x), texture positions (s gets a random number,
+ * func_80036110) and a colour from the scheme D_80052854[colours] in D_80052860, alpha 0xFF. The red scheme gives the
+ * standing strip A02020 and 100000, the flat one 300808. Heights and depths come from func_80021B10.
+ * Neither function writes the vertices' flag (+6), so on the N64 it keeps whatever the memory held before; the RSP
+ * ignores it. */
 void func_80021980(S80021980 *arg0, s16 arg1)
 {
 #ifdef TARGET_PC

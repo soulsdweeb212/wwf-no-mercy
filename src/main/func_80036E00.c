@@ -9,11 +9,14 @@ void __osRestoreInt(s32);
 void func_8003CDDC(void *);
 void *func_8003CF2C(void *);
 void func_800376E0(void *);
-/* Send a message to the queue with interrupt protection: when the queue is full
- * either fail (wait != 1) or block the running thread (state 8) and yield its
- * send list until space frees up; otherwise append the message at the tail
- * slot (index + count) % limit and wake a waiting receiver. Returns 0 on
- * success, -1 when non-blocking and full. */
+/* func_80036E00 - name: osSendMesg(queue, msg, wait), the N64 system library's
+ *
+ * Puts a message into a message queue (a mailbox that threads use to wake each other) and wakes a thread waiting
+ * there. Returns 0 when sent.
+ *   - Interrupts are turned off meanwhile (__osDisableInt), so nothing can change the queue halfway.
+ *   - Queue full: with wait 1 the calling thread sleeps until a receiver makes room; otherwise it returns -1.
+ *   - The message goes into the ring of slots after the last one: entries[(index + count) % limit].
+ * The game's render hand-offs (func_80003050, func_80003094) use it to wake the render thread func_80003138. */
 s32 func_80036E00(Nw2SendQueue *q, s32 msg, s32 wait) {
     s32 state = __osDisableInt();
     while (q->count >= q->limit) {

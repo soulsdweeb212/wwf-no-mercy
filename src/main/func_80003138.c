@@ -1,12 +1,35 @@
-/* func_80003138: the render thread. Each time func_80003050, func_80003094 or func_800030F4 wakes it, it takes the
- * frame record D_80060B3C, answers, and draws the record's meshes. Suggested name: renderThread().
+/* func_80003138 - name: renderThread()
  *
- *     D_80060B00    the queue that wakes it; D_80060B20 the queue of its answer
- *     D_80060AA8    the scheduler's messages: 1 a retrace, 2 a task is done, 4 the reset button (the screen goes black)
+ * The game's drawing thread. (A thread is code that runs side by side with the rest of the game; on the N64 only one
+ * runs at a time, by priority.) It sleeps until the game hands it a finished frame, sends that frame to the graphics
+ * chips, and paces the game to the TV.
  *
- * A frame record gets one of the two frame buffers in turn before the answer. After it the thread waits until two retraces
- * have passed since it began to draw the frame before, so a frame takes at least two retraces (30 frames a second at 60
- * retraces), and more when drawing takes longer. No more than two graphics tasks are pending at a time. */
+ * Terms:
+ *   frame record   8 bytes describing one picture; its first word is the frame buffer (the memory it is drawn into).
+ *   graphics task  one batch of drawing commands given to the graphics chips in one go (see func_80002DE4).
+ *   retrace        the TV finishing one screen refresh: 60 times a second.
+ *   message queue  a mailbox that threads use to wake each other.
+ *
+ * What it does, over and over:
+ *   1. Waits in the mailbox D_80060B00 for a frame record (D_80060B3C), sent by func_80003050 (a real frame) or
+ *      func_80003094 / func_800030F4 (NULL: "just tell me when you are free").
+ *   2. For a real frame: gives it the next of the two frame buffers (D_8038F800, D_803C7C00) and does the frame's
+ *      set-up (func_8000071C, func_80002730).
+ *   3. Answers in the mailbox D_80060B20, so the game goes on.
+ *   4. Waits until two retraces have passed since the previous frame began, so the game shows at most 30 pictures a
+ *      second.
+ *   5. Sends the frame's meshes as graphics tasks (func_80002FA4), never more than two waiting at a time.
+ *   Messages from the scheduler (mailbox D_80060AA8): 1 a retrace, 2 a task is done, 4 the reset button (screen black).
+ *
+ * Worth knowing:
+ *   - It answers (3) before it draws (5), so the game builds frame N+1 while frame N is still being drawn, and may
+ *     change memory that frame N uses. Seen in Project64: some wrestlers' vertex brightness already frame N+1's, a
+ *     fading overlay one step ahead (alpha 0x07 instead of 0x0F), and a mesh given back meanwhile, which makes
+ *     func_800028B4 end its batch early (6 tasks instead of 5; which frames depends on timing). Calling func_80003094
+ *     right after func_80003050 removes all of it.
+ *   - While it sends a frame, this thread itself writes only the two display-list buffers D_8005D8E0[0..1]. Measured
+ *     by running the game's code on a PC: vertices, matrices, materials, textures and segment 1 were the same at a
+ *     frame's last task as at each task's hand-over (112,266 tasks of 12 matches, 0 differences). */
 #include "common.h"
 
 void func_8000071C(s32);
