@@ -7,6 +7,27 @@ void func_8000071C(s32 arg0);
 struct A { s32 a, b, c, d, e, f; s8 g, h, i; };
 void func_80038820(void *);
 void func_80038AC0(void *, s32, s32, s32);
+/* func_800015B4 - name: initSceneNode(node, type, x, y, z)
+ *
+ * Gets a scene node ready: its type at +0x18; +0x19, +0x1A and the six words +0x00 to +0x17 cleared (so it has no work
+ * block yet, +0x14); its first matrix (+0x1C) a move to (x, y, z) (guTranslateF, func_80038AC0); and its other two
+ * matrices (+0x5C, +0x9C) identity matrices (guMtxIdentF, func_80038820).
+ *
+ * Terms:
+ *   scene node       a 0xDC-byte record of one thing in the 3D scene (port.h's SceneNode): its type, its work block
+ *                    (+0x14) and three 4 by 4 matrices of floats.
+ *   matrix           a table of 16 numbers that moves, turns or scales points.
+ *   identity matrix  the matrix that leaves points as they are.
+ *   work block       the 0xB8-byte record that the renderer draws as one mesh (func_800016E4.c).
+ *
+ * Worth knowing:
+ *   - The C declares x, y and z as s32 and hands their bits on to guTranslateF, which reads them as floats. The callers
+ *     pass floats (func_80023E9C declares this function with f32), and on the N64 all three travel in integer
+ *     registers and on the stack either way, so the values arrive unchanged.
+ *   - func_8000161C.c holds a stray declaration, initializeTransformNode, that describes this routine.
+ * Usually followed by setFirstWorkBlock (func_80001684) and addToDrawList (func_8000161C). 27 callers in the main
+ * program and the overlays.
+ */
 void func_800015B4(struct A *arg0, s8 arg1, s32 arg2, s32 arg3, s32 arg4) {
     arg0->g = arg1;
     arg0->h = 0;

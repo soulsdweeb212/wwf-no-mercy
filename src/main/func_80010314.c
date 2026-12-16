@@ -29,6 +29,37 @@ extern u16 D_80047EB2;
 
 #define GFX(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (b); }
 
+/* func_80010314 - name: loadModelGroup(parts, meshIds, texIds, count)
+ *
+ * Loads count model parts and returns one display list that draws them all. For part i: its mesh meshIds[i]
+ * (loadPartMesh, func_8000C398); and if texIds[i] is not 0, the texture texIds[i] + 1 with the palette texIds[i]
+ * (func_8000CA58), with its material list then rewritten to only load that texture (writeTexturedMaterialList with
+ * loadsOnly 1, func_8000E784), because the group's own list sets how everything is painted, once for all parts.
+ *
+ * Terms:
+ *   model part       a 0x34-byte record of one small mesh (layout in func_8000C398.c).
+ *   material list    a part's display list that sets how it is painted and loads its texture, then goes on to its
+ *                    triangle list.
+ *   colour combiner  the graphics chip's rule for mixing a pixel's colour from the texture, the vertex colours and set
+ *                    colours.
+ *   cut-out          a texel is drawn or left out by its alpha, with no blending; the edges are smoothed.
+ *
+ * The list, a heap block of count * 16 + 0x40 bytes, holds:
+ *   - the render mode: cut-out, with no depth test (E200001C 0F0A7008);
+ *   - the combiner: the texture's colour times the vertex colour, or times the vertex alpha when the first part's
+ *     +0x06 is set; alpha from the texture. In the tint mode (D_80047EB2 is 1) a second step mixes the result toward
+ *     the environment colour by the primitive colour (two-cycle mode): the tint that setTint (func_80001A78) sets;
+ *   - for each part with a texture and at least one triangle: its vertices (G_VTX), then a call of its material list
+ *     (+0x18), or of its triangle list (+0x1C) when it has none;
+ *   - the end (DF).
+ *
+ * Worth knowing:
+ *   - A part without a texture id is loaded but this list does not draw it.
+ *   - Only the first part's +0x06 picks the combiner, for the whole group.
+ * Callers: func_80023E9C (setUpEffects, 25 to 29 groups), func_8002585C, eight more functions of the main program
+ * (func_8001B548, func_8001C62C, func_8001CD34, func_8001D4D4, func_8001D8EC, func_8001DA6C, func_8001F2D8,
+ * func_80020B58) and overlay 3's func_80146180_ovl3.
+ */
 Gfx *func_80010314(Model *models, s16 *arg1, u16 *arg2, s16 count) {
     Gfx *dl;
     Gfx *gfx;

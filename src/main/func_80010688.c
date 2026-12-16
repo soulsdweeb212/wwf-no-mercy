@@ -11,6 +11,23 @@ void func_8000093C(void *);
 
 void func_8001062C(O *o, E34 *e, s32 a2, s16 i);
 
+/* func_80010688 - name: attachModelPart(object, parts, list, index)
+ *
+ * Makes an object draw one model part with the given display list. parts[index] (0x34 bytes each) gives the vertices
+ * and how many there are; list is what the renderer calls for it.
+ *   - object +0x1A = the part's +0x06 (its combiner choice); object +0x0C = the part's vertices (+0x14).
+ *   - setFirstWorkBlock (func_80001684) gives the object its work block, here with the part's vertex count (+0x02).
+ *   - The work block: +0x00 = 1; +0x2C = the vertex count and +0x2E = the part's first vertex (+0x03); +0x30 = the
+ *     vertices; +0x34 = list.
+ *
+ * Terms:
+ *   model part  a 0x34-byte record of one small mesh (func_8000C398.c).
+ *   work block  the 0xB8-byte record that the renderer draws as one mesh: key +0x00, owner +0x04, vertex count and
+ *               first vertex +0x2C, vertices +0x30, display list +0x34 (func_800016E4.c).
+ *
+ * Callers: func_80023E9C (setUpEffects), func_80024F84 and func_8002585C. attachVertexList (func_80023598) does the
+ * same for vertices that are not in a model part.
+ */
 void func_80010688(O2 *o, E34 *e, s32 a2, s16 i) {
     E34 *t = (E34 *)(i * 0x34 + (s32)e);
     Q *q;

@@ -16,6 +16,21 @@ void func_8000161C(void *);
 
 s32 func_80010980(S88 *p, s32 cnt);
 
+/* func_8001089C - name: makeModelPool(pool, vertexCount, commandCount)
+ *
+ * Gives a model pool fresh memory: frees its old blocks, if it has any, then takes a heap block for vertexCount
+ * vertices (16 bytes each; the block at +0x00, the count at +0x04) and one for commandCount display-list commands (8
+ * bytes each; +0x08, +0x0C), with nothing handed out yet (+0x06 and +0x0E = 0).
+ *
+ * Terms:
+ *   model pool  a 16-byte record from which pooled meshes take their vertices and lists piece by piece
+ *               (poolTakeVertices, func_80010980; poolTakeCommands, func_800109E8), so that small meshes share two
+ *               blocks.
+ *   heap block  memory from the game's heap (func_800007D4), given back with func_8000093C.
+ *
+ * Callers: func_80023E9C (setUpEffects: the four pools D_80088708 of 36 vertices and 22 commands), func_800140B4 and
+ * func_8001692C.
+ */
 void func_8001089C(S88 *p, u16 a, u16 b) {
     if (p->a != 0) {
         func_8000093C(p->a);
