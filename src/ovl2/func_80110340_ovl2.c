@@ -18,6 +18,12 @@ s32 func_8000B530(s16, s16);
 void func_8001AC44(s32, void *);
 #endif
 
+/* func_80110340_ovl2 - name: setUpWrestlerLooks(wrestler)
+ *
+ * Unpacks the looks of the wrestler's id and costume (+0x264, +0x26C) from its costume record (func_8000B530, +0x31)
+ * into +0x2AF (func_8001AC44), stores func_8000AA24's answer at +0x2F0, and clears +0x2B8 unless bit 2 of +0x26A is
+ * set.
+ */
 void func_80110340_ovl2(Ent *ent) {
     func_8001AC44(func_8000B530(ent->unk264, ent->unk26C) + 0x31, ent->unk2AF);
     ent->unk2F0 = func_8000AA24(ent->unk264, ent->unk26C);

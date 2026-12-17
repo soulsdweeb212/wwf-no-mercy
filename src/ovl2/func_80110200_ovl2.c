@@ -38,6 +38,11 @@ extern s32 D_80104CD8[];
 extern Obj *D_80106128;
 extern s32 D_80106438[];
 
+/* func_80110200_ovl2 - name: placeWrestlers(first)
+ *
+ * For wrestlers first to 3 that have a place in D_80106438: gives each its place and turn (D_80104CD8), starts its
+ * walk (func_8010F5C0_ovl2, func_8010FCB4_ovl2) and its animation state (+0x308) (inferred).
+ */
 void func_80110200_ovl2(s32 arg0) {
     Obj *p = &D_80106128[arg0];
 

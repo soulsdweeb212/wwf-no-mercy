@@ -17,6 +17,15 @@ extern void func_80035040(char *, float, float, float, float, float, float, int,
 extern void func_800359D0(char *, unsigned short *, float, float, int, float, float);
 #endif
 
+/* func_8000E538 - name: cameraSetPerspective(frame, fovy, aspect, near, far, scale, eyeX, eyeY, eyeZ, atX, atY, atZ)
+ *
+ * Builds a frame record's projection (func_800359D0, guPerspectiveF) and view (func_80035040, guLookAtF, up 0, 1, 0)
+ * and hands them to the record (func_80001580, func_800015A4). Keeps the eye and the target in D_800698D0 to
+ * D_800698E4.
+ *
+ * Worth knowing:
+ *   - The C declares near an int; it holds the float's bits (a3), which func_800359D0 takes as its float near.
+ */
 #ifdef TARGET_PC
 /* PC: frame is the address of a frame record, an int on the N64. The fourth parameter is the near plane, a float: the
  * N64 receives its bits in a3 (the first parameter is an integer, so the next three travel in a1 to a3) and stores

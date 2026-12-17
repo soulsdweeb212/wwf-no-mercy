@@ -44,6 +44,11 @@ extern s32 D_8010612C;
 extern s32 D_80106470;
 extern s16 D_8010648C;
 
+/* func_800DEAAC_ovl1 - name: sceneInit()
+ *
+ * Sets up overlay 1's scene: a root node and three scene nodes under it, each drawing the mesh at
+ * 0x800F3BC0 / 0x800F3DA0, the middle one far behind (-32767), the others far in front (inferred).
+ */
 #ifdef TARGET_PC
 /* PC: the nodes are port.h's SceneNode (Obj on the N64: +0x00 parent, +0x08 next, +0x0C vertices, +0x10 display
  * list, +0x14 work block, whose f32 at +0x24 is WorkBlock's unk24). */

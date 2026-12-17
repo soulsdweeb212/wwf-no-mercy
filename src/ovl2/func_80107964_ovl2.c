@@ -37,6 +37,12 @@ extern u8 D_F36C8[];
 extern u8 D_F37D0[];
 #endif
 
+/* func_80107964_ovl2 - name: buildNodeLists(gfx)
+ *
+ * Writes the short display lists of overlay 2's scene nodes D_801339C0 and D_801338E0 for this frame (their +0x10,
+ * named D_801339D0 and D_801338F0) and sets their first matrices (+0x1C) with func_800E20C4_ovl1; then lets
+ * func_80117830_ovl2 add its own commands.
+ */
 #ifdef TARGET_PC
 /* PC: each list's address goes into its command whole (port.h), by the list's own name (D_800F37D0 for D_F37D0, the
  * physical address that the N64 writes). */

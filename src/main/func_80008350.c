@@ -1,5 +1,16 @@
 #include "common.h"
 
+/* func_80008350 - name: readBits(bitCount, buf, bitPos)
+ *
+ * Reads a field of bitCount bits (up to 25) from the bit stream buf at bit *bitPos, and moves *bitPos on by bitCount.
+ *
+ * Terms:
+ *   bit stream   fields of any number of bits, one after the other; the bits fill each byte from its lowest bit up.
+ *   bit position the number of bits from the start of buf.
+ *
+ * Worth knowing:
+ *   - It reads the four bytes from bitPos / 8 on, the lowest first, so it may read up to 3 bytes past the field.
+ */
 #ifdef TARGET_PC
 /* PC: port_decls.h declares the buffer void *, because each caller passes a record of its own. */
 s32 func_80008350(s32 bitCount, void *buf, s32 *bitPos) {

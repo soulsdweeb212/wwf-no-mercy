@@ -6,6 +6,16 @@ s32 func_800DD490_ovl1(s32);
 s32 func_800DD520_ovl1(s32);
 #endif
 
+/* func_800DD5A4_ovl1 - name: menuShow(key, x, y, itemFlags, flags)
+ *
+ * Shows key at x, y on a page of its own this frame (func_800DD490_ovl1, or func_800DD520_ovl1 when flags has bit
+ * 0x8000), fading in (func_800DD328_ovl1). A plain number (top four bits 0: a resource id or a character's code) gets
+ * the tag 0x10000000. Returns -1 when it is shown, 0 when no page or slot is free.
+ *
+ * Worth knowing:
+ *   - In C it calls func_800DD520_ovl1 and func_800DD490_ovl1 with the key alone; x, y and itemFlags reach them
+ *     unchanged in a1 to a3.
+ */
 #ifdef TARGET_PC
 /* PC: key is a MenuKey. The N64 tags a key whose top four bits are 0 with 0x10000000: on the PC that is a key below
  * MENU_KEY_ITEM_TAG, as a text's address is never (port_decls.h, MenuKey). The N64 calls func_800DD520_ovl1 and

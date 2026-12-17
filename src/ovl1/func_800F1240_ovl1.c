@@ -27,6 +27,11 @@ extern u8 D_F3748[];
 extern u8 D_F3780[];
 #endif
 
+/* func_800F1240_ovl1 - name: drawTextInWidth(gfx, text, x, y, right, flags, align)
+ *
+ * Draws text from x to right: squeezed into that width (func_800DB9E8_ovl1) when it is wider, else as it is
+ * (func_800DC6F0_ovl1); align 0x400 centres it on y.
+ */
 #ifdef TARGET_PC
 /* PC: arg1 is the key of the text or picture to draw (port_decls.h, MenuKey), which holds a text's address whole; an
  * s32 on the N64. */

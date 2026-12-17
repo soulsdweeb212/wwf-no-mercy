@@ -10,6 +10,11 @@ s32 func_80008350(u8, s32, s32 *);
 #endif
 extern Unk800F6B6C D_800F6B6C[];
 
+/* func_800E7948_ovl1 - name: packedMoveValue(packed, index)
+ *
+ * Value index of packMoveValues' bit stream, without its top three bits: skips the fields before it. 0 for an index
+ * of 0xB0 or more.
+ */
 #ifdef TARGET_PC
 /* PC: the packed bytes are an address, an s32 on the N64 (port_decls.h). */
 s32 func_800E7948_ovl1(u8 *packed, s32 index) {

@@ -11,6 +11,14 @@ void func_800DFD84_ovl1(s32 *, s32, u16, u16, s32, s32, s32, s32, s32, s32);
 Tex *func_800E0680_ovl1(s32, s32 *, s32 *);
 #endif
 
+/* func_800E0890_ovl1 - name: loadPictureWrapped(gfx, key, cms, cmt, masks, maskt)
+ *
+ * As func_800E06D8_ovl1, with the texture's wrap modes and masks (func_800DFD84_ovl1).
+ *
+ * Terms:
+ *   cms, cmt      how the texture repeats across and down (the N64's clamp, mirror and wrap modes).
+ *   masks, maskt  how many bits of the texel coordinates repeat (the texture is 1 << mask texels wide or high).
+ */
 #ifdef TARGET_PC
 /* PC: the display list's cursor is a Gfx pointer (an s32 on the N64), the texels and the palette are pointers, and
  * the picture's header is a MenuPicture (port_decls.h). The last four are the texture's wrap modes and masks, which

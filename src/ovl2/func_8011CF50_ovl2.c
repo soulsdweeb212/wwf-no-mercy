@@ -28,6 +28,12 @@ extern u8 D_800F3DA0[];
 extern u8 D_80131360[];
 #endif
 
+/* func_8011CF50_ovl2 - name: buildModelList(gfx, model)
+ *
+ * Builds a scene model's display list: the common set-up list D_800F3DA0, then the model (func_8011C440_ovl2 for
+ * kinds 3 and up while its frame counter runs, else its colour (func_8011CDE4_ovl2) and func_8011CB80_ovl2), then the
+ * list D_80131360 and the end.
+ */
 void func_8011CF50_ovl2(Gfx **arg0, Spr *arg1) {
     Gfx *g = *arg0;
 

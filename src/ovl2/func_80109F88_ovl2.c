@@ -75,6 +75,15 @@ extern s32 D_80133C24;
 extern u32 D_80133C2C;
 extern s32 D_80133C30;
 
+/* func_80109F88_ovl2 - name: startScreen(screen, arg1)
+ *
+ * Moves on from screen to the first screen number below 0x1A that applies to this match (skipping, among others, the
+ * ones that the mode in D_800A957C or the wrestlers' records rule out), resets overlay 2's state and sets that screen
+ * up by its place in a group of six ((screen - 2) % 6). Returns the screen number; 0x1A becomes 0x1D.
+ *
+ * Worth knowing:
+ *   - func_8010C998_ovl2 returns the address of a table of picture pairs; this function only tests it against 0.
+ */
 s32 func_80109F88_ovl2(s32 arg0, s32 arg1) {
     Buf buf;
     s32 a;

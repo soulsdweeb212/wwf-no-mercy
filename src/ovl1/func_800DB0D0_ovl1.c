@@ -14,6 +14,11 @@ typedef struct {
 #define TRI(v0, v1, v2) (SHL((v0) * 2, 16, 8) | SHL((v1) * 2, 8, 8) | SHL((v2) * 2, 0, 8))
 #define QUAD(pkt, v0, v1, v2, v3) { Gfx *_g = (Gfx *)(pkt); _g->w0 = SHL(0x07, 24, 8) | TRI(v0, v1, v2); _g->w1 = TRI(v0, v2, v3); }
 
+/* func_800DB0D0_ovl1 - name: gfxSetQuad(gfx, first, x0, y0, x1, y1, s0, t0, s1, t1)
+ *
+ * Moves the four vertices from first on (G_MODIFYVTX) to the corners x0, y0 to x1, y1 (screen units, 4 a pixel) with
+ * the texture coordinates s0, t0 to s1, t1, and draws them as one quad.
+ */
 void func_800DB0D0_ovl1(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
     Gfx *g = *arg0;
 

@@ -56,6 +56,12 @@ extern s16 D_80106674;
 extern u8 D_F3780[];
 #endif
 
+/* func_800F0748_ovl1 - name: drawScreenPictures(gfx)
+ *
+ * Draws the pictures of screen D_80106674 (the list D_80103148[screen], ended by key 0): each at the place
+ * func_800F04B8_ovl1 works out, faded and scaled by it, a picture or a frame of the animation (bits 0x300), through
+ * func_800DB2A4_ovl1. Restarts the animations when the screen changes.
+ */
 void func_800F0748_ovl1(Gfx **arg0) {
     Pos pos;
 #ifdef TARGET_PC

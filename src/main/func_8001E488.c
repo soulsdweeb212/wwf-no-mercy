@@ -41,6 +41,17 @@ void func_8001B0B8(void);
 void func_8001B190(u32);
 void func_8001B1D8(u32);
 
+/* func_8001E488 - name: arenaExtraPartsLoad()
+ *
+ * The first time (D_8007D79A is 0): makes four scene nodes D_8007AC40 (models D_800500E8, textures D_800500F0; work
+ * block +0x24 = 70.0, 60.0 for the fourth) and two rows of three nodes D_8007B080 (models D_8005004C, textures
+ * D_80050058; +0x24 = 20.0), and notes it in D_8007D79A. Later calls: when bit 0x100000 of D_800A9950 or bit 0x10000
+ * of D_80097EC0 is set, hides the four (flag 0x80 at +0x18) and calls func_8001B1D8 for both rows; otherwise
+ * func_8001B0B8 and func_8001B190 for both rows.
+ *
+ * Worth knowing:
+ *   - Called by arenaRebuild (func_8001C62C). What the parts are is not known (inferred: the crowd).
+ */
 #ifdef TARGET_PC
 /* PC: the nodes are port.h's SceneNode (Item on the N64: +0x08 next, +0x14 work block, whose f32 at +0x24 is
  * WorkBlock's unk24, +0x18 unk18) and the parts its ModelPart (Item34). port_decls.h declares D_8007B080 as its six

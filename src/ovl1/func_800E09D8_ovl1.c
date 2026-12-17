@@ -13,6 +13,10 @@ void func_800E0230_ovl1(Gfx **, s32, u16, s32, s32);
 Tex *func_800E0660_ovl1(s32, s32 *, s32 *);
 #endif
 
+/* func_800E09D8_ovl1 - name: setPictureImageOf(gfx, picture)
+ *
+ * As func_800E0958_ovl1, for a picture header the caller already has.
+ */
 #ifdef TARGET_PC
 /* PC: the picture's header is a MenuPicture (an s32 on the N64), and the texels and the palette are pointers. */
 MenuPicture *func_800E09D8_ovl1(Gfx **gfx, MenuPicture *picture) {

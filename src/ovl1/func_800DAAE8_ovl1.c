@@ -18,6 +18,16 @@ extern s32 D_800F2950;
 extern s32 D_80106428;
 extern s32 D_801064C0;
 
+/* func_800DAAE8_ovl1 - name: frontEndFrame()
+ *
+ * One frame of the front end: calls the third entry of the overlay in slot 2 (0x80106798), whose result says whether
+ * the front end is done; if so ends it (func_800DA26C_ovl1), otherwise draws the frame (func_800DA568_ovl1). Counts
+ * the frame in D_800F2950 and returns that result.
+ *
+ * Worth knowing:
+ *   - The slot-2 entries are declared to return nothing; they return their callee's result in v0 (overlay 2's
+ *     func_80106AB0_ovl2 returns -1 or 0).
+ */
 s32 func_800DAAE8_ovl1(void) {
     s32 ret;
 

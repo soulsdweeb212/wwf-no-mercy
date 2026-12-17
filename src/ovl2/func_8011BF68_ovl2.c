@@ -6,6 +6,15 @@ s32 func_8011BF34_ovl2(s32);
 #endif
 extern u16 D_80131348[];
 
+/* func_8011BF68_ovl2 - name: getModelFrame(frame, arg1)
+ *
+ * Finds which of the five ranges of D_80131348 frame falls in, and gives that frame's picture: from a bank of
+ * pictures (func_800DF938_ovl1 gives frame - start of it), or for a range flagged 0x8000 a picture of its own
+ * (asking for the next one too, so that it is cached). NULL when there is none.
+ *
+ * Worth knowing:
+ *   - arg1 is not used (the assembly never reads a1).
+ */
 #ifdef TARGET_PC
 /* PC: the pictures are pointers, which the N64 version keeps in s32s (port_decls.h declares this function with this
  * type). arg1 is not used, as on the N64 (the assembly never reads a1). */

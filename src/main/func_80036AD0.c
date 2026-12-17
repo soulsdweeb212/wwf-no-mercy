@@ -10,6 +10,10 @@ extern s32 func_80036B28();
 extern s32 _Printf(s32 (*)(), char *, char *, void *);
 #endif
 
+/* func_80036AD0 - name: sprintf(buf, fmt, ...)
+ *
+ * libultra's sprintf: formats into buf through _Printf and ends it with a zero.
+ */
 #ifdef TARGET_PC
 /* PC: the arguments after fmt are a va_list. On the N64 they lie in memory after fmt, where __builtin_next_arg points,
  * and _Printf walks them. */

@@ -28,6 +28,17 @@ extern s32 D_80106620[];
 extern s32 D_80106690;
 extern s32 D_801066DC;
 
+/* func_800E99D0_ovl1 - name: setupCorners(code)
+ *
+ * Sets the three entries of D_80105B18 (a current and a next set of four s16 each) and D_80105B48..D_80105B4C,
+ * D_80106450, D_80106690 and D_80106620 from the flags lookupEntry(code) returns (bits 0x800 to 0x4000 and the low
+ * byte), then copies each next set to the current one.
+ *
+ * Worth knowing:
+ *   - The N64 function takes no parameter and calls func_800E9908_ovl1 with none: it gets the a0 of this function's
+ *     caller (func_800E9C50_ovl1 and func_800EA774_ovl1 pass one argument).
+ *   - What the three entries place is not known ("corners" is a guess).
+ */
 #ifdef TARGET_PC
 /* PC: the N64 function takes no parameter, and calls func_800E9908_ovl1 with none: that gets the a0 of this function's
  * caller, which is still in a0 (no instruction before the jal writes it; both callers pass one argument). The PC

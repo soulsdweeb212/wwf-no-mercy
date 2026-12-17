@@ -6,6 +6,14 @@ void func_800082A8(s32, s32, void *, s32 *);
 #endif
 extern u8 *D_800F5DEC[];
 
+/* func_800E27A0_ovl1 - name: packFields(packed, fields, layout)
+ *
+ * Packs a small record into 4 bytes of bit stream: the layout's number in 4 bits, then fields[i] for each pair
+ * (i, bits) of the layout D_800F5DEC[layout], up to a pair whose bits are 0. Clears the 4 bytes first.
+ *
+ * Terms:
+ *   layout   a list of byte pairs (which field, how many bits) that says how a kind of record is packed.
+ */
 #ifdef TARGET_PC
 /* PC: port_decls.h declares the fields void *, because each caller passes bytes of its own. The N64 text keeps the
  * bit position in the first of two s32s. */

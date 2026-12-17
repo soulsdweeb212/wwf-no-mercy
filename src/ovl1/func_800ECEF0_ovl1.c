@@ -34,6 +34,12 @@ u32 func_800ECDCC_ovl1(u16);
 #endif
 extern Unk80097EC0 D_80097EC0;
 
+/* func_800ECEF0_ovl1 - name: loadRun()
+ *
+ * Copies the run kept in the save (func_800E3934_ovl1's block) into D_80097EC0: when its id is not 0, the id (+0x14),
+ * row and match (+0x11, +0x10, from func_800ECDCC_ovl1), the eight wrestler codes (+0x2C, +0x3C), +0x18 and three
+ * byte arrays; always the 0x31 bytes at +0xC6. Returns the id.
+ */
 u16 func_800ECEF0_ovl1(void) {
     Unk800E3934 *src = func_800E3934_ovl1();
     s32 i;

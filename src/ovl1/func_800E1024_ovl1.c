@@ -40,6 +40,10 @@ void func_8000A3B8(G **);
 Img *func_800DF4D0_ovl1(s32, s32);
 #endif
 
+/* func_800E1024_ovl1 - name: loadNumber(gfx, number, flags)
+ *
+ * As func_800E0E04_ovl1 for a number drawn as digits (its low 22 bits).
+ */
 #ifdef TARGET_PC
 /* PC: the number's entry is port_decls.h's TextSlot (Img on the N64: image +0x04, pitch +0x0C, height +0x0E), whose
  * image's address goes into SETTIMG whole, through DL_ADDR. */

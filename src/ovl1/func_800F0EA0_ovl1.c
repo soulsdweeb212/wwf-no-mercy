@@ -29,6 +29,11 @@ Img *func_800F0DB8_ovl1(s32);
 extern u8 D_1031B4[];
 #endif
 
+/* func_800F0EA0_ovl1 - name: drawFontTextAt(gfx, text, x, y, scale, flags)
+ *
+ * Draws text in overlay 1's font (makeFontText) at (x, y), scaled by scale / 256 (at most 0x180 wide), aligned by
+ * flags (0x800 centred, 0x100 right; 0x400 middle, 0x200 bottom), with palette D_1031B4.
+ */
 #ifdef TARGET_PC
 /* PC: text is a MenuKey, an s32 on the N64: the text's address, or a number with bit 30 set (func_800F0DB8_ovl1).
  * The drawn text is read through the shared TextSlot, which the N64 file reads through its view Img (unkC pitch, unkE

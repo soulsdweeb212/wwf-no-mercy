@@ -44,6 +44,13 @@ extern void *D_80106520;
 extern void *D_8010665C;
 extern void *D_80106678;
 
+/* func_800E7238_ovl1 - name: allocMenuTables()
+ *
+ * Allocates overlay 1's work tables and loads three resources: 0x68 into D_800F8808, 0x69 into D_800F8804, and
+ * 0x1EF, whose 0x858 rows of 0x24 bytes it reduces to 8-byte rows in D_800F880C (bytes +6, +9, +0xA and the word at
+ * +0x20 of each), then frees. Also allocates D_801064A8, D_8010644C, D_80105B64, D_8010642C, D_80106678,
+ * D_80104D28, D_80106520, D_8010665C, D_80105818 and D_80106494.
+ */
 void func_800E7238_ovl1(void) {
     S80003BD0 sp10;
 #ifndef TARGET_PC /* on PC, func_80003C94 returns the descriptor that the N64 callers give it these for */

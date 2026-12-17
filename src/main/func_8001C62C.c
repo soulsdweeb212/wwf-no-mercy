@@ -52,6 +52,13 @@ void func_8001D4D4(s16);
 void func_8001DA6C(s16);
 void func_8001E488(void);
 
+/* func_8001C62C - name: arenaRebuild(arena)
+ *
+ * Rebuilds the arena's scene for arena: frees and loads again its meshes and display lists (func_800105B4,
+ * func_80010314), the 10 + 4 * 3 parts of the ring, the part shown with bit 0x100000 of D_80097EC0, and the seven
+ * parts shown with bit 0x10000; then the entrance (func_8001DA6C) and the set (func_8001D4D4). func_8001B548 builds the
+ * same scene the first time.
+ */
 #ifdef TARGET_PC
 /* PC: the nodes are port.h's SceneNode and the model parts its ModelPart, both larger than on the N64, so the PC
  * steps through them by the types where the N64 steps by 0xDC and 0x34 bytes. The N64's offsets name these fields:

@@ -1,5 +1,10 @@
 #include "common.h"
 
+/* func_800E0660_ovl1 - name: pictureParts(picture, texels, palette)
+ *
+ * Sets *palette to the picture's palette, which follows its 16-byte header, and *texels to its texels, which follow
+ * the palette. Returns picture.
+ */
 #ifdef TARGET_PC
 /* PC: the header is port_decls.h's MenuPicture. The palette follows its 16 bytes (paletteCount entries of 2 bytes),
  * then the texels. */

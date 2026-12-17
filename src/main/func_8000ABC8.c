@@ -18,6 +18,19 @@ void func_800E7B54(u8 *, u8 *);
 s32 func_800E7BF8(s32, u8 *);
 #endif
 
+/* func_8000ABC8 - name: unpackWrestlerMoves(record, wantValue, which)
+ *
+ * Reads a wrestler's moves out of his record (func_8000B5E8's, 216 bytes) into overlay 1's tables (inferred: moves).
+ * func_80005EFC fills the 0x124 six-byte entries at D_80104D28 and the values at D_80106520 from the record and its
+ * last 0x20 bytes (+0xB8). With wantValue set it returns D_80106520[which]. Otherwise it sets up the move groups
+ * (func_800E76D0_ovl1), builds D_8010665C: for each id of the list D_8004795C, the move's number among the wrestler's
+ * groups (func_800E74B8_ovl1) with bits 13 to 15 from the entry's three flags, fills the table D_80105818 from it
+ * (func_800E7B54_ovl1) and returns that table's entry `which` (func_800E7BF8_ovl1).
+ *
+ * Worth knowing:
+ *   - It calls overlay 1's functions by address and uses overlay 1's variables: it runs only while overlay 1 is
+ *     loaded. func_8000AD94 and func_8000ADC8, its callers, are called from overlays 1, 2 and 3.
+ */
 #ifdef TARGET_PC
 /* PC: the record is an address, an s32 on the N64: func_8000B5E8's result, which func_8000AD94 and func_8000ADC8 pass
  * on. The N64 code calls overlay 1's functions by their addresses and uses overlay 1's variables D_80104D28,

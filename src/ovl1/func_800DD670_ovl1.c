@@ -5,8 +5,10 @@ s32 func_800DD740_ovl1(s32);
 s32 func_800E0E04_ovl1(s32 *, s32, s32);
 #endif
 
-/* Append an entry described by (func_800DD740_ovl1(arg1), arg2) to the display list in
- * *arg0, updating *arg0 and returning the helper's result. */
+/* func_800DD670_ovl1 - name: loadCharText(gfx, code, flags)
+ *
+ * func_800E0E04_ovl1 of the character code's text.
+ */
 #ifdef TARGET_PC
 /* PC: the display list's cursor is a Gfx pointer (an s32 on the N64). func_800DD740_ovl1 gives a character's text, an
  * address, which menu_key_text makes a MenuKey; the result is the text's TextSlot, an s32 on the N64. */

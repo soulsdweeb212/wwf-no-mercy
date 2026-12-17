@@ -21,6 +21,11 @@ typedef struct {
 
 extern s16 D_801056D4[3];
 
+/* func_8011B738_ovl2 - name: setQuadColour(cmd, quad)
+ *
+ * Writes the colour command (0xFA) of a quad: the scene's light colour D_801056D4 brightened, with an alpha that rises
+ * and falls with the quad's scale (+0x174, 0.5 to 2).
+ */
 void func_8011B738_ovl2(Gfx *arg0, Slot *arg1) {
     s32 c[3];
     s32 a;

@@ -14,6 +14,14 @@ static inline u8 *hdr(u8 *a, u8 **b, u8 **c) {
 }
 #endif
 
+/* func_800E0680_ovl1 - name: findPicture(key, texels, palette)
+ *
+ * Finds the picture key in overlay 1's cache (func_800DF3BC_ovl1) and returns its header, with *texels and *palette
+ * set as func_800E0660_ovl1 sets them; NULL when it is not loaded yet.
+ *
+ * Worth knowing:
+ *   - Its C has a copy of func_800E0660_ovl1 (hdr) instead of a call, as the asm has.
+ */
 #ifdef TARGET_PC
 /* PC: key is a MenuKey and the picture's header a MenuPicture (port_decls.h). The N64's hdr is a copy of
  * func_800E0660_ovl1, which the PC calls instead. */
@@ -26,10 +34,6 @@ MenuPicture *func_800E0680_ovl1(MenuKey key, u8 **texels, u16 **palette) {
     return func_800E0660_ovl1(picture, texels, palette);
 }
 #else
-/* Finds the picture a (func_800DF3BC_ovl1) and returns its header, or 0 when it is not there; sets *c to its palette
- * and *b to its texels. A TEX picture: a 16-byte header ("TEX" and a zero byte; +0x04 the width and +0x06 the height,
- * u16s; +0x08 the bits per texel, 4 or 8; +0x0A the palette's entries, a u16), then the palette, 2 bytes per entry,
- * then the texels row by row. */
 u8 *func_800E0680_ovl1(u8 *a, u8 **b, u8 **c) {
     u8 *v = func_800DF3BC_ovl1(a, 0);
     if (v == 0) {

@@ -98,6 +98,11 @@ extern u8 D_F3748[];
 extern u8 D_F3780[];
 #endif
 
+/* func_801132F4_ovl2 - name: drawPictureRing(gfx, picture)
+ *
+ * Draws a scene picture as a ring of 30 segments around (+0xE0, +0xE2), turned by +0xEE (tenths of a degree), each
+ * segment showing a tenth of the texture's rows, with radii of 104 and 128 scaled by +0xE4.
+ */
 void func_801132F4_ovl2(Gfx **arg0, Unk801132F4 *arg1) {
     Gfx *g = *arg0;
     s32 x[4];

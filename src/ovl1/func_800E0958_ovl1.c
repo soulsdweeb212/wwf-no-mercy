@@ -11,6 +11,11 @@ void func_800E0230_ovl1(s32 *, s32, u16, s32, s32);
 Tex *func_800E0680_ovl1(s32, s32 *, s32 *);
 #endif
 
+/* func_800E0958_ovl1 - name: setPictureImage(gfx, key)
+ *
+ * Writes, at *gfx, the commands that load the picture key's palette and set its texels as the texture image, without
+ * loading them (func_800E0230_ovl1). Returns the picture's header, or NULL.
+ */
 #ifdef TARGET_PC
 /* PC: the display list's cursor is a Gfx pointer (an s32 on the N64), the texels and the palette are pointers, and
  * the picture's header is a MenuPicture (port_decls.h). */

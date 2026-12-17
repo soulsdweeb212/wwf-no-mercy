@@ -22,6 +22,11 @@ extern s32 *D_800F6138;
 extern s32 D_800F6138;
 #endif
 
+/* func_800E4CE8_ovl1 - name: pakBumpBlocks()
+ *
+ * Reads the first 8 blocks of the Controller Pak in port 0, adds one to every byte and writes them back
+ * (__osContRamWrite) (inferred: a test, as func_800E4C68_ovl1).
+ */
 void func_800E4CE8_ovl1(void) {
     u8 *buf = func_800007D4(0x100);
     u8 *p;

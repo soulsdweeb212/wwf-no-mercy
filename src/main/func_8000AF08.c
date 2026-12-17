@@ -8,6 +8,16 @@ s32 func_8000AE78();
 
 s32 func_8000AF68(void);
 
+/* func_8000AF08 - name: wrestlerPairValue(id)
+ *
+ * Looks up the row of wrestler id (func_8000AE78) in the byte pairs of D_800477E4 (row, value; ended by a row of 0)
+ * and returns the pair's value plus 1, or 0 when the row is not there.
+ *
+ * Worth knowing:
+ *   - Its C calls func_8000AE78 with no argument: id reaches it unchanged in a0.
+ *   - D_800477E4 holds four zero bytes in the ROM, and no code names it but this function, so the list is empty and
+ *     the answer 0 (inferred: unless something writes it through another address).
+ */
 #ifdef TARGET_PC
 /* PC: the N64 function takes no parameter: its caller's a0, an id, reaches func_8000AE78 unchanged (no instruction
  * before the jal writes a0). The PC takes it and passes it on. */

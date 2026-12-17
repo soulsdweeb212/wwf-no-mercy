@@ -37,6 +37,11 @@ extern s16 D_801525B8;
 extern s16 D_801525BA;
 extern s16 D_801525BC;
 
+/* func_8011D2F8_ovl2 - name: setSceneModels(set, choice, extra)
+ *
+ * Fills the 32 scene models of D_80150640 from up to two lists of D_80132CC0 (func_8011D05C_ovl2), which set, choice
+ * and extra pick, and hides the rest. A negative set turns the models off (D_8014E634 = -1).
+ */
 void func_8011D2F8_ovl2(s32 arg0, s32 arg1, s32 arg2) {
     s32 a[2];
     s32 b[2];

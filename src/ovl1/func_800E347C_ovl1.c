@@ -12,6 +12,11 @@ s32 func_800E2A7C_ovl1(s32, s32);
 extern s32 D_800F6134;
 #endif
 
+/* func_800E347C_ovl1 - name: unpackAllWrestlers()
+ *
+ * Unpacks every wrestler of rows 1 to 0x53 from the flash save image: his four costumes (func_800E28C8_ovl1 into
+ * func_8000B4B8's records) and, from row 0x41 on, his 216-byte record (func_800E2A7C_ovl1).
+ */
 #ifdef TARGET_PC
 /* PC: the places in the save image and the records that func_8000B4B8 (a costume's) and func_8000B560 (a
  * wrestler's) return are addresses, s32s on the N64. */

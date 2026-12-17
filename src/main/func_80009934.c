@@ -12,6 +12,14 @@ extern u8 D_80069662;
 extern u16 D_80045980[];
 extern u8 D_80065E60[];
 
+/* func_80009934 - name: textMeasure(text, flags, count)
+ *
+ * Lays a text out into a scratch table of count words (func_80009958) and returns the last line's width and height
+ * (low 16 bits the width, the rest the last character's advance; inferred).
+ *
+ * Worth knowing:
+ *   - In C it returns nothing; func_80009958's result stays in v0 for the callers.
+ */
 #ifdef TARGET_PC
 /* PC: a0 is the text's address, an s32 on the N64. The N64 function returns nothing, but func_80009958's result stays
  * in v0 (nothing writes it after that jal), where its callers read it: the PC returns it. */

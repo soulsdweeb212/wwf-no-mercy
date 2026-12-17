@@ -37,6 +37,17 @@ extern u16 D_800A9984[];
 extern s32 D_800AA084;
 extern Ent *D_80106128;
 
+/* func_800E6824_ovl1 - name: chooseWrestlerVariant(index)
+ *
+ * Only when D_80097FD8 is 3: works out a number k for menu wrestler index from the four entries of D_80091CB5,
+ * D_800A9984 and D_80097EB8 (his id +0x264 and costume +0x26C) and the pair row D_800AA084 of D_800A3E48, and calls
+ * func_80025C98(index, index, k), with -1 when nothing matches; k becomes 7 for id 2 and 8 when func_8000AD94(id,
+ * 0x29) is not 0.
+ *
+ * Worth knowing:
+ *   - What k selects is not known; "variant" is inferred.
+ *   - func_8000AD94 is defined void on the N64; the value read is what its own call left in v0.
+ */
 void func_800E6824_ovl1(s32 arg0) {
     Ent *p = &D_80106128[arg0];
     s32 found;

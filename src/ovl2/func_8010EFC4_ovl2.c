@@ -33,6 +33,12 @@ s32 func_8010EFC4_ovl2(s32 path, s32 point, Dst *arg2) {
 #else
 Src *func_8010EF5C_ovl2(s32, s32);
 
+/* func_8010EFC4_ovl2 - name: readPathPoint(path, point, out)
+ *
+ * Writes the point's place into out as floats: x (+0x00) and z (+0x08) from the point's +0x00 and +0x02, y (+0x04)
+ * -400 when bit 4 of its flags is set, else 0, and +0x10 the flags' bits 6 to 11. Returns the flags' low four bits
+ * times 4.
+ */
 s32 func_8010EFC4_ovl2(s32 arg0, s32 arg1, Dst *arg2) {
     Src *p = func_8010EF5C_ovl2(arg0, arg1);
 

@@ -9,6 +9,10 @@ s32 bzero(s32, s32);
 s32 func_800E79C0_ovl1(s32, s32, s32);
 #endif
 
+/* func_800E7A5C_ovl1 - name: packValues36To(values, packed)
+ *
+ * Clears 0x14 bytes at packed and packs the 0x36 values into them (packValues36).
+ */
 #ifdef TARGET_PC
 /* PC: the values and the packed bytes are addresses, s32s on the N64 (port_decls.h). */
 void func_800E7A5C_ovl1(u16 *values, u8 *packed) {

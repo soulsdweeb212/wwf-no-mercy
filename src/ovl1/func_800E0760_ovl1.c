@@ -12,6 +12,10 @@ extern Entry D_801056F0[];
 extern u8 *D_80105B70;
 #endif
 
+/* func_800E0760_ovl1 - name: menuRow2Get(id, row)
+ *
+ * As func_800DF42C_ovl1, for the third table D_801056F0: row n lies at n * 0x830 in the block D_80105B70.
+ */
 #ifdef TARGET_PC
 /* PC: D_801056F0's entries are port_decls.h's MenuCacheEntry; the key is a resource id. */
 u8 *func_800E0760_ovl1(MenuKey id, s32 row) {

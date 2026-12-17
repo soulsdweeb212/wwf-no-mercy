@@ -114,6 +114,16 @@ extern u8 D_F3748[];
 extern u8 D_F3780[];
 #endif
 
+/* func_80116394_ovl2 - name: drawPictureEffect(gfx, picture, front)
+ *
+ * Draws the effect that bits 0 to 4 of a scene picture's flags (its info record's +0x0A) name: in front of the picture
+ * (front not 0) one of 17 effects (an animated full-screen picture of 20 frames, 0x2E frames of another, or one of the
+ * drawing functions func_801111C0_ovl2 to func_801159AC_ovl2), behind it (front 0) func_80112FBC_ovl2,
+ * func_80113A90_ovl2 or func_80115598_ovl2.
+ *
+ * Worth knowing:
+ *   - Before drawing a frame of an animation it asks for the next frame's picture, so that it is cached in time.
+ */
 void func_80116394_ovl2(Gfx **arg0, Unk80116394 *arg1, s32 arg2) {
     Gfx *g = *arg0;
     s32 kind = arg1->unkDC->unkA & 0x1F;

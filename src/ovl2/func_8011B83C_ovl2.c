@@ -45,6 +45,12 @@ extern Slot D_8014B730[32];
 #endif
 extern u8 D_801525C0[4][0x40];
 
+/* func_8011B83C_ovl2 - name: updateSceneQuads(frame, arg1, noDraw)
+ *
+ * Turns the four vertices of the quad buffers frame and frame + 2 (func_8011B40C_ovl2), then moves every quad in use
+ * of D_8014B730 a step: grows it, lets it rise and fall, and unless noDraw fills its display list for this frame
+ * and places its node.
+ */
 void func_8011B83C_ovl2(s32 arg0, s32 arg1, s32 arg2) {
     f32 m[4][4];
     f32 x;

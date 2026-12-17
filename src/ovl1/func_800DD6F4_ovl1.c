@@ -5,6 +5,11 @@ u16 *func_800DF3BC_ovl1(s32, s32);
 #endif
 extern u8 D_800F3684[];
 
+/* func_800DD6F4_ovl1 - name: sheetString(sheet, index)
+ *
+ * The string index of a sheet resource, which starts with a table of 16-bit offsets; D_800F3684 when the sheet is not
+ * loaded yet.
+ */
 #ifdef TARGET_PC
 /* PC: the sheet is a resource that func_800DF3BC_ovl1 returns as a pointer; it starts with a table of 16-bit offsets,
  * which the port turns into the PC's byte order when it loads the sheet (step 16's decision on resources). */

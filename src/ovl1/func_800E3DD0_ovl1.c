@@ -40,6 +40,16 @@ void func_800E39EC_ovl1(void *);
 void func_800E3BC4_ovl1(void *);
 #endif
 
+/* func_800E3DD0_ovl1 - name: loadBlock6F90()
+ *
+ * Unpacks the 0x88-byte block at +0x6F90 of the save image: its first four bytes into D_800A957C, D_80097EC8 (-1 for
+ * 8 or more), D_80091C88 and D_800A958A (plus 1), its 16 slots (func_800E39EC_ovl1), its 16 entries
+ * (func_800E3BC4_ovl1) and its fields record (func_800E2838_ovl1 into D_800A9FD4 + 0x70).
+ *
+ * Worth knowing:
+ *   - The N64 C names D_800A957C, D_80097EC8, D_80091C88 and D_800A958A as fields of D_800A9478, D_80097EC0 and
+ *     D_80091C84; func_800E3960_ovl1, its twin, uses the plain names.
+ */
 #ifdef TARGET_PC
 /* PC: the same steps; D_80091C84.unk4 is D_80091C88 (see above). */
 void func_800E3DD0_ovl1(void) {

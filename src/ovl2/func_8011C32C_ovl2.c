@@ -19,6 +19,10 @@ typedef struct {
 s32 func_8011C03C_ovl2(Gfx **, Model *, s32);
 extern Model D_80131930;
 
+/* func_8011C32C_ovl2 - name: drawModel80131930(gfx)
+ *
+ * The same for the model D_80131930 at frame 0.
+ */
 void func_8011C32C_ovl2(Gfx **arg0) {
     Gfx *g = *arg0;
 

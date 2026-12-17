@@ -12,6 +12,10 @@ extern s32 D_800BD900;
 extern s32 D_800F6134;
 #endif
 
+/* func_800E2C7C_ovl1 - name: loadBlock6B67()
+ *
+ * Copies the 0x19 bytes at +0x6B67 of the save image back to D_800BD900 + 0x10 (saveBlock6B67, the other way).
+ */
 void func_800E2C7C_ovl1(void) {
     bcopy(D_800F6134 + 0x6B67, ((s8 *)&D_800BD900 + 0x10), 0x19);
 }

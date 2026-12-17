@@ -13,6 +13,13 @@ extern s32 D_801044BC;
 #endif
 extern s32 D_801044D8;
 
+/* func_800E215C_ovl1 - name: cameraSetTarget(x, y, z, reset)
+ *
+ * Sets the second vector of D_801044A8; with reset set also clears D_801044D8.
+ *
+ * Worth knowing:
+ *   - The C declares z an s32: the float's bits arrive in a2.
+ */
 #ifdef TARGET_PC
 /* PC: the third parameter is a float, the vector's z: the N64 callers pass its bits in a2 (two floats go first, in
  * f12 and f14), which the C's s32 receives and stores unchanged into the float D_801044BC. */

@@ -11,6 +11,10 @@ void func_800E0230_ovl1(s32 *, s32, u16, s32, s32);
 Tex *func_800E0680_ovl1(s32, s32 *, s32 *);
 #endif
 
+/* func_800E0BC4_ovl1 - name: setPictureImageFromRow(gfx, firstRow, key)
+ *
+ * As func_800E0958_ovl1, with the texels from the row firstRow on (width * firstRow * bitsPerTexel / 8 bytes in).
+ */
 #ifdef TARGET_PC
 /* PC: the display list's cursor is a Gfx pointer (an s32 on the N64), the texels and the palette are pointers, and
  * the picture's header is a MenuPicture (port_decls.h). The N64 moves the texels' address by

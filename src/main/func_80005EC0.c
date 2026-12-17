@@ -14,6 +14,14 @@ extern u8 D_80043650[];
 extern u8 D_8006330C[];
 extern u16 D_8006331C;
 
+/* func_80005EC0 - name: packCreated(slots, buf, params, out)
+ *
+ * Packs the moves (func_800067CC) and the settings (func_80006B40) of a created wrestler into bit strings
+ * (inferred from the callers in overlay 5).
+ *
+ * Worth knowing:
+ *   - In C it calls func_800067CC with two arguments; params stays in a2 and is read there as its third.
+ */
 #ifdef TARGET_PC
 /* PC: the four parameters are addresses, s32 on the N64. The N64 C calls func_800067CC with two arguments, but c is
  * still in a2 at the jal (nothing writes a2 before it), and func_800067CC reads its third parameter there: the PC

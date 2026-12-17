@@ -20,6 +20,12 @@ extern s32 D_8015CCE0;
 extern s32 D_8015CCE8;
 extern Unk8016CDB8 *D_8016CDB8;
 
+/* func_80106E20_ovl2 - name: drawCredits()
+ *
+ * Draws the credits (D_80124C18, rows of two text codes and a spacing) scrolled up by the frame time
+ * (D_8015CCE0 - D_8015CCE8) / 6, only the rows on the screen. Returns -1 when the last row has scrolled off, 1 when
+ * it is close, else 0.
+ */
 s32 func_80106E20_ovl2(void) {
     s32 mark;
     s32 r = 0;

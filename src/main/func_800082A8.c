@@ -3,6 +3,11 @@
 extern u8 D_80067C60[];
 s32 func_80007E40(u8 c, s32 unused);
 u8 *func_80007E7C(u8 *dst, u8 *src, s32 n);
+/* func_800082A8 - name: writeBits(value, bitCount, buf, bitPos)
+ *
+ * The other way of readBits (func_80008350): ORs value's low bitCount bits into the bit stream buf at bit *bitPos,
+ * and moves *bitPos on. The bytes must be clear there first (it only sets bits); callers clear the buffer with bzero.
+ */
 #ifdef TARGET_PC
 /* PC: port_decls.h declares the buffer void *, because each caller passes a record of its own. The N64 text's two
  * branches for the second byte do the same. */

@@ -72,6 +72,11 @@ void func_800DB0D0_ovl1(Gfx **, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_800E1448_ovl1(Gfx **, u8 *, s32, s32, s32, s32, s32, s32, s32);
 #endif
 
+/* func_801085AC_ovl2 - name: drawFullScreenPicture(gfx, picture, texels, palette)
+ *
+ * Draws a 64x64 picture stretched over the whole screen (480 x 240): an 8-bit one in four bands of 16 rows
+ * (func_800E1448_ovl1), a 4-bit one in one load; each band or the whole as one rectangle (func_800DB0D0_ovl1).
+ */
 #ifdef TARGET_PC
 /* PC: the picture is overlay 1's MenuPicture (port_decls.h), and its texels and palette come as the pointers that
  * func_800E0680_ovl1 gives; each address goes into the commands through DL_ADDR, where the N64 writes the address

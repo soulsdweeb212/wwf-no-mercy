@@ -27,6 +27,11 @@ extern u8 D_F3780[];
 extern u8 D_F37B0[];
 #endif
 
+/* func_800DCB14_ovl1 - name: drawTextFitted(gfx, text, x, y, scale, flags, maxW, maxH)
+ *
+ * As func_800DC8B8_ovl1 without the place flags, and never wider than maxW or higher than maxH; a key that is not a
+ * text is drawn as a number.
+ */
 #ifdef TARGET_PC
 /* PC: text is a MenuKey: menu_key_is_text replaces the N64's test of its sign, and a number gets the tag of a number
  * drawn as digits, all its bits kept as the N64's "|= 0xC0000000" keeps them (port_decls.h). The text's entry is

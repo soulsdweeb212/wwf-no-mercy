@@ -19,6 +19,10 @@ void func_800082A8(s32, s32, u8 *, s32 *);
 s32 func_8000AE78(s32);
 extern u8 D_800F5E38[];
 
+/* func_800E40B8_ovl1 - name: packEntry(packed, entry)
+ *
+ * The other way of unpackEntry (func_800E3F64_ovl1); the numbers go through func_8000AE78.
+ */
 void func_800E40B8_ovl1(void *arg0, Ent *arg1) {
     u8 *p = arg0;
     s32 bit = 0;

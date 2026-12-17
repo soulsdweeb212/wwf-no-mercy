@@ -59,6 +59,12 @@ void func_80035D50(f32 (*)[4], f32, f32, f32, f32, f32, f32, f32);
 void func_80038B20(f32 (*)[4], f32, f32, f32, f32 *, f32 *, f32 *);
 #endif
 
+/* func_80117A3C_ovl2 - name: stepWrestlerPath(wrestler, path)
+ *
+ * Moves a wrestler of the opening by the current step of his path: forward by 4 or 12 units in the direction he
+ * faces (step kinds 1 and 2), or, for kind 4, between this step's place and the next one's in proportion to the
+ * frames gone (+0x16 of the path record).
+ */
 void func_80117A3C_ovl2(Obj *arg0, Evt *arg1) {
     f32 m[4][4];
     Key *k = &arg1->unk0[arg1->unk14];

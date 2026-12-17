@@ -18,6 +18,11 @@ typedef struct {
 
 s32 func_8011C03C_ovl2(Gfx **, Model *, s32);
 
+/* func_8011C274_ovl2 - name: drawModel(gfx, frame, model)
+ *
+ * Calls the model's display list, loads its vertices, and when frame is below 0x1C and its texture loads, draws two
+ * triangles.
+ */
 void func_8011C274_ovl2(Gfx **arg0, u32 arg1, Model *arg2) {
     Gfx *g = *arg0;
 

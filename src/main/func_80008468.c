@@ -11,6 +11,10 @@ void bzero(s32, s32);
 void func_800083BC(s32 a, u8 *buf, s32 n);
 #endif
 
+/* func_80008468 - name: unpackText7(chars, packed, count)
+ *
+ * The other way of packText7 (func_800083BC): reads count 7-bit characters from packed into chars, one byte each.
+ */
 #ifdef TARGET_PC
 /* PC: the packed buffer is an address, an s32 on the N64; port_decls.h declares both buffers void *, because each
  * caller passes a record or text of its own. The bit cursor is port_decls.h's BitCursor (16 bytes here, 8 on the

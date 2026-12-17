@@ -30,6 +30,14 @@ extern Unk80097EC0 D_80097EC0;
 extern Unk54 *D_80097F14;
 extern Unk800A10E4 D_800A10E4;
 
+/* func_800EDFBC_ovl1 - name: pickMatchOpponents()
+ *
+ * Unless the match forbids it (D_80097F14 +0xC bit 0x10, D_800A10E4 +8 bits 0xA0000), picks the codes in places 4 and
+ * 5 of the current match's entry (func_800EBFDC_ovl1) and passes them to func_800EBE0C_ovl1.
+ *
+ * Worth knowing:
+ *   - b is left unset unless the run's kind is 1, as in the N64 code.
+ */
 void func_800EDFBC_ovl1(void) {
     s32 a;
     s32 b;

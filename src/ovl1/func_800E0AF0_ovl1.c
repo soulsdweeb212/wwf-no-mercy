@@ -12,6 +12,10 @@ void func_800DF994_ovl1(s32 *, s32, u16, s32, s32, s32);
 Unk800E0680 *func_800E0680_ovl1(s32, s32 *, s32 *);
 #endif
 
+/* func_800E0AF0_ovl1 - name: loadPictureRows(gfx, firstRow, rows, key)
+ *
+ * As func_800E06D8_ovl1, loading rows rows of texels from the row firstRow on.
+ */
 #ifdef TARGET_PC
 /* PC: the display list's cursor is a Gfx pointer (an s32 on the N64), the texels and the palette are pointers, and
  * the picture's header is a MenuPicture (port_decls.h). It loads rows rows from the row firstRow on: the N64 moves the

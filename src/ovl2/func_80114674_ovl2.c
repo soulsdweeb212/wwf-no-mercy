@@ -22,6 +22,11 @@ extern u8 D_F3748[];
 extern u8 D_F3780[];
 #endif
 
+/* func_80114674_ovl2 - name: drawSlidingPicture(gfx, picture)
+ *
+ * Draws picture 0xEA in three vertical strips of the screen whose texture coordinates slide with +0xE6, each strip
+ * starting when the one before has moved far enough.
+ */
 void func_80114674_ovl2(Gfx **arg0, Unk80114674 *arg1) {
     s32 pad[8];
     Gfx *g = *arg0;

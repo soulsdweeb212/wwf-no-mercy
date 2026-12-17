@@ -27,7 +27,10 @@ void func_800082A8(u16, u8, void *, s32 *);
 void func_800083BC(void *, void *, s32);
 #endif
 
-/* packs a record; the other way is func_800E28C8_ovl1 */
+/* func_800E299C_ovl1 - name: packCostume(packed, costume)
+ *
+ * The other way of unpackCostume (func_800E28C8_ovl1): packs a costume's 78-byte record into 0x44 bytes.
+ */
 #ifdef TARGET_PC
 /* PC: port_decls.h declares the two records void *, because the callers have views of their own. */
 void func_800E299C_ovl1(void *packedRecord, void *record) {

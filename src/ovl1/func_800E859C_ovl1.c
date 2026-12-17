@@ -11,6 +11,11 @@ s32 func_800E75E0_ovl1(s32, s32);
 extern u16 *D_800F8804;
 extern Unk800F880C *D_800F880C;
 
+/* func_800E859C_ovl1 - name: findRow1EF(group, index)
+ *
+ * The 8-byte row of D_800F880C (the rows func_800E7238_ovl1 took from resource 0x1EF) for (group, index): number v
+ * from func_800E75E0_ovl1, plus 1 for groups 0x27 to 0x2B; or D_800F8804[index] for group < 0.
+ */
 Unk800F880C *func_800E859C_ovl1(s32 arg0, s32 arg1) {
     s32 v;
 

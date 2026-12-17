@@ -140,6 +140,19 @@ extern u8 D_F3780[];
 extern u8 D_F37B0[];
 #endif
 
+/* func_80116F40_ovl2 - name: buildPictureList(gfx, picture)
+ *
+ * Builds the display list of one scene picture and points its node at it (+0x10): when the picture is not shown
+ * (+0xE8 has neither 0x10 nor 0x20), a list that only ends. Otherwise it sets the node's depth order (+0xE9), then
+ * draws the effect in front (func_80116394_ovl2), the picture itself (a text of D_8012ED20 when its flags have 0x1000,
+ * else a picture resource) at its place, scale, angle and alpha, the effect behind and the transition
+ * (func_80116ADC_ovl2).
+ *
+ * Worth knowing:
+ *   - A picture drawn at its own size uses func_800DACD8_ovl1, one with an angle func_800DB2A4_ovl1, others
+ *     func_800DB9E8_ovl1.
+ *   - Flag 0x80 of +0xE8 loads the palette D_12ECAC instead (the address 0x8012ECAC written as a physical one).
+ */
 void func_80116F40_ovl2(Gfx **arg0, Node *arg1) {
     Gfx *g = *arg0;
     u8 *img;

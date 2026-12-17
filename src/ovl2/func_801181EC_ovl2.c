@@ -14,6 +14,12 @@ extern u16 D_8013111C[];
 extern s16 D_8014B72C;
 extern s32 D_8015CD4C;
 
+/* func_801181EC_ovl2 - name: pickSceneMusic(when, scene)
+ *
+ * When the scene's flags have 0x800, finds its row in the table D_8013111C (four u16 a row: two codes, a time, a
+ * value) and, while when is before the row's time, takes the row's value as the scene's music (D_8014B72C), or with
+ * when = -3 asks overlay 1 to cache it (inferred: a song). Otherwise the music is -1 (none). D_8015CD4C keeps a copy.
+ */
 void func_801181EC_ovl2(s32 arg0, Arg *arg1) {
     u16 *p = D_8013111C;
 

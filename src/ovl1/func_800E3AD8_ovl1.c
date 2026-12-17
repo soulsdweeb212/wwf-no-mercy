@@ -19,6 +19,10 @@ s32 func_8000AE78(s16);
 extern s32 D_800A957C;
 extern Slot D_800A95A0[];
 
+/* func_800E3AD8_ovl1 - name: packSlots(packed)
+ *
+ * The other way of unpackSlots (func_800E39EC_ovl1); the wrestler numbers go through func_8000AE78.
+ */
 void func_800E3AD8_ovl1(Packed *arg0) {
     s32 flag = (D_800A957C & 2) > 0;
     Slot *p;

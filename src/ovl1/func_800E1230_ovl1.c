@@ -10,6 +10,11 @@ void func_8000A3B8(Gfx **);
 void func_8000A3B8(u32 **);
 #endif
 
+/* func_800E1230_ovl1 - name: getTextWithPalette(gfx, text, unused, flags)
+ *
+ * For a text (a key that is negative on the N64), finds it in the cache and writes the commands of the texts' palette
+ * (func_8000A3B8); returns its slot, or NULL (nothing written) for any other key or when it is not ready.
+ */
 #ifdef TARGET_PC
 /* PC: text is a MenuKey; menu_key_is_text replaces the N64's test of its sign (port_decls.h). The cursor is a Gfx
  * pointer, and the result the text's TextSlot. */

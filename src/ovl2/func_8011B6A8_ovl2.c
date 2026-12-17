@@ -24,6 +24,10 @@ typedef struct {
 extern Slot D_8014B730[32];
 #endif
 
+/* func_8011B6A8_ovl2 - name: startSceneQuad(x, y, z, angle, speed, rise, scale, size)
+ *
+ * Starts the first free quad of D_8014B730 with the given values; returns -1, or 0 when all 32 are in use.
+ */
 s32 func_8011B6A8_ovl2(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     Slot *p;
     s32 i;

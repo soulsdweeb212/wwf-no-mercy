@@ -30,12 +30,23 @@ Tex *func_800E0680_ovl1(s32, s32 *, s32 *);
 extern u8 D_F3780[];
 #endif
 
-/* Draws the picture arg1 (a TEX picture, func_800E0680_ovl1) at (arg2, arg3), at arg4 / 256 of its size; an arg4 of
- * 0 draws nothing. It calls overlay 1's render settings for pictures (the display list D_F3780, 0x800F3780) and loads
- * the palette: 16 entries for a 4-bit picture, 256 for an 8-bit one (header byte +0x08). With flag 0x20 of arg6 the
- * picture is drawn at its own size with texture rectangles (texture perspective off, func_800DACD8_ovl1); otherwise
- * scaled, its width also by 480 / 320, with texture perspective on (func_800DB9E8_ovl1). Flags 0x800 and 0x400 centre
- * it on arg2 and arg3; 0x100 and 0x200 put its right or bottom edge there. */
+/* func_800DC3C0_ovl1 - name: drawPicture(gfx, key, x, y, scale, unused, flags)
+ *
+ * Draws the picture key (found with func_800E0680_ovl1) at (x, y), at scale / 256 of its size; a scale of 0 draws
+ * nothing, and nothing is drawn while the picture is not loaded. It calls overlay 1's settings for pictures (the
+ * display list D_F3780) and loads the palette: 16 entries for a 4-bit picture, 256 for an 8-bit one (header byte
+ * +0x08). With flag 0x20 the picture is drawn at its own size as texture rectangles, texture perspective off
+ * (func_800DACD8_ovl1); otherwise scaled, its width also by 480 / 320, with texture perspective on
+ * (func_800DB9E8_ovl1). Flags 0x800 and 0x400 centre it on x and y; 0x100 and 0x200 put its right or bottom edge
+ * there.
+ *
+ * Terms:
+ *   picture   a TEX resource: a 16-byte header (+0x04 width, +0x06 height, +0x08 bits per texel, +0x0A palette
+ *             entries), its palette, then its texels (func_800E0660_ovl1).
+ *
+ * Worth knowing:
+ *   - The sixth argument is not read.
+ */
 #ifdef TARGET_PC
 /* PC: key is a MenuKey, the picture's header a MenuPicture, and its texels and palette pointers (s32 on the N64),
  * whose addresses go into the commands whole. */

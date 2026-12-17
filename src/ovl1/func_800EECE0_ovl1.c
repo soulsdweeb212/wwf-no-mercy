@@ -41,6 +41,12 @@ extern u8 D_800F8DAC[];
 extern s32 D_80104C20;
 extern s16 D_801066D8;
 
+/* func_800EECE0_ovl1 - name: afterRunMatch()
+ *
+ * After a match of the run: picks opponents again if the match has them, opens a row the result gives (+1 of
+ * func_800EE1F0_ovl1's record), and when the record has a score (+4) starts counting it (state 7); else returns 6 to
+ * play again or 10 when the tries are used up.
+ */
 s32 func_800EECE0_ovl1(void) {
     Unk800EE1F0 *p = func_800EE1F0_ovl1();
     s32 ret;

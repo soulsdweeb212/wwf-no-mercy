@@ -15,6 +15,10 @@ void func_8000A220(s32);
 void func_8000093C(s32);
 #endif
 
+/* func_8000A388 - name: textFreeLater(text, flags)
+ *
+ * As func_8000A358, but only marks the slot for func_8000A280 to free (func_8000A220).
+ */
 #ifdef TARGET_PC
 /* PC: as func_8000A358: arg0 is a text, as wide as a pointer, and the slot is a pointer. func_8000A220 takes the
  * slot's first word, its text (TextSlot's text). */

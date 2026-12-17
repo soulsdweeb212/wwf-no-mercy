@@ -25,6 +25,12 @@ extern s32 D_80104BD8;
 extern s32 D_80104BDC;
 extern s32 D_80104BE0;
 
+/* func_800E4F80_ovl1 - name: pakListFiles(channel)
+ *
+ * Lists the files on the Controller Pak of port channel: counts the free blocks and the files (osPfsFreeBlocks,
+ * osPfsNumFiles), allocates the list D_800F613C (0x50 bytes a file) and fills it from osPfsFileState, with each
+ * file's name and extension turned into text (func_800E4BF4_ovl1). Returns the libultra result.
+ */
 s32 func_800E4F80_ovl1(s32 arg0) {
     PakFile *p;
     u8 *s;

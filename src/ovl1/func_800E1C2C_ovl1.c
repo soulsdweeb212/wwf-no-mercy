@@ -22,6 +22,11 @@ extern s32 D_80104510[];
 extern s32 D_80104528[];
 extern f32 D_80104540[];
 
+/* func_800E1C2C_ovl1 - name: cameraPathStart(id)
+ *
+ * Finds the path with id in D_80104470's table (ended by an entry whose tracks are NULL) and puts the camera at its
+ * tracks' ends. Returns -1, or 0 when there is no such path.
+ */
 s32 func_800E1C2C_ovl1(s32 arg0) {
     Entry *e = D_80104470;
     s32 found = -1;

@@ -48,6 +48,15 @@ extern s16 D_800BD900[];
 extern u16 D_800FBE72[];
 extern E80102030 D_80102030[];
 
+/* func_800ED628_ovl1 - name: setupMatchEntrants(match)
+ *
+ * Clears the match records (0x6CE4 bytes from D_80097FE0) and the entrant lists, picks the entrants of match match of
+ * D_80102030 (pickEntrant), builds each one's record of 0x114 bytes (func_8000BAD8), and sets the states for the
+ * match (D_800A872C = 0x29).
+ *
+ * Worth knowing:
+ *   - func_800EEFE0_ovl1 calls it with the run's match number (D_80097EC0 + 0x28, from the match record's +2).
+ */
 void func_800ED628_ovl1(s32 arg0) {
     E80102030 *p = &D_80102030[arg0];
     s32 i;

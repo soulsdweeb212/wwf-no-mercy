@@ -27,6 +27,11 @@ extern u8 D_F3780[];
 extern u8 D_F37B0[];
 #endif
 
+/* func_800DC8B8_ovl1 - name: drawTextScaled(gfx, text, x, y, scale, flags, place)
+ *
+ * Draws a text centred on x, y at scale / 255 of its size (its own size with place 0x20), stretched across by
+ * 480 / 320 when flags has 0x8000 and doubled with place 0x10, at most 0x195 wide.
+ */
 #ifdef TARGET_PC
 /* PC: text is a MenuKey and its entry port_decls.h's TextSlot (Img on the N64: image +0x04, pitch +0x0C, height
  * +0x0E, width +0x10, which the N64 reads as s16). The lists' addresses go into the commands whole. */

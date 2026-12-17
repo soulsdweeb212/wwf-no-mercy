@@ -16,6 +16,11 @@ extern s16 D_80106630;
 extern s16 D_80106674;
 extern s16 D_801066E0;
 
+/* func_800F286C_ovl1 - name: resetRunScreen()
+ *
+ * Resets the state of the run screen's drawing: counters, D_80104C30, D_80106674, D_8010660C and D_80106630 to -1, the
+ * font D_80104C48 to 0 (it is fetched again), and the 13 parts' fades.
+ */
 void func_800F286C_ovl1(void) {
     s32 i;
 

@@ -42,6 +42,12 @@ Img *func_800E0E04_ovl1(Gfx **, void *, s32);
 #endif
 extern u8 D_80103800[];
 
+/* func_800EFCC4_ovl1 - name: drawTextChoice(gfx, text, x, y, select, centre)
+ *
+ * Draws the lines of text (up to 4, 24 apart; centre centres them on x). select & 0xF0: only line select & 3, growing
+ * and fading by that amount; else every line (or only line ~select when select is negative) and the cursor
+ * D_80103800 beside line select.
+ */
 #ifdef TARGET_PC
 /* PC: arg1 is the address of the text, and str holds the addresses of its lines: pointers, s32 on the N64. */
 void func_800EFCC4_ovl1(Gfx **arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {

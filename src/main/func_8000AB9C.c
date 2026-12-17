@@ -10,6 +10,15 @@ extern u8 D_80097FE2[];
 extern u8 func_800F4BAC[];
 #endif
 
+/* func_8000AB9C - name: costumeLooksByte3C(id, costume)
+ *
+ * Unpacks the looks of wrestler id's costume (from +0x31 of its costume record, func_8000B530) into a 0x40-byte local
+ * buffer (func_8001AC44) and returns its byte 0x3C, signed.
+ *
+ * Worth knowing:
+ *   - Its C takes no parameters: id and costume reach func_8000B530 unchanged in a0 and a1.
+ *   - What byte 0x3C of the looks means is not known. Overlays 3 and 5 call it.
+ */
 #ifdef TARGET_PC
 /* PC: the N64 function takes no parameters: its caller's a0 and a1 (an id and a costume) reach func_8000B530
  * unchanged (no instruction before the jal writes them). The PC takes them and passes them on. The packed bytes at

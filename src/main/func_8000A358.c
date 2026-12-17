@@ -12,6 +12,10 @@ void func_8000A1BC(s32);
 void func_8000093C(s32);
 #endif
 
+/* func_8000A358 - name: textFree(text, flags)
+ *
+ * Frees the drawn text (text, flags) if the text table has it (func_8000A1BC); returns -1, or 0 when it has not.
+ */
 #ifdef TARGET_PC
 /* PC: arg0 is a text: its address, or a number with bit 30 set (port_decls.h, TEXT_IS_NUMBER), as wide as a
  * pointer. The slot that func_80009E88 finds is a pointer, an s32 on the N64. */

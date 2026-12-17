@@ -14,6 +14,11 @@ s32 func_80038DD0(u8 *, u8 *);
 s32 func_80039010(u8 *, s32, s32, s32, s32);
 #endif
 
+/* func_80005390 - name: gbPakWrite(channel, buffer, address, size)
+ *
+ * gbPakRead (func_80005248) the other way: writes size bytes from buffer to the Game Boy cartridge at address. The
+ * same checks and results, without the wait at the end.
+ */
 #ifdef TARGET_PC
 /* PC: the buffer is an address, an s32 on the N64. func_800051A8 returns its result here (port_decls.h); on the N64
  * it is void and leaves that result in v0. */

@@ -21,6 +21,15 @@ extern E80104C08 D_80104C08[];
 #define CHOSEN(p, i) ((D_800A93C4 == -1 && (p)->unk0 == 1) || (D_800A93C4 == -2 && (p)->unk0 == 2) || \
     (D_800A93C4 >= 0 && (((D_800A9418 >> 1) & 1 & ((i) < 2)) || (((D_800A9418 >> 1) ^ 1) & 1 & ((i) == 0)))))
 
+/* func_800E9EBC_ovl1 - name: drawChosenList(frame, line1, line2)
+ *
+ * Draws the D_800A9478 + 0x112 entries of D_80104C08 one after another as frame grows (one every 8 frames); from
+ * frame 0x80 only the chosen ones stay and slide together over 32 frames. Draws the lines line1 and line2 (texts; 0
+ * for none) at the top, nearer together when 10 or more are chosen.
+ *
+ * Terms:
+ *   chosen   an entry that passes the CHOSEN test of the file (D_800A93C4 and D_800A9418).
+ */
 void func_800E9EBC_ovl1(s32 arg0, s32 arg1, s32 arg2) {
     E80104C08 *p;
     s32 n;

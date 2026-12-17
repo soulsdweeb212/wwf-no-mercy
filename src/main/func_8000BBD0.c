@@ -9,6 +9,14 @@ typedef struct Info {
 Info *func_8000B530();
 #endif
 
+/* func_8000BBD0 - name: costumeRecordByte4C(id, costume)
+ *
+ * Byte +0x4C of the costume record of wrestler id and costume (func_8000B530). func_8000B834 fills it from a
+ * built-in table.
+ *
+ * Worth knowing:
+ *   - Its C takes no parameters: id and costume reach func_8000B530 unchanged in a0 and a1.
+ */
 #ifdef TARGET_PC
 /* PC: the N64 function takes no parameters: its caller's a0 and a1 (an id and a costume) reach func_8000B530
  * unchanged (no instruction before the jal writes them). The PC takes them and passes them on. The record is the bytes

@@ -9,6 +9,15 @@ typedef struct {
 extern u16 *D_800F8808;
 extern u8 *D_8010644C;
 
+/* func_800E74B8_ovl1 - name: findMove(id, move)
+ *
+ * The position of move among wrestler slot id's moves: his four move groups (D_8010644C[id * 4 + j]) in order, each
+ * a run of the move table D_800F8808. Returns 0 when it is not there.
+ *
+ * Terms:
+ *   move table   resource 0x68 (func_800E7238_ovl1), u16 throughout: the number of groups, then for each group where
+ *                its moves start and how many there are, then the moves.
+ */
 #ifdef TARGET_PC
 /* PC: the same steps, one to a line. D_800F8808 is a table of u16: its first is the number of groups, then two for
  * each group (where its moves start, how many there are), then the moves. The N64 text reaches group g's entry by

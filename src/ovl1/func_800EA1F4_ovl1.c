@@ -8,6 +8,11 @@ extern s32 D_800A9358[];
 extern s32 D_800A93C8[];
 extern u16 D_800F8B90[];
 
+/* func_800EA1F4_ovl1 - name: drawChosenListScreen()
+ *
+ * drawChosenList(D_8009ED0C[3] + 0x80, 0xF65F or 0xF65E (by D_800A9358[0x1B] != -1), D_800F8B90[(D_800A93C8[0x14]
+ * >> 1) & 3]).
+ */
 void func_800EA1F4_ovl1(void) {
     s32 n = D_800A93C8[0x14] >> 1;
 

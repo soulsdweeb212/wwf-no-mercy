@@ -3,6 +3,13 @@
 extern s16 D_80063550;
 extern s16 D_80063552;
 
+/* func_80005F50 - name: bitsPut(buf, val, n, flag)
+ *
+ * Appends the low n bits of val to buf (flag 0: starts again at the first bit). Returns the bytes used.
+ *
+ * Worth knowing:
+ *   - Its C has an unused second parameter: val, 64 bits, travels in a2 and a3 on the N64.
+ */
 #ifdef TARGET_PC
 /* PC: no unused second parameter. On the N64 a 64-bit argument starts at an even register, so val travels in a2 and
  * a3 and the C fills a1 with a parameter of its own; the callers pass (buf, val, n, flag). On the PC that filler would

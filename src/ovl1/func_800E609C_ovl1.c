@@ -20,6 +20,23 @@ extern s16 D_800F62A0[];
 extern s16 D_800F62B0[];
 extern u16 D_800F62C0[];
 
+/* func_800E609C_ovl1 - name: lookResource(wrestler, slot)
+ *
+ * The resource id of slot slot of a menu wrestler's look.
+ *   slot -9      D_800F62C0[func_80011AC0(wrestler +0x302)]
+ *   slot -8      wrestler +0x1C8, plus 1
+ *   slot -1..-6  one of seven tables (D_800F6250 to D_800F62B0) chosen by bits 0x10 to 0x200 of wrestler +0, then
+ *                indexed by -slot; -7 and below: 0x2DDE
+ *   0..0x123     the wrestler's own entry at +4 (u16 each), or slot -1's answer when it is 0
+ *   0x2DD9..0x4C02  itself; anything else 0x2DDE
+ *
+ * Terms:
+ *   look slot   an index into the wrestler's table of 0x124 resource ids at +4 (inferred: parts of his model).
+ *
+ * Worth knowing:
+ *   - 0x4C02 is the last resource id; 0x2DDE is the default answer (inferred: a default part).
+ *   - Files of overlays 1, 2, 3 and 5 call it, each with its own type for the wrestler.
+ */
 #ifdef TARGET_PC
 /* PC: port_decls.h declares the wrestler void *, because the files of four overlays that call this function each
  * have a record type of their own for him. */

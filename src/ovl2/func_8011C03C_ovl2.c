@@ -76,6 +76,11 @@ typedef struct {
 u8 *func_8011BF68_ovl2(s32, s32);
 #endif
 
+/* func_8011C03C_ovl2 - name: loadModelTexture(gfx, model, frame)
+ *
+ * Writes the commands that load the texture of a model's frame (func_8011BF68_ovl2), 4-bit texels, its width and
+ * height 1 << +0xD and 1 << +0xE. Returns -1, or 0 when the picture is missing.
+ */
 s32 func_8011C03C_ovl2(Gfx **arg0, Model *arg1, s32 arg2) {
     Gfx *g = *arg0;
     u8 *tex = func_8011BF68_ovl2(arg1->unkA + arg2, arg1->unkC);

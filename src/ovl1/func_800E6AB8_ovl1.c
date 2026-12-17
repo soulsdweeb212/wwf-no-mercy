@@ -46,6 +46,18 @@ extern s32 D_801056DC;
 extern s32 D_801056E0;
 extern Ent *D_80106128;
 
+/* func_800E6AB8_ovl1 - name: updateMenuWrestler(index)
+ *
+ * Once a frame for menu wrestler index (while D_800F6364 is 0): finishes a pending reload in three steps (+0x2FC: 2
+ * calls func_800E7C18_ovl1, then func_80014D7C(index, 0) and (index, 1)); otherwise takes the wanted id and costume
+ * (+0x268, +0x26E), and when they changed rebuilds him: his looks (func_8001AC44 from the record of id and costume,
+ * +0x31), or the special cases of overlay 2 (func_8011E558_ovl2, func_8011E5A4_ovl2, func_80110340_ovl2) by
+ * D_801056E0, then his model (func_80024F84, func_800148F0, func_80017148).
+ *
+ * Worth knowing:
+ *   - The calls into overlay 2 run only in the screens that set D_801056E0 to -0xC or -6 (inferred: overlay 2 is
+ *     loaded there).
+ */
 void func_800E6AB8_ovl1(s32 arg0) {
     Ent *p = &D_80106128[arg0];
     s32 changed = 0;

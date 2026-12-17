@@ -48,6 +48,11 @@ extern s32 D_80106450[];
 extern Vec D_8015C890[];
 extern s16 D_8015CCCC[];
 
+/* func_8011E5D8_ovl2 - name: walkWrestlerToMark(index)
+ *
+ * Walks a wrestler towards his mark (D_8015C890) at the speed his action (D_8015CCCC) gives, turning him towards it,
+ * and once there turns him to the mark's angle and sets D_80106450 to 2.
+ */
 void func_8011E5D8_ovl2(s32 arg0) {
     f32 m[4][4];
     Obj *p = &D_80106128[arg0];

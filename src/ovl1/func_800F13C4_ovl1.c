@@ -14,7 +14,12 @@ f32 func_80034EF0(f32);
 f32 func_80036460(f32);
 s32 func_800DF040_ovl1(s32, s32);
 
-/* A line from (arg1, arg3) to (arg2, arg4), drawn as a thin rectangle. */
+/* func_800F13C4_ovl1 - name: drawLine(gfx, x1, x2, y1, y2)
+ *
+ * Draws a line from (x1, y1) to (x2, y2) as a thin quad: the angle of the line (func_800DF040_ovl1, 4096 to a turn),
+ * then four corners 2 pixels to each side, set by gSPModifyVertex (02180000: XYSCREEN) and drawn as one quad
+ * (07000206 0x604).
+ */
 void func_800F13C4_ovl1(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     Gfx *g = *arg0;
     s32 x[4];

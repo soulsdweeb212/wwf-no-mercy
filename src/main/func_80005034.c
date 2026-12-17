@@ -24,6 +24,14 @@ extern char D_800632D8[];
 extern s32 D_80063328;
 extern char D_8006332C[];
 
+/* func_80005034 - name: gbPakOpen(channel)
+ *
+ * Opens the Transfer Pak (the Game Boy pak) in controller port `channel`: takes the controllers' bus once
+ * (func_80005BE4, kept in D_8004365C), starts the pak (osGbpakInit), reads the cartridge's header (osGbpakReadId) and,
+ * when it is the right cartridge (func_80004FE0), checks its connection (osGbpakCheckConnector). Returns 0 when all
+ * worked; 4 for another cartridge; with bit 0 set when a libultra call failed (its error in D_80063328). When the pak
+ * does not start, it frees the bus again.
+ */
 s32 func_80005034(s32 arg0) {
     s32 ret = 0;
     if (D_8004365C == 0) {

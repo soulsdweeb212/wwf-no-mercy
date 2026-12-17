@@ -44,6 +44,15 @@ Img *func_800DF3BC_ovl1(s32, s32);
 void func_801113B4_ovl2(Gfx **, s32, s32);
 void func_80111650_ovl2(Gfx **, Unk80111960 *);
 
+/* func_80111960_ovl2 - name: drawScanlinesAndNames(gfx, picture)
+ *
+ * Draws every other line of the screen as it is uncovered (+0xE6 * 30 lines), the crosshair (func_80111650_ovl2),
+ * a frame around the screen, then eight wrestlers' names scrolling in from the right (func_8000A888 gives the name of
+ * wrestler n, overlay 1 draws it), and the flash picture (func_801113B4_ovl2).
+ *
+ * Worth knowing:
+ *   - The names are texts that func_8000A888 returns by address; overlay 1 takes each address as the text's key.
+ */
 void func_80111960_ovl2(Gfx **arg0, Unk80111960 *arg1) {
     Gfx *g = *arg0;
     Img *p;

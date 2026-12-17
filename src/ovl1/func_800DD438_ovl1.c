@@ -14,6 +14,11 @@ typedef struct {
     s16 unk4;
 } Owner;
 
+/* func_800DD438_ovl1 - name: menuPageSlotFree(slot)
+ *
+ * Frees a page slot and every item of its page whose key has a tag or is a text (any of the key's top four bits
+ * set).
+ */
 #ifdef TARGET_PC
 /* PC: the slot, its page and the page's items are port_decls.h's MenuPageSlot, MenuPage and MenuItem. The N64 frees
  * an item whose key has any of its top four bits set: a number tagged by func_800DD5A4_ovl1 (0x10000000) or as digits

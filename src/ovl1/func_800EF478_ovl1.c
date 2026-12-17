@@ -40,6 +40,16 @@ extern E80102998 D_80102998[];
 extern u8 D_80102AE4[];
 extern u16 D_80102AF0[];
 
+/* func_800EF478_ovl1 - name: setupAttractDemo(n)
+ *
+ * Sets up the attract demo's match number n (0 to 0x11; others become 0): a random order of the rows of its group
+ * (func_800EB9C0_ovl1), the rule flags by the group, the four entrants (func_800EF384_ovl1), more entrants for group
+ * 5, the ring, overlay 3's setup, the place and a random D_800A10F0. Returns n.
+ *
+ * Worth knowing:
+ *   - That this is the attract demo is inferred (in an emulator run, func_800EF384_ovl1 wrote the demo's
+ *     entrants).
+ */
 s32 func_800EF478_ovl1(s32 arg0) {
     s32 arr[16];
     E80102998 *p;

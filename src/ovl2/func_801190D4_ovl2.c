@@ -46,6 +46,11 @@ extern s32 D_8015CD44;
 extern s32 D_8015CD8C;
 extern Evt *D_8016CDB8;
 
+/* func_801190D4_ovl2 - name: animateScenePictures(frame)
+ *
+ * Sets, for frame of the current scene, the place, scale, alpha and angle of each of the four scene pictures of
+ * D_8015C908, by the scene's kind (D_8015CCF8, 0x2 to 0x2B): fades, slides, zooms, shakes and spins.
+ */
 void func_801190D4_ovl2(s32 arg0) {
     Node *p;
     s32 i;

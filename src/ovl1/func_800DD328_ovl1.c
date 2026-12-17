@@ -12,6 +12,12 @@ s32 func_800DD2C8_ovl1(s32, s32);
 extern Unk8010581C *D_8010581C;
 #endif
 
+/* func_800DD328_ovl1 - name: menuShowPage(page, flags)
+ *
+ * Asks for page to be shown this frame: if a slot already shows it with the same flags (bits 3 and up), raises its
+ * opacity by one fading step (func_800DD2C8_ovl1, at most 0xFF); otherwise gives it a free slot at the first step.
+ * Marks the slot as asked. Returns -1, or 0 when every slot is in use.
+ */
 #ifdef TARGET_PC
 /* PC: the slots are port_decls.h's MenuPageSlot, and the page is a pointer (an s32 on the N64). */
 s32 func_800DD328_ovl1(MenuPage *page, s32 flags) {

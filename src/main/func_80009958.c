@@ -7,6 +7,19 @@ s32 func_80008630(u8);
 #endif
 void bzero(s32 *, s32);
 
+/* func_80009958 - name: textLayout(text, flags, table, count)
+ *
+ * Lays out a text character by character: clears count words at table, then for each byte place of the text writes
+ * one word: the pen's x so far (bits 0 to 15), the character's advance (bits 16 to 23) and the line number (bits 24
+ * and up). Returns the last x and the last advance (x | advance << 16).
+ *
+ * Worth knowing:
+ *   - Codes it knows: 10 starts a new line (with bit 0 of flags set it ends the layout instead), '#' and '$' take two
+ *     bytes ('$' is 0x14 wide), '%' takes four ('%%' is a plain '%'), '@' takes two and no room. Other characters
+ *     take func_80008594's width and func_80007F34's byte count (inferred: 1, or 2 for a wide character).
+ *   - It stops at the text's zero byte or at count.
+ *   - Its one caller is func_80009934, which leaves this result in v0 for its own callers.
+ */
 u32 func_80009958(u8 *arg0, u16 arg1, s32 *arg2, s32 arg3) {
     s32 s0, s1;
     s32 s3, s4, s5, s6;

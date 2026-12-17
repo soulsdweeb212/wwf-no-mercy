@@ -4,6 +4,10 @@
 typedef struct { u32 w0, w1; } G;
 #endif
 
+/* func_800E0454_ovl1 - name: gfxSetPictureImageRows(dl, is8Bit, width, height, texels, palette)
+ *
+ * As func_800E0230_ovl1, with the tile's line size taken from height.
+ */
 #ifdef TARGET_PC
 /* PC: the texels and the palette are pointers (u32 on the N64), and dl is a cursor of port.h's Gfx. Each
  * command is written as the N64 writes it, one word to a line. */

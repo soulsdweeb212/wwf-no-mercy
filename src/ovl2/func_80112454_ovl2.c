@@ -42,6 +42,11 @@ extern u8 D_F3748[];
 extern u8 D_F3780[];
 #endif
 
+/* func_80112454_ovl2 - name: drawCenteredText(gfx, picture)
+ *
+ * Draws the text func_80112308_ovl2 gives for +0xEC, centred on the screen and scaled by +0xE4 (0x100: its own size),
+ * with func_800DB9E8_ovl1.
+ */
 void func_80112454_ovl2(Gfx **arg0, Unk80112454 *arg1) {
     Gfx *g = *arg0;
 #ifdef TARGET_PC

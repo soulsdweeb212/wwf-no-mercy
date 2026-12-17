@@ -31,6 +31,12 @@ s32 func_800E56DC_ovl1(void);
 extern s32 D_80104BC8;
 extern Save *D_80104BD0;
 
+/* func_800E5744_ovl1 - name: pakLoad(channel)
+ *
+ * Finds the game's file (func_800E4E6C_ovl1), reads it (func_800E56DC_ovl1) and, when the whole image's checksum
+ * holds, unpacks each of the 0x12 wrestlers whose two checksums hold into rows 0x54 to 0x65 (unpackCostume,
+ * unpackWrestler). Returns 0 or the libultra error.
+ */
 s32 func_800E5744_ovl1(s32 arg0) {
     RecA *p = D_80104BD0->unk0;
     RecB *q = D_80104BD0->unk1368;

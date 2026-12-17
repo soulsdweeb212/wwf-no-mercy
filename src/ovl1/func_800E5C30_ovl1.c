@@ -37,6 +37,15 @@ Ent *func_800007D4(s32);
 extern s32 D_800F6354[];
 extern Ent *D_80106128;
 
+/* func_800E5C30_ovl1 - name: allocMenuWrestlers()
+ *
+ * Allocates the four menu wrestlers (4 records of 0x318 bytes, 0xC60, at D_80106128) and resets each: the 0x3F look
+ * slots at +0x270 to -1 except slot 0x3C (0), copied to +0x2AF; ids +0x264 to +0x26E to -1; counters cleared; +0x308
+ * to 0x80; place +0x254..+0x25C to 0 and angle +0x260 to 0x800; D_800F6354[i] to -1.
+ *
+ * Terms:
+ *   menu wrestler   one of the four wrestlers that the menus show as 3-D models (inferred).
+ */
 void func_800E5C30_ovl1(void) {
     Ent *p;
     s32 i;

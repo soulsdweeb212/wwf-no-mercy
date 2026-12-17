@@ -6,6 +6,14 @@ u16 func_80008350(u8, s32, s32 *);
 #endif
 extern u8 D_800F6B6C[];
 
+/* func_800E77D8_ovl1 - name: packMoveValues(values, packed, write)
+ *
+ * Packs (write not 0) or unpacks the 0xB0 16-bit values at values into or from the bit stream packed: each as its low
+ * bits, as many as byte 0 of its 5-byte row of D_800F6B6C says, then its top three bits (bits 13 to 15).
+ *
+ * Worth knowing:
+ *   - The values are those of D_8010665C (func_8000ABC8 builds them: a move's number, three flags on top) (inferred).
+ */
 #ifdef TARGET_PC
 /* PC: the packed bytes are an address, an s32 on the N64 (port_decls.h). Each of the 0xB0 values is packed as its
  * low bits (as many as the first byte of its 5-byte row of D_800F6B6C says), then its top three bits. */

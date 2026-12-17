@@ -20,6 +20,14 @@ extern s32 D_80133C60;
 extern s32 D_80133C68;
 extern s16 D_8015CCCC[4];
 
+/* func_8010D9A4_ovl2 - name: aimCameraAtWrestlers()
+ *
+ * Points overlay 1's camera (func_800E215C_ovl1) at the middle of the wrestlers whose bits are set in D_80133C68,
+ * each raised by its own height (func_8010D97C_ovl2), never below 0.
+ *
+ * Worth knowing:
+ *   - func_8010D97C_ovl2 returns an s16 (lh); this file declares it as s32, which reads the same value.
+ */
 void func_8010D9A4_ovl2(void) {
     f32 v[3];
     f32 w[3];

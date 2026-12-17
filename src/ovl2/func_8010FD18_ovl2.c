@@ -58,6 +58,15 @@ extern Unk80106380 D_80106380[];
 extern s32 D_80106620[];
 extern s32 D_801066DC;
 
+/* func_8010FD18_ovl2 - name: runWrestlerScript(wrestler, arg1, arg2)
+ *
+ * One frame of a wrestler's part in a scripted screen, by the scene's state D_801056E0 and the wrestler's step
+ * D_80106620[wrestler] (inferred).
+ *
+ * Worth knowing:
+ *   - This file declares func_800E609C_ovl1's second parameter s16; its definition takes an int. The value passed,
+ *     the wrestler's +0x2F2, is 16 bits either way.
+ */
 void func_8010FD18_ovl2(s32 arg0, s32 arg1, s32 arg2) {
     Obj *o = &D_80106128[arg0];
     s32 v;

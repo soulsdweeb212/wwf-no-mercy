@@ -23,6 +23,16 @@ void func_80111F74_ovl2(u8 *, s32, s32);
 extern u8 D_8012E560[][0x40];
 extern u8 D_8014B678[];
 
+/* func_8011209C_ovl2 - name: drawScrollingLetters(gfx, picture)
+ *
+ * Draws two rows of twelve letters each (func_80111F74_ovl2 writes the letter for k into a text buffer, overlay 1
+ * draws it with func_800E0E04_ovl1) on the quads whose vertices D_8012E560 holds, the rows scrolling in opposite
+ * directions with +0xEC.
+ *
+ * Worth knowing:
+ *   - The vertices go into the command by address; on the N64 func_80034AE0 (osVirtualToPhysical) gives the physical
+ *     address.
+ */
 void func_8011209C_ovl2(Gfx **arg0, Unk8011209C *arg1) {
     Gfx *g = *arg0;
     u8 *m = D_8012E560[0];

@@ -17,6 +17,10 @@ typedef struct {
 
 void func_800DACD8_ovl1(Gfx **, void *, s32, s32, s32, s32, s32, s32, s32);
 
+/* func_800EFFD4_ovl1 - name: drawCentredLines(gfx, lines, count)
+ *
+ * Draws count text lines centred on the screen, 16 apart, ending at y 0x68.
+ */
 void func_800EFFD4_ovl1(Gfx **arg0, Tex **arg1, s32 arg2) {
     Gfx *g;
     s32 i;

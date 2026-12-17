@@ -32,6 +32,10 @@ typedef struct { u32 w0, w1; } G;
 #define LOADTLUT(g, tile, count) { G *_g = (g); _g->w0 = SHL(0xF0, 24, 8); _g->w1 = SHL(tile, 24, 3) | SHL(count, 14, 10); }
 #define SETTILESIZE(g, tile, lrs, lrt) { G *_g = (g); _g->w0 = SHL(0xF2, 24, 8); _g->w1 = SHL(tile, 24, 3) | SHL(lrs, 12, 12) | SHL(lrt, 0, 12); }
 
+/* func_800DFD84_ovl1 - name: gfxLoadPictureWrapped(dl, is8Bit, width, height, texels, palette, cms, cmt, masks, maskt)
+ *
+ * As func_800DF994_ovl1, with the wrap modes and masks in the tile.
+ */
 #ifdef TARGET_PC
 /* PC: the texels and the palette are pointers (s32 on the N64), and dl is a cursor of port.h's Gfx. */
 void func_800DFD84_ovl1(Gfx **dl, s32 flag, s32 w, s32 h, u8 *img, u16 *pal, s32 cms, s32 cmt, s32 masks, s32 maskt) {

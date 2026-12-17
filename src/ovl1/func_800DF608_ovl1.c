@@ -14,6 +14,10 @@ extern s32 D_80105B70;
 extern s32 D_80106140;
 #endif
 
+/* func_800DF608_ovl1 - name: menuCacheFreeAll(freeBlocks)
+ *
+ * Frees every used cache entry; with freeBlocks set, also frees the two blocks of the second and third tables.
+ */
 #ifdef TARGET_PC
 /* PC: the cache's entries are port_decls.h's MenuCacheEntry, and the two blocks are pointers (s32 on the N64). */
 void func_800DF608_ovl1(s32 freeBlocks) {
@@ -31,7 +35,6 @@ void func_800DF608_ovl1(s32 freeBlocks) {
     }
 }
 #else
-/* Releases every used entry of D_80104D30; with arg0 set, also frees the two blocks. */
 void func_800DF608_ovl1(s32 arg0) {
     Entry *e;
     s32 i;

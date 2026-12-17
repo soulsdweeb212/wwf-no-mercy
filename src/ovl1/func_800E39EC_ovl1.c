@@ -19,6 +19,12 @@ s32 func_8000AE38(u8);
 extern u32 D_800A957C;
 extern Slot D_800A95A0[];
 
+/* func_800E39EC_ovl1 - name: unpackSlots(packed)
+ *
+ * Unpacks 16 three-byte entries into the 12-byte slots of D_800A95A0: two wrestler numbers (each through
+ * func_8000AE38) and three 2-bit fields. When bit 1 of D_800A957C is set each entry fills two
+ * slots, else one (inferred: tag team pairs).
+ */
 void func_800E39EC_ovl1(Packed *arg0) {
     s32 flag = (D_800A957C & 2) != 0;
     Slot *p;

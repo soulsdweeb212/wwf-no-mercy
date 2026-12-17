@@ -12,6 +12,16 @@ extern Entry D_80105EA8[];
 extern u8 *D_80106140;
 #endif
 
+/* func_800DF42C_ovl1 - name: menuRowGet(id, row)
+ *
+ * The second table's row: if the row holds the resource id and it is loaded, returns its place in the block
+ * D_80106140 (row 0 at the start, row n at 0x20 + n * 0x3C0); otherwise it gives the row to id, marks it "not loaded
+ * yet" and returns NULL, so that func_800DF744_ovl1 loads it.
+ *
+ * Worth knowing:
+ *   - It does not test the "not loaded yet" flag: a row whose id matches is returned even before it is loaded
+ *     (inferred: the caller asks again a frame later, after the load).
+ */
 #ifdef TARGET_PC
 /* PC: D_80105EA8's entries are port_decls.h's MenuCacheEntry; the key is a resource id. */
 u8 *func_800DF42C_ovl1(MenuKey id, s32 row) {

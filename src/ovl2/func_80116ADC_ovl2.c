@@ -29,6 +29,12 @@ extern u8 D_F3748[];
 extern u8 D_F3780[];
 #endif
 
+/* func_80116ADC_ovl2 - name: drawPictureWipe(gfx, picture)
+ *
+ * Draws the screen transition that bits 8 and 9 of the picture's flags (its info record's +0x0A) name: 0x200 black bars
+ * closing from top and bottom, 0x100 a wipe from the right led by picture 0xF4, 0x300 bars that close and open again
+ * (white between).
+ */
 void func_80116ADC_ovl2(Gfx **arg0, Unk80116ADC *arg1) {
     Gfx *g = *arg0;
     s32 h;

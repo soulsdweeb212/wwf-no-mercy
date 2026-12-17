@@ -45,6 +45,11 @@ extern s16 D_80133C8C;
 extern s16 D_8015CCCC[];
 extern s16 D_8015CD90[];
 
+/* func_8010DF98_ovl2 - name: runSceneStep(step)
+ *
+ * One frame of a step of the scripted screens 0x29 to 0x2E (inferred): waits for the wrestlers' moves
+ * (func_800E87E0_ovl1, func_800E8A14_ovl1) and plays the sounds of the step (func_800173C0).
+ */
 s32 func_8010DF98_ovl2(s32 arg0) {
     s32 k = func_800E8A14_ovl1(0);
     s32 n;

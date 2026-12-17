@@ -24,6 +24,11 @@ s16 func_8000AE38(s16);
 extern Dst D_800A9990[];
 extern u8 *D_800F6134;
 
+/* func_800E30DC_ovl1 - name: unpackTeams()
+ *
+ * The other way of packTeams (func_800E3020_ovl1): fills the 12 records of D_800A9990 from the save image; for each
+ * member that is not 0 it also looks up its other number (func_8000AE38) and counts the members (+0x24).
+ */
 void func_800E30DC_ovl1(void) {
     Dst *dst = D_800A9990;
     Src *src = (Src *) (D_800F6134 + 0x6C48);

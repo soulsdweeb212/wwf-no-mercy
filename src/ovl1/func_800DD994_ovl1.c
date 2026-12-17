@@ -10,7 +10,15 @@ s8 *func_800096D0(s8 *, s32, s32);
 #endif
 extern u8 D_80103280[];
 
-/* Writes the date arg1 (year << 9 | month << 5 | day) to arg0 as text. */
+/* func_800DD994_ovl1 - name: writeDate(dst, date, pad)
+ *
+ * Writes the date as text at dst: the year (1950 + (date >> 9) % 100), the text D_80103280, the month (bits 5 to 8),
+ * D_80103280 again, and the day (bits 0 to 4), each number in digits (func_800096D0). With pad set, a month or day
+ * below 10 gets a space in front.
+ *
+ * Terms:
+ *   date   year << 9 | month << 5 | day, the year counted from 1950.
+ */
 #ifdef TARGET_PC
 /* PC: the text is u8, the type of func_80007F94's strings (s8 on the N64). */
 void func_800DD994_ovl1(u8 *arg0, s32 arg1, s32 arg2) {

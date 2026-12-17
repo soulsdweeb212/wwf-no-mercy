@@ -42,6 +42,16 @@ extern s32 D_800F6350;
 extern s32 D_800F6364;
 extern Obj *D_80106128;
 
+/* func_801104E8_ovl2 - name: updateWrestlerAnims()
+ *
+ * Runs one frame of the four wrestlers of the opening: steps each one's script (func_800E6AB8_ovl1, repeated while
+ * D_800F6350 asks it to catch up), moves them along their paths (func_80117DA8_ovl2), and when a wrestler's wanted
+ * animation (+0x2F2) or its frame changed, starts it with func_80012994 after looking up its length with
+ * func_80011A54.
+ *
+ * Worth knowing:
+ *   - func_80011A54 cuts its argument to 16 bits itself.
+ */
 void func_801104E8_ovl2(void) {
     Obj *p;
     s32 i;

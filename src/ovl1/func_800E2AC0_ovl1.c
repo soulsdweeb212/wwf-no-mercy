@@ -7,6 +7,10 @@ void *bcopy(const void *, void *, s32);
 s32 bcopy(s32, s32, s32);
 #endif
 
+/* func_800E2AC0_ovl1 - name: packWrestler(packed, wrestler)
+ *
+ * Copies a wrestler's 216-byte record into the save image (unpackWrestler, func_800E2A7C_ovl1, the other way).
+ */
 #ifdef TARGET_PC
 /* PC: the two places are addresses, s32s on the N64; port_decls.h declares them void *, because each caller passes
  * a record of its own. */

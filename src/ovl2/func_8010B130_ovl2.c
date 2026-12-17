@@ -16,6 +16,11 @@ extern s32 D_801064B8;
 extern s32 D_801064BC;
 extern s32 D_80106688[];
 
+/* func_8010B130_ovl2 - name: showVersusNames(slot, highlight)
+ *
+ * Shows overlay 1's text 0xF5E2 at the top, copies the wrestlers into the screen's slots (func_80108970_ovl2) and
+ * draws their names (func_801089B4_ovl2): two, at y 0xAA and 0xC2, when D_800A957C bit 1 is set, else one at 0xB6.
+ */
 void func_8010B130_ovl2(s32 arg0, s32 arg1) {
     s32 c = 0x8030;
 

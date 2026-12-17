@@ -77,6 +77,13 @@ extern s32 D_8015CD44;
 extern s32 D_8015CD8C;
 extern Unk8013046C *D_8016CDB8;
 
+/* func_8011ACBC_ovl2 - name: startScene(scene)
+ *
+ * Makes scene the current scene of the opening (D_8016CDB8 points at its row of D_8013046C): sets its kind, gives the
+ * four scene pictures their info records (+0xDC) from D_80130360 and resets them, sets the fade, music, models and
+ * wrestlers it names (func_8011DC30_ovl2, func_80118094_ovl2, func_801181EC_ovl2, func_8011A980_ovl2) and stops the
+ * four wrestlers' sounds (func_800225BC).
+ */
 void func_8011ACBC_ovl2(s32 arg0) {
     Unk8015C908 *p;
     s32 i;

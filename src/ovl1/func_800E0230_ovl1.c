@@ -4,6 +4,11 @@
 typedef struct { u32 w0, w1; } G;
 #endif
 
+/* func_800E0230_ovl1 - name: gfxSetPictureImage(dl, is8Bit, width, texels, palette)
+ *
+ * Loads the palette as func_800DF994_ovl1 does, then sets the texels as the texture image and tile 0's format, but
+ * loads no texels (inferred: the caller loads the part it draws, with a LOADTILE of its own).
+ */
 #ifdef TARGET_PC
 /* PC: the texels and the palette are pointers (u32 on the N64), and dl is a cursor of port.h's Gfx. Each
  * command is written as the N64 writes it, one word to a line. */

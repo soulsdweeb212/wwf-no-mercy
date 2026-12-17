@@ -40,6 +40,12 @@ void func_8000A3B8(G **);
 Img *func_800DF3BC_ovl1(s32, s32);
 #endif
 
+/* func_800E0E04_ovl1 - name: loadText(gfx, text, flags)
+ *
+ * Finds the text in overlay 1's cache, drawing it with flags if needed (func_800DF3BC_ovl1; a key that is not a text
+ * is taken as a number and drawn as digits), and writes at *gfx the commands that load its image as a 4-bit texture.
+ * With flags not negative it first loads the texts' palette (func_8000A3B8). Returns the text's slot, or NULL.
+ */
 #ifdef TARGET_PC
 /* PC: text is a MenuKey: menu_key_is_text replaces the N64's test of its sign, and menu_key_number its tag
  * (port_decls.h). The text's entry is port_decls.h's TextSlot (Img on the N64): image +0x04, pitch +0x0C, height

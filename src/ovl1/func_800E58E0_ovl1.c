@@ -30,6 +30,11 @@ s32 func_800E547C_ovl1(void);
 extern s32 D_80104BC8;
 extern Save *D_80104BD0;
 
+/* func_800E58E0_ovl1 - name: pakSave(channel)
+ *
+ * Packs the wrestlers of rows 0x54 to 0x65 into the Controller Pak's image with their checksums, finds the game's file
+ * (func_800E4E6C_ovl1) and writes the image (func_800E547C_ovl1). Returns 0 or the libultra error.
+ */
 s32 func_800E58E0_ovl1(s32 arg0) {
     RecA *p = D_80104BD0->unk0;
     RecB *q = D_80104BD0->unk1368;

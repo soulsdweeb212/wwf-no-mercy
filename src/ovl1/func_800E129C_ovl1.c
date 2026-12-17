@@ -73,6 +73,11 @@ T *func_800DF3BC_ovl1(s32, s32);
 }
 
 
+/* func_800E129C_ovl1 - name: loadTextColumns(gfx, text, x, width)
+ *
+ * Loads the columns x to x + width - 1 of a text's image as a 4-bit texture tile (LOADTILE); returns the slot, or
+ * NULL for a key that is not a text.
+ */
 #ifdef TARGET_PC
 /* PC: text is a MenuKey; menu_key_is_text replaces the N64's test of its sign (port_decls.h). Its entry is
  * port_decls.h's TextSlot (T on the N64: image +0x04, pitch +0x0C), whose image's address goes into SETTIMG whole. */

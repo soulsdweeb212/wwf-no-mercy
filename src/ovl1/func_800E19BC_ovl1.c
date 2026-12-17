@@ -4,6 +4,10 @@
 void func_8000E098(s32, f32, f32, f32, f32, f32, f32);
 #endif
 
+/* func_800E19BC_ovl1 - name: cameraInitBoth(frames)
+ *
+ * Gives both frame records the same starting camera (func_8000E098).
+ */
 #ifdef TARGET_PC
 /* PC: frames is the address of overlay 1's two frame records (port.h's FrameRecord), an s32 on the N64, where the
  * second record lies 8 bytes on. */

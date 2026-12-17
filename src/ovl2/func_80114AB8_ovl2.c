@@ -93,6 +93,11 @@ extern u8 D_F3748[];
 extern u8 D_F3780[];
 #endif
 
+/* func_80114AB8_ovl2 - name: drawPictureStrips(gfx, picture)
+ *
+ * During the first 0x20 steps of +0xE6, draws a scene picture three times across the screen in ten horizontal
+ * strips, each strip's width opening and closing with +0xE6 (bit 4 mirrors it).
+ */
 void func_80114AB8_ovl2(Gfx **arg0, Unk80114AB8 *arg1) {
     Gfx *g = *arg0;
     u8 *img;

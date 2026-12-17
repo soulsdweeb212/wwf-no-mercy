@@ -9,6 +9,14 @@ void bzero(s32, s32);
 void bzero(void *, s32);
 #endif
 
+/* func_800083BC - name: packText7(packed, chars, count)
+ *
+ * Packs count characters of 7 bits each (one byte each in chars) into packed: (count * 7 + 7) / 8 bytes, which it
+ * clears first. Uses the bit cursor of func_800266D0 and func_800266E4.
+ *
+ * Worth knowing:
+ *   - The N64 C keeps the packed buffer's address in an s32 and the 8-byte cursor in two s32s.
+ */
 #ifdef TARGET_PC
 /* PC: the packed buffer is an address, an s32 on the N64; port_decls.h declares both buffers void *, because each
  * caller passes a record or text of its own. The bit cursor is port_decls.h's BitCursor (16 bytes here, 8 on the

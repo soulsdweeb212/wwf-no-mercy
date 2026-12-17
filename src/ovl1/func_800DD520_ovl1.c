@@ -12,6 +12,10 @@ typedef struct {
 extern Unk80106490 *D_80106490;
 #endif
 
+/* func_800DD520_ovl1 - name: menuPageOfKey(key, x, y, flags)
+ *
+ * As func_800DD490_ovl1, matching the key alone and setting the flags too.
+ */
 #ifdef TARGET_PC
 /* PC: the pages are port_decls.h's MenuPage, and the key is a MenuKey; the N64 keeps the page's one item at +0x08. */
 MenuPage *func_800DD520_ovl1(MenuKey key, s32 x, s32 y, s32 flags) {

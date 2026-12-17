@@ -19,6 +19,12 @@ extern u8 D_80133BE8[];
 extern u8 D_80133BFE[];
 extern u8 D_80133C14;
 
+/* func_8010B298_ovl2 - name: runTitleTexts()
+ *
+ * Shows the texts of the part of the screen that D_800A9418 names, by the frame count: part 3 a name
+ * (func_8000BBF0) and the texts D_80133BE8 and D_80133BFE, part 4 overlay 1's text 0xF5E3, part 0 the names
+ * (func_8010B130_ovl2). Returns 1 when the part is over, else 0 (part 0: func_800E8A14_ovl1's answer).
+ */
 s32 func_8010B298_ovl2(void) {
     s32 r = 0;
 

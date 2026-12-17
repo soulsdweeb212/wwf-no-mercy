@@ -18,6 +18,14 @@ extern s32 D_800F8800;
 #define D_800F8800 D_800F87EC[5]
 #endif
 
+/* func_800E7188_ovl1 - name: fetchTextBanks()
+ *
+ * Fetches the six text banks, resources 0x6A to 0x6F, through overlay 1's cache (func_800DF3BC_ovl1) into D_800F87EC
+ * to D_800F8800. Returns 0 as soon as one is not ready, -1 when all six are.
+ *
+ * Terms:
+ *   text bank   a resource that starts with 16-bit offsets and holds texts after them (func_800E83A0_ovl1).
+ */
 #ifdef TARGET_PC
 /* PC: the banks' addresses are pointers; the N64 holds each one in the s32 ret on its way to its place. */
 s32 func_800E7188_ovl1(void) {

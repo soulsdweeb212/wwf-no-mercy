@@ -15,6 +15,10 @@ extern u8 *D_800F6134;
 extern s32 D_800F6134;
 #endif
 
+/* func_800E2C44_ovl1 - name: saveBlock6B67()
+ *
+ * Copies 0x19 bytes from D_800BD900 + 0x10 to +0x6B67 of the save image and saves it (func_80004EE8).
+ */
 void func_800E2C44_ovl1(void) {
     bcopy(((s8 *)&D_800BD900 + 0x10), D_800F6134 + 0x6B67, 0x19);
     func_80004EE8();

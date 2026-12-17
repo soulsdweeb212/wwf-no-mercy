@@ -32,6 +32,11 @@ u8 func_800F0B84_ovl1(s32);
 s32 func_800F0B84_ovl1(u8);
 #endif
 
+/* func_800F0BA4_ovl1 - name: measureFontText(slot)
+ *
+ * Measures the text of slot in overlay 1's font: width (+0x10, the widest), height 25 (+0xE), pitch rounded up to 16
+ * (+0xC) and the size of its image at 4 bits a pixel (+8).
+ */
 void func_800F0BA4_ovl1(Unk800F0BA4 *arg0) {
     s32 w;
     u8 *s;

@@ -47,6 +47,16 @@ extern Node D_8015C908[4];
 extern s32 D_8015CCF8;
 extern s32 D_8015CD3C;
 
+/* func_8011A714_ovl2 - name: initScenePictures(parent)
+ *
+ * Sets up the four scene pictures of D_8015C908 as children of parent: each a scene node with one vertex and an empty
+ * display list, siblings in a row, scale 0x100, its work block's +0x24 = 8192 (inferred: far at the back). Clears the
+ * scene's kind and returns the first one's node.
+ *
+ * Worth knowing:
+ *   - The C takes parent as an s32 and returns D_8015C908, whose first record starts with its node. func_80106FF0_ovl2
+ *     passes its own parent.
+ */
 #ifdef TARGET_PC
 /* PC: the parent node is a pointer (port.h's SceneNode), which the N64 version takes in an s32, and so is the node
  * it returns; the pictures are port_decls.h's ScenePicture, whose node's fields the N64 version reaches by their N64

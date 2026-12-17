@@ -17,6 +17,13 @@ extern f32 D_80104488;
 extern f32 D_8010448C;
 #endif
 
+/* func_800E2120_ovl1 - name: cameraSetVectors(x0, y0, z0, x1, y1, z1)
+ *
+ * Sets the six floats at D_80104478.
+ *
+ * Worth knowing:
+ *   - The C declares the third and fourth s32: the floats' bits arrive in a2 and a3.
+ */
 #ifdef TARGET_PC
 /* PC: all six parameters are floats. The N64 passes the first two in f12 and f14 and the next two as their bits in a2
  * and a3, which the C's s32 parameters receive and store unchanged into floats. */

@@ -33,6 +33,16 @@ extern s32 D_80106260;
 extern u8 D_80125150[];
 extern u16 D_801254F0[];
 
+/* func_80107D84_ovl2 - name: drawNamePlate(gfx, x, y, alpha, name, secondName, cacheFlags, flags)
+ *
+ * Draws the name (and secondName, when it is not 0, above it) at (x, y) with alpha, through overlay 1's text cache
+ * (func_800DF3BC_ovl1) and func_80107AD0_ovl2; with flag 0x200 a mark (overlay 1's code 0xF0EF) above the name
+ * instead. Then, unless flag 0x200 is set, a title's picture (func_80107C08_ovl2) or the wrestler's second text
+ * (func_8000A8E0, when it is not empty).
+ *
+ * Worth knowing:
+ *   - name and secondName are text keys; the N64 passes them in s32s.
+ */
 #ifdef TARGET_PC
 /* PC: the two texts come as their keys (MenuKey, port_decls.h), which the N64 passes in s32s, and the text addresses
  * that func_800DD740_ovl1 and func_8000A8E0 return become keys too; the list's address goes into its command whole

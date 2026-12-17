@@ -8,6 +8,16 @@ s32 func_800EBE94_ovl1(u16, s32, s32);
 #endif
 extern u16 D_800F8C04[];
 
+/* func_800EBEF8_ovl1 - name: findPartner(code, which)
+ *
+ * Looks code (a wrestler's code: id in the low 12 bits, costume above; 0x704 keeps one more bit) up in the pairs of
+ * D_800F8C04 and returns the second of the pair. At the end of the table (key 0) it returns the default after it,
+ * pv[2], unless func_800EBE94_ovl1(default, which) finds it among the wrestlers in use, then pv[0].
+ *
+ * Worth knowing:
+ *   - "Partner" is inferred (func_800ED28C_ovl1 uses it for the second wrestler of a team).
+ *   - The N64 also passes the key as a third argument, which func_800EBE94_ovl1 never reads.
+ */
 u16 func_800EBEF8_ovl1(s32 arg0, s32 arg1) {
     u16 *pk = D_800F8C04;
     u16 *pv;

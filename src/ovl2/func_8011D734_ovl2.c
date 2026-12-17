@@ -36,6 +36,11 @@ extern Spark D_80150640[];
 extern s16 D_801525B4;
 extern s16 D_801525BA;
 
+/* func_8011D734_ovl2 - name: animateSceneModels(x, y, z)
+ *
+ * Turns each shown scene model to the angles (x, y, z), and scales or spins it by the kind of motion in bits 0 to 5
+ * of its info record's +0x02: pulse, blink, spin, swing.
+ */
 void func_8011D734_ovl2(f32 arg0, f32 arg1, f32 arg2) {
     f32 x;
     f32 y;

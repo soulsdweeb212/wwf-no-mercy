@@ -20,6 +20,11 @@ typedef struct {
 Tex *func_800E0680_ovl1(s32, s32 *, s32 *);
 #endif
 
+/* func_800E0C84_ovl1 - name: loadPicturePalette(gfx, key)
+ *
+ * Writes, at *gfx, the commands that load the picture key's palette (256 colours for 8 bits a texel, 16 for 4) and
+ * returns the address of its texels; 0 when the picture is not loaded yet.
+ */
 #ifdef TARGET_PC
 /* PC: the palette and the texels are pointers (s32 on the N64), the palette's address goes into SETTIMG whole, and
  * the result is the texels' address, which the N64 returns in an s32. */

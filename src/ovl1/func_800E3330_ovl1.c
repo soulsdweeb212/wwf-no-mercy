@@ -10,6 +10,10 @@ void func_800E2AC0_ovl1(u8 *, s32);
 extern u8 *D_800F6134;
 extern u8 *D_80104BD0;
 
+/* func_800E3330_ovl1 - name: packWrestlerIntoImage(id)
+ *
+ * saveWrestler (func_800E31C4_ovl1) without the flash save at the end.
+ */
 void func_800E3330_ovl1(s32 arg0) {
     s32 n = func_8000AE78(arg0);
     s32 i = 0;

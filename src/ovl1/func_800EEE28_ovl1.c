@@ -28,6 +28,12 @@ void func_80133FBC_ovl3(void);
 extern Unk80097EC0 D_80097EC0;
 extern s32 D_800A10EC;
 
+/* func_800EEE28_ovl1 - name: stepRun()
+ *
+ * One step of the run by D_80097EC0 + 0x16: 0 shows the current match, 4 starts the next one (setupRunMatch and
+ * overlay 3's func_80133FBC_ovl3, returning 0x15) or ends, 5 waits for D_800A10EC, 9 records the grid cell of the
+ * finished match in +0xBC and moves on. Returns 0x17 to stay, after scrolling the grid and setting the state.
+ */
 s32 func_800EEE28_ovl1(void) {
     s32 state = D_80097EC0.unk16;
     s32 ret = 0x17;

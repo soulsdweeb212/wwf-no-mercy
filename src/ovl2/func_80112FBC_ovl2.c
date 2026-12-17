@@ -19,6 +19,11 @@ void func_800DDEA4_ovl1(Gfx **, s32, s32, s32, s32);
 u8 *func_80110820_ovl2(s32);
 #endif
 
+/* func_80112FBC_ovl2 - name: drawLetterbox(gfx)
+ *
+ * Draws picture 0xC5 across the middle of the screen (from y 0x18 to 0xD8) and fills the bars above and below it,
+ * and a strip at the right edge, with func_800DDEA4_ovl1.
+ */
 void func_80112FBC_ovl2(Gfx **arg0) {
     Gfx *g = *arg0;
     u8 *img;

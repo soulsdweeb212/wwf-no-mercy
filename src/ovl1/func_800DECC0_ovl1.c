@@ -7,8 +7,18 @@ typedef struct {
 
 void bzero(void *, s32);
 
-/* Second derivatives of the natural cubic spline through the arg1 keys of arg0.
- * The address sum and the do { } while (0) only steer the compiler's choice of registers. */
+/* func_800DECC0_ovl1 - name: splineSecondDerivatives(keys, count, out)
+ *
+ * Works out the second derivatives of the natural cubic spline through count keys (each a value and a time, the
+ * time's low bit left out), into out as doubles (0x100 bytes, cleared first). The ends get 0.
+ *
+ * Terms:
+ *   key   a 16-bit value and a 16-bit time.
+ *
+ * Worth knowing:
+ *   - Its one caller is func_800E1DA8_ovl1 (inferred: the camera paths' tracks).
+ *   - The address sum and the do { } while (0) in its C only steer the compiler's choice of registers.
+ */
 void func_800DECC0_ovl1(Key *arg0, s32 arg1, f64 *arg2) {
     s32 h[34];
     f64 d[33];

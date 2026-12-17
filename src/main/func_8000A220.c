@@ -9,6 +9,11 @@ s32 func_80008214(u32);
 extern u32 D_8009EDD8;
 #endif
 
+/* func_8000A220 - name: textSlotMarkFree(slot)
+ *
+ * Marks a text slot to be freed: its text becomes -1, and a text kept in the block D_8009EDD8 is given back
+ * (func_80008214).
+ */
 #ifdef TARGET_PC
 /* PC: arg0 points to a text slot's first word, its text: an address or a number, a uptr in port_decls.h's TextSlot. A
  * text inside the block D_8009EDD8 is handed to func_80008214 as an address. The slot is then marked with -1, as wide

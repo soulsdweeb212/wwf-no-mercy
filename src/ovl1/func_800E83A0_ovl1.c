@@ -12,6 +12,15 @@ extern u8 *D_800F8800;
 #endif
 extern u16 *D_800F8804;
 
+/* func_800E83A0_ovl1 - name: findText(group, index)
+ *
+ * The address of a text in the text banks (func_800E7188_ovl1 fetches them; NULL when that fails, or when both
+ * arguments are negative). index < 0: text group of bank D_800F8800 (the sixth). Else the text number v, from
+ * func_800E75E0_ovl1(group, index) or, for group < 0, D_800F8804[index]; bank v >> 9, entry v & 0x1FF.
+ *
+ * Terms:
+ *   text bank   resource with 16-bit offsets at its start; text = bank + offset.
+ */
 void *func_800E83A0_ovl1(s32 arg0, s32 arg1) {
     s32 v;
     u8 *base;

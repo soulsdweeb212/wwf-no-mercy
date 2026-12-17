@@ -32,6 +32,10 @@ void func_800DCD28_ovl1(Gfx **, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 Img *func_800DF3BC_ovl1(s32, s32);
 #endif
 
+/* func_800DCF74_ovl1 - name: drawTextWiped(gfx, text, x, y, fade, flags, place)
+ *
+ * Draws a text uncovered by fade (func_800DCD28_ovl1).
+ */
 #ifdef TARGET_PC
 /* PC: text is a MenuKey and its entry port_decls.h's TextSlot (Img on the N64: image +0x04, an s32 there, pitch
  * +0x0C, height +0x0E, width +0x10, which the N64 reads as s16). The lists' addresses go into the commands whole. */

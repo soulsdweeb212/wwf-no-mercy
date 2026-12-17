@@ -99,6 +99,12 @@ extern u8 D_F3748[];
 extern u8 D_F3780[];
 #endif
 
+/* func_80113DE0_ovl2 - name: drawTitleLogo(gfx, picture)
+ *
+ * Draws the three parts of a logo: picture 0xE6 full screen (shaking by a few pixels on some frames of +0xE6), picture
+ * 0xE5 growing in from +0xE4 with two turned copies (func_80112960_ovl2), and picture 0xE7 sweeping across in yellow
+ * on red as +0xE6 advances (inferred: the title's shine).
+ */
 void func_80113DE0_ovl2(Gfx **arg0, Unk80113DE0 *arg1) {
     s32 pad[8];
     u8 *img;

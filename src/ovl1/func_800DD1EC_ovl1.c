@@ -29,6 +29,11 @@ extern Unk80106490 *D_80106490;
 extern s32 D_80106514;
 extern s32 D_80106614;
 
+/* func_800DD1EC_ovl1 - name: menuPagesInit()
+ *
+ * Allocates the 0x60 page slots and the 0x40 pages, frees them all, points each page's list at its own item (one
+ * item), and clears four of overlay 1's counters; then calls func_800F286C_ovl1.
+ */
 #ifdef TARGET_PC
 /* PC: the two tables hold port_decls.h's MenuPageSlot and MenuPage, whose addresses take 8 bytes: the PC allocates
  * 0x60 and 0x40 of them (0x480 and 0x500 bytes on the N64). */

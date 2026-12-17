@@ -7,6 +7,10 @@ s32 func_800E4AF0_ovl1(u8 *p, s32 n);
 u32 func_800E4AF0_ovl1(s32, s32);
 #endif
 
+/* func_800E4B30_ovl1 - name: storeChecksum(sum, data, size)
+ *
+ * Stores the checksum of size bytes of data (func_800E4AF0_ovl1) into sum, its highest byte first.
+ */
 #ifdef TARGET_PC
 /* PC: the data is an address, an s32 on the N64; port_decls.h declares it void *, because each caller passes a record
  * of its own. */

@@ -10,6 +10,10 @@ typedef struct {
 extern Entry D_80104D30[];
 #endif
 
+/* func_800DF28C_ovl1 - name: menuCacheFind(key)
+ *
+ * Returns the cache entry whose key is key, or NULL. Called with -1, it finds a free entry.
+ */
 #ifdef TARGET_PC
 /* PC: the cache's entries are port_decls.h's MenuCacheEntry, and a key is a MenuKey (as wide as a pointer). */
 MenuCacheEntry *func_800DF28C_ovl1(MenuKey key) {
@@ -27,7 +31,6 @@ MenuCacheEntry *func_800DF28C_ovl1(MenuKey key) {
     return e;
 }
 #else
-/* The entry of D_80104D30 whose first word is arg0, or NULL. */
 Entry *func_800DF28C_ovl1(s32 arg0) {
     Entry *e;
     s32 i;

@@ -12,6 +12,11 @@ void func_8000093C(void *);
 void func_8000A1BC(void *);
 #endif
 
+/* func_800DF570_ovl1 - name: menuCacheFree(entry)
+ *
+ * Frees a cache entry: a resource's bytes go back to the heap (unless it was never loaded), a text's slot to the text
+ * table (func_8000A1BC). The entry becomes free (key -1).
+ */
 #ifdef TARGET_PC
 /* PC: the entry is port_decls.h's MenuCacheEntry; menu_key_is_text replaces the N64's test of the key's sign. */
 void func_800DF570_ovl1(MenuCacheEntry *entry) {

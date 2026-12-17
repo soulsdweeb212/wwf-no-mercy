@@ -21,6 +21,16 @@ extern void *D_8010651C;
 extern u8 D_F36C8[];
 #endif
 
+/* func_800DE1E0_ovl1 - name: drawLastFrame(gfx, grey)
+ *
+ * Draws the last frame's image (D_8010651C, which frontEndDraw keeps) over the whole screen as a 16-bit texture: at
+ * its own size when D_800F2958 is 0 (func_800DACD8_ovl1), else shrunk by D_800F2958 pixels on every side
+ * (func_800DB9E8_ovl1). With grey set its colour is the grey D_800F295F, else the byte D_800F295F is its alpha. Then
+ * restores overlay 1's settings (D_800F3840) and ends the display list (0xDF).
+ *
+ * Worth knowing:
+ *   - Called by func_801075DC_ovl2 and overlay 3. "Last frame" is inferred from func_800DA568_ovl1.
+ */
 void func_800DE1E0_ovl1(Gfx **arg0, s32 arg1) {
     Gfx *g = *arg0;
 

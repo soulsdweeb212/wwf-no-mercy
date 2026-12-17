@@ -83,6 +83,16 @@ extern u8 D_800BD5A0;
 extern u8 D_80125150[];
 extern Part *D_801254AC[];
 
+/* func_80108038_ovl2 - name: drawWrestlerScreen(gfx, frameAndFlags, name, secondName)
+ *
+ * Draws the pieces of the current picture (D_801254AC[D_800BD5A0], a list that ends with id 0) around the middle of
+ * the screen, faded in over 0x20 frames and out from frame 0x81 (the frame is the low byte of frameAndFlags), and then
+ * the names under it (func_80107D84_ovl2).
+ *
+ * Worth knowing:
+ *   - Each piece is a 4-bit picture of overlay 1 (func_800E0680_ovl1): its palette follows its 16-byte header,
+ *     its texels the palette's 16 entries.
+ */
 #ifdef TARGET_PC
 /* PC: the picture is overlay 1's MenuPicture (port_decls.h). Its 16-entry palette follows its 16-byte header and its
  * 4-bit texels follow the palette; their addresses go into the commands through DL_ADDR, where the N64 writes each
@@ -146,8 +156,6 @@ void func_80108038_ovl2(Gfx **arg0, s32 arg1, MenuKey name, MenuKey secondName) 
     *arg0 = g;
 }
 #else
-/* Draws the pieces of the current picture around the middle of the screen, faded in and out by the frame count in the low
- * byte of arg1, and then the text under it. */
 void func_80108038_ovl2(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3) {
     Gfx *g = *arg0;
     Part *p = D_801254AC[D_800BD5A0];

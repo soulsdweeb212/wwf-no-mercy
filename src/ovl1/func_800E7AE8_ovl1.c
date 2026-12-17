@@ -5,6 +5,10 @@ s32 func_80008350(u8, s32, s32 *);
 #endif
 extern u8 D_800F6390[];
 
+/* func_800E7AE8_ovl1 - name: packedValue36(packed, index)
+ *
+ * Value index of packValues36's bit stream. 0 for an index of 0x36 or more.
+ */
 #ifdef TARGET_PC
 /* PC: the packed bytes are an address, an s32 on the N64 (port_decls.h). */
 s32 func_800E7AE8_ovl1(u8 *packed, s32 index) {

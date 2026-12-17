@@ -7,6 +7,12 @@ extern s32 D_80104BF0;
 extern s32 D_80104C00;
 extern u16 D_8010663E;
 
+/* func_800E88AC_ovl1 - name: askYesNo(question, row)
+ *
+ * A yes/no question on row row: up or down switches the answer D_80104BF0; A returns 1 on the first answer and -1 on
+ * the second; B moves to the second, and returns -1 when it is there. Draws the question (0xF5F3 at x 0x9B, others at
+ * 0xE0) and the cursor 0xF15B. Sets D_80104C00 to 0x403..0x406 (inferred: the sound to play).
+ */
 s32 func_800E88AC_ovl1(s32 arg0, s32 arg1) {
     s32 r = 0;
 

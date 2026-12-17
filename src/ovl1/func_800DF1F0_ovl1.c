@@ -15,6 +15,21 @@ extern Entry D_80105EA8[];
 extern void *D_80106140;
 #endif
 
+/* func_800DF1F0_ovl1 - name: menuCacheInit()
+ *
+ * Empties overlay 1's cache and its second table, and allocates the two heap blocks that the second and third
+ * tables keep their resources in.
+ *
+ * Terms:
+ *   cache        D_80104D30, 0x80 entries of {key, data, uses, flags}.
+ *   second table D_80105EA8, 0x28 entries of the same kind, for resources kept in rows of the block D_80106140
+ *                (0x9620 bytes: row 0 at its start, row n at 0x20 + n * 0x3C0).
+ *   third table  D_801056F0, 0x12 entries, rows of 0x830 bytes in the block D_80105B70 (0x9360 bytes).
+ *
+ * Worth knowing:
+ *   - It does not empty the third table, D_801056F0.
+ *   - A free entry has key -1, data 0 and flags 0.
+ */
 #ifdef TARGET_PC
 /* PC: the tables' entries are port_decls.h's MenuCacheEntry, whose key and data take 8 bytes each. */
 void func_800DF1F0_ovl1(void) {
@@ -35,7 +50,6 @@ void func_800DF1F0_ovl1(void) {
     D_80105B70 = func_800007D4(0x9360);
 }
 #else
-/* Marks every entry of both slot tables free and allocates their two blocks. */
 void func_800DF1F0_ovl1(void) {
     Entry *e;
     s32 i;

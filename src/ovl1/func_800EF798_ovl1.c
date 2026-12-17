@@ -15,6 +15,12 @@ extern u8 D_102E40[];
 extern u8 D_102ED0[];
 #endif
 
+/* func_800EF798_ovl1 - name: drawBoxFrame(gfx, x, y, w, h, grow)
+ *
+ * Draws a box from (x, y), w by h, through the display lists D_102E40 and D_102ED0 with sixteen vertices moved by
+ * gSPModifyVertex (02180000: XYSCREEN); while grow is below 8 the box grows from its middle and its border is grow
+ * wide.
+ */
 void func_800EF798_ovl1(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     Gfx *g = *arg0;
     s32 n;

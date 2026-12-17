@@ -62,6 +62,11 @@ extern Obj *D_80106128;
 extern Evt D_8014B6B8[4];
 extern Unk8016CDB8 *D_8016CDB8;
 
+/* func_8011A980_ovl2 - name: startWrestlerScripts()
+ *
+ * For each wrestler, from the current scene's word: none (+0x308 = 0x80); a number, whose bits 0 to 11 become his
+ * animation and bits 12 and 13 his flags; or a script, whose first step sets his place, flags and animation.
+ */
 void func_8011A980_ovl2(void) {
     Obj *p;
     Evt *q;

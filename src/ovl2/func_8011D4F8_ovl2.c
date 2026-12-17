@@ -47,6 +47,11 @@ extern u8 D_80131230[];
 extern Unk80150640 D_80150640[32];
 #endif
 
+/* func_8011D4F8_ovl2 - name: initSceneModels()
+ *
+ * Sets up the node D_801055C0 and the 32 scene models of D_80150640 as its hidden children, each with an empty display
+ * list and no siblings yet.
+ */
 #ifdef TARGET_PC
 /* PC: the same steps on port.h's SceneNode and port_decls.h's SceneModel, whose fields the N64 version reaches by
  * their N64 offsets (unk4 is the first child, unk8 the next sibling, unkC the vertices, unk10 the display list). */

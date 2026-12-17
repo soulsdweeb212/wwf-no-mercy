@@ -5,6 +5,11 @@ s32 func_80008350(u8, s32, s32 *);
 #endif
 extern u8 *D_800F5DEC[];
 
+/* func_800E2838_ovl1 - name: unpackFields(packed, fields)
+ *
+ * The other way of packFields (func_800E27A0_ovl1): reads the layout's number (4 bits) into fields[0], then each
+ * field of that layout (D_800F5DEC) into its place in fields.
+ */
 #ifdef TARGET_PC
 /* PC: the packed bytes are an address, an s32 on the N64; port_decls.h declares both places void *, because each
  * caller passes bytes of its own. */

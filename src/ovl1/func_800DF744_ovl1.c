@@ -25,6 +25,12 @@ extern Entry D_80105EA8[];
 extern s32 D_80106140;
 #endif
 
+/* func_800DF744_ovl1 - name: menuCacheLoad()
+ *
+ * Loads every resource that the three tables have claimed but not loaded: in the cache, into a new heap block of the
+ * resource's size; in the second and third tables, into their rows of the blocks D_80106140 and D_80105B70. Clears
+ * each one's "not loaded yet" flag. Stops at the first resource it cannot allocate or load.
+ */
 #ifdef TARGET_PC
 /* PC: the tables' entries are port_decls.h's MenuCacheEntry and the blocks are pointers (s32 on the N64). The
  * resource descriptor is port.h's ResDesc, and func_80003C94 returns it (the N64 passes the address of sp20 for it).

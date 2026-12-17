@@ -15,6 +15,11 @@ s32 func_8000AE38(u8);
 s32 func_800ECEC8_ovl1(s32);
 extern Unk800A3EB0 D_800A3EB0[];
 
+/* func_800ED15C_ovl1 - name: rowPickCode(row)
+ *
+ * The code (id & 0xFFF | costume << 12) of the wrestler kept for row row in D_800A3EB0 (row 7: the second wrestler
+ * of row 1), or 0 when the row is not open (isRowOpen).
+ */
 s32 func_800ED15C_ovl1(s32 arg0) {
     s32 ret = 0;
     s32 idx = 1;

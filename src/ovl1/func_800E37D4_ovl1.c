@@ -41,6 +41,10 @@ extern S800A3E48 D_800A3E48;
 extern u8 D_800F5E48[];
 extern u8 *D_800F6134;
 
+/* func_800E37D4_ovl1 - name: packItems7018()
+ *
+ * The other way of unpackItems7018 (func_800E3664_ovl1), then saves the image (func_80004EE8).
+ */
 void func_800E37D4_ovl1(void) {
     Src *src = D_800A3E48.unk68;
     Dst *dst = (Dst *)(D_800F6134 + 0x7018);

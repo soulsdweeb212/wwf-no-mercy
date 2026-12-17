@@ -50,6 +50,15 @@ extern s32 D_8010666C;
 extern s8 D_80106680;
 extern s32 D_801066DC;
 
+/* func_800DA0B0_ovl1 - name: frontEndInit()
+ *
+ * Starts the front end: sets up the frame records, the heap's blocks, the cache (func_800DF1F0_ovl1), the save data's
+ * tables, both cameras (func_800E19BC_ovl1), the scene (func_800DEAAC_ovl1, not in mode 2), the pages
+ * (func_800DD1EC_ovl1), and calls the first entry of the overlay in the second slot (0x80106760: overlay 2, 3 or 5).
+ *
+ * Terms:
+ *   mode   D_80097FD8, which the overlays test (2 skips the scene; inferred: a mode without the 3D background).
+ */
 void func_800DA0B0_ovl1(void) {
     s32 i;
     s32 j;

@@ -36,6 +36,19 @@ void func_80025C98(s16, s16, s32);
 extern s8 D_800F6330[];
 extern Obj *D_80106128;
 
+/* func_80110398_ovl2 - name: setWrestlerIdleAnim(index)
+ *
+ * Picks the animation a wrestler of the opening should play from the high nibble of his record's flags at +0x26E,
+ * then hands it to the main program: func_80025C98 with -1 or 0 (whether he stands still), func_80024F84 with the
+ * animation number (-1: none).
+ *
+ * Terms:
+ *   wrestler record   one of the four 0x318-byte records at D_80106128 (inferred: the opening's wrestlers).
+ *
+ * Worth knowing:
+ *   - With none of the nibbles 1 to 8 set and bit 2 of +0x26A set, the number comes from D_800F6330 by +0x2E8.
+ *   - The meaning of the animation numbers is not shown (inferred: idle poses).
+ */
 void func_80110398_ovl2(s32 arg0) {
     Obj *p = &D_80106128[arg0];
     s16 f = -1;

@@ -30,6 +30,17 @@ extern s32 D_8015CD04;
 extern Gfx *D_8015CD38;
 extern Gfx D_8015CDA0[2][0x1000];
 
+/* func_80106AB0_ovl2 - name: openingFrame()
+ *
+ * One frame of overlay 2: swaps the two display-list buffers (D_8015CDA0), runs the screen whose number is in
+ * D_800A872C (func_80106944_ovl2), fades the screen in or out by D_801056D0 when D_800457A0 asks for it, and builds the
+ * frame's display lists (func_801075DC_ovl2, func_80107964_ovl2). Returns -1 when the screen is over (it then sets the
+ * next mode in D_800A10B0), else 0.
+ *
+ * Worth knowing:
+ *   - On the title and attract screens (0, 0x51, 0x62) it calls func_8011AFE8_ovl2 without an argument; that function
+ *     reads a0, which still holds the screen number from the test before the call.
+ */
 s32 func_80106AB0_ovl2(void) {
     s32 v;
     s32 n;

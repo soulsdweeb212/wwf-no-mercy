@@ -29,6 +29,11 @@ extern Unk80150640 D_80150640[];
 extern s16 D_801525B4;
 extern s16 D_801525B8;
 
+/* func_8011DC30_ovl2 - name: setModelGroup(group)
+ *
+ * Starts the scene models of group (their info record's +0x01) that have flag 0x20, or with a negative group stops
+ * them all; 0xFF only sets D_801525B8.
+ */
 void func_8011DC30_ovl2(s32 arg0) {
     Unk80150640 *p;
     s32 i;

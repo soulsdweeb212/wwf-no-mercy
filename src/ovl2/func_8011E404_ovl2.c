@@ -52,6 +52,15 @@ extern Spr D_80150640[32];
 #endif
 extern s16 D_801525B4;
 
+/* func_8011E404_ovl2 - name: sortSceneObjects(depth)
+ *
+ * Hides the scene models when they are off, or shows those that have a model; then sets each shown quad's node flags
+ * to 5 or 0 by its depth against depth (inferred: in front of or behind the wrestlers).
+ *
+ * Worth knowing:
+ *   - depth is the result of func_800DA3F4_ovl1, which func_800DA568_ovl1 leaves in a0 for func_800DEC8C_ovl1, which
+ *     passes it on unchanged (defined without parameters).
+ */
 #ifdef TARGET_PC
 /* PC: the same steps through the nodes' SceneNode names (unk10 is the display list, unk14 the work block, unk18 the
  * flags) and the model's first byte by its SceneModelInfo name. */

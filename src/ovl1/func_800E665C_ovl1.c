@@ -15,6 +15,14 @@ s32 func_8000AE78(u16);
 void func_800E37D4_ovl1();
 extern Unk800A3EB0 D_800A3EB0[];
 
+/* func_800E665C_ovl1 - name: setPairPick(mode, id1, costume1, id2, costume2)
+ *
+ * Writes a pair of wrestlers into row mode of D_800A3EB0 (rows of 0x34 bytes): +2 the row of id1, +3 the row of id2
+ * (func_8000AE78), +4 costume1, +5 costume2; then calls func_800E37D4_ovl1.
+ *
+ * Worth knowing:
+ *   - That +4 and +5 are costumes is inferred (func_8000A830 takes them with the wrestler, func_800E66E4_ovl1).
+ */
 void func_800E665C_ovl1(s32 arg0, u16 arg1, s32 arg2, u16 arg3, u8 arg4) {
     Unk800A3EB0 *p = &D_800A3EB0[arg0];
 

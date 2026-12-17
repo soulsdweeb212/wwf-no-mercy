@@ -37,6 +37,11 @@ extern s32 D_8015CCE8;
 extern s32 D_8015CD10;
 extern Evt *D_8016CDB8;
 
+/* func_80118390_ovl2 - name: updateSceneEvents()
+ *
+ * Runs the opening's per-frame events: music and sounds at the frames the tables D_8012FAF4 and D_8012FB7C name, the
+ * scene's caption (func_800DD5A4_ovl1 with the key 0xF511) and the switch to the next scene.
+ */
 void func_80118390_ovl2(void) {
     s32 n = (D_8015CCE0 - D_8015CD10) / 2;
     s32 r = -1;

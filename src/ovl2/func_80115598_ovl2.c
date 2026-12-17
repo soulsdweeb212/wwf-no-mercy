@@ -100,6 +100,11 @@ extern u8 D_F3748[];
 extern u8 D_F3780[];
 #endif
 
+/* func_80115598_ovl2 - name: drawPictureColumn(gfx, picture)
+ *
+ * Draws picture 0xD9 as a line of ten strips of 128 by 16 texels along the angle +0xEE through (+0xE0, +0xE2), and
+ * picture 0xDA in red at the centre.
+ */
 void func_80115598_ovl2(Gfx **arg0, Unk80115598 *arg1) {
     s32 pad[8];
     u8 *img;

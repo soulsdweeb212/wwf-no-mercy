@@ -11,6 +11,10 @@ void func_800E0454_ovl1(s32 *, s32, u16, s32, s32, s32);
 Tex *func_800E0680_ovl1(s32, s32 *, s32 *);
 #endif
 
+/* func_800E0A4C_ovl1 - name: setPictureImageRows(gfx, rows, key, offset)
+ *
+ * As func_800E0958_ovl1 through func_800E0454_ovl1, which also takes a height (rows); the texels start offset bytes in.
+ */
 #ifdef TARGET_PC
 /* PC: the display list's cursor is a Gfx pointer (an s32 on the N64), the texels and the palette are pointers, and
  * the picture's header is a MenuPicture (port_decls.h). The N64 adds offset (arg3) to the texels' address: the PC adds

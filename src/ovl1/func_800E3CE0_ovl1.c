@@ -16,6 +16,10 @@ void func_800082A8(s32, u8, s32, s32 *);
 extern Unk800A84F8 D_800A84F8[];
 extern u8 D_800F5E1C[];
 
+/* func_800E3CE0_ovl1 - name: packEntries84F8(packed)
+ *
+ * The other way of unpackEntries84F8 (func_800E3BC4_ovl1).
+ */
 #ifdef TARGET_PC
 /* PC: the packed entries are an address, an s32 on the N64; port_decls.h declares it void *, because each caller
  * passes bytes of its own. */

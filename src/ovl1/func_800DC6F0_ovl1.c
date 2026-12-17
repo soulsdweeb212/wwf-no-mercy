@@ -24,6 +24,15 @@ void func_800DACD8_ovl1(Gfx **, void *, s32, s32, s32, s32, s32, s32, s32);
 Img *func_800DF3BC_ovl1(s32, s32);
 #endif
 
+/* func_800DC6F0_ovl1 - name: drawText(gfx, text, x, y, fade, textFlags, place)
+ *
+ * Draws a text (a number when the key is not a text) at x, y: finds it in the cache, loads the texts' palette and
+ * draws its image as a textured rectangle (func_800DACD8_ovl1). place moves the point: 0x800 centres it across,
+ * 0x400 down, 0x100 puts the text's right edge there, 0x200 its bottom edge; 0x10 adds 0x8000 to the text's flags.
+ *
+ * Worth knowing:
+ *   - The last argument of func_800DACD8_ovl1, height * (0x200 - fade) / 255, scales the drawn height (inferred).
+ */
 #ifdef TARGET_PC
 /* PC: text is a MenuKey: menu_key_is_text replaces the N64's test of its sign (port_decls.h). A number gets the tag
  * of a number drawn as digits, all its bits kept as the N64's "|= 0xC0000000" keeps them. The text's entry is

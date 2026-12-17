@@ -16,6 +16,15 @@ void func_801085AC_ovl2(Gfx **, s32, s32, s32);
 extern u8 D_F3748[];
 #endif
 
+/* func_80108494_ovl2 - name: drawBackgroundPair(gfx, topPicture, underPicture, topAlpha)
+ *
+ * Draws the background (func_801085AC_ovl2): when topAlpha is below 0xFF, underPicture first at full alpha, then
+ * topPicture over it at topAlpha (inferred: a cross-fade); otherwise topPicture alone. When neither picture is
+ * found it fades the screen to black (func_800DE14C_ovl1, -0x100).
+ *
+ * Worth knowing:
+ *   - func_800E0680_ovl1 gives each picture's header, texels and palette; the N64 keeps the two addresses in an s32[2].
+ */
 #ifdef TARGET_PC
 /* PC: func_800E0680_ovl1 gives the picture as a MenuPicture and its texels and palette as pointers, which the N64
  * keeps in two s32s; func_801085AC_ovl2 takes them with the types of its PC definition. The first command holds the

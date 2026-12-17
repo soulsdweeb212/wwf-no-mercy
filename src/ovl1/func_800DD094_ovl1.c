@@ -18,6 +18,11 @@ void func_800DC8B8_ovl1(Gfx **, s32, s16, s16, s32, u16, u16);
 void func_800DCF74_ovl1(Gfx **, s32, s16, s16, s32, u16, u16);
 #endif
 
+/* func_800DD094_ovl1 - name: drawTextStyled(gfx, text, x, y, fade, flags, place)
+ *
+ * Draws a text in one of four ways chosen by place & 0x3000: 0x1000 grows it in as fade rises (scale 0x140 - fade / 4),
+ * 0x2000 shrinks it in (0x300 - fade * 2), 0x3000 wipes it in (func_800DCF74_ovl1), otherwise func_800DC6F0_ovl1.
+ */
 #ifdef TARGET_PC
 /* PC: text is a MenuKey (port_decls.h), passed on as it is. */
 void func_800DD094_ovl1(Gfx **arg0, MenuKey text, s16 arg2, s16 arg3, s32 arg4, u16 arg5, u16 arg6) {

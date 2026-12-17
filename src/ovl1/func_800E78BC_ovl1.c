@@ -9,6 +9,10 @@ s32 bzero(s32, s32);
 s32 func_800E77D8_ovl1(s32, s32, s32);
 #endif
 
+/* func_800E78BC_ovl1 - name: packMoveValuesTo(values, packed)
+ *
+ * Clears 0xA8 bytes at packed and packs the 0xB0 values into them (packMoveValues).
+ */
 #ifdef TARGET_PC
 /* PC: the values and the packed bytes are addresses, s32s on the N64 (port_decls.h). */
 void func_800E78BC_ovl1(u16 *values, u8 *packed) {

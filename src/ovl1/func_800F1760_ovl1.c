@@ -47,6 +47,14 @@ extern u8 D_F3748[];
 extern u8 D_F3780[];
 #endif
 
+/* func_800F1760_ovl1 - name: drawScoreBox(gfx, x, y, big)
+ *
+ * Draws picture 0x1D9 as a box (bit 0 of big: 0x48 by 0x30, else 0x30 by 0x20) and in it the number D_80097EC0 + 0x18
+ * (func_800F1634_ovl1); in the big box also +0x20 and +0x1C (unless it is -1) and the text D_80103818.
+ *
+ * Worth knowing:
+ *   - That the numbers are scores is inferred (func_800EF190_ovl1 counts +0x18's neighbours up).
+ */
 void func_800F1760_ovl1(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3) {
     Gfx *g = *arg0;
     Img *p;

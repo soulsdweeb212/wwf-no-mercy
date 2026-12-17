@@ -12,6 +12,13 @@ void *func_8000A7D8(u32 a, s32 b);
 Obj *func_8000A7D8();
 #endif
 
+/* func_8000AEE8 - name: teamMemberNumber(team, index)
+ *
+ * The second 16-bit value (+2) of member index of team (func_8000A7D8); the same as func_8000AEC8 for the other half.
+ *
+ * Worth knowing:
+ *   - Its C calls func_8000A7D8 with no arguments: team and index reach it unchanged in a0 and a1.
+ */
 #ifdef TARGET_PC
 /* PC: the N64 function takes no parameters: its caller's a0 and a1 reach func_8000A7D8 unchanged (no instruction
  * before the jal writes them). The PC takes them and passes them on. */

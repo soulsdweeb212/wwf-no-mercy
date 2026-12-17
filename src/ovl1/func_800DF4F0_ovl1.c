@@ -12,6 +12,12 @@ UnkDF28C *func_800DF28C_ovl1(s32);
 void func_8000A1BC(s32);
 #endif
 
+/* func_800DF4F0_ovl1 - name: menuCacheAddText(slot)
+ *
+ * Puts an already drawn text's slot into the cache, as func_800DF344_ovl1 does for a text it draws: finds the entry
+ * whose key is the slot's address and counts one more use, or claims a free one (2 uses, flag "text"). Returns the
+ * slot, or NULL when the cache is full (it then frees the slot).
+ */
 #ifdef TARGET_PC
 /* PC: the argument is a drawn text's TextSlot, an s32 on the N64. The cache keeps it under the slot's address, as
  * func_800DF344_ovl1 does; menu_key_text makes that address a key that menu_key_is_text accepts. */

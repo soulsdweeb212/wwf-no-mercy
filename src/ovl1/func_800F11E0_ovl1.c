@@ -4,6 +4,10 @@
 void func_800DC6F0_ovl1(s32 *, s32, s16, s16, s32, s32, s32);
 #endif
 
+/* func_800F11E0_ovl1 - name: drawTextOpaque(gfx, text, x, y, flags, align)
+ *
+ * func_800DC6F0_ovl1 with alpha 0xFF and the low 16 bits of flags and align.
+ */
 #ifdef TARGET_PC
 /* PC: arg0 is the display-list cursor, a Gfx * (an s32 on the N64), and arg1 the key of the text: its address, or a
  * number tagged 0xC0000000 (port_decls.h, MenuKey), as func_800DC6F0_ovl1 takes them. */

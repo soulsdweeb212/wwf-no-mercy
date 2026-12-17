@@ -12,6 +12,10 @@ void func_800DF994_ovl1(s32 *, s32, u16, u16, u16 *, u16 *);
 Tex *func_800E0760_ovl1(s32, s32);
 #endif
 
+/* func_800E0804_ovl1 - name: loadRowPicture(gfx, id, row)
+ *
+ * As func_800E06D8_ovl1, for a picture kept in a row of the third table (func_800E0760_ovl1).
+ */
 #ifdef TARGET_PC
 /* PC: the display list's cursor is a Gfx pointer (an s32 on the N64), and the picture's header is a MenuPicture
  * (port_decls.h). The N64 passes the palette's end, where the texels start, as func_800DF994_ovl1's texels. */
