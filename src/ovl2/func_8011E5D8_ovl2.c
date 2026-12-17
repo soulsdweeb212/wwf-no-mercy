@@ -38,7 +38,9 @@ typedef struct {
 
 f32 sqrtf(f32);
 void func_80035D50(f32 (*)[4], f32, f32, f32, f32, f32, f32, f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80038B20 */
 void func_80038B20(f32 (*)[4], f32, f32, f32, f32 *, f32 *, f32 *);
+#endif
 s32 func_800DF040_ovl1(s32, s32);
 s32 func_8010F058_ovl2(s32, s32, s32);
 extern Obj *D_80106128;

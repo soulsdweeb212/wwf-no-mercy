@@ -28,8 +28,10 @@ typedef struct {
 } Unk800E3934;
 
 void bcopy(void *, void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E3934_ovl1 (it returns void *) and func_800ECDCC_ovl1 */
 Unk800E3934 *func_800E3934_ovl1(void);
 u32 func_800ECDCC_ovl1(u16);
+#endif
 extern Unk80097EC0 D_80097EC0;
 
 u16 func_800ECEF0_ovl1(void) {

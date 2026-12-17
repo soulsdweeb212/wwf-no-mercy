@@ -6,6 +6,10 @@ typedef struct {
     s16 unkE;
 } Key;
 
+#ifdef TARGET_PC
+/* PC: the records of D_8015C908 are port_decls.h's ScenePicture, whose node takes more room on the PC. */
+typedef ScenePicture Node;
+#else
 typedef struct {
     u8 pad0[0xDC];
     Key *unkDC;
@@ -19,6 +23,7 @@ typedef struct {
     s16 unkEC;
     s16 unkEE;
 } Node;
+#endif
 
 typedef struct {
     u8 unk0;
@@ -33,7 +38,9 @@ void func_80118E54_ovl2(Node *, s32, s32, s32, s32);
 void func_80118F74_ovl2(Node *, s32);
 extern s16 D_8014B72E;
 extern s32 D_8015C8E4;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_8015C908 */
 extern Node D_8015C908[4];
+#endif
 extern s32 D_8015CCF8;
 extern s32 D_8015CD44;
 extern s32 D_8015CD8C;

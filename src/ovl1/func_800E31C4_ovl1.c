@@ -2,10 +2,12 @@
 
 void func_80004EE8(void);
 s32 func_8000AE78(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares these four functions */
 s32 func_8000B4B8(s32, s32);
 s32 func_8000B5E8(s32);
 void func_800E299C_ovl1(u8 *, s32);
 void func_800E2AC0_ovl1(u8 *, s32);
+#endif
 extern u8 *D_800F6134;
 extern u8 *D_80104BD0;
 

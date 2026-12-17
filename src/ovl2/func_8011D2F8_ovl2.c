@@ -1,5 +1,14 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 5 uses 0x80150640 for a variable of its own; overlay 2's is D_80150640_ovl2. */
+#define D_80150640 D_80150640_ovl2
+#endif
 
+#ifdef TARGET_PC
+/* PC: the records of D_80150640 are port_decls.h's SceneModel, whose node takes more room on the PC: unk10 is its
+ * node's next sibling and unk20 its node's flags (unk18). */
+typedef SceneModel Spr;
+#else
 typedef struct {
     u8 pad0[0x10];
     s32 unk10;
@@ -7,6 +16,7 @@ typedef struct {
     u8 unk20;
     u8 pad21[0xD3];
 } Spr;
+#endif
 
 typedef struct {
     s32 unk0;
@@ -19,7 +29,9 @@ s32 func_8011D05C_ovl2(Unk80132CC0 *, Spr *, s32, s32);
 extern s32 D_800F5510;
 extern Unk80132CC0 D_80132CC0[];
 extern s32 D_8014E634;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80150640_ovl2 */
 extern Spr D_80150640[];
+#endif
 extern s16 D_801525B4;
 extern s16 D_801525B8;
 extern s16 D_801525BA;
@@ -79,8 +91,14 @@ void func_8011D2F8_ovl2(s32 arg0, s32 arg1, s32 arg2) {
         }
     }
     for (i = D_801525B4; i < 32; i++, p++) {
+#ifdef TARGET_PC
+        /* PC: the node's fields by their SceneNode names; the N64 clears the next sibling's address as an s32. */
+        p->node.unk18 |= 0x80;
+        p->node.next = NULL;
+#else
         p->unk20 |= 0x80;
         p->unk10 = 0;
+#endif
     }
     if (D_800F5510 != 0) {
         func_8011B62C_ovl2();

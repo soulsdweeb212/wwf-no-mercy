@@ -29,7 +29,9 @@ typedef struct {
     u8 pad30E[0xA];
 } Obj;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80024F84 */
 void func_80024F84(s16, s16, s32, s32);
+#endif
 void func_80025C98(s16, s16, s32);
 extern s8 D_800F6330[];
 extern Obj *D_80106128;

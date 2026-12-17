@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 void func_8000A470(s32);
 void func_80017C64(s32, s32, s32);
@@ -12,7 +14,9 @@ void func_800DF694_ovl1(void);
 void func_80106944_ovl2(void);
 void func_801075DC_ovl2(Gfx **, s32, s32);
 void func_80107964_ovl2(Gfx **);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8011AFE8_ovl2 with the parameter of its definition */
 void func_8011AFE8_ovl2(void);
+#endif
 extern s32 D_800457A0;
 extern s32 D_800A10B0;
 extern s32 D_800A872C;
@@ -59,7 +63,13 @@ s32 func_80106AB0_ovl2(void) {
         }
     } else if (!(D_800A10B0 & 0x30)) {
         if (D_800A872C == 0 || D_800A872C == 0x51 || D_800A872C == 0x62) {
+#ifdef TARGET_PC
+            /* PC: the N64 call passes no argument, but func_8011AFE8_ovl2 reads a0, which still holds D_800A872C: the
+             * test above loaded it there, and nothing writes a0 before the jal on either path. The PC passes it. */
+            func_8011AFE8_ovl2(D_800A872C);
+#else
             func_8011AFE8_ovl2();
+#endif
             if (D_800A872C == 0 && D_8015C8E4 != 0 && (D_8010663E & 0x9000)) {
                 D_800457A0 = 1;
             }

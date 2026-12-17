@@ -1,5 +1,9 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the records of D_8014B730 are port_decls.h's SceneQuad, whose node takes more room on the PC. */
+typedef SceneQuad Slot;
+#else
 typedef struct {
     u8 pad0[0x160];
     s16 unk160;
@@ -14,8 +18,11 @@ typedef struct {
     s16 unk172;
     s32 unk174;
 } Slot;
+#endif
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_8014B730 */
 extern Slot D_8014B730[32];
+#endif
 
 s32 func_8011B6A8_ovl2(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     Slot *p;

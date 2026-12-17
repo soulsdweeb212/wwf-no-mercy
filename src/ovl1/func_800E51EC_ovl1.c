@@ -13,6 +13,18 @@ extern s32 D_80104BC8;
 
 s32 func_8003A050(s32 *, u16, s32, void *, void *);
 
+#ifdef TARGET_PC
+/* PC: the N64 version is void and leaves osPfsDeleteFile's (func_8003A050's) result in v0 (asm: no instruction
+ * writes v0 after the jal); func_800E522C_ovl1 reads it, so the PC version returns it. port_decls.h declares the
+ * file's entry void *, because its caller has no view of it. */
+s32 func_800E51EC_ovl1(void *file) {
+    Obj *obj = file;
+
+    D_80104BC8 = func_8003A050(D_80104B60, obj->unk8, obj->unk4, obj->unkE, obj->unkA);
+    return D_80104BC8;
+}
+#else
 void func_800E51EC_ovl1(Obj *obj) {
     D_80104BC8 = func_8003A050(D_80104B60, obj->unk8, obj->unk4, obj->unkE, obj->unkA);
 }
+#endif

@@ -154,6 +154,16 @@ static inline uintptr_t port_dl_addr(const void *p) {
 }
 #define DL_ADDR(p) port_dl_addr((const void *)(p))
 
+/* port_dl_write_addr(command, word0, address): writes one display-list command whose second word holds an address
+ * (another display list to call, vertices, a texture, a palette), PC only. word0 is the first word as the N64 code
+ * writes it (G_DL 0xDE..., G_VTX 0x04..., G_SETTIMG 0xFD...); address goes through DL_ADDR above. The N64 code writes
+ * such a command with its own macro and the address as a number; a PC block calls this instead, one command a line,
+ * with a comment that names the command. */
+static inline void port_dl_write_addr(Gfx *command, u32 word0, const void *address) {
+    command->w0 = word0;
+    command->w1 = DL_ADDR(address);
+}
+
 /* ---- PC only: the ROM loader and the heap ---- */
 
 /* A ROM address: an offset into the cartridge image, which the N64 code hands to the PI DMA. On PC the port keeps the

@@ -32,7 +32,12 @@ typedef struct Node {
     s32 unk4;
     struct Node *unk8;
     u8 *unkC;
+#ifdef TARGET_PC
+    /* PC: the node's display list, a list of port.h's commands (port.h's SceneNode calls it dl). */
+    Gfx *unk10;
+#else
     u8 *unk10;
+#endif
     Light *unk14;
     u8 unk18;
     u8 unk19;
@@ -64,7 +69,9 @@ typedef struct {
 void func_80001684(Node *, s32);
 s32 func_80036110(void);
 void func_80035D50(f32 (*)[4], f32, f32, f32, f32, f32, f32, f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares the display list D_800F3DA0 */
 extern u8 D_800F3DA0[];
+#endif
 extern Model D_801318A0[];
 extern s16 D_801525B4;
 extern s16 D_801525BA;

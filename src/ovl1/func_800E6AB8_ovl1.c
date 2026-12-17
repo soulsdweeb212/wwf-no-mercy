@@ -20,14 +20,18 @@ typedef struct {
     u8 pad30C[0xC];
 } Ent;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000AA24 and func_8000B530 */
 u16 func_8000AA24(s16, s16);
 s32 func_8000B530(s16, s16);
+#endif
 void func_800148F0(s16, u8 *, s16);
 void func_80014D7C(s16, s32);
 void func_80014E44(s16, s32);
 void func_80017148(s16, s16);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8001AC44 and func_80024F84 */
 void func_8001AC44(s32, u8 *);
 void func_80024F84(s16, s16, s32, s32);
+#endif
 s32 func_800E6540_ovl1(Ent *, s32);
 void func_800E65E8_ovl1(Ent *, s32);
 void func_800E6824_ovl1(s32);

@@ -6,7 +6,9 @@ typedef struct {
     u16 unk2;
 } Arg;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800DF3BC_ovl1 */
 void func_800DF3BC_ovl1(s32, s32);
+#endif
 extern s32 D_800F295C;
 extern u16 D_8013111C[];
 extern s16 D_8014B72C;

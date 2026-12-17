@@ -28,7 +28,12 @@ typedef struct {
     u16 unkA;
 } E800FBE68;
 
+#ifdef TARGET_PC
+/* PC: the definition's parameters, five s32; the N64 caller passes the fourth as a u8. */
+s32 func_800EC354_ovl1(s32, s32, s32, s32, s32);
+#else
 s32 func_800EC354_ovl1(s32, s32, s32, u8, s32);
+#endif
 extern S80097EC0 D_80097EC0;
 extern S800A9478 D_800A9478;
 extern E800FBE68 D_800FBE68[];

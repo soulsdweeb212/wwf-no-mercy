@@ -8,8 +8,39 @@ typedef struct {
 } Unk8010581C;
 
 s32 func_800DD2C8_ovl1(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_8010581C */
 extern Unk8010581C *D_8010581C;
+#endif
 
+#ifdef TARGET_PC
+/* PC: the slots are port_decls.h's MenuPageSlot, and the page is a pointer (an s32 on the N64). */
+s32 func_800DD328_ovl1(MenuPage *page, s32 flags) {
+    MenuPageSlot *e;
+    s32 i;
+
+    for (i = 0, e = D_8010581C; i < 0x60; i++, e++) {
+        if (e->page == page && (e->flags & ~7) == (flags & ~7)) {
+            e->flags = flags;
+            e->alpha += func_800DD2C8_ovl1(flags & 0xFFFF, 0x20);
+            if (e->alpha >= 0xFF) {
+                e->alpha = 0xFF;
+            }
+            e->asked = 1;
+            return -1;
+        }
+    }
+    for (i = 0, e = D_8010581C; i < 0x60; i++, e++) {
+        if (e->page == NULL) {
+            e->page = page;
+            e->flags = flags;
+            e->asked = 1;
+            e->alpha = func_800DD2C8_ovl1(e->flags, 0x20);
+            return -1;
+        }
+    }
+    return 0;
+}
+#else
 s32 func_800DD328_ovl1(s32 arg0, s32 arg1) {
     Unk8010581C *e;
     s32 i;
@@ -36,3 +67,4 @@ s32 func_800DD328_ovl1(s32 arg0, s32 arg1) {
     }
     return 0;
 }
+#endif

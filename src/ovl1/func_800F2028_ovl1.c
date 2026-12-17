@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 typedef struct {
     u8 unk0;
@@ -47,14 +49,26 @@ typedef struct {
 
 u8 *func_80007FF8(u8 *);
 s32 func_8000805C(u8 *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000A830 and func_800DD740_ovl1 */
 u8 *func_8000A830(u16, u8);
 u8 *func_800DD740_ovl1(s32);
+#endif
 void func_800DDEA4_ovl1(Gfx **, s32, s32, s32, s32);
+#ifdef TARGET_PC
+/* PC: port_decls.h declares func_800EFCC4_ovl1. The three below take the text as their PC definitions do: a key that
+ * holds its address whole, or a number (port_decls.h, MenuKey; func_800F0EA0_ovl1 tests it with TEXT_IS_NUMBER, for
+ * which a MenuKey's tagged number counts as a number too). */
+void func_800F0EA0_ovl1(Gfx **gfx, MenuKey text, s32 x, s32 y, s32 scale, s32 flags);
+u8 *func_800F117C_ovl1(s32);
+void func_800F11E0_ovl1(Gfx **, MenuKey, s16, s16, s32, s32);
+void func_800F1240_ovl1(Gfx **, MenuKey, s32, s32, s32, s32, s32);
+#else
 void func_800EFCC4_ovl1(Gfx **, u8 *, s32, s32, s32, s32);
 void func_800F0EA0_ovl1(Gfx **, u8 *, s32, s32, s32, s32);
 u8 *func_800F117C_ovl1(s32);
 void func_800F11E0_ovl1(Gfx **, u8 *, s32, s32, s32, s32);
 void func_800F1240_ovl1(Gfx **, u8 *, s32, s32, s32, s32, s32);
+#endif
 void func_800F1760_ovl1(Gfx **, s32, s32, s32);
 void func_800F1B90_ovl1(Gfx **, s32, s32, s32);
 extern S80097EC0 D_80097EC0;
@@ -141,25 +155,58 @@ void func_800F2028_ovl1(Gfx **arg0) {
         GW(g++, 0xFB000000, 0xFFFFFF00);
         switch (i) {
         case 0:
+#ifdef TARGET_PC
+            /* PC: the text's address goes into the key whole (port_decls.h, MenuKey). */
+            func_800F1240_ovl1(&g, menu_key_text(func_800DD740_ovl1(D_80097EC0.unk11 + 0xF6A8)), x, y, 0xF0, 0x8030,
+                               flags);
+#else
             func_800F1240_ovl1(&g, func_800DD740_ovl1(D_80097EC0.unk11 + 0xF6A8), x, y, 0xF0, 0x8030, flags);
+#endif
             break;
         case 1:
+#ifdef TARGET_PC
+            /* PC: as above. */
+            func_800F11E0_ovl1(&g, menu_key_text(func_800F117C_ovl1(D_80097EC0.unk10)), x, y, 0x8030, flags);
+#else
             func_800F11E0_ovl1(&g, func_800F117C_ovl1(D_80097EC0.unk10), x, y, 0x8030, flags);
+#endif
             break;
         case 2:
             if (D_80097EC0.unk11 == 1) {
+#ifdef TARGET_PC
+                /* PC: as above. */
+                func_800F1240_ovl1(&g, menu_key_text(func_8000A830(D_80097EC0.unk2E, D_80097EC0.unk3D)), x, y + 0x18,
+                                   0xF0, 0x8030, flags);
+#else
                 func_800F1240_ovl1(&g, func_8000A830(D_80097EC0.unk2E, D_80097EC0.unk3D), x, y + 0x18, 0xF0, 0x8030, flags);
+#endif
             }
+#ifdef TARGET_PC
+            /* PC: as above. */
+            func_800F1240_ovl1(&g, menu_key_text(func_8000A830(D_80097EC0.unk2C, D_80097EC0.unk3C)), x, y, 0xF0,
+                               0x8030, flags);
+#else
             func_800F1240_ovl1(&g, func_8000A830(D_80097EC0.unk2C, D_80097EC0.unk3C), x, y, 0xF0, 0x8030, flags);
+#endif
             break;
         case 3:
             func_800F1760_ovl1(&g, x, y, flags);
             break;
         case 4:
+#ifdef TARGET_PC
+            /* PC: as above. */
+            func_800F0EA0_ovl1(&g, menu_key_text(func_800F117C_ovl1(D_80097EC0.unk10)), x, y, 0x150, flags);
+#else
             func_800F0EA0_ovl1(&g, func_800F117C_ovl1(D_80097EC0.unk10), x, y, 0x150, flags);
+#endif
             break;
         case 5:
+#ifdef TARGET_PC
+            /* PC: as above. */
+            func_800F0EA0_ovl1(&g, menu_key_text(func_800DD740_ovl1(D_80097EC0.unk54->unk0)), x, y, 0x100, flags);
+#else
             func_800F0EA0_ovl1(&g, func_800DD740_ovl1(D_80097EC0.unk54->unk0), x, y, 0x100, flags);
+#endif
             break;
         case 6:
             str = func_800DD740_ovl1(D_80097EC0.unk54->unk4);
@@ -180,26 +227,55 @@ void func_800F2028_ovl1(Gfx **arg0) {
                 if (i != 0) {
                     str = func_80007FF8(str);
                 }
+#ifdef TARGET_PC
+                /* PC: as above. */
+                func_800F11E0_ovl1(&g, menu_key_text(str), x, y, 0x31, 0x800);
+#else
                 func_800F11E0_ovl1(&g, str, x, y, 0x31, 0x800);
+#endif
             }
             if (D_80097EC0.unk54->unkF & 0xF) {
                 y += 8;
                 i = (D_80097EC0.unk54->unkF & 0xF) - D_80097EC0.unk13;
+#ifdef TARGET_PC
+                /* PC: as above; a number goes through menu_key_number. */
+                func_800F11E0_ovl1(&g, menu_key_text(func_800DD740_ovl1(0xF6A7)), x + 0x40, y, 0x30, 0x100);
+                func_800F11E0_ovl1(&g, menu_key_number(i), x + 0x48, y, (i == 0) ? 0x130 : 0x30, 0);
+#else
                 func_800F11E0_ovl1(&g, func_800DD740_ovl1(0xF6A7), x + 0x40, y, 0x30, 0x100);
                 func_800F11E0_ovl1(&g, (u8 *)(i | 0xC0000000), x + 0x48, y, (i == 0) ? 0x130 : 0x30, 0);
+#endif
             }
             break;
         case 9:
+#ifdef TARGET_PC
+            /* PC: as above. */
+            func_800F11E0_ovl1(&g, menu_key_text(func_800DD740_ovl1(0xF6A1)), x, y, 0x8000, 0x800);
+#else
             func_800F11E0_ovl1(&g, func_800DD740_ovl1(0xF6A1), x, y, 0x8000, 0x800);
+#endif
             break;
         case 10:
+#ifdef TARGET_PC
+            /* PC: as above; a number goes through menu_key_number. */
+            func_800F11E0_ovl1(&g, menu_key_text(func_800DD740_ovl1(0xF6A2)), x, y, 0x8030, 0x100);
+            func_800F11E0_ovl1(&g, menu_key_text(func_800DD740_ovl1(0xF6A3)), x + 8, y + 0xA, 0x30, 0);
+            func_800F11E0_ovl1(&g, menu_key_number((D_80097EC0.unk54->unkF & 0xF) - D_80097EC0.unk13), x + 0x30,
+                               y + 0xA, 0x30, 0);
+#else
             func_800F11E0_ovl1(&g, func_800DD740_ovl1(0xF6A2), x, y, 0x8030, 0x100);
             func_800F11E0_ovl1(&g, func_800DD740_ovl1(0xF6A3), x + 8, y + 0xA, 0x30, 0);
             func_800F11E0_ovl1(&g, (u8 *)(((D_80097EC0.unk54->unkF & 0xF) - D_80097EC0.unk13) | 0xC0000000), x + 0x30, y + 0xA, 0x30, 0);
+#endif
             func_800EFCC4_ovl1(&g, func_800DD740_ovl1(0xF6A4), x, y + 0x20, D_801066D8, 0);
             break;
         case 11:
+#ifdef TARGET_PC
+            /* PC: as above. */
+            func_800F0EA0_ovl1(&g, menu_key_text(func_800DD740_ovl1(0xF6A5)), x, y, 0x200, 0xC00);
+#else
             func_800F0EA0_ovl1(&g, func_800DD740_ovl1(0xF6A5), x, y, 0x200, 0xC00);
+#endif
             break;
         case 7:
             func_800F1B90_ovl1(&g, x - D_80106434, y - D_801064D8, alpha);
@@ -210,8 +286,14 @@ void func_800F2028_ovl1(Gfx **arg0) {
             func_800DDEA4_ovl1(&g, 0, 0, 0x1DF, 0xEF);
             GW(g++, 0xE7000000, 0);
             GW(g++, 0xFA000000, alpha);
+#ifdef TARGET_PC
+            /* PC: as above. */
+            func_800F11E0_ovl1(&g, menu_key_text(func_800DD740_ovl1(0xF69C)), x, y, 0x8030, 0xC00);
+            func_800F11E0_ovl1(&g, menu_key_text(func_800DD740_ovl1(0xF69D)), x, y + 0x18, 0x8030, 0xC00);
+#else
             func_800F11E0_ovl1(&g, func_800DD740_ovl1(0xF69C), x, y, 0x8030, 0xC00);
             func_800F11E0_ovl1(&g, func_800DD740_ovl1(0xF69D), x, y + 0x18, 0x8030, 0xC00);
+#endif
             func_800EFCC4_ovl1(&g, func_800DD740_ovl1(0xF6A4), x, y + 0x2C, D_801066D8, 0);
             break;
         }

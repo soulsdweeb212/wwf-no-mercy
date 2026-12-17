@@ -11,10 +11,14 @@ typedef struct {
 } S80097EC0;
 
 s32 func_80118064_ovl3(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800173C0 */
 void func_800173C0(s16);
+#endif
 void func_8000A470(s32);
 void func_8000A4DC(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800DD5A4_ovl1 */
 void func_800DD5A4_ovl1(s32, s32, s32, s32, s32);
+#endif
 void func_800DD668_ovl1(s32, s32, s32);
 void func_800E2CAC_ovl1(void);
 void func_800E4F80_ovl1(s32);
@@ -43,7 +47,12 @@ void func_800EA5D0_ovl1(s32);
 s32 func_800EA5F0_ovl1(void);
 void func_800EF258_ovl1(void);
 void func_800F2860_ovl1(s16);
+#ifdef TARGET_PC
+/* PC: func_801091F0_ovl3 returns an s8, as its definition does. */
+s8 func_801091F0_ovl3(void);
+#else
 s32 func_801091F0_ovl3(void);
+#endif
 void func_801100B4_ovl3(s32);
 void func_8012D2EC_ovl3(s32);
 s32 func_80130B38_ovl3(s32, void *);

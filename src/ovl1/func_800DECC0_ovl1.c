@@ -15,7 +15,9 @@ void func_800DECC0_ovl1(Key *arg0, s32 arg1, f64 *arg2) {
     s32 m;
     s32 i;
     f32 t;
+#ifndef TARGET_PC /* on PC, the address needs no s32 sum (below) */
     s32 addr;
+#endif
 
     bzero(arg2, 0x100);
     m = arg1 - 1;
@@ -35,8 +37,14 @@ void func_800DECC0_ovl1(Key *arg0, s32 arg1, f64 *arg2) {
     arg2[m - 2] = arg2[m - 2] - h[m - 2] * arg2[m - 1];
     i = m - 2;
     if (i > 0) {
+#ifdef TARGET_PC
+        /* PC: arg2 moves to its entry i. The N64 C forms that address as an s32 sum, which steers its compiler's
+         * choice of registers; a pointer does not fit an s32 on the PC. */
+        arg2 = arg2 + i;
+#else
         addr = i * 8 + (s32)arg2;
         arg2 = (f64 *)addr;
+#endif
         do {
             arg2[0] = (arg2[0] - h[i] * arg2[1]) / d[i];
             i--;

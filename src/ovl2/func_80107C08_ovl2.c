@@ -8,7 +8,9 @@ typedef struct {
     u8 pad4[0x30];
 } Title;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000AE38 */
 s32 func_8000AE38(u8);
+#endif
 extern s8 D_80091CB5[];
 extern u8 D_80097EB8[];
 extern Title D_800A3EB2[];

@@ -1,6 +1,8 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800173C0 */
 void func_800173C0(s16);
+#endif
 void func_80017444(s32);
 void func_800176E8(s32);
 void func_80018210(s32);
@@ -10,7 +12,9 @@ void func_80018240(void);
 void func_80018248(void);
 void func_8001B3E4(s32);
 void func_8001E7A4(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800DD5A4_ovl1 */
 void func_800DD5A4_ovl1(s32, s32, s32, s32, s32);
+#endif
 void func_800DD668_ovl1(s32, s32, s32);
 void func_800E1FE0_ovl1(s32, s32);
 void func_800E61FC_ovl1(s32, s32, s32, s32, s32, s32);
@@ -18,7 +22,9 @@ s32 func_800E87E0_ovl1(s32, s32);
 s32 func_800E8A14_ovl1(s32);
 void func_80108910_ovl2(void);
 void func_80108954_ovl2(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801089B4_ovl2 */
 s32 func_801089B4_ovl2(s32);
+#endif
 void func_801089E8_ovl2(s32);
 void func_80108E28_ovl2(s32);
 void func_80108FF4_ovl2(s32);
@@ -47,7 +53,9 @@ void func_8011E304_ovl2(s32, s32, s32, s32);
 void func_8011E3AC_ovl2(s32, s32);
 extern s32 D_800457A0;
 extern s16 D_800457A6;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80047EB0 */
 extern s16 D_80047EB0;
+#endif
 extern s32 D_8009ED18;
 extern s32 D_8009ED1C;
 extern s16 D_8009EDD4;
@@ -398,10 +406,27 @@ void func_8010B778_ovl2(s32 arg0) {
             case 4:
             case 5:
             case 6:
+#ifdef TARGET_PC
+                /* PC: the record's address goes to func_800DD5A4_ovl1 as the key of a text (MenuKey, port_decls.h);
+                 * the N64 passes the address itself. */
+                {
+                    MenuKey name = menu_key_text(func_801089B4_ovl2(D_80133B94));
+                    func_800DD5A4_ovl1(name, 0xF0, 0xB4, 0x8030, 0x800);
+                }
+#else
                 func_800DD5A4_ovl1(func_801089B4_ovl2(D_80133B94), 0xF0, 0xB4, 0x8030, 0x800);
+#endif
                 break;
             case 7:
+#ifdef TARGET_PC
+                /* PC: the record's address as a text's key, as above. */
+                {
+                    MenuKey name = menu_key_text(func_801089B4_ovl2(D_80133B94));
+                    func_800DD5A4_ovl1(name, 0xF0, 0xB4, 0x8030, 0x800);
+                }
+#else
                 func_800DD5A4_ovl1(func_801089B4_ovl2(D_80133B94), 0xF0, 0xB4, 0x8030, 0x800);
+#endif
                 if (func_80018220(-1) < 0) {
                     D_8009ED18 = 0;
                     D_80106620[D_80133B94] = 8;

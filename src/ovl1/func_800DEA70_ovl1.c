@@ -1,8 +1,15 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the type of func_80002268's definition (a scene's root node). */
+void func_80002268(void *);
+#else
 s32 func_80002268(s32 *);
+#endif
 s32 func_8011BC40_ovl2();
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_801055C0 */
 extern s32 D_801055C0;
+#endif
 extern s16 D_8010648C;
 
 void func_800DEA70_ovl1(void) {

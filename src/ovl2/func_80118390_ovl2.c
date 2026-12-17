@@ -8,7 +8,9 @@ typedef struct {
     u8 pad8[0x14];
 } Evt;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800DD5A4_ovl1 */
 void func_800DD5A4_ovl1(s32, s32, s32, s32, s32);
+#endif
 void func_800E1FE0_ovl1(s32, s32);
 void func_800E61FC_ovl1(s32, s32, s32, s32, s32, s32);
 s32 func_80106E20_ovl2(void);

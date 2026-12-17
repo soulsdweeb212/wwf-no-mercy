@@ -8,7 +8,9 @@ typedef struct {
     s32 unk18;
 } S80097EC0;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800173C0 */
 void func_800173C0(s32);
+#endif
 s32 func_80017568(s32);
 s32 func_80036110(void);
 s32 func_800E1DA8_ovl1(s32, s32);

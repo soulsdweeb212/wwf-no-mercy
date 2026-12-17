@@ -1,10 +1,17 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
+#ifdef TARGET_PC
+/* PC: what func_800DF3BC_ovl1 gives for a text is port_decls.h's TextSlot: unk4 is its image, unkC its pitch, unkE its
+ * height and unk10 its width. */
+typedef TextSlot Img;
+#else
 typedef struct {
     s32 unk0;
     void *unk4;
@@ -13,6 +20,7 @@ typedef struct {
     s16 unkE;
     s16 unk10;
 } Img;
+#endif
 
 typedef struct {
     u8 pad0[0xE6];
@@ -27,10 +35,12 @@ typedef struct {
     _g->w1 = (_SHIFTL(ulx, 14, 10) | _SHIFTL(uly, 2, 10)); }
 
 void func_8000A3B8(Gfx **);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000A888, func_8000AE38, func_800DACD8_ovl1 and func_800DF3BC_ovl1 */
 s32 func_8000A888(s32, s32);
 s32 func_8000AE38(s32);
 void func_800DACD8_ovl1(Gfx **, void *, s32, s32, s32, s32, s32, s32, s32);
 Img *func_800DF3BC_ovl1(s32, s32);
+#endif
 void func_801113B4_ovl2(Gfx **, s32, s32);
 void func_80111650_ovl2(Gfx **, Unk80111960 *);
 
@@ -75,10 +85,20 @@ void func_80111960_ovl2(Gfx **arg0, Unk80111960 *arg1) {
         r = 0x1C0;
     }
     for (i = 0; i < 8; i++) {
+#ifdef TARGET_PC
+        /* PC: func_8000A888 gives the text's address, which overlay 1 is asked for by its key (menu_key_text,
+         * port_decls.h); the N64 passes the address itself. The text's fields are read by their TextSlot names. */
+        u8 *text = func_8000A888(func_8000AE38((arg1->unkE6 + i) % 64 + 1), 0);
+        p = func_800DF3BC_ovl1(menu_key_text(text), 0);
+        if (p != NULL) {
+            func_800DACD8_ovl1(&g, p->image, 0, r - p->width, i * 0x14 + 0x28, p->pitch, p->height, p->pitch, p->height);
+        }
+#else
         p = func_800DF3BC_ovl1(func_8000A888(func_8000AE38((arg1->unkE6 + i) % 64 + 1), 0), 0);
         if (p != NULL) {
             func_800DACD8_ovl1(&g, p->unk4, 0, r - p->unk10, i * 0x14 + 0x28, p->unkC, p->unkE, p->unkC, p->unkE);
         }
+#endif
     }
     if (arg1->unkE6 < 8) {
         r = arg1->unkE6 * 8;

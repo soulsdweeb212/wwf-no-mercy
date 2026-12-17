@@ -73,9 +73,18 @@ void func_8011A980_ovl2(void) {
         q->unk0 = s;
         if (s == NULL) {
             p->unk308 = 0x80;
+#ifdef TARGET_PC
+        /* PC: the word is a number, not a script's address, which the N64 tells by its sign (port_decls.h,
+         * scene_word_is_address); its two codes are read from the number. */
+        } else if (!scene_word_is_address((uptr)s)) {
+            uptr code = (uptr)s;
+            p->unk268 = code & 0xFFF;
+            p->unk26E = ((code >> 12) & 3) | 0x8000;
+#else
         } else if ((s32)s >= 0) {
             p->unk268 = (s32)s & 0xFFF;
             p->unk26E = (((u32)s >> 12) & 3) | 0x8000;
+#endif
             p->unk2FE = -5;
             p->unk2F2 = -5;
             p->unk2F6 = 0;

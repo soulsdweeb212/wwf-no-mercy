@@ -2,9 +2,13 @@
 
 void bzero(void *, s32);
 void func_80004EE8(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E27A0_ovl1 and func_800E3CE0_ovl1 */
 void func_800E27A0_ovl1(u8 *, u8 *, s32);
 void func_800E3AD8_ovl1(u8 *);
 void func_800E3CE0_ovl1(u8 *);
+#else
+void func_800E3AD8_ovl1(u8 *);
+#endif
 extern s32 D_80091C88;
 extern s32 D_80097EC8;
 extern s32 D_800A957C;

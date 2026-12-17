@@ -8,8 +8,36 @@ typedef struct {
     s32 unk10;
 } Unk80106490;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80106490 */
 extern Unk80106490 *D_80106490;
+#endif
 
+#ifdef TARGET_PC
+/* PC: the pages are port_decls.h's MenuPage, and the key is a MenuKey; the N64 keeps the page's one item at +0x08. */
+MenuPage *func_800DD520_ovl1(MenuKey key, s32 x, s32 y, s32 flags) {
+    MenuPage *p;
+    s32 i;
+
+    for (i = 0, p = D_80106490; i < 0x40; i++, p++) {
+        if (p->item.key == key) {
+            p->item.flags = flags;
+            p->item.x = x;
+            p->item.y = y;
+            return p;
+        }
+    }
+    for (i = 0, p = D_80106490; i < 0x40; i++, p++) {
+        if (p->item.key == 0) {
+            p->item.key = key;
+            p->item.flags = flags;
+            p->item.x = x;
+            p->item.y = y;
+            return p;
+        }
+    }
+    return NULL;
+}
+#else
 Unk80106490 *func_800DD520_ovl1(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     Unk80106490 *p;
     s32 i;
@@ -33,3 +61,4 @@ Unk80106490 *func_800DD520_ovl1(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     return NULL;
 }
+#endif

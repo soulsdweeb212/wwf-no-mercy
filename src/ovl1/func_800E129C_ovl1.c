@@ -1,17 +1,32 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: a command is port.h's 16-byte Gfx. */
+typedef Gfx G;
+#else
 typedef struct { u32 w0, w1; } G;
+#endif
 typedef struct { u8 pad0[4]; u32 f4; u8 pad8[4]; s16 w; s16 h; } T;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800DF3BC_ovl1 */
 T *func_800DF3BC_ovl1(s32, s32);
+#endif
 
 #define _SHIFTL(v, s, w) ((unsigned int)(((unsigned int)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
+#ifdef TARGET_PC
+/* PC: the second word holds an address whole (port.h, DL_ADDR). */
+#define gSetImage(pkt, cmd, fmt, siz, width, i) \
+{ G *_g = (G *)(pkt); \
+  _g->w0 = _SHIFTL(cmd, 24, 8) | _SHIFTL(fmt, 21, 3) | _SHIFTL(siz, 19, 2) | _SHIFTL((width) - 1, 0, 12); \
+  _g->w1 = (i); }
+#else
 #define gSetImage(pkt, cmd, fmt, siz, width, i) \
 { G *_g = (G *)(pkt); \
   _g->w0 = _SHIFTL(cmd, 24, 8) | _SHIFTL(fmt, 21, 3) | _SHIFTL(siz, 19, 2) | _SHIFTL((width) - 1, 0, 12); \
   _g->w1 = (unsigned int)(i); }
+#endif
 #define gDPSetTextureImage(pkt, f, s, w, i) gSetImage(pkt, 0xFD, f, s, w, i)
 #define gDPSetTile(pkt, fmt, siz, line, tmem, tile, palette, cmt, maskt, shiftt, cms, masks, shifts) \
 { G *_g = (G *)(pkt); \
@@ -58,6 +73,26 @@ T *func_800DF3BC_ovl1(s32, s32);
 }
 
 
+#ifdef TARGET_PC
+/* PC: text is a MenuKey; menu_key_is_text replaces the N64's test of its sign (port_decls.h). Its entry is
+ * port_decls.h's TextSlot (T on the N64: image +0x04, pitch +0x0C), whose image's address goes into SETTIMG whole. */
+TextSlot *func_800E129C_ovl1(G **dl, MenuKey text, s32 x, s32 d) {
+    G *g = *dl;
+    TextSlot *slot;
+
+    if (!menu_key_is_text(text)) {
+        return NULL;
+    }
+    slot = func_800DF3BC_ovl1(text, 0);
+    if (slot == NULL) {
+        return NULL;
+    }
+    gDPLoadTextureTile_4b(g++, DL_ADDR(slot->image), 2, slot->pitch, 0, 0, x, slot->pitch - 1, x + d - 1, 0, 0, 0, 0,
+                          0, 0, 0);
+    *dl = g;
+    return slot;
+}
+#else
 T *func_800E129C_ovl1(G **dl, s32 id, s32 x, s32 d) {
     G *g = *dl;
     T *t;
@@ -73,3 +108,4 @@ T *func_800E129C_ovl1(G **dl, s32 id, s32 x, s32 d) {
     *dl = g;
     return t;
 }
+#endif

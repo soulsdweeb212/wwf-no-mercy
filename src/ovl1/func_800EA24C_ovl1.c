@@ -1,6 +1,8 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800DD5A4_ovl1 */
 void func_800DD5A4_ovl1(s32, s32, s32, s32, s32);
+#endif
 s32 func_800E88AC_ovl1(s32, s32);
 s32 func_800E8A14_ovl1(s32);
 void func_800E9EBC_ovl1(s32, s32, s32);

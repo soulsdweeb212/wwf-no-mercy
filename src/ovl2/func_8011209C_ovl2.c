@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 typedef struct {
     u8 pad0[0xEC];
@@ -14,7 +16,9 @@ typedef struct {
 
 u32 func_80034AE0(u8 *);
 void func_8000A3B8(Gfx **);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E0E04_ovl1 */
 s32 func_800E0E04_ovl1(Gfx **, u8 *, s32);
+#endif
 void func_80111F74_ovl2(u8 *, s32, s32);
 extern u8 D_8012E560[][0x40];
 extern u8 D_8014B678[];
@@ -53,8 +57,16 @@ void func_8011209C_ovl2(Gfx **arg0, Unk8011209C *arg1) {
                 k = (arg1->unkEC + 0x20) & 0x3F;
             }
             func_80111F74_ovl2(buf, k, x);
+#ifdef TARGET_PC
+            /* PC: overlay 1 is asked for the text in buf by its key (menu_key_text, port_decls.h), where the N64 passes
+             * buf's address; the vertices go into the command by their address (DL_ADDR), where the N64 writes the
+             * physical address that func_80034AE0 (osVirtualToPhysical) gives. */
+            if (func_800E0E04_ovl1(&g, menu_key_text(buf), 0x80004000) != NULL) {
+                port_dl_write_addr(g++, 0x01004008, m); /* VTX: four vertices, slots 0 to 3 */
+#else
             if (func_800E0E04_ovl1(&g, buf, 0x80004000) != 0) {
                 GW(g++, 0x01004008, func_80034AE0(m));
+#endif
                 GW(g++, 0x02140000, (s0 << 16) | 0x200);
                 GW(g++, 0x02140002, (s1 << 16) | 0x200);
                 GW(g++, 0x02140004, s0 << 16);

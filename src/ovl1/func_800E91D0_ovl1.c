@@ -1,8 +1,12 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800DD5A4_ovl1 */
 void func_800DD5A4_ovl1(s32, s32, s32, s32, s32);
+#endif
 void func_800DD634_ovl1(s32, s32, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E514C_ovl1 (it returns the address of a name) */
 s32 func_800E514C_ovl1(s32);
+#endif
 s32 func_800E518C_ovl1(s32);
 s32 func_800E51C8_ovl1(void);
 s32 func_800E51D4_ovl1(void);
@@ -65,7 +69,12 @@ void func_800E91D0_ovl1(s32 arg0) {
             id = j << 26;
             id++;
             func_800DD634_ovl1(k + id, 0x58, y, 0x30, 0x101);
+#ifdef TARGET_PC
+            /* PC: the name's address is a pointer, which the key holds whole (port_decls.h, MenuKey). */
+            func_800DD5A4_ovl1(menu_key_text(func_800E514C_ovl1(k)), 0x60, y, 0x30, 1);
+#else
             func_800DD5A4_ovl1(func_800E514C_ovl1(k), 0x60, y, 0x30, 1);
+#endif
             func_800DD634_ovl1(func_800E518C_ovl1(k) / 256 + (j << 22), 0x17C, y, 0x30, 0x101);
         }
         func_800DD634_ovl1(func_800E51E0_ovl1() / 256, 0x154, 0xB8, 0x30, 0x101);

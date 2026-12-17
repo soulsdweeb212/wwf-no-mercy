@@ -1,6 +1,11 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the types of func_800DD6F4_ovl1's definition (the sheet's id is an s32 there, a u16 here). */
+void *func_800DD6F4_ovl1(s32, s32);
+#else
 void *func_800DD6F4_ovl1(u16, s32);
+#endif
 extern void *D_800F3290[];
 extern u8 D_800F3684[];
 extern u16 D_800F3938[]; /* triples: first id, last id, sheet */

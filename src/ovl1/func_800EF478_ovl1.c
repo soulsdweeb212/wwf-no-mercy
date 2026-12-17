@@ -15,8 +15,15 @@ typedef struct {
 s32 func_80036110(void);
 void func_800E2BC0_ovl1(s32);
 void func_800EB9C0_ovl1(s32 *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EE3C4_ovl1 */
 u8 func_800EE3C4_ovl1(u8, s32);
+#endif
+#ifdef TARGET_PC
+/* PC: func_800EF384_ovl1 takes a u32 second, as its definition does. */
+void func_800EF384_ovl1(s32, u32);
+#else
 void func_800EF384_ovl1(s32, u16);
+#endif
 void func_8012E670_ovl3(s32);
 void func_80135EE8_ovl3(void);
 void func_80136CC8_ovl3(s32);

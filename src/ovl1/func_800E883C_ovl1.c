@@ -8,7 +8,9 @@ typedef struct {
     u16 unk8;
 } Unk800F8B28;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800DD5A4_ovl1 */
 void func_800DD5A4_ovl1(s32, s32, s32, s32, s32);
+#endif
 extern Unk800F8B28 *D_800F8B28[];
 
 void func_800E883C_ovl1(u32 arg0) {

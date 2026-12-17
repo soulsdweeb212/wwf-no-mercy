@@ -37,17 +37,25 @@ typedef struct {
     u8 pad0[0x1810];
 } S80091CC0;
 
+#ifdef TARGET_PC
+/* PC: port_decls.h declares func_80011A54, func_80012130 and D_80091CC0 (the scene nodes of the four wrestlers, a row
+ * of 28 SceneNode each). func_80001AA4 takes the address of the row as void *, as its definition does. */
+void func_80001AA4(void *, s32 *, u8, u8);
+#else
 void func_80001AA4(S80091CC0 *, s32 *, u8, u8);
 s16 func_80011A54(s16);
 void func_80012130(s16, s16, s16, f32 *, s32, s32, s32, s32);
+#endif
 void func_80014494(s16, f32, f32);
 void func_80014E44(s16, s32);
 void func_80014F5C(s16);
 f32 func_80034EF0(f32);
 f32 func_80036460(f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E2784_ovl1, func_800E609C_ovl1 and D_80091CC0 */
 void func_800E2784_ovl1(s32 *, f32, f32, f32);
 s16 func_800E609C_ovl1(Ent *, s16);
 extern S80091CC0 D_80091CC0[];
+#endif
 extern s32 D_801056E0;
 extern u8 D_801056E8;
 extern Ent *D_80106128;
@@ -70,7 +78,13 @@ void func_800E6274_ovl1(s32 arg0, s32 arg1) {
         p->unk2F6 = 0;
         p->unk2F8 = 0;
     }
+#ifdef TARGET_PC
+    /* PC: unk254 to unk260 are the wrestler's place (x, y, z and an angle), the record that func_80012130 reads as
+     * its struct Place_80012130 (port_decls.h). */
+    func_80012130(arg0, p->unk2F4, p->unk2F6, (struct Place_80012130 *)&p->unk254, 0, p->unk301, 0, 0);
+#else
     func_80012130(arg0, p->unk2F4, p->unk2F6, &p->unk254, 0, p->unk301, 0, 0);
+#endif
     if (p->unk308 == 4) {
         func_80014F5C(arg0);
         if (p->unk25C > 550.0f) {

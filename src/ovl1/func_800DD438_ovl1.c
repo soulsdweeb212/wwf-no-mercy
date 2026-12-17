@@ -14,6 +14,26 @@ typedef struct {
     s16 unk4;
 } Owner;
 
+#ifdef TARGET_PC
+/* PC: the slot, its page and the page's items are port_decls.h's MenuPageSlot, MenuPage and MenuItem. The N64 frees
+ * an item whose key has any of its top four bits set: a number tagged by func_800DD5A4_ovl1 (0x10000000) or as digits
+ * (0xC0000000), or a text's address (0x80000000 or more). On the PC such a key is MENU_KEY_ITEM_TAG or more, and a
+ * text's address is 0x100000000 or more (port_decls.h, MenuKey). */
+void func_800DD438_ovl1(MenuPageSlot *arg0) {
+    MenuPage *list = arg0->page;
+    MenuItem *it = list->items;
+    u32 i;
+
+    for (i = 0; i < list->count; i++, it++) {
+        if (it->key >= MENU_KEY_ITEM_TAG) {
+            it->flags = 0;
+            it->key = 0;
+        }
+    }
+    arg0->page = NULL;
+    arg0->alpha = 0;
+}
+#else
 void func_800DD438_ovl1(Owner *arg0) {
     List *list = arg0->list;
     Item *it = list->items;
@@ -28,3 +48,4 @@ void func_800DD438_ovl1(Owner *arg0) {
     arg0->list = NULL;
     arg0->unk4 = 0;
 }
+#endif

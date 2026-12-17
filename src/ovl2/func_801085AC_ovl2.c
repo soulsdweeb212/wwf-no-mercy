@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 typedef struct {
     u8 pad0[8];
@@ -14,7 +16,13 @@ typedef struct {
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define gDPWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (b); }
+#ifdef TARGET_PC
+/* PC: the texture's address goes into the command whole: the calls below pass DL_ADDR's value (port.h), which a u32
+ * cast would cut. */
+#define gDPSetTextureImage(pkt, f, s, w, i) gDPWords(pkt, _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w)-1, 0, 12), (uintptr_t)(i))
+#else
 #define gDPSetTextureImage(pkt, f, s, w, i) gDPWords(pkt, _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w)-1, 0, 12), (u32)(i))
+#endif
 #define gDPNoParam(pkt, c) gDPWords(pkt, _SHIFTL(c, 24, 8), 0)
 #define gDPSetTile(pkt, fmt, siz, line, tmem, tile, palette, cmt, maskt, shiftt, cms, masks, shifts) \
     gDPWords(pkt, _SHIFTL(0xF5, 24, 8) | _SHIFTL(fmt, 21, 3) | _SHIFTL(siz, 19, 2) | _SHIFTL(line, 9, 9) | _SHIFTL(tmem, 0, 9), \
@@ -60,8 +68,36 @@ typedef struct {
 }
 
 void func_800DB0D0_ovl1(Gfx **, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E1448_ovl1 */
 void func_800E1448_ovl1(Gfx **, u8 *, s32, s32, s32, s32, s32, s32, s32);
+#endif
 
+#ifdef TARGET_PC
+/* PC: the picture is overlay 1's MenuPicture (port_decls.h), and its texels and palette come as the pointers that
+ * func_800E0680_ovl1 gives; each address goes into the commands through DL_ADDR, where the N64 writes the address
+ * minus 0x80000000. */
+void func_801085AC_ovl2(Gfx **arg0, MenuPicture *picture, u8 *texels, u16 *palette) {
+    Gfx *g = *arg0;
+    s32 i;
+    s32 y;
+
+    if (picture->bitsPerTexel == 8) {
+        gDPLoadTLUT(g++, 255, DL_ADDR(palette));
+        for (i = 0; i < 4; i++) {
+            y = i * 16 - (i != 0);
+            func_800E1448_ovl1(&g, texels, 1, 0x40, 0x40, 0, y, 0x3F, y + 0x10 + (i < 3));
+            func_800DB0D0_ovl1(&g, 0, 0, i * 60, 0x1E0, (i + 1) * 60, 0, i * 16, 0x3F, i * 16 + 0x10);
+            gDPWords(g++, 0x07000206, 0x604);
+        }
+    } else {
+        gDPLoadTLUT(g++, 15, DL_ADDR(palette));
+        gDPLoadTextureBlock_4b(g++, DL_ADDR(texels), 2, 64, 64, 0, 0, 0, 0, 0, 0, 0);
+        func_800DB0D0_ovl1(&g, 0, 0, 0, 0x1E0, 0xF0, 0, 0, 0x3F, 0x3F);
+        gDPWords(g++, 0x07000206, 0x604);
+    }
+    *arg0 = g;
+}
+#else
 void func_801085AC_ovl2(Gfx **arg0, Tex *arg1, u8 *arg2, u8 *arg3) {
     Gfx *g = *arg0;
     s32 i;
@@ -83,3 +119,4 @@ void func_801085AC_ovl2(Gfx **arg0, Tex *arg1, u8 *arg2, u8 *arg3) {
     }
     *arg0 = g;
 }
+#endif

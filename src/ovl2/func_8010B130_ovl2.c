@@ -1,8 +1,12 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800DD5A4_ovl1 */
 void func_800DD5A4_ovl1(s32, s32, s32, s32, s32);
+#endif
 void func_80108970_ovl2(s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801089B4_ovl2 */
 s32 func_801089B4_ovl2(s32);
+#endif
 extern s32 D_800A957C;
 extern s32 D_80104CD8[];
 extern s32 D_801056E0;
@@ -27,10 +31,25 @@ void func_8010B130_ovl2(s32 arg0, s32 arg1) {
         D_80106688[0] = 0x1A;
         D_80106688[1] = 0x1B;
         D_80104CD8[1] = 0x31CB;
+#ifdef TARGET_PC
+        /* PC: each record's address goes to func_800DD5A4_ovl1 as the key of a text (MenuKey, port_decls.h); the N64
+         * passes the address itself. */
+        MenuKey firstName = menu_key_text(func_801089B4_ovl2(0));
+        func_800DD5A4_ovl1(firstName, 0xF0, 0xAA, c, 0x802);
+        MenuKey secondName = menu_key_text(func_801089B4_ovl2(1));
+        func_800DD5A4_ovl1(secondName, 0xF0, 0xC2, c, 0x802);
+#else
         func_800DD5A4_ovl1(func_801089B4_ovl2(0), 0xF0, 0xAA, c, 0x802);
         func_800DD5A4_ovl1(func_801089B4_ovl2(1), 0xF0, 0xC2, c, 0x802);
+#endif
     } else {
+#ifdef TARGET_PC
+        /* PC: the record's address as a text's key, as above. */
+        MenuKey name = menu_key_text(func_801089B4_ovl2(0));
+        func_800DD5A4_ovl1(name, 0xF0, 0xB6, c, 0x802);
+#else
         func_800DD5A4_ovl1(func_801089B4_ovl2(0), 0xF0, 0xB6, c, 0x802);
+#endif
         D_80106688[0] = 0x19;
     }
 }

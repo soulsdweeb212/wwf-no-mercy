@@ -2,7 +2,9 @@
 
 typedef struct { int a; char pad[0x1c]; unsigned short n; } B;
 extern short func_80004B7C(short, short, short);
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80062C20, an address (u8 *) */
 extern int D_80062C20;
+#endif
 extern unsigned int D_80062C24;
 extern B D_80062CB0;
 extern int D_80062CB4;

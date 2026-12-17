@@ -25,9 +25,15 @@ typedef struct {
     u16 unk2;
 } E800F6370;
 
+#ifdef TARGET_PC
+/* PC: port_decls.h declares func_8000A830 (it returns the address of a text) and func_8000AE38.
+ * func_8003D7C0 counts the characters of a text, as its definition says: s8 *. */
+s32 func_8003D7C0(s8 *text);
+#else
 s32 func_8000A830(s32, s32);
 s32 func_8000AE38(s32);
 s32 func_8003D7C0(s32);
+#endif
 void func_800E3664_ovl1(void);
 void func_800E665C_ovl1(s32, u16, s32, u16, s32);
 extern S800A3E48 D_800A3E48;
@@ -55,6 +61,16 @@ void func_800E66E4_ovl1(s32 arg0) {
             b = func_8000AE38(p->unk3);
             x = p->unk4;
             y = p->unk5;
+#ifdef TARGET_PC
+            /* PC: the text's address is a pointer; its characters are bytes, which func_8003D7C0 reads as s8. */
+            if (i == 1) {
+                if (func_8003D7C0((s8 *)func_8000A830(a, x)) == 0 || func_8003D7C0((s8 *)func_8000A830(b, y)) == 0) {
+                    bad = 1;
+                }
+            } else if (func_8003D7C0((s8 *)func_8000A830(a, x)) == 0) {
+                bad = 1;
+            }
+#else
             if (i == 1) {
                 if (func_8003D7C0(func_8000A830(a, x)) == 0 || func_8003D7C0(func_8000A830(b, y)) == 0) {
                     bad = 1;
@@ -62,6 +78,7 @@ void func_800E66E4_ovl1(s32 arg0) {
             } else if (func_8003D7C0(func_8000A830(a, x)) == 0) {
                 bad = 1;
             }
+#endif
             if (bad != 0) {
                 func_800E665C_ovl1(i, D_800F6370[i * 2], 0, D_800F6370[i * 2 + 1], 0);
             }

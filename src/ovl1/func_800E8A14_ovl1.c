@@ -1,13 +1,24 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the parameter of func_800E883C_ovl1's definition, which the call below passes. */
+void func_800E883C_ovl1(u32);
+#else
 void func_800E883C_ovl1();
+#endif
 extern s32 D_80104C04;
 extern u16 D_8010663E;
 
 s32 func_800E8A14_ovl1(s32 arg0) {
     D_80104C04 = 1;
     if (arg0 != 0) {
+#ifdef TARGET_PC
+        /* PC: the N64 calls func_800E883C_ovl1 with no argument, and it gets arg0, which is still in a0 (no
+         * instruction before the jal writes a0). The PC passes it. */
+        func_800E883C_ovl1(arg0);
+#else
         func_800E883C_ovl1();
+#endif
     }
     if (D_8010663E & 0xC000) {
         return 1;

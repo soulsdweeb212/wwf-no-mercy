@@ -1,15 +1,26 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: port_decls.h declares func_80004148 (it takes an s32) and D_80062C20, the address of the flash save image (an
+ * s32 on the N64); bcopy with the types of its definition (src/main/bcopy.c; port.h renames it port_bcopy). */
+void *bcopy(const void *, void *, s32);
+extern s32 D_80062DB0;
+#else
 s32 func_80004148(s16);
 void bcopy(void *, s32, s16);
 extern s32 D_80062DB0;
 extern s32 D_80062C20;
+#endif
 
 s16 func_800028B4(s32 *, s16, s16);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80002BB4 and func_80002DE4 */
 s32 func_80002BB4(s32, s32);
 void func_80002DE4(s32, s32, s32, s16);
+#endif
 extern s16 D_800619B4;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80061D40 */
 extern s32 *D_80061D40[];
+#endif
 
 s16 func_80004B7C(s16 a, s16 b, s16 c) {
     s32 r;

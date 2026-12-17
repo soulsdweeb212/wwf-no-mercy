@@ -2,7 +2,9 @@
 
 void func_800E4BA4_ovl1(void);
 void func_800E4BC8_ovl1(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E51EC_ovl1 */
 s32 func_800E51EC_ovl1(u8 *);
+#endif
 extern u8 *D_800F613C;
 extern s32 D_80104BC8;
 extern s32 D_80104BDC;

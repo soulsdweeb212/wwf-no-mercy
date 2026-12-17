@@ -1,9 +1,36 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800266D0 and func_800266E4; bzero is declared below */
 void func_800266D0(void *, s32, u8);
 void func_800266E4(void *, s32, s32);
 void bzero(s32, s32);
+#else
+/* PC: bzero with the types of its definition (src/main/bzero.c; port.h renames it port_bzero). */
+void bzero(void *, s32);
+#endif
 
+#ifdef TARGET_PC
+/* PC: the packed buffer is an address, an s32 on the N64; port_decls.h declares both buffers void *, because each
+ * caller passes a record or text of its own. The bit cursor is port_decls.h's BitCursor (16 bytes here, 8 on the
+ * N64). The N64 text's x is always 0 (a byte shifted right by 8, and two values masked to 9 bits and shifted right by
+ * 9), so the loop ends at count characters. */
+void func_800083BC(void *packed, void *chars, s32 count) {
+    BitCursor cursor;
+    s32 packedBytes = (count * 7 + 7) / 8;
+    u8 *nextChar = chars;
+    u8 *end;
+
+    func_800266D0(&cursor, packed, packedBytes);
+    bzero(packed, packedBytes);
+    if (count > 0) {
+        end = nextChar + count;
+        do {
+            func_800266E4(&cursor, *nextChar, 7);
+            nextChar++;
+        } while (nextChar < end);
+    }
+}
+#else
 void func_800083BC(s32 a, u8 *buf, s32 n) {
     s32 st[2];
     s32 p;
@@ -23,3 +50,4 @@ void func_800083BC(s32 a, u8 *buf, s32 n) {
         } while (p < n);
     }
 }
+#endif

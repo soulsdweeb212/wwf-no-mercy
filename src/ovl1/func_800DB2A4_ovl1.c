@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, a command is port.h's Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 #define VXYF(x, y) (((s32)((y) * 4.0f) & 0xFFFF) | ((s32)((x) * 4.0f) << 16))
@@ -12,8 +14,10 @@ typedef struct {
 
 f32 func_80034EF0(f32);
 f32 func_80036460(f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E1448_ovl1 and D_800F3748 */
 void func_800E1448_ovl1(Gfx **, void *, s32, s32, s32, s32, s32, s32, s32);
 extern u8 D_F3748[];
+#endif
 
 /* As func_800DB9E8, centred on (x, y) and turned by angle tenths of a degree. */
 /* Draws a picture of width by height texels scaled to drawWidth by drawHeight and turned by angle (in tenths of a
@@ -44,7 +48,12 @@ void func_800DB2A4_ovl1(Gfx **arg0, void *tex, s32 fmt, s32 x, s32 y, s32 width,
     if (fmt) {
         tileHeight = 24;
     }
+#ifdef TARGET_PC
+    /* PC: the list's address goes into the command whole. */
+    port_dl_write_addr(g++, 0xDE000000, D_800F3748); /* DL: call the list D_800F3748 */
+#else
     GW(g++, 0xDE000000, D_F3748);
+#endif
     for (tileY = 0; tileY <= height; tileY += tileHeight) {
         for (tileX = 0; tileX <= width; tileX += tileWidth) {
             loadLeft = tileX - 1;

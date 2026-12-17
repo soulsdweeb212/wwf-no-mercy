@@ -1,6 +1,11 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the definition's parameters: two s32, the first of which the N64 caller passes as a u16. */
+s32 func_800EBE94_ovl1(s32, s32);
+#else
 s32 func_800EBE94_ovl1(u16, s32, s32);
+#endif
 extern u16 D_800F8C04[];
 
 u16 func_800EBEF8_ovl1(s32 arg0, s32 arg1) {
@@ -16,7 +21,12 @@ u16 func_800EBEF8_ovl1(s32 arg0, s32 arg1) {
     pv = pk + 1;
     while (1) {
         if (*pk == 0) {
+#ifdef TARGET_PC
+            /* PC: the N64 also passes key, which func_800EBE94_ovl1 never reads (it takes two parameters). */
+            if (func_800EBE94_ovl1(*pv, arg1) == 0) {
+#else
             if (func_800EBE94_ovl1(*pv, arg1, key) == 0) {
+#endif
                 return pv[2];
             }
             break;

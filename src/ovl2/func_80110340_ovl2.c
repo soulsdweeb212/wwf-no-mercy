@@ -12,9 +12,11 @@ typedef struct Ent {
     s16 unk2F0;
 } Ent;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000AA24, func_8000B530 and func_8001AC44 */
 s32 func_8000AA24(s16, s16);
 s32 func_8000B530(s16, s16);
 void func_8001AC44(s32, void *);
+#endif
 
 void func_80110340_ovl2(Ent *ent) {
     func_8001AC44(func_8000B530(ent->unk264, ent->unk26C) + 0x31, ent->unk2AF);

@@ -1,18 +1,24 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, a command is port.h's Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
 f32 func_80036460(f32);
 void func_800DB0D0_ovl1(Gfx **, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E1448_ovl1 */
 void func_800E1448_ovl1(Gfx **, void *, s32, s32, s32, s32, s32, s32, s32);
+#endif
 
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_800F3748 */
 extern u8 D_F3748[];
+#endif
 
 /* As func_800DB9E8 in strips four lines high, each moved sideways by a sine wave (amplitude amp0 at the top to amp1 at
  * the bottom). */
@@ -26,7 +32,12 @@ void func_800DBE48_ovl1(Gfx **arg0, void *tex, s32 fmt, s32 phase, s32 x, s32 y,
     f32 x0, x1, y0, y1;
     s32 tileY, tileX, right, bottom, loadLeft, loadTop, loadRight, loadBottom;
 
+#ifdef TARGET_PC
+    /* PC: the list's address goes into the command whole. */
+    port_dl_write_addr(g++, 0xDE000000, D_800F3748); /* DL: call the list D_800F3748 */
+#else
     GW(g++, 0xDE000000, D_F3748);
+#endif
     for (tileY = 0; tileY < height; tileY += tileHeight) {
         loadTop = tileY - 1;
         if (loadTop < 0) loadTop = 0;

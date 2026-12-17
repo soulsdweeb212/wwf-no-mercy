@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 typedef struct {
     u16 unk0;
@@ -19,6 +21,11 @@ typedef struct {
     f32 unk24;
 } Sub;
 
+#ifdef TARGET_PC
+/* PC: what func_800DF3BC_ovl1 gives for a text is port_decls.h's TextSlot: unk4 is its image, unkC its pitch and unkE
+ * its height. */
+typedef TextSlot Img;
+#else
 typedef struct {
     s32 unk0;
     u8 *unk4;
@@ -26,6 +33,7 @@ typedef struct {
     s16 unkC;
     s16 unkE;
 } Img;
+#endif
 
 typedef struct {
     u8 pad0[0x10];
@@ -52,7 +60,13 @@ typedef struct {
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define gDPWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (b); }
+#ifdef TARGET_PC
+/* PC: the image's address goes into the command word whole: the callers pass DL_ADDR (port.h), which a u32 cast
+ * would cut to 32 bits. */
+#define gDPSetTextureImage(pkt, f, s, w, i) gDPWords(pkt, _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w)-1, 0, 12), (i))
+#else
 #define gDPSetTextureImage(pkt, f, s, w, i) gDPWords(pkt, _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w)-1, 0, 12), (u32)(i))
+#endif
 #define gDPNoParam(pkt, c) gDPWords(pkt, _SHIFTL(c, 24, 8), 0)
 #define gDPSetTile(pkt, fmt, siz, line, tmem, tile, palette, cmt, maskt, shiftt, cms, masks, shifts) \
     gDPWords(pkt, _SHIFTL(0xF5, 24, 8) | _SHIFTL(fmt, 21, 3) | _SHIFTL(siz, 19, 2) | _SHIFTL(line, 9, 9) | _SHIFTL(tmem, 0, 9), \
@@ -99,14 +113,21 @@ typedef struct {
 
 void func_8000A3B8(Gfx **);
 void func_80035D50(f32 (*)[4], f32, f32, f32, f32, f32, f32, f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800DACD8_ovl1 and func_800DB2A4_ovl1 */
 void func_800DACD8_ovl1(Gfx **, u8 *, s32, s32, s32, s32, s32, s32, s32);
 void func_800DB2A4_ovl1(Gfx **, u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+#endif
 void func_800DB9E8_ovl1(Gfx **, u8 *, s32, s32, s32, s32, s32, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800DF3BC_ovl1 */
 Img *func_800DF3BC_ovl1(s32, s32);
+#endif
 void func_800E20C4_ovl1(f32 (*)[4]);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801108A8_ovl2 */
 s32 func_801108A8_ovl2(s32, u8 **, u8 **);
+#endif
 void func_80116394_ovl2(Gfx **, Node *, s32);
 void func_80116ADC_ovl2(Gfx **, Node *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares these (lists, a palette, texts) by their own addresses */
 extern u8 D_12E2A8[];
 extern u8 D_12E360[];
 extern u8 D_12ECAC[];
@@ -117,11 +138,17 @@ extern u8 D_F36C8[];
 extern u8 D_F3748[];
 extern u8 D_F3780[];
 extern u8 D_F37B0[];
+#endif
 
 void func_80116F40_ovl2(Gfx **arg0, Node *arg1) {
     Gfx *g = *arg0;
     u8 *img;
+#ifdef TARGET_PC
+    /* PC: func_801108A8_ovl2 gives the palette as 16-bit entries (port_decls.h). */
+    u16 *pal;
+#else
     u8 *pal;
+#endif
     Img *p;
     s32 flags = 0;
     s32 a;
@@ -149,7 +176,12 @@ void func_80116F40_ovl2(Gfx **arg0, Node *arg1) {
         arg1->unk18 = 5;
         arg1->unk14->unk24 = arg1->unkE9 * -100 - 30000;
     }
+#ifdef TARGET_PC
+    /* PC: the lists are called by their PC addresses (port_decls.h), where the N64 writes their physical ones. */
+    port_dl_write_addr(g++, 0xDE000000, D_800F36C8); /* DL: call the list D_800F36C8 */
+#else
     GW(g++, 0xDE000000, D_F36C8);
+#endif
     GW(g++, 0xE2001E01, 0);
     GW(g++, 0xE200001C, 0x5041C8);
     GW(g++, 0xE3001201, 0x2000);
@@ -158,21 +190,40 @@ void func_80116F40_ovl2(Gfx **arg0, Node *arg1) {
     }
     a = (arg1->unkEA < 0x100) ? arg1->unkEA : 0xFF;
     if (arg1->unkDC->unkA & 0x1000) {
+#ifdef TARGET_PC
+        /* PC: overlay 1 is asked for the text by its key (menu_key_text, port_decls.h), where the N64 passes its
+         * address; the text's image by its TextSlot name. */
+        p = func_800DF3BC_ovl1(menu_key_text(D_8012ED20[arg1->unkDC->unk0]), 0x8000);
+        if (p == NULL) {
+            a = 0;
+        } else {
+            img = p->image;
+        }
+#else
         p = func_800DF3BC_ovl1(D_8012ED20[arg1->unkDC->unk0], 0x8000);
         if (p == NULL) {
             a = 0;
         } else {
             img = p->unk4;
         }
+#endif
     } else if (func_801108A8_ovl2(arg1->unkDC->unk0, &img, &pal) == 0) {
         a = 0;
     }
     if (!(arg1->unkDC->unkA & 0x8000) && a != 0) {
         if (arg1->unkDC->unkA & 0x1000) {
+#ifdef TARGET_PC
+            /* PC: the text's pitch and height by their TextSlot names. */
+            w = p->pitch * arg1->unkE4 / 256;
+            h = p->height * arg1->unkE4 / 256;
+            sw = p->pitch;
+            sh = p->height;
+#else
             w = p->unkC * arg1->unkE4 / 256;
             h = p->unkE * arg1->unkE4 / 256;
             sw = p->unkC;
             sh = p->unkE;
+#endif
         } else {
             w = arg1->unkDC->unk6 * arg1->unkE4 / 256;
             h = arg1->unkDC->unk8 * arg1->unkE4 / 256;
@@ -188,7 +239,12 @@ void func_80116F40_ovl2(Gfx **arg0, Node *arg1) {
                 s32 t;
 
                 if (arg1->unkDC->unkA & 0x1000) {
+#ifdef TARGET_PC
+                    /* PC: the text's pitch by its TextSlot name, as above. */
+                    w = p->pitch * arg1->unkE4 / 256 * 480 / 320;
+#else
                     w = p->unkC * arg1->unkE4 / 256 * 480 / 320;
+#endif
                 } else {
                     w = arg1->unkDC->unk6 * arg1->unkE4 / 256 * 480 / 320;
                 }
@@ -198,14 +254,31 @@ void func_80116F40_ovl2(Gfx **arg0, Node *arg1) {
             flags |= 0x800;
         }
         if (flags & 0x800) {
+#ifdef TARGET_PC
+            /* PC: the lists by their PC addresses, as above. */
+            port_dl_write_addr(g++, 0xDE000000, D_800F37B0); /* DL: call the list D_800F37B0 */
+#else
             GW(g++, 0xDE000000, D_F37B0);
+#endif
         } else {
+#ifdef TARGET_PC
+            /* PC: the lists by their PC addresses, as above. */
+            port_dl_write_addr(g++, 0xDE000000, D_800F3780); /* DL: call the list D_800F3780 */
+            port_dl_write_addr(g++, 0xDE000000, D_800F3748); /* DL: call the list D_800F3748 */
+#else
             GW(g++, 0xDE000000, D_F3780);
             GW(g++, 0xDE000000, D_F3748);
+#endif
         }
         if (arg1->unkDC->unkA & 0x2000) {
+#ifdef TARGET_PC
+            /* PC: the lists by their PC addresses, as above. */
+            port_dl_write_addr(g++, 0xDE000000, D_80131398); /* DL: call the list D_80131398 */
+            port_dl_write_addr(g++, 0xDE000000, D_8012E2A8); /* DL: call the list D_8012E2A8 */
+#else
             GW(g++, 0xDE000000, D_131398);
             GW(g++, 0xDE000000, D_12E2A8);
+#endif
             if (arg1->unkDC->unkA & 0x4000) {
                 GW(g++, 0xFB000000, 0xFF0000FF);
                 GW(g++, 0xFA000000, 0xFF000000 | (a & 0xFF));
@@ -217,6 +290,23 @@ void func_80116F40_ovl2(Gfx **arg0, Node *arg1) {
         } else {
             GW(g++, 0xFB000000, 0);
             GW(g++, 0xFA000000, a & 0xFF);
+#ifdef TARGET_PC
+            /* PC: the palettes' addresses go into the commands (DL_ADDR), where the N64 writes their physical addresses
+             * (D_12ECAC is that of the palette D_8012ECAC). */
+            if (arg1->unkDC->unkA & 0x1000) {
+                func_8000A3B8(&g);
+                siz = 0;
+            } else if (arg1->unkE8 & 0x80) {
+                gDPLoadTLUT(g++, 15, DL_ADDR(D_8012ECAC));
+                siz = 0;
+            } else if (arg1->unkDC->unkA & 0x4000) {
+                gDPLoadTLUT(g++, 255, DL_ADDR(pal));
+                siz = 1;
+            } else {
+                gDPLoadTLUT(g++, 15, DL_ADDR(pal));
+                siz = 0;
+            }
+#else
             if (arg1->unkDC->unkA & 0x1000) {
                 func_8000A3B8(&g);
                 siz = 0;
@@ -230,6 +320,7 @@ void func_80116F40_ovl2(Gfx **arg0, Node *arg1) {
                 gDPLoadTLUT(g++, 15, pal - 0x80000000);
                 siz = 0;
             }
+#endif
         }
         if (flags & 0x800) {
             func_800DACD8_ovl1(&g, img, siz, arg1->unkE0 - w / 2, arg1->unkE2 - h / 2, sw, sh, sw, sh);
@@ -239,7 +330,12 @@ void func_80116F40_ovl2(Gfx **arg0, Node *arg1) {
             func_800DB9E8_ovl1(&g, img, siz, arg1->unkE0 - w / 2, arg1->unkE2 - h / 2, sw - 1, sh - 1, w, h, sw);
         }
         if (arg1->unkDC->unkA & 0x2000) {
+#ifdef TARGET_PC
+            /* PC: the lists by their PC addresses, as above. */
+            port_dl_write_addr(g++, 0xDE000000, D_8012E360); /* DL: call the list D_8012E360 */
+#else
             GW(g++, 0xDE000000, D_12E360);
+#endif
         }
     }
     if (arg1->unkDC->unkA & 0x1F) {
@@ -248,7 +344,12 @@ void func_80116F40_ovl2(Gfx **arg0, Node *arg1) {
     if (arg1->unkDC->unkA & 0x300) {
         func_80116ADC_ovl2(&g, arg1);
     }
+#ifdef TARGET_PC
+    /* PC: the list by its PC address, as above. */
+    port_dl_write_addr(g++, 0xDE000000, D_800F3DA0); /* DL: call the list D_800F3DA0 */
+#else
     GW(g++, 0xDE000000, D_800F3DA0);
+#endif
     GW(g++, 0xDF000000, 0);
     *arg0 = g;
 }

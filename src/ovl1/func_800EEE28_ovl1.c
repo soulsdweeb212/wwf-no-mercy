@@ -16,8 +16,10 @@ void func_8000A470(s32);
 void func_800EBB68_ovl1(s32);
 void func_800EC6B4_ovl1(void);
 void func_800EC9EC_ovl1(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800ECC00_ovl1 and func_800ED130_ovl1 */
 s32 func_800ECC00_ovl1(u16);
 void func_800ED130_ovl1(u16);
+#endif
 void func_800EE640_ovl1(void);
 s32 func_800EEB0C_ovl1(void);
 s32 func_800EEBAC_ovl1(void);

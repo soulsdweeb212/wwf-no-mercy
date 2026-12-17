@@ -19,7 +19,13 @@ typedef struct {
 } Unk800A10E4;
 
 void func_800EBE0C_ovl1(s32, s32);
+#ifdef TARGET_PC
+/* PC: func_800EBFDC_ovl1 returns a u16, as its definition does. It takes a record of its own (four u16, then two
+ * bytes), which this file reaches as the u16 that start it. */
+u16 func_800EBFDC_ovl1(s32, void *);
+#else
 s32 func_800EBFDC_ovl1(s32, u16 *);
+#endif
 extern Unk80097EC0 D_80097EC0;
 extern Unk54 *D_80097F14;
 extern Unk800A10E4 D_800A10E4;

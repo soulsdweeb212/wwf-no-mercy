@@ -6,8 +6,27 @@ typedef struct {
     s32 unk8;
     s32 unkC;
 } Entry;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80104D30 */
 extern Entry D_80104D30[];
+#endif
 
+#ifdef TARGET_PC
+/* PC: the cache's entries are port_decls.h's MenuCacheEntry, and a key is a MenuKey (as wide as a pointer). */
+MenuCacheEntry *func_800DF28C_ovl1(MenuKey key) {
+    MenuCacheEntry *e;
+    s32 i;
+
+    for (i = 0, e = D_80104D30; i < 0x80; i++, e++) {
+        if (e->key == key) {
+            break;
+        }
+    }
+    if (i == 0x80) {
+        return NULL;
+    }
+    return e;
+}
+#else
 /* The entry of D_80104D30 whose first word is arg0, or NULL. */
 Entry *func_800DF28C_ovl1(s32 arg0) {
     Entry *e;
@@ -23,3 +42,4 @@ Entry *func_800DF28C_ovl1(s32 arg0) {
     }
     return e;
 }
+#endif

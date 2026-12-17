@@ -11,10 +11,14 @@ typedef struct {
     s8 unk3D;
 } Unk80097EC0;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800D9A10_ovl1 (it takes a u32) */
 void func_800D9A10_ovl1(u8);
+#endif
 void func_800E2C44_ovl1(void);
 void func_800E665C_ovl1(s32, u16, s32, u16, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800ECEC8_ovl1 */
 s32 func_800ECEC8_ovl1(u8);
+#endif
 extern Unk80097EC0 D_80097EC0;
 extern u8 D_800F8DBC[];
 

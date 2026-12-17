@@ -5,10 +5,18 @@ typedef struct {
     s32 unk4;
 } Unk801059E0;
 
+#ifdef TARGET_PC
+/* PC: func_80002268 takes the first node of a list (port.h's SceneNode), as overlay 1's other files declare it;
+ * port_decls.h declares overlay 1's root node D_80105900. */
+void func_80002268(void *first);
+#else
 void func_80002268(u8 *);
+#endif
 void func_800022D8(void);
 void func_80002400(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80003050 */
 void func_80003050(Unk801059E0 *);
+#endif
 void func_80016D2C(void);
 void func_8001B320(void);
 void func_800231A4(void);
@@ -18,7 +26,9 @@ s32 func_800DA4DC_ovl1(void);
 void func_800DEA70_ovl1(void);
 void func_800DEC8C_ovl1(s32, s16);
 void func_800DF744_ovl1(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E2388_ovl1 */
 void func_800E2388_ovl1(Unk801059E0 *);
+#endif
 void func_800E6274_ovl1(s32, s32);
 void func_800E6EBC_ovl1(void);
 extern u8 D_80097FD8;
@@ -26,10 +36,14 @@ extern s16 D_800A9580;
 extern s32 D_800F2950;
 extern s32 D_800F2974;
 extern s32 D_800F2978;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80105900 (a SceneNode) and D_801059E0 */
 extern u8 D_80105900[];
 extern Unk801059E0 D_801059E0[];
+#endif
 extern s32 D_801064C0;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_8010651C */
 extern s32 D_8010651C;
+#endif
 
 void func_800DA568_ovl1(void) {
     s32 i;
@@ -37,7 +51,12 @@ void func_800DA568_ovl1(void) {
     if (D_80097FD8 != 2) {
         func_800E2388_ovl1(&D_801059E0[D_800F2974]);
     }
+#ifdef TARGET_PC
+    /* PC: D_80105900 is a SceneNode; the N64 file declares it as bytes and passes their address. */
+    func_80002268(&D_80105900);
+#else
     func_80002268(D_80105900);
+#endif
     if (D_80097FD8 != 2) {
         func_800DEA70_ovl1();
     }
@@ -59,7 +78,12 @@ void func_800DA568_ovl1(void) {
     func_800DF744_ovl1();
     func_80016D2C();
     func_80003050(&D_801059E0[D_800F2974]);
+#ifdef TARGET_PC
+    /* PC: the frame record is port.h's FrameRecord; its first field is the frame buffer's address. */
+    D_8010651C = D_801059E0[D_800F2974].buffer;
+#else
     D_8010651C = D_801059E0[D_800F2974].unk0;
+#endif
     D_800F2974 ^= 1;
     D_800F2978++;
 }

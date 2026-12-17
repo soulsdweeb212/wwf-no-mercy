@@ -1,6 +1,8 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80008350 */
 s32 func_80008350(s32 n, u8 *buf, s32 *pos);
+#endif
 
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800266D0 and func_800266E4 */
 void func_800266D0(void *, s32, s32);
@@ -9,9 +11,11 @@ void func_800266E4(void *, s32, s32);
 s32 func_80026798(void *, s32);
 void bzero(s32, s32);
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800083BC and func_80008468 */
 void func_800083BC(s32 a, u8 *buf, s32 n);
 
 void func_80008468(s8 *buf, s32 unused, s32 n);
+#endif
 
 typedef struct SD {
     s16 a;

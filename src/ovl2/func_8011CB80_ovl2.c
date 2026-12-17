@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 typedef struct {
     u32 unk0;
@@ -24,7 +26,13 @@ typedef struct {
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define gDPWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (b); }
+#ifdef TARGET_PC
+/* PC: the image's address goes into the command word whole: the callers pass DL_ADDR (port.h), which a u32 cast
+ * would cut to 32 bits. */
+#define gDPSetTextureImage(pkt, f, s, w, i) gDPWords(pkt, _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w)-1, 0, 12), (i))
+#else
 #define gDPSetTextureImage(pkt, f, s, w, i) gDPWords(pkt, _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w)-1, 0, 12), (u32)(i))
+#endif
 #define gDPNoParam(pkt, c) gDPWords(pkt, _SHIFTL(c, 24, 8), 0)
 #define gDPSetTile(pkt, fmt, siz, line, tmem, tile, palette, cmt, maskt, shiftt, cms, masks, shifts) \
     gDPWords(pkt, _SHIFTL(0xF5, 24, 8) | _SHIFTL(fmt, 21, 3) | _SHIFTL(siz, 19, 2) | _SHIFTL(line, 9, 9) | _SHIFTL(tmem, 0, 9), \
@@ -69,14 +77,21 @@ typedef struct {
     gDPSetTileSize(pkt, 0, 0, 0, ((width) - 1) << 2, ((height) - 1) << 2); \
 }
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8011BF68_ovl2 */
 u8 *func_8011BF68_ovl2(s32, s32);
+#endif
 
 void func_8011CB80_ovl2(Gfx **arg0, Spr *arg1, s32 arg2) {
     Gfx *g = *arg0;
     u8 *tex = func_8011BF68_ovl2(arg1->unk4->unkA + arg2, arg1->unk4->unkC);
 
     if (tex != NULL) {
+#ifdef TARGET_PC
+        /* PC: the texels' address goes into the command (DL_ADDR), where the N64 writes their physical address. */
+        gDPLoadTextureBlock_4b(g++, DL_ADDR(tex), 2, 1 << arg1->unk4->unkD, 1 << arg1->unk4->unkE, 0, 0, 0, arg1->unk4->unkD, arg1->unk4->unkE, 0, 0);
+#else
         gDPLoadTextureBlock_4b(g++, tex - 0x80000000, 2, 1 << arg1->unk4->unkD, 1 << arg1->unk4->unkE, 0, 0, 0, arg1->unk4->unkD, arg1->unk4->unkE, 0, 0);
+#endif
         gDPWords(g++, 0xDE000000, arg1->unk4->unk0);
     }
     *arg0 = g;

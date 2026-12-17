@@ -1,14 +1,21 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
+#ifdef TARGET_PC
+/* PC: the records are port_decls.h's SceneQuad (D_8014B730), whose node takes more room on the PC. */
+typedef SceneQuad Slot;
+#else
 typedef struct {
     u8 pad0[0x174];
     f32 unk174;
 } Slot;
+#endif
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))
 

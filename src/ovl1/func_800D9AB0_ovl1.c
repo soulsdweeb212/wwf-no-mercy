@@ -4,7 +4,9 @@ typedef struct {
     s16 v[9];
 } Tbl;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800D9A5C_ovl1 */
 s32 func_800D9A5C_ovl1(s16);
+#endif
 void func_800D9CC0_ovl1(s16);
 extern Tbl D_80103240;
 extern u8 D_80103870[];

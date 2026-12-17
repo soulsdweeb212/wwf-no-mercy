@@ -10,6 +10,32 @@ typedef struct {
 extern u16 *D_800F8808;
 extern u8 *D_8010644C;
 
+#ifdef TARGET_PC
+/* PC: the same steps; group g's entry of the u16 table D_800F8808 is its number g * 2 (see func_800E74B8_ovl1),
+ * where the N64 text adds g * 4 bytes to the table's address in an s32. */
+u16 func_800E7558_ovl1(s32 id, s32 index) {
+    s32 j;
+    s32 n;
+    s32 group;
+    Unk800F8808 *e;
+    u16 *p;
+
+    for (j = 0; j < 4; j++) {
+        group = D_8010644C[id * 4 + j];
+        e = (Unk800F8808 *)&D_800F8808[group * 2];
+        if (index < e->unk4) {
+            break;
+        }
+        index -= e->unk4;
+    }
+    if (j < 4) {
+        n = 1;
+        p = &D_800F8808[D_800F8808[0] * 2 + (e->unk2 + n)];
+        return p[index];
+    }
+    return 0;
+}
+#else
 u16 func_800E7558_ovl1(s32 arg0, s32 arg1) {
     s32 j;
     s32 n;
@@ -30,3 +56,4 @@ u16 func_800E7558_ovl1(s32 arg0, s32 arg1) {
     }
     return 0;
 }
+#endif

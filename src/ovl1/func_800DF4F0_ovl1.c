@@ -7,9 +7,35 @@ typedef struct {
     s32 unkC;
 } UnkDF28C;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800DF28C_ovl1 and func_8000A1BC */
 UnkDF28C *func_800DF28C_ovl1(s32);
 void func_8000A1BC(s32);
+#endif
 
+#ifdef TARGET_PC
+/* PC: the argument is a drawn text's TextSlot, an s32 on the N64. The cache keeps it under the slot's address, as
+ * func_800DF344_ovl1 does; menu_key_text makes that address a key that menu_key_is_text accepts. */
+TextSlot *func_800DF4F0_ovl1(TextSlot *slot) {
+    MenuKey slotKey = menu_key_text(slot);
+    MenuCacheEntry *e;
+
+    e = func_800DF28C_ovl1(slotKey);
+    if (e == NULL) {
+        e = func_800DF28C_ovl1(MENU_KEY_NONE);
+        if (e == NULL) {
+            func_8000A1BC(slot);
+            return NULL;
+        }
+        e->key = slotKey;
+        e->data = slot;
+        e->uses = 2;
+        e->flags |= MENU_CACHE_TEXT;
+    } else {
+        e->uses++;
+    }
+    return e->data;
+}
+#else
 s32 func_800DF4F0_ovl1(s32 arg0) {
     UnkDF28C *p;
 
@@ -29,3 +55,4 @@ s32 func_800DF4F0_ovl1(s32 arg0) {
     }
     return p->unk4;
 }
+#endif

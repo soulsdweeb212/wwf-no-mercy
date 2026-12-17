@@ -30,7 +30,9 @@ typedef struct {
 } E80097FE0;
 
 void bzero(void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000BAD8 */
 void func_8000BAD8(u16, u8, E80097FE0 *);
+#endif
 void func_800EC554_ovl1(s32, s32);
 extern S80097EC0 D_80097EC0;
 extern E80097FE0 D_80097FE0[];
@@ -61,7 +63,12 @@ void func_800ED628_ovl1(s32 arg0) {
     for (i = 0; i < p->unk4; i++) {
         func_800EC554_ovl1(p->unk0 + i, i);
         D_800BD900[i] = (D_800BD4D0.unk0[i & 7] & 0xFFF) | (D_800A9358[i & 7] << 12);
+#ifdef TARGET_PC
+        /* PC: func_8000BAD8 takes the record of 0x114 bytes as bytes (port_decls.h). */
+        func_8000BAD8(D_800BD4D0.unk0[i], D_800A9358[i], D_80097FE0[i].unk0);
+#else
         func_8000BAD8(D_800BD4D0.unk0[i], D_800A9358[i], &D_80097FE0[i]);
+#endif
         if (i < 4) {
             D_800BD4D0.unkD2[i] = D_800FBE72[(p->unk0 + i) * 6];
         }

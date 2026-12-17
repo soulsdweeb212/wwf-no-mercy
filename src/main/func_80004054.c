@@ -1,9 +1,17 @@
 #include "common.h"
 
 extern s32 func_8000401C(void *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80004148 (it takes an s32) */
 extern s32 func_80004148(s16);
+#endif
 extern s32 func_80030370(void *, s32, void *, void *);
+#ifdef TARGET_PC
+/* PC: libultra's osFlashWriteArray(pageNum), with the type of the game's definition (src/main/func_80030410.c: an
+ * s32; libultra says u32, the same bits for every page passed); the port replaces it (pc_rules.md 3.15). */
+s32 func_80030410(s32 pageNum);
+#else
 extern s32 func_80030410(s16);
+#endif
 extern void func_80034440(void *, s32);
 extern s32 func_80036600(void *, void *, s32);
 extern void func_80036CD0(void *, void *, s32);

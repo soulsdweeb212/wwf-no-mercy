@@ -1,22 +1,35 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
+#ifdef TARGET_PC
+/* PC: the picture's header is port_decls.h's MenuPicture (width at +4, height at +6, bits per texel at +8). */
+typedef MenuPicture Tex;
+#else
 typedef struct {
     u8 pad0[4];
     u16 unk4;
     u16 unk6;
     u8 unk8;
 } Tex;
+#endif
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define gDPWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (b); }
+#ifdef TARGET_PC
+/* PC: the image's address goes into the command word whole: the callers pass DL_ADDR (port.h), which a u32 cast
+ * would cut to 32 bits. */
+#define gDPSetTextureImage(pkt, f, s, w, i) gDPWords(pkt, _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w)-1, 0, 12), (i))
+#else
 #define gDPSetTextureImage(pkt, f, s, w, i) gDPWords(pkt, _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w)-1, 0, 12), (u32)(i))
+#endif
 #define gDPNoParam(pkt, c) gDPWords(pkt, _SHIFTL(c, 24, 8), 0)
 #define gDPSetTile(pkt, fmt, siz, line, tmem, tile, palette, cmt, maskt, shiftt, cms, masks, shifts) \
     gDPWords(pkt, _SHIFTL(0xF5, 24, 8) | _SHIFTL(fmt, 21, 3) | _SHIFTL(siz, 19, 2) | _SHIFTL(line, 9, 9) | _SHIFTL(tmem, 0, 9), \
@@ -61,17 +74,35 @@ typedef struct {
     gDPSetTileSize(pkt, 0, 0, 0, ((width) - 1) << 2, ((height) - 1) << 2); \
 }
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801108A8_ovl2 */
 Tex *func_801108A8_ovl2(s32, u8 **, u8 **);
+#endif
 
 Tex *func_80110CE8_ovl2(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     Gfx *g = *arg0;
     u8 *img;
+#ifdef TARGET_PC
+    /* PC: func_801108A8_ovl2 gives the palette as 16-bit entries (port_decls.h). */
+    u16 *pal;
+#else
     u8 *pal;
+#endif
     Tex *p = func_801108A8_ovl2(arg1, &img, &pal);
 
     if (p == NULL) {
         return NULL;
     }
+#ifdef TARGET_PC
+    /* PC: the palette and the texels go into the commands by their addresses (DL_ADDR), where the N64 writes their
+     * physical addresses; the picture's numbers are read by their MenuPicture names. */
+    if (p->bitsPerTexel == 8) {
+        gDPLoadTLUT(g++, 255, DL_ADDR(pal));
+        gDPLoadTextureBlock_8b(g++, DL_ADDR(img), 2, p->width, p->height, 0, arg2, arg3, arg4, arg5, 0, 0);
+    } else {
+        gDPLoadTLUT(g++, 15, DL_ADDR(pal));
+        gDPLoadTextureBlock_4b(g++, DL_ADDR(img), 2, p->width, p->height, 0, arg2, arg3, arg4, arg5, 0, 0);
+    }
+#else
     if (p->unk8 == 8) {
         gDPLoadTLUT(g++, 255, pal - 0x80000000);
         gDPLoadTextureBlock_8b(g++, img - 0x80000000, 2, p->unk4, p->unk6, 0, arg2, arg3, arg4, arg5, 0, 0);
@@ -79,6 +110,7 @@ Tex *func_80110CE8_ovl2(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
         gDPLoadTLUT(g++, 15, pal - 0x80000000);
         gDPLoadTextureBlock_4b(g++, img - 0x80000000, 2, p->unk4, p->unk6, 0, arg2, arg3, arg4, arg5, 0, 0);
     }
+#endif
     *arg0 = g;
     return p;
 }

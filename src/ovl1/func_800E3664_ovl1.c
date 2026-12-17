@@ -33,7 +33,9 @@ typedef struct {
 } S800A3E48;
 
 void bzero(void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80008350 */
 u16 func_80008350(u8, Packed *, s32 *);
+#endif
 s32 func_800E35E4_ovl1(s32);
 extern S800A3E48 D_800A3E48;
 extern u8 D_800F5E48[];

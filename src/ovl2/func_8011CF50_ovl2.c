@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 typedef struct {
     u8 *unk0;
@@ -21,13 +23,20 @@ typedef struct {
 void func_8011C440_ovl2(Gfx **, Spr *);
 void func_8011CB80_ovl2(Gfx **, Spr *, s32);
 void func_8011CDE4_ovl2(Spr *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares the lists D_800F3DA0 and D_80131360 */
 extern u8 D_800F3DA0[];
 extern u8 D_80131360[];
+#endif
 
 void func_8011CF50_ovl2(Gfx **arg0, Spr *arg1) {
     Gfx *g = *arg0;
 
+#ifdef TARGET_PC
+    /* PC: the lists go into the commands by their addresses (DL_ADDR), where GW's u32 cast would cut them. */
+    port_dl_write_addr(g++, 0xDE000000, D_800F3DA0); /* DL: call the list D_800F3DA0 */
+#else
     GW(g++, 0xDE000000, D_800F3DA0);
+#endif
     if (*arg1->unk0 >= 3) {
         if (arg1->unkEC >= 0) {
             func_8011C440_ovl2(&g, arg1);
@@ -37,7 +46,12 @@ void func_8011CF50_ovl2(Gfx **arg0, Spr *arg1) {
         GW(g++, 0xFB000000, (arg1->unkF0 << 24) | (arg1->unkF1 << 16) | (arg1->unkF2 << 8) | arg1->unkF3);
         func_8011CB80_ovl2(&g, arg1, 0);
     }
+#ifdef TARGET_PC
+    /* PC: the list by its address, as above. */
+    port_dl_write_addr(g++, 0xDE000000, D_80131360); /* DL: call the list D_80131360 */
+#else
     GW(g++, 0xDE000000, D_80131360);
+#endif
     GW(g++, 0xDF000000, 0);
     *arg0 = g;
 }

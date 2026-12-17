@@ -7,9 +7,33 @@ typedef struct {
     u8 unk8;
     u16 unkA;
 } Tex;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800DF994_ovl1 and func_800E0760_ovl1 */
 void func_800DF994_ovl1(s32 *, s32, u16, u16, u16 *, u16 *);
 Tex *func_800E0760_ovl1(s32, s32);
+#endif
 
+#ifdef TARGET_PC
+/* PC: the display list's cursor is a Gfx pointer (an s32 on the N64), and the picture's header is a MenuPicture
+ * (port_decls.h). The N64 passes the palette's end, where the texels start, as func_800DF994_ovl1's texels. */
+MenuPicture *func_800E0804_ovl1(Gfx **gfx, MenuKey id, s32 row) {
+    Gfx *g;
+    MenuPicture *picture;
+    u16 *palette;
+    s32 paletteCount;
+
+    g = *gfx;
+    picture = (MenuPicture *)func_800E0760_ovl1(id, row);
+    if (picture != NULL) {
+        paletteCount = picture->paletteCount;
+        palette = (u16 *)(picture + 1);
+        func_800DF994_ovl1(&g, picture->bitsPerTexel == 8, picture->width, picture->height,
+                           (u8 *)(palette + paletteCount), palette);
+        *gfx = g;
+        return picture;
+    }
+    return NULL;
+}
+#else
 Tex *func_800E0804_ovl1(s32 *arg0, s32 arg1, s32 arg2) {
     s32 g;
     Tex *t;
@@ -27,3 +51,4 @@ Tex *func_800E0804_ovl1(s32 *arg0, s32 arg1, s32 arg2) {
     }
     return NULL;
 }
+#endif

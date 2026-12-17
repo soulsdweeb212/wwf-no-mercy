@@ -32,11 +32,13 @@ void bzero(void *, s32);
 void func_8000B004(void);
 void func_8000B1FC(void);
 void func_8000B250(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares these five functions */
 s32 func_8000B4B8(s32, s32);
 s32 func_8000B560(s32);
 void func_800E27A0_ovl1(u8 *, u8 *, u8);
 void func_800E299C_ovl1(u8 *, s32);
 void func_800E2AC0_ovl1(u8 *, s32);
+#endif
 void func_800E2B0C_ovl1(u8 *);
 void func_800E2B44_ovl1(s32, u8 *);
 void func_800E2C7C_ovl1(void);

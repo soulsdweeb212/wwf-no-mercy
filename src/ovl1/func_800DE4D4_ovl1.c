@@ -1,21 +1,27 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, a command is port.h's Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 #define VXY(x, y) (((u32)((y) << 18) >> 16) | ((x) << 18))
 #define VST(s, t) (((u32)((t) << 21) >> 16) | ((s) << 21))
 
 void func_800DDFA4_ovl1(Gfx **, s32, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E06D8_ovl1 and func_800E0890_ovl1 */
 s32 func_800E06D8_ovl1(Gfx **, s32);
 s32 func_800E0890_ovl1(Gfx **, s32, s32, s32, s32, s32);
+#endif
 extern s32 D_800F2950;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_800F36C8, D_800F3748 and D_800F3780 */
 extern u8 D_F36C8[];
 extern u8 D_F3748[];
 extern u8 D_F3780[];
+#endif
 
 void func_800DE4D4_ovl1(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 x[2];
@@ -24,10 +30,21 @@ void func_800DE4D4_ovl1(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 w;
     s32 o;
 
+#ifdef TARGET_PC
+    /* PC: the list's address goes into the command whole. */
+    port_dl_write_addr(g++, 0xDE000000, D_800F36C8); /* DL: call the list D_800F36C8 */
+#else
     GW(g++, 0xDE000000, D_F36C8);
+#endif
     func_800DDFA4_ovl1(&g, 0, 0, 0, arg4);
+#ifdef TARGET_PC
+    /* PC: the lists' addresses go into the commands whole. */
+    port_dl_write_addr(g++, 0xDE000000, D_800F3780); /* DL: call the list D_800F3780 */
+    port_dl_write_addr(g++, 0xDE000000, D_800F3748); /* DL: call the list D_800F3748 */
+#else
     GW(g++, 0xDE000000, D_F3780);
     GW(g++, 0xDE000000, D_F3748);
+#endif
     w = 0x1FF - arg4;
     x[0] = arg2 - w / 2 * 480 / 320;
     x[1] = arg2 + w / 2 * 480 / 320;

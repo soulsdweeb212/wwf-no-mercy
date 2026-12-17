@@ -16,11 +16,13 @@ typedef struct {
     u8 sum[4];
 } Save;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares these five functions */
 s32 func_8000B4B8(s32, s32);
 s32 func_8000B560(s32);
 void func_800E299C_ovl1(u8 *, s32);
 void func_800E2AC0_ovl1(RecB *, s32);
 void func_800E4B30_ovl1(u8 *, void *, s32);
+#endif
 void func_800E4BA4_ovl1(void);
 void func_800E4BC8_ovl1(void);
 s32 func_800E4E6C_ovl1(s32);

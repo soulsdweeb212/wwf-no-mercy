@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 typedef struct {
     u16 unk0;
@@ -34,7 +36,13 @@ typedef struct {
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define gDPWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (b); }
+#ifdef TARGET_PC
+/* PC: the image's address goes into the command word whole: the callers pass DL_ADDR (port.h), which a u32 cast
+ * would cut to 32 bits. */
+#define gDPSetTextureImage(pkt, f, s, w, i) gDPWords(pkt, _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w)-1, 0, 12), (i))
+#else
 #define gDPSetTextureImage(pkt, f, s, w, i) gDPWords(pkt, _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w)-1, 0, 12), (u32)(i))
+#endif
 #define gDPNoParam(pkt, c) gDPWords(pkt, _SHIFTL(c, 24, 8), 0)
 #define gDPSetTile(pkt, fmt, siz, line, tmem, tile, palette, cmt, maskt, shiftt, cms, masks, shifts) \
     gDPWords(pkt, _SHIFTL(0xF5, 24, 8) | _SHIFTL(fmt, 21, 3) | _SHIFTL(siz, 19, 2) | _SHIFTL(line, 9, 9) | _SHIFTL(tmem, 0, 9), \
@@ -79,7 +87,9 @@ typedef struct {
     gDPSetTileSize(pkt, 0, 0, 0, ((width) - 1) << 2, ((height) - 1) << 2); \
 }
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80110820_ovl2 */
 u8 *func_80110820_ovl2(s32);
+#endif
 void func_801111C0_ovl2(Gfx **, Unk80116394 *);
 void func_80111960_ovl2(Gfx **, Unk80116394 *);
 void func_80111CCC_ovl2(Gfx **, Unk80116394 *);
@@ -97,10 +107,12 @@ void func_801152E8_ovl2(Gfx **, Unk80116394 *);
 void func_80115598_ovl2(Gfx **, Unk80116394 *);
 void func_801159AC_ovl2(Gfx **, Unk80116394 *);
 extern s32 D_800F2950;
+#ifndef TARGET_PC /* on PC, port_decls.h declares the lists by their own addresses (D_800F3748, ...) */
 extern u8 D_12E248[];
 extern u8 D_12E360[];
 extern u8 D_F3748[];
 extern u8 D_F3780[];
+#endif
 
 void func_80116394_ovl2(Gfx **arg0, Unk80116394 *arg1, s32 arg2) {
     Gfx *g = *arg0;
@@ -119,10 +131,22 @@ void func_80116394_ovl2(Gfx **arg0, Unk80116394 *arg1, s32 arg2) {
             n = D_800F2950 % 20;
             tex = func_80110820_ovl2(n + 0xAB);
             if (tex != NULL) {
+#ifdef TARGET_PC
+                /* PC: the lists are called by their PC addresses (port_decls.h), where the N64 writes their physical ones. */
+                port_dl_write_addr(g++, 0xDE000000, D_800F3780); /* DL: call the list D_800F3780 */
+                port_dl_write_addr(g++, 0xDE000000, D_800F3748); /* DL: call the list D_800F3748 */
+                port_dl_write_addr(g++, 0xDE000000, D_8012E248); /* DL: call the list D_8012E248 */
+#else
                 GW(g++, 0xDE000000, D_F3780);
                 GW(g++, 0xDE000000, D_F3748);
                 GW(g++, 0xDE000000, D_12E248);
+#endif
+#ifdef TARGET_PC
+                /* PC: the texels' address goes into the command (DL_ADDR), where the N64 writes their physical address. */
+                gDPLoadTextureBlock_4b(g++, DL_ADDR(tex), 2, 64, 64, 0, 0, 0, 0, 0, 0, 0);
+#else
                 gDPLoadTextureBlock_4b(g++, tex - 0x80000000, 2, 64, 64, 0, 0, 0, 0, 0, 0, 0);
+#endif
                 if (kind == 0x10) {
                     x0 = 8;
                     y0 = 0x14;
@@ -143,7 +167,12 @@ void func_80116394_ovl2(Gfx **arg0, Unk80116394 *arg1, s32 arg2) {
                 GW(g++, 0x02140004, VST(x0, y1));
                 GW(g++, 0x02140006, VST(x1, y1));
                 GW(g++, 0x07000206, 0x604);
+#ifdef TARGET_PC
+                /* PC: the lists by their PC addresses, as above. */
+                port_dl_write_addr(g++, 0xDE000000, D_8012E360); /* DL: call the list D_8012E360 */
+#else
                 GW(g++, 0xDE000000, D_12E360);
+#endif
             }
             n++;
             n %= 20;
@@ -153,10 +182,22 @@ void func_80116394_ovl2(Gfx **arg0, Unk80116394 *arg1, s32 arg2) {
             if (arg1->unkEC >= 0) {
                 tex = func_80110820_ovl2(arg1->unkDC->unk0 + arg1->unkEC);
                 if (tex != NULL) {
+#ifdef TARGET_PC
+                    /* PC: the lists by their PC addresses, as above. */
+                    port_dl_write_addr(g++, 0xDE000000, D_800F3780); /* DL: call the list D_800F3780 */
+                    port_dl_write_addr(g++, 0xDE000000, D_800F3748); /* DL: call the list D_800F3748 */
+                    port_dl_write_addr(g++, 0xDE000000, D_8012E248); /* DL: call the list D_8012E248 */
+#else
                     GW(g++, 0xDE000000, D_F3780);
                     GW(g++, 0xDE000000, D_F3748);
                     GW(g++, 0xDE000000, D_12E248);
+#endif
+#ifdef TARGET_PC
+                    /* PC: the texels by their address, as above. */
+                    gDPLoadTextureBlock_4b(g++, DL_ADDR(tex), 2, 64, 64, 0, 0, 0, 0, 0, 0, 0);
+#else
                     gDPLoadTextureBlock_4b(g++, tex - 0x80000000, 2, 64, 64, 0, 0, 0, 0, 0, 0, 0);
+#endif
                     GW(g++, 0x02180000, VXY(0, 0));
                     GW(g++, 0x02180002, VXY(480, 0));
                     GW(g++, 0x02180004, VXY(0, 240));
@@ -166,7 +207,12 @@ void func_80116394_ovl2(Gfx **arg0, Unk80116394 *arg1, s32 arg2) {
                     GW(g++, 0x02140004, VST(0, 64));
                     GW(g++, 0x02140006, VST(64, 64));
                     GW(g++, 0x07000206, 0x604);
+#ifdef TARGET_PC
+                    /* PC: the lists by their PC addresses, as above. */
+                    port_dl_write_addr(g++, 0xDE000000, D_8012E360); /* DL: call the list D_8012E360 */
+#else
                     GW(g++, 0xDE000000, D_12E360);
+#endif
                 }
                 if (arg1->unkEC < 0x2E) {
                     func_80110820_ovl2(arg1->unkDC->unk0 + arg1->unkEC + 1);

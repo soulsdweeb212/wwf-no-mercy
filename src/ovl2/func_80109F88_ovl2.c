@@ -8,13 +8,17 @@ typedef struct {
 
 void func_80017444(s32);
 void func_80017C64(s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8001AC44 */
 void func_8001AC44(s32, Buf *);
+#endif
 void func_8001E7A4(s32);
 void func_8002173C(s32);
 s32 func_80036110(void);
 s32 func_8000AB64(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000B530 and func_8000BBD0 (it returns a u8) */
 s32 func_8000B530(s32, s32);
 s32 func_8000BBD0(s32, s32);
+#endif
 void func_800E1D7C_ovl1(void);
 s32 func_800E1DA8_ovl1(s32, s32);
 void func_80108954_ovl2(void);
@@ -25,7 +29,12 @@ void func_801099A8_ovl2(void);
 s32 func_80109A34_ovl2(s32);
 void func_80109B84_ovl2(s32);
 void func_80109F08_ovl2(void);
+#ifdef TARGET_PC
+/* PC: func_8010C998_ovl2 returns an address (its definition's type), which this file only tests against 0. */
+s16 *func_8010C998_ovl2(s32 arg0);
+#else
 s32 func_8010C998_ovl2(s32);
+#endif
 void func_8011B674_ovl2(void);
 void func_8011D2F8_ovl2(s32, s32, s32);
 void func_8011DC30_ovl2(s32);

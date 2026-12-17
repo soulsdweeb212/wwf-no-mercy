@@ -1,6 +1,8 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80062C20, an address (u8 *) */
 extern s32 D_80062C20;
+#endif
 extern u64 D_80062CB0;
 extern s16 D_80062CD0;
 extern s16 D_80062FE4;
@@ -8,8 +10,15 @@ extern s16 D_80062FE4;
 s32 func_80003F3C(void);
 void func_8000423C(void);
 void func_800043D0(void);
+#ifdef TARGET_PC
+/* PC: func_80004714 and func_800049E8 with the types of their definitions, which return an s16 (docs/port.md,
+ * "Prototypes on PC"). */
+s16 func_80004714(s16);
+s16 func_800049E8(void);
+#else
 s32 func_80004714(s16);
 s32 func_800049E8(void);
+#endif
 
 s32 func_80004EE8(void) {
     s32 ret = -1;

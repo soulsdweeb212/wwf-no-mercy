@@ -1,6 +1,11 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: func_80017C64 with the types of its definition, so that the PC passes the song as an s32, as it reads it. */
+void func_80017C64(s32 song, s16 vol, s8 flag);
+#else
 void func_80017C64(s16, s32, s32);
+#endif
 s32 func_80108CA8_ovl2(s32);
 extern s32 D_8009ED18;
 extern s32 D_800A872C;
@@ -40,7 +45,14 @@ void func_8010B5BC_ovl2(void) {
         break;
     }
     if (n >= 0) {
+#ifdef TARGET_PC
+        /* PC: the N64 declaration above cuts the song to 16 bits (sll and sra by 16) before the function reads its
+         * s32 parameter; the PC does the same. */
+        s16 song = n;
+        func_80017C64(song, 0x20, 0x50);
+#else
         func_80017C64(n, 0x20, 0x50);
+#endif
     }
     D_80133B88 += D_801064C0;
 }

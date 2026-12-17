@@ -1,5 +1,10 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the records of D_8014B730 are port_decls.h's SceneQuad, whose node takes more room on the PC: unk18 is its node's
+ * flags. */
+typedef SceneQuad Slot;
+#else
 typedef struct {
     u8 pad0[0x18];
     u8 unk18;
@@ -11,8 +16,11 @@ typedef struct {
     u8 pad168[0xC];
     s32 unk174;
 } Slot;
+#endif
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_8014B730 */
 extern Slot D_8014B730[32];
+#endif
 
 void func_8011B5E8_ovl2(void) {
     Slot *p;
@@ -22,7 +30,12 @@ void func_8011B5E8_ovl2(void) {
         p->unk160 = -1;
         p->unk174 = 0;
         p->unk162 = 0;
+#ifdef TARGET_PC
+        /* PC: the node's flags by their SceneNode name. */
+        p->node.unk18 |= 0x80;
+#else
         p->unk18 |= 0x80;
+#endif
         p->unk166 = 0;
     }
 }

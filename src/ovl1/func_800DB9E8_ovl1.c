@@ -1,15 +1,19 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, a command is port.h's Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
 void func_800DB0D0_ovl1(Gfx **, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E1448_ovl1 and D_800F3748 */
 void func_800E1448_ovl1(Gfx **, void *, s32, s32, s32, s32, s32, s32, s32);
 extern u8 D_F3748[];
+#endif
 
 /* Draws a texture over a rectangle, one textured quad per 64x48 (or 64x24) tile, and leaves out tiles that lie off the
  * 480x240 screen. Revenge's buildTiledTextureDisplayList. */
@@ -25,7 +29,12 @@ void func_800DB9E8_ovl1(Gfx **arg0, void *tex, s32 fmt, s32 x, s32 y, s32 width,
     if (fmt) {
         tileHeight = 24;
     }
+#ifdef TARGET_PC
+    /* PC: the list's address goes into the command whole. */
+    port_dl_write_addr(g++, 0xDE000000, D_800F3748); /* DL: call the list D_800F3748 */
+#else
     GW(g++, 0xDE000000, D_F3748);
+#endif
     for (tileY = 0; tileY <= height; tileY += tileHeight) {
         for (tileX = 0; tileX <= width; tileX += tileWidth) {
             loadLeft = tileX - 1;

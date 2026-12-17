@@ -55,7 +55,9 @@ typedef struct {
 } Evt;
 
 void func_80035D50(f32 (*)[4], f32, f32, f32, f32, f32, f32, f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80038B20 */
 void func_80038B20(f32 (*)[4], f32, f32, f32, f32 *, f32 *, f32 *);
+#endif
 
 void func_80117A3C_ovl2(Obj *arg0, Evt *arg1) {
     f32 m[4][4];

@@ -1,5 +1,41 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the three nodes are port.h's SceneNode (port_decls.h declares them, with func_8011A714_ovl2 and overlay 1's list
+ * D_800F36C8), and the parent comes in as a pointer: the N64 passes its address in an s32. func_8000161C and
+ * func_80001684 with the types of their definitions. */
+void func_8000161C(void *object);
+void func_80001684(void *object, s8 mode);
+extern u8 D_800F3688[];
+
+SceneNode *func_80106FF0_ovl2(SceneNode *parent) {
+    func_800015B4(&D_801338E0, 0, 0.0f, 0.0f, 0.0f);
+    D_801338E0.next = &D_801339C0;
+    D_801338E0.parent = parent;
+    D_801338E0.vtx = D_800F3688;
+    D_801338E0.dl = D_800F36C8;
+    func_80001684(&D_801338E0, 1);
+    func_8000161C(&D_801338E0);
+    D_801338E0.work->unk24 = 32767.0f;
+    func_800015B4(&D_801339C0, 3, 0.0f, 0.0f, 0.0f);
+    D_801339C0.next = &D_80133AA0;
+    D_801339C0.parent = parent;
+    D_801339C0.vtx = D_800F3688;
+    D_801339C0.dl = D_800F36C8;
+    func_80001684(&D_801339C0, 1);
+    func_8000161C(&D_801339C0);
+    D_801339C0.work->unk24 = 32767.0f;
+    func_800015B4(&D_80133AA0, 5, 0.0f, 0.0f, 0.0f);
+    D_80133AA0.next = func_8011A714_ovl2(parent);
+    D_80133AA0.parent = parent;
+    D_80133AA0.vtx = D_800F3688;
+    D_80133AA0.dl = D_800F36C8;
+    func_80001684(&D_80133AA0, 1);
+    func_8000161C(&D_80133AA0);
+    D_80133AA0.work->unk24 = -32767.0f;
+    return &D_801338E0;
+}
+#else
 typedef struct {
     u8 pad0[0x24];
     f32 unk24;
@@ -52,3 +88,4 @@ Node *func_80106FF0_ovl2(s32 arg0) {
     D_80133AA0.unk14->unk24 = -32767.0f;
     return &D_801338E0;
 }
+#endif

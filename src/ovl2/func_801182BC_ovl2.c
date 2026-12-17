@@ -1,6 +1,8 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800173C0 (an s32, which it cuts to 16 bits itself) */
 s32 func_800173C0(s16);
+#endif
 void func_80027884(s32, s32);
 
 void func_801182BC_ovl2(s32 arg0) {

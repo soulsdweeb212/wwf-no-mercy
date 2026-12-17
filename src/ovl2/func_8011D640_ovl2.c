@@ -1,9 +1,15 @@
 #include "common.h"
 
 void func_8011B190_ovl2(void);
+#ifdef TARGET_PC
+/* PC: port_decls.h declares func_8011B224_ovl2, which takes the parent node, and overlay 1's node D_801055C0 (port.h's
+ * SceneNode); func_8011D4F8_ovl2 takes no parameters. */
+void func_8011D4F8_ovl2(void);
+#else
 void func_8011B224_ovl2(u8 *, s32);
 void func_8011D4F8_ovl2(u8 *, s32);
 extern u8 D_801055C0[];
+#endif
 extern s32 D_801056CC;
 extern s16 D_801056D4;
 extern s16 D_801056D6;
@@ -22,10 +28,17 @@ extern s16 D_80152728[16];
 
 void func_8011D640_ovl2(void) {
     f32 m[4][4];
+#ifndef TARGET_PC /* on PC, x is not passed: the N64 passes this unset local to callees that do not read it */
     s32 x;
+#endif
     s32 i;
 
+#ifdef TARGET_PC
+    /* PC: func_8011D4F8_ovl2 reads no parameters (the N64 passes two). */
+    func_8011D4F8_ovl2();
+#else
     func_8011D4F8_ovl2(D_801055C0, x);
+#endif
     D_801056CC = -1;
     D_8010612C = 0xFF;
     D_801056D4 = D_801056D6 = D_801056D8 = D_801056DA = 0x80;
@@ -38,7 +51,12 @@ void func_8011D640_ovl2(void) {
         D_80152708[i] = 0;
         D_80152728[i] = i;
     }
+#ifdef TARGET_PC
+    /* PC: func_8011B224_ovl2 takes the parent node's address, which the N64 passes in a0; it reads nothing more. */
+    func_8011B224_ovl2(&D_801055C0);
+#else
     func_8011B224_ovl2(D_801055C0, x);
+#endif
     func_8011B190_ovl2();
     D_80132DC0 = 0;
 }

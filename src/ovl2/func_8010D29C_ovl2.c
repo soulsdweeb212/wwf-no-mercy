@@ -18,7 +18,9 @@ typedef struct {
     u8 unk3C[0x1C];
 } S80097EC0;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800173C0 */
 void func_800173C0(s32);
+#endif
 void func_800E1D7C_ovl1(void);
 void func_800EBE0C_ovl1(s32, s32);
 void func_8010C998_ovl2(s32);

@@ -18,10 +18,9 @@ extern s32 D_800BD94C;
 extern char D_1000010;
 extern s32 func_80034AE0(s32);
 #ifdef TARGET_PC
-/* PC: a word is as wide as a pointer, so a 32-bit command word is cast to u32 (-1 is 0xFFFFFFFF), and an address goes
- * through DL_ADDR. */
+/* PC: a word is as wide as a pointer, so a 32-bit command word is cast to u32 (-1 is 0xFFFFFFFF); a command that holds
+ * an address is written with port.h's port_dl_write_addr. */
 #define GW(a, b, c) { Gfx *_g = (a); _g->w0 = (u32)(b); _g->w1 = (u32)(c); }
-#define GW_ADDR(a, b, p) { Gfx *_g = (a); _g->w0 = (u32)(b); _g->w1 = DL_ADDR(p); }
 #else
 #define GW(a, b, c) { Gfx *_g = (a); _g->w0 = (b); _g->w1 = (c); }
 #endif
@@ -68,7 +67,7 @@ Gfx *func_80002BB4(In *arg0, s16 arg1) {
 #endif
     GW(g++, 0xDB060000, 0);
 #ifdef TARGET_PC
-    GW_ADDR(g++, 0xDB060004, D_800BD94C);
+    port_dl_write_addr(g++, 0xDB060004, D_800BD94C); /* MOVEWORD: segment 1 starts at D_800BD94C */
 #else
     GW(g++, 0xDB060004, func_80034AE0(D_800BD94C));
 #endif
@@ -86,7 +85,7 @@ Gfx *func_80002BB4(In *arg0, s16 arg1) {
 #endif
     if (arg1 != 0) {
 #ifdef TARGET_PC
-        GW_ADDR(g++, 0xFF1001DF, arg0->buffer);
+        port_dl_write_addr(g++, 0xFF1001DF, arg0->buffer); /* SETCIMG: the 480-wide 16-bit frame buffer */
 #else
         GW(g++, 0xFF1001DF, arg0->f0 - 0x80000000);
 #endif

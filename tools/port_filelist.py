@@ -230,6 +230,9 @@ OVERLAY_TABLE_ROWS = {1: "D_80052DA0", 2: "D_80052DC4", 3: "D_80052DE8", 4: "D_8
 #   func_800DA0B0_ovl1 calls 0x80106760, the load address (its C names it func_80106760_ovl2), func_800DA26C_ovl1 calls
 #   0x8010677C (func_8010677C_ovl2) and func_800DAAE8_ovl1 calls 0x80106798 (func_80106798_ovl2). Each reaches the
 #   function of whichever of the three the main loop loaded.
+# The PC's code of such a file chooses the loaded overlay's function itself (it asks port_loaded_overlay) and calls
+# it by its marked name: in that file, a name with the mark of one of the call's overlays, starting at the call's
+# address, stands for that overlay's function alone (func_80106760_ovl3 in func_800DA0B0_ovl1.c).
 OVERLAY_ENTRY_CALLS = {("src/main/func_800007AC.c", "func_800D9960"): (1, 4),
                        ("src/ovl1/func_800DA0B0_ovl1.c", "func_80106760_ovl2"): (2, 3, 5),
                        ("src/ovl1/func_800DA26C_ovl1.c", "func_8010677C_ovl2"): (2, 3, 5),
@@ -2110,6 +2113,23 @@ class Decomp:
                       note=f"is 0x{addr:08X}, in the overlays' address range, where this program has no overlay"
                            + there)
 
+    def dispatched_entry(self, src: str, name: str, at: int | None) -> bool:
+        """Whether `name`, used in `src`, is the PC's choice of one overlay's entry for a call of OVERLAY_ENTRY_CALLS.
+        The N64 code of such a file calls an address where several overlays have a function, and reaches the one that
+        is loaded. Its PC code asks port_loaded_overlay and calls that overlay's function by its marked name
+        (func_80106760_ovl3 beside the entry call's func_80106760_ovl2; see OVERLAY_ENTRY_CALLS). Such a name
+        stands for its own overlay's function alone when it has an overlay's mark, starts at the entry call's address,
+        and its overlay is one that the entry call reaches. Any other marked name keeps the ambiguity check."""
+        mark = re.search(r"_ovl(\d)$", name)
+        if mark is None or at is None or name not in self.func_seg:
+            return False
+        overlay = self.overlay(self.func_seg[name])
+        for (entry_src, entry_name), overlays in self.entry_calls.items():
+            entry_at = self.func_vram.get(entry_name, self.symbols.get(entry_name))
+            if entry_src == src and entry_at == at and overlay in overlays:
+                return True
+        return False
+
     def ambiguity(self, name: str, t: Target, view: str) -> str | None:
         """Why a name that a file reads with `view` stands for more than one overlay's code or memory, which the
         tool must not choose between on its own; None when it stands for one at most. A function's name or address is
@@ -2330,6 +2350,10 @@ def walk(d: Decomp, roots: list[str], redirect: dict[str, str], whole: tuple[int
                 # a call of the loaded overlay's entry: each such overlay's entry, whatever the name's own overlay
                 t = Target(t.kind, d.func_src[entries[0]], entries[0], tuple((d.func_src[n], n) for n in entries[1:]))
                 res.entry_calls.add((src, line, name, tuple(entries)))
+            elif t.kind == "func" and d.dispatched_entry(src, name, at):
+                # the PC's choice among the loaded overlays' entries (docs/port.md, "Whole overlays"): the name, with
+                # its overlay's mark, stands for that overlay's function alone
+                t = Target("func", t.file, t.name)
             elif t.kind != "local":
                 note = d.ambiguity(name, t, view)
                 if note is not None:
@@ -2706,12 +2730,13 @@ FOREIGN_FUNCTION_CONTROL = "func_80144FE0"
 OVERLAY_TABLE_CONTROL = ("D_80052DB0", 0x80052DCC)
 # The controls of the set "boot" (all five overlays). They run with --roots-only, and the tool gives errors on the
 # decompilation itself there (its collisions, for one): each control must give those and exactly the new ones it plants.
-# - Another name of a function, kept as a build.json symbol: func_800E74B8 is overlay 1's func_800E74B8_ovl1, which
-#   the main program's func_8000ABC8 calls by that name. Removed, the call names nothing.
+# - Another name of a function, kept as a build.json symbol: func_800E74B8 is overlay 1's func_800E74B8_ovl1. The
+#   main program's func_8000ABC8 called it by that name until step 16's wave B1, whose PC code names
+#   func_800E74B8_ovl1, so the control first adds a call of func_800E74B8 to that file. Removed, the call names nothing.
 BOOT_ALIAS_CONTROL = ("func_800E74B8", "src/main/func_8000ABC8.c")
 # A file of the main program that MAIN_VIEWS has see overlay 1, and the wrong overlay the control gives it instead
-# (--main-view): each use of an overlay 1 name there (func_800E74B8 among them) must then be an error.
-BOOT_VIEW_CONTROL = ("src/main/func_8000ABC8.c", (4,), "func_800E74B8")
+# (--main-view): each use of an overlay 1 name there (func_800E74B8_ovl1 among them) must then be an error.
+BOOT_VIEW_CONTROL = ("src/main/func_8000ABC8.c", (4,), "func_800E74B8_ovl1")
 # A file of the main program that MAIN_VIEWS has see overlay 4, and a name it calls where overlays 1 and 4 both have
 # a function. Taken out of MAIN_VIEWS, the call is an error, not a silent choice of one of them.
 BOOT_AMBIGUOUS_CONTROL = ("src/main/func_8001BDDC.c", "func_800EE640")
@@ -2722,7 +2747,8 @@ BOOT_COLLISION_CONTROL = ("src/ovl3/func_80106760_ovl3.c", 2)
 # overlays 2 and 3 are never in memory together.
 BOOT_FOREIGN_CONTROL = ("func_80108B10_ovl3", "src/ovl2/func_80106760_ovl2.c")
 # A call of OVERLAY_ENTRY_CALLS that the control takes out (--drop-entry-call): then overlays 2, 3 and 5 each have a
-# function at the address it calls, and the call is an error.
+# function at the address it calls, and the call is an error, and so is each marked name with which the file's PC code
+# chooses one overlay's function there (func_8010677C_ovl3 and func_8010677C_ovl5), which only an entry call allows.
 BOOT_ENTRY_CONTROL = ("src/ovl1/func_800DA26C_ovl1.c", "func_8010677C_ovl2")
 # A file of the main program that MAIN_VIEWS has see overlay 1, taken out of MAIN_VIEWS, and one of the data names it
 # uses in overlay 1's BSS, where overlay 4 has its code: each use of such a name is then an error.
@@ -3062,6 +3088,23 @@ def boot_controls(tree: Path) -> int | tuple[list[Path], set[str], list[str], li
             return f"no error names {view_name}"
         return None
 
+    def entry_dropped(copy: Path, status: int, files: list[str], errors: list[str], err: str) -> str | None:
+        """New errors only at the uses, in entry_file, of entry_name and of the marked names at its address (the
+        overlays' functions that the PC code chooses among), each saying that the tool does not choose; one of them at
+        entry_name itself."""
+        fresh = new(errors)
+        same_address = re.compile(re.escape(entry_name.rsplit("_ovl", 1)[0]) + r"_ovl\d")
+        text = (copy / entry_file).read_text(encoding="utf-8", errors="replace")
+        for e in fresh:
+            m = _LOCATED_ERROR.match(e)
+            if not m or m.group("file") != entry_file or not same_address.fullmatch(m.group("name")) \
+                    or int(m.group("line")) not in lines_using(text, m.group("name")) \
+                    or "the tool does not choose" not in e:
+                return f"expected only errors at the names of {entry_name}'s address in {entry_file}, got: {e}"
+        if not any(_LOCATED_ERROR.match(e).group("name") == entry_name for e in fresh):
+            return f"no error names {entry_name}"
+        return None
+
     def collision(copy: Path, status: int, files: list[str], errors: list[str], err: str) -> str | None:
         fresh = new(errors)
         planted = lines_using((copy / coll_file).read_text(encoding="utf-8", errors="replace"), coll_name)
@@ -3121,7 +3164,8 @@ def boot_controls(tree: Path) -> int | tuple[list[Path], set[str], list[str], li
         ("set boot: the copy unchanged: the same list and the same errors as the decompilation itself",
          {"set": "boot"}, same),
         (f"set boot: {alias} removed from build.json and build/game.ld: an error at its use in {alias_file}",
-         {"set": "boot", "remove": alias}, located(alias, alias_file, "names nothing")),
+         {"set": "boot", "remove": alias, "use_call": (alias_file, alias)},
+         located(alias, alias_file, "names nothing")),
         (f"set boot: {view_file} given overlay {' and '.join(map(str, view_wrong))} instead of MAIN_VIEWS's "
          f"overlay {' and '.join(map(str, MAIN_VIEWS[view_file]))} ({MAIN_VIEW_OPTION}): an error at each use of an "
          f"overlay 1 name there, {view_name} among them",
@@ -3136,9 +3180,10 @@ def boot_controls(tree: Path) -> int | tuple[list[Path], set[str], list[str], li
          "that call", {"set": "boot", "use_call": (foreign_file, foreign)},
          located(foreign, foreign_file, "never in memory together with overlay 2")),
         (f"set boot: the call of {entry_name} in {entry_file} taken out of OVERLAY_ENTRY_CALLS "
-         f"({DROP_ENTRY_CALL_OPTION}): an error at that call, where overlays 2, 3 and 5 each have a function",
+         f"({DROP_ENTRY_CALL_OPTION}): an error at that call, where overlays 2, 3 and 5 each have a function, and at "
+         "the marked names with which its PC code chooses one of them",
          {"set": "boot", "args": [DROP_ENTRY_CALL_OPTION, f"{entry_file}:{entry_name}"]},
-         located(entry_name, entry_file, "the tool does not choose")),
+         entry_dropped),
         (f"set boot: {dview_file} taken out of MAIN_VIEWS: an error at each use of its names in overlay 1's BSS, where "
          f"overlay 4 has its code ({dview_name} among them)",
          {"set": "boot", "args": [MAIN_VIEW_OPTION, f"{dview_file}="]},

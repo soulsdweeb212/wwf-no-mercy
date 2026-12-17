@@ -8,7 +8,9 @@ typedef struct {
 } PakFile;
 
 void bzero(void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800007D4 */
 PakFile *func_800007D4(s32);
+#endif
 s32 func_8003A6B0(s32 *, s32, PakFile *);
 s32 func_8003ACF0(s32 *, s32 *);
 s32 func_8003AE00(s32 *, s32 *, s32 *);

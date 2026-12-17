@@ -30,7 +30,9 @@ extern char D_8005664C[];
 s16 _Ldunscale(s16 *pex, _Pft *px);
 void _Genld(_Pft *px, char code, char *p, s16 nsig, s16 xexp);
 ldiv_t ldiv(s32 num, s32 denom);
+#ifndef TARGET_PC /* on PC, the code uses the compiler's own memcpy (below) */
 void *memcpy(void *, const void *, u32);
+#endif
 
 void _Ldtob(_Pft *px, char code) {
     char buff[0x20];
@@ -49,7 +51,13 @@ void _Ldtob(_Pft *px, char code) {
     }
     err = _Ldunscale(&xexp, px);
     if (err > 0) {
+#ifdef TARGET_PC
+        /* PC: the compiler's own memcpy. The N64's compiler expands this call itself (no jal in the asm), and no game
+         * file defines memcpy. */
+        __builtin_memcpy(px->s, err == 2 ? D_80056648 : D_8005664C, px->n1 = 3);
+#else
         memcpy(px->s, err == 2 ? D_80056648 : D_8005664C, px->n1 = 3);
+#endif
         return;
     } else if (err == 0) {
         nsig = 0;

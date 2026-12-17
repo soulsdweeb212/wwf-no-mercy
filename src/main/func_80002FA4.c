@@ -16,10 +16,12 @@
  * matrix while this one's is drawn (inferred). */
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80004148 and D_80062C20; this file uses none of these four */
 s32 func_80004148(s16);
 void bcopy(void *, s32, s16);
 extern s32 D_80062DB0;
 extern s32 D_80062C20;
+#endif
 
 #ifndef TARGET_PC /* on PC, declared below, with the types of its definition */
 s16 func_800028B4(s32 *, s16, s16);

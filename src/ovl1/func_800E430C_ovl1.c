@@ -1,8 +1,10 @@
 #include "common.h"
 
 void bzero(void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80008468 and func_800E2838_ovl1 */
 void func_80008468(u8 *, u8 *, s32);
 void func_800E2838_ovl1(u8 *, u8 *);
+#endif
 void func_800E3F64_ovl1(u8 *, u8 *);
 extern u8 D_800BD4D0[];
 extern u8 *D_800F6134;

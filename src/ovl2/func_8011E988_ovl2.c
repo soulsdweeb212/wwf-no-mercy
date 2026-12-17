@@ -30,12 +30,18 @@ typedef struct {
     u8 pad30E[0xA];
 } Obj;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80011A54 */
 s16 func_80011A54(s16);
+#endif
 void func_80012994(s16, s16, s16);
 void func_8001A5C4(s16, void *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80024F84 */
 void func_80024F84(s16, s16, s32, s32);
+#endif
 void func_80025C98(s16, s16, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E609C_ovl1 (void *wrestler, s32 slot) */
 s32 func_800E609C_ovl1(Obj *, s32);
+#endif
 void func_800E6AB8_ovl1(s32);
 void func_8011E888_ovl2(s32);
 void func_8011E91C_ovl2(s32);

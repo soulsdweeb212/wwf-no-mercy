@@ -12,8 +12,10 @@ typedef struct {
     u16 unk20;
 } Ent;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80008350 and func_8000AE38 */
 s32 func_80008350(s32, u8 *, s32 *);
 s32 func_8000AE38(s32);
+#endif
 extern u8 D_800F5E38[];
 
 void func_800E3F64_ovl1(void *arg0, Ent *arg1) {

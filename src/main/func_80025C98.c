@@ -2,20 +2,78 @@
 
 typedef struct { int flags; char p4[0x20]; f32 f24; } Sub;
 typedef struct { void *f0; char p4[0x10]; Sub *f14; char p18[0xC4]; } Ent;
+#ifdef TARGET_PC
+/* PC: the records are port.h's and port_decls.h's types, as func_80023E9C, which builds them, declares them. D_80091F54
+ * is the fourth node of D_80091CC0's first row (0x294 bytes in), and D_80091CC0's rows are 28 nodes (0x1810 bytes on
+ * the N64); the PC reaches it through D_80091CC0 (port_decls.h, pc_rules.md 3.8). */
+extern MeshRing D_800885E8[4];
+extern MeshPart D_80088678[4];
+extern TexPart D_800886B8[4];
+extern ModelPool D_80088708[4];
+#else
 extern Ent D_80088278[];
 extern char D_80091F54[];
+#endif
 extern s8 D_8008826F[];
 extern u8 D_80088270[];
+#ifndef TARGET_PC /* on PC, declared above with their types */
 extern char D_80088678[], D_800886B8[], D_80088708[], D_800885E8[];
+#endif
 extern u16 D_80052CEC[], D_80052D00[];
 extern s16 func_80013FBC(s16, void *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000D514 */
 extern void func_8000D514(void *, void *, s16);
+#endif
 extern void func_8000D610(void *);
 extern void func_8000D688(void *, s16, s16);
 extern void func_8000DD30(void *);
 extern void func_8000DEC4(void *, void *, void *, void *);
 extern void func_8001092C(void *);
 
+#ifdef TARGET_PC
+/* PC: e is a node of D_80088278 (port.h's SceneNode: +0x00 parent, +0x14 work block, whose first word holds the
+ * flags and whose f32 at +0x24 is WorkBlock's unk24). The records of a, 16, 20, 16 and 36 bytes apart on the N64, are
+ * entries of port_decls.h's MeshPart, TexPart, ModelPool and MeshRing arrays. */
+void func_80025C98(s16 a, s16 b, s16 c) {
+    SceneNode *e = &D_80088278[a];
+    s16 row = b;       /* the row of D_80091CC0 that e hangs under, -1 for none (s7 on the N64) */
+    MeshPart *mesh;
+    TexPart *tex;
+    ModelPool *pool;
+    SceneNode *parent; /* the fourth node of that row (t) */
+    u16 entryD00;      /* D_80052D00's entry for the row, func_8000D514's third argument (s3) */
+    u16 entryCEC;      /* D_80052CEC's entry for c, func_8000D688's third argument (s2) */
+    WorkBlock *work;   /* e's work block (p) */
+
+    if ((u16)c >= 9) {
+        row = -1;
+    }
+    if (row == -1) {
+        e->work->key |= 0x80;
+        e->parent = NULL;
+        D_8008826F[a * 2] = -1;
+        return;
+    }
+    e->work->key &= ~0x80;
+    parent = &D_80091CC0[row][3];
+    work = e->work;
+    e->parent = parent;
+    work->unk24 = -12.0f;
+    entryD00 = D_80052D00[func_80013FBC(row, work)];
+    mesh = &D_80088678[a];
+    entryCEC = D_80052CEC[c];
+    func_8000D610(mesh);
+    tex = &D_800886B8[a];
+    func_8000DD30(tex);
+    pool = &D_80088708[a];
+    func_8001092C(pool);
+    func_8000D514(mesh, pool, entryD00);
+    func_8000D688(tex, entryCEC + 1, entryCEC);
+    func_8000DEC4(&D_800885E8[a], e, mesh, tex);
+    D_8008826F[a * 2] = row;
+    D_80088270[a * 2] = 3;
+}
+#else
 void func_80025C98(s16 a, s16 b, s16 c) {
     Ent *e = &D_80088278[a];
     s16 s7 = b;
@@ -49,3 +107,4 @@ void func_80025C98(s16 a, s16 b, s16 c) {
     D_8008826F[a * 2] = s7;
     D_80088270[a * 2] = 3;
 }
+#endif

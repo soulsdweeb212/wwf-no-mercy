@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
@@ -17,8 +19,10 @@ void func_800DE424_ovl1(Gfx **, s32, s16 *);
 void func_8011B83C_ovl2(s32, s32, s32);
 void func_8011DAFC_ovl2(s32, s32);
 void func_8011DCD8_ovl2(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares the display lists D_800F3840 and D_800F3DA0 */
 extern u8 D_800F3840[];
 extern u8 D_800F3DA0[];
+#endif
 extern s32 D_800F5510;
 extern f32 D_801055DC[4][4];
 extern s16 D_801056D4[4];
@@ -26,11 +30,18 @@ extern Unk80105B90 D_80105B90[3];
 extern s32 D_8010612C;
 extern s32 D_80132DC0;
 extern s32 D_8014E634;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_8014E638 */
 extern Gfx *D_8014E638;
+#endif
 extern u8 D_8014E640[][0x1000];
 
 void func_8011E028_ovl2(s32 arg0) {
+#ifdef TARGET_PC
+    /* PC: the list to draw is a display list (port.h's Gfx). */
+    Gfx *dl;
+#else
     u8 *dl;
+#endif
     Unk80105B90 *p;
     s32 i;
 
@@ -52,7 +63,12 @@ void func_8011E028_ovl2(s32 arg0) {
         if (i == 0) {
             p->unk0 = D_8014E638;
             func_800DE424_ovl1(&D_8014E638, 0xFF, D_801056D4);
+#ifdef TARGET_PC
+            /* PC: the list goes into the command by its address (DL_ADDR), where GW's u32 cast would cut it. */
+            port_dl_write_addr(D_8014E638++, 0xDE000000, dl); /* DL: call the list dl */
+#else
             GW(D_8014E638++, 0xDE000000, dl);
+#endif
             GW(D_8014E638++, 0xDF000000, 0);
         } else {
             p->unk0 = dl;

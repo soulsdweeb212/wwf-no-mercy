@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 typedef struct {
     s32 unk0;
@@ -21,9 +23,48 @@ typedef struct {
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800DB2A4_ovl1 and func_800F068C_ovl1 */
 void func_800DB2A4_ovl1(Gfx **, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 Tex *func_800F068C_ovl1(s32, s32 *, u8 **);
+#endif
 
+#ifdef TARGET_PC
+/* PC: func_800F068C_ovl1 gives the frame's picture as a MenuPicture (the N64 file's view Tex: unk4 the width, unk6 the
+ * height) and its texels and palette as pointers, which the N64 keeps in an s32 and a u8 *; on the N64 it is defined
+ * void and leaves the picture in v0 (port_decls.h). The palette goes into its command by its address (port.h), where
+ * the N64 writes its physical one. */
+void func_80111CCC_ovl2(Gfx **arg0, Unk80111CCC *arg1) {
+    u8 *texels;
+    u16 *palette;
+    Gfx *g = *arg0;
+    MenuPicture *picture;
+    s32 w;
+    s32 h;
+
+    GW(g++, 0xE3000C00, 0x80000);
+    GW(g++, 0xFC5196A3, 0x112CFE7F);
+    GW(g++, 0xFA000000, 0xFF);
+    GW(g++, 0xFB000000, 0);
+    if (arg1->unkE6 != 0) {
+        w = (arg1->unkE4 + arg1->unkE4 * arg1->unkE6) * 0x1E0 / 320;
+        h = arg1->unkE4 * (8 - arg1->unkE6) / 8;
+    } else {
+        w = arg1->unkE4 * 0x1E0 / 320;
+        h = arg1->unkE4;
+    }
+    picture = func_800F068C_ovl1(arg1->unkEC, &texels, &palette);
+    if (picture != NULL) {
+        port_dl_write_addr(g++, 0xFD100000, palette); /* SETTIMG: the palette, RGBA 16-bit */
+        GW(g++, 0xE8000000, 0);
+        GW(g++, 0xF5000100, 0x07000000);
+        GW(g++, 0xE6000000, 0);
+        GW(g++, 0xF0000000, 0x0703C000);
+        GW(g++, 0xE7000000, 0);
+        func_800DB2A4_ovl1(&g, texels, 0, 0xF0, 0x78, picture->width, picture->height, w, h, picture->width, 0);
+    }
+    *arg0 = g;
+}
+#else
 void func_80111CCC_ovl2(Gfx **arg0, Unk80111CCC *arg1) {
     s32 tex;
     u8 *pal;
@@ -55,3 +96,4 @@ void func_80111CCC_ovl2(Gfx **arg0, Unk80111CCC *arg1) {
     }
     *arg0 = g;
 }
+#endif

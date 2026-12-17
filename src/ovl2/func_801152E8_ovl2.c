@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 typedef struct {
     u8 pad0[0xE0];
@@ -17,7 +19,18 @@ typedef struct {
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define gDPWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (b); }
+#ifdef TARGET_PC
+/* PC: gDPAddrWords writes a command whose second word is an address, whole (DL_ADDR, port.h), where the N64
+ * writes it through gDPWords with a u32 cast. */
+#define gDPAddrWords(pkt, a, p) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = DL_ADDR(p); }
+#endif
+#ifdef TARGET_PC
+/* PC: the image's address goes into the command word whole: the callers pass DL_ADDR (port.h), which a u32 cast
+ * would cut to 32 bits. */
+#define gDPSetTextureImage(pkt, f, s, w, i) gDPWords(pkt, _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w)-1, 0, 12), (i))
+#else
 #define gDPSetTextureImage(pkt, f, s, w, i) gDPWords(pkt, _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w)-1, 0, 12), (u32)(i))
+#endif
 #define gDPNoParam(pkt, c) gDPWords(pkt, _SHIFTL(c, 24, 8), 0)
 #define gDPSetTile(pkt, fmt, siz, line, tmem, tile, palette, cmt, maskt, shiftt, cms, masks, shifts) \
     gDPWords(pkt, _SHIFTL(0xF5, 24, 8) | _SHIFTL(fmt, 21, 3) | _SHIFTL(siz, 19, 2) | _SHIFTL(line, 9, 9) | _SHIFTL(tmem, 0, 9), \
@@ -64,15 +77,25 @@ typedef struct {
 
 f32 func_80034EF0(f32);
 f32 func_80036460(f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801108A8_ovl2 */
 s32 func_801108A8_ovl2(s32, u8 **, s32 *);
+#endif
 void func_80112960_ovl2(Gfx **, s32, s32, s32, s32, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares the lists by their own addresses (D_800F3748, ...) */
 extern u8 D_12E2A8[];
 extern u8 D_F3748[];
 extern u8 D_F3780[];
+#endif
 
 void func_801152E8_ovl2(Gfx **arg0, Unk801152E8 *arg1) {
     u8 *tex;
+#ifdef TARGET_PC
+    /* PC: func_801108A8_ovl2 gives the palette's address (16-bit entries, port_decls.h), which the N64 keeps in an s32.
+     * */
+    u16 *pal;
+#else
     s32 pal;
+#endif
     Gfx *g = *arg0;
     s32 i;
     s32 ang;
@@ -81,12 +104,24 @@ void func_801152E8_ovl2(Gfx **arg0, Unk801152E8 *arg1) {
     f32 a;
 
     if (func_801108A8_ovl2(0xEC, &tex, &pal) != 0) {
+#ifdef TARGET_PC
+        /* PC: the lists are called by their PC addresses (port_decls.h), where the N64 writes their physical ones. */
+        gDPAddrWords(g++, 0xDE000000, D_800F3780);
+        gDPAddrWords(g++, 0xDE000000, D_800F3748);
+        gDPAddrWords(g++, 0xDE000000, D_8012E2A8);
+#else
         gDPWords(g++, 0xDE000000, (u32)D_F3780);
         gDPWords(g++, 0xDE000000, (u32)D_F3748);
         gDPWords(g++, 0xDE000000, (u32)D_12E2A8);
+#endif
         gDPWords(g++, 0xFB000000, 0xFFFFFFFF);
         gDPWords(g++, 0xFA000000, 0xFFFFFFFF);
+#ifdef TARGET_PC
+        /* PC: the texels' address goes into the command (DL_ADDR), where the N64 writes their physical address. */
+        gDPLoadTextureBlock_4b(g++, DL_ADDR(tex), 2, 64, 32, 0, 0, 0, 0, 0, 0, 0);
+#else
         gDPLoadTextureBlock_4b(g++, tex - 0x80000000, 2, 64, 32, 0, 0, 0, 0, 0, 0, 0);
+#endif
         r = 0xA0;
         ang = 0;
         for (i = 0; i < arg1->unkE6; i++) {

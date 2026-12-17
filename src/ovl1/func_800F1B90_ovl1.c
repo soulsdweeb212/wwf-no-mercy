@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 typedef struct {
     u8 pad0[0x14];
@@ -27,15 +29,19 @@ typedef struct {
     _g->w1 = _SHIFTL(mode, 24, 2) | _SHIFTL((s32)((f32)(lrx) * 4.0F), 12, 12) | _SHIFTL((s32)((f32)(lry) * 4.0F), 0, 12); }
 #define VXY(x, y) (((u32)((y) << 18) >> 16) | ((x) << 18))
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E06D8_ovl1 */
 s32 func_800E06D8_ovl1(Gfx **, s32);
+#endif
 s32 func_800ECC70_ovl1(s32, s32);
 s32 func_800ECCA0_ovl1(s32);
 void func_800F1B00_ovl1(Gfx **, s32, s32, s32, u8 *);
 extern S80097EC0 D_80097EC0;
 extern u8 D_80106374[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares the display lists D_80102C90, D_80102CF8 and D_80102D38 */
 extern u8 D_102C90[];
 extern u8 D_102CF8[];
 extern u8 D_102D38[];
+#endif
 
 void func_800F1B90_ovl1(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3) {
     Gfx *g;
@@ -60,12 +66,22 @@ void func_800F1B90_ovl1(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3) {
         GW(g++, 0x0218000A, VXY(x2 + 4, 55));
         GW(g++, 0x0218000C, VXY(x2, 195));
         GW(g++, 0x0218000E, VXY(x2 + 4, 195));
+#ifdef TARGET_PC
+        /* PC: the display list's address goes through DL_ADDR. */
+        port_dl_write_addr(g++, 0xDE000000, D_80102C90); /* DL: call the list D_80102C90 */
+#else
         GW(g++, 0xDE000000, D_102C90);
+#endif
     }
     if (func_800E06D8_ovl1(&g, 0x1DB) == 0) {
         return;
     }
+#ifdef TARGET_PC
+    /* PC: as above. */
+    port_dl_write_addr(g++, 0xDE000000, D_80102CF8); /* DL: call the list D_80102CF8 */
+#else
     GW(g++, 0xDE000000, D_102CF8);
+#endif
     gDPSetScissor(g++, 0, x, 57, x2, 193);
     GW(g++, 0xFA000000, arg3 & 0xFF);
     y = arg2 + 0x10;
@@ -106,6 +122,11 @@ void func_800F1B90_ovl1(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3) {
         y += 0x20;
         i++;
     } while (i < 10);
+#ifdef TARGET_PC
+    /* PC: as above. */
+    port_dl_write_addr(g++, 0xDE000000, D_80102D38); /* DL: call the list D_80102D38 */
+#else
     GW(g++, 0xDE000000, D_102D38);
+#endif
     *arg0 = g;
 }

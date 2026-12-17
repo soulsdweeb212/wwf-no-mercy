@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 typedef struct {
     s32 unk0;
@@ -16,25 +18,45 @@ typedef struct {
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
+#ifdef TARGET_PC
+/* PC: port_decls.h declares func_80007FF8 and func_8000805C, which take a line's address. func_800EF760_ovl1 returns
+ * the text's address, as its PC definition does. */
+u8 *func_800EF760_ovl1(s32);
+#else
 s32 func_80007FF8(s32);
 s32 func_8000805C(s32);
+#endif
 void func_8000A3B8(Gfx **);
 void func_800DE14C_ovl1(Gfx **, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800DF3BC_ovl1, and func_800EF760_ovl1 is declared above */
 Img *func_800DF3BC_ovl1(s32, s32);
 s32 func_800EF760_ovl1(u16);
+#endif
 void func_800EF798_ovl1(Gfx **, s32, s32, s32, s32, s32);
 s32 func_800EFB5C_ovl1(Gfx **, Img **, s32, s32, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EFCC4_ovl1 */
 void func_800EFCC4_ovl1(Gfx **, s32, s32, s32, s32, s32);
+#endif
 void func_800EFFD4_ovl1(Gfx **, Img **, s32);
 extern u16 D_80106682;
 extern s16 D_801066D8;
 extern u16 D_801066E0;
 
 void func_800F00C0_ovl1(Gfx **arg0) {
+#ifdef TARGET_PC
+    /* PC: the text's address and those of its lines are pointers (s32 on the N64). */
+    u8 *str[10];
+#else
     s32 str[10];
+#endif
     Img *img[10];
     Gfx *g = *arg0;
+#ifdef TARGET_PC
+    /* PC: as above. */
+    u8 *s;
+#else
     s32 s;
+#endif
     s32 total;
     s32 n;
     s32 max;
@@ -77,7 +99,12 @@ void func_800F00C0_ovl1(Gfx **arg0) {
         if (((D_80106682 & 0x80) != 0) & (i >= sel)) {
             break;
         }
+#ifdef TARGET_PC
+        /* PC: the line's address is a pointer, which the key holds whole (port_decls.h, MenuKey). */
+        img[i] = func_800DF3BC_ovl1(menu_key_text(str[i]), flags | 1);
+#else
         img[i] = func_800DF3BC_ovl1(str[i], flags | 1);
+#endif
         if (img[i] == NULL) {
             return;
         }

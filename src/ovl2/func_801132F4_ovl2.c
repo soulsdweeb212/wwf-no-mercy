@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 typedef struct {
     u16 unk0;
@@ -34,7 +36,13 @@ typedef struct {
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define gDPWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (b); }
+#ifdef TARGET_PC
+/* PC: the image's address goes into the command word whole: the callers pass DL_ADDR (port.h), which a u32 cast
+ * would cut to 32 bits. */
+#define gDPSetTextureImage(pkt, f, s, w, i) gDPWords(pkt, _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w)-1, 0, 12), (i))
+#else
 #define gDPSetTextureImage(pkt, f, s, w, i) gDPWords(pkt, _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w)-1, 0, 12), (u32)(i))
+#endif
 #define gDPNoParam(pkt, c) gDPWords(pkt, _SHIFTL(c, 24, 8), 0)
 #define gDPSetTile(pkt, fmt, siz, line, tmem, tile, palette, cmt, maskt, shiftt, cms, masks, shifts) \
     gDPWords(pkt, _SHIFTL(0xF5, 24, 8) | _SHIFTL(fmt, 21, 3) | _SHIFTL(siz, 19, 2) | _SHIFTL(line, 9, 9) | _SHIFTL(tmem, 0, 9), \
@@ -81,28 +89,43 @@ typedef struct {
 
 f32 func_80034EF0(f32);
 f32 func_80036460(f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801108A8_ovl2 and the lists by their own addresses */
 s32 func_801108A8_ovl2(s32, u8 **, u8 **);
 extern u8 D_12E2A8[];
 extern u8 D_12E360[];
 extern u8 D_131398[];
 extern u8 D_F3748[];
 extern u8 D_F3780[];
+#endif
 
 void func_801132F4_ovl2(Gfx **arg0, Unk801132F4 *arg1) {
     Gfx *g = *arg0;
     s32 x[4];
     s32 y[4];
     u8 *img;
+#ifdef TARGET_PC
+    /* PC: func_801108A8_ovl2 gives the palette as 16-bit entries (port_decls.h). */
+    u16 *pal;
+#else
     u8 *pal;
+#endif
     f32 s;
     f32 c;
     s32 i;
 
     if (func_801108A8_ovl2(arg1->unkDC->unk0, &img, &pal) != 0) {
+#ifdef TARGET_PC
+        /* PC: the lists are called by their PC addresses (port_decls.h), where the N64 writes their physical ones. */
+        port_dl_write_addr(g++, 0xDE000000, D_800F3780); /* DL: call the list D_800F3780 */
+        port_dl_write_addr(g++, 0xDE000000, D_800F3748); /* DL: call the list D_800F3748 */
+        port_dl_write_addr(g++, 0xDE000000, D_80131398); /* DL: call the list D_80131398 */
+        port_dl_write_addr(g++, 0xDE000000, D_8012E2A8); /* DL: call the list D_8012E2A8 */
+#else
         GW(g++, 0xDE000000, D_F3780);
         GW(g++, 0xDE000000, D_F3748);
         GW(g++, 0xDE000000, D_131398);
         GW(g++, 0xDE000000, D_12E2A8);
+#endif
         GW(g++, 0xFB000000, 0xFFFFFFFF);
         GW(g++, 0xFA000000, 0xFFFFFFFF);
         s = func_80036460(arg1->unkEE * (3.14159 / 1800));
@@ -122,7 +145,13 @@ void func_801132F4_ovl2(Gfx **arg0, Unk801132F4 *arg1) {
             x[3] = arg1->unkE0 + s * (arg1->unkE4 * 128.0f) * (1.5f / 256.0f);
             y[2] = arg1->unkE2 + c * (arg1->unkE4 * 104.0f) * (1.0f / 256.0f);
             y[3] = arg1->unkE2 + c * (arg1->unkE4 * 128.0f) * (1.0f / 256.0f);
+#ifdef TARGET_PC
+            /* PC: the address of the tenth of the texels for this step goes into the command (DL_ADDR), where the N64
+             * writes its physical address. */
+            gDPLoadTextureBlock_4b(g++, DL_ADDR(img + arg1->unkDC->unk2 * arg1->unkDC->unk4 * (i % 10) / 20), 2, arg1->unkDC->unk2, arg1->unkDC->unk4 / 10, 0, 0, 0, 0, 0, 0, 0);
+#else
             gDPLoadTextureBlock_4b(g++, img + arg1->unkDC->unk2 * arg1->unkDC->unk4 * (i % 10) / 20 - 0x80000000, 2, arg1->unkDC->unk2, arg1->unkDC->unk4 / 10, 0, 0, 0, 0, 0, 0, 0);
+#endif
             GW(g++, 0x02180000, VXY(x[0], y[0]));
             GW(g++, 0x02180002, VXY(x[1], y[1]));
             GW(g++, 0x02180004, VXY(x[2], y[2]));
@@ -133,7 +162,12 @@ void func_801132F4_ovl2(Gfx **arg0, Unk801132F4 *arg1) {
             GW(g++, 0x02140006, VST(0, arg1->unkDC->unk4 / 10));
             GW(g++, 0x07000206, 0x604);
         }
+#ifdef TARGET_PC
+        /* PC: the lists by their PC addresses, as above. */
+        port_dl_write_addr(g++, 0xDE000000, D_8012E360); /* DL: call the list D_8012E360 */
+#else
         GW(g++, 0xDE000000, D_12E360);
+#endif
     }
     *arg0 = g;
 }

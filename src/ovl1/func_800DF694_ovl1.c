@@ -7,10 +7,35 @@ typedef struct {
     s32 unkC;
 } Entry;
 void func_8000A280(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800DF570_ovl1 */
 void func_800DF570_ovl1(Entry *);
+#endif
 extern s32 D_80045978;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80104D30 */
 extern Entry D_80104D30[];
+#endif
 
+#ifdef TARGET_PC
+/* PC: the cache's entries are port_decls.h's MenuCacheEntry. */
+void func_800DF694_ovl1(void) {
+    MenuCacheEntry *e;
+    s32 i;
+
+    D_80045978 = 0;
+    for (i = 0, e = D_80104D30; i < 0x80; i++, e++) {
+        if (e->key != MENU_KEY_NONE) {
+            e->uses--;
+            if (e->uses >= 3) {
+                e->uses = 2;
+            }
+            if (e->uses < 0) {
+                func_800DF570_ovl1(e);
+            }
+        }
+    }
+    func_8000A280();
+}
+#else
 void func_800DF694_ovl1(void) {
     Entry *e;
     s32 i;
@@ -29,3 +54,4 @@ void func_800DF694_ovl1(void) {
     }
     func_8000A280();
 }
+#endif

@@ -29,7 +29,9 @@ typedef struct {
     u16 unk6;
 } Unk800EE1F0;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800D9A10_ovl1 (it takes a u32) */
 void func_800D9A10_ovl1(u8);
+#endif
 void func_800E2C44_ovl1(void);
 void func_800EBC40_ovl1(s32, s32, s32, s32);
 void func_800EDFBC_ovl1(void);

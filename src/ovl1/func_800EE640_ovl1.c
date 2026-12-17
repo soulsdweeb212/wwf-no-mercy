@@ -43,9 +43,16 @@ typedef struct {
 void func_80135728_ovl3(s32);
 void func_800E2BC0_ovl1(s32);
 void func_800EC554_ovl1(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800EE3C4_ovl1 */
 u8 func_800EE3C4_ovl1(u8, s32);
+#endif
 s32 func_800EE3EC_ovl1(s32);
+#ifdef TARGET_PC
+/* PC: func_800EE4FC_ovl1 returns a u16, as its definition does. */
+u16 func_800EE4FC_ovl1(s32);
+#else
 s32 func_800EE4FC_ovl1(s32);
+#endif
 extern s32 D_800457AC;
 extern S80097EC0 D_80097EC0;
 extern u8 D_8009ED20[];

@@ -1,7 +1,12 @@
 #include "common.h"
 
 void func_8001B548(s16);
+#ifdef TARGET_PC
+/* PC: the type of func_8001C62C's definition (an s32, s16 here). */
+void func_8001C62C(s32);
+#else
 void func_8001C62C(s16);
+#endif
 void func_8001E7A4(int);
 void func_8001F2D8(s16, f32, f32 *);
 void func_80020B58(s16, f32, f32 *);

@@ -2,9 +2,8 @@
 
 #ifdef TARGET_PC
 /* PC: the record is port.h's ModelPart, and its triangle list holds port.h's 16-byte Gfx. A command word is cast to
- * u32, and the vertices' address goes through DL_ADDR. */
+ * u32; the command with the vertices' address is written with port.h's port_dl_write_addr. */
 #define GW(g, a, b) { Gfx *_g = (g)++; _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
-#define GW_ADDR(g, a, p) { Gfx *_g = (g)++; _g->w0 = (u32)(a); _g->w1 = DL_ADDR(p); }
 
 void func_800DC1B4(ModelPart *);
 
@@ -25,7 +24,7 @@ void func_800DC260(ModelPart *part, u16 mode) {
         }
     }
     GW(g, 0xD9DFFFFF, 0);
-    GW_ADDR(g, 0x01004008, part->vtx);
+    port_dl_write_addr(g++, 0x01004008, part->vtx); /* VTX: the part's four vertices, into slots 0 to 3 */
     GW(g, 0x06000204, 0x40206);
     GW(g, 0xE7000000, 0);
     GW(g, 0xD9FFFFFF, 0x200000);

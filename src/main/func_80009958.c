@@ -2,7 +2,9 @@
 
 s32 func_80007F34(u8 *);
 s32 func_80008594(u8 *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80008630 */
 s32 func_80008630(u8);
+#endif
 void bzero(s32 *, s32);
 
 u32 func_80009958(u8 *arg0, u16 arg1, s32 *arg2, s32 arg3) {
@@ -56,7 +58,12 @@ u32 func_80009958(u8 *arg0, u16 arg1, s32 *arg2, s32 arg3) {
             s1 = func_80007F34(arg0);
             break;
         }
+#ifdef TARGET_PC
+        /* PC: arg2's entry s4; the N64 C forms its address as an s32 sum. */
+        p = arg2 + s4;
+#else
         p = (s32 *)(s4 * 4 + (s32)arg2);
+#endif
         v = (s3 & 0xFFFF) | (s5 << 24);
         *p = v | ((s0 & 0xFF) << 16);
         if (s4 >= arg3) break;

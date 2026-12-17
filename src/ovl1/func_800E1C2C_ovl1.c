@@ -12,7 +12,9 @@ typedef struct {
 } Entry;
 
 s32 func_800E17C0_ovl1(Key *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E2120_ovl1 */
 void func_800E2120_ovl1(f32, f32, f32, f32, f32, f32);
+#endif
 extern s32 D_800F5594;
 extern Entry *D_80104470;
 extern s32 D_801044D4;

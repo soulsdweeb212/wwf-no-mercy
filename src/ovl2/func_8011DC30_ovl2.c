@@ -1,4 +1,8 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 5 uses 0x80150640 for a variable of its own; overlay 2's is D_80150640_ovl2. */
+#define D_80150640 D_80150640_ovl2
+#endif
 
 typedef struct {
     u8 unk0;
@@ -6,15 +10,22 @@ typedef struct {
     u8 unk2;
 } Info;
 
+#ifdef TARGET_PC
+/* PC: the records of D_80150640 are port_decls.h's SceneModel, whose node takes more room on the PC. */
+typedef SceneModel Unk80150640;
+#else
 typedef struct {
     Info *unk0;
     u8 pad4[0xE8];
     s16 unkEC;
     u8 padEE[6];
 } Unk80150640;
+#endif
 
 extern s32 D_801056CC;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80150640_ovl2 */
 extern Unk80150640 D_80150640[];
+#endif
 extern s16 D_801525B4;
 extern s16 D_801525B8;
 

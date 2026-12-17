@@ -34,7 +34,9 @@ typedef struct {
 
 void bzero(void *, s32);
 void func_80004EE8(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800082A8 */
 void func_800082A8(u16, u8, Packed *, s32 *);
+#endif
 extern S800A3E48 D_800A3E48;
 extern u8 D_800F5E48[];
 extern u8 *D_800F6134;

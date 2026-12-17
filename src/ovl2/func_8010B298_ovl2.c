@@ -1,8 +1,14 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: func_8000BBF0 with the types of its definition: it returns the address of a text. func_800173C0 and
+ * func_800DD5A4_ovl1: port_decls.h declares them. */
+u8 *func_8000BBF0(s32 i);
+#else
 s32 func_8000BBF0(s32);
 void func_800173C0(s16);
 void func_800DD5A4_ovl1(s32, s32, s32, s32, s32);
+#endif
 s32 func_800E8A14_ovl1(s32);
 void func_8010B130_ovl2(s32, s32);
 void func_8011E304_ovl2(s32, s32, s32, s32);
@@ -20,13 +26,32 @@ s32 func_8010B298_ovl2(void) {
     case 3:
         if (D_8009ED18 < 0x21C) {
             if (D_8009ED18 >= 0x6A) {
+#ifdef TARGET_PC
+                /* PC: the text's address goes to func_800DD5A4_ovl1 as its key (MenuKey, port_decls.h); the N64
+                 * passes the address itself. */
+                MenuKey name = menu_key_text(func_8000BBF0(D_80133C14));
+                func_800DD5A4_ovl1(name, 0xF0, 0x96, 0x8030, 0x800);
+#else
                 func_800DD5A4_ovl1(func_8000BBF0(D_80133C14), 0xF0, 0x96, 0x8030, 0x800);
+#endif
             }
             if (D_8009ED18 >= 0x7A) {
+#ifdef TARGET_PC
+                /* PC: the text's address as its key, as above. */
+                MenuKey text = menu_key_text(D_80133BE8);
+                func_800DD5A4_ovl1(text, 0xF0, 0x46, 0x8030, 0x1C02);
+#else
                 func_800DD5A4_ovl1((s32)D_80133BE8, 0xF0, 0x46, 0x8030, 0x1C02);
+#endif
             }
             if (D_8009ED18 >= 0x8A) {
+#ifdef TARGET_PC
+                /* PC: the text's address as its key, as above. */
+                MenuKey text = menu_key_text(D_80133BFE);
+                func_800DD5A4_ovl1(text, 0xF0, 0x6E, 0x8030, 0x1C02);
+#else
                 func_800DD5A4_ovl1((s32)D_80133BFE, 0xF0, 0x6E, 0x8030, 0x1C02);
+#endif
             }
         }
         func_8011E304_ovl2(0x80, 0x80, 0x80, 0x10);

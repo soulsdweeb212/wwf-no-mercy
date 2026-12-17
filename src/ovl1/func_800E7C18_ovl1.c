@@ -28,11 +28,15 @@ typedef struct {
 
 void bcopy(void *, void *, s32);
 void bzero(void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80005EFC */
 void func_80005EFC(u8 *, E80104D28 *, u8 *, S80106520 *);
+#endif
 u8 *func_8000B5E8(s32);
 s32 func_800E74B8_ovl1(s32, s32);
 void func_800E76D0_ovl1(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E7B54_ovl1 */
 void func_800E7B54_ovl1(u8 *, u8 *);
+#endif
 s32 func_800E8608_ovl1(s32, s32);
 extern u16 D_800F6850[];
 extern u8 D_800F69B0[];
@@ -50,7 +54,13 @@ void func_800E7C18_ovl1(Ent *arg0) {
     bzero(D_80104D28, 0x6D8);
     bzero(D_80106520, 0x37);
     q = func_8000B5E8(arg0->unk264);
+#ifdef TARGET_PC
+    /* PC: func_80005EFC fills D_80106520's 16-bit values (port_decls.h takes s16 *); this file reads them through
+     * S80106520, whose first field is the first of them. */
+    func_80005EFC(q, D_80104D28, q + 0xB8, &D_80106520->unk0);
+#else
     func_80005EFC(q, D_80104D28, q + 0xB8, D_80106520);
+#endif
     arg0->unk0 = 1;
     switch (D_80106520->unk2) {
     case 1:
@@ -120,6 +130,13 @@ void func_800E7C18_ovl1(Ent *arg0) {
         arg0->unk252 |= 1;
     }
     bzero(arg0->unk4, 0x248);
+#ifdef TARGET_PC
+    /* PC: the 0x248 bytes at +0x04 hold the table of 16-bit entries that func_800E7B54_ovl1 fills (port_decls.h
+     * takes u16 *); this file declares them u8. */
+    u16 *table = (u16 *)arg0->unk4;
+    func_800E7B54_ovl1(D_800F69B0, table);
+#else
     func_800E7B54_ovl1(D_800F69B0, arg0->unk4);
+#endif
     bcopy(D_80106494, D_8010644C, 0x2C0);
 }

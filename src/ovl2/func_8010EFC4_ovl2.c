@@ -15,6 +15,22 @@ typedef struct {
     f32 unk10;
 } Dst;
 
+#ifdef TARGET_PC
+/* PC: func_8010EF5C_ovl2's PC definition returns a PathPoint * (port_decls.h), the same 8 bytes as the view Src. */
+s32 func_8010EFC4_ovl2(s32 path, s32 point, Dst *arg2) {
+    PathPoint *p = func_8010EF5C_ovl2(path, point);
+
+    arg2->unk0 = p->x;
+    arg2->unk8 = p->z;
+    if (p->flags & 0x10) {
+        arg2->unk4 = -400.0f;
+    } else {
+        arg2->unk4 = 0.0f;
+    }
+    arg2->unk10 = p->flags & 0xFC0;
+    return (p->flags & 0xF) * 4;
+}
+#else
 Src *func_8010EF5C_ovl2(s32, s32);
 
 s32 func_8010EFC4_ovl2(s32 arg0, s32 arg1, Dst *arg2) {
@@ -30,3 +46,4 @@ s32 func_8010EFC4_ovl2(s32 arg0, s32 arg1, Dst *arg2) {
     arg2->unk10 = p->unk4 & 0xFC0;
     return (p->unk4 & 0xF) * 4;
 }
+#endif

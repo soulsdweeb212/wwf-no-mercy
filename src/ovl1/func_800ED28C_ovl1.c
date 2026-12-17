@@ -39,7 +39,9 @@ void func_800EBB68_ovl1(s32);
 u16 func_800EBEF8_ovl1(s32, s32);
 u16 func_800EBF70_ovl1(s32);
 void func_800EC9EC_ovl1(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800ED130_ovl1 */
 void func_800ED130_ovl1(u16);
+#endif
 s32 func_800ED15C_ovl1(s32);
 void func_80109238_ovl3(u8 *);
 extern S80097EC0 D_80097EC0;

@@ -1,7 +1,15 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80003E90 */
 extern s16 func_80003E90(s16);
+#endif
+#ifdef TARGET_PC
+/* PC: libultra's osFlashSectorErase(pageNum), with the type of the game's definition (src/main/func_80030220.c: an
+ * s32; libultra says u32, the same bits for every page passed); the port replaces it (pc_rules.md 3.15). */
+s32 func_80030220(s32 pageNum);
+#else
 extern s32 func_80030220(s16);
+#endif
 extern s16 D_80062FE4;
 extern u16 D_80062FE8;
 extern u8 D_80043630[];

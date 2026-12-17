@@ -1,7 +1,12 @@
 #include "common.h"
 
 s32 func_800E845C_ovl1(s32, s32);
+#ifdef TARGET_PC
+/* PC: func_800E84CC_ovl1 returns a u16, as its definition does. */
+u16 func_800E84CC_ovl1(s32);
+#else
 s32 func_800E84CC_ovl1(s32);
+#endif
 s32 func_800E8608_ovl1(s32, s32);
 extern s32 D_801056A8;
 extern s32 D_801056AC;

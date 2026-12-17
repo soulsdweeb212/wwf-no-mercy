@@ -1,18 +1,24 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 #define VXY(x, y) (((u32)((y) << 18) >> 16) | ((x) << 18))
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801108F8_ovl2 and func_80110820_ovl2 */
 s32 func_801108F8_ovl2(Gfx **, s32);
 void func_80110820_ovl2(s32);
+#endif
 extern u16 D_8012E400[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares the lists by their own addresses, D_800F3748 and D_800F3780 */
 extern u8 D_F3748[];
 extern u8 D_F3780[];
+#endif
 
 void func_801113B4_ovl2(Gfx **arg0, s32 arg1, s32 arg2) {
     Gfx *g = *arg0;
@@ -42,8 +48,14 @@ void func_801113B4_ovl2(Gfx **arg0, s32 arg1, s32 arg2) {
     y2 = arg2 / 2 + 0xA0;
     if (func_801108F8_ovl2(&g, D_8012E400[k]) != 0) {
         GW(g++, 0xFC5196A3, 0x112CFE7F);
+#ifdef TARGET_PC
+        /* PC: the lists are called by their PC addresses (port_decls.h), where the N64 writes their physical ones. */
+        port_dl_write_addr(g++, 0xDE000000, D_800F3780); /* DL: call the list D_800F3780 */
+        port_dl_write_addr(g++, 0xDE000000, D_800F3748); /* DL: call the list D_800F3748 */
+#else
         GW(g++, 0xDE000000, D_F3780);
         GW(g++, 0xDE000000, D_F3748);
+#endif
         GW(g++, 0x02180000, VXY(x1, y1));
         GW(g++, 0x02180002, VXY(x2, y1));
         GW(g++, 0x02180004, VXY(x1, y2));

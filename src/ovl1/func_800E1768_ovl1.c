@@ -6,8 +6,34 @@ typedef struct {
     s32 unk8;
     s32 unkC;
 } Entry;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80104D30 */
 extern Entry D_80104D30[];
+#endif
 
+#ifdef TARGET_PC
+/* PC: the cache's entries are port_decls.h's MenuCacheEntry. */
+s32 func_800E1768_ovl1(s32 countNoData) {
+    MenuCacheEntry *e = D_80104D30;
+    s32 free = 0;
+    s32 zero = 0;
+    s32 i;
+    s32 ret;
+
+    for (i = 0; i < 0x80; i++, e++) {
+        if (e->key == MENU_KEY_NONE) {
+            free++;
+        }
+        if (e->data == NULL) {
+            zero++;
+        }
+    }
+    ret = zero;
+    if (countNoData == 0) {
+        ret = free;
+    }
+    return ret;
+}
+#else
 /* Counts the 128 entries of D_80104D30 whose first word is -1 (arg0 == 0) or whose second word is 0. */
 s32 func_800E1768_ovl1(s32 arg0) {
     Entry *e = D_80104D30;
@@ -30,3 +56,4 @@ s32 func_800E1768_ovl1(s32 arg0) {
     }
     return ret;
 }
+#endif

@@ -7,11 +7,30 @@ typedef struct {
     s32 d;
 } S80003BD0;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80003BD0 and func_80003C94 */
 void func_80003BD0(S80003BD0 *, s32);
 void func_80003C94(S80003BD0 *, s32, void *);
+#endif
 extern s16 D_80103860;
 extern u8 D_80103870[];
 
+#ifdef TARGET_PC
+/* PC: the resource descriptor is port.h's ResDesc, and func_80003C94 returns it (the N64 passes sp20's address for
+ * it); this function does not look at it. */
+void func_800D9CC0_ovl1(s16 arg0) {
+    ResDesc found;
+    u16 id;
+
+    if (arg0 != D_80103860) {
+        id = arg0;
+        func_80003BD0(&found, id);
+        if (found.size < 0x401) {
+            func_80003C94(id, D_80103870);
+            D_80103860 = arg0;
+        }
+    }
+}
+#else
 void func_800D9CC0_ovl1(s16 arg0) {
     S80003BD0 sp10;
     S80003BD0 sp20;
@@ -26,3 +45,4 @@ void func_800D9CC0_ovl1(s16 arg0) {
         }
     }
 }
+#endif

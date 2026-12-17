@@ -31,7 +31,9 @@ typedef struct {
 } Ent;
 
 void bcopy(void *, void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800007D4 */
 Ent *func_800007D4(s32);
+#endif
 extern s32 D_800F6354[];
 extern Ent *D_80106128;
 

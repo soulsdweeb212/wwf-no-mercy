@@ -70,7 +70,13 @@ void func_80117DA8_ovl2(void) {
     s32 flags;
 
     for (i = 0, p = D_80106128, q = D_8014B6B8; i < 4; i++, p++, q++) {
+#ifdef TARGET_PC
+        /* PC: the word holds a script's address, which the N64 tells by its sign (port_decls.h, scene_word_is_address).
+         * */
+        if (scene_word_is_address((uptr)q->unk0)) {
+#else
         if ((s32)q->unk0 < 0) {
+#endif
             if (q->unk14 < 0) {
                 p->unk300 = 0;
                 q->unk16 = 1;

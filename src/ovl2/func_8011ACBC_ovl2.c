@@ -1,10 +1,15 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: what a picture of D_8015C908 shows is port_decls.h's ScenePictureInfo. */
+typedef ScenePictureInfo Anim;
+#else
 typedef struct {
     u8 pad0[0xC];
     u16 unkC;
     u16 unkE;
 } Anim;
+#endif
 
 typedef struct {
     Anim *unk0[4];
@@ -22,6 +27,10 @@ typedef struct {
     u8 padC[0x10];
 } Unk8013046C;
 
+#ifdef TARGET_PC
+/* PC: the records of D_8015C908 are port_decls.h's ScenePicture, whose node takes more room on the PC. */
+typedef ScenePicture Unk8015C908;
+#else
 typedef struct {
     u8 pad0[0xDC];
     Anim *unkDC;
@@ -35,8 +44,11 @@ typedef struct {
     s16 unkEC;
     s16 unkEE;
 } Unk8015C908;
+#endif
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800225BC */
 void func_800225BC(s32, s32, f32);
+#endif
 void func_800E1FE0_ovl1(s32, s32);
 void func_80118094_ovl2(s32);
 void func_801181EC_ovl2(s32, Unk8013046C *);
@@ -56,7 +68,9 @@ extern s32 D_8014B6A0;
 extern s16 D_8014B72A;
 extern s32 D_8015C8D8;
 extern s32 D_8015C904;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_8015C908 */
 extern Unk8015C908 D_8015C908[4];
+#endif
 extern s32 D_8015CCF8;
 extern s32 D_8015CD10;
 extern s32 D_8015CD44;

@@ -25,8 +25,10 @@ typedef struct {
 
 void bzero(void *, s32);
 void func_80004EE8(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800083BC and func_800E27A0_ovl1 */
 void func_800083BC(void *, void *, s32);
 void func_800E27A0_ovl1(u8 *, u8 *, u8);
+#endif
 void func_800E40B8_ovl1(u8 *, SrcEntry *);
 extern SrcEntry D_800BD5A8[];
 extern u8 D_800F5E24[];

@@ -1,8 +1,15 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000093C */
 s32 func_8000093C(s32);
+#endif
 s32 func_800E511C_ovl1();
+#ifdef TARGET_PC
+/* PC: D_800457B0 holds the address of the save's heap block (func_800E49FC_ovl1), an s32 on the N64. */
+extern u8 *D_800457B0;
+#else
 extern s32 D_800457B0;
+#endif
 
 void func_800E5398_ovl1(void) {
     func_8000093C(D_800457B0);

@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
@@ -16,7 +18,9 @@ typedef struct {
     gImmp1(pkt, 0xF1, (_SHIFTL(dsdx, 16, 16) | _SHIFTL(dtdy, 0, 16))); }
 
 s32 func_80036110(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80110CE8_ovl2 */
 s32 func_80110CE8_ovl2(Gfx **, s32, s32, s32, s32, s32);
+#endif
 
 void func_801125E8_ovl2(Gfx **arg0) {
     Gfx *g = *arg0;

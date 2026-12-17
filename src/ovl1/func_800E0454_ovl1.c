@@ -1,7 +1,76 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, a command is port.h's Gfx */
 typedef struct { u32 w0, w1; } G;
+#endif
 
+#ifdef TARGET_PC
+/* PC: the texels and the palette are pointers (u32 on the N64), and dl is a cursor of port.h's Gfx. Each
+ * command is written as the N64 writes it, one word to a line. */
+void func_800E0454_ovl1(Gfx **dl, s32 f, s32 w, s32 h, u8 *texels, u16 *palette) {
+    Gfx *d;
+    Gfx *g = *dl;
+
+    if (f) {
+        d = g++;
+        d->w0 = 0xFD100000; /* SETTIMG: the palette, RGBA 16-bit */
+        d->w1 = DL_ADDR(palette);
+        d = g++;
+        d->w0 = 0xE8000000; /* TILESYNC */
+        d->w1 = 0;
+        d = g++;
+        d->w0 = 0xF5000100; /* SETTILE: tile 7 at TMEM 0x100, where the palette goes */
+        d->w1 = 0x07000000;
+        d = g++;
+        d->w0 = 0xE6000000; /* LOADSYNC */
+        d->w1 = 0;
+        d = g++;
+        d->w0 = 0xF0000000; /* LOADTLUT: tile 7, 256 colours */
+        d->w1 = 0x073FC000;
+        d = g++;
+        d->w0 = 0xE7000000; /* PIPESYNC */
+        d->w1 = 0;
+        d = g++;
+        d->w0 = ((w - 1) & 0xFFF) | 0xFD480000; /* SETTIMG: the texels, CI 8-bit */
+        d->w1 = DL_ADDR(texels);
+        d = g++;
+        d->w0 = (((h + 7) >> 3 & 0x1FF) << 9) | 0xF5480000; /* SETTILE: tile 7, CI 8-bit */
+        d->w1 = 0x07000000;
+        d = g++;
+        d->w0 = (((h + 7) >> 3 & 0x1FF) << 9) | 0xF5480000; /* SETTILE: tile 0, CI 8-bit */
+        d->w1 = 0;
+    } else {
+        d = g++;
+        d->w0 = 0xFD100000; /* SETTIMG: the palette, RGBA 16-bit */
+        d->w1 = DL_ADDR(palette);
+        d = g++;
+        d->w0 = 0xE8000000; /* TILESYNC */
+        d->w1 = 0;
+        d = g++;
+        d->w0 = 0xF5000100; /* SETTILE: tile 7 at TMEM 0x100, where the palette goes */
+        d->w1 = 0x07000000;
+        d = g++;
+        d->w0 = 0xE6000000; /* LOADSYNC */
+        d->w1 = 0;
+        d = g++;
+        d->w0 = 0xF0000000; /* LOADTLUT: tile 7, 16 colours */
+        d->w1 = 0x0703C000;
+        d = g++;
+        d->w0 = 0xE7000000; /* PIPESYNC */
+        d->w1 = 0;
+        d = g++;
+        d->w0 = ((w - 1) & 0xFFF) | 0xFD400000; /* SETTIMG: the texels, CI 4-bit */
+        d->w1 = DL_ADDR(texels);
+        d = g++;
+        d->w0 = 0xF5400000; /* SETTILE: tile 7, CI 4-bit */
+        d->w1 = 0x07000000;
+        d = g++;
+        d->w0 = 0xF5400000; /* SETTILE: tile 0, CI 4-bit */
+        d->w1 = 0;
+    }
+    *dl = g;
+}
+#else
 void func_800E0454_ovl1(G **dl, s32 f, s32 w, s32 h, u32 t, u32 p) {
     G *g = *dl;
 
@@ -28,3 +97,4 @@ void func_800E0454_ovl1(G **dl, s32 f, s32 w, s32 h, u32 t, u32 p) {
     }
     *dl = g;
 }
+#endif

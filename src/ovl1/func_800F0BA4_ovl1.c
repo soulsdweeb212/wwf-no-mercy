@@ -1,5 +1,20 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the record is a TextSlot (port_decls.h), whose image address (unk4) is a pointer; with it this view follows
+ * TextSlot's layout. */
+typedef struct {
+    u8 *unk0;  /* N64 +0x00: TextSlot's text */
+    u8 *unk4;  /* N64 +0x04: TextSlot's image */
+    s32 unk8;  /* N64 +0x08: TextSlot's size */
+    s16 unkC;  /* N64 +0x0C: TextSlot's pitch */
+    s16 unkE;  /* N64 +0x0E: TextSlot's height */
+    s16 unk10; /* N64 +0x10: TextSlot's width */
+} Unk800F0BA4;
+_Static_assert(offsetof(Unk800F0BA4, unk8) == offsetof(TextSlot, size) &&
+                   offsetof(Unk800F0BA4, unk10) == offsetof(TextSlot, width),
+               "Unk800F0BA4 follows TextSlot");
+#else
 typedef struct {
     u8 *unk0;
     s32 unk4;
@@ -8,8 +23,14 @@ typedef struct {
     s16 unkE;
     s16 unk10;
 } Unk800F0BA4;
+#endif
 
+#ifdef TARGET_PC
+/* PC: func_800F0B84_ovl1 takes an s32 and returns a u8, as its definition does. */
+u8 func_800F0B84_ovl1(s32);
+#else
 s32 func_800F0B84_ovl1(u8);
+#endif
 
 void func_800F0BA4_ovl1(Unk800F0BA4 *arg0) {
     s32 w;

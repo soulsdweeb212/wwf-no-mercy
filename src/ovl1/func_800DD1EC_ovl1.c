@@ -14,15 +14,45 @@ typedef struct {
     s32 unk10;
 } Unk80106490;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800007D4 */
 void *func_800007D4(s32);
+#endif
 void func_800F286C_ovl1(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_8010581C */
 extern Unk8010581C *D_8010581C;
+#endif
 extern s32 D_80106154;
 extern s32 D_80106260;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80106490 */
 extern Unk80106490 *D_80106490;
+#endif
 extern s32 D_80106514;
 extern s32 D_80106614;
 
+#ifdef TARGET_PC
+/* PC: the two tables hold port_decls.h's MenuPageSlot and MenuPage, whose addresses take 8 bytes: the PC allocates
+ * 0x60 and 0x40 of them (0x480 and 0x500 bytes on the N64). */
+void func_800DD1EC_ovl1(void) {
+    s32 i;
+
+    D_8010581C = func_800007D4(0x60 * sizeof(MenuPageSlot));
+    D_80106490 = func_800007D4(0x40 * sizeof(MenuPage));
+    for (i = 0; i < 0x60; i++) {
+        D_8010581C[i].page = NULL;
+    }
+    for (i = 0; i < 0x40; i++) {
+        D_80106490[i].items = &D_80106490[i].item;
+        D_80106490[i].count = 1;
+        D_80106490[i].item.key = 0;
+        D_80106490[i].item.flags = 0;
+    }
+    D_80106260 = 0;
+    D_80106154 = 0;
+    D_80106514 = 0;
+    D_80106614 = 0;
+    func_800F286C_ovl1();
+}
+#else
 void func_800DD1EC_ovl1(void) {
     s32 i;
 
@@ -43,3 +73,4 @@ void func_800DD1EC_ovl1(void) {
     D_80106614 = 0;
     func_800F286C_ovl1();
 }
+#endif

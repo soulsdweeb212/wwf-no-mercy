@@ -6,7 +6,9 @@ typedef struct {
 } Unk80104C50;
 
 extern s16 D_80104C30;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80104C48 */
 extern s32 D_80104C48;
+#endif
 extern Unk80104C50 D_80104C50[];
 extern s16 D_80106158;
 extern s16 D_8010660C;

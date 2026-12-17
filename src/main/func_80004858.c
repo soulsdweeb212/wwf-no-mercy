@@ -3,11 +3,15 @@
 s16 func_80003EB0(s16, s16);
 s16 func_80003F84();
 s32 func_80004054(s16);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80004148 (it takes an s32) and D_80062C20 */
 s32 func_80004148(s16);
+#endif
 s32 func_800044D8(s16);
 s32 func_80036600(void *, void *, s32);
 s32 bcopy(void *, void *, s32);
+#ifndef TARGET_PC /* on PC, see above */
 extern char *D_80062C20;
+#endif
 extern s32 D_80062C24;
 extern char D_80062DB0[];
 extern s16 D_80062EA8;
@@ -18,7 +22,12 @@ extern s16 D_80062FF0[];
 
 s16 func_80004858(s16 arg0, s16 arg1) {
     s32 s3 = -1;
+#ifdef TARGET_PC
+    /* PC: port_decls.h declares the save image D_80062C20 as u8 *; this file reads its bytes as chars. */
+    char *s2 = (char *)(D_80062C20 + arg0 * 120);
+#else
     char *s2 = D_80062C20 + arg0 * 120;
+#endif
     s16 s1 = D_80062FF0[arg0];
     s32 s0;
     s16 t;

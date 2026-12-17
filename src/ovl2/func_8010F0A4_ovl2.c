@@ -40,7 +40,9 @@ typedef struct {
 } Dst;
 
 void func_80035D50(f32 (*)[4], f32, f32, f32, f32, f32, f32, f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80038B20 */
 void func_80038B20(f32 (*)[4], f32, f32, f32, f32 *, f32 *, f32 *);
+#endif
 f32 sqrtf(f32);
 s32 func_800DF040_ovl1(s32, s32);
 void func_800E5D74_ovl1(f32 *, s32);

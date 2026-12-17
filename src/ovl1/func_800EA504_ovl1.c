@@ -1,8 +1,10 @@
 #include "common.h"
 
 u8 *func_80007FF8(u8 *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800DD5A4_ovl1 and func_800DD740_ovl1 */
 void func_800DD5A4_ovl1(u8 *, s32, s32, s32, s32);
 u8 *func_800DD740_ovl1(s32);
+#endif
 extern s32 D_8009ED18;
 
 void func_800EA504_ovl1(s32 arg0, s32 arg1, s32 arg2) {
@@ -15,7 +17,12 @@ void func_800EA504_ovl1(s32 arg0, s32 arg1, s32 arg2) {
                 break;
             }
             if (*s != 0xA) {
+#ifdef TARGET_PC
+                /* PC: the line's address is a pointer, which the key holds whole (port_decls.h, MenuKey). */
+                func_800DD5A4_ovl1(menu_key_text(s), arg1 + 0x30, arg2 * 0xE + 0x2A, 0x31, 4);
+#else
                 func_800DD5A4_ovl1(s, arg1 + 0x30, arg2 * 0xE + 0x2A, 0x31, 4);
+#endif
                 n++;
             }
             s = func_80007FF8(s);

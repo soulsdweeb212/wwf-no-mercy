@@ -13,7 +13,9 @@ typedef struct {
     u8 unk2;
 } Packed;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000AE78 */
 s32 func_8000AE78(s16);
+#endif
 extern s32 D_800A957C;
 extern Slot D_800A95A0[];
 

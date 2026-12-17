@@ -4,7 +4,13 @@ void func_800E1A54_ovl1(s32);
 void func_800E1DA8_ovl1(s32, s32);
 void func_800E215C_ovl1(f32, f32, f32, s32);
 void func_800E5F64_ovl1(s32, f32 *);
+#ifdef TARGET_PC
+/* PC: func_8010D97C_ovl2 returns an s16 (its definition's type, read with lh); the PC widens it with its sign, as the
+ * N64 does. */
+s16 func_8010D97C_ovl2(s32 index);
+#else
 s32 func_8010D97C_ovl2(s32);
+#endif
 extern s32 D_80106138;
 extern u16 D_8012588E[][2];
 extern f32 D_80133C50;

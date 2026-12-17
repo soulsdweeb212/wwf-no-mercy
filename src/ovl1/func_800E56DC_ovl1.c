@@ -1,12 +1,23 @@
 #include "common.h"
 
 s32 func_800E4BEC_ovl1();
+#ifdef TARGET_PC
+/* PC: port_decls.h declares osInvalDCache; libultra's osPfsReadWriteFile(pfs, file_no, flag, offset, size_in_bytes,
+ * data_buffer), which the port replaces (pc_rules.md 3.15). */
+s32 osPfsReadWriteFile(void *pfs, s32 file_no, u8 flag, s32 offset, s32 size_in_bytes, u8 *data_buffer);
+#else
 s32 osInvalDCache(s32, s32);
 s32 osPfsReadWriteFile(s32 *, s32, s32, s32, s32, s32);
+#endif
 extern s32 D_80104B60;
 extern s32 D_80104BC8;
 extern s32 D_80104BCC;
+#ifdef TARGET_PC
+/* PC: D_80104BD0 holds the address of the Controller Pak's image (func_800E49FC_ovl1), an s32 on the N64. */
+extern u8 *D_80104BD0;
+#else
 extern s32 D_80104BD0;
+#endif
 
 s32 func_800E56DC_ovl1(void) {
     osInvalDCache(D_80104BD0, 0x2300);

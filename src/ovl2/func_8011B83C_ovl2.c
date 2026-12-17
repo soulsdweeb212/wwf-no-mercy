@@ -1,10 +1,17 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
+#ifdef TARGET_PC
+/* PC: the records of D_8014B730 are port_decls.h's SceneQuad, whose node takes more room on the PC: unk10 is its node's
+ * display list and unk1C its matrix local. */
+typedef SceneQuad Slot;
+#else
 typedef struct {
     u8 pad0[0x10];
     Gfx *unk10;
@@ -24,13 +31,18 @@ typedef struct {
     s16 unk172;
     f32 unk174;
 } Slot;
+#endif
 
 void func_80035D50(f32 (*)[4], f32, f32, f32, f32, f32, f32, f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80038B20 */
 void func_80038B20(f32 (*)[4], f32, f32, f32, f32 *, f32 *, f32 *);
+#endif
 void func_8011B40C_ovl2(u8 *, s32);
 void func_8011B738_ovl2(Gfx *, Slot *);
 extern s32 D_80132DBC;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_8014B730 */
 extern Slot D_8014B730[32];
+#endif
 extern u8 D_801525C0[4][0x40];
 
 void func_8011B83C_ovl2(s32 arg0, s32 arg1, s32 arg2) {
@@ -68,7 +80,12 @@ void func_8011B83C_ovl2(s32 arg0, s32 arg1, s32 arg2) {
                     g = p->unkE0[arg0];
                     func_8011B738_ovl2(&g[1], p);
                     f = p->unk16A * p->unk160 / p->unk168;
+#ifdef TARGET_PC
+                    /* PC: the node's display list by its SceneNode name. */
+                    p->node.dl = g;
+#else
                     p->unk10 = g;
+#endif
                     if (p->unk172 == 0x800) {
                         x = p->unk16C;
                         x = p->unk16E;
@@ -77,7 +94,12 @@ void func_8011B83C_ovl2(s32 arg0, s32 arg1, s32 arg2) {
                         func_80035D50(m, 0.0f, p->unk172 * 360 / 2048, 0.0f, 1.0f, p->unk16C, p->unk170 / 6, p->unk16E);
                         func_80038B20(m, 0.0f, 0.0f, f * 4.0f, &x, &y, &z);
                     }
+#ifdef TARGET_PC
+                    /* PC: the node's matrix by its name, as above. */
+                    func_80035D50(q->node.local, 0.0f, 0.0f, 0.0f, 1.0f, x, y, z);
+#else
                     func_80035D50(q->unk1C, 0.0f, 0.0f, 0.0f, 1.0f, x, y, z);
+#endif
                 }
             }
         }

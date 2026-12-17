@@ -1,7 +1,9 @@
 #include "common.h"
 
 void func_80035D50(f32 (*)[4], f32, f32, f32, f32, f32, f32, f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80038B20 */
 void func_80038B20(f32 (*)[4], f32, f32, f32, f32 *, f32 *, f32 *);
+#endif
 void func_800E1A54_ovl1(s32);
 void func_800E2070_ovl1(f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 void func_800E215C_ovl1(f32, f32, f32, s32);
