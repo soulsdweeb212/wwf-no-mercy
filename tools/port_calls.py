@@ -123,6 +123,8 @@ Usage, from source/ (Python 3.8 or later with only its standard library, and cla
                                                             files, and its overlays from SET_OVERLAYS)
     python3 tools/port_calls.py --only src/main/func_8000BAD8.c    report only the calls made in these files
                                                             (all after one --only; a second --only replaces the first)
+    python3 tools/port_calls.py --self-test                 the controls of the lookup of names in a program with
+                                                            several overlays (the set "boot"; needs no clang)
     python3 tools/port_calls.py --tables                    the tables of function addresses and the functions each
                                                             holds, as port/call_tables.txt keeps them for a machine
                                                             with no ROM (needs the ROM's data, not clang; it checks
@@ -130,7 +132,9 @@ Usage, from source/ (Python 3.8 or later with only its standard library, and cla
 It writes nothing but the --tsv and --externs files, which must lie outside the decompilation or in a folder of it
 that git ignores (notes/).
 
-Exit status: 0 when no row is rated crash or wrong value, apart from those the --allow file lists; 1 when one is; 2
+Exit status: 0 when no row is rated crash or wrong value, apart from those the --allow file lists; 1 when one is (for a
+set other than "match" whose list tools/port_filelist.py gives with errors, also when a call cannot be followed: that is
+a finding of the measurement; --self-test: when a control fails); 2
 when it cannot run (no clang, no file set, an incomplete file set, a call that only an overlay outside the program can
 satisfy, a call of a name that is no function, a file clang gives no syntax tree for, a malformed allow file, a fault
 in this tool, a reported file whose N64 view clang gives no syntax tree for, port/call_tables.txt out of date, or
@@ -142,6 +146,7 @@ from __future__ import annotations
 import argparse
 import ast
 import bisect
+import itertools
 import json
 import os
 import re
@@ -1671,7 +1676,9 @@ class Decomp:
     the code the port replaces (Nintendo SDK code and game files), and the tables of function addresses in the data
     that the ROM fills."""
 
-    def __init__(self, root: Path, set_name: str = "match", compare_tables: bool = True):
+    def __init__(self, root: Path, set_name: str = "match", compare_tables: bool = True, overlays: tuple = None):
+        """overlays: only these of the set's overlays, the overlays of one memory configuration
+        (memory_configurations(); tools/port_layouts.py checks the set "boot" one configuration at a time)."""
         self.root = root
         for need in ("build.json", "src", "include", "docs/sdk_functions.md"):
             if not (root / need).exists():
@@ -1687,6 +1694,8 @@ class Decomp:
                           f"{', '.join(sorted(self.choices['SET_OVERLAYS']))})")
         self.set_name = set_name
         self.overlays = tuple(self.choices["SET_OVERLAYS"][set_name])   # the overlays the set's program has
+        if overlays is not None:
+            self.overlays = tuple(ov for ov in self.overlays if ov in overlays)
         self._segments()
         self.at_address = defaultdict(list)                        # address -> function names
         self.function_file = {}                                    # function name -> its C file
@@ -1752,11 +1761,54 @@ class Decomp:
 
     def sees(self, area: str) -> tuple:
         """The overlays whose memory code of `area` can see, its own first. The main program sees every overlay the
-        set's program has; an overlay sees itself and those of the set that can be loaded beside it."""
+        set's program has, or those that MAIN_VIEWS in tools/port_filelist.py gives a file (a view of view_of_file(),
+        "main:4"); an overlay sees itself and those of the set that can be loaded beside it."""
         if area == MAIN:
             return self.overlays
+        if area.startswith(MAIN + ":"):
+            return tuple(int(x) for x in area[len(MAIN) + 1:].split(",") if x)
         own = int(area.split()[1])
         return (own,) + tuple(m for m in self.overlays if self.together(own, m))
+
+    def memory_configurations(self) -> list:
+        """The sets of the program's overlays that can be in memory together, each as large as it can be: for the set
+        "boot" overlay 1 with 2, 1 with 3, 1 with 5, and overlay 4 alone; for the set "match" overlay 4 alone. In each,
+        every address holds one overlay's code or data at most."""
+        out = []
+        for size in range(len(self.overlays), 0, -1):
+            for combo in itertools.combinations(self.overlays, size):
+                if all(self.together(a, b) for a, b in itertools.combinations(combo, 2)) \
+                        and not any(set(combo) < set(c) for c in out):
+                    out.append(combo)
+        return sorted(out) or [()]
+
+    def runs_in(self, file: str, overlays: tuple) -> bool:
+        """Whether a C file's code runs in the memory configuration of `overlays` (memory_configurations()): a file of
+        an overlay when the overlay is one of them; a file of the main program always, but one that MAIN_VIEWS in
+        tools/port_filelist.py gives a view only when every overlay of its view that the set has is one of them (its
+        func_8001A6AC reads overlay 4's D_801594D8, which is no variable while overlays 1 and 2 are loaded)."""
+        area = self.area_of_file(file)
+        if area != MAIN:
+            return int(area.split()[1]) in overlays
+        view = [ov for ov in self.choices["MAIN_VIEWS"].get(file, ()) if ov in self.overlays]
+        return all(ov in overlays for ov in view)
+
+    def view_of_file(self, file: str) -> str:
+        """The view of memory that a C file's names are read with: its area, but for a file of the main program that
+        MAIN_VIEWS names, "main:" and the overlays of the set it sees there, as tools/port_filelist.py reads it."""
+        area = self.area_of_file(file)
+        views = self.choices["MAIN_VIEWS"]
+        if area != MAIN or file not in views:
+            return area
+        return f"{MAIN}:" + ",".join(str(ov) for ov in self.overlays if ov in views[file])
+
+    def entry_call(self, file: str, name: str) -> list:
+        """For a call of OVERLAY_ENTRY_CALLS in tools/port_filelist.py (a call of the loaded overlay's entry point):
+        the function of each of its overlays of the set that starts at the name's address; [] for any other call."""
+        ovs = self.choices["OVERLAY_ENTRY_CALLS"].get((file, name), ())
+        addr = self.function_vram.get(name, self.symbols.get(name))
+        return [n for ov in ovs if ov in self.overlays for n in self.at_address.get(addr, ())
+                if self.function_area[n] == f"overlay {ov}"]
 
     def can_see(self, area: str, other: str) -> bool:
         """Whether code of `area` can use what lies in the area `other`."""
@@ -1771,7 +1823,7 @@ class Decomp:
         if MAIN in by_area:
             return by_area[MAIN][:1]
         sees = [f"overlay {ov}" for ov in self.sees(area)]
-        if area != MAIN and sees[0] in by_area:
+        if not area.startswith(MAIN) and sees[0] in by_area:
             return by_area[sees[0]][:1]
         return [by_area[a][0] for a in sees if a in by_area]
 
@@ -1974,7 +2026,8 @@ class Decomp:
             raise Failure(f"{incbin}: {len(blob)} bytes, but build.json gives the segment {data} "
                           f"{s['end'] - s['start']}")
         base, end = s["vram"], s["vram"] + len(blob)
-        inside = {n: a for n, a in self.symbols.items() if base <= a < end and n not in self.function_file}
+        inside = {n: a for n, a in self.symbols.items()
+                  if base <= a < end and n not in self.function_file and n not in self.choices["NOT_LABELS"]}
         users = self._users(set(inside))
         mine = {MAIN, area} | {f"overlay {ov}" for ov in self.sees(area)}
         starts = {n: a for n, a in inside.items()
@@ -2033,14 +2086,15 @@ class Decomp:
 def port_choices(root: Path) -> dict:
     """The port's choices, which tools/port_filelist.py keeps at its top, read from its text with Python's own
     parser, so that they stay in one place: the code the port replaces (REPLACED_GAME_FILES, KEEP_SDK_LIBRARIES,
-    KEEP_SDK_FUNCTIONS, SDK_ROWS_THAT_ARE_GAME), the overlays each set's program has (SET_OVERLAYS) and the labels of
-    the overlay table (OVERLAY_TABLE_LABELS). (The tool is not imported: that would write a __pycache__ folder into
-    tools/.)"""
+    KEEP_SDK_FUNCTIONS, SDK_ROWS_THAT_ARE_GAME), the overlays each set's program has (SET_OVERLAYS), the labels of
+    the overlay table (OVERLAY_TABLE_LABELS), the symbols in an overlay's data that are no labels (NOT_LABELS), the
+    views of files of the main program (MAIN_VIEWS) and the calls of the loaded overlay's entry points
+    (OVERLAY_ENTRY_CALLS). (The tool is not imported: that would write a __pycache__ folder into tools/.)"""
     script = root / "tools" / "port_filelist.py"
     if not script.is_file():
         raise Failure(f"{script} not found: it holds the port's choices of the code it replaces")
     wanted = ("REPLACED_GAME_FILES", "KEEP_SDK_LIBRARIES", "KEEP_SDK_FUNCTIONS", "SDK_ROWS_THAT_ARE_GAME",
-              "SET_OVERLAYS", "OVERLAY_TABLE_LABELS")
+              "SET_OVERLAYS", "OVERLAY_TABLE_LABELS", "NOT_LABELS", "MAIN_VIEWS", "OVERLAY_ENTRY_CALLS")
     found = {}
     for node in ast.parse(script.read_text(encoding="utf-8")).body:
         names = [t.id for t in getattr(node, "targets", ()) if isinstance(t, ast.Name)]
@@ -2050,8 +2104,8 @@ def port_choices(root: Path) -> dict:
                 value = value.args[0] if value.args else ast.Tuple(elts=[], ctx=ast.Load())   # frozenset({...})
             try:
                 value = ast.literal_eval(value)
-                found[names[0]] = {k: tuple(v) for k, v in value.items()} if names[0] == "SET_OVERLAYS" \
-                    else set(value)
+                found[names[0]] = {k: tuple(v) for k, v in value.items()} \
+                    if names[0] in ("SET_OVERLAYS", "MAIN_VIEWS", "OVERLAY_ENTRY_CALLS") else set(value)
             except (ValueError, TypeError, AttributeError):
                 raise Failure(f"{script}: {names[0]} is not a plain table of names") from None
     missing = [w for w in wanted if w not in found]
@@ -2093,8 +2147,18 @@ def pc_renames(root: Path) -> dict:
             re.finditer(r"^#define\s+(\w+)\s+((?:port|n64)_\w+)\s*$", header.read_text(encoding="utf-8"), re.M)}
 
 
+# The error lines that tools/port_filelist.py printed for a set whose list it gave with exit status 1 (set name ->
+# lines): read_file_set() accepts that for a set other than "match", and the tools report what follows from it as
+# findings instead of stopping.
+LIST_ERRORS: dict = {}
+
+
 def read_file_set(root: Path, files_from: Path | None, set_name: str = "match") -> list:
-    """The developer program's files, as paths from the decompilation's folder (src/main/x.c)."""
+    """The program's files, as paths from the decompilation's folder (src/main/x.c). For the set "match" the list must
+    be complete (tools/port_filelist.py's exit status 0). For another set, exit status 1 is accepted too: the list is
+    the whole program then, but some of its names wait for a later step (in the set "boot", the names that two
+    overlays both use, for one). A note on standard error says how many errors tools/port_filelist.py gave, and
+    LIST_ERRORS keeps them."""
     if files_from is not None:
         if not files_from.is_file():
             raise Failure(f"{files_from}: no such file")
@@ -2105,7 +2169,12 @@ def read_file_set(root: Path, files_from: Path | None, set_name: str = "match") 
             raise Failure("tools/port_filelist.py not found: give the file set with --files-from")
         proc = subprocess.run([sys.executable, "-B", str(script), "--set", set_name], cwd=root, capture_output=True,
                               text=True)
-        if proc.returncode != 0:
+        if proc.returncode == 1 and set_name != "match":
+            LIST_ERRORS[set_name] = [x for x in proc.stderr.splitlines() if re.match(r"(error: |\S+:\d+: error: )", x)]
+            print(f"note: tools/port_filelist.py --set {set_name} gave its list with exit status 1 and "
+                  f"{plural(len(LIST_ERRORS[set_name]), 'error')} (names that wait for a later step); the list is used "
+                  "as it is", file=sys.stderr)
+        elif proc.returncode != 0:
             raise Failure(f"tools/port_filelist.py --set {set_name} failed (exit {proc.returncode}):\n{proc.stderr}")
         lines, source = proc.stdout.splitlines(), "tools/port_filelist.py"
     files = []
@@ -2151,11 +2220,22 @@ class Definitions:
         """What a name used in `file` reaches: ([(definition, how it was found)], the file of a function that has no
         C definition for the PC or None, why only an overlay outside the program can satisfy the name or None).
         Mostly one definition; a name at an address where several overlays of the set have a function reaches each."""
-        dec, area = self.decomp, self.decomp.area_of_file(file)
+        dec, area = self.decomp, self.decomp.view_of_file(file)
         own = self.in_file[file].get(name)
         if own is not None:
             return self._aliases([(own, "name")]), None, None
         found, no_definition, outside = [], None, None
+        entries = dec.entry_call(file, name)
+        if entries:
+            # a call of the loaded overlay's entry point: the function of each overlay that can be loaded there
+            for other in entries:
+                od = self.visible(other, area)
+                if od is not None:
+                    found.append((od, "name" if other == name else
+                                  f"{other} can be loaded at {name}'s address (OVERLAY_ENTRY_CALLS)"))
+                else:
+                    no_definition = dec.function_file[other]
+            return self._aliases(found), no_definition, None
         d = self.visible(name, area)
         if d is not None:
             found.append((d, "name"))
@@ -2241,7 +2321,7 @@ def build_rows(facts: list, defs: Definitions, file_set: set, report: set, stats
     for f in facts:
         if f["file"] not in report:
             continue
-        area = dec.area_of_file(f["file"])
+        area = dec.view_of_file(f["file"])
         for c in f["calls"]:
             row = {"location": f"{f['file']}:{c['line']}", "file": f["file"], "line": c["line"], "caller": c["caller"],
                    "call": c["text"]}
@@ -2285,7 +2365,7 @@ def build_rows(facts: list, defs: Definitions, file_set: set, report: set, stats
                         outside.append(f"{row['location']}: {callee} is defined in {d['file']}")
                         continue
                     new = rate_call(c, d, how, callee, table, file_set, defs)
-                    if area == MAIN and table is None and dec.area_of_file(d["file"]) != MAIN:
+                    if area.startswith(MAIN) and table is None and dec.area_of_file(d["file"]) != MAIN:
                         notes["crossings"].append((row["location"], callee, d["name"], d["file"],
                                                    f"{new['cls']}, {new['effect']}" if new else "not flagged"))
                     if new is not None:
@@ -2309,7 +2389,11 @@ def build_rows(facts: list, defs: Definitions, file_set: set, report: set, stats
                         "the port does not replace (the port's choices at the top of tools/port_filelist.py name what "
                         "it replaces):\n" + "\n".join(f"    {x}" for x in outside[:20])
                         + ("\n    ..." if len(outside) > 20 else ""))
-    if problems:
+    if problems and LIST_ERRORS.get(dec.set_name):
+        # tools/port_filelist.py gave this set's list with errors: what they leave unresolved is a finding of the
+        # measurement here, not a reason to stop (the summary prints it, and the exit status is 1)
+        notes["problems"] = problems
+    elif problems:
         raise Failure("\n".join(problems))
     rows.sort(key=lambda r: (r["file"], r["line"], r["callee"]))
     return rows
@@ -2320,7 +2404,7 @@ def data_rows(f: dict, defs: Definitions) -> list:
     name is a function of the program as the file sees memory. The file then reads or writes the function's code as
     data: a wrong value when it uses the name, harmless when it only declares it."""
     dec, file = defs.decomp, f["file"]
-    area = dec.area_of_file(file)
+    area = dec.view_of_file(file)
     declared = [(v["name"], v["type"], v["line"], "") for v in f["externs"]]
     declared += [(name, t, f["uses"][name][0][0], " (declared in a header)")
                  for name, t in sorted(f.get("header_externs", {}).items()) if f["uses"].get(name)]
@@ -2523,9 +2607,11 @@ def main() -> int:
                     help=f"print the tables of function addresses in the data that the ROM fills (the main "
                          f"program's and that of the set's overlays) and the functions each holds, as {TABLE_LIST} "
                          "keeps them, and check no calls (needs the ROM's data, not clang)")
+    ap.add_argument("--self-test", action="store_true",
+                    help="the controls of the lookup of names in the set boot (several overlays); needs no clang")
     a = ap.parse_args()
     try:
-        return run(a)
+        return self_test(a.decomp.resolve()) if a.self_test else run(a)
     except Failure as e:
         print(f"port_calls: error: {e}", file=sys.stderr)
     except KeyboardInterrupt:
@@ -2535,6 +2621,64 @@ def main() -> int:
         print("port_calls: error: the error above is a fault in tools/port_calls.py itself, or an input it cannot "
               "read", file=sys.stderr)
     return 2
+
+
+# The controls of --self-test, on the set "boot": (the calling file, the name it calls, what MAIN_VIEWS or
+# OVERLAY_ENTRY_CALLS give the file for the control (None: the file taken out), the functions the call must reach).
+# Each first runs with the port's choices as they are, and must reach the functions of its fourth column then too, or
+# fewer; with the change, it must reach exactly those of the last column.
+# - The main program's func_8001BDDC runs in the match (MAIN_VIEWS: overlay 4). Taken out of MAIN_VIEWS, its call of
+#   func_800EE640 reaches overlay 1's func_800EE640_ovl1 too, which is never loaded while it runs.
+# - The main program's func_8000ABC8 sets up overlay 1 (MAIN_VIEWS: overlay 1). Given overlay 4's view instead, its call
+#   of func_800E74B8 (overlay 1's func_800E74B8_ovl1) reaches nothing: an overlay it cannot see.
+# - func_800007AC calls the loaded overlay's entry (OVERLAY_ENTRY_CALLS: overlays 1 and 4): it reaches both entries.
+#   Given overlay 4 alone, it reaches overlay 4's alone: the lookup takes the overlays from OVERLAY_ENTRY_CALLS. (Taken
+#   out, the call reaches both all the same, because the name's address is where each of them starts; the table
+#   only names the overlays and says why.)
+SELF_TEST_CALLS = [
+    ("src/main/func_8001BDDC.c", "func_800EE640", None, ["func_800EE640"], ["func_800EE640", "func_800EE640_ovl1"]),
+    ("src/main/func_8000ABC8.c", "func_800E74B8", (4,), ["func_800E74B8_ovl1"], []),
+    ("src/main/func_800007AC.c", "func_800D9960", (4,), ["func_800D9960", "func_800D9960_ovl1"], ["func_800D9960"]),
+]
+
+
+def self_test(root: Path) -> int:
+    """The controls of Definitions.resolve() in the set "boot", on definitions made up from build.json's functions
+    (every function defined in its own C file, as build.json puts it): what a call reaches with the port's choices,
+    and with one of them changed. Needs no clang. Exit status 0 when every control behaves as expected, else 1."""
+    dec = Decomp(root, "boot", False)
+    facts = [{"file": f, "externs": [], "definitions": [{"file": f, "name": n, "static": False, "alias": None}]}
+             for n, f in sorted(dec.function_file.items())]
+    defs = Definitions(facts, dec, {f["file"] for f in facts})
+    bad = 0
+    for file, name, change, as_is, changed in SELF_TEST_CALLS:
+        reached = sorted(d["name"] for d, _ in defs.resolve(name, file)[0])
+        table = dec.choices["MAIN_VIEWS"] if file in dec.choices["MAIN_VIEWS"] else dec.choices["OVERLAY_ENTRY_CALLS"]
+        key = file if table is dec.choices["MAIN_VIEWS"] else (file, name)
+        saved = table.pop(key)
+        if change is not None:
+            table[key] = change
+        try:
+            got = defs.resolve(name, file)
+        finally:
+            table[key] = saved
+        after = sorted(d["name"] for d, _ in got[0])
+        what = "taken out of MAIN_VIEWS" if change is None else f"given overlay {change[0]}'s view" \
+            if table is dec.choices["MAIN_VIEWS"] else f"given overlay {change[0]} alone in OVERLAY_ENTRY_CALLS"
+        good = reached == sorted(as_is) and after == sorted(changed) and (bool(changed) or got[2] is not None)
+        bad += not good
+        print(f"{'ok' if good else 'FAILED'}: set boot: {file} calls {name}: with the port's choices it reaches "
+              f"{', '.join(reached) or 'nothing'}; {what}, {', '.join(after) or 'nothing'}"
+              + (f" ({got[2]})" if got[2] else ""))
+    # the views themselves: a file of the main program with a view reads names as its view's overlays see memory
+    views = [(f, dec.view_of_file(f)) for f in sorted(dec.choices["MAIN_VIEWS"])]
+    good = all(v == f"{MAIN}:" + ",".join(map(str, dec.choices["MAIN_VIEWS"][f])) for f, v in views) \
+        and dec.view_of_file("src/main/func_80026888.c") == MAIN
+    bad += not good
+    print(f"{'ok' if good else 'FAILED'}: set boot: the views of the files of MAIN_VIEWS: "
+          + ", ".join(f"{f.split('/')[-1]} {v}" for f, v in views))
+    print(f"port_calls self-test: {len(SELF_TEST_CALLS) + 1} controls, {plural(bad, 'failure')}")
+    return 1 if bad else 0
 
 
 def run(a) -> int:
@@ -2683,6 +2827,11 @@ def run(a) -> int:
             print(f"{a.allow}:{n}: no row of class {cls} rated crash or wrong value at {loc} for {callee}",
                   file=sys.stderr)
     print(f"  blocking (crash or wrong value, not allowed): {len(blocking)}")
+    if notes.get("problems"):
+        # only for a set whose list tools/port_filelist.py gave with errors (LIST_ERRORS)
+        print(f"  calls this tool cannot follow, because tools/port_filelist.py --set {a.set} gave its list with "
+              f"{plural(len(LIST_ERRORS[a.set]), 'error')} (a finding, exit status 1):")
+        print("\n".join(f"    {line}" for problem in notes["problems"] for line in problem.split("\n")))
     # The total above falls when a call stops compiling, so the summary says beside it how much does not.
     broken = [f for f in facts if f["file"] in report and f["errors"]]
     flagged = {r["location"] for r in rows}
@@ -2691,7 +2840,7 @@ def run(a) -> int:
                if (at := f"{f['file']}:{c['line']}") in wrong and at not in flagged)
     print(f"  not counted above: {plural(len(broken), 'file')} that clang cannot compile for the PC; calls in them: "
           f"{by_effect[NOT_RATED]} not rated (class X), and {bare} without a row on a line with a compile error")
-    return 1 if blocking else 0
+    return 1 if blocking or notes.get("problems") else 0
 
 
 if __name__ == "__main__":

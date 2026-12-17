@@ -13,7 +13,8 @@ How it works:
    tool imports, follows every address through the whole program: for each read and write it knows the variables that it
    can reach, the offset and the width. The names that the files use and none defines are the variables.
 2. Address and section: a name D_XXXXXXXX stands for its address, apart from those in MOVED. build.json says where the
-   main program's and the overlay's data and zeroed memory lie.
+   main program's and each overlay's data lie, and the overlay table (OVERLAY_TABLE) where each overlay's zeroed memory
+   ends; the tool checks the table's rows against build.json.
 3. Size: the largest declaration of any file, and at least what the code reaches. Where a file declares an array without
    a size, or steps from a single value to the next, the object goes on to the next one, or to
    data that an address in the tables names. A use behind that stops the tool.
@@ -36,11 +37,17 @@ extracts):
                                                       looks wrong after turning (it never prints a value)
     python3 tools/port_data.py --jobs 2 --explain D_8014521C      what the tool knows about a variable
     python3 tools/port_data.py --jobs 2 --self-test   planted mistakes in a copy, each of which must be found
+    python3 tools/port_data.py --jobs 2 --set boot --check     the same for the whole game from a natural boot (all five
+                                                      overlays; port/game_vars_boot.tsv). Overlays that are never in
+                                                      memory together put their data at the same addresses, so the
+                                                      tool works out each memory configuration on its own and merges
+                                                      their rows (run_configurations())
 Other options: --output FILE, --tables FILE (another description file than tools/port_tables.py), --open (write the
 table although some address tables have no description; their layout is "?").
 
-Exit status: 0 the table is written, or up to date; 1 --check: out of date, or --self-test: a control failed; 2 the tool
-cannot write a right table and says why.
+Exit status: 0 the table is written, or up to date; 1 --check: out of date, or --self-test: a control failed, or a set
+of several memory configurations ("boot") has problems, all printed; 2 the tool cannot write a right table and says
+why.
 """
 from __future__ import annotations
 
@@ -113,10 +120,10 @@ LAYOUTS: dict = {
 NARROW: dict = {}
 
 # The overlay table: five rows of nine numbers, which func_80026888 hands to the function that loads an overlay. They
-# are the N64's addresses, and stay numbers on the PC.
+# are the N64's addresses, and stay numbers on the PC. Row N - 1 is overlay N's: where it starts and ends in the ROM,
+# its load address, and where its code, its data and its zeroed memory (BSS) start and end. The tool takes the end of
+# each overlay's BSS from it (build.json does not have it), and checks the rest against build.json.
 OVERLAY_TABLE = (0x80052DA0, 0x80052E54)
-# The end of overlay 4's zeroed memory, from its row of the overlay table (docs/port.md); build.json does not have it.
-OVERLAY_BSS_END = 0x8016B9F0
 # ---- end of the port's choices --------------------------------------------------------------------------------------
 
 BE_READS = {"port_be16": 2, "port_be32": 4, "port_be64": 8, "port_write_be16": 2, "port_write_be32": 4}
@@ -347,21 +354,33 @@ def parts(codes: list) -> str:
 # The ROM and its sections
 # ---------------------------------------------------------------------------------------------------------------------
 class Rom:
-    def __init__(self, root: Path, build: dict):
+    def __init__(self, root: Path, build: dict, overlays: tuple = (4,)):
+        """The sections of the main program and of `overlays` (the set's, or those of one memory configuration):
+        each overlay's data from build.json's raw segment, and its BSS from its row of the overlay table."""
         path = root / "baserom.z64"
         if not path.is_file():
             raise Failure(f"{path}: not found. This tool reads the addresses in the ROM's data tables")
         self.bytes = path.read_bytes()
-        segment = {s["name"]: s for s in build["segments"]}
-        main, over = segment["main"], segment["ovl4_data"]
+        main = next(s for s in build["segments"] if s["name"] == "main")
         data = main["pieces"][0]["vram"]
         end = main["vram"] + main["end"] - main["start"]
-        bss = over["vram"] + over["end"] - over["start"]
         # name, first address, end, the ROM offset of the first byte (None: zeroed)
         self.sections = [("main.data", data, end, main["start"] + data - main["vram"]),
-                         ("main.bss", main["bss_vram"], main["bss_vram"] + main["bss_size"], None),
-                         ("ovl4.data", over["vram"], bss, over["start"]),
-                         ("ovl4.bss", bss, OVERLAY_BSS_END, None)]
+                         ("main.bss", main["bss_vram"], main["bss_vram"] + main["bss_size"], None)]
+        for ov in overlays:
+            code = [s for s in build["segments"] if s.get("overlay") == ov and s["kind"] == "code"]
+            over = [s for s in build["segments"] if s.get("overlay") == ov and s.get("incbin") and "vram" in s]
+            if len(code) != 1 or len(over) != 1:
+                raise Failure(f"build.json: overlay {ov} has not one code segment and one data segment")
+            code, over = code[0], over[0]
+            bss = over["vram"] + over["end"] - over["start"]
+            row = [self.word(OVERLAY_TABLE[0] + 36 * (ov - 1) + 4 * k) for k in range(9)]
+            want = [code["start"], over["end"], code["vram"], code["vram"], over["vram"], over["vram"], bss, bss]
+            if row[:8] != want or row[8] < bss:
+                raise Failure(f"the overlay table's row for overlay {ov} (0x{OVERLAY_TABLE[0] + 36 * (ov - 1):08X}) "
+                              "does not agree with build.json's segments of the overlay")
+            self.sections += [(f"ovl{ov}.data", over["vram"], bss, over["start"]),
+                              (f"ovl{ov}.bss", bss, row[8], None)]
 
     def section(self, a: int) -> tuple | None:
         return next((s for s in self.sections if s[1] <= a < s[2]), None)
@@ -419,9 +438,12 @@ class Use:
 # The variables
 # ---------------------------------------------------------------------------------------------------------------------
 class Data:
-    def __init__(self, root: Path, facts: list, decomp, tables, open_tables: bool = False):
+    def __init__(self, root: Path, facts: list, decomp, tables, open_tables: bool = False, part: bool = False):
+        """part: the files of one memory configuration of a program with several (run_configurations()); the choices
+        that name a variable that none of these files uses are then checked over all the configurations instead."""
         self.root, self.decomp, self.tables, self.open_tables = root, decomp, tables, open_tables
-        self.rom = Rom(root, decomp.build)
+        self.part = part
+        self.rom = Rom(root, decomp.build, decomp.overlays)
         self.problems: list = []          # everything that stops the tool, all of it at once
         self.hints: list = []
         self.pc = {f["file"]: f for f in facts if f["pc"]}
@@ -559,7 +581,7 @@ class Data:
         names, and at a switch's jump table (three or more addresses inside the code in a row), which the PC does not
         read. A name that only other files use is no end: it can name a place inside the object."""
         self.ends = set(self.claims)
-        spans = [(0x80000400, self.rom.sections[0][1]), self.decomp.code[self.decomp.overlays[0]]]
+        spans = [(0x80000400, self.rom.sections[0][1])] + [self.decomp.code[ov] for ov in self.decomp.overlays]
         for _, lo, hi, offset in self.rom.sections:
             run = 0
             for a in range(lo, hi, 4) if offset is not None else ():
@@ -655,6 +677,8 @@ class Data:
         lists = [(n, GFX) for n in self.tables.DISPLAY_LISTS]
         for name, shape in [*self.tables.TABLES.items(), *lists]:
             a = self.address.get(name)
+            if a is None and self.part:
+                continue                  # (a variable of another memory configuration)
             if a is None or not self.rom.filled(a):
                 self.problem(f"tools/port_tables.py describes {name}, which is no variable in the ROM's data that the "
                              "files use")
@@ -1117,16 +1141,18 @@ class Data:
                 o.section, o.kind, o.pc_size = "other", "port", pc
                 o.align = max([align_of(t[0], 8) for t in self.types[name]] + [1])
                 self.objects[o.address] = o
-            else:
+            elif not self.part:
                 self.problem(f"PORT_DEFINES names {name}, which no file uses")
 
     # -- 6. The checks
     def _check(self) -> None:
         for table, what in ((SIZES, "SIZES"), (LAYOUTS, "LAYOUTS"), (MOVED, "MOVED")):
             for name in table:
-                if name not in self.address:
+                if name not in self.address and not self.part:
                     self.problem(f"{what} names {name}, which no file uses")
         for name, file in NARROW:
+            if self.part and (name not in self.address or file not in self.pc):
+                continue                  # (checked over all the memory configurations)
             if name not in self.address or file not in self.pc or name not in self.pc[file]["uses"] and not any(
                     u.file == file for u in self.uses[self.address[name]]):
                 self.problem(f"NARROW names {name} in {file}, which does not use it")
@@ -1148,13 +1174,20 @@ class Data:
             if self.at(a) is None:
                 self.problem(f"{where}: 0x{a:08X} lies in no object: describe what is there, instead of ANY")
 
-    def text(self) -> str:
-        lines = [f"# section\t{n}\t{lo:08X}\t{hi:08X}\trom\t{'-' if rom is None else f'{rom:x}'}\n"
-                 for n, lo, hi, rom in self.rom.sections]
-        lines.append("# name\taddress\tsection\tn64_bytes\tpc_bytes\talign\tkind\tlayout\tpc_type\n")
+    def section_lines(self) -> list:
+        return [f"# section\t{n}\t{lo:08X}\t{hi:08X}\trom\t{'-' if rom is None else f'{rom:x}'}\n"
+                for n, lo, hi, rom in self.rom.sections]
+
+    def row_lines(self) -> list:
+        """(address, name, the row's text) for each row of the table."""
         rows = [(o.address, o.name, o.row()) for o in self.objects.values()]
         rows += [(a, name, f"{name}\t{a:08X}\tcode\t0\t0\t0\tfunc\t{real}\t-") for a, name, real in set(self.rows)]
-        return HEADER + "".join(lines) + "".join(r[2] + "\n" for r in sorted(rows))
+        return rows
+
+    def text(self) -> str:
+        lines = self.section_lines()
+        lines.append("# name\taddress\tsection\tn64_bytes\tpc_bytes\talign\tkind\tlayout\tpc_type\n")
+        return HEADER + "".join(lines) + "".join(r[2] + "\n" for r in sorted(self.row_lines()))
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -1312,7 +1345,11 @@ def out_of_date(path: Path, text: str) -> bool:
 def run(a) -> int:
     root = a.decomp.resolve()
     facts, decomp = collect(a, root)
-    d = Data(root, facts, decomp, load_tables(a.tables or root / "tools" / "port_tables.py"), a.open)
+    tables = load_tables(a.tables or root / "tools" / "port_tables.py")
+    configurations = decomp.memory_configurations()
+    if len(configurations) > 1:
+        return run_configurations(a, root, facts, tables, configurations)
+    d = Data(root, facts, decomp, tables, a.open)
     for name in a.explain:
         explain(d, name)
     if d.problems:
@@ -1339,6 +1376,108 @@ def run(a) -> int:
         print(f"port_data: {plural(len(hints), 'hint')}, {plural(len(left), 'piece')} of data in no object")
     return 0
 
+
+
+# The words of a problem of merge_rows() for a variable whose rows differ in their section alone.
+SECTION_ONLY = "its section alone differs between memory configurations"
+
+
+def merge_rows(parts: list) -> tuple:
+    """The rows of run_configurations()'s memory configurations as one table. parts: [(the configuration's label,
+    [(address, name, the row's text), ...])]. Returns (the problems, name -> its row's text -> the configurations).
+    A variable that two configurations give (the main program's, or overlay 1's) must have one row: a name with two is
+    a problem. One whose rows differ in their section alone is told apart (SECTION_ONLY): a variable of overlay 1 in
+    the zeroed memory above it, which lies in the BSS of whichever of overlays 2, 3 and 5 is loaded (D_8015A932); the
+    table has one section for each row, so the port must still decide where such a variable goes."""
+    rows: dict = defaultdict(lambda: defaultdict(list))
+    for label, lines in parts:
+        for address, name, row in lines:
+            rows[name][row].append(label)
+    problems = []
+    for name, texts in sorted(rows.items()):
+        if len(texts) < 2:
+            continue
+        others = {tuple(c for k, c in enumerate(text.split("\t")) if k != 2) for text in texts}
+        what = SECTION_ONLY if len(others) == 1 else "its row differs between memory configurations"
+        problems.append(f"{name}: {what}: "
+                        + "; ".join(f"{' / '.join(labels)}: {text}" for text, labels in texts.items()))
+    return problems, rows
+
+
+def run_configurations(a, root: Path, facts: list, tables, configurations: list) -> int:
+    """run() for a program whose overlays are not all in memory together (the set "boot"). Overlays that never meet
+    put their data at the same addresses, and this tool keys the game's data by address, so it works each memory
+    configuration out on its own: the main program's files (but a file that MAIN_VIEWS gives a view only in the
+    configurations of its view: port_calls.Decomp.runs_in()) with those of overlays that can be loaded together, each
+    configuration with its own map from addresses to functions, so that a table of one overlay never names another
+    overlay's function at the same address. The table is the rows of all of them: a variable that two configurations
+    give (the main program's, overlay 1's) must have the same row in both, else that is a problem too (merge_rows():
+    a name that two overlays that never meet both use, or a variable of the main program that the overlays' files see
+    with other sizes). The choices that name a variable are checked over all the configurations. The table goes to
+    port/game_vars_SET.tsv, not to the match's port/game_vars.tsv, unless --output names another file."""
+    parts, problems, where = [], [], defaultdict(list)
+    for overlays in configurations:
+        part = port_calls.Decomp(root, a.set, False, overlays)
+        label = "the main program with " + " and ".join(f"overlay {ov}" for ov in overlays)
+        d = Data(root, [f for f in facts if part.runs_in(f["file"], overlays)], part, tables, a.open, part=True)
+        parts.append((label, d))
+        for p in d.problems:
+            if p not in where:
+                problems.append(p)
+            where[p].append(label)
+        for name in a.explain:
+            if name in d.address or name in d.used:
+                print(f"port_data: in {label}:")
+                explain(d, name)
+    used = set().union(*(d.address for _, d in parts))
+    extra = [f"{what} names {name}, which no file uses" for table, what in
+             ((SIZES, "SIZES"), (LAYOUTS, "LAYOUTS"), (MOVED, "MOVED"), (PORT_DEFINES, "PORT_DEFINES"))
+             for name in table if name not in used and not (what == "PORT_DEFINES" and any(name in d.used
+                                                                                         for _, d in parts))]
+    extra += [f"tools/port_tables.py describes {name}, which is no variable in the ROM's data that the files use"
+              for name in [*tables.TABLES, *tables.DISPLAY_LISTS] if name not in used]
+    extra += [f"NARROW names {name} in {file}, which no file of the program uses" for name, file in NARROW
+              if name not in used]
+    sections: dict = {}
+    for label, d in parts:
+        for line in d.section_lines():
+            sections.setdefault(line, None)
+    moved, rows = merge_rows([(label, d.row_lines()) for label, d in parts])
+    extra += moved
+    for p in problems:
+        print(f"port_data: {p}" + (f" ({'; '.join(where[p])})" if len(where[p]) < len(parts) else ""),
+              file=sys.stderr)
+    for p in extra:
+        print(f"port_data: {p}", file=sys.stderr)
+    counts = ", ".join(f"{label}: {plural(len(d.problems), 'problem')}" for label, d in parts)
+    only = sum(1 for p in moved if SECTION_ONLY in p)
+    print(f"port_data: set {a.set}, {len(parts)} memory configurations ({counts}); "
+          f"{plural(len(problems), 'problem')} in all, and {len(extra)} that need every configuration (of them "
+          f"{plural(len(moved) - only, 'variable')} whose row differs between configurations, and {only} whose "
+          "section alone does)", file=sys.stderr)
+    if problems or extra:
+        # findings of a measurement, all printed above: exit status 1, so that a script can tell them from a tool that
+        # cannot run (2)
+        print(f"port_data: {plural(len(problems) + len(extra), 'problem')}, so the table is not written",
+              file=sys.stderr)
+        return 1
+    if a.explain:
+        return 0
+    lines = list(sections) + ["# name\taddress\tsection\tn64_bytes\tpc_bytes\talign\tkind\tlayout\tpc_type\n"]
+    body = sorted((int(row.split("\t")[1], 16), name, row) for name, texts in rows.items() for row in texts)
+    out = a.output or root / "port" / f"game_vars_{a.set}.tsv"
+    text = HEADER + "".join(lines) + "".join(r[2] + "\n" for r in body)
+    if a.check:
+        if out_of_date(out, text):
+            print(f"port_data: {out} is out of date: run tools/port_data.py --set {a.set} and commit it",
+                  file=sys.stderr)
+            return 1
+    else:
+        out.parent.mkdir(exist_ok=True)
+        out.write_text(text, encoding="utf-8", newline="\n")
+    print(f"port_data: {out}: {'up to date' if a.check else 'written'}; "
+          + "; ".join(f"{label}: {summary(d)}" for label, d in parts))
+    return 0
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -1387,6 +1526,80 @@ CONTROLS = [
     {"title": "two objects that overlap", "expect": ("D_80145484", "go on behind the next variable"),
      "sizes": {"D_80145484": (0x40, "a control")}},
 ]
+
+
+# The controls of the set "boot" (boot_controls()): an overlay whose row of the overlay table the control makes disagree
+# with build.json (its ROM start, in a copy of build.json); a file of the main program that MAIN_VIEWS gives overlay
+# 4's view, and a name it uses in overlay 4's BSS; the load address of overlays 2, 3 and 5, where each has a function.
+BOOT_ROW_CONTROL = 3
+BOOT_VIEW_CONTROL = ("src/main/func_8001A6AC.c", "D_801594D8")
+BOOT_SLOT_CONTROL = 0x80106760
+BOOT_CONTROLS = 6
+
+
+def boot_controls(root: Path, build: dict) -> list:
+    """The controls of the paths that only a program with several overlays takes: [(behaved as expected, the title,
+    what was found)], BOOT_CONTROLS of them. Each must find the planted mistake, or show the mistake that the tool's
+    rule prevents, and name the address or the variable."""
+    out = []
+    # 1. the overlay table's rows are checked against build.json
+    row = OVERLAY_TABLE[0] + 36 * (BOOT_ROW_CONTROL - 1)
+    changed = json.loads(json.dumps(build))
+    code = next(s for s in changed["segments"] if s.get("overlay") == BOOT_ROW_CONTROL and s["kind"] == "code")
+    code["start"] += 4
+    try:
+        Rom(root, build, tuple(sorted({s["overlay"] for s in build["segments"] if s.get("overlay")})))
+        Rom(root, changed, (BOOT_ROW_CONTROL,))
+        found = "no problem"
+    except Failure as e:
+        found = str(e)
+    out.append((f"0x{row:08X}" in found and "does not agree" in found,
+                f"set boot: overlay {BOOT_ROW_CONTROL}'s ROM start moved in a copy of build.json", found))
+    # 2. the memory configurations of the set "boot"
+    whole = port_calls.Decomp(root, "boot", False)
+    configurations = whole.memory_configurations()
+    want = [(1, 2), (1, 3), (1, 5), (4,)]
+    out.append((configurations == want, "set boot: the memory configurations are overlay 1 with each of 2, 3 and 5, "
+                "and overlay 4 alone", ", ".join(map(str, configurations))))
+    # 3. and 4. a file of the main program with a view runs only in the configurations of its view; without MAIN_VIEWS
+    # it would be read with overlays 1 and 2, where its name lies in overlay 2's BSS
+    file, name = BOOT_VIEW_CONTROL
+    part = port_calls.Decomp(root, "boot", False, (1, 2))
+    runs = [c for c in want if whole.runs_in(file, c)]
+    out.append((runs == [(4,)], f"set boot: {file} (MAIN_VIEWS: overlay 4) runs only beside overlay 4",
+                ", ".join(map(str, runs)) or "nowhere"))
+    views = part.choices["MAIN_VIEWS"]
+    saved = views.pop(file)
+    try:
+        wrong = part.runs_in(file, (1, 2))
+    finally:
+        views[file] = saved
+    addr = int(name[2:], 16)
+    out.append((wrong and Rom(root, build, (1, 2)).section(addr)[0] == "ovl2.bss",
+                f"set boot: {file} taken out of MAIN_VIEWS: it is read with overlays 1 and 2, where "
+                f"{name} (0x{addr:08X}) lies in overlay 2's BSS", f"read with overlays 1 and 2: {wrong}; "
+                f"0x{addr:08X} in {Rom(root, build, (1, 2)).section(addr)[0]}"))
+    # 5. one map from addresses to functions per configuration: overlay 1's view in the whole program would name the
+    # functions of overlays 2, 3 and 5 at their shared load address; in the configuration with overlay 2, only its own
+    every = whole.functions_at(BOOT_SLOT_CONTROL, "overlay 1")
+    own = part.functions_at(BOOT_SLOT_CONTROL, "overlay 1")
+    out.append((len(every) == 3 and own == [n for n in every if n.endswith("_ovl2")],
+                f"set boot: the functions at 0x{BOOT_SLOT_CONTROL:08X} as overlay 1 sees memory: three in the whole "
+                "program, overlay 2's alone in the configuration with overlay 2",
+                f"{', '.join(every)}; {', '.join(own)}"))
+    # 6. merge_rows(): one name with two rows is a problem, and one whose section alone differs is told apart
+    one = "D_80150810\t80150810\tovl3.data\t4\t4\t4\tdata\t-\t-"
+    problems, _ = merge_rows([("a", [(0, "D_80150810", one)]), ("b", [(0, "D_80150810", one)]),
+                              ("c", [(0, "D_80150810", one.replace("\t4\t4\t4", "\t8\t8\t4"))]),
+                              ("a", [(0, "D_8015A932", one.replace("D_80150810", "D_8015A932"))]),
+                              ("c", [(0, "D_8015A932",
+                                      one.replace("D_80150810", "D_8015A932").replace("ovl3", "ovl5"))])])
+    good = len(problems) == 2 and problems[0].startswith("D_80150810: its row differs") \
+        and problems[1].startswith(f"D_8015A932: {SECTION_ONLY}")
+    out.append((good, "set boot: rows of two configurations merged: a size that differs, and a section that differs",
+                " | ".join(p.split(": ")[0] + ": " + p.split(": ")[1] for p in problems) or "no problem"))
+    assert len(out) == BOOT_CONTROLS
+    return out
 
 
 def self_test(a) -> int:
@@ -1443,11 +1656,14 @@ def self_test(a) -> int:
             else:
                 hit = next((p for p in d.problems if all(x in p for x in c["expect"])), None)
                 result(hit is not None, c["title"], hit or "not found" + "".join(f"; {p}" for p in d.problems[:3]))
+    # The paths of the set "boot" (several overlays, several memory configurations), without its long run
+    for good, title, found in boot_controls(root, decomp.build):
+        result(good, title, found)
     # --verify: a table of floats and one of 16-bit values, with their bytes turned round in the copy of the ROM
     quiet = set(verify(first))
     for name, width, want in (("D_8014D1A8", 4, "no usual number"), ("D_80048238", 2, "look swapped")):
         o = next(o for o in first.objects.values() if o.name == name)
-        at = first.rom.sections[0 if o.section == "main.data" else 2]
+        at = next(s for s in first.rom.sections if s[0] == o.section)
         at = at[3] + o.address - at[1]
         whole = first.rom.bytes
         turned = b"".join(whole[i:i + width][::-1] for i in range(at, at + o.size // width * width, width))
@@ -1455,7 +1671,7 @@ def self_test(a) -> int:
         hit = next((h for h in verify(first) if h not in quiet and name in h and want in h), None)
         first.rom.bytes = whole
         result(hit is not None, f"--verify with {name}'s bytes turned round", hit or "no hint")
-    print(f"port_data self-test: {len(CONTROLS) + 4} controls, {plural(bad, 'failure')} "
+    print(f"port_data self-test: {len(CONTROLS) + 4 + BOOT_CONTROLS} controls, {plural(bad, 'failure')} "
           f"({time.monotonic() - start:.0f} s)")
     return 1 if bad else 0
 

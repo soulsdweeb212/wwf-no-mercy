@@ -4,6 +4,7 @@ Turnbuckle Dive).
 
     cd source
     python3 tools/port_filelist.py --set match                   the files, one per line, sorted
+    python3 tools/port_filelist.py --set boot                    the same for the whole game from a natural boot
     python3 tools/port_filelist.py --explain src/main/bcopy.c    how the walk reached one file
     python3 tools/port_filelist.py --surface                     what the listed files use outside the list
     python3 tools/port_filelist.py --self-test                   the negative controls, on copies of the inputs
@@ -12,9 +13,10 @@ Turnbuckle Dive).
 Final Mutiny, the PC port, compiles the game's own C from this decompilation's src/. Its developer program starts a
 match straight from the boot. It has the main program (src/main, always in memory on the N64) and overlay 4 (src/ovl4,
 the match), and none of the overlays that hold the title, the menus and create-a-wrestler (overlays 1, 2, 3 and 5).
-It needs only the files its start-up reaches. This tool finds them: it starts from the functions the program calls
-itself (the roots, in SETS below) and follows every name a file uses to the file that defines it, file by file. It
-prints the files as paths relative to the decompilation (src/main/bcopy.c), and a summary on standard error.
+That is the set "match". The set "boot" is the whole game from a natural boot: the main program and all five overlays.
+A program needs only the files its start-up reaches. This tool finds them: it starts from the functions the program
+calls itself (the roots, in SETS below) and follows every name a file uses to the file that defines it, file by file.
+It prints the files as paths relative to the decompilation (src/main/bcopy.c), and a summary on standard error.
 
 How it works:
 1. It reads every C file of src/ as the port's compiler sees it: with TARGET_PC, NON_MATCHING, AVOID_UB and
@@ -44,18 +46,34 @@ How it works:
    is overlay 4's own name (its C reaches a table of its data from an address below the table), which --surface
    lists; it is an error when a function of another overlay starts there, or when files of another overlay use the
    name too (then it is their name for their data or BSS).
+   In a program with several overlays (the set "boot") three more rules hold, each an error at the file and line:
+   - Overlay 1 is loaded beside overlay 2, 3 or 5, so files of overlay 1 see those three, and each of them sees
+     overlay 1; overlays 2, 3, 4 and 5 never meet one another, and overlay 4 never meets overlay 1 (the tool works
+     this out from where they lie). A name that more than one overlay of the file's view gives a meaning is an
+     error: the tool does not choose which is loaded. A file of the main program sees every overlay of the set,
+     unless MAIN_VIEWS gives it the ones it runs beside (func_8001BDDC runs in the match, so its func_800EE640 is
+     overlay 4's, not overlay 1's func_800EE640_ovl1). A call of the address where the overlays of a slot each have a
+     function (func_800007AC's call of the entry 0x800D9960) reaches each of them only where OVERLAY_ENTRY_CALLS says
+     so.
+   - A data name in the overlays' range that files of two overlays that never meet both use, at an address in the
+     memory of one of them (its code, data or BSS, from the overlay table), is a collision: each means its own memory
+     by it, and on the PC a name is one variable. Every use in both overlays is an error. A name in the memory of
+     neither (overlay 1's, used by files of overlays 2 and 3) is the same memory for both.
+   - The overlay table must agree with build.json: each overlay's row (OVERLAY_TABLE_ROWS) gives where its BSS ends,
+     and its load address is where its entry starts. Each set's roots must hold the entry of each of its overlays.
 4. Data can hold function addresses: the .word entries of the main program's data in asm/data/, and every word of
-   overlay 4's data (assets/ovl4_data.bin) that is the address where a function of the main program or of overlay 4
-   starts. Each such word belongs to the label it lies in (an asm/data label in the main program, a build.json symbol
-   in overlay 4's data), and a file that uses the label reaches every function in its data, also through other data
-   that the data points at. A run of function addresses that goes on past the next label is an error, because a label
-   inside a table would cut it in two. A label can also follow an empty entry of a table (a word that is 0), which
-   that check cannot see, so every word of data that holds a function's address must be reached: by the walk, or
-   from data that a replaced file uses (libmus's tables in the main program's data). A word that nothing reaches is
-   an error, because the functions after a cut would be missing. So is a word that only replaced files' data reaches
-   and that holds the address of a function the port compiles and the list lacks: the port's code would have to
-   call it. The overlay table in the main program's data is the exception: its words are load addresses, which the
-   walk does not follow (OVERLAY_TABLE_LABELS below).
+   the data of each overlay of the set (assets/ovl4_data.bin for overlay 4) that is the address where a function of
+   the main program or of an overlay starts, as that overlay sees memory (overlay 2's data with overlay 2's functions
+   and overlay 1's). Each such word belongs to the label it lies in (an asm/data label in the main program, a
+   build.json symbol in an overlay's data, but not one of NOT_LABELS), and a file that uses the label reaches every
+   function in its data, also through other data that the data points at. A run of function addresses that goes on
+   past the next label is an error, because a label inside a table would cut it in two. A label can also follow an
+   empty entry of a table (a word that is 0), which that check cannot see, so every word of data that holds a
+   function's address must be reached: by the walk, or from data that a replaced file uses (libmus's tables in the
+   main program's data). A word that nothing reaches is an error, because the functions after a cut would be
+   missing. So is a word that only replaced files' data reaches and that holds the address of a function the port
+   compiles and the list lacks: the port's code would have to call it. The overlay table in the main program's data
+   is the exception: its words are load addresses, which the walk does not follow (OVERLAY_TABLE_LABELS below).
 5. The walk does not go into code the port replaces: the Nintendo SDK apart from the parts KEEP_SDK_LIBRARIES and
    KEEP_SDK_FUNCTIONS keep, and the game files in REPLACED_GAME_FILES.
 6. It checks its inputs: build/game.ld (which build.py writes from build.json) must define the same symbols as
@@ -69,6 +87,10 @@ How it works:
     crossing       a place where a file of the main program uses a function of an overlay by name (the main program is
                    always loaded, the overlay is not), with the function it means and whether the file declares the
                    name as a variable: it then reads the function's address as data
+    entry call     a call of OVERLAY_ENTRY_CALLS, with the function of each overlay that it reaches (only for a program
+                   with more than one overlay, as the next row)
+    view           a listed file of the main program that MAIN_VIEWS gives a view of its own, with the overlays it sees
+    collision      a name that two overlays that never meet both use for their own memory, with its uses
     overlay data   a data name in the overlays' address range that a file of the main program uses
     table          a data name whose function addresses the walk followed, with the functions
     overlay table  a label of the overlay table, with its words that the walk did not follow
@@ -87,19 +109,22 @@ decompilation, and those only when the list is complete; --self-test works in a 
 Exit status:
     0  the list is complete: every name was found and the inputs agree
        (--explain: and the file was reached; --self-test: every control behaved as expected)
-    1  a name could not be found, a listed file uses a name of an overlay that the program does not have, or a word
-       of data that holds a function's address is reached by nothing, so the list may be short or the program could
-       not link (--explain: also when the file was not reached; --self-test: a control did not behave as expected)
+    1  a name could not be found, a listed file uses a name of an overlay that the program does not have or that
+       more than one overlay of its view gives a meaning, a name is a collision, or a word of data that holds a
+       function's address is reached by nothing, so the list may be short or the program could not link (--explain:
+       also when the file was not reached; --self-test: a control did not behave as expected)
     2  the inputs are missing or disagree, for example build/game.ld does not match build.json, a label splits a table
        of function addresses, an overlay's address lies in a label of the main program's data that
        OVERLAY_TABLE_LABELS does not name, a row of docs/sdk_functions.md's table cannot be read or the table has
-       another number of rows than SDK_TABLE_ROWS, or a name in the port's choices is not in the decompilation; also
+       another number of rows than SDK_TABLE_ROWS, a name in the port's choices is not in the decompilation, the
+       overlay table disagrees with build.json, or a C file names a symbol of NOT_LABELS; also
        a wrong command line, and a fault in this tool (--self-test: the tool cannot run on the decompilation itself)
 """
 from __future__ import annotations
 
 import argparse
 import bisect
+import itertools
 import json
 import os
 import re
@@ -143,21 +168,34 @@ SETS = {
     #   (overlays 1 and 3).
     "match": ("func_80026888", "func_80001340", "func_80003420", "func_800056C0", "func_80003AB0", "func_800119A4",
               "func_8000B280", "func_8000B9B0", "func_8000BAD8", "func_8000B314", "func_800D9960"),
+    # The whole game from a natural boot: the logos, the intro, the title, the menus, create-a-wrestler and the match.
+    # - func_80026888, the main loop, and its four boot calls, as for the match.
+    # - The entry of each overlay: the function at the address that the overlay table gives as the overlay's load
+    #   address (the third word of its row: D_80052DA0, D_80052DC4, D_80052DE8, D_80052E0C and D_80052E30 in the C).
+    #   The main loop hands each row to func_800007AC, which calls the address 0x800D9960 by name (func_800D9960).
+    #   While overlay 2, 3 or 5 is loaded, overlay 1 lies at that address beside it, so the call reaches overlay 1's
+    #   entry func_800D9960_ovl1; overlay 1 then calls the address 0x80106760 (func_800DA0B0_ovl1 names it
+    #   func_80106760_ovl2), the entry of whichever of overlays 2, 3 and 5 is loaded: func_80106760_ovl2,
+    #   func_80106760_ovl3 and func_80106760_ovl5. While overlay 4 is loaded, the call of func_800007AC reaches
+    #   overlay 4's entry func_800D9960. The walk reaches them all from the loop too; as roots of their own, the list
+    #   stays the same when the port replaces the loading of overlays.
+    "boot": ("func_80026888", "func_80001340", "func_80003420", "func_800056C0", "func_80003AB0",
+             "func_800D9960_ovl1", "func_80106760_ovl2", "func_80106760_ovl3", "func_80106760_ovl5", "func_800D9960"),
 }
 
 # The overlays each set's program has beside the main program, by their numbers in build.json's segments. A file of
-# another overlay is never listed, and a listed file that uses one of its names is an error.
-# A set "boot" (the whole game from a natural boot, all five overlays) is not here yet: add its roots to SETS and its
-# overlays here. The tool already reads a name as its file sees memory for any number of overlays, but nobody has
-# checked what it lists for such a set.
-SET_OVERLAYS = {"match": (4,)}
+# another overlay is never listed, and a listed file that uses one of its names is an error. Which overlays can be in
+# memory at the same time the tool works out from where they lie (Decomp.together()): overlay 1 beside each of 2, 3
+# and 5, and no other two. A name that more than one overlay of a file's view gives a meaning is an error, so the
+# order here decides nothing.
+SET_OVERLAYS = {"match": (4,), "boot": (1, 2, 3, 4, 5)}
 
 # The overlays of which a set lists every C file that the port compiles, also those that the walk does not reach
 # from the roots. In overlay 4 the walk leaves 19 files unreached (small functions that no call and no table of the
 # developer program names); the port compiles the whole overlay, so they are fixed for the PC with the rest. Each
 # such file is added after the walk, as a root of its own, and what it uses is followed like any other file's. A
 # custom run (--root, --redirect) does not add them, and --roots-only leaves them out.
-SET_WHOLE_OVERLAYS = {"match": (4,)}
+SET_WHOLE_OVERLAYS = {"match": (4,), "boot": (1, 2, 3, 4, 5)}
 
 # The overlay table: the labels of the main program's data (asm/data) that hold it. It has one row of nine words for
 # each overlay (overlays 1 to 5, in that order): where the overlay starts and ends in the ROM, the address it is
@@ -172,6 +210,58 @@ SET_WHOLE_OVERLAYS = {"match": (4,)}
 # D_80052E30, build.json symbols inside the labels), the first label starts with 31 words of another table, and the
 # last label holds the end of overlay 5's row.
 OVERLAY_TABLE_LABELS = frozenset({"D_80052D24", "D_80052DB0", "D_80052DD4", "D_80052DF8", "D_80052E1C", "D_80052E40"})
+
+# The overlay table's rows: for each overlay, the build.json symbol where its row starts (the names the C code gives
+# them). The tool checks each row against build.json's segments (where the overlay lies in the ROM, where its code and
+# its data are loaded) and stops when they disagree. It takes from the row what build.json does not have: where the
+# overlay's BSS ends. An overlay's memory runs from its code's start to its BSS's end. The row's load address is
+# where the overlay's entry starts: the function that each set's roots must hold for each of its overlays.
+OVERLAY_TABLE_ROWS = {1: "D_80052DA0", 2: "D_80052DC4", 3: "D_80052DE8", 4: "D_80052E0C", 5: "D_80052E30"}
+
+# Calls of the loaded overlay's entry points: a call of an address where several overlays that share a load address
+# each have a function, by a name that spells out the address. It reaches the function of whichever of them is loaded
+# at that moment, so the walk follows it to that function of each of them that the set's program has (and --surface
+# lists it as an "entry call"), whatever overlay the name itself belongs to. (the calling file, the name) -> the
+# overlays. The tool checks that the file uses the name and that a function of each overlay starts at its address.
+# - func_800007AC, which the main loop calls after it has loaded an overlay, calls 0x800D9960 (func_800D9960), the
+#   load address of overlays 1 and 4: overlay 1's entry while overlay 2, 3 or 5 is loaded beside overlay 1, and
+#   overlay 4's entry after the match is loaded.
+# - Overlays 2, 3 and 5 each start with three small functions at the same addresses, which overlay 1 calls by address:
+#   func_800DA0B0_ovl1 calls 0x80106760, the load address (its C names it func_80106760_ovl2), func_800DA26C_ovl1 calls
+#   0x8010677C (func_8010677C_ovl2) and func_800DAAE8_ovl1 calls 0x80106798 (func_80106798_ovl2). Each reaches the
+#   function of whichever of the three the main loop loaded.
+OVERLAY_ENTRY_CALLS = {("src/main/func_800007AC.c", "func_800D9960"): (1, 4),
+                       ("src/ovl1/func_800DA0B0_ovl1.c", "func_80106760_ovl2"): (2, 3, 5),
+                       ("src/ovl1/func_800DA26C_ovl1.c", "func_8010677C_ovl2"): (2, 3, 5),
+                       ("src/ovl1/func_800DAAE8_ovl1.c", "func_80106798_ovl2"): (2, 3, 5)}
+
+# Which overlays a file of the main program sees (file -> overlays). The main program is always in memory, and its
+# code runs while one overlay or another is loaded. A file named here sees only these of the set's overlays; every
+# other file of the main program sees all of them. A name that a file uses and that more than one overlay of its view
+# gives a meaning (where a function starts in more than one, or an address in the memory of more than one) is an error
+# at its line, so that the tool never picks one of them on its own: name the file here, with the reason.
+# - func_8000ABC8 sets up overlay 1's tables: it calls overlay 1's func_800E74B8_ovl1, func_800E76D0_ovl1,
+#   func_800E7B54_ovl1 and func_800E7BF8_ovl1 by their addresses, and clears overlay 1's BSS (D_80104D28, D_80105818,
+#   D_80106520, D_8010665C). At those addresses overlay 4 has its code.
+# - func_80025BA8 calls overlay 1's func_800D9AB0_ovl1 by its address.
+# - func_8001BDDC calls overlay 4's func_800EE640 and func_800EE69C; overlay 1 has a function at 0x800EE640 too,
+#   func_800EE640_ovl1. Overlay 1 reaches this file as well (func_800DA568_ovl1 -> func_8001B320), and the call is
+#   guarded by D_8007AC04 and D_8007D794, not by the game mode. So the view (4,) is an assumption, not a fact: that
+#   the call runs only in the match (inferred; to be checked when the game runs).
+# - func_8001A6AC and func_8001A7B0 read overlay 4's D_801594D8: the match's variable in overlay 4's BSS, where
+#   overlays 2, 3 and 5 have BSS too.
+# Not named here, although they use overlay 4's names, because overlay 1 calls them too and the tools must read them
+# beside it (step 16 review, F2): func_80015540 (its call of func_8012DDD8 is guarded by D_80097FD8 == 1, the match),
+# func_800140B4 (func_800DA2EC_ovl1 calls it, and it reads D_801594D8 every time) and func_80017780 (D_8016B9D0).
+MAIN_VIEWS = {"src/main/func_8000ABC8.c": (1,), "src/main/func_80025BA8.c": (1,), "src/main/func_8001BDDC.c": (4,),
+              "src/main/func_8001A6AC.c": (4,), "src/main/func_8001A7B0.c": (4,)}
+
+# build.json symbols that lie in an overlay's data and are not labels there: names that the original code gives a word
+# inside a table that the C reads from the table's own name (splat named them after the code's loads). As labels they
+# would cut the table in two. No C file may name them (in its text, comments left out): the tool stops when one does.
+# - D_8014710C and D_80147110: the second and third words of the rows of overlay 5's table D_80147108, which
+#   func_801077D8_ovl5 reads as D_80147108[i].unk4 and D_80147108[i].unk8.
+NOT_LABELS = frozenset({"D_8014710C", "D_80147110"})
 
 # The Nintendo SDK code that the port compiles from the decompilation, chosen by the "library" column of the table
 # "The functions" in docs/sdk_functions.md, or by the function's name in the decompilation (the table's second
@@ -1219,7 +1309,10 @@ class Decomp:
         self.table_words: list[Word] = []           # the overlay table's words that are not followed
         self._reach: dict[tuple[int, str], Reach] = {}
         self.replaced_words: set[int] | None = None   # reached_from_replaced(), once computed
+        self.main_views: dict[str, tuple[int, ...]] = dict(MAIN_VIEWS)   # --main-view changes it for --self-test
+        self.entry_calls = dict(OVERLAY_ENTRY_CALLS)                     # --drop-entry-call changes it, likewise
         self._read_asm_data()
+        self._read_overlay_rows()
 
     def read_text(self, path: Path, errors: str = "strict") -> str:
         """A text file (UTF-8) of the decompilation; notes it in files_read."""
@@ -1300,11 +1393,129 @@ class Decomp:
 
     def sees(self, area: str) -> tuple[int, ...]:
         """The overlays whose memory a file of `area` can see, its own first. The main program sees every overlay the
-        set's program has; an overlay sees itself and those of the set that can be loaded beside it."""
+        set's program has, or those that MAIN_VIEWS gives a file ("main:1,4", a view of view()); an overlay sees itself
+        and those of the set that can be loaded beside it."""
         if area == "main":
             return self.overlays
+        if area.startswith("main:"):
+            return tuple(int(x) for x in area[5:].split(",") if x)
         own = int(area.split()[1])
         return (own,) + tuple(m for m in self.overlays if self.together(own, m))
+
+    def view(self, src: str) -> str:
+        """The view of memory that a C file's names are read with: its area, but for a file of the main program that
+        MAIN_VIEWS names, "main:" and the overlays of the set it sees there ("main:4")."""
+        area = self.area(src)
+        if area != "main" or src not in self.main_views:
+            return area
+        return "main:" + ",".join(str(ov) for ov in self.overlays if ov in self.main_views[src])
+
+    @staticmethod
+    def is_main(area: str) -> bool:
+        """Whether an area or a view is the main program's."""
+        return area == "main" or area.startswith("main:")
+
+    def area_words(self, area: str) -> str:
+        """An area or a view in the words of the messages."""
+        if area == "main":
+            return "the main program"
+        if area.startswith("main:"):
+            ovs = self.sees(area)
+            return ("this file of the main program, which sees " +
+                    ("only " + " and ".join(f"overlay {ov}" for ov in ovs) if ovs else "no overlay of this program")
+                    + " (MAIN_VIEWS)")
+        return area
+
+    def in_memory(self, addr: int) -> list[int]:
+        """The overlays whose memory (from their code's start to their BSS's end, the overlay table's row) holds addr,
+        in the order of build.json's overlay numbers."""
+        return [ov for ov, (lo, hi) in sorted(self.ovl_mem.items()) if lo <= addr < hi]
+
+    def meanings(self, name: str, addr: int, area: str) -> list[int]:
+        """The overlays of `area`'s view that give a meaning to a data name in the overlays' range: the file's own
+        overlay when the address lies in its memory; else each other overlay of the view that has its code or data
+        there (what the ROM fills differs from overlay to overlay), or its BSS when files of that overlay use the name.
+        BSS that no file of its overlay names is plain memory, zeroed when the overlay is loaded: overlay 1 keeps
+        variables in the BSS of overlays 2, 3 and 5 (D_801582C8), which none of them names, and so they are overlay
+        1's whichever is loaded (inferred from the names alone: such an overlay may still reach the memory through
+        another name)."""
+        sees = self.sees(area)
+        mem = self.in_memory(addr)
+        if not self.is_main(area) and sees[0] in mem:
+            return [sees[0]]
+        users = self.users.get(name, set())
+        return [ov for ov in sees if ov in mem and (addr < self.ovl_span[ov][1] or f"overlay {ov}" in users)]
+
+    def slot_function(self, ov: int, addr: int) -> str | None:
+        """The function of overlay `ov` that starts at addr, if any."""
+        return next((n for n in self.at_vram.get(addr, ()) if self.overlay(self.func_seg[n]) == ov), None)
+
+    def _read_overlay_rows(self) -> None:
+        """The overlay table's rows (OVERLAY_TABLE_ROWS), from the words of the main program's data: each must agree
+        with build.json's segments of its overlay, and gives where the overlay's BSS ends. Sets ovl_row (overlay ->
+        its nine words), ovl_mem (overlay -> the start of its code and the end of its BSS) and entry (overlay -> the
+        function at its load address)."""
+        region = self.regions[0]
+        by_addr = {w.addr: w for w in region.words}
+        self.ovl_row: dict[int, list[int]] = {}
+        self.ovl_mem: dict[int, tuple[int, int]] = {}
+        self.entry: dict[int, str] = {}
+        bad = [f"OVERLAY_TABLE_ROWS: overlay {ov} is not an overlay of build.json"
+               for ov in sorted(set(OVERLAY_TABLE_ROWS) - set(self.ovl_code))]
+        bad += [f"OVERLAY_TABLE_ROWS: build.json's overlay {ov} has no row"
+                for ov in sorted(set(self.ovl_code) - set(OVERLAY_TABLE_ROWS))]
+        for ov, label in sorted(OVERLAY_TABLE_ROWS.items()):
+            if ov not in self.ovl_code:
+                continue
+            base = self.symbols.get(label)
+            words = [by_addr.get(base + 4 * k) if base is not None else None for k in range(9)]
+            values = [None if w is None else w.value if w.name is None else
+                      self.func_vram.get(w.name, self.symbols.get(w.name)) for w in words]
+            if base is None or None in values or region.piece(base)[2] not in OVERLAY_TABLE_LABELS \
+                    or region.piece(base + 32)[2] not in OVERLAY_TABLE_LABELS:
+                bad.append(f"OVERLAY_TABLE_ROWS: {label} is not a build.json symbol at nine .word lines of numbers or "
+                           "symbols in the labels of OVERLAY_TABLE_LABELS")
+                continue
+            code = next(s for s in self.build["segments"] if s["kind"] == "code" and s.get("overlay") == ov)
+            data = self.ovl_data[ov]
+            want = {0: code["start"], 1: max([s["end"] for s in data] + [code["end"]]), 2: code["vram"],
+                    3: code["vram"], 4: self.ovl_code[ov][1], 5: self.ovl_code[ov][1], 6: self.ovl_span[ov][1],
+                    7: self.ovl_span[ov][1]}
+            what = ("its ROM start", "its ROM end", "its load address", "its code's start", "its code's end",
+                    "its data's start", "its data's end", "its BSS's start")
+            wrong = [f"word {k} ({what[k]}) is 0x{values[k]:08X}, build.json gives 0x{v:08X}"
+                     for k, v in want.items() if values[k] != v]
+            if values[8] < values[7]:
+                wrong.append(f"its BSS ends at 0x{values[8]:08X}, before it starts")
+            if wrong:
+                bad.append(f"the overlay table's row {label} for overlay {ov} does not agree with build.json: "
+                           + "; ".join(wrong))
+                continue
+            self.ovl_row[ov] = values
+            self.ovl_mem[ov] = (values[3], values[8])
+            starts = [n for n in self.at_vram.get(values[2], ()) if self.overlay(self.func_seg[n]) == ov]
+            if not starts:
+                bad.append(f"no function of overlay {ov} starts at its load address 0x{values[2]:08X} ({label})")
+                continue
+            self.entry[ov] = starts[0]
+        for name, roots in sorted(SETS.items()):
+            bad += [f"SETS: the roots of the set {name!r} do not hold the entry {self.entry[ov]} of its overlay {ov}"
+                    for ov in SET_OVERLAYS.get(name, ()) if ov in self.entry and self.entry[ov] not in roots]
+        for (src, name), ovs in sorted(OVERLAY_ENTRY_CALLS.items()):
+            addr = self.func_vram.get(name, self.symbols.get(name))
+            if src not in self.file_seg:
+                bad.append(f"OVERLAY_ENTRY_CALLS: {src} is not a C file of build.json")
+            bad += [f"OVERLAY_ENTRY_CALLS: no function of overlay {ov} starts at {name} (in {src})"
+                    for ov in ovs if addr is None or self.slot_function(ov, addr) is None]
+        for src, ovs in sorted(MAIN_VIEWS.items()):
+            if self.file_seg.get(src) is None or self.overlay(self.file_seg[src]) is not None:
+                bad.append(f"MAIN_VIEWS: {src} is not a C file of the main program in build.json")
+            bad += [f"MAIN_VIEWS: overlay {ov} (for {src}) is not an overlay of build.json"
+                    for ov in ovs if ov not in self.ovl_code]
+        if bad:
+            raise InputError("the port's choices at the top of tools/port_filelist.py name things the decompilation "
+                             "does not have, or the overlay table disagrees with build.json:\n    "
+                             + "\n    ".join(bad))
 
     def file_class(self, src: str) -> str:
         """What the port does with a C file, by the functions it holds: "game" or "keep-SDK" (compiled), "drop-SDK"
@@ -1567,8 +1778,10 @@ class Decomp:
         see this overlay; one that no such file uses, at an address where a function of an overlay that this one
         cannot see starts; and a name func_... where such a function starts, whoever uses it (func_80144FE0, another
         name of overlay 3's func_80144FE0_ovl3, lies inside a table of overlay 4's data; a file of this program that
-        uses it is an error at its line). Every 32-bit word that may be an address is kept; what it is, is settled
-        when a file reaches it (reach())."""
+        uses it is an error at its line). A file uses a name here when the PC's code uses it or when the name stands
+        in the file's text (comments left out), as tools/port_calls.py sorts them: a name that only N64 code uses
+        (D_80147120, overlay 4's) is still that overlay's name. The symbols of NOT_LABELS are no labels either. Every
+        32-bit word that may be an address is kept; what it is, is settled when a file reaches it (reach())."""
         for ov in self.overlays:
             area = f"overlay {ov}"
             mine = {"main", area} | {f"overlay {m}" for m in self.sees(area)}
@@ -1582,8 +1795,8 @@ class Decomp:
                                      f"{s['name']} {s['end'] - s['start']}")
                 region = Region(f"{area}'s data", area, s["vram"], s["vram"] + len(blob))
                 for name, a in self.symbols.items():
-                    if region.base <= a < region.end and name not in self.func_src:
-                        users = self.users.get(name, set())
+                    if region.base <= a < region.end and name not in self.func_src and name not in NOT_LABELS:
+                        users = self.users.get(name, set()) | self.text_users.get(name, set())
                         if not users & mine and (users or self._starts_unseen(a, area)):
                             continue        # another overlay's name for what it has at this address
                         if name.startswith("func_") and self._starts_unseen(a, area):
@@ -1677,6 +1890,8 @@ class Decomp:
         self.global_funcs: dict[str, list[str]] = defaultdict(list)
         self.global_vars: dict[str, list[str]] = defaultdict(list)
         self.users: dict[str, set[str]] = defaultdict(set)       # name -> the areas whose files use it
+        self.used_at: dict[str, list[tuple[str, int]]] = defaultdict(list)   # name -> (file, line) of each use
+        self._by_overlay: dict[str, dict[int, list[str]]] = {}                # uses_by_overlay(), once computed
         for src, u in self.units.items():
             for f in u.funcs.values():
                 if not f.static:
@@ -1685,9 +1900,27 @@ class Decomp:
                 if not static:
                     self.global_vars[v].append(src)
             area = self.area(src)
-            for name, _ in self.uses(src):
+            for name, line in self.uses(src):
                 if name not in u.funcs and name not in u.vars:
                     self.users[name].add(area)
+                    self.used_at[name].append((src, line))
+        # The names that stand in each file's text, comments left out, whether the PC's code or the N64's uses them
+        # (_read_overlay_data(), and tools/port_calls.py's own reading). The files were read before.
+        self.text_users: dict[str, set[str]] = defaultdict(set)      # name -> the areas whose files hold it
+        held: dict[str, list[str]] = defaultdict(list)                # a name of NOT_LABELS -> the files that hold it
+        for src in sorted(self.units):
+            text = re.sub(r"/\*.*?\*/|//[^\n]*", " ", self.read_text(self.root / src, errors="replace"), flags=re.S)
+            for name in set(re.findall(r"[A-Za-z_]\w*", text)):
+                self.text_users[name].add(self.area(src))
+                if name in NOT_LABELS:
+                    held[name].append(src)
+        self.errors += [f"NOT_LABELS: {name} (0x{self.symbols.get(name, 0):08X}) stands in the text of "
+                        f"{', '.join(held[name])}, so it may be a label after all" for name in sorted(held)]
+        self.errors += [f"NOT_LABELS: {name} is not a build.json symbol" for name in sorted(NOT_LABELS)
+                        if name not in self.symbols]
+        self.errors += [f"OVERLAY_ENTRY_CALLS: {src} does not use {name} in the PC's code"
+                        for src, name in sorted(OVERLAY_ENTRY_CALLS)
+                        if src in self.units and all(n != name for n, _ in self.uses(src))]
         # port.h renames some functions under TARGET_PC (#define bcopy port_bcopy): new name -> old
         self.renamed = {}
         hdr = self.root / "include" / "port.h"
@@ -1715,7 +1948,7 @@ class Decomp:
         if None in by_overlay:
             return by_overlay[None][:1]
         sees = self.sees(area)
-        if area != "main" and sees[0] in by_overlay:
+        if not self.is_main(area) and sees[0] in by_overlay:
             return by_overlay[sees[0]][:1]
         return [by_overlay[ov][0] for ov in sees if ov in by_overlay]
 
@@ -1763,7 +1996,7 @@ class Decomp:
         where = self.area(files[0])
         ov = int(where.split()[1])
         why = "which this program does not have" if ov not in self.overlays else \
-            f"which is never in memory together with {area}"
+            f"which is never in memory together with {self.area_words(area)}"
         return Target("outside", files[0], name, note=f"is in {where} ({files[0]}), {why}")
 
     def resolve(self, name: str, src: str, redirect: dict[str, str]) -> Target | None:
@@ -1771,7 +2004,7 @@ class Decomp:
         u = self.units[src]
         if name in u.funcs or name in u.vars:
             return Target("local", src, name)
-        return self.resolve_global(redirect.get(name, name), self.area(src))
+        return self.resolve_global(redirect.get(name, name), self.view(src))
 
     def resolve_global(self, name: str, area: str) -> Target | None:
         """What a name that is not the using file's own stands for, as a file of `area` sees memory."""
@@ -1861,7 +2094,8 @@ class Decomp:
             return Target("data", None, name)
         inside = [ov for ov in sees if self.ovl_code[ov][0] <= addr < self.ovl_code[ov][1]]
         foreign = sorted(self.users.get(name, set()) - {"main", area})
-        if inside and area != "main" and inside[0] == sees[0] and not self._starts_unseen(addr, area) and not foreign:
+        if inside and not self.is_main(area) and inside[0] == sees[0] and not self._starts_unseen(addr, area) \
+                and not foreign:
             return Target("own-code", None, name)
         if inside and foreign and not self._starts_unseen(addr, area):
             return Target("code-middle", None, name,
@@ -1875,6 +2109,79 @@ class Decomp:
         return Target("code-middle", None, name,
                       note=f"is 0x{addr:08X}, in the overlays' address range, where this program has no overlay"
                            + there)
+
+    def ambiguity(self, name: str, t: Target, view: str) -> str | None:
+        """Why a name that a file reads with `view` stands for more than one overlay's code or memory, which the
+        tool must not choose between on its own; None when it stands for one at most. A function's name or address is
+        that when functions of several overlays of the view start there (the file of the main program that calls
+        func_800EE640, where overlays 1 and 4 both have one, and MAIN_VIEWS does not name it); a data name in the
+        overlays' range when its address lies in the memory of several overlays of the view, none of them the file's
+        own (the main program's D_801594D8 lies in the BSS of overlays 2, 3, 4 and 5)."""
+        if t.kind in ("func", "alias"):
+            fns = [n for _, n in ((t.file, t.name),) + t.others if n in self.func_seg]
+            ovs = sorted({self.overlay(self.func_seg[n]) for n in fns} - {None})
+            if len(ovs) < 2:
+                return None
+            addr = self.func_vram[fns[0]]
+            what = f"0x{addr:08X}, where {' and '.join(fns)} start"
+        elif t.kind == "data":
+            addr = self.address_of(name)
+            if addr is None or addr < self.ovl_lo:
+                return None
+            ovs = self.meanings(name, addr, view)
+            if len(ovs) < 2:
+                return None
+            what = f"0x{addr:08X}: {self.at_address(addr, ovs)}"
+        else:
+            return None
+        fix = "name the file in MAIN_VIEWS at the top of tools/port_filelist.py, with the overlay it runs beside" \
+            if self.is_main(view) else "give the name the mark of the overlay it means (_ovl2), or name the call in " \
+                                       "OVERLAY_ENTRY_CALLS if it calls the loaded overlay's entry"
+        return (f"is {what}. Overlays {' and '.join(map(str, ovs))} are in the view of "
+                f"{self.area_words(view)}, and which one the name means depends on which is loaded: the tool does not "
+                f"choose. Decide which: {fix}")
+
+    def uses_by_overlay(self, name: str) -> dict[int, list[str]]:
+        """The uses of a name in files of overlays: overlay -> ["file:line", ...]."""
+        if name not in self._by_overlay:
+            out: dict[int, list[str]] = defaultdict(list)
+            for src, line in self.used_at.get(name, ()):
+                ov = self.overlay(self.file_seg[src])
+                if ov is not None:
+                    out[ov].append(f"{src}:{line}")
+            self._by_overlay[name] = out
+        return self._by_overlay[name]
+
+    def collision(self, name: str, src: str) -> tuple[str | None, set[tuple[int, int]]]:
+        """Whether a name that a file of an overlay uses is also used by files of another overlay of the set that is
+        never in memory together with it, at an address in the memory of one of the two: then each overlay means its
+        own variable or code by the same name (a collision; PortPlanNoMercy.md section 2), and the PC, where a name is
+        one variable, cannot give each its own. Returns (the note of the error, the pairs of overlays), or (None,
+        set()). Names of C functions and variables are not data names, and an address that lies in neither overlay's
+        memory (overlay 1's, used by files of overlays 2 and 3; memory above every overlay) is the same memory for
+        both."""
+        area = self.area(src)
+        if self.is_main(area) or name in self.global_funcs or name in self.global_vars:
+            return None, set()
+        addr = self.address_of(name)
+        if addr is None or addr < self.ovl_lo:
+            return None, set()
+        own, mem = int(area.split()[1]), self.in_memory(addr)
+        others: dict[int, list[str]] = defaultdict(list)
+        for ov, at in self.uses_by_overlay(name).items():
+            if ov != own and ov in self.overlays and not self.together(own, ov) and (own in mem or ov in mem):
+                others[ov] = at
+        if not others:
+            return None, set()
+        uses = "; ".join(f"overlay {ov} at {', '.join(sorted(set(at))[:3])}"
+                         f"{f' and {len(set(at)) - 3} more' if len(set(at)) > 3 else ''}"
+                         for ov, at in sorted(others.items()))
+        return (f"is used by {area} here and by files of overlays that are never in memory together with it ({uses}). "
+                f"At 0x{addr:08X}: {self.at_address(addr, [own] + sorted(others)) or 'memory beyond their data'}. "
+                "Each overlay means its own memory by the name, and on the PC a name is one variable: a collision. "
+                "Give "
+                f"one overlay's files a name of their own ({name}_ovl{own})",
+                {tuple(sorted((own, ov))) for ov in others})
 
     def address_of(self, name: str) -> int | None:
         """The address of a data name: a build.json symbol, an asm/data label, or a D_ name that spells it out."""
@@ -1927,7 +2234,15 @@ class Decomp:
                         todo.append((self.address_of(w.name), region.area))
                     continue
                 fns = self.functions_at(w.value, region.area)
-                if fns:
+                ovs = sorted({self.overlay(self.func_seg[n]) for n in fns} - {None})
+                if len(ovs) > 1:
+                    # data of overlay 1 that holds an address where overlays 2, 3 and 5 each have a function: which
+                    # one it means depends on which is loaded (none does so in the decompilation as it is)
+                    out.outside.append((f"0x{w.value:08X}", w.where,
+                                        f"is where {' and '.join(fns)} start, functions of overlays "
+                                        f"{' and '.join(map(str, ovs))}, which may each be loaded beside "
+                                        f"{region.area}: the tool does not choose"))
+                elif fns:
                     out.funcs += [(n, self.func_src[n], w.where, w.addr) for n in fns]
                 elif self.region_at(w.value, region.area) is not None:
                     todo.append((w.value, region.area))
@@ -1954,6 +2269,13 @@ class Result:
     overlay_data: dict[str, set[str]] = field(default_factory=dict)   # overlay-range data name -> main files using it
     followed: set[int] = field(default_factory=set)    # the addresses of the data words the walk took a function from
     added: list[str] = field(default_factory=list)     # files no root reaches, listed by SET_WHOLE_OVERLAYS
+    # calls of the loaded overlay's entry (OVERLAY_ENTRY_CALLS): (file, line, the name, the entries it reaches)
+    entry_calls: set[tuple[str, int, str, tuple[str, ...]]] = field(default_factory=set)
+    # names that two overlays never in memory together both use for their own memory: name -> the pairs of overlays
+    collisions: dict[str, set[tuple[int, int]]] = field(default_factory=dict)
+    collision_uses: dict[str, set[tuple[str, int]]] = field(default_factory=dict)   # name -> (file, line) of each
+    # names that more than one overlay of the using file's view gives a meaning: name -> the files that use them
+    ambiguous: dict[str, set[str]] = field(default_factory=dict)
 
 
 def walk(d: Decomp, roots: list[str], redirect: dict[str, str], whole: tuple[int, ...] = ()) -> Result:
@@ -1963,7 +2285,8 @@ def walk(d: Decomp, roots: list[str], redirect: dict[str, str], whole: tuple[int
     root of its own (Result.added) and the walk goes on from those."""
     why: dict[str, tuple[str, int, str]] = {}
     queue: deque[str] = deque()
-    res = Result([], defaultdict(set), why, [], [], defaultdict(set), defaultdict(set), set(), defaultdict(set))
+    res = Result([], defaultdict(set), why, [], [], defaultdict(set), defaultdict(set), set(), defaultdict(set),
+                 collisions=defaultdict(set), collision_uses=defaultdict(set), ambiguous=defaultdict(set))
     for r in roots:
         src = d.func_src.get(r)
         if src is None or r not in d.units[src].funcs or d.file_class(src) not in ("game", "keep-SDK"):
@@ -1990,6 +2313,7 @@ def walk(d: Decomp, roots: list[str], redirect: dict[str, str], whole: tuple[int
             continue
         res.files.append(src)
         area = d.area(src)
+        view = d.view(src)
         for name, line in d.uses(src):
             t = d.resolve(name, src, redirect)
             # an experiment's --redirect: the errors name both the name in the file and the name it is read as
@@ -2000,6 +2324,24 @@ def walk(d: Decomp, roots: list[str], redirect: dict[str, str], whole: tuple[int
             if t.kind in ("outside", "code-middle"):
                 res.outside.append((src, line, shown, t.note))
                 continue
+            at = d.func_vram.get(name, d.symbols.get(name))
+            entries = [d.slot_function(ov, at) for ov in d.entry_calls.get((src, name), ()) if ov in d.overlays]
+            if entries and t.kind in ("func", "alias"):
+                # a call of the loaded overlay's entry: each such overlay's entry, whatever the name's own overlay
+                t = Target(t.kind, d.func_src[entries[0]], entries[0], tuple((d.func_src[n], n) for n in entries[1:]))
+                res.entry_calls.add((src, line, name, tuple(entries)))
+            elif t.kind != "local":
+                note = d.ambiguity(name, t, view)
+                if note is not None:
+                    res.outside.append((src, line, shown, note))
+                    res.ambiguous[name].add(src)
+                    continue
+            if t.kind != "local":
+                note, pairs = d.collision(name, src)
+                if note is not None:
+                    res.outside.append((src, line, shown, note))
+                    res.collisions[name] |= pairs
+                    res.collision_uses[name].add((src, line))
             targets = []
             if t.file and t.kind != "local":
                 for file, fn in ((t.file, t.name),) + t.others:
@@ -2011,7 +2353,7 @@ def walk(d: Decomp, roots: list[str], redirect: dict[str, str], whole: tuple[int
                 addr = d.address_of(redirect.get(name, name))
                 if addr is not None and addr >= d.ovl_lo and area == "main":
                     res.overlay_data[name].add(src)
-                r = d.reach(addr, area) if addr is not None else Reach()
+                r = d.reach(addr, view) if addr is not None else Reach()
                 for pname, where in r.unresolved:
                     res.unresolved.append((src, line, f"{pname} (an address in the data {name}, {where})"))
                 for pname, where, note in r.outside:
@@ -2035,9 +2377,20 @@ def walk(d: Decomp, roots: list[str], redirect: dict[str, str], whole: tuple[int
 
 
 def find_files(root: Path, roots: list[str], redirect: dict[str, str], read_port_decls: bool = True,
-               overlays: tuple[int, ...] = (), whole: tuple[int, ...] = ()) -> tuple[Decomp, Result]:
-    """Reads the decompilation at `root` and walks from the roots. Raises InputError when the inputs stop it."""
+               overlays: tuple[int, ...] = (), whole: tuple[int, ...] = (),
+               views: dict[str, tuple[int, ...] | None] | None = None,
+               drop_calls: list[tuple[str, str]] | None = None) -> tuple[Decomp, Result]:
+    """Reads the decompilation at `root` and walks from the roots. Raises InputError when the inputs stop it.
+    For the controls of --self-test: `views` changes MAIN_VIEWS (file -> overlays, or None to take the file out), and
+    `drop_calls` takes (file, name) pairs out of OVERLAY_ENTRY_CALLS."""
     d = Decomp(root, overlays)
+    for src, ovs in (views or {}).items():
+        if ovs is None:
+            d.main_views.pop(src, None)
+        else:
+            d.main_views[src] = ovs
+    for key in drop_calls or ():
+        d.entry_calls.pop(key, None)
     d.read_c(read_port_decls)
     return d, walk(d, roots, redirect, whole)
 
@@ -2149,12 +2502,19 @@ _KIND_WORDS = {"main-code-area": "inside the main program's code", "cdata": "C v
 _AREA_WORDS = {"main": "main program"}
 
 
-def summary(d: Decomp, res: Result, set_name: str, roots: list[str]) -> list[str]:
+def parts(d: Decomp, files: list[str]) -> str:
+    """How many of `files` each part of the program has: "362 main program game, 19 main program kept SDK, ..."."""
     counts: dict[tuple[str, str], int] = defaultdict(int)
-    for f in res.files:
+    for f in files:
         counts[(d.area(f), d.file_class(f))] += 1
-    parts = ", ".join(f"{n} {_AREA_WORDS.get(area, area)} {_CLASS_WORDS.get(cls, cls)}"
-                      for (area, cls), n in sorted(counts.items()))
+    return ", ".join(f"{n} {_AREA_WORDS.get(area, area)} {_CLASS_WORDS.get(cls, cls)}"
+                     for (area, cls), n in sorted(counts.items())) or "none"
+
+
+def summary(d: Decomp, res: Result, set_name: str, roots: list[str], beyond: list[str] | None = None) -> list[str]:
+    """The summary on standard error. `beyond`: the listed files that the set "match" does not list, for another
+    set."""
+    parts_text = parts(d, res.files)
     tables = ", ".join(f"{k} ({len(v)})" for k, v in sorted(res.tables.items())) or "none"
     total, left = function_words(d), unfollowed(d, res)
     words = "; ".join(f"{what} {total[what]}, {total[what] - len(left[what])} followed" for what in total)
@@ -2163,7 +2523,7 @@ def summary(d: Decomp, res: Result, set_name: str, roots: list[str]) -> list[str
     lost = sorted({label or "no label" for rows in left.values() for w, label, _ in rows if w.addr not in replaced})
     crossing_files = {src for src, *_ in res.crossings}
     as_data = sum(1 for c in res.crossings if c[5])
-    lines = [f"port_filelist: set {set_name}, {len(res.files)} files: {parts}",
+    lines = [f"port_filelist: set {set_name}, {len(res.files)} files: {parts_text}",
              f"  roots: {', '.join(roots)}",
              f"  files that no root reaches, listed because their whole overlay is (SET_WHOLE_OVERLAYS): "
              f"{len(res.added)}",
@@ -2181,6 +2541,29 @@ def summary(d: Decomp, res: Result, set_name: str, roots: list[str]) -> list[str
              + (f", {as_data} of them as a variable, not a function" if as_data else "") + " (--surface lists them)",
              f"  replaced files the set calls into: {len(res.leaves)} (--surface lists them)",
              f"  {d.game_ld_note}"]
+    if len(d.overlays) > 1:
+        # only for a program with more than one overlay, so that the summary of the set "match" stays as it was
+        entries = ", ".join(f"overlay {ov} {d.entry[ov]} (row {OVERLAY_TABLE_ROWS[ov]}, load address "
+                            f"0x{d.ovl_row[ov][2]:08X}, memory to 0x{d.ovl_mem[ov][1]:08X})" for ov in d.overlays)
+        pairs: dict[tuple[int, int], int] = defaultdict(int)
+        for name, ps in res.collisions.items():
+            for pair in ps:
+                pairs[pair] += 1
+        uses = sum(len(at) for at in res.collision_uses.values())
+        calls = sorted({(src, name) for src, _, name, _ in res.entry_calls})
+        lines[2:2] = [f"  the overlays' entries (the overlay table): {entries}"]
+        lines += [f"  calls of the loaded overlay's entry points (OVERLAY_ENTRY_CALLS): "
+                  + (", ".join(f"{name} in {src}" for src, name in calls) or "none"),
+                  f"  files of the main program with a view of their own (MAIN_VIEWS): "
+                  f"{sum(1 for f in res.files if f in d.main_views)}",
+                  f"  names that two overlays never in memory together both use for their own memory (collisions, an "
+                  f"error at each use): {len(res.collisions)} names, {uses} uses"
+                  + (" (" + ", ".join(f"overlays {a} and {b}: {n}" for (a, b), n in sorted(pairs.items())) + ")"
+                     if pairs else ""),
+                  "  names that more than one overlay of the file's view gives a meaning (an error): "
+                  + (", ".join(sorted(res.ambiguous)) or "none")]
+    if beyond is not None:
+        lines.append(f"  files beyond the set match: {len(beyond)}: {parts(d, beyond)}")
     return lines
 
 
@@ -2196,9 +2579,22 @@ def surface(d: Decomp, res: Result) -> str:
         how = "the file declares the name as a variable, not a function: it reads the function's address as data" \
             if as_data else "called, or its address taken"
         rows.append(f"crossing\t{src}:{line}\t{name}\t{fn} ({file})\t{how}")
+    # the rows of a program with more than one overlay, so that --surface of the set "match" stays as it was
+    several = len(d.overlays) > 1
+    for src, line, name, entries in sorted(res.entry_calls) if several else ():
+        rows.append(f"entry call\t{src}:{line}\t{name}\t{', '.join(entries)}\tthe function of whichever overlay is "
+                    "loaded (OVERLAY_ENTRY_CALLS)")
+    for src in sorted(f for f in res.files if f in d.main_views and several):
+        rows.append(f"view\t{src}\t{d.area_words(d.view(src))}")
+    for name in sorted(res.collisions, key=lambda n: (d.address_of(n), n)):
+        pairs = ", ".join(f"overlays {a} and {b}" for a, b in sorted(res.collisions[name]))
+        at = ", ".join(f"{src}:{line}" for src, line in sorted(res.collision_uses[name]))
+        rows.append(f"collision\t{name}\t0x{d.address_of(name):08X}: {pairs}\t{at}")
     for name in sorted(res.overlay_data, key=lambda n: (d.address_of(n), n)):
         addr = d.address_of(name)
-        here = d.at_address(addr, d.overlays) or "below the program's overlays"
+        # what the overlays have there that the using files see (a file of MAIN_VIEWS sees only its view's)
+        seen = {ov for src in res.overlay_data[name] for ov in d.sees(d.view(src))}
+        here = d.at_address(addr, seen) or "below the program's overlays"
         also = sorted(d.users.get(name, set()) - {"main"})
         rows.append(f"overlay data\t{name}\t0x{addr:08X}: {here}\t{', '.join(sorted(res.overlay_data[name]))}\t"
                     f"{'also used by files of ' + ', '.join(also) if also else 'used by no file of an overlay'}")
@@ -2308,11 +2704,45 @@ FOREIGN_FUNCTION_CONTROL = "func_80144FE0"
 # A label of the overlay table in the main program's data, and the address of one of its words: the control starts a
 # new label at that word, so that the word and those after it lie in a label that OVERLAY_TABLE_LABELS does not name.
 OVERLAY_TABLE_CONTROL = ("D_80052DB0", 0x80052DCC)
+# The controls of the set "boot" (all five overlays). They run with --roots-only, and the tool gives errors on the
+# decompilation itself there (its collisions, for one): each control must give those and exactly the new ones it plants.
+# - Another name of a function, kept as a build.json symbol: func_800E74B8 is overlay 1's func_800E74B8_ovl1, which
+#   the main program's func_8000ABC8 calls by that name. Removed, the call names nothing.
+BOOT_ALIAS_CONTROL = ("func_800E74B8", "src/main/func_8000ABC8.c")
+# A file of the main program that MAIN_VIEWS has see overlay 1, and the wrong overlay the control gives it instead
+# (--main-view): each use of an overlay 1 name there (func_800E74B8 among them) must then be an error.
+BOOT_VIEW_CONTROL = ("src/main/func_8000ABC8.c", (4,), "func_800E74B8")
+# A file of the main program that MAIN_VIEWS has see overlay 4, and a name it calls where overlays 1 and 4 both have
+# a function. Taken out of MAIN_VIEWS, the call is an error, not a silent choice of one of them.
+BOOT_AMBIGUOUS_CONTROL = ("src/main/func_8001BDDC.c", "func_800EE640")
+# A file of overlay 3 (its entry's, always listed), to which the control adds a use of a name that only files of
+# overlay 2 use, in overlay 2's data (the self-test picks the name): a collision at that use and at overlay 2's uses.
+BOOT_COLLISION_CONTROL = ("src/ovl3/func_80106760_ovl3.c", 2)
+# A function of overlay 3 by its own name, and a file of overlay 2 (its entry's) that the control makes call it:
+# overlays 2 and 3 are never in memory together.
+BOOT_FOREIGN_CONTROL = ("func_80108B10_ovl3", "src/ovl2/func_80106760_ovl2.c")
+# A call of OVERLAY_ENTRY_CALLS that the control takes out (--drop-entry-call): then overlays 2, 3 and 5 each have a
+# function at the address it calls, and the call is an error.
+BOOT_ENTRY_CONTROL = ("src/ovl1/func_800DA26C_ovl1.c", "func_8010677C_ovl2")
+# A file of the main program that MAIN_VIEWS has see overlay 1, taken out of MAIN_VIEWS, and one of the data names it
+# uses in overlay 1's BSS, where overlay 4 has its code: each use of such a name is then an error.
+BOOT_DATA_VIEW_CONTROL = ("src/main/func_8000ABC8.c", "D_80104D28")
+# A symbol of NOT_LABELS, and a file of its overlay to which the control adds a use of it: the tool must stop.
+BOOT_NOT_LABEL_CONTROL = ("D_8014710C", "src/ovl5/func_801077D8_ovl5.c")
+# An overlay and the word of its row in the overlay table that the control changes in the copy's asm/data (word 1,
+# where the overlay ends in the ROM): the row no longer agrees with build.json, and the tool must stop.
+BOOT_ROW_CONTROL = (3, 1)
+# A table of function addresses in overlay 5's data, and how far into it (in bytes) the control adds a label.
+BOOT_SPLIT_CONTROL = ("D_80147108", 0x14)
 # How many copies of the tool --self-test runs at the same time.
 SELF_TEST_JOBS = 2
 # The option that leaves the reading of port_decls.h out, for the control that proves it is needed. --help does not
 # show it.
 SKIP_PORT_DECLS = "--skip-port-decls"
+# The option that changes MAIN_VIEWS, for the controls of the set "boot". --help does not show it.
+MAIN_VIEW_OPTION = "--main-view"
+# The option that takes a call out of OVERLAY_ENTRY_CALLS, for a control of the set "boot". --help does not show it.
+DROP_ENTRY_CALL_OPTION = "--drop-entry-call"
 
 # An error line that names a file and a line: "src/x.c:12: error: 'name' ..."
 _LOCATED_ERROR = re.compile(r"^(?P<file>[^\s:]+):(?P<line>\d+): error: '(?P<name>[^']*)'")
@@ -2375,6 +2805,28 @@ def add_use(copy: Path, file: str, name: str, call: bool) -> None:
     use = f"{name}();" if call else f"{name} = 1;"
     src.write_text(src.read_text(encoding="latin-1") + f"\nvoid {name}_user(void) {{\n    {use}\n}}\n",
                    encoding="latin-1")
+
+
+def overlay_word(root: Path, ov: int, addr: int) -> int | None:
+    """The 32-bit word at addr in the data of overlay `ov`, read straight from build.json and the data's bytes."""
+    for s in json.loads((root / "build.json").read_text(encoding="utf-8"))["segments"]:
+        if s.get("overlay") == ov and s.get("incbin") and "vram" in s and s["vram"] <= addr < s["vram"] + s["end"] \
+                - s["start"] - 3:
+            return struct.unpack_from(">I", (root / s["incbin"]).read_bytes(), addr - s["vram"])[0]
+    return None
+
+
+def change_word(copy: Path, where: str) -> None:
+    """In the copy's asm/data, adds 4 to the number of the .word line at `where` ("asm/data/x.s:12"), a line that holds
+    one number."""
+    file, line = where.rsplit(":", 1)
+    path = copy / file
+    lines = path.read_text(encoding="latin-1").split("\n")
+    m = re.match(r"(.*\.word\s+)0x([0-9A-Fa-f]{1,8})(\s*)$", lines[int(line) - 1])
+    if not m:
+        raise InputError(f"{where} is not a .word line with one number")
+    lines[int(line) - 1] = f"{m.group(1)}0x{(int(m.group(2), 16) + 4) & 0xFFFFFFFF:08X}{m.group(3)}"
+    path.write_text("\n".join(lines), encoding="latin-1")
 
 
 def add_pc_only_name(copy: Path) -> None:
@@ -2500,6 +2952,208 @@ def gap_address(root: Path, label: str, overlays: tuple[int, ...]) -> int | None
     0, an empty entry; None when the table has no such word."""
     words = table_words(root, label, overlays)
     return next((a for (_, prev, _), (a, _, fn) in zip(words, words[1:]) if prev == 0 and fn), None)
+
+
+def boot_controls(tree: Path) -> int | tuple[list[Path], set[str], list[str], list]:
+    """The controls of the set "boot": (the files to copy, the error lines of the decompilation itself, its list, the
+    controls as self_test() runs them), or the exit status when they cannot be set up. Each control's check compares
+    with the decompilation's own errors and list (--roots-only)."""
+    overlays = tuple(SET_OVERLAYS["boot"])
+    try:
+        d, res = find_files(tree, list(SETS["boot"]), {}, True, overlays)
+    except InputError as exc:
+        print(f"self-test: the tool cannot run on {tree} for the set boot: {exc}")
+        return 2
+    status, lines = problems(d, res)
+    base = {e for e in lines if e.startswith("error: ") or _LOCATED_ERROR.match(e)}
+    if status == 2:
+        print(f"self-test: the tool stops on {tree} for the set boot (exit status 2), and its controls need a "
+              "decompilation on which it gives a list:")
+        print("".join(f"    {e}\n" for e in sorted(base)), end="")
+        return 2
+    alias, alias_file = BOOT_ALIAS_CONTROL
+    view_file, view_wrong, view_name = BOOT_VIEW_CONTROL
+    amb_file, amb_name = BOOT_AMBIGUOUS_CONTROL
+    coll_file, coll_ov = BOOT_COLLISION_CONTROL
+    foreign, foreign_file = BOOT_FOREIGN_CONTROL
+    entry_file, entry_name = BOOT_ENTRY_CONTROL
+    dview_file, dview_name = BOOT_DATA_VIEW_CONTROL
+    nl_name, nl_file = BOOT_NOT_LABEL_CONTROL
+    row_ov, row_word = BOOT_ROW_CONTROL
+    split_table, split_offset = BOOT_SPLIT_CONTROL
+    # the name of the collision control: used by files of overlay coll_ov alone, in its data, the lowest such address
+    lo, hi = d.ovl_code[coll_ov][1], d.ovl_span[coll_ov][1]
+    only = {f"overlay {coll_ov}"}
+    names = sorted((a, n) for n, a in d.symbols.items()
+                   if lo <= a < hi and d.users.get(n) == only and d.text_users.get(n) == only)
+    coll_name = names[0][1] if names else None
+    unfit = [f"the decompilation's own list (set boot) does not have {f}"
+             for f in (alias_file, view_file, amb_file, coll_file, foreign_file) if f not in res.files]
+    unfit += [f"{alias} is not a build.json symbol at the start of a function of overlay 1 only"] \
+        if alias in d.func_src or \
+        sorted(d.overlay(d.func_seg[n]) for n in d.at_vram.get(d.symbols.get(alias, -1), ())) != [1] else []
+    unfit += [f"{view_file} is not in MAIN_VIEWS"] if view_file not in MAIN_VIEWS else []
+    unfit += [f"{amb_file} is not in MAIN_VIEWS"] if amb_file not in MAIN_VIEWS else []
+    unfit += [f"{amb_name} is not where functions of overlays 1 and 4 start"] \
+        if amb_name not in d.func_vram or sorted(d.overlay(d.func_seg[n]) for n in d.at_vram[d.func_vram[amb_name]]) \
+        != [1, 4] else []
+    unfit += [f"overlay {coll_ov}'s data has no name that only its files use"] if coll_name is None else []
+    unfit += [f"{foreign} is not a function of overlay 3"] \
+        if foreign not in d.func_seg or d.overlay(d.func_seg[foreign]) != 3 else []
+    unfit += [f"{foreign_file} is not a file of overlay 2"] if d.area(foreign_file) != "overlay 2" else []
+    unfit += [f"({entry_file}, {entry_name}) is not a call of OVERLAY_ENTRY_CALLS"] \
+        if (entry_file, entry_name) not in OVERLAY_ENTRY_CALLS else []
+    unfit += [f"{dview_file} is not in MAIN_VIEWS, or {dview_name} does not lie in overlay 1's BSS and overlay 4's "
+              "code"] \
+        if dview_file not in MAIN_VIEWS or dview_name not in d.symbols \
+        or d.in_memory(d.symbols[dview_name]) != [1, 4] else []
+    unfit += [f"{nl_name} is not a symbol of NOT_LABELS in the data of {nl_file}'s overlay"] \
+        if nl_name not in NOT_LABELS or d.area(nl_file) == "?" or not any(
+            r.area == d.area(nl_file) and r.base <= d.symbols.get(nl_name, 0) < r.end for r in d.regions) else []
+    row_label = OVERLAY_TABLE_ROWS.get(row_ov, "")
+    row_line = d.regions[0].words[d.regions[0].addrs.index(d.symbols[row_label] + 4 * row_word)].where \
+        if d.symbols.get(row_label, -1) + 4 * row_word in d.regions[0].addrs else None
+    unfit += [f"overlay {row_ov}'s row has no .word line for its word {row_word}"] if row_line is None else []
+    split_at = d.symbols.get(split_table, 0) + split_offset
+    split_label = f"D_{split_at:08X}"
+    starts5 = {f["vram"] for f in json.loads((tree / "build.json").read_text(encoding="utf-8"))["functions"]
+               if f["seg"] == "ovl5"}
+    unfit += [f"{split_table} is not a table of overlay 5 with function addresses on both sides of "
+              f"+{split_offset:#x}"] \
+        if split_label in d.symbols or any(overlay_word(tree, 5, a) not in starts5 for a in (split_at - 4, split_at)) \
+        else []
+    if unfit:
+        print("self-test FAILED: the controls of the set boot no longer fit the decompilation: " + "; ".join(unfit))
+        return 1
+    coll_uses = {(src, line) for src, line in d.used_at[coll_name]}
+
+    def new(errors: list[str]) -> list[str]:
+        return [e for e in errors if e not in base]
+
+    def same(copy: Path, status: int, files: list[str], errors: list[str], err: str) -> str | None:
+        if set(errors) != base:
+            return f"other errors than on the decompilation itself: {sorted(set(errors) ^ base)[:3]}"
+        return None if files == res.files and status == (1 if base else 0) else \
+            f"exit status {status} and {len(files)} files listed, not as on the decompilation itself"
+
+    def located(name: str, file: str, says: str) -> Callable[[Path, int, list[str], list[str], str], str | None]:
+        """New errors only at the uses of `name` in `file`, each saying `says`, and no file more than the
+        decompilation's own list."""
+        def check(copy: Path, status: int, files: list[str], errors: list[str], err: str) -> str | None:
+            fresh = new(errors)
+            why = located_errors(copy, status, fresh, name, file)
+            if why is None and any(says not in e for e in fresh):
+                why = f"an error does not say '{says}': {next(e for e in fresh if says not in e)}"
+            if why is None and not set(files) <= set(res.files):
+                why = "the list holds files that the decompilation's own list does not"
+            return why
+        return check
+
+    def wrong_view(copy: Path, status: int, files: list[str], errors: list[str], err: str) -> str | None:
+        fresh = new(errors)
+        if status != 1 or not fresh:
+            return f"exit status {status} and {len(fresh)} new errors, expected 1 and errors in {view_file}"
+        text = (copy / view_file).read_text(encoding="utf-8", errors="replace")
+        for e in fresh:
+            m = _LOCATED_ERROR.match(e)
+            if not m or m.group("file") != view_file or int(m.group("line")) not in lines_using(text, m.group("name")):
+                return f"expected only errors at uses of names in {view_file}, got: {e}"
+        if not any(_LOCATED_ERROR.match(e).group("name") == view_name for e in fresh):
+            return f"no error names {view_name}"
+        return None
+
+    def collision(copy: Path, status: int, files: list[str], errors: list[str], err: str) -> str | None:
+        fresh = new(errors)
+        planted = lines_using((copy / coll_file).read_text(encoding="utf-8", errors="replace"), coll_name)
+        want = coll_uses | {(coll_file, line) for line in planted}
+        got = set()
+        for e in fresh:
+            m = _LOCATED_ERROR.match(e)
+            if not m or m.group("name") != coll_name or "a collision" not in e:
+                return f"expected only collision errors naming {coll_name}, got: {e}"
+            got.add((m.group("file"), int(m.group("line"))))
+        if status != 1 or got != want:
+            return (f"exit status {status}; expected a collision error at each of "
+                    f"{', '.join(f'{f}:{n}' for f, n in sorted(want))}, got them at "
+                    f"{', '.join(f'{f}:{n}' for f, n in sorted(got)) or 'none'}")
+        return None
+
+    def in_file(file: str, says: str, must: str) -> Callable[[Path, int, list[str], list[str], str], str | None]:
+        """New errors only at uses of names in `file`, each saying `says`, one of them naming `must`."""
+        def check(copy: Path, status: int, files: list[str], errors: list[str], err: str) -> str | None:
+            fresh = new(errors)
+            if status != 1 or not fresh:
+                return f"exit status {status} and {len(fresh)} new errors, expected 1 and errors in {file}"
+            text = (copy / file).read_text(encoding="utf-8", errors="replace")
+            for e in fresh:
+                m = _LOCATED_ERROR.match(e)
+                if not m or m.group("file") != file or says not in e \
+                        or int(m.group("line")) not in lines_using(text, m.group("name")):
+                    return f"expected only errors at uses of names in {file} that say '{says}', got: {e}"
+            return None if any(_LOCATED_ERROR.match(e).group("name") == must for e in fresh) else \
+                f"no error names {must}"
+        return check
+
+    def stops(text: str) -> Callable[[Path, int, list[str], list[str], str], str | None]:
+        """Exit status 2, with one new error, which holds `text` (on its own line or on the lines under it)."""
+        def check(copy: Path, status: int, files: list[str], errors: list[str], err: str) -> str | None:
+            fresh = new(errors)
+            lines = err.splitlines()
+            at = lines.index(fresh[0]) if len(fresh) == 1 else 0
+            block = [fresh[0]] + list(itertools.takewhile(lambda x: x.startswith("    "), lines[at + 1:])) \
+                if len(fresh) == 1 else []
+            return None if status == 2 and any(text in x for x in block) else \
+                f"exit status {status} and the new errors {fresh[:3]}, expected 2 and one error with '{text}'"
+        return check
+
+    crossing = f"a run of function addresses goes on from {split_table} into {split_label};"
+
+    def split(copy: Path, status: int, files: list[str], errors: list[str], err: str) -> str | None:
+        fresh = new(errors)
+        if status != 2 or not any(crossing in e for e in fresh):
+            return f"exit status {status}, expected 2 and the error '... {crossing} ...'"
+        bad = [e for e in fresh if crossing not in e and not (e.startswith("error: ") and f" in {split_label} hold"
+                                                              in e and "nothing reaches them" in e)]
+        return f"expected no other new error than that and that nothing reaches the words of {split_label}, got: " \
+               f"{bad[0]}" if bad else None
+
+    controls = [
+        ("set boot: the copy unchanged: the same list and the same errors as the decompilation itself",
+         {"set": "boot"}, same),
+        (f"set boot: {alias} removed from build.json and build/game.ld: an error at its use in {alias_file}",
+         {"set": "boot", "remove": alias}, located(alias, alias_file, "names nothing")),
+        (f"set boot: {view_file} given overlay {' and '.join(map(str, view_wrong))} instead of MAIN_VIEWS's "
+         f"overlay {' and '.join(map(str, MAIN_VIEWS[view_file]))} ({MAIN_VIEW_OPTION}): an error at each use of an "
+         f"overlay 1 name there, {view_name} among them",
+         {"set": "boot", "args": [MAIN_VIEW_OPTION, f"{view_file}={','.join(map(str, view_wrong))}"]}, wrong_view),
+        (f"set boot: {amb_file} taken out of MAIN_VIEWS: an error at its call of {amb_name}, where overlays 1 and 4 "
+         "both have a function", {"set": "boot", "args": [MAIN_VIEW_OPTION, f"{amb_file}="]},
+         located(amb_name, amb_file, "the tool does not choose")),
+        (f"set boot: {coll_name}, a name in overlay {coll_ov}'s data that only its files use, used in {coll_file} of "
+         f"overlay 3: a collision at that use and at each of overlay {coll_ov}'s {len(coll_uses)}",
+         {"set": "boot", "use_in": (coll_file, coll_name, False)}, collision),
+        (f"set boot: a call of {foreign}, a function of overlay 3, added to {foreign_file} of overlay 2: an error at "
+         "that call", {"set": "boot", "use_call": (foreign_file, foreign)},
+         located(foreign, foreign_file, "never in memory together with overlay 2")),
+        (f"set boot: the call of {entry_name} in {entry_file} taken out of OVERLAY_ENTRY_CALLS "
+         f"({DROP_ENTRY_CALL_OPTION}): an error at that call, where overlays 2, 3 and 5 each have a function",
+         {"set": "boot", "args": [DROP_ENTRY_CALL_OPTION, f"{entry_file}:{entry_name}"]},
+         located(entry_name, entry_file, "the tool does not choose")),
+        (f"set boot: {dview_file} taken out of MAIN_VIEWS: an error at each use of its names in overlay 1's BSS, where "
+         f"overlay 4 has its code ({dview_name} among them)",
+         {"set": "boot", "args": [MAIN_VIEW_OPTION, f"{dview_file}="]},
+         in_file(dview_file, "the tool does not choose", dview_name)),
+        (f"set boot: {nl_name}, a symbol of NOT_LABELS, used in {nl_file}: the tool stops and names the file",
+         {"set": "boot", "use_in": (nl_file, nl_name, False)}, stops(f"NOT_LABELS: {nl_name} (0x")),
+        (f"set boot: word {row_word} of overlay {row_ov}'s row {row_label} in the overlay table changed in the copy "
+         f"({row_line}): the tool stops, because the row no longer agrees with build.json",
+         {"set": "boot", "row_word": (row_line, )},
+         stops(f"the overlay table's row {row_label} for overlay {row_ov} does not agree with build.json: word "
+               f"{row_word} (")),
+        (f"set boot: {split_label} added {split_offset:#x} bytes into the table {split_table} of overlay 5's data: the "
+         "error that a label splits a table", {"set": "boot", "add": (split_label, split_at, split_table)}, split),
+    ]
+    return sorted(d.files_read), base, res.files, controls
 
 
 def self_test(tree: Path) -> int:
@@ -2740,6 +3394,11 @@ def self_test(tree: Path) -> int:
         ("the last row of docs/sdk_functions.md's table that the choices do not name taken out: an error, because the "
          "table has one row fewer than SDK_TABLE_ROWS", {"sdk_drop": True}, sdk_count),
     ]
+    boot = boot_controls(tree)
+    if isinstance(boot, int):
+        return boot
+    boot_inputs, boot_base, boot_list = boot[0], boot[1], boot[2]
+    controls += boot[3]
     inputs = sorted(d.files_read)
     script = str(Path(__file__).resolve())
     sdk_lines: list[int] = []       # the lines that break_sdk_rows() changes, set when the copy is made
@@ -2749,7 +3408,7 @@ def self_test(tree: Path) -> int:
               f"into {tmp}")
         copies = [Path(tmp) / f"control{number}" for number in range(1, len(controls) + 1)]
         for copy, (title, change, check) in zip(copies, controls):
-            for path in inputs:
+            for path in (boot_inputs if change.get("set") == "boot" else inputs):
                 dest = copy / path.relative_to(tree)
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(path, dest)
@@ -2767,14 +3426,18 @@ def self_test(tree: Path) -> int:
                     drop_sdk_row(copy)
                 if change.get("split_asm"):
                     split_asm_label(copy, *change["split_asm"])
+                if change.get("use_call"):
+                    add_use(copy, *change["use_call"], call=True)
+                if change.get("row_word"):
+                    change_word(copy, change["row_word"][0])
             except InputError as exc:
                 print(f"self-test FAILED: cannot set up the control '{title}': {exc}")
                 return 1
         # The tool on each copy, as a separate program, SELF_TEST_JOBS at a time.
         results: list[tuple[int, str, str]] = []
         for first in range(0, len(controls), SELF_TEST_JOBS):
-            runs = [subprocess.Popen([sys.executable, "-B", "-I", script, "--decomp", str(copy), "--set", "match",
-                                      "--roots-only"] +
+            runs = [subprocess.Popen([sys.executable, "-B", "-I", script, "--decomp", str(copy), "--set",
+                                      change.get("set", "match"), "--roots-only"] +
                                      change.get("args", []),
                                      cwd=copy, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
                     for copy, (title, change, check) in list(zip(copies, controls))[first:first + SELF_TEST_JOBS]]
@@ -2787,6 +3450,11 @@ def self_test(tree: Path) -> int:
             problem = check(copy, status, files, errors, err)
             print(f"{'ok' if problem is None else 'FAILED':6}  {title}")
             print(f"        exit status {status}, {plural(len(files), 'file')} listed")
+            if change.get("set") == "boot":     # the errors of the decompilation itself are not printed again
+                own = [e for e in errors if e in boot_base]
+                errors = [e for e in errors if e not in boot_base]
+                print(f"        the {plural(len(own), 'error')} that the tool gives on the decompilation itself (of "
+                      f"{len(boot_base)}), and {len(errors)} more:")
             print("".join(f"        {e}\n" for e in errors), end="")
             if problem is not None:
                 failed += 1
@@ -2831,16 +3499,26 @@ def main() -> int:
                     help="experiment: read every use of the name OLD as NEW (repeatable)")
     # for a control of --self-test only: the names declared only in include/port_decls.h are then not found
     ap.add_argument(SKIP_PORT_DECLS, action="store_true", help=argparse.SUPPRESS)
+    # for the controls of --self-test only: FILE=1,4 gives a file of the main program that view instead of MAIN_VIEWS's,
+    # FILE= takes it out of MAIN_VIEWS
+    ap.add_argument(MAIN_VIEW_OPTION, action="append", default=[], help=argparse.SUPPRESS)
+    # for a control of --self-test only: FILE:NAME takes that call out of OVERLAY_ENTRY_CALLS
+    ap.add_argument(DROP_ENTRY_CALL_OPTION, action="append", default=[], help=argparse.SUPPRESS)
     a = ap.parse_args()
     root = a.decomp.resolve()
     if a.self_test:
-        if a.root or a.redirect or a.output or a.depends or a.skip_port_decls:
-            ap.error(f"--self-test takes no --root, --redirect, --output, --depends or {SKIP_PORT_DECLS}")
+        if a.root or a.redirect or a.output or a.depends or a.skip_port_decls or a.main_view or a.drop_entry_call:
+            ap.error(f"--self-test takes no --root, --redirect, --output, --depends, {SKIP_PORT_DECLS} or "
+                     f"{MAIN_VIEW_OPTION} or {DROP_ENTRY_CALL_OPTION}")
         return self_test(root)
     if a.explain and (a.output or a.depends):
         ap.error("--explain takes no --output or --depends")
     if any("=" not in x for x in a.redirect):
         ap.error("--redirect takes OLD=NEW")
+    if any(not re.fullmatch(r"[^=]+=(\d+(,\d+)*)?", x) for x in a.main_view):
+        ap.error(f"{MAIN_VIEW_OPTION} takes FILE=OVERLAYS (numbers separated by commas, or none)")
+    views = {x.split("=")[0]: tuple(int(v) for v in x.split("=")[1].split(",")) if x.split("=")[1] else None
+             for x in a.main_view}
     for option, path in (("--output", a.output), ("--depends", a.depends)):
         if path is not None and (path.resolve() == root or root in path.resolve().parents):
             ap.error(f"{option} {path}: the file must lie outside the decompilation {root}")
@@ -2851,7 +3529,15 @@ def main() -> int:
         d, res = find_files(root, roots, dict(x.split("=", 1) for x in a.redirect), not a.skip_port_decls,
                             tuple(SET_OVERLAYS.get(a.set, ())),
                             () if a.root or a.redirect or a.roots_only
-                            else tuple(SET_WHOLE_OVERLAYS.get(a.set, ())))
+                            else tuple(SET_WHOLE_OVERLAYS.get(a.set, ())), views,
+                            [tuple(x.split(":", 1)) for x in a.drop_entry_call])
+        # for another set than "match": the files beyond the match's list (not for an experiment)
+        beyond = None
+        if a.set != "match" and not (a.root or a.redirect or a.explain or a.roots_only):
+            md = Decomp(root, tuple(SET_OVERLAYS["match"]))
+            md.read_c(not a.skip_port_decls)
+            match = walk(md, list(SETS["match"]), {}, tuple(SET_WHOLE_OVERLAYS["match"])).files
+            beyond = sorted(set(res.files) - set(match))
     except InputError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
@@ -2862,7 +3548,7 @@ def main() -> int:
         reached = explain(d, res, a.explain)
         return status or (0 if reached else 1)
 
-    for line in errors + summary(d, res, set_name, roots):
+    for line in errors + summary(d, res, set_name, roots, beyond):
         print(line, file=sys.stderr)
     text = "".join(f + "\n" for f in res.files)
     if a.surface:

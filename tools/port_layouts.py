@@ -50,6 +50,9 @@ ROM's data that build.py extracts, asm/data and assets/):
     python3 tools/port_layouts.py --jobs 2 --allow FILE     FILE lists findings that wait for a later step: the file,
                                                             what ("man +0x310"), the class and a reason, with tabs
     python3 tools/port_layouts.py --jobs 2 --self-test      planted mistakes in a copy, each of which must be found
+    python3 tools/port_layouts.py --jobs 2 --set boot       the whole game (tools/port_filelist.py --set boot): each
+                                                            memory configuration (overlays loaded together) on its
+                                                            own, with a summary for each; about 3 minutes, 1.2 GB
 It writes nothing but the --tsv file, which must lie outside the decompilation or in a folder that git ignores.
 
 Exit status: 0 no finding, apart from those the allow file lists; 1 a finding (--self-test: a control failed); 2 the
@@ -72,6 +75,7 @@ import traceback
 from collections import Counter, defaultdict, deque
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+from types import SimpleNamespace
 
 sys.dont_write_bytecode = True            # importing the tool beside this one must not write tools/__pycache__
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -1312,20 +1316,34 @@ class Memory:
     """The program's variables on the N64: which record of RECORDS a name or an address belongs to."""
 
     def __init__(self, decomp, used: set):
+        # RECORDS gives the addresses of the set "match": the main program's memory, and that of its overlays (overlay
+        # 4). In a memory configuration without those overlays, other overlays have their code and data at the same
+        # addresses (overlay 3's data, with its jump tables, lies where overlay 4's BSS has arrays of "node"), so an
+        # address of RECORDS outside the main program counts there only when the configuration has the match set's
+        # overlays. (Taken as records, overlay 3's data made "node" an object at every offset, and the solver grew
+        # past 8 GB on the set "boot".)
+        main = next(s for s in decomp.build["segments"] if s["name"] == "main")
+        theirs = set(decomp.choices["SET_OVERLAYS"]["match"]) & set(decomp.overlays)
+
+        def known(a: int) -> bool:
+            return main["vram"] <= a < main["bss_vram"] + main["bss_size"] or bool(theirs)
+
         self.arrays = []                  # (first address, end, record, row size)
         for name, r in RECORDS.items():
             for symbol, count in r["arrays"].items():
                 a = int(symbol[2:], 16)
-                self.arrays.append((a, a + count * r["size"], name, r["size"]))
+                if known(a):
+                    self.arrays.append((a, a + count * r["size"], name, r["size"]))
             for symbol in r.get("names", ()):
                 a = int(symbol[2:], 16)
-                self.arrays.append((a, a + r["size"], name, r["size"]))
+                if known(a):
+                    self.arrays.append((a, a + r["size"], name, r["size"]))
         self.others = {int(s[2:], 16) for r in RECORDS.values() for s in r.get("names", ())}
         self.words, self.zeros, self.labels = rom_words(decomp)     # address -> the address that the ROM puts there
         for name, r in RECORDS.items():   # records that only lists of addresses in the ROM's data name
             for symbol in r.get("listed by", ()):
                 a = int(symbol[2:], 16)
-                while self.words.get(a):
+                while known(a) and self.words.get(a):
                     b = self.words[a]
                     while self.words.get(b):
                         self.arrays.append((self.words[b], self.words[b] + r["size"], name, r["size"]))
@@ -1424,7 +1442,10 @@ class Program:
         self.by_object = defaultdict(dict)
         self.spans = defaultdict(set)
         self.full = set()                 # (node, object) whose offsets were cut off at MOST_OFFSETS
-        self.held: dict = defaultdict(int)
+        self.held: dict = {}              # node -> object -> how many of its offsets the node holds
+        # each place (object, offset) once, shared by all the nodes that hold it: on the set "boot" the nodes hold
+        # tens of millions of places, and a tuple of its own for each would take most of the memory
+        self.places: dict = {}
         self.functions: dict = {}
         self.unknown = Counter()
         self.memory, self.decomp = memory, decomp
@@ -1491,10 +1512,18 @@ class Program:
         for f in self.files:
             for name, e in f["externs"].items():
                 externs.setdefault(name, e)
+        # the words are read as the first overlay sees memory: in one memory configuration (run()) it sees the others
         area = f"overlay {self.decomp.overlays[0]}" if self.decomp.overlays else port_calls.MAIN
         targets, unnamed = {}, {}         # what each word points to; data that only such words name: start -> object
+        code = [self.decomp.code[ov] for ov in self.decomp.overlays]
         for address, word in self.memory.words.items():
             function = self.decomp.functions_at(word, area)
+            if not function and any(low <= word < high for low, high in code):
+                # a place inside an overlay's code where no function starts: a word of a switch's jump table (jtbl_
+                # in the overlay's data), not an address of data. (Memory.at leaves out the main program's code, which
+                # lies below all data.) Taken as data, the jump tables of overlay 3 made hundreds of objects that
+                # every table read reached, and the solver grew past 8 GB on the set "boot".
+                continue
             there = targets[address] = (("F", function[0], ""), 0) if function else self.memory.at(word)
             if there and there[0][0] == "g":
                 unnamed[word - there[1]] = there[0]
@@ -1552,11 +1581,12 @@ class Program:
                 p = p[0], p[1] % RECORDS[p[0][1]]["size"]
             if p in have or not -0x5000 <= p[1] < 0x20000:    # (D_801667C0 lies 0x4650 bytes before its records)
                 continue
-            key = (n, p[0])
-            if self.held[key] >= MOST_OFFSETS:
-                self.full.add(key)
+            held = self.held.setdefault(n, {})
+            if held.get(p[0], 0) >= MOST_OFFSETS:
+                self.full.add((n, p[0]))
                 continue
-            self.held[key] += 1
+            held[p[0]] = held.get(p[0], 0) + 1
+            p = self.places.setdefault(p, p)
             have.add(p)
             fresh.add(p)
             grown = True
@@ -2250,12 +2280,18 @@ class Widths:
     writes a place in one width and reads it in another gets other bits on a PC, and data that the port turns around
     from the ROM can only be right for one of the widths."""
     LONGEST = 0x14000         # no variable of the game is longer
+    # The most small arrays (runs) that copies may give one object. A copy carries an object's runs to another object,
+    # and with the copies of the set "boot" between save buffers, at many offsets each, the runs can grow without end
+    # (to about 30,000 for one object, see _copied). Further runs are not followed, and the summary names the object.
+    # On the set "match" no object has more than 24.
+    MOST_RUNS = 2048
 
     def __init__(self, check: "Checker"):
         self.check = check
         self.units = defaultdict(lambda: defaultdict(list))      # object -> (offset, width, order) -> its uses
         # object -> (first offset, end, step, width, order) -> its uses, for small arrays that the code steps through
         self.runs = defaultdict(lambda: defaultdict(list))
+        self.cut: dict = defaultdict(set)     # object -> the runs that copies would have given it beyond MOST_RUNS
         self.raw: list = []
         self.copies: list = []
         self.targets = sorted(set(check.memory.words.values()))      # where the addresses in the ROM's data point to
@@ -2387,27 +2423,64 @@ class Widths:
                 self.check.report("f", file, line, record, what, detail)
 
     def _elements(self) -> None:
-        """The elements of the small arrays that share bytes with something else."""
+        """The elements of the small arrays that share bytes with something else: with a unit of the object, or with
+        the byte where another run begins that steps through the object another way (another width, order or step, or
+        out of step with it). Each element becomes a unit with the run's uses.
+
+        The work grows with the runs and the elements they get, not with the square of the runs: the places that an
+        element can share bytes with are joined into ranges first, and the bytes where two runs meet come from one
+        sorted pass (_meeting). A use that reaches a unit from several runs is kept once there: what _compare reports
+        depends on which files and lines reach a place, and on the first copy that brings each file, not on how
+        often."""
         for obj, runs in self.runs.items():
             units, more = self.units[obj], defaultdict(list)
-            starts = [(o, w) for o, w, _ in units]
-            for a in runs:
-                starts += [(max(a[0], b[0]), 1) for b in runs
-                           if b[3:] != a[3:] or (b[0] - a[0]) % a[2] or b[2] != a[2]]
+            ranges: list = []                 # [first byte, end] of the places, joined where they touch
+            for low, high in sorted([(o, o + w) for o, w, _ in units] + [(at, at + 1) for at in self._meeting(runs)]):
+                if ranges and low <= ranges[-1][1]:
+                    ranges[-1][1] = max(ranges[-1][1], high)
+                else:
+                    ranges.append([low, high])
+            highs = [r[1] for r in ranges]
             for (first, end, step, width, order), uses in runs.items():
                 found = {first}
-                for o, w in starts:
-                    n = max((o - first - width) // step + 1, 0)
-                    while (at := first + n * step) < min(o + w, end):
+                i = bisect.bisect_right(highs, first)         # the first range that ends after the run's first byte
+                while i < len(ranges) and ranges[i][0] < end + width:
+                    low, high = ranges[i]
+                    n = max((low - first - width) // step + 1, 0)
+                    while (at := first + n * step) < min(high, end):
                         found.add(at)
                         n += 1
+                    i += 1
                 for at in found:
-                    more[(at, width, order)] += uses
-            for k, uses in more.items():
-                units[k] = units[k] + uses
+                    more[(at, width, order)].append(uses)
+            for k, lists in more.items():
+                kept = dict.fromkeys(units[k])
+                for uses in lists:
+                    kept.update(dict.fromkeys(uses))
+                units[k] = list(kept)
+
+    @staticmethod
+    def _meeting(runs) -> set:
+        """The first offsets of the runs that begin where, or after, another run begins that differs from them: another
+        width, order or step, or a first offset out of step with theirs. (Two runs that meet share the bytes from the
+        later first offset on.) A run differs from every run but those of its own class: the same step, width and order,
+        and a first offset with the same remainder by the step."""
+        firsts = sorted(r[0] for r in runs)
+        classes = defaultdict(list)
+        for first, _, step, width, order in runs:
+            classes[(step, width, order, first % step)].append(first)
+        for v in classes.values():
+            v.sort()
+        return {first for first, _, step, width, order in runs
+                if bisect.bisect_right(firsts, first)
+                > bisect.bisect_right(classes[(step, width, order, first % step)], first)}
 
     def _copied(self) -> None:
-        """A copied block holds the values of its source: what lies where goes along each copy, both ways."""
+        """A copied block holds the values of its source: what lies where goes along each copy, both ways.
+
+        A copy that runs again carries only what its source got since its last run (log and done below): what it
+        carried before is in its copy already, so the result is the same as carrying everything again, without the
+        time that grows with the size of the objects times the number of runs (minutes on the set "boot")."""
         links = set()
         for (a, at), (b, there), size, file, line in self.copies:
             ka, kb = ((("R", r) if (r := self.record(o)) else o) for o in (a, b))
@@ -2421,27 +2494,53 @@ class Widths:
             by_source[n[0]].add(n)
             by_source[n[2]].add(n)
         waiting = set(links)
+        log = {"units": {k: list(v) for k, v in self.units.items()},    # each object's units and runs, in the order
+               "runs": {k: list(v) for k, v in self.runs.items()}}      # they came
+        done: dict = {}                   # (copy, direction, "units" or "runs") -> how many of its source it carried
+
+        def fresh(n: tuple, direction: int, kind: str, k1: tuple) -> list:
+            """What object k1 got since copy n last carried it this way, with its uses."""
+            got = log[kind].get(k1)
+            if not got:                   # (and no entry made for k1 in self.units or self.runs)
+                return []
+            first = done.get((n, direction, kind), 0)
+            done[(n, direction, kind)] = len(got)
+            table = getattr(self, kind)[k1]
+            return [(key, table[key]) for key in got[first:]]
+
         while queue:
             n = queue.popleft()
             waiting.discard(n)
             ka, at, kb, there, size, a, b, file, line = n
-            for k1, o1, k2, o2, obj in ((ka, at, kb, there, b), (kb, there, ka, at, a)):
+            for direction, (k1, o1, k2, o2, obj) in enumerate(((ka, at, kb, there, b), (kb, there, ka, at, a))):
                 grown = False
-                for (offset, width, order), uses in list(self.units.get(k1, {}).items()):
+                for (offset, width, order), uses in fresh(n, direction, "units", k1):
                     if not o1 <= offset < o1 + size:
                         continue
                     key = (self.fold(obj, o2 + offset - o1)[0], width, order)
                     if key not in self.units[k2]:
                         self.units[k2][key] = [(*u, (file, line)) if len(u) == 5 else u for u in uses]
+                        log["units"].setdefault(k2, []).append(key)
                         grown = True
-                for (first, end, step, width, order), uses in list(self.runs.get(k1, {}).items()):
+                for (first, end, step, width, order), uses in fresh(n, direction, "runs", k1):
                     if first >= o1 + size or end <= o1:
                         continue
                     if first < o1:
                         first += -(-(o1 - first) // step) * step
-                    key = (self.fold(obj, o2 + first - o1)[0], o2 - o1 + min(end, o1 + size), step, width, order)
+                    at, row_end = self.fold(obj, o2 + first - o1)
+                    # The end moves with the first offset: folded into the same row, no further than the row's end,
+                    # and no further than the copied bytes. Before 2026-12-16 the end stayed where it was while fold()
+                    # moved the first offset into the first row, so a run reached far past its row: further copies cut
+                    # it into runs that differed only in their end (on the set "boot" past 40 GB of memory), and
+                    # elements outside the copied bytes were carried on (three false alarms of func_80023E9C.c,
+                    # "linked +0x18", "+0x1A" and "+0x1B", that port/layouts_allow.txt listed).
+                    key = (at, min(at + min(end, o1 + size) - first, row_end), step, width, order)
                     if key not in self.runs[k2] and key[0] < key[1]:
+                        if len(self.runs[k2]) >= self.MOST_RUNS:
+                            self.cut[k2].add(key)
+                            continue
                         self.runs[k2][key] = [(*u, (file, line)) if len(u) == 5 else u for u in uses]
+                        log["runs"].setdefault(k2, []).append(key)
                         grown = True
                 if grown:
                     for other in by_source[k2]:
@@ -2470,15 +2569,25 @@ class Widths:
             for k in group:
                 files[k[1:]].update(u[0] for u in units[k] if not self.same_bytes(k[1], u[4]))
             usual = max(files, key=lambda w: (len(files[w]), w))
+            # the places of the usual width and order, by offset: only those from k's offset minus that width to k's end
+            # can share bytes with k (a search, not a pass over the whole group for each place in it)
+            same = [o for o in group if o[1:] == usual]
+            lows = [o[0] for o in same]
             for k in group:
-                against = [o for o in group if o[1:] == usual and o != k and self.clash(k, o)]
+                near = same[bisect.bisect_right(lows, k[0] - usual[0]):bisect.bisect_left(lows, k[0] + k[1])]
+                against = [o for o in near if o != k and self.clash(k, o)]
                 if not against:
                     continue
                 # a number whose bytes are all the same is right for every smaller part of its place
                 inside = all(o[0] <= k[0] and k[0] + k[1] <= o[0] + o[1] for o in against)
                 around = all(k[0] <= o[0] and o[0] + o[1] <= k[0] + k[1] for o in against)
-                others = [u for o in against for u in units[o] if not (inside and self.same_bytes(o[1], u[4]))]
-                direct = any(len(u) == 5 for u in others)
+                # whether the places against k have a use that counts here, and one that no copy brought (direct)
+                others = direct = False
+                for u in (u for o in against for u in units[o] if not (inside and self.same_bytes(o[1], u[4]))):
+                    others = True
+                    if len(u) == 5:
+                        direct = True
+                        break
                 lines = defaultdict(set)
                 through: dict = {}
                 for file, line, _, _, constant, *copied in units[k]:
@@ -2578,12 +2687,39 @@ def chosen(root: Path, names: list, file_set: list) -> set:
     return out
 
 
-def print_summary(a, check: Checker, facts: list, rows: list, took: float) -> None:
-    files = len(check.n64_files)
+# The file lists in a finding's detail ("14 files (func_800E6424, func_8011C9CC and 12 more)") and its last words
+# about other objects: what one memory configuration of the set "boot" gives otherwise than another for the same place.
+_FILE_LIST = re.compile(r"\b\d+ files? \([^()]*\)")
+_OTHER_OBJECTS = re.compile(r"; \d+ other objects? too$")
+
+
+def same_place(row: dict) -> tuple:
+    """A finding's key, for counting the findings of several memory configurations once: the file, lines, class and
+    what, and the detail without its lists of files. (A file of the main program, or of overlay 1, is checked in
+    several configurations, and the files beside it differ in each, so the detail can list other files for the same
+    place in the code.)"""
+    detail = _OTHER_OBJECTS.sub("", _FILE_LIST.sub("(files)", row["detail"]))
+    return row["file"], row["lines"], row["class"], row["what"], detail
+
+
+def summary_of(check: Checker) -> SimpleNamespace:
+    """What print_summary and --tsv need of a Checker. The Checker itself, with its two solved views of the program,
+    is the largest part of this tool's memory: run() lets it go once its findings and this summary are made."""
+    return SimpleNamespace(
+        n64_files=len(check.n64_files), only_pc=check.only_pc, no_object=dict(check.no_object),
+        no_partner=sum(check.no_partner.values()), counts=check.counts, types=check.types, missing=check.missing,
+        names_inside=check.names_inside, together=check.together, port_data=check.port_data,
+        unknown=len(check.n64.unknown), full=sorted({check.n64.show_node(n) for n, _ in check.n64.full}),
+        cut={obj: len(runs) for obj, runs in check.widths.cut.items()})
+
+
+def print_summary(a, check: SimpleNamespace, facts: list, rows: list, took: float) -> None:
+    """The summary of one memory configuration; check is summary_of() a Checker."""
+    files = check.n64_files
     uses = sum(len(f["sites"]) for f in facts if not f["pc"]) + check.only_pc
     lost = sum(check.no_object.values())
     print(f"port_layouts: set {a.set}: {plural(files, 'file')} read in the N64's and the PC's view; {uses} uses of "
-          f"memory, {uses - lost} of them followed to an object; {sum(check.no_partner.values())} only in the N64's "
+          f"memory, {uses - lost} of them followed to an object; {check.no_partner} only in the N64's "
           f"code and {check.only_pc} only in the PC's ({took:.0f} s)")
     table = defaultdict(Counter)
     for r in rows:
@@ -2630,15 +2766,19 @@ def print_summary(a, check: Checker, facts: list, rows: list, took: float) -> No
     errors = sorted({f["file"] for f in facts if f["errors"]})
     print(f"  read, but with compile errors, so that parts can be missing: {', '.join(errors) or 'none'}")
     print(f"  not followed: the heap's own code ({HEAP}, {FREE}); what "
-          f"{plural(len(check.n64.unknown), 'function')} outside the set do with the addresses they get")
+          f"{plural(check.unknown, 'function')} outside the set do with the addresses they get")
     if lost:
         worst = sorted(check.no_object.items(), key=lambda x: (-x[1], x[0]))
         print(f"  uses whose object is not known (nothing in the set passes an address there): {lost} in "
               f"{plural(len(worst), 'file')}: " + ", ".join(f"{short(f)} {n}" for f, n in worst))
-    full = sorted({check.n64.show_node(n) for n, _ in check.n64.full})
-    if full:
+    if check.full:
         print(f"  addresses that a loop moves through more than {MOST_OFFSETS} places, followed only so far: in "
-              + ", ".join(full))
+              + ", ".join(check.full))
+    if check.cut:
+        print(f"  objects that copies give more than {Widths.MOST_RUNS} small arrays (runs), followed only so far "
+              "(class f can miss a mixed width in them): " + ", ".join(
+                  f"{Checker.show(obj)} ({Widths.MOST_RUNS} kept, {n} more not followed)"
+                  for obj, n in sorted(check.cut.items(), key=lambda x: (-x[1], str(x[0])))))
 
 
 def main() -> int:
@@ -2699,8 +2839,47 @@ def run(a) -> int:
     only = chosen(root, a.only, file_set)
     facts = read_files(clang, root, file_set, a.jobs)
     unreadable(facts)
-    check = Checker(facts, decomp, header_types(clang, root, RECORDS))
-    rows, used = findings(check), set()
+    types = header_types(clang, root, RECORDS)
+    configurations = decomp.memory_configurations()
+    parts = []                            # (the configuration's overlays, its summary, its facts, its findings)
+    if len(configurations) == 1:
+        check = Checker(facts, decomp, types)
+        rows = findings(check)
+        whole = summary_of(check)
+        together, port_data = whole.together, whole.port_data
+        del check
+    else:
+        # Overlays that are never in memory together put their data at the same addresses (overlays 3, 4 and 5 in the
+        # set "boot"), and this tool keys the ROM's data by address. So it checks each memory configuration on its
+        # own: the main program's files with those of overlays that can be loaded together (a file of the main program
+        # that MAIN_VIEWS gives a view, only with the overlays of its view). A finding counts once, also when two
+        # configurations give it at the same place with other files in its detail (same_place()).
+        rows, seen, merged = [], {}, 0
+        for overlays in configurations:
+            began = time.monotonic()
+            part = port_calls.Decomp(root, a.set, False, overlays)
+            mine = [f for f in facts if part.runs_in(f["file"], overlays)]
+            check = Checker(mine, part, types)
+            found = findings(check)
+            summary = summary_of(check)
+            summary.took = time.monotonic() - began
+            parts.append((overlays, summary, mine, found))
+            del check                     # only its summary is kept (summary_of)
+            for r in found:
+                key = same_place(r)
+                if key not in seen:
+                    seen[key] = {r["detail"]}
+                    rows.append(r)
+                elif r["detail"] not in seen[key]:
+                    seen[key].add(r["detail"])
+                    merged += 1           # (the files in its detail differ; the first configuration's are kept)
+        rows.sort(key=lambda r: (r["file"], r["what"], r["class"], r["detail"]))
+        together, port_data = defaultdict(set), set()        # for --tsv: those of every configuration
+        for _, summary, _, _ in parts:
+            for pair, files in summary.together.items():
+                together[pair] |= set(files)
+            port_data |= {(name, size, need, tuple(files)) for name, size, need, files in summary.port_data}
+    used = set()
     for r in rows:
         key = (r["file"], r["what"], r["class"])
         if key in allow:
@@ -2712,16 +2891,26 @@ def run(a) -> int:
     if a.tsv:
         together = [{"file": " ".join(sorted(files)), "class": "note", "what": f"{x} {y}",
                      "detail": "the port must keep these two variables at their N64 distance"}
-                    for (x, y), files in sorted(check.together.items())]
+                    for (x, y), files in sorted(together.items())]
         together += [{"file": " ".join(files), "class": "port data", "what": name, "detail": f"used up to 0x{need:X} "
                       f"or further, declared with 0x{size:X} bytes: the port must define the whole table"}
-                     for name, size, need, files in sorted(check.port_data)]
+                     for name, size, need, files in sorted(port_data)]
         port_calls.write_tsv(a.tsv, [(k, k) for k in ("file", "lines", "class", "record", "what", "detail", "allowed")],
                              wanted + together)
     if not a.quiet:
         for r in shown:
             print(f"{r['file']}{':' if r['lines'] else ''}{r['lines']}: {r['class']}: {r['what']}: {r['detail']}")
-    print_summary(a, check, facts, rows, time.monotonic() - start)
+    if not parts:
+        print_summary(a, whole, facts, rows, time.monotonic() - start)
+    for n, (overlays, summary, mine, found) in enumerate(parts, 1):
+        print(f"port_layouts: set {a.set}, memory configuration {n} of {len(parts)}: the main program with "
+              f"{' and '.join(f'overlay {ov}' for ov in overlays)} (the time below is this configuration's own)")
+        print_summary(a, summary, mine, found, summary.took)
+    if parts:
+        print(f"port_layouts: set {a.set}: {plural(len(rows), 'finding')} in the {len(parts)} memory configurations "
+              f"together (one that two of them give counts once, also when its detail lists other files: {merged} "
+              f"such not counted again), in {plural(len({r['file'] for r in rows}), 'file')} "
+              f"({time.monotonic() - start:.0f} s in all)")
     if a.allow:
         stale = [(n, key) for key, (n, _) in allow.items() if key not in used]
         print(f"  allowed by {a.allow}: {plural(sum(1 for r in rows if r.get('allowed')), 'finding')}; its "
@@ -2914,10 +3103,108 @@ s32 func_80FFFF00(void) {
 ]
 
 
+def elements_by_pairs(units: dict, runs: dict) -> dict:
+    """Widths._elements as it was before it searched ranges: every pair of runs, then every place for every run. It
+    is kept only for path_controls, which checks that the faster search gives the same units."""
+    units, more = {k: list(v) for k, v in units.items()}, defaultdict(list)
+    starts = [(o, w) for o, w, _ in units]
+    for a in runs:
+        starts += [(max(a[0], b[0]), 1) for b in runs if b[3:] != a[3:] or (b[0] - a[0]) % a[2] or b[2] != a[2]]
+    for (first, end, step, width, order), uses in runs.items():
+        found = {first}
+        for o, w in starts:
+            n = max((o - first - width) // step + 1, 0)
+            while (at := first + n * step) < min(o + w, end):
+                found.add(at)
+                n += 1
+        for at in found:
+            more[(at, width, order)] += uses
+    for k, uses in more.items():
+        units[k] = units.get(k, []) + uses
+    return units
+
+
+def path_controls(root: Path) -> int:
+    """Controls of the paths that the set "boot" needs, which the planted mistakes of CONTROLS (the set "match") do not
+    reach. They need no clang, only build.json and the ROM's data. Each prints ok or FAILED; the result is the number
+    of failures."""
+    bad = 0
+
+    def say(ok: bool, title: str, detail: str) -> None:
+        nonlocal bad
+        bad += not ok
+        print(f"{'ok' if ok else 'FAILED'}: {title}: {detail}", flush=True)
+
+    choices = port_calls.port_choices(root)
+    if "boot" in choices["SET_OVERLAYS"] and {1, 3, 4} <= set(choices["SET_OVERLAYS"]["boot"]):
+        # 1. RECORDS' arrays in overlay 4's memory count only where overlay 4 is loaded
+        with_3, with_4 = (port_calls.Decomp(root, "boot", False, c) for c in ((1, 3), (4,)))
+        low, high = with_3.span[3]
+        inside = sorted(sym for r in RECORDS.values() for sym in r["arrays"] if low <= int(sym[2:], 16) < high)
+        m3, m4 = Memory(with_3, set()), Memory(with_4, set())
+        wrong = [sym for sym in inside if m3.record_at(int(sym[2:], 16))]
+        lost = [sym for sym in inside if not m4.record_at(int(sym[2:], 16))]
+        say(bool(inside) and not wrong and not lost, "an array of RECORDS in overlay 4's memory, read while overlay 3 "
+            "is loaded", f"{plural(len(inside), 'array')} of RECORDS lie in overlay 3's memory; taken as records with "
+            f"overlays 1 and 3: {', '.join(wrong) or 'none'}; not taken with overlay 4: {', '.join(lost) or 'none'}")
+        # 2. a word of a switch's jump table is no address of data (the build.json names of data stand for the names
+        # that C files use, so that the words that hold addresses of data give places)
+        program = Program([], Memory(with_3, {n for n in with_3.symbols if _SYMBOL.match(n)}), with_3, False)
+        code = with_3.code[3]
+        tables = [a for a, w in m3.words.items() if code[0] <= w < code[1] and not with_3.functions_at(w, "overlay 3")]
+        def address(o: tuple, at: int) -> int | None:      # where a place of a variable lies, if it has an address
+            m = _SYMBOL.match(o[1]) if o[0] == "g" else None
+            if m or o[0] == "g" and o[1].startswith("the data at 0x"):
+                return int(m.group(1) if m else o[1].split()[-1], 16) + at
+            return None
+        into = sorted({o[1] for points in program.points for o, at in points
+                       if code[0] <= (address(o, at) or 0) < code[1]})
+        # (the control is not empty: the other words that hold addresses of data still give places)
+        kept = sum(1 for points in program.points for o, _ in points if o[0] == "g")
+        say(bool(tables) and not into and kept > 0, "the words of overlay 3's jump tables",
+            f"{plural(len(tables), 'word')} of overlay 3's data point inside its code where no function starts; "
+            f"objects in the code that the solver makes of them: {', '.join(into[:5]) or 'none'}; "
+            f"{plural(kept, 'place')} of data kept from the other words")
+    else:
+        print("note: no set \"boot\" with overlays 1, 3 and 4 in tools/port_filelist.py: its two controls are left out")
+    # 3. the elements of runs: the range search gives what the pairwise search gave
+    import random
+    rng, differ, cases = random.Random(16), 0, 300
+    stub = SimpleNamespace(memory=SimpleNamespace(words={}), record=lambda obj: None, n64_size={}, pc_symbols=[])
+    for case in range(cases):
+        w = Widths(stub)
+        obj = ("g", f"D_case{case}")
+        for _ in range(rng.randint(0, 6)):
+            w.units[obj][(rng.randint(-8, 120), rng.choice((1, 2, 4)), rng.choice(("", "big-endian")))].append(
+                ("src/a.c", rng.randint(1, 9), "r", "x", None))
+        for _ in range(rng.randint(1, 12)):
+            step, first = rng.choice((1, 2, 4, 6, 8, 12)), rng.randint(-4, 100)
+            width = rng.choice([x for x in (1, 2, 4) if x <= step])
+            key = (first, first + rng.randint(1, 60), step, width, rng.choice(("", "", "big-endian")))
+            w.runs[obj][key] = [("src/b.c", rng.randint(1, 9), "w", "y", None) for _ in range(rng.randint(1, 3))]
+        want = elements_by_pairs(w.units[obj], w.runs[obj])
+        w._elements()
+        got = w.units[obj]
+        differ += {k: list(dict.fromkeys(v)) for k, v in want.items() if v} != {k: v for k, v in got.items() if v}
+    say(differ == 0, "the elements of small arrays, found by ranges", f"{cases} generated objects, "
+        f"{differ} of them with other units than the pairwise search gives")
+    # 4. copies that would give an object runs without end stop at MOST_RUNS, and the object is named
+    w = Widths(stub)
+    w.rows = {}
+    obj = ("g", "D_80FFFF00")
+    w.runs[obj][(0, 8, 4, 4, "")] = [("src/c.c", 3, "r", "z", None)]
+    w.copies = [((obj, 0), (obj, 2), 0, "src/c.c", 5)]      # copied onto itself, 2 bytes on: every copy moves the runs
+    w._copied()
+    say(len(w.runs[obj]) == Widths.MOST_RUNS and bool(w.cut.get(obj)), "copies that give one object runs without end",
+        f"{Checker.show(obj)} kept {len(w.runs[obj])} runs (the most is {Widths.MOST_RUNS}), "
+        f"{len(w.cut.get(obj, ()))} more not followed")
+    return bad
+
+
 def self_test(a) -> int:
     root = a.decomp.resolve()
     _, clang = prepare(a, root)
-    start, bad = time.monotonic(), 0
+    start, bad = time.monotonic(), path_controls(root)
     with tempfile.TemporaryDirectory(prefix="port_layouts_") as folder:
         copy = Path(folder) / "decomp"
         copy.mkdir()
@@ -2977,7 +3264,8 @@ def self_test(a) -> int:
                 path.unlink()
             else:
                 path.write_bytes(old)
-    print(f"port_layouts self-test: {len(CONTROLS)} controls and an unchanged copy, {plural(bad, 'failure')} "
+    print(f"port_layouts self-test: {len(CONTROLS)} controls, 4 controls of the set \"boot\"'s paths and an unchanged "
+          f"copy, {plural(bad, 'failure')} "
           f"({time.monotonic() - start:.0f} s)")
     return 1 if bad else 0
 

@@ -24,9 +24,6 @@ src/main/func_80019550.c	D_80156860 +0x0	f	right: a colour is copied as it is fr
 src/main/func_80019D88.c	D_800A8980 +0x6	f	false alarm: as in func_80016464.c: records of 4 bytes behind records of 8
 src/main/func_8001A7B0.c	D_8009FF78 +0x18 to +0x260	f	false alarm: the index is that of one of seven things, below the 0x18 bytes at the start
 src/main/func_8002360C.c	D_8009FF78 +0x18 to +0x260	f	false alarm: the index is that of one of seven things, below the 0x18 bytes at the start
-src/main/func_80023E9C.c	linked +0x18	f	false alarm: the first bytes of the records at D_800A9C70; only the vectors at +0x2C are copied on from there
-src/main/func_80023E9C.c	linked +0x1A	f	false alarm: the first bytes of the records at D_800A9C70; only the vectors at +0x2C are copied on from there
-src/main/func_80023E9C.c	linked +0x1B	f	false alarm: the first bytes of the records at D_800A9C70; only the vectors at +0x2C are copied on from there
 src/ovl4/func_800DAAE4.c	D_800A5FB8 +0x8C to +0xA0	f	right: the index ends at 4 at the most, before the records at +0x88
 src/ovl4/func_800DEA00.c	D_80156880 +0x8	f	right: the pixels are copied as they are from one picture to another
 src/ovl4/func_800DEDE0.c	D_80156860 +0x0 to +0x8	f	right: a palette is copied as it is, two colours at a time

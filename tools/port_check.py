@@ -11,6 +11,8 @@ Turnbuckle Dive).
     python3 tools/port_check.py --set match -j 2   checks 3 and 4 for every file tools/port_filelist.py lists for the
                                                    port's first program (docs/port.md explains that tool);
                                                    with --files-from LIST, for the files LIST names
+    python3 tools/port_check.py --set boot -j 2    the same for the whole game from a natural boot (all five
+                                                   overlays), or any other set of tools/port_filelist.py
     python3 tools/port_check.py --files-from LIST  the files LIST names, one path per line
 
     -j N    checks N files at a time (default 1)
@@ -1249,17 +1251,26 @@ def tree_path(arg: str, head: Head) -> str:
     raise CannotRun(f"{arg}: not a file under {ROOT / 'src'} or {ROOT / 'include'} (now or at HEAD)")
 
 
-def match_set(files_from: str | None) -> list[str]:
-    """The port's first program's files: the --files-from list, else what tools/port_filelist.py --set match prints."""
+def match_set(files_from: str | None, name: str = "match") -> list[str]:
+    """A program's files: the --files-from list, else what tools/port_filelist.py --set NAME prints. For the set
+    "match" that tool must give a complete list (exit status 0). For another set its exit status 1 is accepted too:
+    the list is then the whole program, but some of its names wait for a later step (in the set "boot", the names that
+    two overlays both use); a note says so, and the files are checked as they are."""
     if files_from:
         return read_list(files_from)
     script = ROOT / "tools" / "port_filelist.py"
     if not script.exists():
-        raise CannotRun("--set match needs tools/port_filelist.py, which is missing: give the list with "
+        raise CannotRun(f"--set {name} needs tools/port_filelist.py, which is missing: give the list with "
                         "--files-from LIST")
-    res = subprocess.run([sys.executable, "-B", str(script), "--set", "match"], cwd=ROOT, capture_output=True)
-    if res.returncode != 0:
-        raise CannotRun(f"tools/port_filelist.py --set match failed (exit status {res.returncode}):\n"
+    res = subprocess.run([sys.executable, "-B", str(script), "--set", name], cwd=ROOT, capture_output=True)
+    if res.returncode == 1 and name != "match":
+        errors = [x for x in res.stderr.decode("utf-8", "replace").splitlines()
+                  if x.startswith("error: ") or ": error: " in x]
+        print(f"note: tools/port_filelist.py --set {name} gave its list with exit status 1 and "
+              f"{plural(len(errors), 'error')} (names that wait for a later step); its files are checked as they are",
+              file=sys.stderr)
+    elif res.returncode != 0:
+        raise CannotRun(f"tools/port_filelist.py --set {name} failed (exit status {res.returncode}):\n"
                         f"{res.stderr.decode('utf-8', 'replace').strip()}")
     return [line.strip() for line in res.stdout.decode("utf-8").splitlines() if line.strip()]
 
@@ -1307,7 +1318,8 @@ def main(argv: list[str] | None = None) -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("files", nargs="*", help="files under src/ or include/")
     ap.add_argument("--changed", action="store_true", help="every file under src/ or include/ changed against HEAD")
-    ap.add_argument("--set", choices=["match"], help="checks 3 and 4 for every file of the port's first program")
+    ap.add_argument("--set", metavar="NAME", help="checks 3 and 4 for every file of a program of "
+                    "tools/port_filelist.py (match, the port's first program; boot, the whole game)")
     ap.add_argument("--files-from", metavar="LIST", help="the files named in LIST, one path per line")
     ap.add_argument("--against-build", action="store_true", help="compare check 2's objects with build/'s")
     ap.add_argument("-j", "--jobs", type=int, default=1, metavar="N", help="files checked at a time (default 1)")
@@ -1318,9 +1330,9 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     sources = sum(bool(x) for x in (a.files, a.changed, a.set, a.files_from and not a.set))
     if sources != 1:
-        ap.error("give files, or one of --changed, --set match, --files-from LIST")
+        ap.error("give files, or one of --changed, --set NAME, --files-from LIST")
     if a.set and a.against_build:
-        ap.error("--against-build compares check 2's objects; --set match runs checks 3 and 4 only")
+        ap.error(f"--against-build compares check 2's objects; --set {a.set} runs checks 3 and 4 only")
     if a.jobs < 1:
         ap.error("-j needs a number of 1 or more")
     signal.signal(signal.SIGTERM, stop)
@@ -1340,7 +1352,7 @@ def check_all(a: argparse.Namespace) -> int:
     """Chooses the files and the checks, then runs them in a temporary folder (or the --keep folder)."""
     head = Head()
     if a.set:
-        names, checks = match_set(a.files_from), [3, 4]
+        names, checks = match_set(a.files_from, a.set), [3, 4]
     else:
         names = changed_files() if a.changed else read_list(a.files_from) if a.files_from else a.files
         checks = [2] if a.against_build else [1, 2, 3, 4]
