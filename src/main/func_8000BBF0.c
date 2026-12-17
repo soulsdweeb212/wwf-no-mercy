@@ -13,6 +13,13 @@ u8 *func_8000AE38(int);
 void func_8000B834(u8 *, int, u8 *);
 void func_8000B914(u8 *, u8 *);
 
+/* func_8000BBF0 - name: nameText(i)
+ *
+ * The address of text i of D_80069798: ten texts of 17 bytes, which func_8000B004 copies in.
+ *
+ * Worth knowing:
+ *   - func_8010B298_ovl2 shows the result as a name (inferred: the texts are names).
+ */
 u8 *func_8000BBF0(int i) {
     return D_80069798 + i * 17;
 }

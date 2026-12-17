@@ -62,6 +62,11 @@ extern s16 D_8015C8F8[];
 extern s16 D_8015CCCC[];
 extern s16 D_8015CD90[];
 
+/* func_8010D29C_ovl2 - name: startSceneStep(step)
+ *
+ * Starts step step of the scripted screens 0x29 to 0x2E (inferred): reads the command D_80125CF8[step] and sets the
+ * scene's state, the wrestlers and the sounds by it (func_800173C0).
+ */
 s32 func_8010D29C_ovl2(s32 arg0) {
     Cmd *p = &D_80125CF8[arg0];
     s32 n;

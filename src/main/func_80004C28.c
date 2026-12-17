@@ -21,6 +21,17 @@ void func_80002DE4(s32, s32, s32, s16);
 extern s16 D_800619B4;
 extern s32 *D_80061D40[];
 
+/* func_80004C28 - name: flashOpenSave(image, size)
+ *
+ * Opens the flash save of the save image `image` (size bytes). The first time it sets the flash up (osFlashInit) and
+ * the message queue D_80062FC8 that the transfers answer on. It keeps image and size in D_80062C20 and D_80062C24,
+ * looks for the newest header on the flash (func_800043D0) and, when there is none, makes the flash new
+ * (func_80004CE4); then it notes which page holds each chunk (func_8000423C). Returns -1 when the flash fails, else
+ * the result of func_800043D0 (0) or func_80004CE4 (1, a new flash).
+ *
+ * Worth knowing:
+ *   - The C takes the image's address as an s32.
+ */
 s32 func_80004C28(s32 a, s32 b) {
     s32 r;
     if (D_80043640 != 0) {

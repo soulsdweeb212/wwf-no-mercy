@@ -8,6 +8,16 @@ extern s32 D_801064C0;
 extern s32 D_80133B84;
 extern s32 D_80133B88;
 
+/* func_8010B5BC_ovl2 - name: chooseScreenMusic()
+ *
+ * Picks the song for the screen number (func_80108CA8_ovl2 for the match screens, 0x41 or none for others, D_80133B84
+ * for 0x23, 0x24 and 0x28) and starts it (func_80017C64), or stops the music for the screens it does not know; then
+ * adds D_801064C0 to D_80133B88.
+ *
+ * Worth knowing:
+ *   - Its declaration of func_80017C64 cuts the song to 16 bits before the call (sll, sra 16), though the function
+ *     reads an s32 (inferred: the songs are below 0x8000, so the cut changes nothing).
+ */
 void func_8010B5BC_ovl2(void) {
     s32 n = -1;
 

@@ -6,6 +6,11 @@ extern s32 D_80097EDC;
 extern s32 D_80104C20;
 extern u16 D_8010663E;
 
+/* func_800EF190_ovl1 - name: countScoreUp()
+ *
+ * Counts the shown score D_80104C20 up to D_80097EDC by 10 a frame, adding the same to D_80097ED8 and playing sound
+ * 0x41F every other step; A jumps to the end. Returns -1 when done, 0 while counting.
+ */
 s32 func_800EF190_ovl1(void) {
     s32 cur = D_80104C20;
 

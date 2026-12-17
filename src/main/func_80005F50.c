@@ -3,6 +3,13 @@
 extern s16 D_80063550;
 extern s16 D_80063552;
 
+/* func_80005F50 - name: bitsPut(buf, val, n, flag)
+ *
+ * Appends the low n bits of val to buf (flag 0: starts again at the first bit). Returns the bytes used.
+ *
+ * Worth knowing:
+ *   - Its C has an unused second parameter: val, 64 bits, travels in a2 and a3 on the N64.
+ */
 int func_80005F50(u8 *buf, int unused, u64 val, int n, int flag) {
     s16 room;
     s16 i;

@@ -23,6 +23,11 @@ extern Unk80106490 *D_80106490;
 extern s32 D_80106514;
 extern s32 D_80106614;
 
+/* func_800DD1EC_ovl1 - name: menuPagesInit()
+ *
+ * Allocates the 0x60 page slots and the 0x40 pages, frees them all, points each page's list at its own item (one
+ * item), and clears four of overlay 1's counters; then calls func_800F286C_ovl1.
+ */
 void func_800DD1EC_ovl1(void) {
     s32 i;
 

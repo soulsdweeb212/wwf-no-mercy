@@ -19,6 +19,12 @@ typedef struct {
     _g->w0 = (_SHIFTL(0xF6, 24, 8) | _SHIFTL(lrx, 14, 10) | _SHIFTL(lry, 2, 10)); \
     _g->w1 = (_SHIFTL(ulx, 14, 10) | _SHIFTL(uly, 2, 10)); }
 
+/* func_80111650_ovl2 - name: drawCrosshair(gfx, picture)
+ *
+ * Draws a crosshair of filled one-pixel lines around the point (+0xE0, +0xE2) of a scene picture: the lines across
+ * the screen to its sides, and a box around it whose size follows +0xE6. From +0xE6 = 0x1002 on, the point moves to
+ * the centre of the screen (0xF0, 0x78) over eight frames.
+ */
 void func_80111650_ovl2(Gfx **arg0, Unk80111650 *arg1) {
     Gfx *g = *arg0;
     s32 n = arg1->unkE6 & 0xF;

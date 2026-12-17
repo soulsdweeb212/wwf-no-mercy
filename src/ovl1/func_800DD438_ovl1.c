@@ -14,6 +14,11 @@ typedef struct {
     s16 unk4;
 } Owner;
 
+/* func_800DD438_ovl1 - name: menuPageSlotFree(slot)
+ *
+ * Frees a page slot and every item of its page whose key has a tag or is a text (any of the key's top four bits
+ * set).
+ */
 void func_800DD438_ovl1(Owner *arg0) {
     List *list = arg0->list;
     Item *it = list->items;

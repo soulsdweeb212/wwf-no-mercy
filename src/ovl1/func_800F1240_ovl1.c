@@ -23,6 +23,11 @@ Img *func_800DF3BC_ovl1(s32, s32);
 extern u8 D_F3748[];
 extern u8 D_F3780[];
 
+/* func_800F1240_ovl1 - name: drawTextInWidth(gfx, text, x, y, right, flags, align)
+ *
+ * Draws text from x to right: squeezed into that width (func_800DB9E8_ovl1) when it is wider, else as it is
+ * (func_800DC6F0_ovl1); align 0x400 centres it on y.
+ */
 void func_800F1240_ovl1(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     Gfx *g = *arg0;
     s32 w = arg4 - arg2;

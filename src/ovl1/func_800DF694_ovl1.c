@@ -11,6 +11,12 @@ void func_800DF570_ovl1(Entry *);
 extern s32 D_80045978;
 extern Entry D_80104D30[];
 
+/* func_800DF694_ovl1 - name: menuCacheAge()
+ *
+ * Once a frame (inferred): counts one use less on every used entry, keeps the count at 2 or below, and frees an entry
+ * that falls below 0 (unused for three frames). Also clears D_80045978, the bytes of texts drawn this frame, and
+ * calls func_8000A280.
+ */
 void func_800DF694_ovl1(void) {
     Entry *e;
     s32 i;

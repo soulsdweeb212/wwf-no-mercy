@@ -17,6 +17,10 @@ typedef struct { u32 w0, w1; } G;
 #define LOADTLUT(g, tile, count) { G *_g = (g); _g->w0 = SHL(0xF0, 24, 8); _g->w1 = SHL(tile, 24, 3) | SHL(count, 14, 10); }
 #define SETTILESIZE(g, tile, lrs, lrt) { G *_g = (g); _g->w0 = SHL(0xF2, 24, 8); _g->w1 = SHL(tile, 24, 3) | SHL(lrs, 12, 12) | SHL(lrt, 0, 12); }
 
+/* func_800DFD84_ovl1 - name: gfxLoadPictureWrapped(dl, is8Bit, width, height, texels, palette, cms, cmt, masks, maskt)
+ *
+ * As func_800DF994_ovl1, with the wrap modes and masks in the tile.
+ */
 void func_800DFD84_ovl1(G **dl, s32 flag, s32 w, s32 h, s32 img, s32 pal, s32 cms, s32 cmt, s32 masks, s32 maskt) {
     G *g = *dl;
 

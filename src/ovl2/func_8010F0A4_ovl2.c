@@ -53,6 +53,12 @@ extern s32 D_80106450[];
 extern u8 D_80106465;
 extern s32 D_80106620[];
 
+/* func_8010F0A4_ovl2 - name: walkAlongPath(wrestler)
+ *
+ * Moves wrestler (0 to 3) one step along its path (D_80106450[wrestler], at point D_801056A8[wrestler]): turns it
+ * towards the next point (func_800DF040_ovl1, func_8010F058_ovl2), moves it up to its speed, and goes on to the next
+ * point when it is close. Returns the distance moved.
+ */
 s32 func_8010F0A4_ovl2(s32 arg0) {
     f32 m[4][4];
     Dst v;

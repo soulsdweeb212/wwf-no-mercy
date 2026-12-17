@@ -8,7 +8,10 @@ typedef struct {
 } Entry;
 extern Entry D_80104D30[];
 
-/* The entry of D_80104D30 whose first word is arg0, or NULL. */
+/* func_800DF28C_ovl1 - name: menuCacheFind(key)
+ *
+ * Returns the cache entry whose key is key, or NULL. Called with -1, it finds a free entry.
+ */
 Entry *func_800DF28C_ovl1(s32 arg0) {
     Entry *e;
     s32 i;

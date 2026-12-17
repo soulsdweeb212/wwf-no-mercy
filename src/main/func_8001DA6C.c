@@ -14,6 +14,16 @@ extern int D_8007B898;
 extern char D_8007B8A0[];
 extern s16 D_8007D798;
 
+/* func_8001DA6C - name: arenaEntranceLoad(arena)
+ *
+ * Frees the model group D_8007B8A0 of the arena loaded before (D_8007D798) and loads arena's (D_800507FC[arena], its
+ * count D_8005084C[arena]); gives it to the node D_8007B7BC (D_8007B6E0's neighbour, 0xDC bytes on) with no sibling,
+ * that node as its parent, and its work block's +0x24 = 8000.0; then updates the matrices from the parent
+ * (func_80002268).
+ *
+ * Worth knowing:
+ *   - Called by arenaRebuild (func_8001C62C). "Entrance" is inferred.
+ */
 void func_8001DA6C(s16 arg0) {
     void **q;
     void *p;

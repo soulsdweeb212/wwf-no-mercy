@@ -42,6 +42,18 @@ extern s32 D_8015CD4C[2];
 extern u8 D_F36C8[];
 extern u8 D_F3780[];
 
+/* func_801075DC_ovl2 - name: buildTextLayer(gfx, fade, screenGroup)
+ *
+ * Builds the display list of overlay 2's front layer for this frame and gives it to the scene node D_80133AA0 (its
+ * +0x10, named D_80133AB0): the background picture pair of D_8015CD4C (func_80108494_ovl2), fades (func_800DE14C_ovl1),
+ * the 0x60 text lists of D_8010581C (func_80107368_ovl2, each one's alpha falling by func_800DD2C8_ovl1), and, when
+ * D_80106260 asks for it, the wrestler's name screen (func_80108038_ovl2).
+ *
+ * Worth knowing:
+ *   - The names come from func_8010CB24_ovl2, which returns the record of a wrestler and costume (inferred: its
+ *     first bytes are the name).
+ *   - fade: negative fades from black, above 0 to black (func_800DE14C_ovl1), clamped to 0xFF (inferred).
+ */
 void func_801075DC_ovl2(Gfx **arg0, s32 arg1, s32 arg2) {
     Gfx *g = *arg0;
     Pg *p;

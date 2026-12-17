@@ -7,6 +7,10 @@ void func_800E3F64_ovl1(u8 *, u8 *);
 extern u8 D_800BD4D0[];
 extern u8 *D_800F6134;
 
+/* func_800E430C_ovl1 - name: loadBlock6E60(texts)
+ *
+ * The other way of saveBlock6E60 (func_800E4218_ovl1), into texts and D_800BD4D0 + 0xD8.
+ */
 void func_800E430C_ovl1(u8 *arg0) {
     u8 *base;
     u8 *s;

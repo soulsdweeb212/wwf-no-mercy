@@ -27,6 +27,12 @@ extern Pair D_801044A8;
 extern Vec3f D_801044C0;
 extern s32 D_80106138;
 
+/* func_800E2388_ovl1 - name: cameraApply(frame)
+ *
+ * Builds the camera of a frame record from the two vectors D_80104478 (eye, inferred) and D_80104490, easing towards
+ * D_801044A8 while D_80106138 counts: a look-at (func_8000E4BC) for type 0x21 of D_800F5590, otherwise a perspective
+ * of D_800F5590 degrees and a look-at (func_8000E538).
+ */
 void func_800E2388_ovl1(s32 arg0) {
     Mtx m;
     f32 px;

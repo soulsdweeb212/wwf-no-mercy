@@ -66,6 +66,11 @@ extern u8 D_131398[];
 extern u8 D_F3748[];
 extern u8 D_F3780[];
 
+/* func_80113A90_ovl2 - name: drawIntroFrame(gfx, picture)
+ *
+ * For the first eight steps of +0xEC, asks for pictures 0xDD to 0xE0 so that they are cached and draws one of them
+ * (0xE0 - +0xEC / 2) full screen.
+ */
 void func_80113A90_ovl2(Gfx **arg0, Unk80113A90 *arg1) {
     Gfx *g = *arg0;
     u8 *tex;

@@ -14,8 +14,16 @@ void func_800E1448_ovl1(Gfx **, void *, s32, s32, s32, s32, s32, s32, s32);
 
 extern u8 D_F3748[];
 
-/* As func_800DB9E8 in strips four lines high, each moved sideways by a sine wave (amplitude amp0 at the top to amp1 at
- * the bottom). */
+/* func_800DBE48_ovl1 - name: drawPictureWavy(gfx, texels, fmt, phase, x, y, width, height, drawWidth, drawHeight,
+ *                                            texWidth, amp0, amp1, freq)
+ *
+ * As func_800DB9E8_ovl1, in strips 4 rows high and 240 texels wide, each strip's left and right ends moved sideways by
+ * a sine wave: its size runs from amp0 at the top to amp1 at the bottom, its angle comes from (phase + the row's
+ * height in the picture) * freq.
+ *
+ * Worth knowing:
+ *   - No jal in the code reaches it (inferred: called through a table, or unused).
+ */
 void func_800DBE48_ovl1(Gfx **arg0, void *tex, s32 fmt, s32 phase, s32 x, s32 y, s32 width, s32 height, s32 drawWidth, s32 drawHeight, s32 texWidth, s32 amp0, s32 amp1, s32 freq) {
     Gfx *g = *arg0;
     s32 dx0, dx1;

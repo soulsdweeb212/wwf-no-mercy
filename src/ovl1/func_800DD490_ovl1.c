@@ -10,6 +10,11 @@ typedef struct {
 
 extern Unk80106490 *D_80106490;
 
+/* func_800DD490_ovl1 - name: menuPageOf(key, x, y, flags)
+ *
+ * The page whose one item shows key with these flags, its place set to x, y; or a free page given that item. NULL
+ * when there is none.
+ */
 Unk80106490 *func_800DD490_ovl1(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     Unk80106490 *p;
     s32 i;

@@ -16,6 +16,11 @@ s32 func_80008350(s32, u8 *, s32 *);
 s32 func_8000AE38(s32);
 extern u8 D_800F5E38[];
 
+/* func_800E3F64_ovl1 - name: unpackEntry(packed, entry)
+ *
+ * Unpacks a 9-byte entry of bit stream (13 fields, widths in D_800F5E38) into a 0x22-byte record; its four wrestler
+ * numbers, and the last field when the kind (+0x0E) is 2 and +0x1E is not 5, go through func_8000AE38.
+ */
 void func_800E3F64_ovl1(void *arg0, Ent *arg1) {
     u8 *p = arg0;
     s32 bit = 0;

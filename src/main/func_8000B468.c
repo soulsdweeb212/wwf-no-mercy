@@ -4,6 +4,11 @@ s32 func_8000093C(s32);
 extern s32 D_80047E98;
 extern s32 D_80047E9C;
 
+/* func_8000B468 - name: freeDefaultCreatedRecords()
+ *
+ * Frees the two blocks that func_8000B354 allocated (D_80047E98 and D_80047E9C), when they are there, and clears
+ * their pointers.
+ */
 void func_8000B468(void) {
     if (D_80047E98 != 0) {
         func_8000093C(D_80047E98);

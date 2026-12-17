@@ -21,6 +21,12 @@ void func_800083BC(void *, void *, s32);
 extern Src D_800A9990[];
 extern u8 *D_800F6134;
 
+/* func_800E3020_ovl1 - name: packTeams()
+ *
+ * Packs the 12 records of D_800A9990 (0x38 bytes each) into +0x6C48 of the save image, 0x17 bytes each: the 16-char
+ * text at +0x26 as 7-bit characters (func_800083BC), then the low byte of each of the 9 member numbers (+0x02 of each
+ * pair) (inferred: teams of wrestlers).
+ */
 void func_800E3020_ovl1(void) {
     Dst *dst = (Dst *) (D_800F6134 + 0x6C48);
     Src *src = D_800A9990;

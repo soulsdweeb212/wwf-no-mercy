@@ -32,6 +32,12 @@ extern SrcEntry D_800BD5A8[];
 extern u8 D_800F5E24[];
 extern Unk800F6134 *D_800F6134;
 
+/* func_800E4218_ovl1 - name: saveBlock6E60(texts)
+ *
+ * Packs into +0x6E60 of the save image (0xF9 bytes, cleared first) two 20-char texts from texts (+0 and +0x16, as 7-bit
+ * characters), its bytes 0x2C to 0x2E, and the 15 records of D_800BD5A8 (14 bytes each: a byte, a packed entry
+ * func_800E40B8_ovl1, a fields record func_800E27A0_ovl1); then saves the image (func_80004EE8).
+ */
 void func_800E4218_ovl1(u8 *arg0) {
     Unk800F6134 *base = D_800F6134;
     DstEntry *dst;

@@ -2,6 +2,10 @@
 
 typedef struct { u32 w0, w1; } G;
 
+/* func_800E0454_ovl1 - name: gfxSetPictureImageRows(dl, is8Bit, width, height, texels, palette)
+ *
+ * As func_800E0230_ovl1, with the tile's line size taken from height.
+ */
 void func_800E0454_ovl1(G **dl, s32 f, s32 w, s32 h, u32 t, u32 p) {
     G *g = *dl;
 

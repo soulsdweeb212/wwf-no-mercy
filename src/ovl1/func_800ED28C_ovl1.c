@@ -46,6 +46,12 @@ extern S80097EC0 D_80097EC0;
 extern S800A9478 D_800A9478;
 extern u16 D_800F8E90[][14];
 
+/* func_800ED28C_ovl1 - name: startRun()
+ *
+ * Starts a run of row D_800A9478 + 0x101 with the chosen wrestlers: clears the run's fields, puts the chosen wrestler
+ * (and the partner for kinds 1 and 6) in slots 0 and 1 and their opponents' defaults in 2 and 3 (from rowPickCode or
+ * func_800EBF70_ovl1), picks the first match (func_800ED130_ovl1), clears the results, and returns 0x17.
+ */
 s32 func_800ED28C_ovl1(void) {
     s32 r;
     s32 s;

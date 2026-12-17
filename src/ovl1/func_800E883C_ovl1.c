@@ -11,6 +11,11 @@ typedef struct {
 void func_800DD5A4_ovl1(s32, s32, s32, s32, s32);
 extern Unk800F8B28 *D_800F8B28[];
 
+/* func_800E883C_ovl1 - name: drawScreenTexts(screen)
+ *
+ * Draws the fixed texts of screen screen (below 0x1A): the list D_800F8B28[screen], entries of key, x, y, a fourth
+ * value and flags, ended by a key of 0, each through func_800DD5A4_ovl1.
+ */
 void func_800E883C_ovl1(u32 arg0) {
     Unk800F8B28 *p;
 

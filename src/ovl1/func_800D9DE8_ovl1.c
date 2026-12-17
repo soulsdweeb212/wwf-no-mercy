@@ -9,6 +9,15 @@ void func_800D9CC0_ovl1(s16);
 extern Tbl D_80103240;
 extern u8 D_80103870[];
 
+/* func_800D9DE8_ovl1 - name: listLockedItems(kind, item, out)
+ *
+ * Writes into out, once each, what the unlock table of kind still keeps locked (unlockState, func_800D9AB0_ovl1,
+ * answers 0): the item of every entry whose sub is -1, and the sub of every entry for item. Returns how many it
+ * wrote; 0 for a kind of 9 or more or when out is NULL.
+ *
+ * Worth knowing:
+ *   - Kind 4 with item 0x10 uses the table of kind 5, as unlockState does. Overlay 5's functions call it.
+ */
 s32 func_800D9DE8_ovl1(s32 arg0, s32 arg1, s16 *arg2) {
     s16 x = arg0;
     Tbl tbl = D_80103240;

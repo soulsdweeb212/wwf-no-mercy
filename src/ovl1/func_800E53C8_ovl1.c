@@ -8,6 +8,10 @@ extern s32 D_800F6138;
 extern s32 D_80104B60;
 extern s32 D_80104BC8;
 
+/* func_800E53C8_ovl1 - name: pakStartWithBus(channel)
+ *
+ * pakStart (func_800E5324_ovl1) between taking and freeing the bus, without forgetting the open channel.
+ */
 s32 func_800E53C8_ovl1(s32 arg0) {
     s32 ret;
     s32 err;

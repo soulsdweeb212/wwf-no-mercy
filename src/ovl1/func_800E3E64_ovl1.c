@@ -12,6 +12,11 @@ extern u8 D_800A958B;
 extern u8 D_800AA044[];
 extern u8 *D_800F6134;
 
+/* func_800E3E64_ovl1 - name: saveBlock6F90()
+ *
+ * The other way of loadBlock6F90 (func_800E3DD0_ovl1): clears the block, packs it, and saves the image
+ * (func_80004EE8). The fields record's layout is 4 when bit 6 or bit 4 of D_800A957C is set, 1 for bit 1, else 0.
+ */
 void func_800E3E64_ovl1(void) {
     u8 *base = D_800F6134;
     u8 *p = base + 0x6F90;

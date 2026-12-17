@@ -60,6 +60,15 @@ void func_80117D04_ovl2(s32, Obj *, Evt *, s32);
 extern Obj *D_80106128;
 extern Evt D_8014B6B8[4];
 
+/* func_80117DA8_ovl2 - name: updateWrestlerPaths()
+ *
+ * For each of the four wrestlers whose path record (D_8014B6B8) holds a script, advances the script by a frame: after
+ * the step's frame count it moves to the next step, which can set his place, his animation (+0x2FE) and how he moves
+ * (+0x300); func_80117D04_ovl2 applies it. A wrestler without a script gets +0x308 = 0x80.
+ *
+ * Worth knowing:
+ *   - The script word of D_8014B6B8 is a number or an address; the N64 tells an address by its sign.
+ */
 void func_80117DA8_ovl2(void) {
     Obj *p;
     Evt *q;

@@ -29,6 +29,11 @@ extern Node D_801055C0;
 extern u8 D_80131230[];
 extern Unk80150640 D_80150640[32];
 
+/* func_8011D4F8_ovl2 - name: initSceneModels()
+ *
+ * Sets up the node D_801055C0 and the 32 scene models of D_80150640 as its hidden children, each with an empty display
+ * list and no siblings yet.
+ */
 void func_8011D4F8_ovl2(void) {
     f32 m[4][4];
     Unk80150640 *p;

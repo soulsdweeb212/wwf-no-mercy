@@ -13,6 +13,16 @@ extern s32 D_800A93C4;
 extern s32 D_80104BF4;
 extern s32 D_80104BF8;
 
+/* func_800E91D0_ovl1 - name: drawPakFileList(cursorStep)
+ *
+ * Draws the list of the Controller Pak's files: up to 8 rows from first (scrolled to keep D_800A93C4 in view), each
+ * with its number, its name (func_800E514C_ovl1) and its size in pages (func_800E518C_ovl1 / 256), the free pages
+ * (func_800E51E0_ovl1 / 256), the files left (func_800E51D4_ovl1 - func_800E51C8_ovl1), the title D_80104BF8 +
+ * 0xF5CA, the cursor 0xF15B, or a message when there are none.
+ *
+ * Worth knowing:
+ *   - That the files are the Controller Pak's is inferred from func_800E4F80_ovl1's PakFile records.
+ */
 void func_800E91D0_ovl1(s32 arg0) {
     s32 n = func_800E51C8_ovl1();
     s32 first;

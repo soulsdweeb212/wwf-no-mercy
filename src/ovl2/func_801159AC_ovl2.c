@@ -51,6 +51,11 @@ extern u8 D_F3780[];
         GW(g++, 0x02140006, VST(p->unk10, p->unkE)); \
         GW(g++, 0x07000206, 0x604);
 
+/* func_801159AC_ovl2 - name: drawZoomingTexts(gfx, picture)
+ *
+ * Draws three texts (entries 8, 7 and 9 of the table D_8012ED20) side by side around (+0xE0, +0xE2): the middle one
+ * zooming in during the first 16 steps of +0xE6, the right one pulsing; all fade out from step 0x3C on.
+ */
 void func_801159AC_ovl2(Gfx **arg0, Unk801159AC *arg1) {
     s32 x[4];
     s32 y[4];

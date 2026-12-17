@@ -2,6 +2,11 @@
 
 typedef struct { u32 w0, w1; } G;
 
+/* func_800E0230_ovl1 - name: gfxSetPictureImage(dl, is8Bit, width, texels, palette)
+ *
+ * Loads the palette as func_800DF994_ovl1 does, then sets the texels as the texture image and tile 0's format, but
+ * loads no texels (inferred: the caller loads the part it draws, with a LOADTILE of its own).
+ */
 void func_800E0230_ovl1(G **dl, s32 f, s32 w, u32 t, u32 p) {
     G *g = *dl;
 

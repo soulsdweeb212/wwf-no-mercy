@@ -12,7 +12,10 @@ extern Entry D_80104D30[];
 extern s32 D_80105B70;
 extern s32 D_80106140;
 
-/* Releases every used entry of D_80104D30; with arg0 set, also frees the two blocks. */
+/* func_800DF608_ovl1 - name: menuCacheFreeAll(freeBlocks)
+ *
+ * Frees every used cache entry; with freeBlocks set, also frees the two blocks of the second and third tables.
+ */
 void func_800DF608_ovl1(s32 arg0) {
     Entry *e;
     s32 i;

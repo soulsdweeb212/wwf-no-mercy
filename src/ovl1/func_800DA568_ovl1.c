@@ -31,6 +31,12 @@ extern Unk801059E0 D_801059E0[];
 extern s32 D_801064C0;
 extern s32 D_8010651C;
 
+/* func_800DA568_ovl1 - name: frontEndDraw()
+ *
+ * Draws a frame: the camera (func_800E2388_ovl1), the scene, the pages, loads what the cache claimed
+ * (func_800DF744_ovl1), hands the frame record to the drawing thread (func_80003050) and keeps its buffer's address
+ * in D_8010651C for the next frame.
+ */
 void func_800DA568_ovl1(void) {
     s32 i;
 

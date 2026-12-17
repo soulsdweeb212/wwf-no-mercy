@@ -11,6 +11,11 @@ void func_80002DE4(s32, s32, s32, s16);
 extern s16 D_800619B4;
 extern s32 *D_80061D40[];
 
+/* func_80004B7C - name: flashLoadChunk(page, chunk, size)
+ *
+ * Reads flash page `page` (func_80004148) and copies its bytes (up to 0x78) into chunk `chunk` of the save image.
+ * Returns func_80004148's result: 0, or -1 when the page did not read back with its checksum.
+ */
 s16 func_80004B7C(s16 a, s16 b, s16 c) {
     s32 r;
     s16 n = c;

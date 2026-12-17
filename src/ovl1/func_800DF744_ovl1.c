@@ -23,6 +23,12 @@ extern s32 D_80105B70;
 extern Entry D_80105EA8[];
 extern s32 D_80106140;
 
+/* func_800DF744_ovl1 - name: menuCacheLoad()
+ *
+ * Loads every resource that the three tables have claimed but not loaded: in the cache, into a new heap block of the
+ * resource's size; in the second and third tables, into their rows of the blocks D_80106140 and D_80105B70. Clears
+ * each one's "not loaded yet" flag. Stops at the first resource it cannot allocate or load.
+ */
 void func_800DF744_ovl1(void) {
     S80003BD0 sp10;
     S80003BD0 sp20;

@@ -25,6 +25,11 @@ extern Unk80150640 D_80150640[];
 extern s16 D_801525B4;
 extern s16 D_801525B6;
 
+/* func_8011DAFC_ovl2 - name: buildSceneModelLists(arg0)
+ *
+ * Builds the display lists of the scene models in use into the buffer at D_8014E638 (func_8011CF50_ovl2), or gives
+ * a model the empty list when it is off; then plays the sound one of them asked for (D_801525B6).
+ */
 void func_8011DAFC_ovl2(s32 arg0) {
     Unk80150640 *p;
     s32 i;

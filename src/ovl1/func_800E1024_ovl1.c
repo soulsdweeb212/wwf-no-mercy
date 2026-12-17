@@ -28,6 +28,10 @@ typedef struct {
 void func_8000A3B8(G **);
 Img *func_800DF4D0_ovl1(s32, s32);
 
+/* func_800E1024_ovl1 - name: loadNumber(gfx, number, flags)
+ *
+ * As func_800E0E04_ovl1 for a number drawn as digits (its low 22 bits).
+ */
 Img *func_800E1024_ovl1(G **arg0, s32 arg1, s32 arg2) {
     G *g = *arg0;
     u32 k0;

@@ -7,6 +7,15 @@ extern void func_800015A4(int, unsigned short);
 extern void func_80035040(char *, float, float, float, float, float, float, int, float, int);
 extern void func_800359D0(char *, unsigned short *, float, float, int, float, float);
 
+/* func_8000E538 - name: cameraSetPerspective(frame, fovy, aspect, near, far, scale, eyeX, eyeY, eyeZ, atX, atY, atZ)
+ *
+ * Builds a frame record's projection (func_800359D0, guPerspectiveF) and view (func_80035040, guLookAtF, up 0, 1, 0)
+ * and hands them to the record (func_80001580, func_800015A4). Keeps the eye and the target in D_800698D0 to
+ * D_800698E4.
+ *
+ * Worth knowing:
+ *   - The C declares near an int; it holds the float's bits (a3), which func_800359D0 takes as its float near.
+ */
 void func_8000E538(int arg0, float arg1, float arg2, int arg3, float arg4, float arg5, float arg6, float arg7, float arg8, float arg9, float arg10, float arg11) {
     unsigned short sp28;
     D_800698D0 = arg6;

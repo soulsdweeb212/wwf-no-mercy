@@ -9,6 +9,10 @@ typedef struct Unk800F0BA4 {
 
 s32 func_800F0C50_ovl1(u8, s32, s32, s16);
 
+/* func_800F0D58_ovl1 - name: drawFontText(slot)
+ *
+ * Draws each character of slot's text into its image (+4) with func_800F0C50_ovl1, moving right by each glyph's width.
+ */
 void func_800F0D58_ovl1(Unk800F0BA4 *data) {
     s32 w;
     s32 x;

@@ -63,6 +63,12 @@ typedef struct {
 
 Tex *func_801108A8_ovl2(s32, u8 **, u8 **);
 
+/* func_801108F8_ovl2 - name: openingLoadPicture(gfx, id)
+ *
+ * Writes the commands that load the picture id's palette and texels into the RDP's texture memory: a palette of 256
+ * colours and 8-bit texels when the picture has 8 bits a texel, else 16 colours and 4-bit texels. Returns the
+ * picture's header (its width and height are read by the callers), or NULL when there is no such picture.
+ */
 Tex *func_801108F8_ovl2(Gfx **arg0, s32 arg1) {
     Gfx *g = *arg0;
     u8 *img;

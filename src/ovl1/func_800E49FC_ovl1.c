@@ -16,6 +16,13 @@ extern s32 D_80104BCC;
 extern u8 *D_80104BD0;
 extern u8 *D_80104BD4;
 
+/* func_800E49FC_ovl1 - name: openSave()
+ *
+ * Allocates the save's heap block (0x9F40 bytes: the flash image at its start, D_80104BD0 the Controller Pak's image
+ * at +0x7800, D_80104BD4 at +0x9B00), opens the flash save (func_80004C28, 0x7170 bytes) and loads it
+ * (func_80004DD8). When the flash cannot be read it makes a new save (func_800E49B0_ovl1); when it was new it fills
+ * the defaults (func_800E45A0_ovl1).
+ */
 void func_800E49FC_ovl1(void) {
     u8 *buf;
     s32 ret;

@@ -36,6 +36,12 @@ extern struct {
     S80159F7C *unk10;
 } D_80159F6C;
 
+/* func_800EEFE0_ovl1 - name: runMatchResult(winner)
+ *
+ * Handles the result of a match of the run by D_80097EC0 + 0x16, where winner is compared with D_80159F6C + 0x10
+ * (k = 0 when they are the same): marks the record (+0xD2 bit 0), sets up the next match (setupMatchEntrants), saves
+ * (func_800ECFFC_ovl1), or goes back (D_800A872C = 0x2A). Returns 0x17 or the next state.
+ */
 s32 func_800EEFE0_ovl1(S80159F7C *arg0) {
     s32 pad[50];
     s32 r = 0x17;

@@ -24,6 +24,15 @@ typedef struct {
 void func_800DB2A4_ovl1(Gfx **, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 Tex *func_800F068C_ovl1(s32, s32 *, u8 **);
 
+/* func_80111CCC_ovl2 - name: drawSpinningPicture(gfx, picture)
+ *
+ * Draws picture +0xEC of overlay 1's set of 60 (func_800F068C_ovl1) rotated and scaled at the centre of the screen
+ * (func_800DB2A4_ovl1), its palette loaded first. +0xE4 is the size, +0xE6 squeezes it.
+ *
+ * Worth knowing:
+ *   - func_800F068C_ovl1 is defined to return nothing and to take its out-parameters as s32s; the N64 caller reads
+ *     the picture it leaves in v0.
+ */
 void func_80111CCC_ovl2(Gfx **arg0, Unk80111CCC *arg1) {
     s32 tex;
     u8 *pal;

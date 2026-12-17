@@ -7,6 +7,10 @@ void bzero(s32, s32);
 
 void func_800083BC(s32 a, u8 *buf, s32 n);
 
+/* func_80008468 - name: unpackText7(chars, packed, count)
+ *
+ * The other way of packText7 (func_800083BC): reads count 7-bit characters from packed into chars, one byte each.
+ */
 void func_80008468(s8 *buf, s32 x, s32 n) {
     s32 st;
     s32 sz = (n * 7 + 7) / 8;

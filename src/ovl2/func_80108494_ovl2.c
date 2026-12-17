@@ -12,6 +12,15 @@ s32 func_800E0680_ovl1(s32, s32 *, s32 *);
 void func_801085AC_ovl2(Gfx **, s32, s32, s32);
 extern u8 D_F3748[];
 
+/* func_80108494_ovl2 - name: drawBackgroundPair(gfx, topPicture, underPicture, topAlpha)
+ *
+ * Draws the background (func_801085AC_ovl2): when topAlpha is below 0xFF, underPicture first at full alpha, then
+ * topPicture over it at topAlpha (inferred: a cross-fade); otherwise topPicture alone. When neither picture is
+ * found it fades the screen to black (func_800DE14C_ovl1, -0x100).
+ *
+ * Worth knowing:
+ *   - func_800E0680_ovl1 gives each picture's header, texels and palette; the N64 keeps the two addresses in an s32[2].
+ */
 void func_80108494_ovl2(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 size[2];
     Gfx *g = *arg0;

@@ -46,6 +46,11 @@ extern s32 D_80131950[];
 extern s16 D_801525B6;
 extern s16 D_801525B8;
 
+/* func_8011C440_ovl2 - name: drawSceneModel(gfx, model)
+ *
+ * Draws a scene model by its kind (its info record's +0x02): models of D_801318A0, sparks, and the extra models
+ * D_801318D0, D_801318F0 and D_80131950, some with sounds and quads (func_8011B6A8_ovl2) at chosen frames.
+ */
 void func_8011C440_ovl2(Gfx **arg0, Spark *arg1) {
     Gfx *g = *arg0;
     s32 n;

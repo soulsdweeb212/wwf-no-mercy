@@ -70,6 +70,11 @@ extern u8 D_12E2A8[];
 extern u8 D_F3748[];
 extern u8 D_F3780[];
 
+/* func_801152E8_ovl2 - name: drawPictureSpiral(gfx, picture)
+ *
+ * Draws picture 0xEC +0xE6 times along a spiral around (+0xE0, +0xE2): each copy turned a little further and a step
+ * closer to the centre.
+ */
 void func_801152E8_ovl2(Gfx **arg0, Unk801152E8 *arg1) {
     u8 *tex;
     s32 pal;

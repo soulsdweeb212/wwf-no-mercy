@@ -8,7 +8,11 @@ typedef struct {
 } Entry;
 extern Entry D_80104D30[];
 
-/* Counts the 128 entries of D_80104D30 whose first word is -1 (arg0 == 0) or whose second word is 0. */
+/* func_800E1768_ovl1 - name: menuCacheCount(countNoData)
+ *
+ * With countNoData 0, the number of free cache entries (key -1); otherwise the number whose data is 0 (free, or
+ * claimed and not loaded yet).
+ */
 s32 func_800E1768_ovl1(s32 arg0) {
     Entry *e = D_80104D30;
     s32 free = 0;

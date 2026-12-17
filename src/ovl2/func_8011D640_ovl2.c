@@ -20,6 +20,14 @@ extern s32 D_8014E634;
 extern s16 D_80152708[16];
 extern s16 D_80152728[16];
 
+/* func_8011D640_ovl2 - name: initSceneGraphics()
+ *
+ * Sets up the opening's models and quads (func_8011D4F8_ovl2, func_8011B224_ovl2 under D_801055C0), the small
+ * picture cache (func_8011B190_ovl2), the light colour and the models' buffers.
+ *
+ * Worth knowing:
+ *   - The N64 passes an unset local as a second argument to both set-up functions, which do not read it.
+ */
 void func_8011D640_ovl2(void) {
     f32 m[4][4];
     s32 x;

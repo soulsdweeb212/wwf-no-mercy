@@ -16,6 +16,11 @@ s32 func_8000AA24(s16, s16);
 s32 func_8000B530(s16, s16);
 void func_8001AC44(s32, void *);
 
+/* func_8011E510_ovl2 - name: unpackWrestlerLooks(wrestler)
+ *
+ * Unpacks the looks of the wrestler's costume (func_8000B530 finds its packed data, func_8001AC44 unpacks it into
+ * +0x2AF) and stores his height (func_8000AA24) at +0x2F0 (inferred: height).
+ */
 void func_8011E510_ovl2(Ent *ent) {
     func_8001AC44(func_8000B530(ent->unk264, ent->unk26C) + 0x31, ent->unk2AF);
     ent->unk2F0 = func_8000AA24(ent->unk264, ent->unk26C);

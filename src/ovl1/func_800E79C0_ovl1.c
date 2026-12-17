@@ -4,6 +4,10 @@ void func_800082A8(u16, u8, s32, s32 *);
 u16 func_80008350(u8, s32, s32 *);
 extern u8 D_800F6390[];
 
+/* func_800E79C0_ovl1 - name: packValues36(values, packed, write)
+ *
+ * Packs (write not 0) or unpacks the 0x36 16-bit values at values, value i in D_800F6390[i] bits.
+ */
 void func_800E79C0_ovl1(u16 *arg0, s32 arg1, s32 arg2) {
     s32 sp10;
     s32 i;

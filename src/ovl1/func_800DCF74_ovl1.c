@@ -21,6 +21,10 @@ void func_8000A3B8(Gfx **);
 void func_800DCD28_ovl1(Gfx **, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 Img *func_800DF3BC_ovl1(s32, s32);
 
+/* func_800DCF74_ovl1 - name: drawTextWiped(gfx, text, x, y, fade, flags, place)
+ *
+ * Draws a text uncovered by fade (func_800DCD28_ovl1).
+ */
 void func_800DCF74_ovl1(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     Gfx *g = *arg0;
     Img *img;

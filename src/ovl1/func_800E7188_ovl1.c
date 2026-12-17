@@ -8,6 +8,14 @@ extern s32 D_800F87F8;
 extern s32 D_800F87FC;
 extern s32 D_800F8800;
 
+/* func_800E7188_ovl1 - name: fetchTextBanks()
+ *
+ * Fetches the six text banks, resources 0x6A to 0x6F, through overlay 1's cache (func_800DF3BC_ovl1) into D_800F87EC
+ * to D_800F8800. Returns 0 as soon as one is not ready, -1 when all six are.
+ *
+ * Terms:
+ *   text bank   a resource that starts with 16-bit offsets and holds texts after them (func_800E83A0_ovl1).
+ */
 s32 func_800E7188_ovl1(void) {
     s32 ret;
 

@@ -63,6 +63,13 @@ extern u8 D_800F8D98[];
 extern E800FBE72 D_800FBE72[];
 extern u16 D_801064C4;
 
+/* func_800EE640_ovl1 - name: setupRunMatch()
+ *
+ * Sets up the current match of the run from its record (D_80097EC0 + 0x54): the rule flags D_800A9478 + 0x104 by its
+ * kind (+0xD), the entrants (pickEntrant, or func_800EE3EC_ovl1 for 5 or more), the lists D_800BD4D0 and D_800BD5A2,
+ * the champion slot D_800AA084, the place D_800BD5A0 and D_800A10F1 (func_800EE3C4_ovl1), D_801064C4, the ring
+ * (func_800E2BC0_ovl1) and overlay 3's func_80135728_ovl3(0).
+ */
 void func_800EE640_ovl1(void) {
 
     E58 *p = &D_80097EC0.unk58[D_80097EC0.unk10 - 1];

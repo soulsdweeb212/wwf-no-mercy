@@ -25,7 +25,10 @@ void bzero(void *, s32);
 void func_800082A8(u16, u8, void *, s32 *);
 void func_800083BC(void *, void *, s32);
 
-/* packs a record; the other way is func_800E28C8_ovl1 */
+/* func_800E299C_ovl1 - name: packCostume(packed, costume)
+ *
+ * The other way of unpackCostume (func_800E28C8_ovl1): packs a costume's 78-byte record into 0x44 bytes.
+ */
 void func_800E299C_ovl1(Packed *packed, Rec *rec) {
     s32 pos;
 

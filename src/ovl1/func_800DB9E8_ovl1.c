@@ -11,8 +11,16 @@ void func_800DB0D0_ovl1(Gfx **, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_800E1448_ovl1(Gfx **, void *, s32, s32, s32, s32, s32, s32, s32);
 extern u8 D_F3748[];
 
-/* Draws a texture over a rectangle, one textured quad per 64x48 (or 64x24) tile, and leaves out tiles that lie off the
- * 480x240 screen. Revenge's buildTiledTextureDisplayList. */
+/* func_800DB9E8_ovl1 - name: drawPictureScaled(gfx, texels, fmt, x, y, width, height, drawWidth, drawHeight, texWidth)
+ *
+ * Draws a picture of width by height texels over the rectangle from (x, y), drawWidth by drawHeight: tile by tile, 64
+ * by 48 texels (24 rows when fmt is not 0), each loaded by func_800E1448_ovl1 and drawn as one quad
+ * (func_800DB0D0_ovl1). Tiles wholly off the 480 by 240 screen, and tiles of no size, are left out.
+ *
+ * Worth knowing:
+ *   - fmt as in func_800DB2A4_ovl1. Many drawing functions of overlays 1 and 2 use it for scaled pictures and texts.
+ *   - WCW/nWo Revenge has the same routine (buildTiledTextureDisplayList, as the older comment here named it).
+ */
 void func_800DB9E8_ovl1(Gfx **arg0, void *tex, s32 fmt, s32 x, s32 y, s32 width, s32 height, s32 drawWidth, s32 drawHeight, s32 texWidth) {
     Gfx *g = *arg0;
     f32 scaleY = (f64)drawHeight / height;

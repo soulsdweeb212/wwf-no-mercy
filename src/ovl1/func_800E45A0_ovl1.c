@@ -47,6 +47,12 @@ extern u8 D_800F5E04[];
 extern u8 D_800F5E14[];
 extern u8 *D_800F6134;
 
+/* func_800E45A0_ovl1 - name: resetSaveImage()
+ *
+ * Fills the flash save image with the game's defaults: every wrestler's costumes and records, the options and rules
+ * (D_800F5E14), the blocks at 0x6B67 (func_800E2C7C_ovl1 afterwards), 0x6B83, the teams (func_800E3020_ovl1), the 14
+ * fields records (from the built-in ones), and clears or marks empty (0xFF) the rest.
+ */
 void func_800E45A0_ovl1(void) {
     u8 sp10[0x10];
     RecA *rec = (RecA *)D_800F6134;

@@ -71,6 +71,10 @@ typedef struct {
 
 u8 *func_8011BF68_ovl2(s32, s32);
 
+/* func_8011CB80_ovl2 - name: drawModelTextured(gfx, model, frame)
+ *
+ * Loads the texture of the model's frame and calls the model's display list.
+ */
 void func_8011CB80_ovl2(Gfx **arg0, Spr *arg1, s32 arg2) {
     Gfx *g = *arg0;
     u8 *tex = func_8011BF68_ovl2(arg1->unk4->unkA + arg2, arg1->unk4->unkC);

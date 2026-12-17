@@ -4,6 +4,14 @@ void func_800082A8(u16, u8, s32, s32 *);
 u16 func_80008350(u8, s32, s32 *);
 extern u8 D_800F6B6C[];
 
+/* func_800E77D8_ovl1 - name: packMoveValues(values, packed, write)
+ *
+ * Packs (write not 0) or unpacks the 0xB0 16-bit values at values into or from the bit stream packed: each as its low
+ * bits, as many as byte 0 of its 5-byte row of D_800F6B6C says, then its top three bits (bits 13 to 15).
+ *
+ * Worth knowing:
+ *   - The values are those of D_8010665C (func_8000ABC8 builds them: a move's number, three flags on top) (inferred).
+ */
 void func_800E77D8_ovl1(u16 *arg0, s32 arg1, s32 arg2) {
     s32 sp10;
     u16 *q;

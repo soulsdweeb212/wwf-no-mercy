@@ -24,7 +24,12 @@ void bcopy(void *, void *, s32);
 s16 func_80008350(u8, void *, s32 *);
 void func_80008468(void *, void *, s32);
 
-/* unpacks a record; the other way is func_800E299C_ovl1 */
+/* func_800E28C8_ovl1 - name: unpackCostume(packed, costume)
+ *
+ * Unpacks a costume's record (78 bytes, func_8000B4B8's) from its 0x44 packed bytes: three 7-bit texts (20, 10 and 16
+ * characters, func_80008468), 0x17 bytes copied as they are, and four fields of the bit stream at +0x29 whose widths
+ * are in D_800F5E50 (a 16-bit one, then three bytes).
+ */
 void func_800E28C8_ovl1(Packed *packed, Rec *rec) {
     s32 pos;
 

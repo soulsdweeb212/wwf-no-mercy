@@ -9,6 +9,22 @@ void func_800D9CC0_ovl1(s16);
 extern Tbl D_80103240;
 extern u8 D_80103870[];
 
+/* func_800D9AB0_ovl1 - name: unlockState(kind, item, sub)
+ *
+ * Whether item (and sub) of a kind is open, by the unlock table of that kind: loads the table (func_800D9CC0_ovl1,
+ * resource D_80103240[kind]) and walks its entries of three big-endian 16-bit values (item, sub, flag), up to an entry
+ * whose three values are all negative. Returns 1 when an entry for item with this sub (or with sub -1) has its flag
+ * set (func_800D9A5C_ovl1), 0 when there are such entries but none has its flag set, and 2 when there is none.
+ * Returns 0 for a kind of 9 or more, and 2 for a negative item.
+ *
+ * Terms:
+ *   flag   one of the 0xAF bits at D_800BD900 + 0x10 (func_800D9A5C_ovl1 reads one, func_800D9A10_ovl1 sets one),
+ *          which the save keeps (func_800E2C44_ovl1).
+ *
+ * Worth knowing:
+ *   - Kind 4 with item 0x10 is looked up as kind 5 with item sub.
+ *   - That the flags unlock things is inferred: func_80025BA8 and overlays 3 and 5 ask, func_800ED210_ovl1 sets.
+ */
 s32 func_800D9AB0_ovl1(s32 arg0, s32 arg1, s32 arg2) {
     s16 x = arg0;
     s16 y = arg1;

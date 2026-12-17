@@ -11,6 +11,15 @@ extern s32 D_80104BC8;
 extern s32 D_80104BCC;
 extern s32 D_80106658;
 
+/* func_800E4E6C_ovl1 - name: pakFindSaveFile(channel)
+ *
+ * Selects the Controller Pak of port channel (func_800E4E1C_ovl1) and finds the game's file on it (osPfsFindFile:
+ * company 0x3738, game code 0x4E573445; its number in D_80104BCC). When another pak has been put in since the last
+ * start (error 2, PFS_ERR_NEW_PACK), it starts the pak again and searches once more. Returns 0, or the libultra error.
+ *
+ * Worth knowing:
+ *   - The N64 C calls func_800E4E1C_ovl1 without an argument; channel stays in a0.
+ */
 s32 func_800E4E6C_ovl1(s32 arg0) {
     D_80106658 = 0;
     D_80104BC8 = func_800E4E1C_ovl1();

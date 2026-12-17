@@ -3,6 +3,15 @@
 typedef struct { u32 w0, w1; } G;
 extern char D_45830[], D_45860[];
 
+/* func_8000A3B8 - name: gfxLoadTextPalette(gfx)
+ *
+ * Writes at *gfx a call of the display list D_45830 (the texts' drawing modes) and the commands that load the texts'
+ * 16-colour palette, D_45860, into the texture memory; moves *gfx past them.
+ *
+ * Terms:
+ *   D_45830, D_45860  physical addresses (the address less 0x80000000) of a list of six commands at 0x80045830 and
+ *                     of a palette at 0x80045860, in the main program's data.
+ */
 void func_8000A3B8(G **arg0) {
     G *g = *arg0;
     G *a = g++;

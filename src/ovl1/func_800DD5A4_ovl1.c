@@ -4,6 +4,16 @@ s32 func_800DD328_ovl1(s32, s32);
 s32 func_800DD490_ovl1(s32);
 s32 func_800DD520_ovl1(s32);
 
+/* func_800DD5A4_ovl1 - name: menuShow(key, x, y, itemFlags, flags)
+ *
+ * Shows key at x, y on a page of its own this frame (func_800DD490_ovl1, or func_800DD520_ovl1 when flags has bit
+ * 0x8000), fading in (func_800DD328_ovl1). A plain number (top four bits 0: a resource id or a character's code) gets
+ * the tag 0x10000000. Returns -1 when it is shown, 0 when no page or slot is free.
+ *
+ * Worth knowing:
+ *   - In C it calls func_800DD520_ovl1 and func_800DD490_ovl1 with the key alone; x, y and itemFlags reach them
+ *     unchanged in a1 to a3.
+ */
 s32 func_800DD5A4_ovl1(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 r;
 

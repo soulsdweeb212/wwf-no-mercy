@@ -10,6 +10,15 @@ extern s32 func_8000A690();
 extern s32 func_8000A958();
 extern u8 func_8000A9A8(s32);
 
+/* func_8000AD94 - name: wrestlerMoveValue(id, which)
+ *
+ * Value which of wrestler id's move values: unpackWrestlerMoves (func_8000ABC8) of his 216-byte record
+ * (func_8000B5E8) with wantValue 1.
+ *
+ * Worth knowing:
+ *   - Its C passes func_8000B5E8 no argument: id reaches it unchanged in a0.
+ *   - Declared void: func_8000ABC8's result is left in v0, where the callers (overlays 1, 2 and 3) read it.
+ */
 void func_8000AD94(s32 a, s32 b) {
     func_8000ABC8(func_8000B5E8(), 1, b);
 }

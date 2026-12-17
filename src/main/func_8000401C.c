@@ -11,6 +11,11 @@ s16 func_80003F84(void);
 typedef struct { u8 p0[8]; u8 a[8]; s32 magic; u8 p1[4]; u8 b[8]; } H;
 s32 func_80004368(H *h);
 
+/* func_8000401C - name: flashPageChecksum(page)
+ *
+ * The checksum of a page's 0x80 bytes: -1 XORed with its 32 words, word 1 (where the checksum itself is kept) taken
+ * as 0 while it runs.
+ */
 s32 func_8000401C(s32 *p) {
     s32 *q = p;
     s32 save = p[1];

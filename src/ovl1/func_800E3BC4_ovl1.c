@@ -14,6 +14,11 @@ s32 func_80008350(u8, s32, s32 *);
 extern Unk800A84F8 D_800A84F8[];
 extern u8 D_800F5E1C[];
 
+/* func_800E3BC4_ovl1 - name: unpackEntries84F8(packed)
+ *
+ * Unpacks 16 five-byte entries of bit stream into the 8-byte records of D_800A84F8: six fields with the widths of
+ * D_800F5E1C; a 5-bit 0x1F in either of the first two stands for -1.
+ */
 void func_800E3BC4_ovl1(s32 arg0) {
     Unk800A84F8 *p = D_800A84F8;
     s32 sp10;

@@ -33,6 +33,12 @@ extern S80097EC0 D_80097EC0;
 extern S800A9478 D_800A9478;
 extern E800FBE68 D_800FBE68[];
 
+/* func_800EC554_ovl1 - name: pickEntrant(match, slot)
+ *
+ * Fills entrant slot slot for match match of D_800FBE68 (four candidate codes and a value at +0xA): a special code
+ * (0x8000, 0x8001) passes the flag; else the first candidate that is not one of the run's wrestlers (D_80097EC0 +0x2C,
+ * +0x30, and +0x2E, +0x32 for kind 1). Stores it with func_800EC354_ovl1.
+ */
 void func_800EC554_ovl1(s32 arg0, s32 arg1) {
     s32 arr[4];
     E800FBE68 *p = &D_800FBE68[arg0];

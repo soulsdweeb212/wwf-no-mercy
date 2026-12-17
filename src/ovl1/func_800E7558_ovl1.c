@@ -10,6 +10,10 @@ typedef struct {
 extern u16 *D_800F8808;
 extern u8 *D_8010644C;
 
+/* func_800E7558_ovl1 - name: moveAt(id, index)
+ *
+ * The other way of findMove (func_800E74B8_ovl1): move number index among slot id's moves, or 0 past the last.
+ */
 u16 func_800E7558_ovl1(s32 arg0, s32 arg1) {
     s32 j;
     s32 n;

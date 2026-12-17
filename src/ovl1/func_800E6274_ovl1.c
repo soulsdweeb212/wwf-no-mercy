@@ -54,6 +54,17 @@ extern Ent *D_80106128;
 extern s32 D_8010649C[];
 extern u8 D_80106680;
 
+/* func_800E6274_ovl1 - name: animateMenuWrestler(index, angle)
+ *
+ * One frame of menu wrestler index: unless +0x308 is 0x80, picks his animation (+0x2F4 = lookResource(+0x2F2)),
+ * poses his model at frame +0x2F6 (func_80012130 with his place at +0x254), sets the camera height by D_801056E0
+ * (func_80014494), advances the frame, and when +0x30C is set, sets the light for his scene nodes (func_80001AA4 on
+ * D_80091CC0[index]) from the angle (low byte of angle) or from +0x312..+0x316.
+ *
+ * Worth knowing:
+ *   - The meanings of D_801056E0's values (-3, -4, -6) and of func_80014494's numbers are inferred to be screen
+ *     modes and camera heights.
+ */
 void func_800E6274_ovl1(s32 arg0, s32 arg1) {
     Ent *p = &D_80106128[arg0];
     f32 y;

@@ -26,6 +26,12 @@ void func_800E2AC0_ovl1(RecB *, u8 *);
 void func_800E4B30_ovl1(u8 *, void *, s32);
 extern Save *D_80104BD0;
 
+/* func_800E5534_ovl1 - name: pakBuildImage()
+ *
+ * Fills the Controller Pak's save image with the 0x12 wrestlers 0xB01 to 0xB12: for each, his four costumes
+ * (func_8000B834, packCostume) and his 216-byte record (func_8000B914, packWrestler), each part with its checksum, and
+ * a checksum of the whole image at its end (storeChecksum, func_800E4B30_ovl1).
+ */
 void func_800E5534_ovl1(void) {
     u8 sp10[0x50];
     u8 sp60[0xD8];

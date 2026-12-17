@@ -32,6 +32,18 @@ void _Genld(_Pft *px, char code, char *p, s16 nsig, s16 xexp);
 ldiv_t ldiv(s32 num, s32 denom);
 void *memcpy(void *, const void *, u32);
 
+/* _Ldtob - name: _Ldtob(px, code)
+ *
+ * libultra's conversion of a double to text for printf's %e, %E, %f, %g and %G: takes the value in px->v.ld, works
+ * out its digits and decimal exponent, and writes the digits into px->s for _Putfld to lay out. A missing precision
+ * becomes 6 (1 for %g when it is 0). Infinity and NaN are written as 3-letter words (D_80056648, D_8005664C).
+ *
+ * Terms:
+ *   px   the record of one conversion (Pft): its value, its text buffer s, its field counts, precision and flags.
+ *
+ * Worth knowing:
+ *   - Called only by _Putfld. _Ldunscale splits the value into its binary exponent first.
+ */
 void _Ldtob(_Pft *px, char code) {
     char buff[0x20];
     char *p;

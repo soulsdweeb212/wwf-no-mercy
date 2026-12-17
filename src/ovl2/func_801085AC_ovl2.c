@@ -62,6 +62,11 @@ typedef struct {
 void func_800DB0D0_ovl1(Gfx **, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_800E1448_ovl1(Gfx **, u8 *, s32, s32, s32, s32, s32, s32, s32);
 
+/* func_801085AC_ovl2 - name: drawFullScreenPicture(gfx, picture, texels, palette)
+ *
+ * Draws a 64x64 picture stretched over the whole screen (480 x 240): an 8-bit one in four bands of 16 rows
+ * (func_800E1448_ovl1), a 4-bit one in one load; each band or the whole as one rectangle (func_800DB0D0_ovl1).
+ */
 void func_801085AC_ovl2(Gfx **arg0, Tex *arg1, u8 *arg2, u8 *arg3) {
     Gfx *g = *arg0;
     s32 i;

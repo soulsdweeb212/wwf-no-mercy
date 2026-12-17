@@ -14,6 +14,10 @@ typedef struct {
 
 extern Slot D_8014B730[32];
 
+/* func_8011B5E8_ovl2 - name: clearSceneQuads()
+ *
+ * Marks the 32 quads of D_8014B730 free and hidden.
+ */
 void func_8011B5E8_ovl2(void) {
     Slot *p;
     s32 i;

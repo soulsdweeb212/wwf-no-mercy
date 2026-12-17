@@ -7,6 +7,10 @@ s32 func_80009E88(s32, s32);
 void func_8000A1BC(s32);
 void func_8000093C(s32);
 
+/* func_8000A358 - name: textFree(text, flags)
+ *
+ * Frees the drawn text (text, flags) if the text table has it (func_8000A1BC); returns -1, or 0 when it has not.
+ */
 s32 func_8000A358(s32 arg0, u16 arg1) {
     s32 v = func_80009E88(arg0, arg1);
     if (v == 0) return 0;

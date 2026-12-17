@@ -32,6 +32,17 @@ typedef struct Cfg {
 } Cfg;
 void func_800063BC(Cfg *, s32);
 
+/* func_800078B8 - name: unpackCreatedSettings(packed, values)
+ *
+ * Turns a created wrestler's packed settings into 0x37 16-bit values, one after the other at values: clears them,
+ * unpacks the record from packed (func_800063BC, which reads it as a bit stream), then sets each value from the
+ * record: some from which one of a group of bits of its flag word is set (value 0 from bits 0 and 1, value 1 from bits
+ * 3 to 9, value 2 from bits 10 to 12, and so on), the others from its bytes and halfwords (value 3 is a byte less 1).
+ *
+ * Worth knowing:
+ *   - Its one caller is unpackCreated (func_80005EFC). That the values are the create-a-wrestler settings is inferred
+ *     (overlay 5 calls func_80005EFC).
+ */
 void func_800078B8(s32 arg0, s16 *out) {
     Cfg cfg;
     s16 i;

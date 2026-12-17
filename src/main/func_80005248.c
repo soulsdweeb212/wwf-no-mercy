@@ -10,6 +10,15 @@ s32 func_800051A8(void);
 s32 func_80038DD0(u8 *, u8 *);
 s32 func_80039010(u8 *, s32, s32, s32, s32);
 
+/* func_80005248 - name: gbPakRead(channel, buffer, address, size)
+ *
+ * Reads size bytes of the Game Boy cartridge in the Transfer Pak of controller port `channel` (0 to 3), from
+ * cartridge address `address`, into buffer. address and size must be multiples of 0x20 and stay below 0xC000
+ * (func_8000516C). Opens the pak (func_80005034), selects the cartridge's RAM (func_800051A8), reads
+ * (osGbpakReadWrite) and checks the pak's status (osGbpakGetStatus), then frees the bus and waits a moment. Returns 0
+ * when it worked; 0x80 for bad arguments; func_80005034's bits; 8 when a libultra call failed; 0x10 when the status's
+ * bit 0 is clear (inferred: the cartridge was pulled out).
+ */
 s32 func_80005248(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 ret = 0;
     s32 i;

@@ -33,6 +33,15 @@ void func_800E665C_ovl1(s32, u16, s32, u16, s32);
 extern S800A3E48 D_800A3E48;
 extern u16 D_800F6370[];
 
+/* func_800E66E4_ovl1 - name: checkPairPicks(reset)
+ *
+ * For each of the 7 rows of D_800A3E48 + 0x68: with reset, gives a row whose +2 is 0 the default pair from
+ * D_800F6370; without, gives a row the default pair when a wrestler's text (func_8000A830 of row and costume) is
+ * empty (row 1 checks both wrestlers).
+ *
+ * Worth knowing:
+ *   - func_8003D7C0 counts a text's characters; an empty text means the pick is not valid (inferred).
+ */
 void func_800E66E4_ovl1(s32 arg0) {
     Item *p;
     s32 i;

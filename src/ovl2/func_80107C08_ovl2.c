@@ -16,6 +16,12 @@ extern s8 D_800A9578;
 extern u16 D_800A9984[];
 extern s32 D_800AA084;
 
+/* func_80107C08_ovl2 - name: findTitleHolder(id, costume)
+ *
+ * Returns which of the four slots (D_80091CB5) holds the wrestler id with costume, or D_800AA084 when the record
+ * D_800A3EB2[D_800AA084] names that wrestler in either of its two places; -1 when none does or D_800AA084 is
+ * negative (inferred: the holder of the title that the screen shows).
+ */
 s32 func_80107C08_ovl2(s32 arg0, s32 arg1) {
     s32 found;
     s32 i;

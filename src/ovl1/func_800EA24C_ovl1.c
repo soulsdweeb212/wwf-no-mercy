@@ -10,6 +10,11 @@ extern s32 D_800A9418;
 extern s16 D_800A958A;
 extern s32 D_80106610;
 
+/* func_800EA24C_ovl1 - name: runChosenListScreen()
+ *
+ * First asks question 0xF5C2 (askYesNo, with 0xF65B and 0xF65C above): no returns its answer, yes moves on (D_80106610
+ * = 1). Then shows drawChosenList with D_8009ED18 as the frame and returns showMessage(0)'s answer.
+ */
 s32 func_800EA24C_ovl1(void) {
     s32 ret;
     s32 msg;

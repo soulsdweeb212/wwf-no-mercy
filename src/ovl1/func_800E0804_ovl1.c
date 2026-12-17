@@ -10,6 +10,10 @@ typedef struct {
 void func_800DF994_ovl1(s32 *, s32, u16, u16, u16 *, u16 *);
 Tex *func_800E0760_ovl1(s32, s32);
 
+/* func_800E0804_ovl1 - name: loadRowPicture(gfx, id, row)
+ *
+ * As func_800E06D8_ovl1, for a picture kept in a row of the third table (func_800E0760_ovl1).
+ */
 Tex *func_800E0804_ovl1(s32 *arg0, s32 arg1, s32 arg2) {
     s32 g;
     Tex *t;

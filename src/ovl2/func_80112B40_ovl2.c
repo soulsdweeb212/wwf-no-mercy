@@ -88,6 +88,15 @@ extern u8 D_F36C8[];
 extern u8 D_F3748[];
 extern u8 D_F3780[];
 
+/* func_80112B40_ovl2 - name: drawPictureTrail(gfx, picture)
+ *
+ * Draws a scene picture's resource five times, from transparent to opaque, each a little larger in one direction
+ * (+0xEC bit 14 picks height or width, its low 12 bits how much), in black, red or white (flags 0x2000 and 0x4000 of
+ * its info record's +0x0A).
+ *
+ * Worth knowing:
+ *   - The texels start 0x30 bytes into the resource: after the 16-byte header and a palette of 16 colours.
+ */
 void func_80112B40_ovl2(Gfx **arg0, Unk80112B40 *arg1) {
     s32 pad[8];
     Gfx *g = *arg0;

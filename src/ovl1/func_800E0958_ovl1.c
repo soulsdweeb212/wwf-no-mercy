@@ -9,6 +9,11 @@ typedef struct {
 void func_800E0230_ovl1(s32 *, s32, u16, s32, s32);
 Tex *func_800E0680_ovl1(s32, s32 *, s32 *);
 
+/* func_800E0958_ovl1 - name: setPictureImage(gfx, key)
+ *
+ * Writes, at *gfx, the commands that load the picture key's palette and set its texels as the texture image, without
+ * loading them (func_800E0230_ovl1). Returns the picture's header, or NULL.
+ */
 Tex *func_800E0958_ovl1(s32 *arg0, s32 arg1) {
     s32 x;
     s32 y;

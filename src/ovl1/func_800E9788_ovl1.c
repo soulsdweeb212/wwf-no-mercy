@@ -13,6 +13,12 @@ extern s32 D_800A872C;
 extern s32 D_800A93C4;
 extern s32 D_80104BF8;
 
+/* func_800E9788_ovl1 - name: askDeletePakFile()
+ *
+ * Shows file D_800A93C4's name and size and the question 0xF5C5; on yes deletes it (func_800E522C_ovl1, inferred),
+ * reads the list again (func_800E511C_ovl1, func_800E4F80_ovl1) and moves the cursor to 0, or -1 when no file is
+ * left; on yes or no goes to state 0x52.
+ */
 void func_800E9788_ovl1(void) {
     func_800DD5A4_ovl1(func_800E514C_ovl1(D_800A93C4), 0x60, 0x38, 0x30, 1);
     func_800DD634_ovl1(func_800E518C_ovl1(D_800A93C4) / 256 + (D_800A93C4 << 24), 0x17C, 0x38, 0x30, 0x101);

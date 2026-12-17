@@ -29,6 +29,16 @@ extern s32 D_8014E634;
 extern Gfx *D_8014E638;
 extern u8 D_8014E640[][0x1000];
 
+/* func_8011E028_ovl2 - name: drawSceneFrame(frame)
+ *
+ * Builds this frame's display lists of the opening: picks this frame's buffer of D_8014E640, the models' lists
+ * (func_8011DAFC_ovl2), the quads (func_8011B83C_ovl2), the light for the three nodes of D_80105B80, and averages the
+ * light's brightness into D_801056D4[3]; then flips D_80132DC0.
+ *
+ * Worth knowing:
+ *   - frame is D_800F2950, which func_800DAAE8_ovl1 passes to func_800DEC64_ovl1, which passes it on unchanged in a0
+ *     (it is defined without parameters).
+ */
 void func_8011E028_ovl2(s32 arg0) {
     u8 *dl;
     Unk80105B90 *p;

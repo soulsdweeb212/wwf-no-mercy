@@ -10,6 +10,11 @@ typedef struct Entry {
 void func_8000093C(void *);
 void func_8000A1BC(void *);
 
+/* func_800DF570_ovl1 - name: menuCacheFree(entry)
+ *
+ * Frees a cache entry: a resource's bytes go back to the heap (unless it was never loaded), a text's slot to the text
+ * table (func_8000A1BC). The entry becomes free (key -1).
+ */
 void func_800DF570_ovl1(Entry *entry) {
     if (entry->unk0 >= 0) {
         if (!(entry->unkC & 1)) {

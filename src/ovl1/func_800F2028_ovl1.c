@@ -65,6 +65,12 @@ extern s16 D_801064D8;
 extern s16 D_8010660C;
 extern s16 D_801066D8;
 
+/* func_800F2028_ovl1 - name: drawRunScreen(gfx)
+ *
+ * Draws the 13 parts of the run's screen (D_80104C50): moves each to the place the layout D_80102BDC[D_8010660C] gives
+ * it and fades it in or out, then draws it by its number: the row's name, the match number, the wrestlers' names, the
+ * score box, the grid, texts of the match's record (+0x54) with a darkened box, the tries left, and others.
+ */
 void func_800F2028_ovl1(Gfx **arg0) {
     Gfx *g = *arg0;
     Item *p;

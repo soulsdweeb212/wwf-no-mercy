@@ -63,6 +63,11 @@ typedef struct {
 
 Tex *func_801108A8_ovl2(s32, u8 **, u8 **);
 
+/* func_80110CE8_ovl2 - name: openingLoadPictureWrapped(gfx, id, cms, cmt, masks, maskt)
+ *
+ * The same as func_801108F8_ovl2, with the texture's clamp/mirror flags and masks for s and t, so that the picture
+ * can repeat across a larger rectangle (func_801125E8_ovl2 and func_80116ADC_ovl2 pass masks of 6, 64 texels).
+ */
 Tex *func_80110CE8_ovl2(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     Gfx *g = *arg0;
     u8 *img;

@@ -23,6 +23,11 @@ extern u8 D_F3748[];
 extern u8 D_F3780[];
 extern u8 D_F37B0[];
 
+/* func_800DC8B8_ovl1 - name: drawTextScaled(gfx, text, x, y, scale, flags, place)
+ *
+ * Draws a text centred on x, y at scale / 255 of its size (its own size with place 0x20), stretched across by
+ * 480 / 320 when flags has 0x8000 and doubled with place 0x10, at most 0x195 wide.
+ */
 void func_800DC8B8_ovl1(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     Gfx *g = *arg0;
     Img *p = func_800DF3BC_ovl1(arg1, arg5);

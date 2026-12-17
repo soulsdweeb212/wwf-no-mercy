@@ -58,6 +58,11 @@ T *func_800DF3BC_ovl1(s32, s32);
 }
 
 
+/* func_800E129C_ovl1 - name: loadTextColumns(gfx, text, x, width)
+ *
+ * Loads the columns x to x + width - 1 of a text's image as a 4-bit texture tile (LOADTILE); returns the slot, or
+ * NULL for a key that is not a text.
+ */
 T *func_800E129C_ovl1(G **dl, s32 id, s32 x, s32 d) {
     G *g = *dl;
     T *t;

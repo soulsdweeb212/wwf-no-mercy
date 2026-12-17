@@ -16,6 +16,12 @@ extern char D_80062EB0[];
 extern s16 D_80062FE4;
 extern s16 D_80062FF0[];
 
+/* func_80004858 - name: flashUpdateChunk(chunk, link)
+ *
+ * Like flashWriteChunk (func_8000461C), but first reads the page that holds the chunk now (D_80062FF0[chunk]) and,
+ * when its bytes are the same as the image's (bcmp), keeps that page. Otherwise it writes the chunk to the next free
+ * page. Returns the chunk's page, or -1.
+ */
 s16 func_80004858(s16 arg0, s16 arg1) {
     s32 s3 = -1;
     char *s2 = D_80062C20 + arg0 * 120;

@@ -32,6 +32,20 @@ void _Putfld(Pft *, char **, char, char *);
         } \
     }
 
+/* _Printf - name: _Printf(pfn, arg, fmt, ap)
+ *
+ * libultra's core of printf: walks the format text fmt, hands each run of plain characters to the output function pfn,
+ * and for each % conversion reads its flags, width, precision and size letter (one of D_800564A0; ll counts as L),
+ * formats the next argument from ap (_Putfld) and writes it with its padding. Returns the number of characters written.
+ *
+ * Terms:
+ *   pfn   the output function: pfn(arg, text, count) takes count characters and returns the new arg, or NULL to stop.
+ *         sprintf's is func_80036B28, which copies into a buffer.
+ *   ap    where the arguments lie on the stack, after the format (the N64's va_list).
+ *
+ * Worth knowing:
+ *   - When pfn returns NULL, _Printf stops and returns the count so far.
+ */
 s32 _Printf(char *(*pfn)(char *, const char *, s32), char *arg, const char *fmt, char *ap) {
     Pft x;
     char ac[32];

@@ -12,6 +12,16 @@ extern f32 D_80133BAC;
 extern f32 D_80133BB0;
 extern s32 D_80133BB8;
 
+/* func_801089E8_ovl2 - name: aimCamera(target)
+ *
+ * Points overlay 1's camera (func_800E215C_ovl1) at a place: with target 0xFF, 500 units in front of the camera's own
+ * look (func_800E2070_ovl1); otherwise at a wrestler's place (func_800E5F64_ovl1, target & 3), or halfway between two
+ * (target bits 4 and 5), never below 0. While D_80133BB8 counts down it eases from the last place (1/64 a step).
+ *
+ * Worth knowing:
+ *   - This file declares func_800E215C_ovl1 with three floats, but its C takes the third as an s32: the float's bits
+ *     arrive in a2 and it stores them unchanged in D_801044BC, so the value survives.
+ */
 void func_801089E8_ovl2(s32 arg0) {
     f32 a[3];
     f32 b[3];

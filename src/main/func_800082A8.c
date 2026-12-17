@@ -3,6 +3,11 @@
 extern u8 D_80067C60[];
 s32 func_80007E40(u8 c, s32 unused);
 u8 *func_80007E7C(u8 *dst, u8 *src, s32 n);
+/* func_800082A8 - name: writeBits(value, bitCount, buf, bitPos)
+ *
+ * The other way of readBits (func_80008350): ORs value's low bitCount bits into the bit stream buf at bit *bitPos,
+ * and moves *bitPos on. The bytes must be clear there first (it only sets bits); callers clear the buffer with bzero.
+ */
 void func_800082A8(s32 arg0, s32 arg1, u8 *arg2, s32 *arg3)
 {
   s32 t;

@@ -10,6 +10,12 @@ typedef struct {
 s32 func_800DD2C8_ovl1(s32, s32);
 extern Unk8010581C *D_8010581C;
 
+/* func_800DD328_ovl1 - name: menuShowPage(page, flags)
+ *
+ * Asks for page to be shown this frame: if a slot already shows it with the same flags (bits 3 and up), raises its
+ * opacity by one fading step (func_800DD2C8_ovl1, at most 0xFF); otherwise gives it a free slot at the first step.
+ * Marks the slot as asked. Returns -1, or 0 when every slot is in use.
+ */
 s32 func_800DD328_ovl1(s32 arg0, s32 arg1) {
     Unk8010581C *e;
     s32 i;

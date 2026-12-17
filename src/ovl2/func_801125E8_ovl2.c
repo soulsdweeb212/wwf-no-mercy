@@ -18,6 +18,11 @@ typedef struct {
 s32 func_80036110(void);
 s32 func_80110CE8_ovl2(Gfx **, s32, s32, s32, s32, s32);
 
+/* func_801125E8_ovl2 - name: drawNoise(gfx)
+ *
+ * Covers the screen with picture 0xF3 (repeating, 64 texels a side) in rectangles of 0x50 by 0x3C, each with a random
+ * offset into the texture (func_80036110), which makes television snow (inferred).
+ */
 void func_801125E8_ovl2(Gfx **arg0) {
     Gfx *g = *arg0;
     s32 x;

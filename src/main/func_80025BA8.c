@@ -14,6 +14,15 @@ void func_800105B4(void *, s32, s32);
 
 s32 func_80025C48(s32 a);
 
+/* func_80025BA8 - name: collectLockedItems()
+ *
+ * Builds the bit set D_8009FDEA from the 0x1F items of kind 5 of overlay 1's unlock tables
+ * (func_800D9AB0_ovl1(5, i, 0)): items that are not in the table are skipped; for the others, one bit each in order,
+ * set when the item is still locked.
+ *
+ * Worth knowing:
+ *   - Called at the end of the front end (func_800DA26C_ovl1), while overlay 1 is loaded. "Unlock" is inferred.
+ */
 void func_80025BA8(void) {
     s32 n = 0;
     s32 i;

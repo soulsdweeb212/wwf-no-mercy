@@ -10,6 +10,10 @@ typedef struct {
 extern Entry D_801056F0[];
 extern u8 *D_80105B70;
 
+/* func_800E0760_ovl1 - name: menuRow2Get(id, row)
+ *
+ * As func_800DF42C_ovl1, for the third table D_801056F0: row n lies at n * 0x830 in the block D_80105B70.
+ */
 u8 *func_800E0760_ovl1(s32 arg0, s32 arg1) {
     if (arg0 == -1) {
         return NULL;

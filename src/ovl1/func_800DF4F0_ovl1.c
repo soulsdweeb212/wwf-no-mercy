@@ -10,6 +10,12 @@ typedef struct {
 UnkDF28C *func_800DF28C_ovl1(s32);
 void func_8000A1BC(s32);
 
+/* func_800DF4F0_ovl1 - name: menuCacheAddText(slot)
+ *
+ * Puts an already drawn text's slot into the cache, as func_800DF344_ovl1 does for a text it draws: finds the entry
+ * whose key is the slot's address and counts one more use, or claims a free one (2 uses, flag "text"). Returns the
+ * slot, or NULL when the cache is full (it then frees the slot).
+ */
 s32 func_800DF4F0_ovl1(s32 arg0) {
     UnkDF28C *p;
 

@@ -9,6 +9,15 @@ typedef struct {
 extern u16 *D_800F8808;
 extern u8 *D_8010644C;
 
+/* func_800E80E0_ovl1 - name: countInGroups(group, n)
+ *
+ * Steps through the four entries of group group (bytes of D_8010644C at group * 4), each a count read from resource
+ * 0x68 (the u16 at entry * 4 + 4), and returns the place where the running count reaches n, less the entry's
+ * number; 0 when it never does.
+ *
+ * Worth knowing:
+ *   - What the groups and counts are is not known.
+ */
 s32 func_800E80E0_ovl1(s32 arg0, s32 arg1) {
     s32 pad[1];
     s32 n;

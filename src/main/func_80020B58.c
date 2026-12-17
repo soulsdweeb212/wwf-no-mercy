@@ -35,6 +35,19 @@ void func_8000CA18(void *, s16, s16);
 void func_8000D3F8(void *, void *);
 void func_80002268(void *);
 
+/* func_80020B58 - name: arenaStageSwitch(stage, scale, place)
+ *
+ * Switches the scene from the stage loaded now (D_80083FDE) to stage, unless they are the same: frees what the old one
+ * had (inferred: func_8002173C(0), then func_800030F4), then for each part frees the old stage's models and loads the
+ * new one's, at place (x, y, z, and a turn in its fourth float) and scale: the main mesh D_8007D7B0 (another list when
+ * bit 0x200000 of D_800A9950 is set), a second part D_8007E868, two groups of parts D_800836D8 and D_80083B78, and two
+ * lists of textured nodes D_8007EC60 and D_80082D40 (stages 11 and 14 place theirs apart). Parts a stage lacks are
+ * hidden. Updates the matrices, clears D_80083FD8, D_80083FDC, D_80083FE0 and D_80083FE2, and keeps stage in
+ * D_80083FDE.
+ *
+ * Worth knowing:
+ *   - func_8001F2D8 is its twin for the first stage, with nothing to free. Called by switchArena (func_8001B3E4).
+ */
 void func_80020B58(s16 id, f32 scale, Vec *pos) {
     f32 m20[16], m60[16], mA0[16];
     u8 spEF;

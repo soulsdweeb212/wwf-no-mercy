@@ -37,6 +37,12 @@ extern u8 D_102C90[];
 extern u8 D_102CF8[];
 extern u8 D_102D38[];
 
+/* func_800F1B90_ovl1 - name: drawRunGrid(gfx, x, y, alpha)
+ *
+ * Draws the grid of the run's rows sliding in by alpha: its frame (picture 0x4483), and with picture 0x1DB each row's
+ * cells (D_80106374[row] of them, 32 wide) and marks: the current match (D_80097EC0 + 0x14), the cell in +0xBC, and
+ * open cells (func_800ECCA0_ovl1), clipped to the grid.
+ */
 void func_800F1B90_ovl1(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3) {
     Gfx *g;
     s32 x;

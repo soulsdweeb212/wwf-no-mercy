@@ -27,6 +27,16 @@ extern s32 D_80104C00;
 extern s16 D_801581C0;
 extern s16 D_8015832C;
 
+/* func_800E8F74_ovl1 - name: finishPakAction()
+ *
+ * Acts on the answer D_800A9418 of the dialog D_800A93C4 (0x401 to 0x40A): restores D_800457A4, calls the menus'
+ * functions of overlay 3 (func_80110FD0_ovl3, func_8012E2F4_ovl3, func_80137714_ovl3, func_801392F0_ovl3,
+ * func_80139DCC_ovl3, func_8013BA38_ovl3, func_8013CD50_ovl3), sets D_80104C00 to 0x413, and counts D_8015832C down.
+ *
+ * Worth knowing:
+ *   - It runs only while the menus (overlay 3) are loaded (inferred from the calls).
+ *   - "Pak" is inferred from the dialogs around it (func_800E91D0_ovl1 lists the Controller Pak's files).
+ */
 void func_800E8F74_ovl1(void) {
     switch (D_800A93C4) {
     case 0x401:

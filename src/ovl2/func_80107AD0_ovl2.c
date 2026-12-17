@@ -16,6 +16,15 @@ typedef struct {
 
 void func_800DB9E8_ovl1(Gfx **, void *, s32, s32, s32, s32, s32, s32, s32, s32);
 
+/* func_80107AD0_ovl2 - name: drawTextSized(gfx, text, x, y, width, height)
+ *
+ * Draws a drawn text (its slot in the text table) centred on (x, y), height pixels high and width * 1.5 wide, narrower
+ * when the text itself is narrower (func_800DB9E8_ovl1).
+ *
+ * Worth knowing:
+ *   - Its record type Img is the drawn text's slot, an entry of the text table D_80091C84 (image at +0x04, pitch +0x0C,
+ *     height +0x0E, width +0x10).
+ */
 void func_80107AD0_ovl2(Gfx **arg0, Img *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     Gfx *g = *arg0;
     s32 w;

@@ -14,7 +14,12 @@ typedef struct {
     gImmp1(pkt, 0xE1, (_SHIFTL(s, 16, 16) | _SHIFTL(t, 0, 16))); \
     gImmp1(pkt, 0xF1, (_SHIFTL(dsdx, 16, 16) | _SHIFTL(dtdy, 0, 16))); }
 
-/* Fills the rectangle (arg1, arg2)-(arg3, arg4), clamped to 480x240, in strips four lines high. */
+/* func_800DDEA4_ovl1 - name: fillRect(gfx, left, top, right, bottom)
+ *
+ * Covers the rectangle from (left, top) to (right, bottom), clamped to the 480 by 240 screen, with texture rectangles
+ * four lines high, between two pipe syncs (0xE7). The colour is whatever the commands before set (inferred: a
+ * primitive colour, as func_800DDFA4_ovl1 sets).
+ */
 void func_800DDEA4_ovl1(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     Gfx *g = *arg0;
     s32 y;

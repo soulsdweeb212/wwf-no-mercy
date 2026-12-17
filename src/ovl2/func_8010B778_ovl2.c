@@ -84,6 +84,11 @@ extern s32 D_80133C30;
 
 #define SETALL(v) D_801056E0 = D_801064B0[0] = D_801064B0[1] = D_801064B0[2] = D_801064B0[3] = (v)
 
+/* func_8010B778_ovl2 - name: runMatchScreen(screen)
+ *
+ * One frame of screens 1 to 0x28 (func_80106944_ovl2 calls it for them): counts the frames, picks the music
+ * (func_8010B5BC_ovl2) and runs the screen by its number, ending it by setting D_800457A0.
+ */
 void func_8010B778_ovl2(s32 arg0) {
     s32 n;
     s32 r;

@@ -32,6 +32,11 @@ extern s32 D_8010612C;
 extern s32 D_80106470;
 extern s16 D_8010648C;
 
+/* func_800DEAAC_ovl1 - name: sceneInit()
+ *
+ * Sets up overlay 1's scene: a root node and three scene nodes under it, each drawing the mesh at
+ * 0x800F3BC0 / 0x800F3DA0, the middle one far behind (-32767), the others far in front (inferred).
+ */
 void func_800DEAAC_ovl1(void) {
     s32 pad[16];
     Obj *p;

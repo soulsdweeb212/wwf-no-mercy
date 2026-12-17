@@ -8,6 +8,11 @@ typedef struct {
 s32 func_80008350(u8, s32, s32 *);
 extern Unk800F6B6C D_800F6B6C[];
 
+/* func_800E7948_ovl1 - name: packedMoveValue(packed, index)
+ *
+ * Value index of packMoveValues' bit stream, without its top three bits: skips the fields before it. 0 for an index
+ * of 0xB0 or more.
+ */
 s32 func_800E7948_ovl1(s32 arg0, s32 arg1) {
     s32 sp10 = 0;
     s32 i;

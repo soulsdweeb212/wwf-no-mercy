@@ -47,6 +47,15 @@ extern u8 D_1312F0[];
 extern Slot D_8014B730[32];
 extern u8 D_801525C0[4][0x40];
 
+/* func_8011B224_ovl2 - name: initSceneQuads(parent)
+ *
+ * Sets up the 32 quads of D_8014B730 as hidden children of parent, siblings in a row ending at D_80105B80, and builds
+ * each one's two display lists (colour, four vertices of D_801525C0, the list D_1312F0); marks them free (+0x160 =
+ * -1) and copies the quad's four vertices from D_80131230 into the four buffers of D_801525C0.
+ *
+ * Worth knowing:
+ *   - The C takes parent as an s32 (an address); func_8011D640_ovl2 passes D_801055C0.
+ */
 void func_8011B224_ovl2(s32 arg0) {
     f32 m[4][4];
     Slot *p;

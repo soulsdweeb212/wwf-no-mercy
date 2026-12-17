@@ -47,6 +47,11 @@ extern s32 D_801064B0[];
 extern s32 D_80106660[];
 extern s16 D_8015C8F8[];
 
+/* func_8011E988_ovl2 - name: updateWrestlerPose(index)
+ *
+ * Updates a wrestler's animation like func_801104E8_ovl2 does for all four, and starts his entrance pose
+ * (func_80024F84) by his flags.
+ */
 void func_8011E988_ovl2(s32 arg0) {
     Obj *p = &D_80106128[arg0];
     s32 id = D_801064B0[arg0];

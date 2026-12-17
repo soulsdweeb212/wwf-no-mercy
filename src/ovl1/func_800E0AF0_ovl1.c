@@ -10,6 +10,10 @@ typedef struct {
 void func_800DF994_ovl1(s32 *, s32, u16, s32, s32, s32);
 Unk800E0680 *func_800E0680_ovl1(s32, s32 *, s32 *);
 
+/* func_800E0AF0_ovl1 - name: loadPictureRows(gfx, firstRow, rows, key)
+ *
+ * As func_800E06D8_ovl1, loading rows rows of texels from the row firstRow on.
+ */
 Unk800E0680 *func_800E0AF0_ovl1(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 sp18;
     s32 sp1C;

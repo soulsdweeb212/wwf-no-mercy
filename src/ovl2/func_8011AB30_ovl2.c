@@ -21,6 +21,11 @@ void func_80024F84(s32, s32, s32, Pos *);
 void func_80025674(s32, s32);
 extern Src D_80130448[];
 
+/* func_8011AB30_ovl2 - name: placeCamera(index)
+ *
+ * Takes place index of the table D_80130448 (four s16 each: x, y, z and an angle) and hands it to func_80024F84 for
+ * wrestler slot 6 with animation 0x19, then func_80025674(0, 1) (inferred: the camera's place).
+ */
 void func_8011AB30_ovl2(s32 arg0) {
     Src *p = (Src *)(arg0 * 8 + (s32)D_80130448);
     Pos pos;

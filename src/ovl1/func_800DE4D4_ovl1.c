@@ -17,6 +17,16 @@ extern u8 D_F36C8[];
 extern u8 D_F3748[];
 extern u8 D_F3780[];
 
+/* func_800DE4D4_ovl1 - name: drawBanner(gfx, which, x, y, fade)
+ *
+ * Darkens the screen by fade (fillScreen, func_800DDFA4_ovl1, black with alpha fade), then draws a band centred on
+ * (x, y) whose size grows as fade falls (half width (0x1FF - fade) / 2 * 1.5, half height (0x1FF - fade) / 8):
+ * picture 0xC4 repeating and scrolling with the frame count D_800F2950, and picture 0xC0 + which over it. Each is one
+ * quad set with gSPModifyVertex.
+ *
+ * Worth knowing:
+ *   - Called by func_80107368_ovl2 (list codes 0x0Axx) and overlay 3. "Banner" is inferred.
+ */
 void func_800DE4D4_ovl1(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 x[2];
     s32 y[2];

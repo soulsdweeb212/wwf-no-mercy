@@ -9,6 +9,10 @@ typedef struct {
 void func_800E0454_ovl1(s32 *, s32, u16, s32, s32, s32);
 Tex *func_800E0680_ovl1(s32, s32 *, s32 *);
 
+/* func_800E0A4C_ovl1 - name: setPictureImageRows(gfx, rows, key, offset)
+ *
+ * As func_800E0958_ovl1 through func_800E0454_ovl1, which also takes a height (rows); the texels start offset bytes in.
+ */
 Tex *func_800E0A4C_ovl1(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 x;
     s32 y;

@@ -18,6 +18,16 @@ s32 func_8003D7C0(char *);
 
 #define AL(ap, T, a) (*(T *)((*(ap) = (char *)(((u32)*(ap) + (a - 1)) & ~(a - 1)) + sizeof(T)) - sizeof(T)))
 
+/* _Putfld - name: _Putfld(x, ap, code, buf)
+ *
+ * libultra's formatting of one printf conversion: by code (c, d, i, o, u, x, X, e, E, f, g, G, n, p, s, %) it takes
+ * the next argument from *ap, moves *ap past it, and writes the converted text into the record x (whole numbers
+ * through _Litob, floats through _Ldtob); _Printf then writes it out.
+ *
+ * Worth knowing:
+ *   - ap is passed by address so that the argument pointer moves on for _Printf too.
+ *   - %n stores the count of characters written so far at the address the argument gives.
+ */
 void _Putfld(Pft *x, char **ap, char code, char *buf) {
     x->n0 = x->nz0 = x->n1 = x->nz1 = x->n2 = x->nz2 = 0;
     switch (code) {

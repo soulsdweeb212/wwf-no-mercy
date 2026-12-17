@@ -7,6 +7,12 @@ typedef struct {
 
 void func_800DB9E8_ovl1(Gfx **, void *, s32, s32, s32, s32, s32, s32, s32, s32);
 
+/* func_800DCD28_ovl1 - name: drawImageClipped(gfx, image, x, y, pitch, height, width, fade, flags, place)
+ *
+ * Draws an image (4 bits a texel) centred on x, y, stretched across by 480 / 320 when flags has 0x8000 and doubled
+ * with place 0x10, at most 0x195 wide; fade (0 to 255) uncovers it from the left, or with place 0x200 from the
+ * bottom up. Through func_800DB9E8_ovl1.
+ */
 void func_800DCD28_ovl1(Gfx **arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
     Gfx *g = *arg0;
     s32 w;

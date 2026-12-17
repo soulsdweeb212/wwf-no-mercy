@@ -9,6 +9,16 @@ void func_800E2AC0_ovl1(u8 *, s32);
 extern u8 *D_800F6134;
 extern u8 *D_80104BD0;
 
+/* func_800E31C4_ovl1 - name: saveWrestler(id)
+ *
+ * Packs wrestler id's four costumes (func_8000B4B8, func_800E299C_ovl1) into his place in a save image, and his
+ * 216-byte record (func_8000B5E8, func_800E2AC0_ovl1) as well when his row is 0x41 or more. Rows below 0x54 go to the
+ * flash image (costumes at (row - 1) * 0x114, the record at row * 0xDC + 0x2314), which is then saved
+ * (func_80004EE8); rows from 0x54 on go to the Controller Pak's image, which is not saved here.
+ *
+ * Terms:
+ *   row   the wrestler's number in the game's tables (func_8000AE78).
+ */
 void func_800E31C4_ovl1(s32 arg0) {
     s32 n = func_8000AE78(arg0);
     s32 i = 0;

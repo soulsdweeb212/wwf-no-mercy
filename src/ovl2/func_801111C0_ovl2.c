@@ -29,6 +29,21 @@ Img *func_800DF3BC_ovl1(s32, s32);
 extern s32 D_8012E450[];
 extern u16 D_8012E46C[];
 
+/* func_801111C0_ovl2 - name: drawCaptionPair(gfx, picture)
+ *
+ * Draws one or two texts (from the table D_8012E450, picked by bits 12 to 14 of the scene picture's +0xE6) with
+ * func_800DACD8_ovl1: the first at (0x20, 0x82), the second at the right edge (0x1C0 - its width, 0x5A). How many
+ * lines of the text show grows with the low byte of +0xE6 (func_80009934 gives the height to draw).
+ *
+ * Terms:
+ *   scene picture   one of the four records of D_8015C908: a scene node, then the picture's own fields (its info
+ *                   record at +0xDC, its place at +0xE0 and +0xE2, its size at +0xE4, its step at +0xE6).
+ *
+ * Worth knowing:
+ *   - D_8012E450 holds the addresses of seven texts; overlay 1 takes each address as the text's key.
+ *   - func_80009934 is defined to return nothing; the N64 caller reads what its last call left in v0 (inferred:
+ *     the height of the first n lines).
+ */
 void func_801111C0_ovl2(Gfx **arg0, Unk801111C0 *arg1) {
     Gfx *g = *arg0;
     Img *p;

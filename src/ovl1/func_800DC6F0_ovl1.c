@@ -20,6 +20,15 @@ void func_8000A3B8(Gfx **);
 void func_800DACD8_ovl1(Gfx **, void *, s32, s32, s32, s32, s32, s32, s32);
 Img *func_800DF3BC_ovl1(s32, s32);
 
+/* func_800DC6F0_ovl1 - name: drawText(gfx, text, x, y, fade, textFlags, place)
+ *
+ * Draws a text (a number when the key is not a text) at x, y: finds it in the cache, loads the texts' palette and
+ * draws its image as a textured rectangle (func_800DACD8_ovl1). place moves the point: 0x800 centres it across,
+ * 0x400 down, 0x100 puts the text's right edge there, 0x200 its bottom edge; 0x10 adds 0x8000 to the text's flags.
+ *
+ * Worth knowing:
+ *   - The last argument of func_800DACD8_ovl1, height * (0x200 - fade) / 255, scales the drawn height (inferred).
+ */
 void func_800DC6F0_ovl1(Gfx **arg0, s32 arg1, s16 arg2, s16 arg3, s32 arg4, s32 arg5, u16 arg6) {
     Gfx *g = *arg0;
     s16 x = arg2;

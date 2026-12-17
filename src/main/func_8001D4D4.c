@@ -42,6 +42,17 @@ s32 func_80010314(void *, u16 *, u16 *, s32);
 void func_8001062C(N *, void *, s32, s32);
 void func_80002268(N *);
 
+/* func_8001D4D4 - name: arenaSetLoad(arena)
+ *
+ * Rebuilds the seven parts of the set hung under the node D_80077ED0 for arena: for each part it frees the model
+ * group of the arena loaded before (func_800105B4; D_8007D798 says which), loads the new one (func_80010314) and gives
+ * it to the part's node (func_8001062C), the nodes chained as siblings under D_80077ED0. Two parts depend on arena
+ * (D_8007BFC8 and D_8007BBB0); the last four each load two versions and show the first. Then it updates the nodes'
+ * matrices (func_80002268).
+ *
+ * Worth knowing:
+ *   - Called by arenaRebuild (func_8001C62C). "Set" is inferred.
+ */
 void func_8001D4D4(s32 arg0) {
     N *p;
     u32 i;

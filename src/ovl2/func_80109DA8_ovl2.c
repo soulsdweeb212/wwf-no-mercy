@@ -12,6 +12,12 @@ extern u8 D_80133BC0[];
 extern u8 D_80133BD1[];
 extern s32 D_8015CD60[];
 
+/* func_80109DA8_ovl2 - name: showWinnerText()
+ *
+ * One frame of a result screen (inferred): aims the camera (func_801089E8_ovl2), shows the slot's wrestler
+ * (func_80108FB0_ovl2), and from frame 0x80 the text D_80133BD1 (else, from frame 0x10, D_80133BC0) in the middle of
+ * the screen, playing sound 0x49 or 0x48 once when it changes (func_800173C0).
+ */
 void func_80109DA8_ovl2(void) {
     func_80108910_ovl2();
     func_801089E8_ovl2(0);

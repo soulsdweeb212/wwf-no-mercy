@@ -15,6 +15,10 @@ extern s32 D_80106520;
 extern s32 D_8010665C;
 extern s32 D_80106678;
 
+/* func_800E7404_ovl1 - name: freeMoveTables()
+ *
+ * Frees the 13 heap blocks of overlay 1's move tables (func_800E7238_ovl1 allocates them).
+ */
 void func_800E7404_ovl1(void) {
     func_8000093C(D_800F8808);
     func_8000093C(D_800F8804);

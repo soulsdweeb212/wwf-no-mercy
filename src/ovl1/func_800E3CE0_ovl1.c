@@ -14,6 +14,10 @@ void func_800082A8(s32, u8, s32, s32 *);
 extern Unk800A84F8 D_800A84F8[];
 extern u8 D_800F5E1C[];
 
+/* func_800E3CE0_ovl1 - name: packEntries84F8(packed)
+ *
+ * The other way of unpackEntries84F8 (func_800E3BC4_ovl1).
+ */
 void func_800E3CE0_ovl1(s32 arg0) {
     Unk800A84F8 *p = D_800A84F8;
     s32 sp10;

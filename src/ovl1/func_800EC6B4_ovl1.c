@@ -7,6 +7,11 @@ extern s16 D_80105B58;
 extern s16 D_80106144;
 extern u8 D_80106374[];
 
+/* func_800EC6B4_ovl1 - name: scrollGridToCursor()
+ *
+ * Sets the scroll of the grid of rows (D_80105B58 across, D_80106144 down) so that the cell of D_80097ED4
+ * (func_800ECC00_ovl1: row in the high nibble, column in the low) stays in view.
+ */
 void func_800EC6B4_ovl1(void) {
     s32 v = func_800ECC00_ovl1(D_80097ED4);
     s32 row = v >> 4;

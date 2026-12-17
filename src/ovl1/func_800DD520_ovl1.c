@@ -10,6 +10,10 @@ typedef struct {
 
 extern Unk80106490 *D_80106490;
 
+/* func_800DD520_ovl1 - name: menuPageOfKey(key, x, y, flags)
+ *
+ * As func_800DD490_ovl1, matching the key alone and setting the flags too.
+ */
 Unk80106490 *func_800DD520_ovl1(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     Unk80106490 *p;
     s32 i;

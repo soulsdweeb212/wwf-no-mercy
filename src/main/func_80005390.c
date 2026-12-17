@@ -10,6 +10,11 @@ s32 func_800051A8(void);
 s32 func_80038DD0(u8 *, u8 *);
 s32 func_80039010(u8 *, s32, s32, s32, s32);
 
+/* func_80005390 - name: gbPakWrite(channel, buffer, address, size)
+ *
+ * gbPakRead (func_80005248) the other way: writes size bytes from buffer to the Game Boy cartridge at address. The
+ * same checks and results, without the wait at the end.
+ */
 s32 func_80005390(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 ret = 0;
 

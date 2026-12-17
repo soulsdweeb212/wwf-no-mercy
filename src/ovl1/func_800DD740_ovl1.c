@@ -5,6 +5,12 @@ extern void *D_800F3290[];
 extern u8 D_800F3684[];
 extern u16 D_800F3938[]; /* triples: first id, last id, sheet */
 
+/* func_800DD740_ovl1 - name: charText(code)
+ *
+ * The text that draws the special character code: for 0xF0CE to 0xF1CA one of the strings in the table D_800F3290;
+ * otherwise, from the 15 ranges of D_800F3938 (first code, last code, sheet), the string in that sheet resource
+ * (func_800DD6F4_ovl1); D_800F3684 when there is none.
+ */
 void *func_800DD740_ovl1(s32 arg0) {
     s32 i;
 

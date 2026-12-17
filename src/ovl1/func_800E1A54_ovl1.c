@@ -19,6 +19,11 @@ extern s32 D_80104528[];
 extern f32 D_80104540[];
 extern s32 D_801064C0;
 
+/* func_800E1A54_ovl1 - name: cameraPathStep(hold)
+ *
+ * Moves the six tracks of the camera path D_80104470[D_801044D4] on by the frame's ticks (forwards or backwards) and,
+ * unless hold, sets the camera's vectors from them (func_800E2120_ovl1).
+ */
 void func_800E1A54_ovl1(s32 arg0) {
     s32 *q;
     s32 i;

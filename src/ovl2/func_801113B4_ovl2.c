@@ -14,6 +14,16 @@ extern u16 D_8012E400[];
 extern u8 D_F3748[];
 extern u8 D_F3780[];
 
+/* func_801113B4_ovl2 - name: drawFlashPicture(gfx, frame, size)
+ *
+ * Asks for the five pictures of D_8012E400 so that they are cached, then draws one of them as a quad from
+ * (size + 8, 0xA0 - size / 2) to (size + 0x68, 0xA0 + size / 2): the one that frame picks (frame % 5), or, once size
+ * reaches 0x1000, the one that bits 12 to 14 of size pick, at full alpha.
+ *
+ * Worth knowing:
+ *   - With size of 0x1000 or more the function returns without drawing on odd i; i is always 5 there, so it never
+ *     returns early (inferred: a leftover test).
+ */
 void func_801113B4_ovl2(Gfx **arg0, s32 arg1, s32 arg2) {
     Gfx *g = *arg0;
     s32 i;

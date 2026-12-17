@@ -23,6 +23,11 @@ extern u8 D_F3748[];
 extern u8 D_F3780[];
 extern u8 D_F37B0[];
 
+/* func_800DCB14_ovl1 - name: drawTextFitted(gfx, text, x, y, scale, flags, maxW, maxH)
+ *
+ * As func_800DC8B8_ovl1 without the place flags, and never wider than maxW or higher than maxH; a key that is not a
+ * text is drawn as a number.
+ */
 void func_800DCB14_ovl1(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     Gfx *g = *arg0;
     Img *p;

@@ -21,6 +21,11 @@ void func_800E2070_ovl1(f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 void func_8011D734_ovl2(f32, f32, f32);
 extern Slot D_8014B730[32];
 
+/* func_8011BC40_ovl2 - name: placeSceneQuads()
+ *
+ * Updates the matrices of the quads' nodes (func_80002268), then turns each quad in use to face the camera
+ * (func_800E2070_ovl1 gives its angles) at its scale, and hides the others; then the models (func_8011D734_ovl2).
+ */
 void func_8011BC40_ovl2(void) {
     f32 m[4][4];
     f32 a;

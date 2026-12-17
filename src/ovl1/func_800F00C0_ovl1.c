@@ -30,6 +30,12 @@ extern u16 D_80106682;
 extern s16 D_801066D8;
 extern u16 D_801066E0;
 
+/* func_800F00C0_ovl1 - name: drawMessageBox(gfx)
+ *
+ * Draws overlay 1's message: the text findSheetText(D_801066E0) in up to 10 lines, by D_80106682: as a choice
+ * (bit 0x80: drawTextChoice), or in a growing box (drawBoxFrame), typed out over time (typeOutTextLines), with
+ * D_801066D8 as its clock (8 to 0x7FF: typing; 0x400: done).
+ */
 void func_800F00C0_ovl1(Gfx **arg0) {
     s32 str[10];
     Img *img[10];
