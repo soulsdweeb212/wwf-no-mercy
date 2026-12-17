@@ -1,15 +1,25 @@
 #include "common.h"
 
 /* identical to func_800079D8 in WCW / nWo  REVENGE (matched), with its names changed by decompdecomp */
-/* func_80010800: turns a 16-entry RGBA16 palette into IA16, in place. Suggested name: paletteToIA16(pal, channel).
- * One channel (arg1 0 red, 1 green, 2 or any other value blue) gives the intensity, the channel's 5 bits times 8,
- * plus 7; the alpha rises with it (255 - (255 - c)^2 / 256, c the channel times 8). An entry whose channel is 0
- * becomes 0: black and fully transparent.
+/* func_80010800 - name: paletteToIA16(pal, channel)
  *
- *     c = channel << 3;  entry = c ? (c + 7) << 8 | (255 - (255 - c) * (255 - c) / 256) : 0;
+ * Turns a 16-colour palette from RGBA16 into IA16, in place: one colour channel of each entry becomes its brightness,
+ * and the brighter an entry, the more solid it is. channel picks the channel: 0 red, 1 green, any other value blue.
  *
- * func_80023E9C calls it with 1 on each effect sprite's palette; func_800DC6A4 and func_800DC75C (overlay 4) call it
- * too. */
+ * Terms:
+ *   palette  a colour table that a texture's texels are numbers into; here 16 entries of 2 bytes.
+ *   RGBA16   a 2-byte colour: 5 bits each of red, green and blue, and 1 bit of alpha.
+ *   IA16     a 2-byte grey: one byte of intensity (brightness) and one of alpha (how solid: 0 see-through, 255
+ *            solid). A picture with an IA16 palette can be given any colour when it is drawn.
+ *
+ * For each entry, with c the channel's 5 bits times 8:
+ *
+ *     entry = c ? (c + 7) << 8 | (255 - (255 - c) * (255 - c) / 256) : 0
+ *
+ * so an entry whose channel is 0 becomes black and fully see-through.
+ * Callers: func_80023E9C (setUpEffects, channel 1 on each effect picture), and func_800DC6A4 and func_800DC75C
+ * (overlay 4).
+ */
 void func_80010800(u16 *arg0, s32 arg1)
 {
   u16 *p = arg0;

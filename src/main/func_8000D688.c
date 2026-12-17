@@ -98,6 +98,34 @@ Gfx *func_800109E8(s32, s32);
     gDPSetTileSize(pkt, 0, 0, 0, ((width) - 1) << 2, ((height) - 1) << 2); \
 }
 
+/* func_8000D688 - name: makeTextureMaterial(material, texId, palId)
+ *
+ * Loads a texture and its palette and writes a material list that paints with them. Does nothing unless both ids are
+ * set.
+ *   - The texture goes into a new heap block at +0x0C (its size at +0x04), the palette into one at +0x10. In the grey
+ *     mode (D_80047EB0 is 1) the palette is turned grey (func_8000C674).
+ *   - +0x00 and +0x02: the texture's width and height (1 << its header bytes 6 and 7).
+ *   - +0x08: the material list, a heap block of 24 commands (poolTakeCommands with no pool, func_800109E8):
+ *       the render mode: cut-out, with no depth test;
+ *       the combiner: the texture's colour times the vertex alpha, alpha from the texture; in the tint mode
+ *       (D_80047EB2 is 1) a second step mixes toward the environment colour by the primitive colour;
+ *       palette lookups in RGBA16;
+ *       the palette (16 colours, or 256 for an 8-bit texture) and the texture, loaded into TMEM;
+ *       the end.
+ *
+ * Terms:
+ *   material list   a display list that sets how a mesh is painted and loads its texture.
+ *   TMEM            the graphics chip's 4 KB texture memory; a texture is copied into it before triangles use it.
+ *   texture header  the 8 bytes before the texels: byte 2 is 1 for an 8-bit texture (256 colours), anything else
+ *                   means 4-bit (16 colours); bytes 4 and 5 say how it repeats across and down (wrap, mirror or
+ *                   clamp); bytes 6 and 7 are its width and height as powers of two.
+ *   cut-out         a texel is drawn or left out by its alpha, with no blending.
+ *   grey and tint   two drawing switches of the game: D_80047EB0 (set by func_80015D2C) makes newly loaded palettes
+ *                   grey; D_80047EB2 (set by func_8000E6D0, cleared by func_8000E70C) mixes in a tint colour.
+ *
+ * Callers: func_80023E9C (setUpEffects: the texture 0x28 with the palette 0x27, four times, into D_800886B8),
+ * func_8001692C and func_80025C98.
+ */
 void func_8000D688(Obj *a, s16 arg1, s16 arg2) {
 #ifdef TARGET_PC
     /* PC: func_80003C94 returns its descriptor, which the N64 callers give a buffer for in a0. */

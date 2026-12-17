@@ -145,10 +145,56 @@ void func_80023598(void *, void *, void *, s32);
 #endif
 void func_80023AC4(void *, void *, void *);
 
-/* Among what it sets up: it loads the 26 effect sprite slots D_80088198 (func_8000F944): slot i gets
- * the texture 0x10AF + i and the palette 0x10A2 + i (0x10AE from slot 12 on), each palette turned into IA16 from its
- * green channel (func_80010800, mode 1); and it makes the sprites' four vertices D_80088158 (func_8001072C), a square
- * 80 units wide around the origin, s and t from about 0.5 to 31.5 texels, colour black and opaque. */
+/* func_80023E9C - name: setUpEffects()
+ *
+ * Gets the effects ready before a scene with wrestlers is drawn: the small 3D models and the animated flat pictures
+ * that the game draws over the scene (inferred: hit flashes, sparks and the like). It loads and builds; it draws
+ * nothing. func_80024AE4 frees what it makes. Callers: overlay 4's match set-up func_800E1980, and overlay 1's
+ * func_800DA2EC_ovl1 (the front-end scenes of overlays 2, 3 and 5).
+ *
+ * Terms:
+ *   display list  a list of commands for the graphics chip (draw these triangles, use this texture). The game builds
+ *                 them ahead of time and calls them each frame.
+ *   model part    a 0x34-byte record of one small mesh: its vertices, its lists and its texture (func_8000C398.c).
+ *   object        a 0xDC-byte scene node (initSceneNode, func_800015B4) with a position and matrices; its work block
+ *                 (+0x14) is the mesh that the renderer draws.
+ *   effect slot   one of 7 records at D_800A9C70 that play one effect sprite's frames (func_8002365C).
+ *   D_80097FD8    which part of the game runs: 0 menus, 1 match, 2 create-a-wrestler, 3 opening (func_80026888).
+ *
+ * In order:
+ *   1. Builds the effect models: 25 calls of loadModelGroup (func_80010314), 29 in create-a-wrestler and the opening
+ *      (D_80097FD8 2 or 3). Each gives one display list for a group of one or two model parts, kept in the table
+ *      D_80084DF0 to D_80084E64. In a match with bit 0x1000 of D_8009EDB0 set, 12 of them take their meshes from a
+ *      second list (the same textures); what that bit means is not known.
+ *   2. Makes the four corners D_80088158 of the effect sprites' square (setFlatVertex, func_8001072C): 80 units wide
+ *      around the origin, texture coordinates from about 0.5 to 31.5 texels, colour black and opaque.
+ *   3. Loads the 26 effect pictures D_80088198 (loadTexturePair, func_8000F944): picture i is the texture 0x10AF + i
+ *      with the palette 0x10A2 + i, and from picture 12 on all share the palette 0x10AE. Each palette becomes an IA16
+ *      palette made from its green channel (paletteToIA16, func_80010800), so that a picture can be given any colour
+ *      when it is drawn.
+ *   4. Makes 6 objects D_80084630 that draw the first effect model (D_80084DF0) and puts them on the draw list. Then
+ *      clears the 7 effect slots (D_800A9C6C[i], which starts 4 bytes before D_800A9C70), the frame counter of each
+ *      slot's display lists (D_80085D20[i], +0x600 of D_80085720[i]) and D_80088268[i].
+ *   5. Four times (inferred: one per wrestler): a vertex ring D_800885E8 (makeVertexRing, func_8000DDA4), a pool
+ *      D_80088708 of 36 vertices and 22 commands (makeModelPool, func_8001089C), the mesh 0x1C from that pool into
+ *      D_80088678 (loadPooledMesh, func_8000D514), and the texture 0x28 with the palette 0x27 as the material
+ *      D_800886B8 (makeTextureMaterial, func_8000D688).
+ *   6. Makes 4 objects D_80088278 that draw the effect model D_80084E48 and puts them on the draw list;
+ *      D_8008826F[2 * i] gets -1.
+ *   7. Makes a second square D_80088ED0 (56 by 52 units), loads two more pictures into D_80088AB8 (textures 0x10E9 and
+ *      0x10EB, palettes 0x10E8 and 0x10EA) and writes a display list for each, D_80088AD0 and 0x200 bytes on
+ *      (writeSpriteSquareList, func_80023AC4).
+ *   8. Makes 4 objects D_80088748 that draw that square with the first of those lists (attachVertexList,
+ *      func_80023598) and puts them on the draw list; their work block's +0x24 gets -2000.0 (what it means is not
+ *      worked out), and D_80088F11[2 * i] gets -1.
+ *
+ * Worth knowing:
+ *   - Every object here gets bit 7 of its work block's key (+0x00). The renderer draws meshes that share a key
+ *     together (func_800028B4), so this likely keeps the effects in a group of their own (inferred).
+ *   - The test before step 4's objects changes nothing: the limit is 6, or 0x1E in the opening, and index 6 is
+ *     skipped either way, so objects 0 to 5 are made in every part of the game.
+ *   - The table slot D_80084E54 is not filled here; func_80025B4C uses it.
+ */
 void func_80023E9C(void) {
     u32 i;
     u32 lim;

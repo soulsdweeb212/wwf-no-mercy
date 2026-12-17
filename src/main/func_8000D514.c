@@ -51,6 +51,26 @@ extern char D_800698F0;
 #endif
 extern unsigned char D_800698F1;
 extern unsigned char D_800698F2;
+/* func_8000D514 - name: loadPooledMesh(part, pool, meshId)
+ *
+ * Loads the mesh meshId (a resource) into a pooled mesh part, taking its memory from the model pool `pool`:
+ *   - the mesh is read into the shared buffer D_800698F0 (func_80003C94), and bit 7 of its vertex count is cleared;
+ *   - part +0x00 = 1 (loaded), +0x02 = the vertex count, +0x01 = the triangle count, +0x0C = the pool;
+ *   - +0x04: that many vertices from the pool (poolTakeVertices, func_80010980), unpacked from the mesh
+ *     (func_8000C1A8);
+ *   - +0x08: half the triangle count plus 5 commands from the pool (poolTakeCommands, func_800109E8), filled with the
+ *     triangle list (func_8000C02C: culling settings, the triangles two at a time, the end).
+ *
+ * Terms:
+ *   mesh         a model's shape: its vertices (corner points) and the triangles between them.
+ *   pooled part  a 16-byte record (port_decls.h's MeshPart): loaded flag, triangle count, vertex count, vertices,
+ *                triangle list, pool.
+ *   model pool   see makeModelPool (func_8001089C).
+ *
+ * Unlike loadPartMesh (func_8000C398) it writes no material list: its callers give the mesh a material of its own
+ * (makeTextureMaterial, func_8000D688). Every mesh passes through D_800698F0 (0x600 bytes) while it is read.
+ * Callers: func_80023E9C (setUpEffects, the mesh 0x1C into the four parts D_80088678), func_8001692C and func_80025C98.
+ */
 void func_8000D514(S *arg0, int arg1, int arg2)
 {
   int sp10[4];

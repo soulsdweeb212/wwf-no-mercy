@@ -27,6 +27,22 @@ u8 *func_80010980(s32, s32);
 u8 *func_800109E8(s32, s32);
 #endif
 
+/* func_8000DDA4 - name: makeVertexRing(ring)
+ *
+ * Gets a vertex ring ready: three sets of 64 vertices and three short display lists of 4 commands, for something that
+ * is rewritten every frame (inferred: one set is written while the graphics chip may still be reading the last).
+ *   - ring +0x00 = 1 and +0x02 = 0 (inferred: in use, and the set to write next).
+ *   - +0x04: one heap block of 0xC0 vertices (poolTakeVertices with no pool, func_80010980); +0x08, +0x0C and +0x10:
+ *     the three sets in it, 0x400 bytes apart.
+ *   - +0x14: one heap block of 12 commands (poolTakeCommands with no pool, func_800109E8); +0x18, +0x1C and +0x20:
+ *     the three lists in it, 0x20 bytes apart.
+ *
+ * Terms:
+ *   vertex        a corner point of a triangle, 16 bytes.
+ *   display list  a list of commands for the graphics chip, 8 bytes each.
+ *
+ * Callers: func_80023E9C (setUpEffects, the four rings D_800885E8) and func_8001692C.
+ */
 void func_8000DDA4(SD *s) {
     u32 i;
     s->a = 1;

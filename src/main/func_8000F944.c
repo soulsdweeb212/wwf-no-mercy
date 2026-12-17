@@ -18,14 +18,23 @@ void func_80003BD0(T *, s32);
 void func_80003C94(T *, s32, s32);
 #endif
 
-/* func_8000F944: loads the texture arg1 and the palette arg2 (resource ids; 0 leaves that one as it is) into a pair
- * of buffers arg0. Suggested name: loadTexturePair(pair, texId, palId).
- * The texture goes into a heap block at +0x00 of at least 0x808 bytes, the palette into one at +0x04 of at least 0x20
- * bytes (16 entries). A texture larger than 0x808 bytes or a palette larger than 0x20 bytes gets a new block every
- * time; the old block is freed. It is func_8000C8CC without the kept texture size and without the grey mode.
- * Callers: func_80023E9C, which loads the effect sprites' pairs (the entries of D_80088198, and D_80088AB8),
- * func_800DDB10 (overlay 4) and three functions of overlay 5 (func_801407C8_ovl5, func_80141034_ovl5,
- * func_80142C60_ovl5). The comment here used to speak of effect sprites only. */
+/* func_8000F944 - name: loadTexturePair(pair, texId, palId)
+ *
+ * Loads a texture and its palette from the game's resources into a pair of heap blocks: the texture into the block at
+ * +0x00, the palette into the block at +0x04. An id of 0 leaves that half as it is.
+ *
+ * Terms:
+ *   texture      a small picture that the graphics chip paints onto triangles: an 8-byte header, then the texels.
+ *   palette      a colour table; the texture's texels are numbers into it (16 entries here).
+ *   resource id  the number of a file in the ROM's resource table (func_80003BD0 finds it, func_80003C94 loads it).
+ *   heap block   memory taken from the game's heap (func_800007D4) and given back with func_8000093C.
+ *
+ * A block is at least 0x808 bytes for the texture and 0x20 for the palette, so most pictures fit the block that is
+ * already there. A larger one gets a new block every time, even when the old block was large enough, and the old one
+ * is freed. It is func_8000C8CC without the kept texture size and without the grey mode.
+ * Callers: func_80023E9C (setUpEffects: the 26 effect pictures D_80088198 and the pair D_80088AB8), func_800DDB10
+ * (overlay 4), and func_801407C8_ovl5, func_80141034_ovl5 and func_80142C60_ovl5 (overlay 5).
+ */
 #ifdef TARGET_PC
 void func_8000F944(void *pair, s16 arg1, s16 arg2) {
     S8C *arg0 = pair; /* PC: port_decls.h declares the record void * */
