@@ -69,6 +69,11 @@ These exist only under `TARGET_PC`:
 - The ROM loader's PC interface (see [The ROM loader on the PC](#the-rom-loader-on-the-pc)): `RomAddr`, `ResDesc`,
   the ROM addresses `ROM_RES_BASE`, `ROM_RES_TABLE` and `ROM_RES_TABLE_SZ`, `RES_COUNT`, and the port functions the
   loader calls, `port_rom_read`, `port_res_loaded`, `port_heap_alloc` and `port_heap_free`.
+- The overlays' PC interface: `port_overlay_load(row)`, which `func_8000073C` calls to give an overlay's variables
+  their starting values, and `port_loaded_overlay(slot)`, which says which overlay is in a slot (`PORT_SLOT_1` at
+  0x800D9960: overlay 1 or 4; `PORT_SLOT_2` at 0x80106760: overlay 2, 3 or 5, or 0 while overlay 4 fills both). Game
+  code that calls an address where several overlays have a function asks it and calls that overlay's function by
+  name. The port implements both.
 - A check that the PC is little-endian, as the PC code assumes.
 - **Renames** of the game's functions that have the name of a C library function. A rename changes the calls, the
   declarations and the game's own definition alike, so the game never defines a function under a name that the C
@@ -144,7 +149,7 @@ variable, with the types of its definition, and the game files keep their own de
 `common.h` declares static for the N64, and declares the ROM loader's functions and variables, those of the model,
 sprite and picture builders that have PC code, and the arrays of records that hold addresses.
 
-The header now declares 257 functions and 154 variables, in these groups:
+Before step 16 the header declared 257 functions and 154 variables, in these groups:
 
 - `sqrtf`, the ROM loader, the model parts and their pools, the effect sprites and the pictures: 25 functions and 9
   variables, the code that has PC code of its own, and the functions that code calls (the sections below).
@@ -178,6 +183,15 @@ The header now declares 257 functions and 154 variables, in these groups:
   nothing and leave an address in `v0`, and `func_8000B5E8`, `func_8000AAF4`, `func_8000AA80` and `func_8000AB64`
   take fewer parameters than they pass on: their caller's `a0` (and `a1`) reach the next call unchanged. Their PC
   definitions take those parameters, and those of `func_8000B530` and `func_8000B5E8` return that address.
+- For the natural boot (step 16), a section for overlay 1, the front end that the opening, the menus and
+  create-a-wrestler share: `MenuKey`, the key that overlay 1 is asked to draw by (a resource id, the address of a
+  text, or a number to draw as digits, which the N64 keeps in one 32-bit word and tells apart by its sign; on the PC
+  it is as wide as a pointer, and `menu_key_is_text`, `menu_key_number` and `menu_key_text` replace the sign tests
+  and tags), adapted from Turnbuckle Dive's menu keys; `MenuCacheEntry`, the entries of overlay 1's cache
+  `D_80104D30`; `MenuPicture`, the 16-byte header of its "TEX" pictures, whose numbers the port turns into the PC's
+  byte order when the picture is loaded; and the PC types of the nine functions of overlay 1 that the other overlays
+  call (`func_800DF3BC_ovl1`, which finds a cached text or resource, and the picture and text functions around it).
+  Sections for the other parts of the boot follow it, named by what their code does.
 
 Game files that declare one of these names with other types keep their own declaration for the N64 only. 769 files
 of the developer program's set (`tools/port_filelist.py --set match`) hold 1,671 such guards; the files

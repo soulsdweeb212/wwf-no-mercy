@@ -198,6 +198,15 @@ void port_heap_free(void *block);
  * this only gives the overlay's variables the values that the N64's load gives them: those of the ROM, and zeros. */
 void port_overlay_load(const s32 *row);
 
+/* Which overlay is loaded in a slot, implemented by the port. The N64 loads overlays into two slots: slot 1 at
+ * 0x800D9960 holds overlay 1 or overlay 4, slot 2 at 0x80106760 holds overlay 2, 3 or 5 beside overlay 1. Overlay 4 is
+ * so large that it fills both, so while it is loaded the answer for slot 2 is 0. Game code that calls an address where
+ * several overlays have a function (the loaded overlay's entry, func_800007AC) asks this and calls that overlay's
+ * function by name. */
+#define PORT_SLOT_1 1
+#define PORT_SLOT_2 2
+s32 port_loaded_overlay(s32 slot);
+
 /* ---- PC only: the layouts of game records that hold addresses ----
  * On N64 an address field is 4 bytes, on PC 8, so in these records every field from the first address on moves. Game
  * files read each record through views of their own; on PC those views follow the layouts here, which _Static_assert

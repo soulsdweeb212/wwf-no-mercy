@@ -119,9 +119,11 @@ typedef struct TextSprite {
 _Static_assert(sizeof(TextSprite) == 0xC, "TextSprite keeps the N64's layout");
 extern TextSprite D_80153194;
 extern TextSprite D_801531A4;
-/* Where the N64 tests bit 30 of a text argument: a caller passes 0x40000000 | number to draw a number, and an N64
- * address (0x80xxxxxx) has that bit clear. A PC address may have it set, so the PC looks at the bits above it too. */
-#define TEXT_IS_NUMBER(text) (((uptr)(text) >> 30) == 1)
+/* Where the N64 tests bit 30 of a text argument: a caller passes 0x40000000 | number to draw a number (overlay 1's
+ * cache passes 0xC0000000 | number, see MenuKey below), and an N64 address (0x80xxxxxx) has that bit clear. A PC
+ * address may have it set, so the PC looks at the bits above it too: a value below 0x100000000 whose bit 30 is set
+ * (its bits 30 and up are 1 or 3) is a number. */
+#define TEXT_IS_NUMBER(text) ((((uptr)(text) >> 30) & ~(uptr)2) == 1)
 
 /* Three records that func_8001692C and func_80023E9C build and func_80016B94 and func_80024AE4 free, all in src/main.
  * Their addresses take 8 bytes each on the PC. Each file reads them through a view of its own, which follows these
@@ -634,5 +636,107 @@ void func_8000BAD8(s32 arg0, s32 arg1, u8 *arg2);
 /* func_8000B280 stores the address of a heap block (func_800007D4's result) in D_80047E90, and func_8000B314 frees
  * the block and sets D_80047E90 to NULL. Many files declare it as an s32; on the PC it holds a 64-bit address. */
 extern u8 *D_80047E90;
+
+/* ---- Overlay 1, the front end: its keys, its cache, and its pictures (src/ovl1) ----
+ * Overlay 1 is the code that the opening (overlay 2), the menus (overlay 3) and create-a-wrestler (overlay 5) share: it
+ * draws texts and pictures, and keeps the resources and drawn texts it has loaded in a cache. Files of all four call
+ * the functions below, so their PC types are settled here once. Adapted from Turnbuckle Dive's menu keys (the Revenge
+ * decompilation's port.h, "the menus' picture keys").
+ *
+ * MenuKey: what overlay 1 is asked to draw, in one 32-bit word on the N64:
+ *   1 to RES_COUNT   a resource id (a picture);
+ *   -1               nothing;
+ *   negative         a text: the address of its characters (0x80xxxxxx), or a number tagged 0xC0000000, which the
+ *                    text code draws as digits (func_80009F6C, func_800096D0).
+ * Other numbers are codes of overlay 1's own (func_800DD5A4_ovl1 tags a number whose top four bits are 0 with
+ * 0x10000000). The N64 code tells a text from a number by the sign. On the PC a text's address takes 8 bytes and is
+ * never negative, so a MenuKey is as wide as a pointer and the code asks menu_key_is_text instead:
+ * - A number stays below 0x100000000, as on the N64 (a tagged number too: menu_key_number builds it).
+ * - A text's address is 0x100000000 or more: a 64-bit program's data lies above 4 GiB on the systems the port runs
+ *   on (position-independent programs on Linux, the default image base and heap of 64-bit Windows programs), and
+ *   menu_key_text stops the program on an address below that rather than take it for a number.
+ * - menu_key_is_text holds for what is negative on the N64: a text's address, a number tagged 0xC0000000 (both
+ *   0x80000000 or more), and MENU_KEY_NONE, as (s32)-1 < 0. Code that tests for MENU_KEY_NONE does it first, as the
+ *   N64 code does. */
+typedef uptr MenuKey;
+#define MENU_KEY_NONE ((MenuKey)-1)          /* N64: -1 */
+#define MENU_KEY_NUMBER_TAG 0xC0000000u      /* N64: n | 0xC0000000, a number drawn as digits */
+#define MENU_KEY_NUMBER_MASK 0x003FFFFFu     /* the number's bits under the tag (func_800E0E04_ovl1) */
+
+/* menu_key_is_text: whether key names a text, a tagged number or nothing (N64: (s32)key < 0). */
+static inline int menu_key_is_text(MenuKey key) {
+    return key >= 0x80000000u;
+}
+
+/* menu_key_number: the key of the number n drawn as digits (N64: n | 0xC0000000). */
+static inline MenuKey menu_key_number(u32 n) {
+    u32 tagged = MENU_KEY_NUMBER_TAG | (n & MENU_KEY_NUMBER_MASK);
+    return (MenuKey)tagged;
+}
+
+/* menu_key_text: the key of the text at chars (N64: (s32)chars). */
+static inline MenuKey menu_key_text(const void *chars) {
+    MenuKey key = (MenuKey)chars;
+    if (key < 0x100000000u) {
+        port_fatal("menu_key_text: the text at %p could be taken for a number (port_decls.h, MenuKey)", chars);
+    }
+    return key;
+}
+
+/* One entry of overlay 1's cache D_80104D30 (0x80 entries), 0x10 bytes on the N64 and 0x18 on the PC, where its key
+ * and its data's address take 8 bytes each. func_800DF1F0_ovl1 empties the cache, func_800DF2C8_ovl1 and
+ * func_800DF344_ovl1 find or claim an entry, func_800DF3BC_ovl1 hands out its data, func_800DF570_ovl1 releases it. */
+typedef struct MenuCacheEntry {
+    MenuKey key; /* N64 +0x00: what it holds; MENU_KEY_NONE: a free entry */
+    void *data;  /* +0x04: a text's TextSlot, or the resource's bytes once loaded */
+    s32 uses;    /* +0x08: how many users hold it */
+    s32 flags;   /* +0x0C: bit 0 a resource not loaded yet (inferred), bit 1 a text */
+} MenuCacheEntry;
+_Static_assert(sizeof(MenuCacheEntry) == 0x18, "MenuCacheEntry's PC layout");
+extern MenuCacheEntry D_80104D30[0x80];
+
+/* The 16-byte header of a "TEX" picture, the resources that overlay 1 draws. The palette follows it (paletteCount
+ * entries of 16 bits, in the N64's byte order, as LibUltraShip reads palettes), then the texels row by row. The port
+ * turns the header's 16-bit numbers into the PC's byte order when the resource is loaded (step 16's decision: the
+ * menus' resources are turned at load, as in Turnbuckle Dive), so the code reads them as plain numbers. */
+typedef struct MenuPicture {
+    char magic[4];   /* +0x00: "TEX" and a zero byte */
+    u16 width;       /* +0x04 */
+    u16 height;      /* +0x06 */
+    u8 bitsPerTexel; /* +0x08: 4 or 8 */
+    u8 unk9;         /* +0x09 */
+    u16 paletteCount; /* +0x0A: entries in the palette */
+    u8 unkC[4];      /* +0x0C */
+} MenuPicture;
+_Static_assert(sizeof(MenuPicture) == 0x10, "MenuPicture keeps the N64's 16 bytes");
+
+/* The functions that files of several groups call (PC definitions in their files; until a file has its PC
+ * definition, it does not compile for the PC against these). */
+void *func_800DF3BC_ovl1(MenuKey key, s32 flags);         /* a text's TextSlot or a resource's bytes, or NULL */
+MenuPicture *func_800E0660_ovl1(MenuPicture *picture, u8 **texels, u16 **palette); /* finds its palette, texels */
+MenuPicture *func_800E0680_ovl1(MenuKey key, u8 **texels, u16 **palette);           /* the same, by key; or NULL */
+MenuPicture *func_800E06D8_ovl1(Gfx **gfx, MenuKey key);  /* loads a picture's texture; NULL when it is missing */
+MenuPicture *func_800E0890_ovl1(Gfx **gfx, MenuKey key, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+TextSlot *func_800E0E04_ovl1(Gfx **gfx, MenuKey text, s32 flags);
+void func_800DC6F0_ovl1(Gfx **gfx, MenuKey text, s16 x, s16 y, s32 arg4, s32 arg5, u16 flags);
+s32 func_800DD5A4_ovl1(MenuKey key, s32 arg1, s32 arg2, s32 arg3, s32 flags);
+void *func_800DD740_ovl1(s32 code);                       /* a character's picture */
+
+/* ---- The main program's files that only the natural boot reaches: text, printf, scenes (src/main) ----
+ * Declarations for the boot's main-program files beyond the developer match, other than the save data below. */
+
+/* ---- The save data: flash, its bit packers, and overlay 1's save code (src/main, src/ovl1) ----
+ * The flash wrappers (func_80003EB0 to func_80005390), the bit readers and writers (func_80008350, func_800082A8,
+ * func_80008468, func_800083BC) and overlay 1's functions that pack and unpack the save (0x800E2700 to 0x800E5A00,
+ * 0x800E7400 to 0x800E7C00). */
+
+/* ---- Overlay 1: drawing, from its start to 0x800E2700 (src/ovl1) ----
+ * Beyond the shared declarations above: overlay 1's loop and scenes, texts and pictures. */
+
+/* ---- Overlay 1: the rest, 0x800E5A00 to 0x800E7400 and 0x800E7C00 to its end (src/ovl1) ---- */
+
+/* ---- Overlay 2, up to 0x80110398: its entries and scene screens (src/ovl2) ---- */
+
+/* ---- Overlay 2, from 0x80110398 to its end (src/ovl2) ---- */
 
 #endif /* PORT_DECLS_H */
