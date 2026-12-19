@@ -47,8 +47,8 @@ Img *func_800DF3BC_ovl1(s32, s32);
  * With flags not negative it first loads the texts' palette (func_8000A3B8). Returns the text's slot, or NULL.
  */
 #ifdef TARGET_PC
-/* PC: text is a MenuKey: menu_key_is_text replaces the N64's test of its sign, and menu_key_number its tag
- * (port_decls.h). The text's entry is port_decls.h's TextSlot (Img on the N64): image +0x04, pitch +0x0C, height
+/* PC: text is a MenuKey: menu_key_is_text replaces the N64's test of its sign, and menu_key_number its tag, on the
+ * number's low 22 bits as the N64 keeps them (MENU_KEY_NUMBER_MASK; port_decls.h). The text's entry is port_decls.h's TextSlot (Img on the N64): image +0x04, pitch +0x0C, height
  * +0x0E. Its image's address goes into SETTIMG whole, through DL_ADDR. */
 TextSlot *func_800E0E04_ovl1(G **arg0, MenuKey text, s32 flags) {
     G *g = *arg0;
@@ -57,7 +57,8 @@ TextSlot *func_800E0E04_ovl1(G **arg0, MenuKey text, s32 flags) {
     if (menu_key_is_text(text)) {
         slot = func_800DF3BC_ovl1(text, flags);
     } else {
-        slot = func_800DF3BC_ovl1(menu_key_number(text), flags);
+        u32 number = (u32)text & MENU_KEY_NUMBER_MASK;
+        slot = func_800DF3BC_ovl1(menu_key_number(number), flags);
     }
 
     if (slot == NULL) {

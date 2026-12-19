@@ -46,7 +46,7 @@ void func_800DCB14_ovl1(Gfx **arg0, MenuKey text, s32 arg2, s32 arg3, s32 arg4, 
     s32 dh;
 
     if (!menu_key_is_text(text)) {
-        text = (MenuKey)((u32)text | MENU_KEY_NUMBER_TAG);
+        text = menu_key_number((u32)text);
     }
     slot = func_800DF3BC_ovl1(text, arg5);
     if (slot != NULL) {

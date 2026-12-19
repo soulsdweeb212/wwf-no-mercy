@@ -661,16 +661,21 @@ extern u8 *D_80047E90;
 typedef uptr MenuKey;
 #define MENU_KEY_NONE ((MenuKey)-1)          /* N64: -1 */
 #define MENU_KEY_NUMBER_TAG 0xC0000000u      /* N64: n | 0xC0000000, a number drawn as digits */
-#define MENU_KEY_NUMBER_MASK 0x003FFFFFu     /* the number's bits under the tag (func_800E0E04_ovl1) */
+#define MENU_KEY_NUMBER_MASK 0x003FFFFFu     /* the 22 bits of a number that func_800E0E04_ovl1 keeps before the tag */
 
 /* menu_key_is_text: whether key names a text, a tagged number or nothing (N64: (s32)key < 0). */
 static inline int menu_key_is_text(MenuKey key) {
     return key >= 0x80000000u;
 }
 
-/* menu_key_number: the key of the number n drawn as digits (N64: n | 0xC0000000). */
+/* menu_key_number: the key of the number n drawn as digits (N64: n | 0xC0000000, every bit of n kept). For n = -1 the
+ * N64's key is -1 too, the key of nothing, so the PC gives MENU_KEY_NONE. A caller whose N64 code keeps fewer bits
+ * masks n first, as that code does (func_800E0E04_ovl1: n & MENU_KEY_NUMBER_MASK; func_800DD634_ovl1: 28 bits). */
 static inline MenuKey menu_key_number(u32 n) {
-    u32 tagged = MENU_KEY_NUMBER_TAG | (n & MENU_KEY_NUMBER_MASK);
+    u32 tagged = MENU_KEY_NUMBER_TAG | n;
+    if (tagged == 0xFFFFFFFFu) {
+        return MENU_KEY_NONE;
+    }
     return (MenuKey)tagged;
 }
 

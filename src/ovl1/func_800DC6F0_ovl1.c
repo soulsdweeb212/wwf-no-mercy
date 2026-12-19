@@ -49,7 +49,7 @@ void func_800DC6F0_ovl1(Gfx **arg0, MenuKey text, s16 arg2, s16 arg3, s32 arg4, 
         flags |= 0x8000;
     }
     if (!menu_key_is_text(text)) {
-        text = (MenuKey)((u32)text | MENU_KEY_NUMBER_TAG);
+        text = menu_key_number((u32)text);
     }
     slot = func_800DF3BC_ovl1(text, flags);
     if (slot != NULL) {
