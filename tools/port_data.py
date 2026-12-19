@@ -12,9 +12,12 @@ How it works:
 1. tools/port_filelist.py names the files. clang prints each one's syntax tree, and tools/port_layouts.py, which this
    tool imports, follows every address through the whole program: for each read and write it knows the variables that it
    can reach, the offset and the width. The names that the files use and none defines are the variables.
-2. Address and section: a name D_XXXXXXXX stands for its address, apart from those in MOVED. build.json says where the
-   main program's and each overlay's data lie, and the overlay table (OVERLAY_TABLE) where each overlay's zeroed memory
-   ends; the tool checks the table's rows against build.json.
+2. Address and section: a name D_XXXXXXXX stands for its address, apart from those in MOVED. A name with an overlay's
+   mark, D_XXXXXXXX_ovlN, stands for the same address in overlay N's memory: the PC's name for a variable where
+   another overlay keeps one of its own (a collision, step16/pc_rules.md 3.9); it must lie in overlay N's data or BSS.
+   No two names may stand for one address. build.json says where the main program's and each overlay's data lie,
+   and the overlay table (OVERLAY_TABLE) where each overlay's zeroed memory ends; the tool checks the table's rows
+   against build.json.
 3. Size: the largest declaration of any file, and at least what the code reaches. Where a file declares an array without
    a size, or steps from a single value to the next, the object goes on to the next one, or to
    data that an address in the tables names. A use behind that stops the tool.
@@ -22,7 +25,8 @@ How it works:
    bytes and that the code reads as 16-bit values holds 16-bit values. The declared types fill in what no code reads.
    Two reads of the same bytes at different widths stop the tool, unless LAYOUTS says what is right and why.
 5. Addresses: an object of the ROM's data that holds addresses needs a description in tools/port_tables.py (its words:
-   tools/port_shapes.py). Data that only such an address names gets a row of its own, rom_XXXXXXXX. The display lists
+   tools/port_shapes.py; data that only files beyond the developer match read is described in its BEYOND_MATCH_
+   sections, which count for every set but "match"). Data that only such an address names gets a row of its own, rom_XXXXXXXX. The display lists
    there are walked command by command.
 6. The checks: no two objects overlap, every object has an address and lies in one section, every address in a table
    leads to an object or a compiled function, and the widths of the descriptions agree with the code's reads.
@@ -41,7 +45,11 @@ extracts):
                                                       overlays; port/game_vars_boot.tsv). Overlays that are never in
                                                       memory together put their data at the same addresses, so the
                                                       tool works out each memory configuration on its own and merges
-                                                      their rows (run_configurations())
+                                                      their rows (run_configurations()). In memory that they share
+                                                      (the main program's, overlay 1's) every configuration takes
+                                                      the names, declarations and uses of all of them (Data.share())
+    python3 tools/port_data.py --jobs 2 --set devboot --check     the same for the developer boot: the main program
+                                                      with overlays 1, 2 and 4 (port/game_vars_devboot.tsv)
 Other options: --output FILE, --tables FILE (another description file than tools/port_tables.py), --open (write the
 table although some address tables have no description; their layout is "?").
 
@@ -83,10 +91,16 @@ MOVED = {"D_80143CE6": 0x80144670, "D_80143D32": 0x801446BC}
 # What the port defines by hand, with its size in bytes on the N64 and on the PC.
 PORT_DEFINES = {
     "D_80000300": (4, 4),                # the N64's TV type, which its boot code writes
+    "D_8000030C": (4, 4),                # the N64's reset type (libultra's osResetType): 0 after power on, 1 after
+                                         # the reset button; the port always starts as after power on
     "D_800BD960": (0x1C000, 0x1C000),    # the memory that func_80003420 gives to the music library
     "D_8038F800": (0x38400, 0x38400),    # the two frame buffers: 480 x 240 pixels of 2 bytes
     "D_803C7C00": (0x38400, 0x38400),
 }
+
+# Names of PORT_DEFINES that only files beyond the developer match use, so the set "match" does not count them as
+# unused: D_8000030C (overlay 2's func_80106944_ovl2 reads it).
+PORT_DEFINES_BEYOND_MATCH = frozenset({"D_8000030C"})
 
 # Sizes that neither the declarations nor the next object give: name -> (bytes on the N64, the reason).
 SIZES: dict = {
@@ -127,7 +141,11 @@ OVERLAY_TABLE = (0x80052DA0, 0x80052E54)
 # ---- end of the port's choices --------------------------------------------------------------------------------------
 
 BE_READS = {"port_be16": 2, "port_be32": 4, "port_be64": 8, "port_write_be16": 2, "port_write_be32": 4}
-_NAME = re.compile(r"D_(8[0-9A-F]{7})$")
+# A name that spells out its address: D_80150640, or with an overlay's mark D_80150640_ovl2. The mark is the PC's name
+# for one overlay's variable where another overlay, never in memory together with it, keeps a variable of its own at
+# the same address (a collision; step16/pc_rules.md 3.9): the file says `#define D_80150640 D_80150640_ovl2` for the
+# PC. Group 1 is the address, group 2 the overlay of the mark (None without one).
+_NAME = re.compile(r"D_(8[0-9A-F]{7})(?:_ovl([1-5]))?$")
 HEADER = """\
 # Written by tools/port_data.py; do not edit. docs/port.md, "The game's variables", explains the columns.
 """
@@ -439,8 +457,14 @@ class Use:
 # ---------------------------------------------------------------------------------------------------------------------
 class Data:
     def __init__(self, root: Path, facts: list, decomp, tables, open_tables: bool = False, part: bool = False):
-        """part: the files of one memory configuration of a program with several (run_configurations()); the choices
-        that name a variable that none of these files uses are then checked over all the configurations instead."""
+        """The work comes in two halves. The first (here) reads what the files say: the names (stage 1), what the code
+        does with each variable, and the declarations (stage 2). The second (finish()) works out the rows from that:
+        sizes, the descriptions of tools/port_tables.py, widths, and the checks (stages 3 to 6).
+
+        part: the files of one memory configuration of a program with several (run_configurations()). The choices
+        that name a variable that none of these files uses are then checked over all the configurations instead, and
+        the second half waits: run_configurations() first adds, with share(), what the other configurations' files
+        say about the memory they share with this one, and then calls finish()."""
         self.root, self.decomp, self.tables, self.open_tables = root, decomp, tables, open_tables
         self.part = part
         self.rom = Rom(root, decomp.build, decomp.overlays)
@@ -448,9 +472,57 @@ class Data:
         self.hints: list = []
         self.pc = {f["file"]: f for f in facts if f["pc"]}
         self.n64 = {f["file"]: f for f in facts if not f["pc"]}
+        self.files = dict(self.pc)        # file -> facts of every file whose uses this object holds (share() adds)
+        self.shared_starts: set = set()   # where variables of other configurations start, in memory shared with them
         self._names()
         self._solve(facts)
         self._declarations()
+        if not part:
+            self.finish()
+
+    def share(self, others: list) -> None:
+        """Takes in what the other memory configurations of the program know about the memory that this one shares
+        with them (others: a SharedFacts for each other configuration). That is the main program's memory, which is
+        always loaded, and overlay 1's while overlay 2, 3 or 5 is loaded beside it (step 16, review finding F4).
+
+        The memory is the same in every configuration, so each configuration must give its variables there the same
+        rows. Within one configuration a variable is as large as the largest declaration of any file, at least as far
+        as any use reaches, and ends at the next name that a file uses; its widths come from all its reads. share()
+        makes that the rule over all the configurations: it adds the other configurations' names (each the start of
+        a variable here too), declarations and uses at addresses in shared memory. Rows that still differ afterwards
+        are real conflicts, which merge_rows() reports. Call it before finish()."""
+        for other in others:
+            for address in other.starts:
+                if other.shares_memory(self.rom, address):
+                    self.shared_starts.add(address)
+            for name, found in other.types.items():
+                address = other.names.get(name)
+                if address is None or not other.shares_memory(self.rom, address):
+                    continue
+                for declaration in found:
+                    if declaration not in self.types[name]:
+                        self.types[name].append(declaration)
+            for address, uses in other.uses.items():
+                if other.shares_memory(self.rom, address):
+                    self.uses[address] += [u for u in uses if u.file not in self.pc]
+            for address, sizes in other.steps.items():
+                if other.shares_memory(self.rom, address):
+                    for size, places in sizes.items():
+                        self.steps[address][size] |= places
+            for address, reads in other.big_endian.items():
+                if other.shares_memory(self.rom, address):
+                    self.big_endian[address] += [r for r in reads if r not in self.big_endian[address]]
+            for address, places in other.drawn.items():
+                if other.shares_memory(self.rom, address):
+                    self.drawn[address] |= places
+            for address, functions in other.outside.items():
+                if other.shares_memory(self.rom, address):
+                    self.outside[address] |= functions
+            for file, facts in other.files.items():
+                self.files.setdefault(file, facts)
+
+    def finish(self) -> None:
+        """The second half of the work (stages 3 to 6): the rows and the checks."""
         self.claims: dict = {}            # address -> [shape of one, how many, where it is named]
         before = list(self.problems)
         for _ in range(2):                # the first round finds the addresses in the tables, where objects can end
@@ -488,7 +560,22 @@ class Data:
                 continue
             elif m and n not in MOVED and a != int(m.group(1), 16):
                 self.problem(f"{n}: build.json puts it at 0x{a:08X}")
+            elif m and m.group(2):
+                mark_overlay = m.group(2)
+                section_name = self.rom.section(a)[0]
+                if not section_name.startswith(f"ovl{mark_overlay}."):
+                    self.problem(f"{n}: its mark names overlay {mark_overlay}, and 0x{a:08X} lies in {section_name}. "
+                                 f"{self._users(n)}")
             self.address[n] = a
+        # One variable has one name: a marked name and the plain one (or two other names) for the same address in one
+        # memory configuration would be two rows of the table for the same memory.
+        names_at = defaultdict(list)
+        for n, a in self.address.items():
+            names_at[a].append(n)
+        for a, names in sorted(names_at.items()):
+            if len(names) > 1:
+                self.problem(f"{' and '.join(sorted(names))} name the same address 0x{a:08X}: one variable must have "
+                             "one name")
 
     def _users(self, name: str) -> str:
         files = sorted(f for f, x in self.pc.items() if name in x["uses"])
@@ -589,7 +676,8 @@ class Data:
                 run = run + 1 if w % 4 == 0 and any(x <= w < y for x, y in spans) else 0
                 if run == 3 and not any(d <= a < d + 0x400 for d in self.function_tables):
                     self.ends.add(a - 8)
-        self.starts = sorted(set(self.address.values()) | {int(n[2:], 16) for n in self.defined if _NAME.match(n)})
+        defined_at = {int(m.group(1), 16) for m in map(_NAME.match, self.defined) if m}
+        self.starts = sorted(set(self.address.values()) | defined_at | self.shared_starts)
 
     def _code(self, a: int) -> bool:
         return bool(self.decomp.functions_at(a, f"overlay {self.decomp.overlays[0]}"))
@@ -629,7 +717,7 @@ class Data:
             stepped = any(u.offset + u.width > known for u in self.uses[a] if u.kind in "id" and u.rw in "rw")
             single = all(t[1][0] in "pid" for t in self.types[name])
             stepped |= single and a in self.outside or alone and (any(
-                u.row and u.width or name not in self.pc[u.file]["uses"] for u in self.uses[a]))
+                u.row and u.width or name not in self.files[u.file]["uses"] for u in self.uses[a]))
             if name in SIZES:
                 o.size, o.why = SIZES[name][0], "SIZES"
             elif name in self.header and size_of(self.header[name][1], 4):
@@ -1141,7 +1229,7 @@ class Data:
                 o.section, o.kind, o.pc_size = "other", "port", pc
                 o.align = max([align_of(t[0], 8) for t in self.types[name]] + [1])
                 self.objects[o.address] = o
-            elif not self.part:
+            elif not self.part and name not in PORT_DEFINES_BEYOND_MATCH:
                 self.problem(f"PORT_DEFINES names {name}, which no file uses")
 
     # -- 6. The checks
@@ -1267,7 +1355,8 @@ def leftovers(d: Data) -> list:
 def explain(d: Data, name: str) -> None:
     o = next((o for o in d.objects.values() if o.name == name), None)
     if o is None:
-        holder = d.at(int(name[-8:], 16)) if re.search(r"[0-9A-F]{8}$", name) else None
+        m = _NAME.match(name)
+        holder = d.at(int(m.group(1), 16)) if m else None
         raise Failure(f"{name}: no object of the table" + (f"; its address lies in {holder.name}" if holder else ""))
     print(o.row())
     print(f"  size: {o.why}; next variable +0x{d._limit(o.address) - o.address:X}")
@@ -1279,8 +1368,10 @@ def explain(d: Data, name: str) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-def load_tables(path: Path):
-    """tools/port_tables.py, or a copy of it."""
+def load_tables(path: Path, set_name: str = "match"):
+    """tools/port_tables.py, or a copy of it. For every set but "match" its TABLES and DISPLAY_LISTS also hold
+    BEYOND_MATCH_TABLES and BEYOND_MATCH_DISPLAY_LISTS: the descriptions of data that only files beyond the developer
+    match read."""
     if not path.is_file():
         return argparse.Namespace(TABLES={}, DISPLAY_LISTS=[])
     spec = importlib.util.spec_from_file_location("port_tables", path)
@@ -1289,6 +1380,14 @@ def load_tables(path: Path):
     for name in ("TABLES", "DISPLAY_LISTS"):
         if not hasattr(module, name):
             raise Failure(f"{path}: has no {name}")
+    beyond_tables = getattr(module, "BEYOND_MATCH_TABLES", {})
+    beyond_lists = getattr(module, "BEYOND_MATCH_DISPLAY_LISTS", [])
+    twice = sorted((set(beyond_tables) & set(module.TABLES)) | (set(beyond_lists) & set(module.DISPLAY_LISTS)))
+    if twice:
+        raise Failure(f"{path}: {', '.join(twice)} stand in BEYOND_MATCH_... and in TABLES or DISPLAY_LISTS too")
+    if set_name != "match":
+        module.TABLES = {**module.TABLES, **beyond_tables}
+        module.DISPLAY_LISTS = [*module.DISPLAY_LISTS, *beyond_lists]
     return module
 
 
@@ -1345,7 +1444,7 @@ def out_of_date(path: Path, text: str) -> bool:
 def run(a) -> int:
     root = a.decomp.resolve()
     facts, decomp = collect(a, root)
-    tables = load_tables(a.tables or root / "tools" / "port_tables.py")
+    tables = load_tables(a.tables or root / "tools" / "port_tables.py", a.set)
     configurations = decomp.memory_configurations()
     if len(configurations) > 1:
         return run_configurations(a, root, facts, tables, configurations)
@@ -1378,6 +1477,32 @@ def run(a) -> int:
 
 
 
+class SharedFacts:
+    """What the files of one memory configuration say about the game's memory (the first half of Data's work), copied
+    before Data.share() adds anything to it, so that every other configuration takes exactly this configuration's own
+    facts from it, and none twice."""
+
+    def __init__(self, d: Data):
+        self.rom = d.rom
+        self.files = dict(d.pc)
+        self.names = dict(d.address)                    # name -> address, of the names its files use
+        defined_at = {int(m.group(1), 16) for m in map(_NAME.match, d.defined) if m}
+        self.starts = set(d.address.values()) | defined_at
+        self.types = {name: list(found) for name, found in d.types.items()}
+        self.uses = {address: list(uses) for address, uses in d.uses.items()}
+        self.steps = {address: {size: set(places) for size, places in sizes.items()}
+                      for address, sizes in d.steps.items()}
+        self.big_endian = {address: list(reads) for address, reads in d.big_endian.items()}
+        self.drawn = {address: set(places) for address, places in d.drawn.items()}
+        self.outside = {address: set(functions) for address, functions in d.outside.items()}
+
+    def shares_memory(self, rom: Rom, address: int) -> bool:
+        """Whether an address lies in memory that this configuration and the one of `rom` share: the same section
+        (the main program's data or BSS, or overlay 1's) in both."""
+        section = rom.section(address)
+        return section is not None and section == self.rom.section(address)
+
+
 # The words of a problem of merge_rows() for a variable whose rows differ in their section alone.
 SECTION_ONLY = "its section alone differs between memory configurations"
 
@@ -1386,9 +1511,12 @@ def merge_rows(parts: list) -> tuple:
     """The rows of run_configurations()'s memory configurations as one table. parts: [(the configuration's label,
     [(address, name, the row's text), ...])]. Returns (the problems, name -> its row's text -> the configurations).
     A variable that two configurations give (the main program's, or overlay 1's) must have one row: a name with two is
-    a problem. One whose rows differ in their section alone is told apart (SECTION_ONLY): a variable of overlay 1 in
-    the zeroed memory above it, which lies in the BSS of whichever of overlays 2, 3 and 5 is loaded (D_8015A932); the
-    table has one section for each row, so the port must still decide where such a variable goes."""
+    a problem. Data.share() has already given every configuration the same facts about the memory they share, so a
+    name with two rows there is a real conflict (a variable that one configuration's files declare larger than a name
+    that another's use behind it), and a name with two rows elsewhere is one that two overlays that never meet both
+    use (a collision). One whose rows differ in their section alone is told apart (SECTION_ONLY): a variable of overlay
+    1 in the zeroed memory above it, which lies in the BSS of whichever of overlays 2, 3 and 5 is loaded (D_8015A932);
+    the table has one section for each row, so the port must still decide where such a variable goes."""
     rows: dict = defaultdict(lambda: defaultdict(list))
     for label, lines in parts:
         for address, name, row in lines:
@@ -1410,10 +1538,17 @@ def run_configurations(a, root: Path, facts: list, tables, configurations: list)
     configuration out on its own: the main program's files (but a file that MAIN_VIEWS gives a view only in the
     configurations of its view: port_calls.Decomp.runs_in()) with those of overlays that can be loaded together, each
     configuration with its own map from addresses to functions, so that a table of one overlay never names another
-    overlay's function at the same address. The table is the rows of all of them: a variable that two configurations
-    give (the main program's, overlay 1's) must have the same row in both, else that is a problem too (merge_rows():
-    a name that two overlays that never meet both use, or a variable of the main program that the overlays' files see
-    with other sizes). The choices that name a variable are checked over all the configurations. The table goes to
+    overlay's function at the same address.
+
+    The memory that configurations share (the main program's; overlay 1's beside overlays 2, 3 and 5) holds the same
+    variables in each, so first every configuration reads its files (the first half of Data), then each takes in what
+    the others' files say about that memory (Data.share(): their names, declarations and uses there), and only then
+    works out its rows (Data.finish()). A variable there gets its row by the rule of one configuration over all of
+    them: the largest declaration of any file, at least as far as any use reaches, its widths from every read.
+
+    The table is the rows of all of them: a variable that two configurations give must have the same row in both,
+    else that is a problem too (merge_rows(): a name that two overlays that never meet both use, or a real conflict
+    in shared memory). The choices that name a variable are checked over all the configurations. The table goes to
     port/game_vars_SET.tsv, not to the match's port/game_vars.tsv, unless --output names another file."""
     parts, problems, where = [], [], defaultdict(list)
     for overlays in configurations:
@@ -1421,6 +1556,10 @@ def run_configurations(a, root: Path, facts: list, tables, configurations: list)
         label = "the main program with " + " and ".join(f"overlay {ov}" for ov in overlays)
         d = Data(root, [f for f in facts if part.runs_in(f["file"], overlays)], part, tables, a.open, part=True)
         parts.append((label, d))
+    own_facts = [SharedFacts(d) for _, d in parts]      # each configuration's own, before any sharing
+    for (label, d), own in zip(parts, own_facts):
+        d.share([other for other in own_facts if other is not own])
+        d.finish()
         for p in d.problems:
             if p not in where:
                 problems.append(p)
@@ -1525,6 +1664,14 @@ CONTROLS = [
      "tables": lambda t: t.update({"D_80144B34": Arr(16, P(Arr(AUTO, 2)))})},
     {"title": "two objects that overlap", "expect": ("D_80145484", "go on behind the next variable"),
      "sizes": {"D_80145484": (0x40, "a control")}},
+    # Names with an overlay's mark (step16/pc_rules.md 3.9). 0x801531B4 lies in overlay 4's BSS, between D_801531B0
+    # (one byte) and D_801532B0, where no file of the match names a variable.
+    {"title": "a name with its own overlay's mark", "row": ("D_801531B4_ovl4", "801531B4\tovl4.bss\t4\t4\t4\tzero"),
+     "add": FUNCTION % ("extern s32 D_801531B4_ovl4;", "D_801531B4_ovl4 = i;")},
+    {"title": "a name with another overlay's mark", "expect": ("D_801531B4_ovl2", "its mark names overlay 2"),
+     "add": FUNCTION % ("extern s32 D_801531B4_ovl2;", "D_801531B4_ovl2 = i;")},
+    {"title": "a marked name beside the plain one", "expect": ("D_801531B0 and D_801531B0_ovl4", "the same address"),
+     "add": FUNCTION % ("extern u8 D_801531B0_ovl4;", "D_801531B0_ovl4 = i;")},
 ]
 
 
@@ -1533,8 +1680,11 @@ CONTROLS = [
 # 4's view, and a name it uses in overlay 4's BSS; the load address of overlays 2, 3 and 5, where each has a function.
 BOOT_ROW_CONTROL = 3
 BOOT_VIEW_CONTROL = ("src/main/func_8001A6AC.c", "D_801594D8")
+# A file of the main program that MAIN_VIEWS gives overlay 1's view, asked through the Decomp of the configuration with
+# overlay 4 alone, as run_configurations() asks: it must not run there (its names in overlay 1's BSS are no variables).
+BOOT_VIEW_ONE_CONTROL = "src/main/func_8000ABC8.c"
 BOOT_SLOT_CONTROL = 0x80106760
-BOOT_CONTROLS = 6
+BOOT_CONTROLS = 7
 
 
 def boot_controls(root: Path, build: dict) -> list:
@@ -1598,7 +1748,65 @@ def boot_controls(root: Path, build: dict) -> list:
         and problems[1].startswith(f"D_8015A932: {SECTION_ONLY}")
     out.append((good, "set boot: rows of two configurations merged: a size that differs, and a section that differs",
                 " | ".join(p.split(": ")[0] + ": " + p.split(": ")[1] for p in problems) or "no problem"))
+    # 7. the view of a file of the main program counts the set's overlays, also asked through one configuration's
+    # Decomp (as run_configurations() asks)
+    match_only = port_calls.Decomp(root, "boot", False, (4,))
+    runs = match_only.runs_in(BOOT_VIEW_ONE_CONTROL, (4,))
+    out.append((not runs and BOOT_VIEW_ONE_CONTROL in match_only.choices["MAIN_VIEWS"],
+                f"set boot: {BOOT_VIEW_ONE_CONTROL} (MAIN_VIEWS: overlay 1) does not run beside overlay 4, asked "
+                "through that configuration's Decomp", f"runs there: {runs}"))
     assert len(out) == BOOT_CONTROLS
+    return out
+
+
+# The controls of Data.share() (step 16, review finding F4), with two memory configurations of the match's files that
+# share all their memory: one has every file of the match, the other an added file alone. The added file declares
+# SHARE_LARGER with more bytes than the match's files (an s32, with 0x10 bytes to the next variable), and uses
+# SHARE_INSIDE, a name 4 bytes inside SHARE_HOLDER (the match's files declare it OSContPad[4], 0x18 bytes).
+SHARE_LARGER = "D_80077EC0"
+SHARE_HOLDER, SHARE_INSIDE = "D_80063350", "D_80063354"
+SHARE_CONTROLS = 3
+
+
+def share_controls(copy: Path, clang: str, facts: list, decomp, tables, first: Data) -> list:
+    """[(behaved as expected, the title, what was found)], SHARE_CONTROLS of them."""
+    out = []
+    source = FUNCTION % (f"extern s32 {SHARE_LARGER}[2];\nextern s32 {SHARE_INSIDE};",
+                         f"{SHARE_LARGER}[1] = i;\n    {SHARE_INSIDE} = i;")
+    (copy / ADDED).write_text(source, encoding="utf-8")
+    more = read_files(clang, copy, [ADDED], 1)
+    port_layouts.unreadable(more)
+    match = Data(copy, facts, decomp, tables, part=True)
+    alone = Data(copy, more, decomp, tables, part=True)
+    match_facts, alone_facts = SharedFacts(match), SharedFacts(alone)
+    match.share([alone_facts])
+    alone.share([match_facts])
+    match.finish()
+    alone.finish()
+
+    def row(d: Data, name: str) -> str:
+        return next((r for r in d.text().splitlines() if r.startswith(name + "\t")), "")
+
+    def size(row_text: str) -> str:
+        """The row's N64 size (its fourth column)."""
+        return row_text.split("\t")[3] if row_text else "?"
+
+    before, mine, theirs = row(first, SHARE_LARGER), row(match, SHARE_LARGER), row(alone, SHARE_LARGER)
+    # 1. the larger declaration of the other configuration's file gives the variable its size in both
+    out.append((size(before) == "4" and size(mine) == "8" and mine == theirs,
+                f"shared memory: {SHARE_LARGER}, declared larger by the other configuration's file, has the same row "
+                "in both", f"alone {size(before)} bytes; shared: {size(mine)} and {size(theirs)} bytes"))
+    # 2. merge_rows() then finds no row of it that differs
+    problems, _ = merge_rows([("match", match.row_lines()), ("alone", alone.row_lines())])
+    differ = [p for p in problems if p.startswith(SHARE_LARGER + ":")]
+    out.append((not differ, f"shared memory: merge_rows() gives no problem for {SHARE_LARGER}",
+                differ[0] if differ else "no problem"))
+    # 3. a name that only the other configuration's file uses ends the variable before it here too
+    hit = next((p for p in match.problems if p.startswith(SHARE_HOLDER + ":")), None)
+    out.append((hit is not None and not any(p.startswith(SHARE_HOLDER + ":") for p in first.problems),
+                f"shared memory: {SHARE_INSIDE}, a name of the other configuration, lies inside {SHARE_HOLDER}",
+                hit or "no problem" + "".join(f"; {p}" for p in match.problems[:3])))
+    assert len(out) == SHARE_CONTROLS
     return out
 
 
@@ -1656,6 +1864,9 @@ def self_test(a) -> int:
             else:
                 hit = next((p for p in d.problems if all(x in p for x in c["expect"])), None)
                 result(hit is not None, c["title"], hit or "not found" + "".join(f"; {p}" for p in d.problems[:3]))
+        # Memory that two configurations share (Data.share())
+        for good, title, found in share_controls(copy, shutil.which(a.clang), facts, decomp, load_tables(path), first):
+            result(good, title, found)
     # The paths of the set "boot" (several overlays, several memory configurations), without its long run
     for good, title, found in boot_controls(root, decomp.build):
         result(good, title, found)
@@ -1671,7 +1882,8 @@ def self_test(a) -> int:
         hit = next((h for h in verify(first) if h not in quiet and name in h and want in h), None)
         first.rom.bytes = whole
         result(hit is not None, f"--verify with {name}'s bytes turned round", hit or "no hint")
-    print(f"port_data self-test: {len(CONTROLS) + 4 + BOOT_CONTROLS} controls, {plural(bad, 'failure')} "
+    controls = len(CONTROLS) + 4 + BOOT_CONTROLS + SHARE_CONTROLS
+    print(f"port_data self-test: {controls} controls, {plural(bad, 'failure')} "
           f"({time.monotonic() - start:.0f} s)")
     return 1 if bad else 0
 

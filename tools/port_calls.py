@@ -1693,7 +1693,8 @@ class Decomp:
             raise Failure(f"tools/port_filelist.py: SET_OVERLAYS has no set {set_name!r} (it has: "
                           f"{', '.join(sorted(self.choices['SET_OVERLAYS']))})")
         self.set_name = set_name
-        self.overlays = tuple(self.choices["SET_OVERLAYS"][set_name])   # the overlays the set's program has
+        self.set_overlays = tuple(self.choices["SET_OVERLAYS"][set_name])   # the overlays the set's program has
+        self.overlays = self.set_overlays           # those this object reads with: one memory configuration's, if given
         if overlays is not None:
             self.overlays = tuple(ov for ov in self.overlays if ov in overlays)
         self._segments()
@@ -1786,11 +1787,13 @@ class Decomp:
         """Whether a C file's code runs in the memory configuration of `overlays` (memory_configurations()): a file of
         an overlay when the overlay is one of them; a file of the main program always, but one that MAIN_VIEWS in
         tools/port_filelist.py gives a view only when every overlay of its view that the set has is one of them (its
-        func_8001A6AC reads overlay 4's D_801594D8, which is no variable while overlays 1 and 2 are loaded)."""
+        func_8001A6AC reads overlay 4's D_801594D8, which is no variable while overlays 1 and 2 are loaded). The view is
+        compared with the set's overlays, also when this object reads with one configuration's: func_8000ABC8 (view:
+        overlay 1) does not run while overlay 4 is loaded."""
         area = self.area_of_file(file)
         if area != MAIN:
             return int(area.split()[1]) in overlays
-        view = [ov for ov in self.choices["MAIN_VIEWS"].get(file, ()) if ov in self.overlays]
+        view = [ov for ov in self.choices["MAIN_VIEWS"].get(file, ()) if ov in self.set_overlays]
         return all(ov in overlays for ov in view)
 
     def view_of_file(self, file: str) -> str:

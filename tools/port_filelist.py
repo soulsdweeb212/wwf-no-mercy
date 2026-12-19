@@ -5,6 +5,7 @@ Turnbuckle Dive).
     cd source
     python3 tools/port_filelist.py --set match                   the files, one per line, sorted
     python3 tools/port_filelist.py --set boot                    the same for the whole game from a natural boot
+    python3 tools/port_filelist.py --set devboot                 the developer boot: the main program, overlays 1, 2, 4
     python3 tools/port_filelist.py --explain src/main/bcopy.c    how the walk reached one file
     python3 tools/port_filelist.py --surface                     what the listed files use outside the list
     python3 tools/port_filelist.py --self-test                   the negative controls, on copies of the inputs
@@ -14,6 +15,8 @@ Final Mutiny, the PC port, compiles the game's own C from this decompilation's s
 match straight from the boot. It has the main program (src/main, always in memory on the N64) and overlay 4 (src/ovl4,
 the match), and none of the overlays that hold the title, the menus and create-a-wrestler (overlays 1, 2, 3 and 5).
 That is the set "match". The set "boot" is the whole game from a natural boot: the main program and all five overlays.
+The set "devboot" is the port's developer boot: the natural boot as far as the title and its demo match, the main
+program with overlays 1 and 2 (the front end; the logos, the intro and the title) and overlay 4 (the match).
 A program needs only the files its start-up reaches. This tool finds them: it starts from the functions the program
 calls itself (the roots, in SETS below) and follows every name a file uses to the file that defines it, file by file.
 It prints the files as paths relative to the decompilation (src/main/bcopy.c), and a summary on standard error.
@@ -181,6 +184,14 @@ SETS = {
     #   stays the same when the port replaces the loading of overlays.
     "boot": ("func_80026888", "func_80001340", "func_80003420", "func_800056C0", "func_80003AB0",
              "func_800D9960_ovl1", "func_80106760_ovl2", "func_80106760_ovl3", "func_80106760_ovl5", "func_800D9960"),
+    # The port's developer boot (--dev-boot, step 16 phase B): the natural boot as far as overlays 1 and 2 take it,
+    # the logos, the intro and the title, and the title's demo match (overlay 4). Pressing Start on the title loads
+    # the menus (overlay 3), which this program does not have yet (step 16 phase C).
+    # - func_80026888, the main loop, and its four boot calls, as for the match.
+    # - The entries of overlays 1, 2 and 4, as for the set "boot": overlay 1's entry func_800D9960_ovl1, which calls
+    #   overlay 2's entry func_80106760_ovl2, and overlay 4's entry func_800D9960.
+    "devboot": ("func_80026888", "func_80001340", "func_80003420", "func_800056C0", "func_80003AB0",
+                "func_800D9960_ovl1", "func_80106760_ovl2", "func_800D9960"),
 }
 
 # The overlays each set's program has beside the main program, by their numbers in build.json's segments. A file of
@@ -188,14 +199,14 @@ SETS = {
 # memory at the same time the tool works out from where they lie (Decomp.together()): overlay 1 beside each of 2, 3
 # and 5, and no other two. A name that more than one overlay of a file's view gives a meaning is an error, so the
 # order here decides nothing.
-SET_OVERLAYS = {"match": (4,), "boot": (1, 2, 3, 4, 5)}
+SET_OVERLAYS = {"match": (4,), "boot": (1, 2, 3, 4, 5), "devboot": (1, 2, 4)}
 
 # The overlays of which a set lists every C file that the port compiles, also those that the walk does not reach
 # from the roots. In overlay 4 the walk leaves 19 files unreached (small functions that no call and no table of the
 # developer program names); the port compiles the whole overlay, so they are fixed for the PC with the rest. Each
 # such file is added after the walk, as a root of its own, and what it uses is followed like any other file's. A
 # custom run (--root, --redirect) does not add them, and --roots-only leaves them out.
-SET_WHOLE_OVERLAYS = {"match": (4,), "boot": (1, 2, 3, 4, 5)}
+SET_WHOLE_OVERLAYS = {"match": (4,), "boot": (1, 2, 3, 4, 5), "devboot": (1, 2, 4)}
 
 # The overlay table: the labels of the main program's data (asm/data) that hold it. It has one row of nine words for
 # each overlay (overlays 1 to 5, in that order): where the overlay starts and ends in the ROM, the address it is

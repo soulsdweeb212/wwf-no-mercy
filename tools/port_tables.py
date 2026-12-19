@@ -1,5 +1,6 @@
 """What lies behind the addresses in the ROM's data, for tools/port_data.py: one entry for each variable in the main
-program's and overlay 4's data that the PC's game files use and that holds addresses. The words are explained in
+program's and overlay 4's data that the PC's game files use and that holds addresses (TABLES, DISPLAY_LISTS), and, at the
+end, the same for the data that only files beyond the developer match read (BEYOND_MATCH_TABLES, ...). The words are explained in
 tools/port_shapes.py. Only shapes stand here: names, sizes and counts, never a value from the ROM.
 
 A count is written as a number where the code's own limit or the next object gives it. AUTO: as many as fit before the
@@ -150,3 +151,27 @@ TABLES = {
     "D_8014E04C": Arr(4, P(IDS)),
 }
 DISPLAY_LISTS = ["D_80050878"]             # three commands, none with an address
+
+
+# ---- The tables that only files beyond the developer match read (step 16: the developer boot and the natural boot) --
+# tools/port_data.py adds these to TABLES and DISPLAY_LISTS for every set but "match", whose files do not read them (it
+# would count them as descriptions of no variable). A name stands in one of the two places, never in both. One section
+# for each part of the game, so that the agents of wave B2 add descriptions side by side.
+BEYOND_MATCH_TABLES: dict = {}
+BEYOND_MATCH_DISPLAY_LISTS: list = []
+
+# The main program's data that the boot's files read, the save data, and overlay 1's data that its code below
+# 0x800E2700 and its save code read (wave B2, group A)
+BEYOND_MATCH_TABLES.update({
+})
+BEYOND_MATCH_DISPLAY_LISTS += []
+
+# Overlay 1's data that the rest of its code reads (wave B2, group B)
+BEYOND_MATCH_TABLES.update({
+})
+BEYOND_MATCH_DISPLAY_LISTS += []
+
+# Overlay 2's data: the logos, the intro and the title (wave B2, group C)
+BEYOND_MATCH_TABLES.update({
+})
+BEYOND_MATCH_DISPLAY_LISTS += []
