@@ -21,7 +21,11 @@ extern S800A875C D_800A875C;
 extern S800A945C D_800A945C;
 extern u8 *D_800F6134;
 
-/* unpacks the saved options and the four sets of rules; func_800E2CAC_ovl1 packs them */
+/* func_800E2E88_ovl1 - name: loadOptions()
+ *
+ * The other way of saveOptions (func_800E2CAC_ovl1): unpacks the options and the four sets of rules from +0x6B58 of
+ * the save image into D_800A945C + 0xC to + 0x14 and D_800A875C + 4.
+ */
 void func_800E2E88_ovl1(void) {
     s32 i;
     u32 options;

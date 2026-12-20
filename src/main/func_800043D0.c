@@ -11,6 +11,16 @@ extern s16 D_80062DAA;
 extern u32 D_80062DB0;
 extern u32 D_80062DB4;
 
+/* func_800043D0 - name: flashFindNewestHeader()
+ *
+ * Clears the header buffer D_80062CA8, then reads every page of the flash (func_80004148) and copies each header
+ * page of this game (number 0x4000, func_80004368) whose save counter is larger than the one in D_80062CA8 into
+ * D_80062CA8. So the newest save's header ends up there. Returns 0 when it found one, else -1.
+ *
+ * Worth knowing:
+ *   - It compares the u64 counters as two words: the high words first, the low words when those are equal.
+ *   - Pages that do not read back right are skipped.
+ */
 s32 func_800043D0(void) {
     s16 i;
     s32 ret = -1;

@@ -8,6 +8,11 @@ typedef struct {
 extern u8 D_80097ED2;
 extern Unk54 *D_80097F14;
 
+/* func_800EEB0C_ovl1 - name: matchNamesRunValue()
+ *
+ * Returns -1 when the current match's flags (+0x10, bits 4 to 7: 1 to 4) name the value of run record +0x12 (0 to
+ * 3), else 0.
+ */
 s32 func_800EEB0C_ovl1(void) {
     switch (D_80097F14->unk10 & 0xF0) {
         case 0x10:

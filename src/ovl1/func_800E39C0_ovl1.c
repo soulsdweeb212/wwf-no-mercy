@@ -6,7 +6,8 @@ extern s32 D_800F6134;
 
 /* func_800E39C0_ovl1 - name: loadFieldsRecord6F94()
  *
- * Unpacks the 4-byte record at +0x6F94 of the save image into D_800A9FD4 + 0x70 (func_800E2838_ovl1).
+ * Unpacks the 4-byte record at +0x6F94 of the save image into the current fields record D_800AA044 (D_800A9FD4 +
+ * 0x70 in the code; func_800E2838_ovl1).
  */
 void func_800E39C0_ovl1(void) {
     func_800E2838_ovl1(D_800F6134 + 0x6F94, ((s8 *)&D_800A9FD4 + 0x70));

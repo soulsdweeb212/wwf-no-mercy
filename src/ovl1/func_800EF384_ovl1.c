@@ -13,6 +13,15 @@ extern u8 D_800A9358[];
 extern u8 D_800A98E0[];
 extern u16 D_800BD4D0[];
 
+/* func_800EF384_ovl1 - name: setEntrant(slot, code)
+ *
+ * Empties slot (D_800A4038 = -1, D_800BD4D0 = 0xFFFF, D_800A8958 = 0) for code 0, else writes code's id and costume
+ * into the match's lists, gives the slot full health and body values (100 and five 50s in its row at run record
+ * +0xF8) and 3 into D_8009ED10 and D_800A98E0. Clears the slot's D_800A6028 (0: the computer plays it).
+ *
+ * Worth knowing:
+ *   - D_80097FB8, D_8009ED10 and D_800A6028 in the C are places inside the run record, D_8009ED0C and D_800A5FB8.
+ */
 void func_800EF384_ovl1(s32 arg0, u32 arg1) {
     Unk80097FB8 *p = &D_80097FB8[arg0];
 

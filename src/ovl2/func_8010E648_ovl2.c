@@ -92,6 +92,36 @@ extern s16 D_8015CCD4;
 extern s16 D_8015CD30;
 extern s16 D_8015CD78;
 
+/* func_8010E648_ovl2 - name: runSceneScreen(screen)
+ *
+ * One frame of the scripted screens 0x29 to 0x2E (func_80106944_ovl2 calls it with the screen number D_800A872C).
+ * Each screen goes through stages counted by D_800A10D4 and timed by the frame counter D_8009ED18 (kept at most
+ * 0x7FFF):
+ *   - 0x29: on its first frame sets up the scene's state, loads the font variant D_800BD5A0 (func_8000A470) and the
+ *     text sheet of the run kind (loadTextSheet, func_8010CCC8_ovl2, with run record +0x11), takes the step to start
+ *     from (run record +0x2A, into D_80133C40) and the four wrestlers' codes of D_800BD900 into D_80133C8E and
+ *     D_80133C96 (with 0x4000 when bit 2 (0x4) of the current match's +0x10 is set, and func_8010CF04_ovl2's flags);
+ *     then fades in for up to 0x46 frames (func_800E87E0_ovl1; func_800F2860_ovl1, func_8010CE80_ovl2 and
+ *     func_8010CE3C_ovl2 by the frame), at once when the run's step (+0x16) is 8, and goes to screen 0x2A with the
+ *     first step (startSceneStep, func_8010D29C_ovl2).
+ *   - 0x2A: runs the steps: when runSceneStep (func_8010DF98_ovl2) with 0 says a step is done, starts the next.
+ *   - 0x2B: runs one frame of the screen D_80133C84 (runMatchScreen, func_8010B778_ovl2) until bit 0 of D_800A10D4
+ *     is set, then goes back to screen 0x2A with the next step.
+ *   - 0x2C: starts the camera move 0x37 to 0x89 (func_800E1DA8_ovl1), fades in, waits for showMessage(0)
+ *     (func_800E8A14_ovl1: A or B) or 0xC8 frames, fades out and starts screen 0x1A when bit 0x1000 of D_8010663E was
+ *     pressed, else screen 3 (startScreen, func_80109F88_ovl2). With D_800A9578 at 8 it first sets up D_80091CB5 to
+ *     D_80091CB8 by run record +0x30.
+ *   - 0x2D: shows the winner that pickWinnerScreen (func_8010CD18_ovl2) found (for the step 0x204A, three wrestlers of
+ *     D_8012599A instead), runs its steps, then fades out, calls func_800176E8(0) and func_8001747C and sets
+ *     D_800457A0 to -8.
+ *   - 0x2E: fades out, does the same, and moves the run's step (+0x16) on from 3 to 4 or from 8 to 9.
+ * A step number of 0 from startSceneStep ends screens 0x29 to 0x2B with screen 0x2E. Every frame starts with
+ * D_80104CFC = 0 and ends with func_8010E604_ovl2 (func_80017C64 with D_80133C88 when it is 0 or more).
+ *
+ * Worth knowing:
+ *   - It calls func_800DD668_ovl1(D_8009ED18, 0x190, 0x28), which does nothing (it only returns 0).
+ *   - D_80097FBE[i * 8] is byte 6 of slot i's row at run record +0xF8.
+ */
 void func_8010E648_ovl2(s32 arg0) {
     s32 i;
     s32 t;

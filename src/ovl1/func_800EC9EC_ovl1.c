@@ -30,6 +30,21 @@ extern u8 D_80106374[];
 extern s16 D_80106434;
 extern s16 D_801064D8;
 
+/* func_800EC9EC_ovl1 - name: buildRunGrid()
+ *
+ * Builds the grid of the run's matches for the run kind (run record +0x11). Row i of the grid holds the matches
+ * p[i] to p[i + 1] - 1 (p: D_800F8E90's row for the kind, from its +4). For each of the ten rows it stores the cell
+ * count in D_80106374 (the largest in D_80105530, the rows that are not empty counted in D_801059F0), and into the
+ * list D_80106160 (its start for row i in D_80104CF0[i]) the links from the row's cells to the next row's: for each
+ * match, the targets that its list in D_800FA720 names (entries of 8 bytes, +4 the target, 0 and 0xFFFF skipped, the
+ * list ending after an entry whose byte 0 is 0), as column << 4 | the target's column in the next row, without
+ * repeats; each row ends with 0xFF. Then scrolls to the cursor (scrollGridToCursor, func_800EC6B4_ovl1) and resets
+ * the scroll state (D_80105A20, D_801056C8, D_80106434, D_801064D8).
+ *
+ * Worth knowing:
+ *   - D_800F8FAC[j][0] in the C is the field +8 of row j of D_800F8FA4 (the run's matches, 0x12 bytes a row).
+ *   - That the links are the paths drawn between matches is inferred.
+ */
 void func_800EC9EC_ovl1(void) {
     u16 *p;
     E800FA720 *e;

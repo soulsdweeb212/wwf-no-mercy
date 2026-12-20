@@ -20,6 +20,20 @@ extern s16 D_80062CAA;
 extern s32 func_80004054(s16);
 extern s32 func_800300E0(void);
 extern void bcopy(void *, void *, s32);
+/* func_80004CE4 - name: flashMakeNew()
+ *
+ * Makes the flash new: erases the whole flash (func_800300E0, osFlashAllErase), builds a header in D_80062CA8 with
+ * the save counter 1, the game's marks (D_80043630, D_80043638), the magic number 0x80721 and no chunks, and writes
+ * it to the first page that takes it, from page 0 on, with that page as both the first chunk's page and its own
+ * (+0x1C, +0x1E). Returns 1 when it wrote the header, -1 when the erase failed or no page took it.
+ *
+ * Worth knowing:
+ *   - Called by flashOpenSave (func_80004C28) when no header of this game is on the flash, and by makeNewSave
+ *     (func_800E49B0_ovl1).
+ *   - func_800300E0's assembly sends the chip-erase command 0x3C000000 and then 0x78000000, waits, and returns 0 when
+ *     the chip's status says the erase worked, else -1.
+ *   - The counter is a u64; the code stores it as two words, 0 then 1.
+ */
 s32 func_80004CE4(void)
 {
   s32 r;

@@ -13,6 +13,15 @@ extern u16 D_80133C48;
 extern s16 D_80133C8E[4];
 extern s16 D_80133C96[4];
 extern s16 D_8015CCCC[4];
+/* func_8010DB64_ovl2 - name: setScreenSlots()
+ *
+ * Fills the screen's four slots from the lists D_80133C8E (ids) and D_80133C96 (costumes): first all four and
+ * D_801056E0 become -12; then an empty entry gives the slot -1, others the id into D_801064B0 and the costume into
+ * D_80106660. A slot whose bit is set in D_80133C48 also gets its action's flags (row D_8015CCCC[slot] of
+ * D_8012588C: its +2 & 0x1F in bits 3 to 7 of D_80106660, when +2 & 0x3F is not 0) and the action's first number in
+ * D_80104CD8;
+ * the others flag 0x8000 in D_801064B0.
+ */
 void func_8010DB64_ovl2(void) {
     Unk8012588C *p;
     s32 i;

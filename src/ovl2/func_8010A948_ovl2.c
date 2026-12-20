@@ -9,6 +9,21 @@ extern s32 D_801066DC;
 extern s32 D_80133B94;
 extern s32 D_80133B98;
 
+/* func_8010A948_ovl2 - name: moveVersusCamera()
+ *
+ * Starts the camera moves of a versus screen (func_800E1FE0_ovl1: from one camera point to another) by its step
+ * count D_801066DC, once per step (D_80133B98 remembers the step it last acted on):
+ *   - steps 9, 0xC and 0xF: a move picked by the current wrestler's id D_800A4038[D_80133B94] (0x101, 0x303, 0x201,
+ *     0x302, 0x401 or 1); steps 0xD and 0xE: for 0x302 only, once the frame counter D_8009ED18 is past 0x180;
+ *   - the other steps: below 4 a move from point 0 to 0xF, 0x10 or 0x11 by wrestler 0's path D_80106450
+ *     (D_80133B98 becomes 3); from 4 on, to 0x12 for the paths 0xA, 0xB, 0x14 and 0x16 (D_80133B98 becomes 4);
+ *     steps 0xA and 0xB do nothing.
+ *
+ * Worth knowing:
+ *   - It first calls func_800DD668_ovl1(D_801066DC, 0x20, 0x3C), which does nothing (it only returns 0).
+ *   - func_800E1FE0_ovl1(from, to) stops the camera's tracks (func_800E1D7C_ovl1) and starts the path between the
+ *     two camera points (func_800E1DA8_ovl1).
+ */
 void func_8010A948_ovl2(void) {
     s32 v;
 

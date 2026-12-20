@@ -11,6 +11,15 @@ extern Ent D_800A11AC[];
 
 void func_800E5D74_ovl1(Vec3f *, s32);
 
+/* func_800E6020_ovl1 - name: getWrestlerFloorSpot(who, pos, dir)
+ *
+ * Copies x and z of match wrestler who's position (record who of D_800A1130, +0xD0; the C reaches it as
+ * D_800A11AC[who] + 0x54) into pos. For dir > 0 it then sets y by where (x, z) lies (func_800E5D74_ovl1 with 0: 90
+ * when x and z are both within 300 of the centre, else 0); for dir < 0 it sets y to 90; for 0 it leaves y as it was.
+ *
+ * Worth knowing:
+ *   - That 90 is the height of the ring's floor is inferred.
+ */
 void func_800E6020_ovl1(s32 arg0, Vec3f *pos, s32 dir) {
     Ent *ent;
 

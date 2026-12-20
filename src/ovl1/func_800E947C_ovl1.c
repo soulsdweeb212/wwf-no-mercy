@@ -21,6 +21,25 @@ extern u16 D_8010663C;
 extern u16 D_8010663E;
 extern u16 D_80106640;
 
+/* func_800E947C_ovl1 - name: runPakFileList()
+ *
+ * One frame of the Controller Pak's file list (drawn by drawPakFileList, func_800E91D0_ovl1). When the pak's state
+ * (func_800E543C_ovl1) changes it reads the list again (pakFreeFileList, pakListFiles) and puts the cursor
+ * D_800A93C4 on the first file (-1 when there is none); the states 3, 4, 10 and 11 go to screen 0x47 instead
+ * (D_800A9418 = -2, the cursor = state | 0x100). Then the buttons (D_8010663E pressed, D_8010663C held, D_80106640
+ * repeating): A goes to screen 0x55 (cursor -1), 0x54 (cursor -2) or 0x53 (a file); B or Start set the cursor to -1
+ * and, with Z held, call func_800E4C60_ovl1 and read the list again, or, with L held, call func_800E4DD8_ovl1; up and
+ * down on the control pad move the cursor through the files and the two rows -1 and -2. Sets D_80104C04 to 1 and
+ * D_80104C00 to 0x401, 0x405 or 0x406 (inferred: the sound to play).
+ *
+ * Terms:
+ *   cursor   D_800A93C4: a file's number, or -1 and -2 for the two rows outside the list (inferred: the screen's
+ *            buttons).
+ *
+ * Worth knowing:
+ *   - func_800E4BEC_ovl1 and func_800E4C60_ovl1 are empty in the ROM.
+ *   - The button bits are libultra's: A 0x8000, B 0x4000, Z 0x2000, Start 0x1000, up 0x800, down 0x400, L 0x20.
+ */
 void func_800E947C_ovl1(void) {
     s32 r;
     s32 old;

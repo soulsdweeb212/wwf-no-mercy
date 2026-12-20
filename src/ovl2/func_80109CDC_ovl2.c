@@ -10,6 +10,17 @@ extern s32 D_800AA084;
 extern s32 D_80133B94;
 extern s32 D_8015CD60[4];
 
+/* func_80109CDC_ovl2 - name: setChampionFlags()
+ *
+ * Clears the four words D_8015CD60 and, unless the rule flags have 0x100000, marks the wrestler in slot D_80133B94
+ * by the champion slot D_800AA084 (inferred: the belt he carries): for 7 to 9 the value ((D_800AA084 + 0x11) & 0x1F)
+ * << 8, also for the next slot when it is 8 or 9; for 0 to 0x16 otherwise 0x100, also for the next slot with the
+ * rule flag 2.
+ *
+ * Terms:
+ *   champion slot  D_800AA084: func_800EE640_ovl1 sets it from the run's current match (its +0xC, low 4 bits, less
+ *                  1); -1 for none.
+ */
 void func_80109CDC_ovl2(void) {
     s32 v;
     s32 n;

@@ -3,6 +3,16 @@
 extern u8 D_80043630[];
 extern u8 D_80043638[];
 typedef struct { u8 p0[8]; u8 a[8]; s32 magic; u8 p1[4]; u8 b[8]; } H;
+/* func_80004368 - name: flashIsHeader(header)
+ *
+ * Checks that header (a header page from its +8 on) belongs to this game: its magic number at +0x10 must be 0x80721,
+ * and its 8 bytes at +0x08 and at +0x18 must equal the game's marks D_80043630 and D_80043638. Returns 0 when they
+ * do, else -1.
+ *
+ * Worth knowing:
+ *   - func_800043D0 passes D_80062DB0, the page just read (D_80062DA8) from its +8 on, so the offsets above are the
+ *     page's +0x18, +0x10 and +0x20.
+ */
 s32 func_80004368(H *h) {
     s32 r = 0;
     u32 i;

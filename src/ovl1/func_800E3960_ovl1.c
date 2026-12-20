@@ -18,6 +18,12 @@ extern s32 D_800A957C;
 extern s16 D_800A958A;
 extern Unk800F6134 *D_800F6134;
 
+/* func_800E3960_ovl1 - name: loadBlock6F90Head()
+ *
+ * The first part of loadBlock6F90 (func_800E3DD0_ovl1): unpacks the first four bytes of the block at +0x6F90 of the
+ * save image into D_800A957C (the rule flags), D_80097EC8 (-1 for 8 or more), D_80091C88 and D_800A958A (plus 1).
+ * Returns the first byte.
+ */
 u8 func_800E3960_ovl1(void) {
     Unk800F6134 *p = D_800F6134;
     Unk6F90 *q;

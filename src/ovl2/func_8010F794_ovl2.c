@@ -38,6 +38,23 @@ extern s32 D_801056A8[];
 extern s32 D_80106450[];
 extern s32 D_80106620[];
 
+/* func_8010F794_ovl2 - name: stepWrestlerWalk(wrestler, record)
+ *
+ * One step of the walk of menu wrestler `wrestler` (0 to 3; record is his 0x318-byte record) by his walk step
+ * D_80106620[wrestler]: picks his animation (+0x2FE; +0x2F6 and +0x2FA are compared as its frame and its last frame,
+ * inferred) and moves the step on when the animation is through. Steps 1 and 5 jump ahead by 3; 9 to 11 play the
+ * animations that start the walk; 12 sets the walking animation (0xE1, or 0x31C1 for wrestlers 1 and 3), or goes
+ * to 15 once he has arrived; 13 waits for the camera move to end (func_800E1DA8_ovl1(-1, -1) is 0) and looks at the
+ * next point of his path (D_80106450[wrestler], at point D_801056A8[wrestler]; pathPointLowBits,
+ * func_8010EF7C_ovl2); 14 moves him on to that point when its mode has 0x40 (pathPointMode, func_8010EFA0_ovl2) and
+ * goes back to 12, else marks him arrived and goes to 15; 15 sets the animation -5.
+ *
+ * Worth knowing:
+ *   - Flags in D_80106450[wrestler]: 0x400 set when he has arrived and 0x800 when he waits for the other wrestler
+ *     (wrestler ^ 1); the meanings are inferred from where they are set and tested.
+ *   - D_80106464 (bits 4 to 7) picks between animations in steps 10 and 11; the C names it D_80106450[5], and the
+ *     assembly loads the address of D_80106464 itself.
+ */
 void func_8010F794_ovl2(s32 arg0, Obj *o) {
     o->unk300 = 2;
     switch (D_80106620[arg0]) {

@@ -16,6 +16,14 @@ extern Unk80097EC0 D_80097EC0;
 extern u16 *D_800F8CB0[];
 extern u8 D_800F8CB8[];
 
+/* func_800EE3EC_ovl1 - name: placeGroupEntrants(group)
+ *
+ * Places the entrants of list `group` (D_800F8CB0[group], D_800F8CB8[group] codes) with placeEntrant
+ * (func_800EC354_ovl1): slot 0 gets code 0x8000 (the run's first wrestler), player 1 and the current match's +0xB as
+ * its setting; each other slot i the computer and setting code >> 14, with code 0x201 when its id is the run's first
+ * wrestler, 0x204 when it is the run's third code and a code 0x8002 came before, else its code & 0x3FFF. Returns the
+ * count.
+ */
 s32 func_800EE3EC_ovl1(s32 arg0) {
     u16 *p;
     s32 n;

@@ -4,6 +4,15 @@ extern u8 D_800F65A8[];
 extern u16 D_800F6702;
 extern u16 D_800F6850[];
 
+/* func_800E867C_ovl1 - name: findInFullGroup(id)
+ *
+ * Walks the indexes of the last menu group (D_800F65A8, D_800F6702 of them; the C names that row's list and count on
+ * their own) and, when it finds the wrestler id (D_800F6850[index] == id), returns 1 if index 0x72 came before it or
+ * is its own index, else 0; -1 when id is not in the list.
+ *
+ * Worth knowing:
+ *   - What index 0x72 marks is not known.
+ */
 s32 func_800E867C_ovl1(s32 arg0) {
     s32 found = 0;
     s32 i;

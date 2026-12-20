@@ -20,6 +20,24 @@ extern u8 D_800A9358[];
 extern u8 D_800A98E0[];
 extern u16 D_800BD4D0[];
 
+/* func_800EC354_ovl1 - name: placeEntrant(slot, code, player, setting, healthCode)
+ *
+ * Works out a wrestler code r from code: a plain code as it is; with bit 15, by its kind (code & 0x8F00): 0x8000 the
+ * run's wrestler number code & 7 (run record +0x2C and +0x3C), 0x8400 findPartner (func_800EBEF8_ovl1) of entrant
+ * code & 3, 0x8100 func_800EBF70_ovl1, 0x8200 func_800EC268_ovl1, 0x8300 func_800EC168_ovl1. For slot >= 0 it
+ * writes r's id and costume into D_800BD4D0 and D_800A9358 and setting into D_800A98E0; for the first four slots also
+ * the id, costume and setting into the match's lists D_800A4038, D_800A8958 and D_8009ED10, player into D_800A6028,
+ * and sets up the slot's health (copyWrestlerState, func_800EBC40_ovl1, with healthCode and, for the codes 0x8000 and
+ * 0x8001, the run's saved copy 0 or 1). Returns r.
+ *
+ * Terms:
+ *   code     a wrestler: low 12 bits the id, bits 12 and 13 the costume; or with bit 15 a rule to pick one.
+ *   player   who plays the slot (overlay 4's func_80113E30 reads D_800A6028: 1 to 4 a controller, 0 the computer).
+ *
+ * Worth knowing:
+ *   - D_8009ED10 is +4 of D_8009ED0C and D_800A6028 +0x70 of D_800A5FB8 (places inside larger objects).
+ *   - What setting means is not known (setEntrant, func_800EF384_ovl1, gives 3).
+ */
 s32 func_800EC354_ovl1(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 r = 0;
     s32 k = -1;

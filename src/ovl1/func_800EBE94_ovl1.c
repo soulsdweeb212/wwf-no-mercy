@@ -3,6 +3,11 @@
 extern u16 D_80097EEC[];
 extern u16 D_800BD4D0[];
 
+/* func_800EBE94_ovl1 - name: isWrestlerTaken(id, inList)
+ *
+ * Returns 0 when id is one of the 0x65 wrestlers of D_800BD4D0 (inList set) or one of the first four codes of the run
+ * record at +0x2C (inList 0), else -1.
+ */
 s32 func_800EBE94_ovl1(s32 arg0, s32 arg1) {
     s32 i;
 

@@ -46,8 +46,12 @@ extern u8 D_F3780[];
  *
  * Builds the display list of overlay 2's front layer for this frame and gives it to the scene node D_80133AA0 (its
  * +0x10, named D_80133AB0): the background picture pair of D_8015CD4C (func_80108494_ovl2), fades (func_800DE14C_ovl1),
- * the 0x60 text lists of D_8010581C (func_80107368_ovl2, each one's alpha falling by func_800DD2C8_ovl1), and, when
- * D_80106260 asks for it, the wrestler's name screen (func_80108038_ovl2).
+ * the 0x60 page slots of D_8010581C (drawMenuPage, func_80107368_ovl2, draws each slot's page while its alpha is above
+ * 0, the alpha falling by func_800DD2C8_ovl1; a slot faded out for more than four frames is freed,
+ * func_800DD438_ovl1), and, when D_80106260 asks for it, the wrestler's name screen (func_80108038_ovl2).
+ *
+ * Terms:
+ *   page slot   a menu page on screen with its alpha and flags.
  *
  * Worth knowing:
  *   - The names come from func_8010CB24_ovl2, which returns the record of a wrestler and costume (inferred: its

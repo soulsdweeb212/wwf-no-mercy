@@ -9,7 +9,8 @@ extern u8 *D_800F6134;
 
 /* func_800E430C_ovl1 - name: loadBlock6E60(texts)
  *
- * The other way of saveBlock6E60 (func_800E4218_ovl1), into texts and D_800BD4D0 + 0xD8.
+ * The other way of saveBlock6E60 (func_800E4218_ovl1), into texts and the 15 records of D_800BD5A8 (0x22 bytes
+ * each; D_800BD4D0 + 0xD8 in the code).
  */
 void func_800E430C_ovl1(u8 *arg0) {
     u8 *base;

@@ -39,6 +39,20 @@ extern S800A9478 D_800A9478;
 extern u32 D_800F8DC4[];
 extern E800FA720 D_800FA720[];
 
+/* func_800EE1F0_ovl1 - name: findNextRunMatch()
+ *
+ * After a run's match: records the result in row (run record +0x10) - 1 of the run's results (run record +0x58, 10
+ * bytes a row): with rule flag 0x200 the order of the entrants (func_800EE084_ovl1), else byte 9 gets the result of
+ * func_80138360_ovl3. Then walks the current match's list of links in D_800FA720 (from its row of D_800F8FA4, +8)
+ * and returns the first entry all of whose conditions hold, or the end entry (key 0). An entry's conditions are the
+ * groups of bits of D_800F8DC4[key] that are set: 0x7, 0x3000 and 0x70000 and each bit from 0x100000 up
+ * (checkMatchCondition, func_800ED958_ovl1, with the result), 0x70 (func_800EDD84_ovl1) and 0xF00
+ * (func_800EDE48_ovl1); each returns -1 when it holds.
+ *
+ * Worth knowing:
+ *   - An entry with no condition bits is never chosen.
+ *   - func_80138360_ovl3 is reached only while overlay 3 is loaded.
+ */
 E800FA720 *func_800EE1F0_ovl1(void) {
     E800FA720 *e = &D_800FA720[D_80097EC0.unk54->unk8];
     E58 *p = &D_80097EC0.unk58[D_80097EC0.unk10 - 1];

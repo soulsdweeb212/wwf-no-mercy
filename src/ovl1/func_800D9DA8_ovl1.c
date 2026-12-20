@@ -2,7 +2,11 @@
 
 extern u8 D_800BD900[];
 
-/* Fills the 25 bytes at D_800BD900 + 0x10 with 0xFF. */
+/* func_800D9DA8_ovl1 - name: setAllProgress()
+ *
+ * Sets all 25 bytes of the progress bits (D_800BD900 + 0x10 to + 0x28) to 0xFF, from the last byte back (inferred:
+ * everything opened).
+ */
 void func_800D9DA8_ovl1(void) {
     s32 v = 0xFF;
     s32 i = 0x18;

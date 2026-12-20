@@ -28,19 +28,25 @@ void func_8010719C_ovl2(Gfx **, s32);
 extern u16 D_80147F60[];
 extern u16 D_80148494[];
 
-/* func_80107368_ovl2 - name: drawTextList(gfx, list, alpha, flags)
+/* func_80107368_ovl2 - name: drawMenuPage(gfx, page, alpha, flags)
  *
- * Draws the items of one of overlay 1's text lists at alpha: each item is a text key with a place and flags. Texts
- * (negative keys) and overlay 1's codes 0xF0CF to 0xF952 go to func_800DD094_ovl1; the other codes by their second
- * byte: 0xF0xx a code and flags from the table D_80148494, 0x00xx a picture from D_80147F60 (func_800DC3C0_ovl1),
- * 0x30xx nothing (func_80107194_ovl2), 0x7Bxx a strip of pictures (func_8010719C_ovl2), 0x0Axx func_800DE4D4_ovl1.
+ * Draws the items of one of overlay 1's menu pages at alpha: each item is a key with a place and flags. A key that
+ * names a text (negative) and overlay 1's codes 0xF0CF to 0xF952 go to func_800DD094_ovl1; the other codes by their
+ * second byte: 0xF0xx a code and flags from the table D_80148494, 0x00xx a picture from D_80147F60
+ * (func_800DC3C0_ovl1), 0x30xx nothing (func_80107194_ovl2), 0x7Bxx a strip of pictures (func_8010719C_ovl2), 0x0Axx
+ * func_800DE4D4_ovl1.
  *
  * Terms:
- *   text list   a list of 12-byte items {key, x, y, flags} that overlay 1 keeps (func_800DD438_ovl1 empties one).
+ *   menu page   a list of 12-byte items {key, x, y, flags} that overlay 1 keeps in a page slot until it has faded
+ *               out (menuPageSlotFree, func_800DD438_ovl1, frees it).
+ *   key         what an item draws: a text's address, a number drawn as digits (bit 30 set), or one of overlay 1's
+ *               codes; the item tag 0x10000000 is cleared before the key is read.
  *
  * Worth knowing:
  *   - D_80148494 and D_80147F60 lie past the end of overlay 2's data, at addresses where overlay 3 keeps variables
  *     of its own (overlay 3's func_8012AFB0_ovl3 reads D_80147F60 too).
+ *   - The mask 0xEFFFFFFF also runs over a text's key; it changes nothing there (an address 0x80xxxxxx and a number
+ *     0xC0xxxxxx have bit 28 clear).
  */
 void func_80107368_ovl2(Gfx **arg0, Page *arg1, s32 arg2, s32 arg3) {
     Gfx *g = *arg0;

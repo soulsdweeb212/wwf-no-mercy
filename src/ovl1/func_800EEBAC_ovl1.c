@@ -24,6 +24,19 @@ extern Unk80097EC0 D_80097EC0;
 extern u8 D_800A9578;
 extern s32 D_80104C20;
 
+/* func_800EEBAC_ovl1 - name: finishRun()
+ *
+ * Ends a run: for run kinds below 7 openRowAndKeepPick (func_800ED210_ovl1), else D_800A9578 = 0xC and it returns
+ * 0x1A instead of 0x17. Saves the score: loads the total D_80090B94 from the save image (func_800E451C_ovl1), makes
+ * the last match's points (run record +0x18) the count-up amount +0x1C, capped so that the total stays at most
+ * 99999990, puts the old total in +0x18 and +0x20, clears D_80104C20, adds the amount to the total and saves it
+ * (func_800E4540_ovl1). Then, for each of the ten rows whose byte at +0xBC is not 0xFF, sets the bit of the match in
+ * that row's column (+0xBC >> 4) among the bits at +0xC6 (func_800ECCC4_ovl1), clears the current match's number
+ * +0x14, keeps the run's state (func_800ECFFC_ovl1) and sets the step +0x16 to 0xB.
+ *
+ * Worth knowing:
+ *   - That the bits at +0xC6 mark the matches played is inferred.
+ */
 s32 func_800EEBAC_ovl1(void) {
     s32 ret = 0x17;
     s32 i;

@@ -27,6 +27,15 @@ extern S800A84F0 D_800A84F0;
 extern S800A9358 D_800A9358;
 extern S800A93C8 D_800A93C8;
 
+/* func_800E91A0_ovl1 - name: startScreen46(a, b)
+ *
+ * Sets five variables of the main program: the screen number D_800A872C to 0x46, the screen's frame counter
+ * D_8009ED18 to 0, the dialog answer D_800A9418 to 0, D_800A10D4 to b and D_800A93C4 to a.
+ *
+ * Worth knowing:
+ *   - The C reaches each from a variable before it (D_800A84F0 + 0x23C, D_8009ED0C + 0xC, D_800A93C8 + 0x50,
+ *     D_800A10CC + 8, D_800A9358 + 0x6C); the addresses are those of the five names.
+ */
 void func_800E91A0_ovl1(s32 arg0, s32 arg1) {
     D_800A84F0.unk23C = 0x46;
     D_8009ED0C.unkC = 0;

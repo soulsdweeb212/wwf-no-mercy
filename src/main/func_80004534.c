@@ -9,6 +9,13 @@ extern char D_80062CA8[];
 extern short D_80062CB0[];
 extern char D_80062EA8[];
 
+/* func_80004534 - name: flashWriteHeader(firstPage)
+ *
+ * Writes the header (D_80062CA8) to the next free page: notes that page at the header's +0x1E, copies the header
+ * into the write buffer D_80062EA8 and writes it (func_80004054), trying the pages that func_80003F84 hands out
+ * until one takes it. Entering a new sector it erases it first (func_800044D8). It gives up when no page is left,
+ * when that sector lies 4 or more ahead of firstPage's (func_80003EB0) or when the erase fails. Returns 0, or -1.
+ */
 short func_80004534(short arg0) {
     int r = -1;
     short t;

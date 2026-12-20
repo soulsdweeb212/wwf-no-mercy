@@ -10,6 +10,21 @@ extern s32 D_801064B4;
 extern s32 D_801064B8;
 extern s32 D_801064BC;
 
+/* func_800E9D48_ovl1 - name: placeEntrantsOnScreen()
+ *
+ * Sets the wrestlers of the screen's four slots (D_801064B0 to D_801064BC) and D_801056E0 to -7, calls
+ * func_800E61FC_ovl1(-1, 0, 1000, 1000, 0xFF, 0x20), puts the match's entrants 0 and 1 into slots 0 and 1
+ * (func_8010B468_ovl3: D_800A4038[i] with costume D_800A8958[i]), and, by the rule flags D_800A957C, entrants 2 and
+ * 3 into slots 2 and 3, and sets D_80106460:
+ *   - flag 0x80 with 1: entrant 2, 0xC; flag 0x80 without 1: entrants 2 and 3, 0xF with flag 4, else 0x13;
+ *   - flag 0x01 or 0x10: none, 0;
+ *   - flag 4 or 8: entrant 2, 2 with flag 4, else 5;
+ *   - otherwise entrants 2 and 3, 8.
+ *
+ * Worth knowing:
+ *   - D_800A957C is +0x104 of D_800A9478 (the match rules).
+ *   - What D_80106460 selects is not known.
+ */
 void func_800E9D48_ovl1(void) {
     s32 flags;
 

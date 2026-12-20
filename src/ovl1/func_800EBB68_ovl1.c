@@ -32,6 +32,24 @@ extern Unk800F8F70 D_800F8F70[];
 extern Unk80159F68 D_80159F68;
 extern s16 D_80159F6C;
 
+/* func_800EBB68_ovl1 - name: setRunStep(step)
+ *
+ * Sets the run's step (run record +0x16) to step, and for the row of D_800F8F70 whose key is step (rows of a key and
+ * two values, ended by the key 0xC) sets the first two of the screen elements that D_80159F68 + 0x14 points to: a
+ * value goes into +0x60 with the low four bits of +0x4A cleared, or, when the value is 0, bit 0 of +0x4A is set.
+ * Always sets bit 0 of the third element's +0x4A, sets D_80159F68 + 0xA by the step (2 gives 1, 0 gives 2, others 0)
+ * and clears D_80159F6C (D_80159F68 + 4).
+ *
+ * Terms:
+ *   run          a series of matches that overlay 1 leads the player through, match by match (inferred).
+ *   run record   D_80097EC0, 0x118 bytes of the main program's memory: flags of the game mode at +0, and the state
+ *                of the run (its kind at +0x11, the current match at +0x14 and +0x54, its step at +0x16, ...).
+ *   element      0x88 bytes of a screen's layout.
+ *
+ * Worth knowing:
+ *   - D_80159F68 lies in memory that the second overlay slot uses (overlay 3's, on the run's screens; inferred).
+ *   - That bit 0 of +0x4A hides an element is inferred.
+ */
 void func_800EBB68_ovl1(s32 arg0) {
     Unk800F8F70 *p = D_800F8F70;
     Unk80159F68 *s;

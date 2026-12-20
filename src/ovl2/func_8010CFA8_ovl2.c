@@ -32,6 +32,24 @@ extern s32 D_80133C84;
 extern s16 D_80133C88;
 extern s32 D_8015CD60[];
 
+/* func_8010CFA8_ovl2 - name: startSceneMatch(first, flags)
+ *
+ * Sets up the match that a step of the scripted screens asks for (startSceneStep, func_8010D29C_ovl2, passes the
+ * wrestler number and the action's flags when they have a bit of 0x700): one entrant, or two with flag 0x400 (the
+ * rule flags D_800A957C then become 2, else 1), each from the code D_800BD900[first + i] (id in the low 12 bits,
+ * costume in bits 12 and 13) into D_800A4038 and D_800A8958. Then resets overlay 2's screen state
+ * (resetOpeningState, func_8010A860_ovl2), sets D_8009EDD4 and D_8009ED1C to 1 and D_80133C88 to -1, calls
+ * func_8010DC70_ovl2 with D_800BD5A0 + 0x10 (flag 0x100) or D_800BD5A0 + 6, sets the four bytes D_80091CB5 to
+ * D_80091CB8 to -1, and gives each entrant its flags D_8015CD60[i]: 0x4000 when bit 2 (0x4) of the current match's
+ * +0x10 is set, and more from func_8010CF04_ovl2 when the byte D_800BD5A2[first + i] is not 0. Last it starts screen
+ * 6 (flag 0x100) or 5 (startScreen, func_80109F88_ovl2, result kept in D_80133C84) and sets the screen number
+ * D_800A872C to 0x2B.
+ *
+ * Worth knowing:
+ *   - The current match is the row of D_800F8FA4 whose address run record +0x54 holds (setCurrentMatch,
+ *     func_800ED130_ovl1); the code reads it without a test.
+ *   - D_800BD900 is read here as 16-bit codes; the same memory from +0x10 on holds the progress bits.
+ */
 void func_8010CFA8_ovl2(s32 arg0, s32 arg1) {
     s32 n;
     s32 i;
