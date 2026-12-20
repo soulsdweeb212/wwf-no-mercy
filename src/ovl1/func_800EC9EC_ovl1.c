@@ -15,8 +15,16 @@ typedef struct {
 void bzero(void *, s32);
 void func_800EC6B4_ovl1(void);
 extern S80097EC0 D_80097EC0;
+#ifdef TARGET_PC
+/* PC: D_800F8E94 is +4 of the first of the 0x1C-byte rows (14 u16) at D_800F8E90, the only variable there; the PC
+ * reaches the rows from their start. */
+extern u16 D_800F8E90[][14];
+#else
 extern u16 D_800F8E94[][14];
+#endif
+#ifndef TARGET_PC /* on PC, the file reads D_800F8FAC as the field +8 of the rows of D_800F8FA4 (port_decls.h) */
 extern u16 D_800F8FAC[][9];
+#endif
 extern E800FA720 D_800FA720[];
 extern u8 D_80104CF0[];
 extern u8 D_80105530;
@@ -42,7 +50,12 @@ void func_800EC9EC_ovl1(void) {
 
     D_801059F0 = 0;
     D_80105530 = 0;
+#ifdef TARGET_PC
+    /* PC: row unk11 of D_800F8E90 from its third u16, as above. */
+    p = &D_800F8E90[D_80097EC0.unk11][2];
+#else
     p = D_800F8E94[D_80097EC0.unk11];
+#endif
     q = D_80106160;
     bzero(q, 0x100);
     n = 0;
@@ -56,7 +69,12 @@ void func_800EC9EC_ovl1(void) {
                 D_80105530 = D_80106374[i];
             }
             for (j = p[i]; j < p[i + 1]; j++) {
+#ifdef TARGET_PC
+                /* PC: D_800F8FAC[j][0] is the field +8 of row j of D_800F8FA4, the only variable there. */
+                e = &D_800FA720[D_800F8FA4[j].unk8];
+#else
                 e = &D_800FA720[D_800F8FAC[j][0]];
+#endif
                 do {
                     x = e->unk4;
                     if ((x != 0) & (x != 0xFFFF)) {

@@ -15,8 +15,15 @@ extern s32 func_80030410(s16);
 extern void func_80034440(void *, s32);
 extern s32 func_80036600(void *, void *, s32);
 extern void func_80036CD0(void *, void *, s32);
+#ifdef TARGET_PC
+/* PC: the page read and the page to write are port_decls.h's FlashPage D_80062DA8 and D_80062EA8; D_80062EAC is the
+ * second's checksum (docs/port.md, "Names inside other objects"). */
+extern char D_80062FA8[], D_80062FC8[], D_80062FE0[];
+#define D_80062EAC D_80062EA8.checksum
+#else
 extern char D_80062DA8[], D_80062EA8[], D_80062FA8[], D_80062FC8[], D_80062FE0[];
 extern s32 D_80062EAC;
+#endif
 
 /* func_80004054 - name: flashWritePage(page)
  *
@@ -28,14 +35,27 @@ extern s32 D_80062EAC;
 s32 func_80004054(s16 arg0) {
     s32 ret = -1;
     if ((u32)(arg0 & 0xFFFF) < 0x3FE) {
+#ifdef TARGET_PC
+        /* PC: the buffers are records, passed by their addresses (see above). */
+        D_80062EAC = func_8000401C(&D_80062EA8);
+        func_80034440(&D_80062EA8, sizeof(FlashPage));
+        while (func_80030370(D_80062FA8, 0, &D_80062EA8, D_80062FC8) != 0) {
+        }
+#else
         D_80062EAC = func_8000401C(D_80062EA8);
         func_80034440(D_80062EA8, 0x80);
         while (func_80030370(D_80062FA8, 0, D_80062EA8, D_80062FC8) != 0) {
         }
+#endif
         func_80036CD0(D_80062FC8, D_80062FE0, 1);
         if (func_80030410(arg0) != 0) return ret;
         if (func_80004148(arg0) != 0) return ret;
+#ifdef TARGET_PC
+        /* PC: the page written against the page read back, by their addresses (see above). */
+        ret &= -(func_80036600(&D_80062EA8, &D_80062DA8, sizeof(FlashPage)) != 0);
+#else
         ret &= -(func_80036600(D_80062EA8, D_80062DA8, 0x80) != 0);
+#endif
     }
     return ret;
 }

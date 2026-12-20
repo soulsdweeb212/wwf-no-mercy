@@ -1,9 +1,14 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: the rows of D_8012588C are port_decls.h's WrestlerAction. */
+typedef WrestlerAction Unk8012588C;
+#else
 typedef struct 
 {
   u16 unk0;
   u16 unk2;
 } Unk8012588C;
+#endif
 extern s32 D_80104CD8[4];
 extern s32 D_801056E0;
 extern s32 D_801064B0[4];

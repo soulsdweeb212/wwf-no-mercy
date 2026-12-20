@@ -1,6 +1,8 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_801056D4[4]: this file uses entries 0 to 2 */
 extern s16 D_801056D4[3];
+#endif
 
 void func_8011E274_ovl2(s32 *arg0, s32 arg1) {
     s32 i;

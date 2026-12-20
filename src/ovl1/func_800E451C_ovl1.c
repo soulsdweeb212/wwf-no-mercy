@@ -1,7 +1,15 @@
 #include "common.h"
 
 extern u8 D_80090B90[];
+#ifdef TARGET_PC
+/* PC: the byte that this function sets is D_800A9350 (sb at 0x800A9350), as func_800E4540_ovl1 names it; the N64 code
+ * names it D_800A8BD5 + 0x77B, a place behind the end of D_800A8980. D_80090B94 is the s32 at +4 of D_80090B90, whose
+ * whole 0x10F4 bytes overlay 4 uses (docs/port.md, "Names inside other objects"). */
+extern u8 D_800A9350;
+#define D_80090B94 (*(s32 *)(D_80090B90 + 4))
+#else
 extern u8 D_800A8BD5[];
+#endif
 extern u8 *D_800F6134;
 
 void func_800E451C_ovl1(void) {
@@ -9,6 +17,12 @@ void func_800E451C_ovl1(void) {
     u8 a = p[0x6B83];
     s32 b = *(s32 *)(p + 0x6B84);
 
+#ifdef TARGET_PC
+    /* PC: the same two stores, by the names of func_800E4540_ovl1 (see above). */
+    D_800A9350 = a;
+    D_80090B94 = b;
+#else
     D_800A8BD5[0x77B] = a;
     *(s32 *)(D_80090B90 + 4) = b;
+#endif
 }

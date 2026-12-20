@@ -14,19 +14,33 @@ typedef struct {
     u16 unk30;
     u16 unk32;
     u8 pad34[0x20];
+#ifdef TARGET_PC
+    /* PC: N64 +0x54, the current match's address; the PC keeps its row number in D_800F8FA4 */
+    s32 matchRow;
+#else
     S54 *unk54;
+#endif
 } S80097EC0;
+#ifdef TARGET_PC
+/* PC: this view of the run record keeps the offsets of port_decls.h's RunRecord. */
+_Static_assert(offsetof(S80097EC0, matchRow) == offsetof(RunRecord, matchRow), "S80097EC0 follows RunRecord");
+#endif
 
 typedef struct {
     u8 pad0[0x104];
     s32 unk104;
 } S800A9478;
 
+#ifdef TARGET_PC
+/* PC: port_decls.h declares D_800FBE68 with this row type. */
+typedef EntrantChoice E800FBE68;
+#else
 typedef struct {
     u16 unk0[4];
     u16 unk8;
     u16 unkA;
 } E800FBE68;
+#endif
 
 #ifdef TARGET_PC
 /* PC: the definition's parameters, five s32; the N64 caller passes the fourth as a u8. */
@@ -36,7 +50,9 @@ s32 func_800EC354_ovl1(s32, s32, s32, u8, s32);
 #endif
 extern S80097EC0 D_80097EC0;
 extern S800A9478 D_800A9478;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_800FBE68 */
 extern E800FBE68 D_800FBE68[];
+#endif
 
 /* func_800EC554_ovl1 - name: pickEntrant(match, slot)
  *
@@ -80,5 +96,10 @@ void func_800EC554_ovl1(s32 arg0, s32 arg1) {
             }
         }
     }
+#ifdef TARGET_PC
+    /* PC: +0x54 holds the current match's row number in D_800F8FA4, not its address (port_decls.h, RunRecord). */
+    func_800EC354_ovl1(arg1, p->unk0[i], flag, D_800F8FA4[D_80097EC0.matchRow].unkB, p->unkA);
+#else
     func_800EC354_ovl1(arg1, p->unk0[i], flag, D_80097EC0.unk54->unkB, p->unkA);
+#endif
 }

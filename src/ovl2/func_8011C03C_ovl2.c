@@ -7,6 +7,10 @@ typedef struct {
 } Gfx;
 #endif
 
+#ifdef TARGET_PC
+/* PC: a model's shape is port_decls.h's SceneModelShape (rows of D_801318A0), whose first two fields are addresses. */
+typedef SceneModelShape Model;
+#else
 typedef struct {
     u32 unk0;
     u32 unk4;
@@ -16,6 +20,7 @@ typedef struct {
     u8 unkD;
     u8 unkE;
 } Model;
+#endif
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))

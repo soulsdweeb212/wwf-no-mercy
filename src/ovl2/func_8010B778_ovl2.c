@@ -63,7 +63,13 @@ extern s32 D_800A10D4;
 extern s32 D_800A872C;
 extern s32 D_800A93C4;
 extern s32 D_800A9418;
+#ifdef TARGET_PC
+/* PC: D_800A957C is the field +0x104 of the record D_800A9478 (port_decls.h, MatchRules), the only variable there. */
+extern MatchRules D_800A9478;
+#define D_800A957C D_800A9478.unk104
+#else
 extern s32 D_800A957C;
+#endif
 extern u8 D_800BD5A0;
 extern s32 D_80104D24;
 extern s32 D_801056CC;
@@ -78,7 +84,13 @@ extern s32 D_801064B0[4];
 extern s32 D_80106518;
 extern s32 D_80106610;
 extern s32 D_80106620[];
+#ifdef TARGET_PC
+/* PC: D_8010663E is a field of overlay 1's controller record D_80106638 (port_decls.h's PadRecord; docs/port.md,
+ * "Names inside other objects"). */
+#define D_8010663E D_80106638.pressed
+#else
 extern u16 D_8010663E;
+#endif
 extern s32 D_801066DC;
 extern s32 D_80125820;
 extern s32 D_80133B80;

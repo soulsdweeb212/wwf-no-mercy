@@ -36,6 +36,10 @@ s32 func_8010EFA0_ovl2(s32, s32);
 void func_8010F570_ovl2(s32, s32);
 extern s32 D_801056A8[];
 extern s32 D_80106450[];
+#ifdef TARGET_PC
+/* PC: the N64 code reaches D_80106464 by its own address; the C names it D_80106450[5] (see below). */
+extern s32 D_80106464;
+#endif
 extern s32 D_80106620[];
 
 void func_8010F794_ovl2(s32 arg0, Obj *o) {
@@ -68,7 +72,13 @@ void func_8010F794_ovl2(s32 arg0, Obj *o) {
             } else {
                 if (o->unk2FE == 0xE2) {
                     o->unk2FE = 0x2F5A;
+#ifdef TARGET_PC
+                /* PC: the N64 loads the address of D_80106464 itself (lui/addiu %hi/%lo(D_80106464)); the C wrote it as
+                 * D_80106450[5], which is past the end of the four entries of D_80106450 on the PC. */
+                } else if (D_80106464 & 0xF0) {
+#else
                 } else if (D_80106450[5] & 0xF0) {
+#endif
                     D_80106450[arg0] |= 0x800;
                     o->unk2FE = 0xE2;
                 } else {
@@ -87,7 +97,12 @@ void func_8010F794_ovl2(s32 arg0, Obj *o) {
                 if (o->unk252 & 1) {
                     o->unk300 = 0;
                     o->unk2FE = -8;
+#ifdef TARGET_PC
+                /* PC: D_80106464, as above. */
+                } else if ((D_80106464 & 0xF0) == 0x70) {
+#else
                 } else if ((D_80106450[5] & 0xF0) == 0x70) {
+#endif
                     o->unk2FE = 0xE1;
                     D_80106620[arg0] = 0xF;
                     func_8010F570_ovl2(arg0, -1);

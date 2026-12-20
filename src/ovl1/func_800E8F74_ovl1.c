@@ -29,8 +29,15 @@ extern s32 D_800A93C4;
 extern s32 D_800A9418;
 extern S800A9478 D_800A9478;
 extern s32 D_80104C00;
+#ifdef TARGET_PC
+/* PC: overlay 2 uses 0x801581C0 and 0x8015832C for memory of its own (inside D_80152750); this file means overlay 3's
+ * variables, which it reaches only beside overlay 3, the menus (pc_rules 3.9; port_decls.h declares them). */
+#define D_801581C0 D_801581C0_ovl3
+#define D_8015832C D_8015832C_ovl3
+#else
 extern s16 D_801581C0;
 extern s16 D_8015832C;
+#endif
 
 /* func_800E8F74_ovl1 - name: finishPakAction()
  *

@@ -26,7 +26,14 @@ s32 func_800EEBAC_ovl1(void);
 s32 func_800EECE0_ovl1(void);
 void func_80133FBC_ovl3(void);
 extern Unk80097EC0 D_80097EC0;
+#ifdef TARGET_PC
+/* PC: D_800A10EC is the s32 at +8 of D_800A10E4, the only variable there (docs/port.md, "Names inside other objects").
+ */
+extern s32 D_800A10E4[];
+#define D_800A10EC D_800A10E4[2]
+#else
 extern s32 D_800A10EC;
+#endif
 
 /* func_800EEE28_ovl1 - name: stepRun()
  *

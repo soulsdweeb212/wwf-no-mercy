@@ -39,6 +39,16 @@ extern u8 D_801059E0[];
 #endif
 extern s32 D_801059F4;
 extern s8 D_80106328[4][16];
+#ifdef TARGET_PC
+/* PC: port_decls.h declares D_801064B0[4] and D_80106660[4] (one entry for each wrestler); the N64's names of their
+ * entries 1 to 3 reach them through the arrays (pc_rules 3.8), and entry 0 is written [0] below. */
+#define D_801064B4 D_801064B0[1]
+#define D_801064B8 D_801064B0[2]
+#define D_801064BC D_801064B0[3]
+#define D_80106664 D_80106660[1]
+#define D_80106668 D_80106660[2]
+#define D_8010666C D_80106660[3]
+#else
 extern s32 D_801064B0;
 extern s32 D_801064B4;
 extern s32 D_801064B8;
@@ -47,6 +57,7 @@ extern s32 D_80106660;
 extern s32 D_80106664;
 extern s32 D_80106668;
 extern s32 D_8010666C;
+#endif
 extern s8 D_80106680;
 extern s32 D_801066DC;
 
@@ -110,10 +121,18 @@ void func_800DA0B0_ovl1(void) {
     func_80106760_ovl2();
 #endif
     D_80104CE8 = 0;
+#ifdef TARGET_PC /* PC: D_801064B0 is an array of 4: its entry 0 by index */
+    D_801064B0[0] = D_801064B4 = D_801064B8 = D_801064BC = -1;
+#else
     D_801064B0 = D_801064B4 = D_801064B8 = D_801064BC = -1;
+#endif
     D_801066DC = 8;
     D_801056E8 = 0x80;
+#ifdef TARGET_PC /* PC: D_80106660 is an array of 4: its entry 0 by index */
+    D_80106660[0] = 0;
+#else
     D_80106660 = 0;
+#endif
     D_80106664 = 0;
     D_80106668 = 0;
     D_8010666C = 0;

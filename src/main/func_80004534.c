@@ -5,14 +5,21 @@ extern short func_80003F84();
 extern int func_80004054(short);
 extern int func_800044D8(short);
 extern int bcopy(void *, void *, int);
+#ifndef TARGET_PC /* on PC, port_decls.h declares the flash page buffers D_80062CA8 and D_80062EA8 */
 extern char D_80062CA8[];
 extern short D_80062CB0[];
 extern char D_80062EA8[];
+#endif
 
 short func_80004534(short arg0) {
     int r = -1;
     short t;
+#ifdef TARGET_PC
+    /* PC: the header of port_decls.h's FlashPage D_80062CA8; the N64's p[11] is its headerPage (+0x1E of the page). */
+    FlashHeader *header = &D_80062CA8.data.header;
+#else
     short *p = D_80062CB0;
+#endif
 
     for (;;) {
         t = func_80003F84();
@@ -27,8 +34,14 @@ short func_80004534(short arg0) {
                 break;
             }
         }
+#ifdef TARGET_PC
+        /* PC: the same steps by the header's fields (see above). */
+        header->headerPage = t;
+        bcopy(&D_80062CA8, &D_80062EA8, sizeof(FlashPage));
+#else
         p[11] = t;
         bcopy(D_80062CA8, D_80062EA8, 0x80);
+#endif
         r = func_80004054(t);
         if (r != -1) break;
     }

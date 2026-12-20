@@ -42,8 +42,17 @@ typedef struct {
     u8 unk3C;
     u8 unk3D;
     u8 pad3E[0x16];
+#ifdef TARGET_PC
+    /* PC: N64 +0x54, the current match's address; the PC keeps its row number in D_800F8FA4 */
+    s32 matchRow;
+#else
     Sub *unk54;
+#endif
 } S80097EC0;
+#ifdef TARGET_PC
+/* PC: this view of the run record keeps the offsets of port_decls.h's RunRecord. */
+_Static_assert(offsetof(S80097EC0, matchRow) == offsetof(RunRecord, matchRow), "S80097EC0 follows RunRecord");
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
@@ -208,20 +217,32 @@ void func_800F2028_ovl1(Gfx **arg0) {
             break;
         case 5:
 #ifdef TARGET_PC
-            /* PC: as above. */
-            func_800F0EA0_ovl1(&g, menu_key_text(func_800DD740_ovl1(D_80097EC0.unk54->unk0)), x, y, 0x100, flags);
+            /* PC: as above; +0x54 of the run record holds the current match's row number in D_800F8FA4, not its
+             * address (port_decls.h, RunRecord). */
+            func_800F0EA0_ovl1(&g, menu_key_text(func_800DD740_ovl1(D_800F8FA4[D_80097EC0.matchRow].unk0)), x, y, 0x100,
+                               flags);
 #else
             func_800F0EA0_ovl1(&g, func_800DD740_ovl1(D_80097EC0.unk54->unk0), x, y, 0x100, flags);
 #endif
             break;
         case 6:
+#ifdef TARGET_PC
+            /* PC: the current match's row, as above. */
+            str = func_800DD740_ovl1(D_800F8FA4[D_80097EC0.matchRow].unk4);
+#else
             str = func_800DD740_ovl1(D_80097EC0.unk54->unk4);
+#endif
             if (str == NULL) {
                 break;
             }
             n = func_8000805C(str);
             h = y + n * 16;
+#ifdef TARGET_PC
+            /* PC: the current match's row, as above. */
+            if (D_800F8FA4[D_80097EC0.matchRow].unkF & 0xF) {
+#else
             if (D_80097EC0.unk54->unkF & 0xF) {
+#endif
                 h += 0x18;
             }
             GW(g++, 0xFCFFFFFF, 0xFFFDF6FB);
@@ -240,14 +261,18 @@ void func_800F2028_ovl1(Gfx **arg0) {
                 func_800F11E0_ovl1(&g, str, x, y, 0x31, 0x800);
 #endif
             }
-            if (D_80097EC0.unk54->unkF & 0xF) {
-                y += 8;
-                i = (D_80097EC0.unk54->unkF & 0xF) - D_80097EC0.unk13;
 #ifdef TARGET_PC
-                /* PC: as above; a number goes through menu_key_number. */
+            /* PC: the current match's row, as above; texts and a number go through menu_key_text and
+             * menu_key_number, as above. */
+            if (D_800F8FA4[D_80097EC0.matchRow].unkF & 0xF) {
+                y += 8;
+                i = (D_800F8FA4[D_80097EC0.matchRow].unkF & 0xF) - D_80097EC0.unk13;
                 func_800F11E0_ovl1(&g, menu_key_text(func_800DD740_ovl1(0xF6A7)), x + 0x40, y, 0x30, 0x100);
                 func_800F11E0_ovl1(&g, menu_key_number(i), x + 0x48, y, (i == 0) ? 0x130 : 0x30, 0);
 #else
+            if (D_80097EC0.unk54->unkF & 0xF) {
+                y += 8;
+                i = (D_80097EC0.unk54->unkF & 0xF) - D_80097EC0.unk13;
                 func_800F11E0_ovl1(&g, func_800DD740_ovl1(0xF6A7), x + 0x40, y, 0x30, 0x100);
                 func_800F11E0_ovl1(&g, (u8 *)(i | 0xC0000000), x + 0x48, y, (i == 0) ? 0x130 : 0x30, 0);
 #endif
@@ -266,8 +291,8 @@ void func_800F2028_ovl1(Gfx **arg0) {
             /* PC: as above; a number goes through menu_key_number. */
             func_800F11E0_ovl1(&g, menu_key_text(func_800DD740_ovl1(0xF6A2)), x, y, 0x8030, 0x100);
             func_800F11E0_ovl1(&g, menu_key_text(func_800DD740_ovl1(0xF6A3)), x + 8, y + 0xA, 0x30, 0);
-            func_800F11E0_ovl1(&g, menu_key_number((D_80097EC0.unk54->unkF & 0xF) - D_80097EC0.unk13), x + 0x30,
-                               y + 0xA, 0x30, 0);
+            func_800F11E0_ovl1(&g, menu_key_number((D_800F8FA4[D_80097EC0.matchRow].unkF & 0xF) - D_80097EC0.unk13),
+                               x + 0x30, y + 0xA, 0x30, 0);
 #else
             func_800F11E0_ovl1(&g, func_800DD740_ovl1(0xF6A2), x, y, 0x8030, 0x100);
             func_800F11E0_ovl1(&g, func_800DD740_ovl1(0xF6A3), x + 8, y + 0xA, 0x30, 0);

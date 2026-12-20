@@ -19,7 +19,14 @@ s32 func_800ED860_ovl1(s32);
 s32 func_800ED91C_ovl1(s32);
 extern S80097EC0 D_80097EC0;
 extern S8009FDEC D_8009FDEC;
+#ifdef TARGET_PC
+/* PC: D_800A10EC is the s32 at +8 of D_800A10E4, the only variable there (docs/port.md, "Names inside other objects").
+ */
+extern s32 D_800A10E4[];
+#define D_800A10EC D_800A10E4[2]
+#else
 extern s32 D_800A10EC;
+#endif
 
 s32 func_800ED958_ovl1(u32 arg0, s32 arg1) {
     s32 r = 1;

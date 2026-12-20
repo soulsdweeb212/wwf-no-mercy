@@ -17,9 +17,16 @@ void *bcopy(const void *, void *, s32);
 extern int bcopy(int, void *, int);
 extern int D_80062C20;
 #endif
+#ifdef TARGET_PC
+/* PC: the page to write is port_decls.h's FlashPage D_80062EA8; D_80062EAA is its number and D_80062EB0 its bytes
+ * (docs/port.md, "Names inside other objects"). */
+#define D_80062EAA D_80062EA8.number
+#define D_80062EB0 D_80062EA8.data.bytes
+#else
 extern short D_80062EA8;
 extern short D_80062EAA;
 extern char D_80062EB0[];
+#endif
 
 /* func_8000461C - name: flashWriteChunk(chunk, link, firstPage)
  *
@@ -36,7 +43,12 @@ short func_8000461C(short arg0, short arg1, short arg2) {
     short s1;
 
     bcopy(D_80062C20 + arg0 * 0x78, D_80062EB0, 0x78);
+#ifdef TARGET_PC
+    /* PC: the page's link (see above). */
+    D_80062EA8.link = arg1;
+#else
     D_80062EA8 = arg1;
+#endif
     D_80062EAA = arg0;
     for (;;) {
         s1 = func_80003F84();

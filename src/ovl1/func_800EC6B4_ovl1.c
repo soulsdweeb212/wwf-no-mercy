@@ -3,7 +3,13 @@
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800ECC00_ovl1 */
 s32 func_800ECC00_ovl1(u16);
 #endif
+#ifdef TARGET_PC
+/* PC: D_80097ED4 is the field +0x14 of the run record D_80097EC0 (port_decls.h, RunRecord), the only variable there. */
+extern RunRecord D_80097EC0;
+#define D_80097ED4 D_80097EC0.unk14
+#else
 extern u16 D_80097ED4;
+#endif
 extern u8 D_801059F0;
 extern s16 D_80105B58;
 extern s16 D_80106144;

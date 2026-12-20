@@ -18,9 +18,16 @@ extern s32 D_800F2950;
 extern s32 D_800F6350;
 extern s32 D_800F6364;
 extern s32 D_800F6368;
+#ifdef TARGET_PC
+/* PC: port_decls.h declares D_801056D4[4]; the N64's names of its entries 1 and 2 reach them through it (pc_rules
+ * 3.8), and entry 0 is written [0]. */
+#define D_801056D6 D_801056D4[1]
+#define D_801056D8 D_801056D4[2]
+#else
 extern s16 D_801056D4;
 extern s16 D_801056D6;
 extern s16 D_801056D8;
+#endif
 extern s32 D_801056E0;
 extern Ent *D_80106128;
 extern s32 D_801064B0[];
@@ -30,7 +37,11 @@ void func_800E6EBC_ovl1(void) {
     s32 i;
 
     D_800F6364 = 0;
+#ifdef TARGET_PC /* PC: D_801056D4 is an array of 4: its entry 0 by index */
+    func_8000E6D0(D_801056D4[0], D_801056D6, D_801056D8, 0xFF);
+#else
     func_8000E6D0(D_801056D4, D_801056D6, D_801056D8, 0xFF);
+#endif
     switch (D_8009ED1C) {
     case 0:
         func_801104E8_ovl2();

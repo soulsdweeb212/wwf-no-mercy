@@ -3,8 +3,14 @@
 #ifndef TARGET_PC /* on PC, port_decls.h declares D_80062C20, an address (u8 *) */
 extern s32 D_80062C20;
 #endif
+#ifdef TARGET_PC
+/* PC: the save counter and D_80062CD0, the count of chunks, are fields of the header D_80062CA8 (port_decls.h's
+ * FlashPage) (docs/port.md, "Names inside other objects"). */
+#define D_80062CD0 D_80062CA8.data.header.chunkCount
+#else
 extern u64 D_80062CB0;
 extern s16 D_80062CD0;
+#endif
 extern s16 D_80062FE4;
 
 s32 func_80003F3C(void);
@@ -31,11 +37,22 @@ s32 func_800049E8(void);
 s32 func_80004EE8(void) {
     s32 ret = -1;
     s16 i;
+#ifdef TARGET_PC
+    /* PC: the counter's two halves, in the N64's order (port_decls.h's FlashSaveCounter). */
+    FlashSaveCounter *counter;
+#else
     u64 *counter;
+#endif
 
     if (D_80062C20 != 0) {
+#ifdef TARGET_PC
+        /* PC: one more save, counted up as the N64's u64 (see above). */
+        counter = &D_80062CA8.data.header.saveCount;
+        flash_save_counter_add_one(counter);
+#else
         counter = &D_80062CB0;
         (*counter)++;
+#endif
         if (D_80062CD0 == 0) {
             ret = func_80004714(D_80062FE4);
         } else {

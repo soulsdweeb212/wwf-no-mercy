@@ -8,8 +8,16 @@ typedef struct {
 } SrcEntry;
 
 extern s8 D_800A5710;
+#ifdef TARGET_PC
+/* PC: D_800A9578 and D_800A957C are the fields +0x100 and +0x104 of the record D_800A9478 (port_decls.h, MatchRules),
+ * the only variable there. */
+extern MatchRules D_800A9478;
+#define D_800A9578 D_800A9478.unk100
+#define D_800A957C D_800A9478.unk104
+#else
 extern s8 D_800A9578;
 extern u32 D_800A957C;
+#endif
 extern SrcEntry D_800BD5A8[];
 
 s32 func_800EA5F0_ovl1(void) {

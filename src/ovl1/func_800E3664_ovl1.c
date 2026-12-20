@@ -1,5 +1,10 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the groups at D_800A3E48 + 0x68 are port_decls.h's SavedPairGroup records; D_800A3E48 stays one variable. */
+typedef SavedPair Item;
+typedef SavedPairGroup Src;
+#else
 typedef struct {
     u16 unk0;
     u8 unk2;
@@ -14,6 +19,7 @@ typedef struct {
     u16 unk30;
     u16 unk32;
 } Src;
+#endif
 
 typedef struct {
     u8 unk0[4];

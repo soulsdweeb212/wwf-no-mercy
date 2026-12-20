@@ -44,7 +44,9 @@ extern s16 D_80106682;
 extern s32 D_80106688[];
 extern s16 D_801066D8;
 extern s16 D_801066E0;
+#ifndef TARGET_PC /* on PC, D_8012588E is the field unk2 of the rows of D_8012588C (port_decls.h's WrestlerAction) */
 extern u16 D_8012588E[];
+#endif
 extern Cmd D_80125CF8[];
 extern s16 D_80133C42;
 extern s16 D_80133C44;
@@ -133,14 +135,25 @@ s32 func_8010D29C_ovl2(s32 arg0) {
             break;
         case 0x20:
             D_80133C48 |= 1 << n;
+#ifdef TARGET_PC
+            /* PC: the N64 reads the command's byte at +0x03, the second byte of the 16-bit unk2: its low 8 bits. */
+            D_8015CCCC[n] = p->unk2 & 0xFF;
+#else
             D_8015CCCC[n] = ((u8 *)p)[3];
+#endif
             D_80106688[n] = p->unk2 >> 8;
             D_80106450[n] = 0;
             D_80106620[n] = 0;
             D_801056A8[n] = 0;
             D_8015CD90[n] = 1;
             D_8015C8F8[n] = 1;
+#ifdef TARGET_PC
+            /* PC: the N64 steps two u16 a row from D_8012588E, the field +0x02 of row 0 of D_8012588C: the PC reads
+             * that row's unk2. */
+            t = D_8012588C[D_8015CCCC[n]].unk2;
+#else
             t = D_8012588E[D_8015CCCC[n] * 2];
+#endif
             if (t & 0x700) {
                 func_8010CFA8_ovl2(n, t);
             } else {

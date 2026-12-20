@@ -8,7 +8,13 @@ extern s16 D_80105B58;
 extern s16 D_80106144;
 extern s16 D_80106434;
 extern s16 D_801064D8;
+#ifdef TARGET_PC
+/* PC: D_8010663C is a field of overlay 1's controller record D_80106638 (port_decls.h's PadRecord; docs/port.md,
+ * "Names inside other objects"). */
+#define D_8010663C D_80106638.held
+#else
 extern u16 D_8010663C;
+#endif
 
 void func_800EC76C_ovl1(void) {
     if (D_801064D8 == D_80106144 && D_80106434 == D_80105B58) {

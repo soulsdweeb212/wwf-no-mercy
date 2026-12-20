@@ -8,7 +8,13 @@ u16 func_800ECEF0_ovl1(void);
 s32 func_800ECEF0_ovl1(void);
 #endif
 s32 func_800EEE28_ovl1(void);
+#ifdef TARGET_PC
+/* PC: D_80097ED6 is the field +0x16 of the run record D_80097EC0 (port_decls.h, RunRecord), the only variable there. */
+extern RunRecord D_80097EC0;
+#define D_80097ED6 D_80097EC0.unk16
+#else
 extern s16 D_80097ED6;
+#endif
 
 /* func_800ED0D8_ovl1 - name: resumeRun()
  *

@@ -2,8 +2,62 @@
 
 s32 func_80036110(void);
 s32 func_80111EF4_ovl2(u8, u8 *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_8012EB60, whose second byte D_8012EB61 is */
 extern u8 D_8012EB61[0x14D];
+#endif
 
+#ifdef TARGET_PC
+/* PC: the N64 names the scrolling names from their second byte, D_8012EB61, and runs its index from -1 to 0x14C,
+ * coming back to 0 at 0x14D (SCROLL_LENGTH). The names, D_8012EB60 (port_decls.h), end at index 0x14A; indexes
+ * 0x14B and 0x14C are the first two bytes of the palette D_8012ECAC, which follows the names in the N64's memory. On
+ * the PC the palette is a variable of its own, so scrollByte() reads those two bytes there (a palette keeps the N64's
+ * byte order, so they are the same bytes).
+ * The only caller, func_8011209C_ovl2, also passes starts past 0x14D (0x14D + 0x13 * 11 when its +0xEC is 0). The
+ * first loop below does not wrap: the N64 counts back from such a start through the palette and the overlay's data
+ * behind it (texts, then the address table D_8012ED20) to the first 0. The PC keeps that data in other variables
+ * (D_8012ED20 holds PC addresses), so scrollByte() gives 0 past the palette's 32 bytes: for such a start the count
+ * is 0, and the first word on screen may stay plain on frames where the N64 scrambles it (a known difference). */
+#define SCROLL_LENGTH 0x14D /* the N64's sizeof(D_8012EB61) */
+
+static u8 scrollByte(s32 index) {
+    s32 place = index + 1; /* D_8012EB61[index] is D_8012EB60[index + 1] */
+    s32 namesBytes = (s32)sizeof(D_8012EB60);
+    s32 paletteBytes = (s32)sizeof(D_8012ECAC);
+
+    if (place < namesBytes) {
+        return D_8012EB60[place];
+    }
+    if (place < namesBytes + paletteBytes) {
+        return ((u8 *)D_8012ECAC)[place - namesBytes];
+    }
+    return 0; /* past the palette: see above */
+}
+
+void func_80111F74_ovl2(u8 *out, s32 frame, s32 start) {
+    s32 count = 0; /* letters since the last 0 before the current one */
+    s32 i;
+    s32 turn;      /* how far func_80111EF4_ovl2 turns the letter in the alphabet; 0: not at all */
+
+    while (scrollByte(start - count - 1) != 0) {
+        count++;
+    }
+    for (i = 0; i < 0x13; i++, start++) {
+        if (start >= SCROLL_LENGTH) {
+            start -= SCROLL_LENGTH;
+        }
+        if (frame - count < 0x20) {
+            turn = func_80036110() % 24 + 1;
+        } else {
+            turn = 0;
+        }
+        count++;
+        if (func_80111EF4_ovl2(scrollByte(start), &out[i], turn) != 0) {
+            count = 0;
+        }
+    }
+    out[i] = 0;
+}
+#else
 /* Copies 0x13 letters of the scrolling text, from arg2 on; letters further than arg1 - 0x20 into their word are scrambled. */
 void func_80111F74_ovl2(u8 *arg0, s32 arg1, s32 arg2) {
     u8 *tab = D_8012EB61;
@@ -30,3 +84,4 @@ void func_80111F74_ovl2(u8 *arg0, s32 arg1, s32 arg2) {
     }
     arg0[i] = 0;
 }
+#endif

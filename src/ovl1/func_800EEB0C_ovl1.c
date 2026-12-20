@@ -5,8 +5,16 @@ typedef struct {
     u16 unk10;
 } Unk54;
 
+#ifdef TARGET_PC
+/* PC: D_80097ED2 is +0x12 of the run record D_80097EC0 (port_decls.h, RunRecord). D_80097F14 is its +0x54, which on the
+ * PC holds the current match's row number in D_800F8FA4, not the row's address. */
+extern RunRecord D_80097EC0;
+#define D_80097ED2 D_80097EC0.unk12
+#define D_80097F14 (&D_800F8FA4[D_80097EC0.matchRow])
+#else
 extern u8 D_80097ED2;
 extern Unk54 *D_80097F14;
+#endif
 
 s32 func_800EEB0C_ovl1(void) {
     switch (D_80097F14->unk10 & 0xF0) {

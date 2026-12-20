@@ -15,7 +15,13 @@ extern Ent D_80088278[];
 extern char D_80091F54[];
 #endif
 extern s8 D_8008826F[];
+#ifdef TARGET_PC
+/* PC: D_80088270 is the second byte of D_8008826F's pairs of bytes, the wrestler's node that the effect hangs under
+ * (func_80025F40 reads the pairs) (docs/port.md, "Names inside other objects"). */
+#define D_80088270 (&D_8008826F[1])
+#else
 extern u8 D_80088270[];
+#endif
 #ifndef TARGET_PC /* on PC, declared above with their types */
 extern char D_80088678[], D_800886B8[], D_80088708[], D_800885E8[];
 #endif

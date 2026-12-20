@@ -38,7 +38,15 @@ extern s32 D_800527EC[];
 extern s32 D_800522F8[], D_80052390[], D_800527EC[];
 #endif
 extern s16 D_800523CC[];
+#ifdef TARGET_PC
+/* PC: D_800523F0 and D_800523F4 are the second and third floats of D_800523EC's rows of three floats (docs/port.md,
+ * "Names inside other objects"). */
+extern f32 D_800523EC[];
+#define D_800523F0 (&D_800523EC[1])
+#define D_800523F4 (&D_800523EC[2])
+#else
 extern f32 D_800523EC[], D_800523F0[], D_800523F4[];
+#endif
 extern V3 D_80051C7C[], D_800525D0[];
 #ifdef TARGET_PC
 /* PC: the rows' entries are addresses, s32 on the N64. */

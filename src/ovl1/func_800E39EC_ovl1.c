@@ -1,11 +1,20 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the slots are port_decls.h's MatchSlot, the table at +0x128 of D_800A9478 (MatchRules), which the N64 names
+ * D_800A95A0; D_800A957C is that record's rule flags at +0x104 (docs/port.md, "Names inside other objects"). */
+typedef MatchSlot Slot;
+extern MatchRules D_800A9478;
+#define D_800A957C D_800A9478.unk104
+#define D_800A95A0 D_800A9478.unk128
+#else
 typedef struct {
     s16 unk0;
     u8 unk2;
     u8 unk3;
     u8 pad4[8];
 } Slot;
+#endif
 
 typedef struct {
     u8 unk0;
@@ -16,8 +25,10 @@ typedef struct {
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8000AE38 */
 s32 func_8000AE38(u8);
 #endif
+#ifndef TARGET_PC /* on PC, see above */
 extern u32 D_800A957C;
 extern Slot D_800A95A0[];
+#endif
 
 /* func_800E39EC_ovl1 - name: unpackSlots(packed)
  *

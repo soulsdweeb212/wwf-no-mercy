@@ -34,7 +34,14 @@ extern u8 D_80097EB8[];
 extern u8 D_80097FD8;
 extern S800A3E48 D_800A3E48;
 extern u16 D_800A9984[];
+#ifdef TARGET_PC
+/* PC: D_800AA084 is the s32 at +0x34 of overlay 4's D_800AA050, the only variable there (docs/port.md, "Names inside
+ * other objects"). */
+extern s32 D_800AA050[];
+#define D_800AA084 D_800AA050[0x34 / 4]
+#else
 extern s32 D_800AA084;
+#endif
 extern Ent *D_80106128;
 
 /* func_800E6824_ovl1 - name: chooseWrestlerVariant(index)

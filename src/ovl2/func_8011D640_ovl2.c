@@ -11,10 +11,16 @@ void func_8011D4F8_ovl2(u8 *, s32);
 extern u8 D_801055C0[];
 #endif
 extern s32 D_801056CC;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_801056D4[4]; the other three are its entries 1 to 3 */
 extern s16 D_801056D4;
 extern s16 D_801056D6;
 extern s16 D_801056D8;
 extern s16 D_801056DA;
+#else
+#define D_801056D6 D_801056D4[1]
+#define D_801056D8 D_801056D4[2]
+#define D_801056DA D_801056D4[3]
+#endif
 extern s32 D_801056EC;
 extern s32 D_8010612C;
 extern s32 D_80106470;
@@ -49,7 +55,12 @@ void func_8011D640_ovl2(void) {
 #endif
     D_801056CC = -1;
     D_8010612C = 0xFF;
+#ifdef TARGET_PC
+    /* PC: D_801056D4 is the array's first entry (port_decls.h). */
+    D_801056D4[0] = D_801056D6 = D_801056D8 = D_801056DA = 0x80;
+#else
     D_801056D4 = D_801056D6 = D_801056D8 = D_801056DA = 0x80;
+#endif
     D_80106470 = 0;
     D_80106518 = -1;
     D_8014E634 = -1;

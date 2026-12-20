@@ -13,9 +13,20 @@ typedef struct {
 } Unk800F6134;
 
 extern s32 D_80091C88;
+#ifdef TARGET_PC
+/* PC: D_80097EC8 is the field at +0x08 of the run record D_80097EC0 (port_decls.h's RunRecord), D_800A957C and
+ * D_800A958A the fields at +0x104 and +0x112 of D_800A9478 (port_decls.h's MatchRules) (docs/port.md, "Names inside
+ * other objects"). */
+extern RunRecord D_80097EC0;
+extern MatchRules D_800A9478;
+#define D_80097EC8 D_80097EC0.unk8
+#define D_800A957C D_800A9478.unk104
+#define D_800A958A D_800A9478.unk112
+#else
 extern s32 D_80097EC8;
 extern s32 D_800A957C;
 extern s16 D_800A958A;
+#endif
 extern Unk800F6134 *D_800F6134;
 
 u8 func_800E3960_ovl1(void) {

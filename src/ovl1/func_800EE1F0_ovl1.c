@@ -15,9 +15,20 @@ typedef struct {
     u8 pad0[0x10];
     u8 unk10;
     u8 pad11[0x43];
+#ifdef TARGET_PC
+    /* PC: N64 +0x54, the current match's address; the PC keeps its row number in D_800F8FA4 */
+    s32 matchRow;
+#else
     S54 *unk54;
+#endif
     E58 unk58[10];
 } S80097EC0;
+#ifdef TARGET_PC
+/* PC: this view of the run record keeps the offsets of port_decls.h's RunRecord. */
+_Static_assert(offsetof(S80097EC0, matchRow) == offsetof(RunRecord, matchRow) &&
+                   offsetof(S80097EC0, unk58) == offsetof(RunRecord, unk58),
+               "S80097EC0 follows RunRecord");
+#endif
 
 typedef struct {
     u8 pad0[0x104];
@@ -40,7 +51,12 @@ extern u32 D_800F8DC4[];
 extern E800FA720 D_800FA720[];
 
 E800FA720 *func_800EE1F0_ovl1(void) {
+#ifdef TARGET_PC
+    /* PC: +0x54 holds the current match's row number in D_800F8FA4, not its address (port_decls.h, RunRecord). */
+    E800FA720 *e = &D_800FA720[D_800F8FA4[D_80097EC0.matchRow].unk8];
+#else
     E800FA720 *e = &D_800FA720[D_80097EC0.unk54->unk8];
+#endif
     E58 *p = &D_80097EC0.unk58[D_80097EC0.unk10 - 1];
     s32 r = func_80138360_ovl3();
     u32 flags;

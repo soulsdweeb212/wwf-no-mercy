@@ -26,8 +26,10 @@ u16 func_800EBFDC_ovl1(s32, void *);
 #else
 s32 func_800EBFDC_ovl1(s32, u16 *);
 #endif
+#ifndef TARGET_PC /* on PC, the file reaches D_80097EC0 through port_decls.h's RunRecord (below) */
 extern Unk80097EC0 D_80097EC0;
 extern Unk54 *D_80097F14;
+#endif
 extern Unk800A10E4 D_800A10E4;
 
 /* func_800EDFBC_ovl1 - name: pickMatchOpponents()
@@ -38,6 +40,29 @@ extern Unk800A10E4 D_800A10E4;
  * Worth knowing:
  *   - b is left unset unless the run's kind is 1, as in the N64 code.
  */
+#ifdef TARGET_PC
+/* PC: the run record through its type: D_80097F14, its +0x54, holds the current match's row number in D_800F8FA4 on
+ * the PC, not the row's address. */
+extern RunRecord D_80097EC0;
+
+void func_800EDFBC_ovl1(void) {
+    s32 a;
+    s32 b;
+    RunMatch *match = &D_800F8FA4[D_80097EC0.matchRow];
+
+    if (!(match->unkC & 0x10) && !(D_800A10E4.unk8 & 0xA0000)) {
+        /* N64: unk4E[unk10], the five numbers at +0x4E + unk10 * 10: the current match's row unk58[unk10 - 1] (unk10
+         * counts the matches from 1, as func_800EE640_ovl1 shows). */
+        u16 *matchNumbers = D_80097EC0.unk58[D_80097EC0.unk10 - 1];
+
+        a = func_800EBFDC_ovl1(4, matchNumbers);
+        if (D_80097EC0.unk11 == 1) {
+            b = func_800EBFDC_ovl1(5, matchNumbers);
+        }
+        func_800EBE0C_ovl1(a, b);
+    }
+}
+#else
 void func_800EDFBC_ovl1(void) {
     s32 a;
     s32 b;
@@ -50,3 +75,4 @@ void func_800EDFBC_ovl1(void) {
         func_800EBE0C_ovl1(a, b);
     }
 }
+#endif

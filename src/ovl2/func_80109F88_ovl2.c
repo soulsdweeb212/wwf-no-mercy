@@ -41,25 +41,50 @@ void func_8011DC30_ovl2(s32);
 void func_8011E304_ovl2(s32, s32, s32, s32);
 void func_8011E3AC_ovl2(s32, s32);
 extern s32 D_800A4038[];
+#ifndef TARGET_PC /* on PC, D_800A6028 is the four s32 at +0x70 of D_800A5FB8 (group B's decision) */
 extern s32 D_800A6028[];
+#else
+extern s32 D_800A5FB8[];
+#define D_800A6028 (&D_800A5FB8[0x70 / 4])
+#endif
 extern s32 D_800A8958[];
+#ifdef TARGET_PC
+/* PC: D_800A957C is the field +0x104 of the record D_800A9478 (port_decls.h, MatchRules), the only variable there. */
+extern MatchRules D_800A9478;
+#define D_800A957C D_800A9478.unk104
+#else
 extern s32 D_800A957C;
+#endif
 extern u8 D_800BD5A0;
 extern s32 D_800F295C;
 extern s32 D_800F5510;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_801056A8[4]; D_801056AC is its entry 1 */
 extern s32 D_801056A8;
 extern s32 D_801056AC;
+#else
+#define D_801056AC D_801056A8[1]
+#endif
 extern s32 D_80106138;
 extern s32 D_80106370;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80106438[4]; the other three are its entries 1 to 3 */
 extern s32 D_80106438;
 extern s32 D_8010643C;
 extern s32 D_80106440;
 extern s32 D_80106444;
+#else
+#define D_8010643C D_80106438[1]
+#define D_80106440 D_80106438[2]
+#define D_80106444 D_80106438[3]
+#endif
 extern s32 D_80106470;
 extern s32 D_80106518;
 extern s32 D_80106614;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80106620[4]; D_80106624 is its entry 1 */
 extern s32 D_80106620;
 extern s32 D_80106624;
+#else
+#define D_80106624 D_80106620[1]
+#endif
 extern s32 D_801066DC;
 extern u8 D_801257B8[];
 extern u8 D_801257D8[];
@@ -110,7 +135,12 @@ s32 func_80109F88_ovl2(s32 arg0, s32 arg1) {
             break;
         }
     }
+#ifdef TARGET_PC
+    /* PC: D_80106438 is the array's first entry (port_decls.h). */
+    D_80106438[0] = -1;
+#else
     D_80106438 = -1;
+#endif
     D_8010643C = -1;
     D_80106440 = -1;
     D_80106444 = -1;
@@ -120,10 +150,18 @@ s32 func_80109F88_ovl2(s32 arg0, s32 arg1) {
     D_80133BBC = 0;
     D_80106614 = 0;
     D_801066DC = 0;
+#ifdef TARGET_PC
+    /* PC: D_801056A8 and D_80106620 are the first entries of their arrays (port_decls.h). */
+    D_801056A8[0] = 0;
+    D_801056AC = 0;
+    D_80106620[0] = 0;
+    D_80106624 = 0;
+#else
     D_801056A8 = 0;
     D_801056AC = 0;
     D_80106620 = 0;
     D_80106624 = 0;
+#endif
     if (arg0 < 0x1A && D_800A6028[D_80133B94] >= 0) {
         if ((D_800A957C & 2) && !(D_80133B94 & 1) && arg1 != 0) {
             D_80106370 = 1;

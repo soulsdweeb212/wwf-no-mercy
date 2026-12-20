@@ -5,7 +5,13 @@ void func_800DD5A4_ovl1(s32, s32, s32, s32, s32);
 #endif
 extern s32 D_80104BF0;
 extern s32 D_80104C00;
+#ifdef TARGET_PC
+/* PC: D_8010663E is a field of overlay 1's controller record D_80106638 (port_decls.h's PadRecord; docs/port.md,
+ * "Names inside other objects"). */
+#define D_8010663E D_80106638.pressed
+#else
 extern u16 D_8010663E;
+#endif
 
 /* func_800E88AC_ovl1 - name: askYesNo(question, row)
  *

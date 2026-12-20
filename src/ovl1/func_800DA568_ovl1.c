@@ -32,7 +32,14 @@ void func_800E2388_ovl1(Unk801059E0 *);
 void func_800E6274_ovl1(s32, s32);
 void func_800E6EBC_ovl1(void);
 extern u8 D_80097FD8;
+#ifdef TARGET_PC
+/* PC: D_800A9580 is the field at +0x108 of D_800A9478 (port_decls.h's MatchRules) (docs/port.md, "Names inside other
+ * objects"). */
+extern MatchRules D_800A9478;
+#define D_800A9580 D_800A9478.unk108
+#else
 extern s16 D_800A9580;
+#endif
 extern s32 D_800F2950;
 extern s32 D_800F2974;
 extern s32 D_800F2978;

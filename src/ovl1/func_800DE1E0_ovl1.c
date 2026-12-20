@@ -14,7 +14,13 @@ void func_800DACD8_ovl1(Gfx **, void *, s32, s32, s32, s32, s32, s32, s32);
 #endif
 void func_800DB9E8_ovl1(Gfx **, void *, s32, s32, s32, s32, s32, s32, s32, s32);
 extern s32 D_800F2958;
+#ifdef TARGET_PC
+/* PC: D_800F295F is the last byte of the s32 D_800F295C (port_decls.h) on the big-endian N64, its low 8 bits; the PC
+ * takes them from the number (pc_rules.md 3.10). */
+#define D_800F295F (D_800F295C & 0xFF)
+#else
 extern u8 D_800F295F;
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares D_800F3840, D_8010651C and D_800F36C8 */
 extern u8 D_800F3840[];
 extern void *D_8010651C;

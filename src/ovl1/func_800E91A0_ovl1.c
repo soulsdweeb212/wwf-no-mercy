@@ -1,5 +1,23 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the five places are variables of their own, which many files name: the N64 C reaches each from the variable
+ * before it (D_800A84F0 + 0x23C is D_800A872C, D_8009ED0C + 0xC D_8009ED18, D_800A93C8 + 0x50 D_800A9418, D_800A10CC +
+ * 8 D_800A10D4, D_800A9358 + 0x6C D_800A93C4), which on the PC are other variables. */
+extern s32 D_8009ED18;
+extern s32 D_800A10D4;
+extern s32 D_800A872C;
+extern s32 D_800A93C4;
+extern s32 D_800A9418;
+
+void func_800E91A0_ovl1(s32 arg0, s32 arg1) {
+    D_800A872C = 0x46;
+    D_8009ED18 = 0;
+    D_800A9418 = 0;
+    D_800A10D4 = arg1;
+    D_800A93C4 = arg0;
+}
+#else
 typedef struct S800A84F0 {
     char pad0[0x23C];
     s32 unk23C;
@@ -34,3 +52,4 @@ void func_800E91A0_ovl1(s32 arg0, s32 arg1) {
     D_800A10CC.unk8 = arg1;
     D_800A9358.unk6C = arg0;
 }
+#endif

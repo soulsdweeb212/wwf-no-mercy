@@ -39,7 +39,9 @@ extern char D_800A1208[];
 #endif
 extern s8 D_800A84F0[];
 extern s16 D_800A8968;
+#ifndef TARGET_PC /* on PC, overlay 4's D_8016B9D0 is read through port_match_man_port (port.h) */
 extern s8 D_8016B9D0[];
+#endif
 
 s32 func_8000367C(s32, s16, s32, s32, s32);
 s16 func_80003734(s32);
@@ -73,8 +75,14 @@ void func_80017780(s16 arg0, s16 arg1) {
             t = D_80048350[arg1];
             if (t != 0) {
 #ifdef TARGET_PC
-                /* PC: D_8016B9D0 holds 32-bit numbers, and the N64 reads the lowest byte of one as its fourth byte. */
-                func_80018480((s8)((s32 *)D_8016B9D0)[arg0], D_80048348[t], D_80048338[t], D_80048340[t]);
+                /* PC: the N64 reads the port that man arg0 reads in the match, the low byte (its fourth byte) of his
+                 * 32-bit entry of overlay 4's D_8016B9D0. Overlay 2 can reach this code too, while that address is
+                 * overlay 2's own memory: the PC asks for the port only while overlay 4 is loaded, and otherwise
+                 * starts no rumble (port.h, port_match_man_port). */
+                if (port_loaded_overlay(PORT_SLOT_1) == 4) {
+                    s8 port = (s8)port_match_man_port(arg0);
+                    func_80018480(port, D_80048348[t], D_80048338[t], D_80048340[t]);
+                }
 #else
                 func_80018480(D_8016B9D0[arg0 * 4 + 3], D_80048348[t], D_80048338[t], D_80048340[t]);
 #endif

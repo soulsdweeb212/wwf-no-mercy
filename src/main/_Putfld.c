@@ -95,7 +95,9 @@ void _Putfld(Pft *x, __builtin_va_list *ap, char code, char *buf) {
     case 'g':
     case 'G':
         *(f64 *)x = AL(ap, f64, 8);
-        if (*(u16 *)x & 0x8000) {
+        /* The N64 tests the top bit of the double's first 16 bits in memory, its sign; x->v holds the same 64 bits, and
+         * on the PC their top bit is the sign of x->v (the first 16 bits in the PC's memory are the lowest). */
+        if (x->v < 0) {
             buf[x->n0++] = '-';
         } else if (x->flags & 2) {
             buf[x->n0++] = '+';

@@ -9,7 +9,13 @@ void func_800E9EBC_ovl1(s32, s32, s32);
 extern s32 D_8009ED18;
 extern s32 D_800A93C4;
 extern s32 D_800A9418;
+#ifdef TARGET_PC
+/* PC: D_800A958A is the field +0x112 of the record D_800A9478 (port_decls.h, MatchRules), the only variable there. */
+extern MatchRules D_800A9478;
+#define D_800A958A D_800A9478.unk112
+#else
 extern s16 D_800A958A;
+#endif
 extern s32 D_80106610;
 
 /* func_800EA24C_ovl1 - name: runChosenListScreen()

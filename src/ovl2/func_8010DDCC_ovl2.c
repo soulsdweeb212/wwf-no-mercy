@@ -5,7 +5,11 @@ typedef struct S800A93C8 {
     s32 unk50;
 } S800A93C8;
 
+#ifndef TARGET_PC /* on PC, the file reads D_800A9418, the variable at D_800A93C8 + 0x50, by its own name */
 extern S800A93C8 D_800A93C8;
+#else
+extern s32 D_800A9418;
+#endif
 extern s32 D_800F295C;
 extern s32 D_801056D0;
 extern s16 D_801066D8;
@@ -15,7 +19,13 @@ extern u16 D_80133C80;
 
 void func_8010DDCC_ovl2(void) {
     if ((D_80133C44 & 0xF0) == 0x40) {
+#ifdef TARGET_PC
+        /* PC: the N64 reads the word at 0x800A9418 (D_800A93C8 + 0x50), the answer of overlay 1's dialog, which the
+         * other files name D_800A9418: a variable of its own on the PC (group B's decision). */
+        if (D_800A9418 >= -8 && D_800A9418 <= 0) {
+#else
         if (D_800A93C8.unk50 >= -8 && D_800A93C8.unk50 <= 0) {
+#endif
             D_801066E0 = D_80133C80;
         } else {
             D_801066E0 = 0;

@@ -12,7 +12,9 @@ s16 func_8010D97C_ovl2(s32 index);
 s32 func_8010D97C_ovl2(s32);
 #endif
 extern s32 D_80106138;
+#ifndef TARGET_PC /* on PC, D_8012588E is the field unk2 of the rows of D_8012588C (port_decls.h's WrestlerAction) */
 extern u16 D_8012588E[][2];
+#endif
 extern f32 D_80133C50;
 extern f32 D_80133C54;
 extern f32 D_80133C58;
@@ -50,7 +52,13 @@ void func_8010D9A4_ovl2(void) {
         x = y = z = 0.0f;
         for (i = 0; i < 4; i++) {
             if ((D_80133C68 >> i) & 1) {
+#ifdef TARGET_PC
+                /* PC: the N64 steps two u16 a row from D_8012588E, the field +0x02 of row 0 of D_8012588C: the PC reads
+                 * that row's unk2. */
+                func_800E5F64_ovl1((D_8012588C[D_8015CCCC[i]].unk2 & 0x8000) ? i : i | 4, v);
+#else
                 func_800E5F64_ovl1((D_8012588E[D_8015CCCC[i]][0] & 0x8000) ? i : i | 4, v);
+#endif
                 x -= v[0];
                 z += v[2];
                 y += v[1] + func_8010D97C_ovl2(D_8015CCCC[i]);

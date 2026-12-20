@@ -7,7 +7,13 @@ void func_800E883C_ovl1(u32);
 void func_800E883C_ovl1();
 #endif
 extern s32 D_80104C04;
+#ifdef TARGET_PC
+/* PC: D_8010663E is a field of overlay 1's controller record D_80106638 (port_decls.h's PadRecord; docs/port.md,
+ * "Names inside other objects"). */
+#define D_8010663E D_80106638.pressed
+#else
 extern u16 D_8010663E;
+#endif
 
 /* func_800E8A14_ovl1 - name: showMessage(screen)
  *

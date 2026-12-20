@@ -4,7 +4,13 @@ void func_800E61FC_ovl1(s32, s32, s32, s32, s32, s32);
 void func_80108FB0_ovl2(s32, s32, s32, s32);
 s32 func_801098E0_ovl2(s32);
 s32 func_80109A34_ovl2(s32);
+#ifdef TARGET_PC
+/* PC: D_800A957C is the field +0x104 of the record D_800A9478 (port_decls.h, MatchRules), the only variable there. */
+extern MatchRules D_800A9478;
+#define D_800A957C D_800A9478.unk104
+#else
 extern s32 D_800A957C;
+#endif
 extern s32 D_80106620[];
 extern s32 D_80106688[];
 extern s32 D_801066DC;

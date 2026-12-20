@@ -7,13 +7,25 @@ void func_80108970_ovl2(s32, s32, s32);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_801089B4_ovl2 */
 s32 func_801089B4_ovl2(s32);
 #endif
+#ifdef TARGET_PC
+/* PC: D_800A957C is the field +0x104 of the record D_800A9478 (port_decls.h, MatchRules), the only variable there. */
+extern MatchRules D_800A9478;
+#define D_800A957C D_800A9478.unk104
+#else
 extern s32 D_800A957C;
+#endif
 extern s32 D_80104CD8[];
 extern s32 D_801056E0;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_801064B0[4]; the other three are its entries 1 to 3 */
 extern s32 D_801064B0;
 extern s32 D_801064B4;
 extern s32 D_801064B8;
 extern s32 D_801064BC;
+#else
+#define D_801064B4 D_801064B0[1]
+#define D_801064B8 D_801064B0[2]
+#define D_801064BC D_801064B0[3]
+#endif
 extern s32 D_80106688[];
 
 /* func_8010B130_ovl2 - name: showVersusNames(slot, highlight)
@@ -27,7 +39,12 @@ void func_8010B130_ovl2(s32 arg0, s32 arg1) {
     if (arg1 != 0) {
         c |= 0x8430;
     }
+#ifdef TARGET_PC
+    /* PC: D_801064B0 is the array's first entry (port_decls.h). */
+    D_801056E0 = D_801064B0[0] = D_801064B4 = D_801064B8 = D_801064BC = -8;
+#else
     D_801056E0 = D_801064B0 = D_801064B4 = D_801064B8 = D_801064BC = -8;
+#endif
     func_800DD5A4_ovl1(0xF5E2, 0xF0, 0x14, 0x8030, 0x802);
     func_80108970_ovl2(0, 0, arg0);
     D_80104CD8[0] = 0x31CA;

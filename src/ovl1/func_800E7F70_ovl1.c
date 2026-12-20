@@ -1,5 +1,6 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_800F6600 (WrestlerGroup, the same fields) */
 typedef struct {
     u16 unk0;
     u16 unk2;
@@ -7,6 +8,7 @@ typedef struct {
 } Unk800F6600;
 
 extern Unk800F6600 D_800F6600[];
+#endif
 extern u8 *D_80105B64;
 extern s32 D_80106430;
 extern u8 *D_8010644C;

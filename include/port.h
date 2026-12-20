@@ -216,6 +216,11 @@ void port_overlay_load(const s32 *row);
 #define PORT_SLOT_1 1
 #define PORT_SLOT_2 2
 s32 port_loaded_overlay(s32 slot);
+/* port_match_man_port: the controller port that man reads in the match: overlay 4's D_8016B9D0[man], one 32-bit
+ * number for each man. Call it only while overlay 4 is loaded (port_loaded_overlay(PORT_SLOT_1) == 4): the main
+ * program's func_80017780 reads it to start a rumble, and overlay 2 can reach that code while D_8016B9D0's address is
+ * overlay 2's own memory (the PC then starts no rumble; decided 2026-12-19). The port implements it (step 16, B-port). */
+s32 port_match_man_port(s32 man);
 
 /* ---- PC only: the layouts of game records that hold addresses ----
  * On N64 an address field is 4 bytes, on PC 8, so in these records every field from the first address on moves. Game

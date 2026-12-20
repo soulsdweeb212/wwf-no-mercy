@@ -6,7 +6,13 @@ void func_80008468(u8 *, u8 *, s32);
 void func_800E2838_ovl1(u8 *, u8 *);
 #endif
 void func_800E3F64_ovl1(u8 *, u8 *);
+#ifdef TARGET_PC
+/* PC: the 15 teams of 0x22 bytes at D_800BD4D0 + 0xD8 are D_800BD5A8, as func_800E4218_ovl1 names them; D_800BD4D0
+ * ends before them. */
+extern u8 D_800BD5A8[];
+#else
 extern u8 D_800BD4D0[];
+#endif
 extern u8 *D_800F6134;
 
 /* func_800E430C_ovl1 - name: loadBlock6E60(texts)
@@ -21,7 +27,12 @@ void func_800E430C_ovl1(u8 *arg0) {
 
     base = D_800F6134;
     bzero(arg0, 0x36);
+#ifdef TARGET_PC
+    /* PC: the teams (see above). */
+    d = D_800BD5A8;
+#else
     d = D_800BD4D0 + 0xD8;
+#endif
     bzero(d, 0x1FE);
     func_80008468(arg0, base + 0x6E60, 0x14);
     func_80008468(arg0 + 0x16, base + 0x6E72, 0x14);

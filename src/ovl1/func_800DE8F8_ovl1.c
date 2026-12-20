@@ -16,7 +16,12 @@ void func_800DE8F8_ovl1(Vtx *arg0, s32 arg1) {
     s32 pad[3];
     s32 i = 0;
     u8 r = D_800F3B20[arg1].b[1];
+#ifdef TARGET_PC
+    /* PC: the N64 reads the whole word and keeps its low byte, the colour's byte at +3; the table holds bytes. */
+    u8 b = D_800F3B20[arg1].b[3];
+#else
     s32 b = D_800F3B20[arg1].w;
+#endif
     u8 g = D_800F3B20[arg1].b[2];
 
     do {

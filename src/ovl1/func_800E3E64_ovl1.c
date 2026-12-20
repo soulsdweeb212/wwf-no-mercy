@@ -10,9 +10,21 @@ void func_800E3CE0_ovl1(u8 *);
 void func_800E3AD8_ovl1(u8 *);
 #endif
 extern s32 D_80091C88;
+#ifdef TARGET_PC
+/* PC: D_80097EC8 is the field at +0x08 of the run record D_80097EC0 (port_decls.h's RunRecord), D_800A957C the field
+ * at +0x104 of D_800A9478 (port_decls.h's MatchRules) (docs/port.md, "Names inside other objects"). D_800A958B is the
+ * low byte of the 16-bit field at +0x112 (D_800A958A): the N64 reads it with lbu at 0x800A958B, the second byte of the
+ * big-endian number, which the PC takes from the number (pc_rules.md 3.10). */
+extern RunRecord D_80097EC0;
+extern MatchRules D_800A9478;
+#define D_80097EC8 D_80097EC0.unk8
+#define D_800A957C D_800A9478.unk104
+#define D_800A958B ((u8)D_800A9478.unk112)
+#else
 extern s32 D_80097EC8;
 extern s32 D_800A957C;
 extern u8 D_800A958B;
+#endif
 extern u8 D_800AA044[];
 extern u8 *D_800F6134;
 

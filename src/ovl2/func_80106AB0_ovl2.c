@@ -23,7 +23,13 @@ extern s32 D_800A872C;
 extern u8 D_800BD5A0;
 extern s32 D_800F295C;
 extern s32 D_801056D0;
+#ifdef TARGET_PC
+/* PC: D_8010663E is a field of overlay 1's controller record D_80106638 (port_decls.h's PadRecord; docs/port.md,
+ * "Names inside other objects"). */
+#define D_8010663E D_80106638.pressed
+#else
 extern u16 D_8010663E;
+#endif
 extern s32 D_8015C8E4;
 extern s32 D_8015CCF0;
 extern s32 D_8015CD04;

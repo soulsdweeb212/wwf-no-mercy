@@ -5,6 +5,10 @@ typedef struct {
     f32 unk24;
 } Light;
 
+#ifdef TARGET_PC
+/* PC: a model's shape is port_decls.h's SceneModelShape (rows of D_801318A0), whose first two fields are addresses. */
+typedef SceneModelShape Model;
+#else
 typedef struct {
     u32 unk0;
     u8 *unk4;
@@ -12,6 +16,7 @@ typedef struct {
     u16 unkA;
     u32 unkC;
 } Model;
+#endif
 
 typedef struct {
     u8 unk0;
@@ -94,8 +99,15 @@ s32 func_8011D05C_ovl2(Unk80132CC0 *arg0, Spr *arg1, s32 arg2, s32 arg3) {
         arg1->unk8.unk1A = 0;
         node = &arg1->unk8;
         if (t->unk0 != 0) {
+#ifdef TARGET_PC
+            /* PC: the node takes the shape's vertices and their count (SceneModelShape's vtx and vtxCount, at +0x04 and
+             * +0x08 on the N64). */
+            arg1->unk8.unkC = arg1->unk4->vtx;
+            arg1->unk8.unk1B = arg1->unk4->vtxCount;
+#else
             arg1->unk8.unkC = arg1->unk4->unk4;
             arg1->unk8.unk1B = arg1->unk4->unk8;
+#endif
             arg1->unk8.unk10 = D_800F3DA0;
             if (t->unk2 & 0x20) {
                 arg1->unk8.unk14->unk24 = 0.0f;

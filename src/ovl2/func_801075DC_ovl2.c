@@ -42,14 +42,22 @@ void func_80108494_ovl2(Gfx **, s32, s32, s32);
 u8 *func_8010CB24_ovl2(s32);
 u8 *func_8010CBA0_ovl2(u8 *);
 extern s32 D_80097EC0;
+#ifdef TARGET_PC
+/* PC: D_800A957C is the field +0x104 of the record D_800A9478 (port_decls.h, MatchRules), the only variable there. */
+extern MatchRules D_800A9478;
+#define D_800A957C D_800A9478.unk104
+#else
 extern s32 D_800A957C;
+#endif
 extern s32 D_800F295C;
 extern s32 D_801056A0;
 #ifndef TARGET_PC /* on PC, port_decls.h declares D_8010581C (a MenuPageSlot *) */
 extern Pg *D_8010581C;
 #endif
 extern s32 D_80106260;
+#ifndef TARGET_PC /* on PC, D_80106263 is read as the low byte of D_80106260 */
 extern u8 D_80106263;
+#endif
 extern s32 D_80106370;
 extern s32 D_80106614;
 #ifdef TARGET_PC
@@ -135,20 +143,22 @@ void func_801075DC_ovl2(Gfx **arg0, s32 arg1, s32 arg2) {
         }
     }
     if (D_80106260 & 0xFF) {
+        /* PC: the N64 reads the byte D_80106263, the last of D_80106260 in its memory: the low 8 bits. */
+        s32 nameMode = D_80106260 & 0xFF;
         i = D_80106260 >> 8;
         port_dl_write_addr(g++, 0xDE000000, D_800F36C8); /* DL: call the list D_800F36C8 */
         port_dl_write_addr(g++, 0xDE000000, D_800F3780); /* DL: call the list D_800F3780 */
         if ((D_80097EC0 & 0x80000) && (((D_80097EC0 & 0x1000) && arg2 == 2) || ((D_80097EC0 & 0x28000) && arg2 == 3))) {
             name = menu_key_text(func_8010CB24_ovl2(i));
-            func_80108038_ovl2(&g, D_80106263 | 0x200, name, 0);
+            func_80108038_ovl2(&g, nameMode | 0x200, name, 0);
         } else if ((D_800A957C & 1) && D_80106370 == -1) {
             a = func_8010CB24_ovl2(i);
             name = menu_key_text(a);
             secondName = menu_key_text(func_8010CBA0_ovl2(func_8010CB24_ovl2(i + 2)));
-            func_80108038_ovl2(&g, D_80106263 | 0x100, name, secondName);
+            func_80108038_ovl2(&g, nameMode | 0x100, name, secondName);
         } else {
             name = menu_key_text(func_8010CB24_ovl2(i));
-            func_80108038_ovl2(&g, D_80106263, name, 0);
+            func_80108038_ovl2(&g, nameMode, name, 0);
         }
     }
     if (fade > 0) {

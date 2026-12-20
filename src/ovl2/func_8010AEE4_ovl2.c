@@ -12,9 +12,20 @@ extern s32 D_80097EC0;
 extern s32 D_8009ED18;
 extern s32 D_800A93C4;
 extern s32 D_800A9418;
+#ifdef TARGET_PC
+/* PC: the names below are places inside larger objects, the only variables there (docs/port.md, "Names inside other
+ * objects"): D_800A958A and D_800A958C are the fields +0x112 and +0x114 of the record D_800A9478 (port_decls.h,
+ * MatchRules), D_800AA084 the s32 at +0x34 of overlay 4's D_800AA050. */
+extern MatchRules D_800A9478;
+#define D_800A958A D_800A9478.unk112
+#define D_800A958C D_800A9478.unk114
+extern s32 D_800AA050[];
+#define D_800AA084 D_800AA050[0x34 / 4]
+#else
 extern s16 D_800A958A;
 extern s16 D_800A958C;
 extern s32 D_800AA084;
+#endif
 extern u8 D_800BD5A0;
 extern s32 D_800F5510;
 extern s32 D_80106370;
@@ -24,7 +35,9 @@ extern s32 D_80106610;
 extern s32 D_80106614;
 extern s32 D_80133B84;
 extern s32 D_80133BA0;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80133BE8[0x36] */
 extern u8 D_80133BE8[];
+#endif
 
 void func_8010AEE4_ovl2(void) {
     s32 f;

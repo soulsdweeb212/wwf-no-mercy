@@ -4,7 +4,9 @@
 /* PC: port_decls.h declares func_80004148 (it takes an s32) and D_80062C20, the address of the flash save image (an
  * s32 on the N64); bcopy with the types of its definition (src/main/bcopy.c; port.h renames it port_bcopy). */
 void *bcopy(const void *, void *, s32);
-extern s32 D_80062DB0;
+/* PC: D_80062DB0 is the bytes of the page read, port_decls.h's FlashPage D_80062DA8 (docs/port.md, "Names inside
+ * other objects"); the N64 text takes its address. */
+#define D_80062DB0 D_80062DA8.data.bytes[0]
 #else
 s32 func_80004148(s16);
 void bcopy(void *, s32, s16);

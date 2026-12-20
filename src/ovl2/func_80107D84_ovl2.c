@@ -28,7 +28,14 @@ void func_80107AD0_ovl2(Gfx **, Img *, s32, s32, s32, s32);
 s32 func_80107C08_ovl2(s32, s32);
 s32 func_8010CAFC_ovl2(s32);
 s32 func_8010CB10_ovl2(s32);
+#ifdef TARGET_PC
+/* PC: D_800AA084 is the s32 at +0x34 of overlay 4's D_800AA050, the only variable there (docs/port.md, "Names inside
+ * other objects"). */
+extern s32 D_800AA050[];
+#define D_800AA084 D_800AA050[0x34 / 4]
+#else
 extern s32 D_800AA084;
+#endif
 extern s32 D_80106260;
 extern u8 D_80125150[];
 extern u16 D_801254F0[];

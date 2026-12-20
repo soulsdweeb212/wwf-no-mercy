@@ -16,7 +16,13 @@ typedef struct {
 
 extern s32 D_800457AC;
 extern S8009FDEC D_8009FDEC;
+#ifdef TARGET_PC
+/* PC: D_800A3DD8 is +0x18 of the first of the four rows at D_800A3DC0 (port_decls.h, EntrantRow), the only variable
+ * there; the PC reaches the rows from their start. */
+extern EntrantRow D_800A3DC0[4];
+#else
 extern E800A3DD8 D_800A3DD8[];
+#endif
 extern s32 D_800A4038[];
 extern s32 D_800A8958[];
 extern u8 D_800A9358[];
@@ -43,7 +49,12 @@ void func_800EE084_ovl1(s16 *arg0) {
     }
     for (i = 0; i < 4; i++) {
         if (D_800457AC >= 5) {
+#ifdef TARGET_PC
+            /* PC: row t.v[i] of D_800A3DC0; its +0x18 is the N64's D_800A3DD8[t.v[i]]. */
+            s32 k = D_800A3DC0[t.v[i]].unk18 & 7;
+#else
             s32 k = D_800A3DD8[t.v[i]].unk0 & 7;
+#endif
 
             arg0[i] = (D_800BD4D0[k] & 0xFFF) | (D_800A9358[k] << 12);
         } else {

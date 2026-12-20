@@ -7,8 +7,17 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x54];
+#ifdef TARGET_PC
+    /* PC: N64 +0x54, the current match's address; the PC keeps its row number in D_800F8FA4 */
+    s32 matchRow;
+#else
     Sub *unk54;
+#endif
 } S80097EC0;
+#ifdef TARGET_PC
+/* PC: this view of the run record keeps the offsets of port_decls.h's RunRecord. */
+_Static_assert(offsetof(S80097EC0, matchRow) == offsetof(RunRecord, matchRow), "S80097EC0 follows RunRecord");
+#endif
 
 s32 func_80118064_ovl3(void);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800173C0 */
@@ -69,20 +78,43 @@ extern s16 D_800457A6;
 extern S80097EC0 D_80097EC0;
 extern s32 D_8009ED18;
 extern s32 D_800A10D4;
+#ifdef TARGET_PC
+/* PC: D_800A10EC is the s32 at +8 of D_800A10E4, the only variable there (docs/port.md, "Names inside other objects").
+ */
+extern s32 D_800A10E4[];
+#define D_800A10EC D_800A10E4[2]
+extern s32 D_800A1114;
+#else
 extern s32 D_800A10EC;
 extern s32 D_800A1114;
+#endif
 extern s8 D_800A3E31;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_800A84F8[16]; these are the fields +6 and +7 of its entries */
 extern s8 D_800A84FE[];
 extern s8 D_800A84FF[];
+#endif
 extern s32 D_800A872C;
 extern s16 D_800A8730;
 extern s32 D_800A93C4;
 extern s32 D_800A9418;
+#ifdef TARGET_PC
+/* PC: the names below are places inside larger objects, the only variables there (docs/port.md, "Names inside other
+ * objects"): D_800A9460 and D_800A9461 are the bytes at +4 and +5 of D_800A945C; D_800A9578, D_800A958E and
+ * D_800A9590 the fields +0x100, +0x116 and +0x118 of the record D_800A9478 (port_decls.h, MatchRules). */
+extern s8 D_800A945C[];
+#define D_800A9460 D_800A945C[4]
+#define D_800A9461 D_800A945C[5]
+extern MatchRules D_800A9478;
+#define D_800A9578 D_800A9478.unk100
+#define D_800A958E D_800A9478.unk116
+#define D_800A9590 D_800A9478.unk118
+#else
 extern s8 D_800A9460;
 extern s8 D_800A9461;
 extern s8 D_800A9578;
 extern s16 D_800A958E;
 extern s16 D_800A9590;
+#endif
 extern u8 D_800BD5A0;
 extern s32 D_800F295C;
 extern s32 D_80104BF0;
@@ -96,6 +128,19 @@ extern s32 D_801056D0;
 extern s32 D_801056E0;
 extern s32 D_80105814;
 extern s32 D_80106260;
+#ifdef TARGET_PC
+/* PC: port_decls.h declares D_80106438[4], D_80106450[4] and D_801064B0[4] (one entry for each wrestler); the N64's
+ * names of entries 1 to 3 reach them through the arrays (pc_rules 3.8), and entry 0 is written [0] below. */
+#define D_8010643C D_80106438[1]
+#define D_80106440 D_80106438[2]
+#define D_80106444 D_80106438[3]
+#define D_80106454 D_80106450[1]
+#define D_80106458 D_80106450[2]
+#define D_8010645C D_80106450[3]
+#define D_801064B4 D_801064B0[1]
+#define D_801064B8 D_801064B0[2]
+#define D_801064BC D_801064B0[3]
+#else
 extern s32 D_80106438;
 extern s32 D_8010643C;
 extern s32 D_80106440;
@@ -108,15 +153,34 @@ extern s32 D_801064B0;
 extern s32 D_801064B4;
 extern s32 D_801064B8;
 extern s32 D_801064BC;
+#endif
 extern s32 D_80106610;
+#ifdef TARGET_PC
+/* PC: D_8010663C, D_8010663E and D_80106640 are fields of overlay 1's controller record D_80106638
+ * (port_decls.h's PadRecord; docs/port.md, "Names inside other objects"). */
+#define D_8010663C D_80106638.held
+#define D_8010663E D_80106638.pressed
+#define D_80106640 D_80106638.unk8
+#else
 extern u16 D_8010663C;
 extern u16 D_8010663E;
 extern u16 D_80106640;
+#endif
 extern u16 *D_80106678;
+#ifdef TARGET_PC
+/* PC: overlay 2 uses 0x801581C0, 0x801581E8, 0x8015832C and 0x801595B2 for memory of its own (inside D_80152750); this
+ * file means overlay 3's variables, which it reaches only beside overlay 3, the menus: in the states that call
+ * overlay 3's functions (pc_rules 3.9; port_decls.h declares them). */
+#define D_801581C0 D_801581C0_ovl3
+#define D_801581E8 D_801581E8_ovl3
+#define D_8015832C D_8015832C_ovl3
+#define D_801595B2 D_801595B2_ovl3
+#else
 extern s16 D_801581C0;
 extern s8 D_801581E8;
 extern s16 D_8015832C;
 extern u16 D_801595B2;
+#endif
 extern s32 D_8015B9E0;
 
 #define SET_STATE(x) { D_800A872C = (x); D_8009ED18 = 0; }
@@ -143,13 +207,21 @@ void func_800EA774_ovl1(s32 arg0) {
     D_80104C04 = 0;
     switch (arg0) {
     case 0x61:
+#ifdef TARGET_PC /* PC: D_80106438 is an array of 4: its entry 0 by index */
+        D_80106444 = D_80106440 = D_8010643C = D_80106438[0] = -1;
+#else
         D_80106444 = D_80106440 = D_8010643C = D_80106438 = -1;
+#endif
         D_801056D0 = -0x100;
         D_80104C00 = 0x40C;
         SET_STATE(0x62);
         break;
     case 0x62:
+#ifdef TARGET_PC /* PC: D_80106438 is an array of 4: its entry 0 by index */
+        D_80106444 = D_80106440 = D_8010643C = D_80106438[0] = -1;
+#else
         D_80106444 = D_80106440 = D_8010643C = D_80106438 = -1;
+#endif
         if (D_800A10D4 != 0) {
             func_800E883C_ovl1(0x12);
         } else {
@@ -249,7 +321,12 @@ void func_800EA774_ovl1(s32 arg0) {
     case 1:
         if (func_800E87E0_ovl1(-0xFF, 0x10) == 0) {
             D_800A8730 = func_800EA5F0_ovl1();
+#ifdef TARGET_PC
+            /* PC: +0x54 holds the current match's row number in D_800F8FA4, not its address */
+            if (D_800A9578 == 8 && !(D_800F8FA4[D_80097EC0.matchRow].unk10 & 8)) {
+#else
             if (D_800A9578 == 8 && !(D_80097EC0.unk54->unk10 & 8)) {
+#endif
                 D_800457A0 = -9;
             } else {
                 D_800457A0 = -2;
@@ -299,7 +376,11 @@ void func_800EA774_ovl1(s32 arg0) {
         break;
     case 0x5D:
         if (D_800A9418 != 0) {
+#ifdef TARGET_PC /* PC: D_80106450 is an array of 4: its entry 0 by index */
+            D_80106450[0] = 0;
+#else
             D_80106450 = 0;
+#endif
             D_80106454 = 0;
             D_80106458 = 0;
             D_8010645C = 0;
@@ -320,14 +401,22 @@ void func_800EA774_ovl1(s32 arg0) {
         func_800E9D48_ovl1(0);
         if (func_80118064_ovl3() == 0) {
             if (D_800A93C4 == -2) {
+#ifdef TARGET_PC /* PC: D_80106450 is an array of 4: its entry 0 by index */
+                D_80106450[0] = 0;
+#else
                 D_80106450 = 0;
+#endif
                 D_80106454 = 0;
                 D_80106458 = 0;
                 D_8010645C = 0;
                 SET_STATE(0x23);
                 D_800A93C4 = 0;
             } else {
+#ifdef TARGET_PC /* PC: D_801064B0 is an array of 4: its entry 0 by index */
+                D_801056E0 = D_801064B0[0] = D_801064B4 = D_801064B8 = D_801064BC = -1;
+#else
                 D_801056E0 = D_801064B0 = D_801064B4 = D_801064B8 = D_801064BC = -1;
+#endif
                 if (D_800A93C4 >= 0) {
                     D_800457A4 = D_800A93C4;
                 }
@@ -337,7 +426,11 @@ void func_800EA774_ovl1(s32 arg0) {
         }
         break;
     case 0x59:
+#ifdef TARGET_PC /* PC: D_801064B0 is an array of 4: its entry 0 by index */
+        D_801056E0 = D_801064B0[0] = D_801064B4 = D_801064B8 = D_801064BC = -0xD;
+#else
         D_801056E0 = D_801064B0 = D_801064B4 = D_801064B8 = D_801064BC = -0xD;
+#endif
         D_80104CD0 = 0;
         D_80105814 = 0;
         SET_STATE(0x5A);
@@ -390,7 +483,11 @@ void func_800EA774_ovl1(s32 arg0) {
             if (D_8015832C > 0) {
                 D_8015832C--;
             }
+#ifdef TARGET_PC /* PC: D_801064B0 is an array of 4: its entry 0 by index */
+            D_801056E0 = D_801064B0[0] = D_801064B4 = D_801064B8 = D_801064BC = -1;
+#else
             D_801056E0 = D_801064B0 = D_801064B4 = D_801064B8 = D_801064BC = -1;
+#endif
             if (D_800A93C4 < 0) {
                 func_8014419C_ovl3(3);
             } else {
@@ -466,8 +563,14 @@ void func_800EA774_ovl1(s32 arg0) {
         if (r != 0) {
             if (r < 0) {
                 func_801091F0_ovl3();
+#ifdef TARGET_PC
+                /* PC: the N64 steps through D_800A84F8's 8-byte entries by its names for +6 and +7 (SaveEntry). */
+                D_800A958E = D_800A84F8[D_800A1114].unk6;
+                D_800A9590 = D_800A84F8[D_800A1114].unk7;
+#else
                 D_800A958E = D_800A84FE[D_800A1114 * 8];
                 D_800A9590 = D_800A84FF[D_800A1114 * 8];
+#endif
                 D_800A872C = 0x36;
             } else if (D_800A93C4 >= 0) {
                 if (D_800A9418 & 2) {
@@ -618,7 +721,11 @@ void func_800EA774_ovl1(s32 arg0) {
     case 0x72:
         switch (D_8009ED18) {
         case 1:
+#ifdef TARGET_PC /* PC: D_801064B0 is an array of 4: its entry 0 by index */
+            D_801064B0[0] = D_801064B4 = D_801064B8 = D_801064BC = D_8015B9E0 = -1;
+#else
             D_801064B0 = D_801064B4 = D_801064B8 = D_801064BC = D_8015B9E0 = -1;
+#endif
             if (D_801581C0 == 0x17) {
                 break;
             }

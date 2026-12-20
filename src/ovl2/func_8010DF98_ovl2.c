@@ -28,11 +28,19 @@ extern s32 D_800A9418;
 extern s32 D_801056A8[];
 extern s32 D_80106450[];
 extern s32 D_80106620[];
+#ifdef TARGET_PC
+/* PC: D_8010663E is a field of overlay 1's controller record D_80106638 (port_decls.h's PadRecord; docs/port.md,
+ * "Names inside other objects"). */
+#define D_8010663E D_80106638.pressed
+#else
 extern u16 D_8010663E;
+#endif
 extern s16 D_80106682;
 extern s32 D_80106688[];
 extern s16 D_801066D8;
+#ifndef TARGET_PC /* on PC, D_8012588E is the field unk2 of the rows of D_8012588C (port_decls.h's WrestlerAction) */
 extern u16 D_8012588E[];
+#endif
 extern s16 D_80133C40;
 extern s16 D_80133C42;
 extern u16 D_80133C44;
@@ -77,7 +85,13 @@ s32 func_8010DF98_ovl2(s32 arg0) {
             if (k != 0) {
                 D_800A9418 = 1;
             } else if (D_80133C42 < 0) {
+#ifdef TARGET_PC
+                /* PC: the N64 steps two u16 a row from D_8012588E, the field +0x02 of row 0 of D_8012588C: the PC reads
+                 * that row's unk2. */
+                if (D_8012588C[D_8015CCCC[n]].unk2 & 0x800) {
+#else
                 if (D_8012588E[D_8015CCCC[n] * 2] & 0x800) {
+#endif
                     if (D_80106450[n] >= 2) {
                         D_801056A8[n]++;
                         if (D_80106620[n] < D_801056A8[n]) {

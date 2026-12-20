@@ -1,5 +1,9 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the records of D_800A84F8 are port_decls.h's SaveEntry. */
+typedef SaveEntry Unk800A84F8;
+#else
 typedef struct {
     u8 unk0;
     u8 unk1;
@@ -9,11 +13,14 @@ typedef struct {
     s8 unk6;
     s8 unk7;
 } Unk800A84F8;
+#endif
 
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80008350 */
 s32 func_80008350(u8, s32, s32 *);
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_800A84F8 */
 extern Unk800A84F8 D_800A84F8[];
+#endif
 extern u8 D_800F5E1C[];
 
 /* func_800E3BC4_ovl1 - name: unpackEntries84F8(packed)

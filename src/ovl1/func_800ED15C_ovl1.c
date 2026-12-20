@@ -13,7 +13,18 @@ typedef struct {
 s32 func_8000AE38(u8);
 #endif
 s32 func_800ECEC8_ovl1(s32);
+#ifdef TARGET_PC
+/* PC: D_800A3EB0 is +0x68 of the object at D_800A3E48, its seven rows of 0x34 bytes; only that object is a variable
+ * (docs/port.md, "Names inside other objects"). */
+typedef struct {
+    u8 pad0[0x68];
+    Unk800A3EB0 unk68[7];
+} S800A3E48;
+extern S800A3E48 D_800A3E48;
+#define D_800A3EB0 D_800A3E48.unk68
+#else
 extern Unk800A3EB0 D_800A3EB0[];
+#endif
 
 /* func_800ED15C_ovl1 - name: rowPickCode(row)
  *

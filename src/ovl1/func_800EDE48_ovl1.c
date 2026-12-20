@@ -3,7 +3,13 @@
 typedef struct {
     u8 pad0[0xC];
     u16 unkC[8][4];
+#ifdef TARGET_PC
+    /* PC: rows 0 to 3 only (func_800ED820_ovl1 returns 0 to 3): this third table of 4 x 4 ends at +0x6C, where
+     * overlay 4's fields of D_8009FDEC begin (func_80113E30's view), and D_8009FDEC itself ends at +0x84. */
+    u16 unk4C[4][4];
+#else
     u16 unk4C[8][4];
+#endif
 } S8009FDEC;
 
 typedef struct {

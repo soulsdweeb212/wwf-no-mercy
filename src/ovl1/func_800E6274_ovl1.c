@@ -39,8 +39,9 @@ typedef struct {
 
 #ifdef TARGET_PC
 /* PC: port_decls.h declares func_80011A54, func_80012130 and D_80091CC0 (the scene nodes of the four wrestlers, a row
- * of 28 SceneNode each). func_80001AA4 takes the address of the row as void *, as its definition does. */
-void func_80001AA4(void *, s32 *, u8, u8);
+ * of 28 SceneNode each). func_80001AA4 takes the address of the row as void * and the light's direction as f32 *, as
+ * its definition does. */
+void func_80001AA4(void *, f32 *, u8, u8);
 #else
 void func_80001AA4(S80091CC0 *, s32 *, u8, u8);
 s16 func_80011A54(s16);
@@ -59,7 +60,12 @@ extern S80091CC0 D_80091CC0[];
 extern s32 D_801056E0;
 extern u8 D_801056E8;
 extern Ent *D_80106128;
+#ifdef TARGET_PC
+/* PC: three floats, the light's direction, which func_800E2784_ovl1 sets and func_80001AA4 reads as f32. */
+extern f32 D_8010649C[];
+#else
 extern s32 D_8010649C[];
+#endif
 extern u8 D_80106680;
 
 /* func_800E6274_ovl1 - name: animateMenuWrestler(index, angle)

@@ -1,7 +1,15 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: D_80097EEC (+0x2C, the four wrestler ids) and D_80097F18 (+0x58, the rows of the matches) are fields of the run
+ * record D_80097EC0 (port_decls.h, RunRecord), the only variable there. */
+extern RunRecord D_80097EC0;
+#define D_80097EEC D_80097EC0.unk2C
+#define D_80097F18 D_80097EC0.unk58
+#else
 extern u16 D_80097EEC[];
 extern u16 D_80097F18[10][5];
+#endif
 extern u16 D_800BD4D0[];
 
 s32 func_800EC1C4_ovl1(s32 arg0) {

@@ -7,6 +7,12 @@ typedef struct {
 } Gfx;
 #endif
 
+#ifdef TARGET_PC
+/* PC: the models are port_decls.h's SceneModel (D_80150640_ovl2), and their shapes SceneModelShape (rows of
+ * D_801318A0), whose first two fields are addresses. */
+typedef SceneModelShape Model;
+typedef SceneModel Spr;
+#else
 typedef struct {
     u32 unk0;
     u32 unk4;
@@ -21,6 +27,7 @@ typedef struct {
     s32 unk0;
     Model *unk4;
 } Spr;
+#endif
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -91,12 +98,14 @@ void func_8011CB80_ovl2(Gfx **arg0, Spr *arg1, s32 arg2) {
 
     if (tex != NULL) {
 #ifdef TARGET_PC
-        /* PC: the texels' address goes into the command (DL_ADDR), where the N64 writes their physical address. */
+        /* PC: the texels' address goes into the command (DL_ADDR), where the N64 writes their physical address; the
+         * shape's display list goes in by its address too (port_dl_write_addr). */
         gDPLoadTextureBlock_4b(g++, DL_ADDR(tex), 2, 1 << arg1->unk4->unkD, 1 << arg1->unk4->unkE, 0, 0, 0, arg1->unk4->unkD, arg1->unk4->unkE, 0, 0);
+        port_dl_write_addr(g++, 0xDE000000, arg1->unk4->dl); /* DL: call the shape's list */
 #else
         gDPLoadTextureBlock_4b(g++, tex - 0x80000000, 2, 1 << arg1->unk4->unkD, 1 << arg1->unk4->unkE, 0, 0, 0, arg1->unk4->unkD, arg1->unk4->unkE, 0, 0);
-#endif
         gDPWords(g++, 0xDE000000, arg1->unk4->unk0);
+#endif
     }
     *arg0 = g;
 }

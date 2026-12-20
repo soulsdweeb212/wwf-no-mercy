@@ -1,7 +1,12 @@
 #include "common.h"
 
 extern u8 D_800F65A8[];
+#ifdef TARGET_PC
+/* PC: D_800F6702 is the count of the last row of D_800F6600 (port_decls.h, WrestlerGroup), the only variable there. */
+#define D_800F6702 D_800F6600[32].unk2
+#else
 extern u16 D_800F6702;
+#endif
 extern u16 D_800F6850[];
 
 s32 func_800E867C_ovl1(s32 arg0) {

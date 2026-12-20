@@ -23,9 +23,15 @@ extern Corner D_80105B18[3];
 extern s16 D_80105B48;
 extern s16 D_80105B4A;
 extern s16 D_80105B4C;
+#ifdef TARGET_PC
+/* PC: port_decls.h declares D_80106450[4], D_80106620[4] and D_80106688[4] (one entry for each wrestler); the N64's
+ * name D_80106690 is entry 2 of D_80106688 (pc_rules 3.8), and entry 0 of D_80106450 is written [0]. */
+#define D_80106690 D_80106688[2]
+#else
 extern s32 D_80106450;
 extern s32 D_80106620[];
 extern s32 D_80106690;
+#endif
 extern s32 D_801066DC;
 
 /* func_800E99D0_ovl1 - name: setupCorners(code)
@@ -64,7 +70,7 @@ void func_800E99D0_ovl1(s32 arg0) {
         D_80105B4A = 0x40;
     }
     r = flags & 0xFF;
-    D_80106450 = r;
+    D_80106450[0] = r;
     D_80105B18[0].next.x = D_80105B18[1].next.x = D_80105B18[2].next.x = 0;
     D_80105B18[0].next.y = D_80105B18[1].next.y = D_80105B18[2].next.y = 0;
     D_80105B18[1].next.z = D_80105B18[2].next.z = -r;
@@ -88,8 +94,8 @@ void func_800E99D0_ovl1(s32 arg0) {
             D_80105B18[1].next.w = -0x555;
             D_80105B18[0].next.x = 0x32;
             D_80105B18[1].next.x = -0x32;
-            D_80105B18[1].next.z = D_80106450;
-            D_80105B18[2].next.z = -D_80106450;
+            D_80105B18[1].next.z = D_80106450[0];
+            D_80105B18[2].next.z = -D_80106450[0];
         }
     } else {
         if (D_801066DC & 0x200) {

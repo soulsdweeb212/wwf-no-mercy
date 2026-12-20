@@ -29,7 +29,13 @@ typedef struct {
 typedef struct {
     u16 unk0;
     u16 unk2;
+#ifdef TARGET_PC
+    /* PC: +4 holds the address of the picture's key frames (func_800F04B8_ovl1 reads it as its Track's unk4), 8 bytes
+     * on the PC (tools/port_tables.py, D_80103148). */
+    void *unk4;
+#else
     u8 pad4[4];
+#endif
 } Elem;
 
 typedef struct {

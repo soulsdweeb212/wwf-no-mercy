@@ -5,7 +5,13 @@ typedef struct {
     u16 unk4[12];
 } Unk800F8E90;
 
+#ifdef TARGET_PC
+/* PC: D_80097ED1 is the field +0x11 of the run record D_80097EC0 (port_decls.h, RunRecord), the only variable there. */
+extern RunRecord D_80097EC0;
+#define D_80097ED1 D_80097EC0.unk11
+#else
 extern u8 D_80097ED1;
+#endif
 extern Unk800F8E90 D_800F8E90[];
 
 s32 func_800ECC00_ovl1(s32 arg0) {

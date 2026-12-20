@@ -15,9 +15,16 @@ void func_8011E304_ovl2(s32, s32, s32, s32);
 extern s32 D_8009ED18;
 extern s32 D_800A9418;
 extern s32 D_80133BA0;
+#ifdef TARGET_PC
+/* PC: port_decls.h declares D_80133BE8[0x36]; D_80133BFE is its second text, at +0x16, and D_80133C14 its byte at
+ * +0x2C (docs/port.md, "Names inside other objects"). */
+#define D_80133BFE (&D_80133BE8[0x16])
+#define D_80133C14 D_80133BE8[0x2C]
+#else
 extern u8 D_80133BE8[];
 extern u8 D_80133BFE[];
 extern u8 D_80133C14;
+#endif
 
 /* func_8010B298_ovl2 - name: runTitleTexts()
  *

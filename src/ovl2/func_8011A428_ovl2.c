@@ -8,11 +8,17 @@ typedef struct {
 } Evt;
 
 s32 func_800E87E0_ovl1(s32, s32);
+#ifndef TARGET_PC /* on PC, func_80118390_ovl2 takes no parameter (below) */
 void func_80118390_ovl2(s32);
+#else
+void func_80118390_ovl2(void);
+#endif
 extern s32 D_800457A0;
 extern s32 D_801056D0;
 extern s32 D_801064C0;
+#ifndef TARGET_PC /* on PC, the call below does not pass D_80130360's entry */
 extern s32 D_80130360[];
+#endif
 extern s32 D_8014B6A0;
 extern s32 D_8014B6A8;
 extern s16 D_8014B72A;
@@ -29,7 +35,13 @@ void func_8011A428_ovl2(void) {
     s32 n;
     s32 m;
 
+#ifdef TARGET_PC
+    /* PC: func_80118390_ovl2 reads no parameter (every path writes a0 before its first call, and nothing reads it
+     * before), so the picture set's address that the N64 passes is not passed. */
+    func_80118390_ovl2();
+#else
     func_80118390_ovl2(D_80130360[D_8015CCF8]);
+#endif
     if (D_8015CCF0 != 0) {
         if (D_8015CCF0 < 0) {
             D_8015CCF0 += D_8015CD80;

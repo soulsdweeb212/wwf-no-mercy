@@ -13,10 +13,19 @@ s32 bcopy(void *, void *, s32);
 extern char *D_80062C20;
 #endif
 extern s32 D_80062C24;
+#ifdef TARGET_PC
+/* PC: the page read and the page to write are port_decls.h's FlashPage D_80062DA8 and D_80062EA8; D_80062DB0 is the
+ * bytes of the first, D_80062EAA and D_80062EB0 the number and the bytes of the second (docs/port.md, "Names inside
+ * other objects"). */
+#define D_80062DB0 D_80062DA8.data.bytes
+#define D_80062EAA D_80062EA8.number
+#define D_80062EB0 D_80062EA8.data.bytes
+#else
 extern char D_80062DB0[];
 extern s16 D_80062EA8;
 extern s16 D_80062EAA;
 extern char D_80062EB0[];
+#endif
 extern s16 D_80062FE4;
 extern s16 D_80062FF0[];
 
@@ -51,7 +60,12 @@ s16 func_80004858(s16 arg0, s16 arg1) {
     }
     if (s2 != 0) {
         bcopy(s2, D_80062EB0, 0x78);
+#ifdef TARGET_PC
+        /* PC: the page's link (see above). */
+        D_80062EA8.link = arg1;
+#else
         D_80062EA8 = arg1;
+#endif
         D_80062EAA = arg0;
         if (s3 == -1) {
             while ((t = (s1 = func_80003F84())) != -1) {

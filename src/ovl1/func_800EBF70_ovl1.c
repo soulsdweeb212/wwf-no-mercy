@@ -6,8 +6,16 @@ typedef struct {
     u16 unk4;
 } Unk800F8BD4;
 
+#ifdef TARGET_PC
+/* PC: D_80097EEC and D_80097EEE are the first two of the four wrestler ids at +0x2C of the run record D_80097EC0
+ * (port_decls.h, RunRecord), the only variable there. */
+extern RunRecord D_80097EC0;
+#define D_80097EEC D_80097EC0.unk2C[0]
+#define D_80097EEE D_80097EC0.unk2C[1]
+#else
 extern u16 D_80097EEC;
 extern u16 D_80097EEE;
+#endif
 extern Unk800F8BD4 D_800F8BD4[];
 
 u16 func_800EBF70_ovl1(s32 arg0) {

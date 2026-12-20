@@ -10,8 +10,10 @@ extern u8 D_80043638[];
 
 s16 func_80003F84(void);
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80004368 (it takes a FlashHeader *) */
 typedef struct { u8 p0[8]; u8 a[8]; s32 magic; u8 p1[4]; u8 b[8]; } H;
 s32 func_80004368(H *h);
+#endif
 
 /* func_8000401C - name: flashPageChecksum(page)
  *

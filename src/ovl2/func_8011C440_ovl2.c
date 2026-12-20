@@ -36,15 +36,23 @@ typedef struct {
 
 void func_80035D50(f32 (*)[4], f32, f32, f32, f32, f32, f32, f32);
 void func_8011B6A8_ovl2(s32, s32, s32, s32, s32, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8011C274_ovl2, which takes a SceneModelShape * */
 void func_8011C274_ovl2(Gfx **, s32, s32 *);
+#endif
 void func_8011C32C_ovl2(Gfx **);
 void func_8011C3E4_ovl2(Gfx **, s32);
 void func_8011CB80_ovl2(Gfx **, Spark *, s32);
 void func_8011E33C_ovl2(s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_801318A0[12]; the other three are its rows 3, 5 and 11 */
 extern s32 D_801318A0[][4];
 extern s32 D_801318D0[];
 extern s32 D_801318F0[];
 extern s32 D_80131950[];
+#else
+#define D_801318D0 (&D_801318A0[3])
+#define D_801318F0 (&D_801318A0[5])
+#define D_80131950 (&D_801318A0[11])
+#endif
 extern s16 D_801525B6;
 extern s16 D_801525B8;
 
@@ -140,7 +148,13 @@ void func_8011C440_ovl2(Gfx **arg0, Spark *arg1) {
                 arg1->unkEC = -1;
             }
             if (arg1->unkEC > 0) {
+#ifdef TARGET_PC
+                /* PC: the row is a SceneModelShape, which the call takes by its address (the N64's row of four s32
+                 * decays to one). */
+                func_8011C274_ovl2(&g, arg1->unkEC, &D_801318A0[arg1->unk0->unk0]);
+#else
                 func_8011C274_ovl2(&g, arg1->unkEC, D_801318A0[arg1->unk0->unk0]);
+#endif
                 if (arg1->unkEC < 0x14 && !(arg1->unkEC & 1)) {
                     if (!(arg1->unkEC & 3)) {
                         func_8011B6A8_ovl2(arg1->unkE4, arg1->unkE6, arg1->unkE8, 0, 0x30, 0x20, 0x80, 0x30);
@@ -159,7 +173,12 @@ void func_8011C440_ovl2(Gfx **arg0, Spark *arg1) {
                 arg1->unkEC = 0x14;
             }
             if (arg1->unkEC > 0) {
+#ifdef TARGET_PC
+                /* PC: the row's address, as above. */
+                func_8011C274_ovl2(&g, arg1->unkEC, &D_801318A0[arg1->unk0->unk0]);
+#else
                 func_8011C274_ovl2(&g, arg1->unkEC, D_801318A0[arg1->unk0->unk0]);
+#endif
                 if (arg1->unkEC < 0x14 && !(arg1->unkEC & 3)) {
                     func_8011B6A8_ovl2(arg1->unkE4, arg1->unkE6, arg1->unkE8, 0, 0x30, 8, 0x80, 0x30);
                 }

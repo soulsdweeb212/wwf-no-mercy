@@ -4,7 +4,9 @@ void func_800DD668_ovl1(s32, s32, s32);
 void func_800E1FE0_ovl1(s32, s32);
 extern s32 D_8009ED18;
 extern s32 D_800A4038[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80106450[4] */
 extern s32 D_80106450;
+#endif
 extern s32 D_801066DC;
 extern s32 D_80133B94;
 extern s32 D_80133B98;
@@ -76,7 +78,12 @@ void func_8010A948_ovl2(void) {
         if (D_801066DC >= 4) {
             if (D_80133B98 != 4) {
                 D_80133B98 = 4;
+#ifdef TARGET_PC
+                /* PC: D_80106450 is the first entry of the array that port_decls.h declares. */
+                switch (D_80106450[0]) {
+#else
                 switch (D_80106450) {
+#endif
                 case 0xA:
                 case 0xB:
                 case 0x14:
@@ -87,7 +94,12 @@ void func_8010A948_ovl2(void) {
             }
         } else if (D_80133B98 != 3) {
             D_80133B98 = 3;
+#ifdef TARGET_PC
+            /* PC: as above. */
+            switch (D_80106450[0]) {
+#else
             switch (D_80106450) {
+#endif
             case 0xA:
             case 0x14:
                 func_800E1FE0_ovl1(0, 0xF);

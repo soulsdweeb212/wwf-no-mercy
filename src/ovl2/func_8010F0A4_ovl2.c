@@ -52,7 +52,11 @@ extern s32 D_801056A8[];
 extern s32 D_801056E0;
 extern Obj *D_80106128;
 extern s32 D_80106450[];
+#ifndef TARGET_PC /* on PC, D_80106465 is read as bits 16 to 23 of D_80106464 */
 extern u8 D_80106465;
+#else
+extern s32 D_80106464;
+#endif
 extern s32 D_80106620[];
 
 /* func_8010F0A4_ovl2 - name: walkAlongPath(wrestler)
@@ -77,7 +81,12 @@ s32 func_8010F0A4_ovl2(s32 arg0) {
     if (o->unk2FE == 0x2E3F) {
         n = 0xC;
     } else {
+#ifdef TARGET_PC
+        /* PC: the N64 reads the byte D_80106465, the second of the s32 D_80106464 in its memory: its bits 16 to 23. */
+        n = ((D_80106464 >> 16) & 0xFF) >> 5;
+#else
         n = D_80106465 >> 5;
+#endif
     }
     if (D_80106450[arg0] < 0) {
         return 0;

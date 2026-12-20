@@ -24,9 +24,15 @@ extern u8 D_800F3840[];
 extern u8 D_800F3DA0[];
 #endif
 extern s32 D_800F5510;
+#ifndef TARGET_PC /* on PC, D_801055DC is the matrix of the scene node D_801055C0 (port_decls.h) */
 extern f32 D_801055DC[4][4];
+#else
+#define D_801055DC (D_801055C0.local)
+#endif
 extern s16 D_801056D4[4];
+#ifndef TARGET_PC /* on PC, these are the display-list fields of the scene nodes D_80105B80 (port_decls.h) */
 extern Unk80105B90 D_80105B90[3];
+#endif
 extern s32 D_8010612C;
 extern s32 D_80132DC0;
 extern s32 D_8014E634;
@@ -52,7 +58,9 @@ void func_8011E028_ovl2(s32 arg0) {
 #else
     u8 *dl;
 #endif
+#ifndef TARGET_PC /* on PC, the loop below reaches each node as a SceneNode */
     Unk80105B90 *p;
+#endif
     s32 i;
 
     D_8014E638 = (Gfx *)D_8014E640[D_80132DC0];
@@ -68,22 +76,34 @@ void func_8011E028_ovl2(s32 arg0) {
     if (D_8014E634 < -1) {
         dl = D_800F3840;
     }
+#ifdef TARGET_PC
+    /* PC: the N64's D_80105B90 is +0x10 of overlay 1's three scene nodes D_80105B80 (0xDC bytes apart there): each
+     * node's display list, which the PC sets by its name. The list goes into the command by its address (DL_ADDR),
+     * where GW's u32 cast would cut it. */
+    for (i = 0; i < 3; i++) {
+        SceneNode *node = &D_80105B80[i];
+        if (i == 0) {
+            node->dl = D_8014E638;
+            func_800DE424_ovl1(&D_8014E638, 0xFF, D_801056D4);
+            port_dl_write_addr(D_8014E638++, 0xDE000000, dl); /* DL: call the list dl */
+            GW(D_8014E638++, 0xDF000000, 0);
+        } else {
+            node->dl = dl;
+        }
+    }
+#else
     for (i = 0; i < 3; i++) {
         p = &D_80105B90[i];
         if (i == 0) {
             p->unk0 = D_8014E638;
             func_800DE424_ovl1(&D_8014E638, 0xFF, D_801056D4);
-#ifdef TARGET_PC
-            /* PC: the list goes into the command by its address (DL_ADDR), where GW's u32 cast would cut it. */
-            port_dl_write_addr(D_8014E638++, 0xDE000000, dl); /* DL: call the list dl */
-#else
             GW(D_8014E638++, 0xDE000000, dl);
-#endif
             GW(D_8014E638++, 0xDF000000, 0);
         } else {
             p->unk0 = dl;
         }
     }
+#endif
     D_801056D4[3] = 0;
     if (D_801056D4[0] > 0x80) {
         D_801056D4[3] += D_801056D4[0] - 0x80;

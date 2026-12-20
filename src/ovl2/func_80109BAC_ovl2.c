@@ -6,7 +6,14 @@ typedef struct {
 } S800A9478;
 
 extern S800A9478 D_800A9478;
+#ifdef TARGET_PC
+/* PC: D_800AA084 is the s32 at +0x34 of overlay 4's D_800AA050, the only variable there (docs/port.md, "Names inside
+ * other objects"). */
+extern s32 D_800AA050[];
+#define D_800AA084 D_800AA050[0x34 / 4]
+#else
 extern s32 D_800AA084;
+#endif
 extern s32 D_8015CD60[4];
 
 void func_80109BAC_ovl2(void) {

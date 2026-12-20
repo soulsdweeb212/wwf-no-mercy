@@ -4,9 +4,19 @@
 
 typedef struct { s32 p; u16 a; u16 b; s16 c; s8 x; s8 y; } P;
 extern P D_8009EDA0[];
+#ifdef TARGET_PC
+/* PC: D_8010663E, D_80106640, D_80106642 and D_80106643 are fields of D_80106638 (port_decls.h's PadRecord), and
+ * D_8010663C[0], [1] and [2] its three button fields (docs/port.md, "Names inside other objects"). */
+extern u16 D_80106646[];
+#define D_8010663E D_80106638.pressed
+#define D_80106640 D_80106638.unk8
+#define D_80106642 D_80106638.stickX
+#define D_80106643 D_80106638.stickY
+#else
 extern u16 D_8010663C[], D_80106646[];
 extern u16 D_8010663E, D_80106640;
 extern s8 D_80106642, D_80106643;
+#endif
 extern s32 D_800F2954;
 
 void func_800DA7A4_ovl1(s32 mode) {
@@ -14,7 +24,12 @@ void func_800DA7A4_ovl1(s32 mode) {
     s32 i, n, v;
     D_80106640 = 0;
     D_8010663E = 0;
+#ifdef TARGET_PC
+    /* PC: the held buttons (see above). */
+    D_80106638.held = 0;
+#else
     D_8010663C[0] = 0;
+#endif
     xmax = 0;
     if (mode == 5) {
         n = D_800F2954;
@@ -28,9 +43,16 @@ void func_800DA7A4_ovl1(s32 mode) {
         }
     }
     for (i = 0; i < n; i++) {
+#ifdef TARGET_PC
+        /* PC: the three button fields of D_80106638 (see above). */
+        D_80106638.held |= D_8009EDA0[i].a;
+        D_80106638.pressed |= D_8009EDA0[i].b;
+        D_80106638.unk8 |= D_80106646[i];
+#else
         D_8010663C[0] |= D_8009EDA0[i].a;
         D_8010663C[1] |= D_8009EDA0[i].b;
         D_8010663C[2] |= D_80106646[i];
+#endif
         v = D_8009EDA0[i].x;
         if (xmax < v) {
             xmax = v;

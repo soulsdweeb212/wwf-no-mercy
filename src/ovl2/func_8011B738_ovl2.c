@@ -19,7 +19,9 @@ typedef struct {
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_801056D4[4]: this file uses entries 0 to 2 */
 extern s16 D_801056D4[3];
+#endif
 
 /* func_8011B738_ovl2 - name: setQuadColour(cmd, quad)
  *

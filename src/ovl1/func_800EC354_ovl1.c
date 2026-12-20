@@ -12,12 +12,29 @@ u16 func_800EBF70_ovl1(s32);
 u16 func_800EC168_ovl1(s32);
 u16 func_800EC268_ovl1(s32);
 extern S80097EC0 D_80097EC0;
+#ifdef TARGET_PC
+/* PC: D_8009ED10 is the four s16 at +4 of D_8009ED0C and D_800A6028 the four s32 at +0x70 of D_800A5FB8, the only
+ * variables there (docs/port.md, "Names inside other objects"). */
+extern s16 D_8009ED0C[];
+extern s32 D_800A5FB8[];
+#define D_8009ED10 (&D_8009ED0C[2])
+#define D_800A6028 (&D_800A5FB8[0x70 / 4])
+extern s32 D_800A4038[];
+#else
 extern s16 D_8009ED10[];
 extern s32 D_800A4038[];
 extern s32 D_800A6028[];
+#endif
 extern s32 D_800A8958[];
 extern u8 D_800A9358[];
+#ifdef TARGET_PC
+/* PC: D_800A98E0 is the bytes at +0x18 of overlay 4's D_800A98C8, the only variable there (docs/port.md, "Names inside
+ * other objects"). */
+extern u8 D_800A98C8[];
+#define D_800A98E0 (&D_800A98C8[0x18])
+#else
 extern u8 D_800A98E0[];
+#endif
 extern u16 D_800BD4D0[];
 
 s32 func_800EC354_ovl1(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {

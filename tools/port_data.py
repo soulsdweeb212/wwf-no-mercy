@@ -15,6 +15,7 @@ How it works:
 2. Address and section: a name D_XXXXXXXX stands for its address, apart from those in MOVED. A name with an overlay's
    mark, D_XXXXXXXX_ovlN, stands for the same address in overlay N's memory: the PC's name for a variable where
    another overlay keeps one of its own (a collision, step16/pc_rules.md 3.9); it must lie in overlay N's data or BSS.
+   In a memory configuration without overlay N it gets no row (that overlay's variable is not in that memory).
    No two names may stand for one address. build.json says where the main program's and each overlay's data lie,
    and the overlay table (OVERLAY_TABLE) where each overlay's zeroed memory ends; the tool checks the table's rows
    against build.json.
@@ -101,6 +102,18 @@ PORT_DEFINES = {
 # Names of PORT_DEFINES that only files beyond the developer match use, so the set "match" does not count them as
 # unused: D_8000030C (overlay 2's func_80106944_ovl2 reads it).
 PORT_DEFINES_BEYOND_MATCH = frozenset({"D_8000030C"})
+
+# Variables of the main program's code that lie in the overlays' zeroed memory, where whichever overlay is loaded has
+# its BSS, so that each memory configuration puts them in another overlay's BSS. The port keeps one variable for each
+# and clears it whenever it loads an overlay, as the N64 zeroes an overlay's BSS (step 16, decided 2026-12-19): name ->
+# (the overlay whose variable it is, the reason). Its row gets the section "overlays.bss" (merge_rows()). In a memory
+# configuration without that overlay it is no part of the loaded overlay's memory: it ends no object there and
+# overlaps none (0x801594D8 lies inside overlay 2's picture cache D_80152750; on the N64 func_800140B4 then reads a
+# byte of that cache, inferred, and on the PC the port's variable).
+OVERLAYS_BSS: dict = {
+    "D_801594D8": (4, "the match's variable in overlay 4's BSS, which func_800140B4 (main; overlay 1 calls it) reads in "
+                      "every frame, also while overlay 2 is loaded"),
+}
 
 # Sizes that neither the declarations nor the next object give: name -> (bytes on the N64, the reason).
 SIZES: dict = {
@@ -550,9 +563,17 @@ class Data:
                      if not rom_name.match(n) and not self.decomp.functions_named(n, area)
                      and not (n.startswith("func_") and self.rom.section(symbols.get(n, 0)) is None)}
         self.address: dict = {}
+        self.elsewhere: set = set()       # marked names of overlays this configuration does not have (no rows)
         for n in sorted(self.used):
             m = _NAME.match(n)
             a = MOVED.get(n) or symbols.get(n) or (int(m.group(1), 16) if m else None)
+            if m and m.group(2) and int(m.group(2)) not in self.decomp.overlays:
+                # A marked name of an overlay that this memory configuration does not have: that overlay's variable,
+                # which is not in this memory (overlay 1's code names overlay 3's D_801581C0_ovl3 on a path that runs
+                # only beside overlay 3). It gets no row here; a program without that overlay gives its code a
+                # stand-in (step 16, B-port).
+                self.elsewhere.add(n)
+                continue
             if n in PORT_DEFINES:
                 a = int(n[2:], 16)
             elif a is None or self.rom.section(a) is None:
@@ -677,7 +698,13 @@ class Data:
                 if run == 3 and not any(d <= a < d + 0x400 for d in self.function_tables):
                     self.ends.add(a - 8)
         defined_at = {int(m.group(1), 16) for m in map(_NAME.match, self.defined) if m}
-        self.starts = sorted(set(self.address.values()) | defined_at | self.shared_starts)
+        outside = {self.address[n] for n in self.outside_overlays()}
+        self.starts = sorted((set(self.address.values()) | defined_at | self.shared_starts) - outside)
+
+    def outside_overlays(self) -> set:
+        """The names of OVERLAYS_BSS that this configuration uses without the overlay they belong to: port variables
+        outside the loaded overlay's memory here."""
+        return {n for n, (owner, _) in OVERLAYS_BSS.items() if n in self.address and owner not in self.decomp.overlays}
 
     def _code(self, a: int) -> bool:
         return bool(self.decomp.functions_at(a, f"overlay {self.decomp.overlays[0]}"))
@@ -1153,6 +1180,7 @@ class Data:
             return
         laid = Laid(elem)
         fields = {x: 4 if c in "pfhn" else int(c) for x, _, c, _ in laid.fields}
+        numbers_or_addresses = {x for x, _, c, _ in laid.fields if c == "n"}   # N(): pointer-wide on the PC
         address = {x for x, _, c, _ in laid.fields if c in "pfhn"}
         for offset, u in self.uses_of(o):
             if u.rw not in "rw" or not u.width or (o.name, u.file) in NARROW:
@@ -1162,6 +1190,8 @@ class Data:
                 laid.n64 == laid.pc or u.kind == "p" and laid.n64 == 4) else 0
             places = {(offset + k * step) % laid.n64 for k in range(laid.n64 if step else 1)}
             for x in sorted(places):
+                if x in numbers_or_addresses and u.kind != "p" and u.width == 8:
+                    continue              # an N() field read whole as a pointer-wide integer (uptr): right on the PC
                 if fields.get(x) != width or (u.kind == "p") != (x in address) and u.width != 4:
                     self.problem(f"{u.where()} reads {o.name}+0x{x:X} as a {u.width}-byte "
                                  f"{'address' if u.kind == 'p' else 'value'}, and its description ({o.why}) says "
@@ -1244,7 +1274,9 @@ class Data:
             if name not in self.address or file not in self.pc or name not in self.pc[file]["uses"] and not any(
                     u.file == file for u in self.uses[self.address[name]]):
                 self.problem(f"NARROW names {name} in {file}, which does not use it")
-        objects = sorted((o for o in self.objects.values() if o.kind != "port"), key=lambda o: o.address)
+        outside = self.outside_overlays()
+        objects = sorted((o for o in self.objects.values() if o.kind != "port" and o.name not in outside),
+                         key=lambda o: o.address)
         for o, after in zip(objects, objects[1:]):
             if o.end > after.address and o.section == after.section:
                 self.problem(f"{o.name} (0x{o.address:08X} to 0x{o.end:08X}) and {after.name} overlap")
@@ -1526,6 +1558,12 @@ def merge_rows(parts: list) -> tuple:
         if len(texts) < 2:
             continue
         others = {tuple(c for k, c in enumerate(text.split("\t")) if k != 2) for text in texts}
+        if len(others) == 1 and name in OVERLAYS_BSS:
+            fields = next(iter(texts)).split("\t")
+            fields[2] = "overlays.bss"
+            labels = [label for found in texts.values() for label in found]
+            rows[name] = defaultdict(list, {"\t".join(fields): labels})
+            continue
         what = SECTION_ONLY if len(others) == 1 else "its row differs between memory configurations"
         problems.append(f"{name}: {what}: "
                         + "; ".join(f"{' / '.join(labels)}: {text}" for text, labels in texts.items()))
@@ -1570,7 +1608,8 @@ def run_configurations(a, root: Path, facts: list, tables, configurations: list)
                 explain(d, name)
     used = set().union(*(d.address for _, d in parts))
     extra = [f"{what} names {name}, which no file uses" for table, what in
-             ((SIZES, "SIZES"), (LAYOUTS, "LAYOUTS"), (MOVED, "MOVED"), (PORT_DEFINES, "PORT_DEFINES"))
+             ((SIZES, "SIZES"), (LAYOUTS, "LAYOUTS"), (MOVED, "MOVED"), (PORT_DEFINES, "PORT_DEFINES"),
+              (OVERLAYS_BSS, "OVERLAYS_BSS"))
              for name in table if name not in used and not (what == "PORT_DEFINES" and any(name in d.used
                                                                                          for _, d in parts))]
     extra += [f"tools/port_tables.py describes {name}, which is no variable in the ROM's data that the files use"
@@ -1583,6 +1622,14 @@ def run_configurations(a, root: Path, facts: list, tables, configurations: list)
             sections.setdefault(line, None)
     moved, rows = merge_rows([(label, d.row_lines()) for label, d in parts])
     extra += moved
+    shared_bss = [int(row.split("\t")[1], 16) for texts in rows.values() for row in texts
+                  if row.split("\t")[2] == "overlays.bss"]
+    if shared_bss:
+        # the span of the overlays' BSS sections that hold such a variable in some configuration
+        spans = [(lo, hi) for _, d in parts for name, lo, hi, _ in d.rom.sections
+                 if name.startswith("ovl") and name.endswith(".bss") and any(lo <= a < hi for a in shared_bss)]
+        lo, hi = min(x for x, _ in spans), max(y for _, y in spans)
+        sections.setdefault(f"# section\toverlays.bss\t{lo:08X}\t{hi:08X}\trom\t-\n", None)
     for p in problems:
         print(f"port_data: {p}" + (f" ({'; '.join(where[p])})" if len(where[p]) < len(parts) else ""),
               file=sys.stderr)
@@ -1668,8 +1715,11 @@ CONTROLS = [
     # (one byte) and D_801532B0, where no file of the match names a variable.
     {"title": "a name with its own overlay's mark", "row": ("D_801531B4_ovl4", "801531B4\tovl4.bss\t4\t4\t4\tzero"),
      "add": FUNCTION % ("extern s32 D_801531B4_ovl4;", "D_801531B4_ovl4 = i;")},
-    {"title": "a name with another overlay's mark", "expect": ("D_801531B4_ovl2", "its mark names overlay 2"),
-     "add": FUNCTION % ("extern s32 D_801531B4_ovl2;", "D_801531B4_ovl2 = i;")},
+    {"title": "a name with its overlay's mark outside that overlay's memory",
+     "expect": ("D_80077EC4_ovl4", "its mark names overlay 4"),
+     "add": FUNCTION % ("extern s32 D_80077EC4_ovl4;", "D_80077EC4_ovl4 = i;")},
+    {"title": "a name with the mark of an overlay the program does not have", "absent": "D_801531B4_ovl3",
+     "add": FUNCTION % ("extern s32 D_801531B4_ovl3;", "D_801531B4_ovl3 = i;")},
     {"title": "a marked name beside the plain one", "expect": ("D_801531B0 and D_801531B0_ovl4", "the same address"),
      "add": FUNCTION % ("extern u8 D_801531B0_ovl4;", "D_801531B0_ovl4 = i;")},
 ]
@@ -1739,14 +1789,20 @@ def boot_controls(root: Path, build: dict) -> list:
                 f"{', '.join(every)}; {', '.join(own)}"))
     # 6. merge_rows(): one name with two rows is a problem, and one whose section alone differs is told apart
     one = "D_80150810\t80150810\tovl3.data\t4\t4\t4\tdata\t-\t-"
-    problems, _ = merge_rows([("a", [(0, "D_80150810", one)]), ("b", [(0, "D_80150810", one)]),
+    shared = "D_801594D8\t801594D8\tovl2.bss\t4\t4\t4\tzero\t-\t-"
+    problems, rows = merge_rows([("a", [(0, "D_80150810", one)]), ("b", [(0, "D_80150810", one)]),
                               ("c", [(0, "D_80150810", one.replace("\t4\t4\t4", "\t8\t8\t4"))]),
                               ("a", [(0, "D_8015A932", one.replace("D_80150810", "D_8015A932"))]),
                               ("c", [(0, "D_8015A932",
-                                      one.replace("D_80150810", "D_8015A932").replace("ovl3", "ovl5"))])])
-    good = len(problems) == 2 and problems[0].startswith("D_80150810: its row differs") \
+                                      one.replace("D_80150810", "D_8015A932").replace("ovl3", "ovl5"))]),
+                              ("a", [(0, "D_801594D8", shared)]),
+                              ("c", [(0, "D_801594D8", shared.replace("ovl2", "ovl4"))])])
+    merged = list(rows.get("D_801594D8", {}))
+    good = len(merged) == 1 and merged[0].split("\t")[2] == "overlays.bss" \
+        and len(problems) == 2 and problems[0].startswith("D_80150810: its row differs") \
         and problems[1].startswith(f"D_8015A932: {SECTION_ONLY}")
-    out.append((good, "set boot: rows of two configurations merged: a size that differs, and a section that differs",
+    out.append((good, "set boot: rows of two configurations merged: a size that differs, a section that differs, "
+                "and D_801594D8 of OVERLAYS_BSS as one row in overlays.bss",
                 " | ".join(p.split(": ")[0] + ": " + p.split(": ")[1] for p in problems) or "no problem"))
     # 7. the view of a file of the main program counts the set's overlays, also asked through one configuration's
     # Decomp (as run_configurations() asks)
@@ -1857,7 +1913,12 @@ def self_test(a) -> int:
             finally:
                 SIZES.clear()
                 SIZES.update(sizes)
-            if "row" in c:
+            if "absent" in c:
+                name = c["absent"]
+                line = next((r for r in d.text().splitlines() if r.startswith(name + "\t")), "")
+                result(not line and not d.problems and name in d.elsewhere, c["title"],
+                       d.problems[0] if d.problems else line or f"{name}: no row")
+            elif "row" in c:
                 name, want = c["row"]
                 line = next((r for r in d.text().splitlines() if r.startswith(name + "\t")), "")
                 result(want in line and not d.problems, c["title"], d.problems[0] if d.problems else line)

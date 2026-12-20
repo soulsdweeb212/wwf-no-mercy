@@ -11,9 +11,17 @@ typedef struct S800A84F0 {
 
 extern s32 D_800457A0;
 extern s32 D_80097EC0;
+#ifndef TARGET_PC /* on PC, the file writes D_8009ED1C, the variable at D_8009ED0C + 0x10, by its own name */
 extern S8009ED0C D_8009ED0C;
+#else
+extern s32 D_8009ED1C;
+#endif
 extern s32 D_800A10B0;
+#ifndef TARGET_PC /* on PC, the file writes D_800A872C, the variable at D_800A84F0 + 0x23C, by its own name */
 extern S800A84F0 D_800A84F0;
+#else
+extern s32 D_800A872C;
+#endif
 extern s32 D_801056D0;
 extern s32 D_80124148;
 extern s32 D_8015CD04;
@@ -37,9 +45,21 @@ void func_80106804_ovl2(void) {
         func_800E2E88_ovl1();
     }
     if (D_800A10B0 & 0x30) {
+#ifdef TARGET_PC
+        /* PC: the N64 writes the word at 0x8009ED1C (D_8009ED0C + 0x10), which overlay 1 and overlay 2's other
+         * files name D_8009ED1C; on the PC that is a variable of its own, so this file writes it by that name. */
+        D_8009ED1C = 2;
+#else
         D_8009ED0C.unk10 = 2;
+#endif
         if (D_800A10B0 == 0x18 && !(D_80097EC0 & 0x08000000)) {
+#ifdef TARGET_PC
+            /* PC: the N64 writes the word at 0x800A872C (D_800A84F0 + 0x23C), the screen number that overlay 1 and
+             * overlay 2's other files name D_800A872C: a variable of its own on the PC. */
+            D_800A872C = func_8010CD18_ovl2();
+#else
             D_800A84F0.unk23C = func_8010CD18_ovl2();
+#endif
         }
     } else {
         D_80097EC0 = 0;

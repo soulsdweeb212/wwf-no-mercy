@@ -5,6 +5,13 @@ typedef struct {
     u16 v[2];
 } Unk800F8F70;
 
+#ifdef TARGET_PC
+/* PC: D_80159F68 is overlay 3's record, which this function reaches only beside overlay 3; on the PC it is
+ * D_80159F68_ovl3 (pc_rules 3.9), port_decls.h's MenuList, whose +0x14 (MenuListEntry records) lies at +0x18. */
+typedef MenuListEntry Elem;
+typedef MenuList Unk80159F68;
+#define D_80159F68 D_80159F68_ovl3
+#else
 typedef struct {
     u8 pad0[0x4A];
     u16 unk4A;
@@ -21,6 +28,7 @@ typedef struct {
     u8 padC[8];
     Elem *unk14;
 } Unk80159F68;
+#endif
 
 typedef struct {
     u8 pad0[0x16];
@@ -30,7 +38,13 @@ typedef struct {
 extern Unk80097EC0 D_80097EC0;
 extern Unk800F8F70 D_800F8F70[];
 extern Unk80159F68 D_80159F68;
+#ifdef TARGET_PC
+/* PC: D_80159F6C is the field +4 of the record D_80159F68, the only variable there (docs/port.md, "Names inside other
+ * objects"). */
+#define D_80159F6C D_80159F68.unk4
+#else
 extern s16 D_80159F6C;
+#endif
 
 void func_800EBB68_ovl1(s32 arg0) {
     Unk800F8F70 *p = D_800F8F70;

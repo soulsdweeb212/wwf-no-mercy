@@ -1,7 +1,17 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the names below are places inside larger objects, the only variables there (docs/port.md, "Names inside other
+ * objects"): D_800A10EC is the s32 at +8 of D_800A10E4, D_800A957C the field +0x104 of the record D_800A9478
+ * (port_decls.h, MatchRules). */
+extern s32 D_800A10E4[];
+#define D_800A10EC D_800A10E4[2]
+extern MatchRules D_800A9478;
+#define D_800A957C D_800A9478.unk104
+#else
 extern s32 D_800A10EC;
 extern u32 D_800A957C;
+#endif
 
 s32 func_80109AB8_ovl2(void) {
     s32 r = -1;

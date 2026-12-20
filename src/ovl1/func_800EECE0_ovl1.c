@@ -18,8 +18,17 @@ typedef struct {
     u8 pad26[2];
     u16 unk28;
     u8 pad2A[0x2A];
+#ifdef TARGET_PC
+    /* PC: N64 +0x54, the current match's address; the PC keeps its row number in D_800F8FA4 */
+    s32 matchRow;
+#else
     Unk54 *unk54;
+#endif
 } Unk80097EC0;
+#ifdef TARGET_PC
+/* PC: this view of the run record keeps the offsets of port_decls.h's RunRecord. */
+_Static_assert(offsetof(Unk80097EC0, matchRow) == offsetof(RunRecord, matchRow), "Unk80097EC0 follows RunRecord");
+#endif
 
 typedef struct {
     u8 unk0;
@@ -52,7 +61,12 @@ s32 func_800EECE0_ovl1(void) {
     s32 ret;
     u16 t;
 
+#ifdef TARGET_PC
+    /* PC: +0x54 holds the current match's row number in D_800F8FA4, not its address (port_decls.h, RunRecord). */
+    if (D_800F8FA4[D_80097EC0.matchRow].unkC != 0) {
+#else
     if (D_80097EC0.unk54->unkC != 0) {
+#endif
         func_800EDFBC_ovl1();
     }
     if (p->unk1 != 0) {
@@ -66,9 +80,16 @@ s32 func_800EECE0_ovl1(void) {
         D_80104C20 = 0;
         D_80097EC0.unk20 = D_80097EC0.unk18;
         D_80097EC0.unk28 = t;
+#ifdef TARGET_PC
+        /* PC: the current match's row, as above. */
+        D_80097EC0.unk1C = p->unk2 * (10 - D_80097EC0.unk13 * (D_800F8FA4[D_80097EC0.matchRow].unkF >> 4)) / 10;
+        ret = 7;
+    } else if (D_80097EC0.unk13 < (D_800F8FA4[D_80097EC0.matchRow].unkF & 0xF)) {
+#else
         D_80097EC0.unk1C = p->unk2 * (10 - D_80097EC0.unk13 * (D_80097EC0.unk54->unkF >> 4)) / 10;
         ret = 7;
     } else if (D_80097EC0.unk13 < (D_80097EC0.unk54->unkF & 0xF)) {
+#endif
         D_801066D8 = 0;
         ret = 6;
     } else {
