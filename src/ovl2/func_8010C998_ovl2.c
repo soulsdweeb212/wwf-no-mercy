@@ -11,6 +11,20 @@ extern s16 *D_80133C28;
 extern s32 D_8015CD14;
 extern s32 D_8015CD4C[2];
 
+/* func_8010C998_ovl2 - name: pictureShow(show)
+ *
+ * With show 1 to 0x39: starts the picture show D_800F50CC[show] at its first frame. With show 0 or above 0x39: stops
+ * it (also clearing D_800F5510). With show below 0: for the running show's current frame (D_80133C20) sets the
+ * picture D_8015CD4C[0], the next picture D_8015CD4C[1] (when the next entry's picture is negative, the picture of
+ * the frame it names: the list goes round) and the fade D_8015CD14 (0xFF, or lower while D_80125824 counts through
+ * a frame whose time has flag 0x8000). Returns the show's frames, or NULL.
+ *
+ * Terms:
+ *   show  a row of D_800F50CC (12 bytes): the address of its frames, pairs of a picture id and a time.
+ *
+ * Worth knowing:
+ *   - It does not move the show on to its next frame; that is left to others (inferred).
+ */
 s16 *func_8010C998_ovl2(s32 arg0) {
     s32 v;
     s16 *p;

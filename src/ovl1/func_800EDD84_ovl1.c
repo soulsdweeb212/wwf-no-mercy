@@ -24,6 +24,15 @@ extern EntrantRow D_800A3DC0[4];
 extern Unk800A3DC2 D_800A3DC2[];
 #endif
 
+/* func_800EDD84_ovl1 - name: checkWrestlersLeft(condition)
+ *
+ * Counts D_800457AC less the bytes +2 and +0x16 of each of the four 0x1C-byte rows at D_800A3DC0, plus one when bit
+ * 0 of D_800A10EC is clear, and returns -1 when condition holds: 0x10 when that bit is set; 0x20, 0x30, 0x40 when
+ * fewer than 13, 16 or 25 are left; else 1.
+ *
+ * Worth knowing:
+ *   - The C names the rows from +2 (D_800A3DC2); that the two bytes count eliminations is inferred.
+ */
 s32 func_800EDD84_ovl1(u32 arg0) {
     s32 ret = 1;
     s32 n = D_800457AC;

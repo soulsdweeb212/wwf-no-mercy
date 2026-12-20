@@ -13,6 +13,21 @@ extern s32 D_800A10EC;
 extern u32 D_800A957C;
 #endif
 
+/* func_80109AB8_ovl2 - name: findWinnerSlot()
+ *
+ * Returns the slot of the match's winner from the result bits D_800A10EC, by the kind of match (the rule flags'
+ * low 12 bits, D_800A957C):
+ *   - kind 4: bit 1, 2 or 4 gives slot 0, 1 or 2;
+ *   - kind 1: bit 1 or 2 gives slot 0 or 1;
+ *   - kind 0x200: always -1;
+ *   - other kinds: bit 0x200 gives 0 and bit 0x100 gives 2.
+ * Returns -1 when no such bit is set.
+ *
+ * Worth knowing:
+ *   - Overlay 4's recordDecision (func_80118A20) puts a bit per winner into D_800A10EC; that the low bits name the
+ *     winning slots, and 0x100 and 0x200 the two sides of a team match, is inferred.
+ *   - runMatchScreen (func_8010B778_ovl2) keeps the result as the current wrestler D_80133B94 on its screen 0x1F.
+ */
 s32 func_80109AB8_ovl2(void) {
     s32 r = -1;
 

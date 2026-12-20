@@ -22,6 +22,19 @@ extern s32 D_801064BC;
 extern s32 D_801066DC;
 extern u16 D_8015A932;
 
+/* func_800E9CA0_ovl1 - name: placeScreenWrestlers()
+ *
+ * Sets the wrestlers of the screen's four slots (D_801064B0 to D_801064BC) and D_801056E0 to -13; then, when
+ * D_801056A8 is set, puts into slot 0 the wrestler of entry D_8015A932 of the table at D_800A9478 + 0x128
+ * (func_8010B428_ovl3), and, when D_80106450 is set, the wrestler 0xA01 into slot 1 with costume 3 and, with bit
+ * 0x800 of D_801066DC, into slot 2 with costume 2 (func_8010B254_ovl3).
+ *
+ * Worth knowing:
+ *   - The C names each of the four slots on its own; func_800E6EBC_ovl1 steps through D_801064B0 as an array.
+ *   - func_8010B254_ovl3 writes a slot's wrestler (D_801064B0) and costume and flags (D_80106660); it is reached
+ *     only while overlay 3 is loaded.
+ *   - What -13 stands for is not known; placeEntrantsOnScreen (func_800E9D48_ovl1) uses -7 the same way.
+ */
 void func_800E9CA0_ovl1(void) {
     D_801064BC = -0xD;
     D_801064B8 = -0xD;

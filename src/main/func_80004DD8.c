@@ -14,6 +14,18 @@ extern int D_80062CB4;
 #endif
 extern short D_80062FF0[];
 
+/* func_80004DD8 - name: flashLoadImage()
+ *
+ * Reads the open save from the flash into the save image (D_80062C20, D_80062C24 bytes): every chunk from the last
+ * to the first (func_80004B7C with the page that D_80062FF0 notes for it), the last one with the bytes left over
+ * (D_80062C24 % 120, or a whole 120), the others with 120. Returns 1 without reading anything when the save counter
+ * is 1 (a flash that func_80004CE4 has just made new), else the last read's result (0, or -1 when a page did not
+ * read back right, which stops it); -1 when no save is open.
+ *
+ * Worth knowing:
+ *   - The count of chunks comes from the header's +0x28.
+ *   - It tests the u64 counter as two words: the high one 0 and the low one 1.
+ */
 #ifdef TARGET_PC
 /* PC: the header is port_decls.h's FlashPage D_80062CA8. The N64 reads the save counter's high half through B and its
  * low half as D_80062CB4: a counter of 1 is a flash that func_80004CE4 has just made new. B's n is the header's chunk

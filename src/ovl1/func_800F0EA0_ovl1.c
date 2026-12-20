@@ -31,8 +31,12 @@ extern u8 D_1031B4[];
 
 /* func_800F0EA0_ovl1 - name: drawFontTextAt(gfx, text, x, y, scale, flags)
  *
- * Draws text in overlay 1's font (makeFontText) at (x, y), scaled by scale / 256 (at most 0x180 wide), aligned by
- * flags (0x800 centred, 0x100 right; 0x400 middle, 0x200 bottom), with palette D_1031B4.
+ * Draws text in overlay 1's font (makeFontText) at (x, y), scaled by scale / 256, aligned by flags (0x800 centred,
+ * 0x100 right; 0x400 middle, 0x200 bottom), with palette D_1031B4. A text 0x180 or more wide is drawn 0x180 wide
+ * from x = 0x30 instead, not aligned across.
+ *
+ * Worth knowing:
+ *   - Nothing is drawn for text 0 or when the text cannot be made.
  */
 #ifdef TARGET_PC
 /* PC: text is a MenuKey, an s32 on the N64: the text's address, or a number with bit 30 set (func_800F0DB8_ovl1).

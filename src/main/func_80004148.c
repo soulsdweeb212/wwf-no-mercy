@@ -11,6 +11,15 @@ extern s32 D_80062DAC;
 extern char D_80062FA8[], D_80062FC8[], D_80062FE0[];
 #endif
 
+/* func_80004148 - name: flashReadPage(page)
+ *
+ * Reads flash page `page` into the page buffer D_80062DA8 (osFlashReadArray, waiting for its message on D_80062FC8)
+ * and checks it: its checksum (func_8000401C) must equal the one stored at its +4. Tries up to eight times. Returns 0
+ * when the page read right, else -1 (also for a page number of 0x3FE or more).
+ *
+ * Terms:
+ *   page   0x80 bytes of the flash; the game uses pages 0 to 0x3FD (eight sectors of 0x80 pages, func_80003E90).
+ */
 #ifdef TARGET_PC
 /* PC: the page read is port_decls.h's FlashPage D_80062DA8; the N64's D_80062DAC is its checksum. */
 s32 func_80004148(s32 arg0) {

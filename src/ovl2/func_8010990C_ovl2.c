@@ -7,6 +7,12 @@ extern s32 D_80106454;
 #endif
 extern s32 D_80106464;
 
+/* func_8010990C_ovl2 - name: choosePaths()
+ *
+ * Gives wrestlers 0 and 1 their paths (D_80106450, D_80106454): 3 and 4 when D_80106370 is above 0; otherwise
+ * wrestler 0 gets path 2 when bit 0x2000 of D_80106464 is set, else 0, and wrestler 1 path 1 when D_80106370 is
+ * below 0, -1 when it is 0 (inferred: no path).
+ */
 #ifdef TARGET_PC
 /* PC: D_80106450 and D_80106454 are entries 0 and 1 of the array D_80106450 (port_decls.h): the paths of wrestlers 0
  * and 1. Five of the function's lines name them, so the PC version stands whole. */

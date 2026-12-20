@@ -13,6 +13,32 @@ s32 func_80004148(s32);
 void func_80003F18(s16);
 void func_80003F24(s16);
 void func_80003F30(s16);
+/* func_8000423C - name: flashFindChunks()
+ *
+ * After a header is open (D_80062CA8): sets the flash's page cursors from it (func_80003F18 with the first chunk's
+ * page at +0x1C; func_80003F24 and func_80003F30 with the header's own page at +0x1E and the page after it), marks
+ * all 0x140 entries of D_80062FF0 free (-1), and, unless the save counter is 0 or 1 (a flash that func_80004CE4 has
+ * just made new), follows the chunks' links back from the last chunk's page (the header's +0): reads each page
+ * (func_80004148) and notes in D_80062FF0[chunk number] which page holds that chunk. It stops at a page that is no
+ * chunk (a number with any of bits 12 to 15 set), at a page that links to itself, or when a read fails. Returns the
+ * last read's result (-1 when it read none).
+ *
+ * Terms:
+ *   chunk          0x78 bytes of the save image (D_80062C20, D_80062C24 bytes), kept in one page behind an 8-byte
+ *                  head: +0 the link, +2 the chunk's number, +4 the checksum.
+ *   header page    the page whose number (+2) is 0x4000: +0 the last chunk's page, +8 the save counter (a u64),
+ *                  +0x10 and +0x20 the game's two marks (the 8 bytes of D_80043630 and of D_80043638), +0x18 the
+ *                  magic number 0x80721, +0x1C the first chunk's page, +0x1E the header's own page, +0x28 the count
+ *                  of chunks.
+ *   page cursors   D_80062FE4, D_80062FE6 and D_80062FE8, from which flashTakeNextPage (func_80003F84) and
+ *                  flashNextSectorStart (func_80003F3C) hand out the next page to write.
+ *
+ * Worth knowing:
+ *   - It reads the u64 save counter as two words, the high one first: it walks the chain when the high word is not
+ *     0, or when the low word is 2 or more.
+ *   - A page whose read failed is still looked at (its bytes as read) before the walk stops.
+ *   - D_80062FF0 keeps the first page found for each chunk: newer copies lie nearer the end of the chain (inferred).
+ */
 #ifdef TARGET_PC
 /* PC: the header and the page read are port_decls.h's FlashPage records; the save counter's halves are read by name
  * (FlashSaveCounter), where the N64 reads the u64 as two u32s, the high half first. */

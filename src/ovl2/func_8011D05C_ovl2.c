@@ -81,6 +81,17 @@ extern Model D_801318A0[];
 extern s16 D_801525B4;
 extern s16 D_801525BA;
 
+/* func_8011D05C_ovl2 - name: fillSceneModels(list, models, choice, z)
+ *
+ * Fills scene models (0xF4 bytes each, from models on) from list, a row of D_80132CC0 (+0 its places: x, y, z and an
+ * end mark; +4 its sets of info records): model k gets info record k of set `choice`, its shape (row info +0x00 of
+ * D_801318A0; row 0 hides the model), its place (y is 0 and z is moved by z when z is not 0), a random number 0 to 7
+ * at +0xEF, and its node (+8) linked to the next model's. It stops at the place whose end mark is set, or when
+ * D_801525B4 counts 0x20 models in all (the last node then links to nothing). Returns how many it filled.
+ *
+ * Worth knowing:
+ *   - For info records whose +2 is 7, D_801525BA keeps the largest of their +1.
+ */
 s32 func_8011D05C_ovl2(Unk80132CC0 *arg0, Spr *arg1, s32 arg2, s32 arg3) {
     s32 n = 0;
     Pos *q = arg0->unk0;

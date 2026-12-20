@@ -49,9 +49,14 @@ extern u8 *D_800F6134;
 
 /* func_800E3664_ovl1 - name: unpackItems7018()
  *
- * Unpacks 7 groups of 6 items from +0x7018 of the save image (0x26 bytes a group) into D_800A3E48 + 0x68 (0x34 bytes
- * a group): each item's 16-bit number from its bytes 4 and 5, and five fields of the bit stream in its first 4 bytes
- * (widths in D_800F5E48); each group's byte 0x24 (7 bits) and a flag from func_800E35E4_ovl1.
+ * Unpacks 7 groups of 6 items from +0x7018 of the save image (0x26 bytes a group) into D_800A3EB0 (D_800A3E48 + 0x68
+ * in the code; 0x34 bytes a group): each item's 16-bit number from its bytes 4 and 5, and five fields of the bit
+ * stream in its first 4 bytes (widths in D_800F5E48); each group's byte 0x24 (7 bits) and a flag from
+ * func_800E35E4_ovl1.
+ *
+ * Worth knowing:
+ *   - Each item holds a pair of wrestlers (inferred: setPairPick, func_800E665C_ovl1, writes a pair's two wrestlers
+ *     and their costumes into a group's first item).
  */
 void func_800E3664_ovl1(void) {
     Src *src = D_800A3E48.unk68;

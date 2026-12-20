@@ -21,6 +21,26 @@ extern s32 D_801066DC;
 extern s32 D_80125828;
 extern s32 D_8012582C;
 
+/* func_80109174_ovl2 - name: stepVersusScreen()
+ *
+ * One step of a versus screen, by its step count D_801066DC:
+ *   - 0: the screen's frame counter D_8009ED18 goes back to 0x40 when it reaches 0xE0;
+ *   - 1: the walk steps of wrestlers 0 and 1 (D_80106620, D_80106624) become 4;
+ *   - 4: the frame counter stops at 0xF0;
+ *   - 5: walk steps 6 and D_8012582C cleared (bit 0x1000 of D_80106464), or walk steps 8, the camera move from
+ *     point 4 to 0xD (func_800E1FE0_ovl1) and the frame counter at 0x100;
+ *   - 6: keeps the frame counter within 0x100 to 0x150, moves D_80106260 on by the counter less 0x100, starts the
+ *     camera move 4 to 0x28 when the counter is 0x100, counts D_8012582C, and when D_80125828 is 0xB calls
+ *     setModelGroup (func_8011DC30_ovl2) with 0 at the counts 0x68, 0x78, 0x88 and with 1 at 0xB0, 0xC0, 0xD0;
+ *   - 7: walk steps 8, D_80106260 moved as in 6, wrestlers 0 and 1 one point on along their paths (D_801056A8,
+ *     D_801056AC), and the camera move 4 to 0xD;
+ *   - 8: the frame counter at least 0x100, and D_80106260 moved as in 6.
+ *
+ * Worth knowing:
+ *   - func_800E1FE0_ovl1(from, to) stops the camera's tracks (func_800E1D7C_ovl1) and starts the path between the
+ *     two camera points (func_800E1DA8_ovl1).
+ *   - D_80106624 and D_801056AC are entry 1 of D_80106620 and D_801056A8.
+ */
 void func_80109174_ovl2(void) {
     switch (D_801066DC) {
     case 0:

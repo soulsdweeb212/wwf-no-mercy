@@ -17,6 +17,12 @@ extern u16 D_801066E0;
 extern u16 D_80133C44;
 extern u16 D_80133C80;
 
+/* func_8010DDCC_ovl2 - name: updateShownText()
+ *
+ * Sets D_801066E0 (inferred: the text shown): when D_80133C44 & 0xF0 is 0x40, to D_80133C80 while overlay 1's dialog
+ * answer D_800A9418 is -8 to 0, else to 0; otherwise to 0 once D_801066D8 reaches 0x808, or to D_80133C80 when
+ * D_800F295C and the fade D_801056D0 are both 0 (else it is left as it was).
+ */
 void func_8010DDCC_ovl2(void) {
     if ((D_80133C44 & 0xF0) == 0x40) {
 #ifdef TARGET_PC

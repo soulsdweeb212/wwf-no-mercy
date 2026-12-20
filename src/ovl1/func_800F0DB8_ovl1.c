@@ -42,7 +42,8 @@ extern s32 D_80104C48;
  *
  * The cache entry of text drawn in overlay 1's font: finds or claims its text slot (func_80009E88); a new one gets the
  * font (resource 0x1DA, D_80104C48), the text (a number with bit 30 set is first written in digits), its size
- * (measureFontText), an image from the heap, cleared and drawn (drawFontText). Returns func_800DF4F0_ovl1(slot), or 0.
+ * (measureFontText), an image from the heap, cleared and drawn (drawFontText). Returns the slot as menuCacheAddText
+ * (func_800DF4F0_ovl1) gives it back (NULL when the cache is full), or 0.
  *
  * Worth knowing:
  *   - func_800DF4F0_ovl1 takes and returns the slot's address in an s32, and so does this function.

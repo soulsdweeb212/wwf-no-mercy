@@ -12,6 +12,12 @@ extern u16 D_80097F18[10][5];
 #endif
 extern u16 D_800BD4D0[];
 
+/* func_800EC1C4_ovl1 - name: isWrestlerUsed(code)
+ *
+ * Returns 0 when the id code & 0xFFF is one of the first four codes of the run record at +0x2C, one of the four
+ * entrants of any of the run's ten matches (run record +0x58, five numbers a match, the first four compared), or one
+ * of the 0x65 wrestlers of D_800BD4D0; else -1.
+ */
 s32 func_800EC1C4_ovl1(s32 arg0) {
     s32 i;
     s32 j;

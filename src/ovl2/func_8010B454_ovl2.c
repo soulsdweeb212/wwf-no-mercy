@@ -29,6 +29,18 @@ extern S800A9478 D_800A9478;
 extern s8 D_800A9578;
 #endif
 
+/* func_8010B454_ovl2 - name: finishScreenAfterFade()
+ *
+ * Fades the screen to black (func_800E87E0_ovl1 moves the fade D_801056D0 towards 0xFF by 8) and returns 0 until it
+ * is there. Then sets D_800457A6 to 2 when D_800A10D4 is 2, and acts on D_800A9418: 0 calls func_800E3F28_ovl1 when
+ * D_800A9578 is 3, clears bit 0x80000 of the rule flags (D_800A9478 + 0x104) and sets D_800457A6 to 0xB when
+ * D_800A10D4 is 0xB; 7 gives 0x6D; 9 drops the first entry of the list D_800A9344. While the list is not empty it
+ * sets D_800A9418 back to 9 and returns 0x23 (the screen queueScreen, func_801068F8_ovl2, sets); else, when
+ * D_800A10D4 is 0x2A, it sets D_800457A6 to 0 and returns 0x6D. Returns the next screen number (0x28 by default).
+ *
+ * Worth knowing:
+ *   - The list's second byte has a name of its own in the C, D_800A9345.
+ */
 s32 func_8010B454_ovl2(void) {
     s32 r = 0;
     s32 i;

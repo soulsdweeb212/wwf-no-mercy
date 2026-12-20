@@ -6,6 +6,21 @@ s32 func_80111EF4_ovl2(u8, u8 *, s32);
 extern u8 D_8012EB61[0x14D];
 #endif
 
+/* func_80111F74_ovl2 - name: scrollLetters(out, frame, start)
+ *
+ * Writes 0x13 letters of the scrolling names (D_8012EB61, 0x14D bytes, read round from the end to the start) into
+ * out, from index start on, and ends them with 0. A letter is turned by a random 1 to 24 places in the alphabet
+ * (func_80111EF4_ovl2) while frame less its place in its word is below 0x20, so each word settles letter by letter
+ * from its first letter on; the place is counted back from start to the 0 before the word, and starts again after
+ * each word's end.
+ *
+ * Worth knowing:
+ *   - The names end 2 bytes before 0x14D: the last two letters read are the first two bytes of the palette at
+ *     0x8012ECAC (func_80116F40_ovl2 loads it as D_12ECAC), which follows the names in memory; they are shown as
+ *     they are.
+ *   - func_8011209C_ovl2 passes starts past 0x14D; the count back to the word's start does not wrap, so for those it
+ *     reads on through the palette and overlay 2's data behind it (texts, the address table D_8012ED20).
+ */
 #ifdef TARGET_PC
 /* PC: the N64 names the scrolling names from their second byte, D_8012EB61, and runs its index from -1 to 0x14C,
  * coming back to 0 at 0x14D (SCROLL_LENGTH). The names, D_8012EB60 (port_decls.h), end at index 0x14A; indexes
@@ -58,7 +73,6 @@ void func_80111F74_ovl2(u8 *out, s32 frame, s32 start) {
     out[i] = 0;
 }
 #else
-/* Copies 0x13 letters of the scrolling text, from arg2 on; letters further than arg1 - 0x20 into their word are scrambled. */
 void func_80111F74_ovl2(u8 *arg0, s32 arg1, s32 arg2) {
     u8 *tab = D_8012EB61;
     s32 c = 0;

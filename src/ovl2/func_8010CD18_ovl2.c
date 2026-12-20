@@ -38,6 +38,21 @@ extern s16 D_80133C40;
 extern s16 D_80133C88;
 extern s16 D_80133C9E;
 
+/* func_8010CD18_ovl2 - name: pickWinnerScreen()
+ *
+ * Picks the first screen when overlay 2 starts after a match (startOpening, func_80106804_ovl2, in mode 0x18): 0x2D
+ * when the winner's slot k (bit 1, 2, 4 or 8 of the result bits D_800A10EC gives slot 0, 1, 2 or 4) is not played by
+ * the computer (D_800A6028[k] is not 0) and his id D_800A4038[k] is one of the six of D_80125988 (rows of three
+ * s16: the wrestler, then two numbers that go into D_80133C40 and D_80133C88). It then also keeps k in D_800A93C4,
+ * clears D_800A10D4, and keeps byte 6 of slot k's row at run record +0xF8 (D_80097FBE[k * 8]) in D_80133C9E.
+ * Returns 0 otherwise: also when D_80097EC0 has bit 0x4000 or 0x10000 set, when D_8009FDF1 is 10 or more, or when
+ * no result bit is set.
+ *
+ * Worth knowing:
+ *   - Bit 8 gives slot 4, past the four slots: D_800A6028[4] and D_800A4038[4] are then the words after the four.
+ *   - runSceneScreen (func_8010E648_ovl2) shows the winner on screen 0x2D from what this function keeps.
+ *   - That the bits name winners is inferred, as for findWinnerSlot (func_80109AB8_ovl2).
+ */
 s32 func_8010CD18_ovl2(void) {
     s32 k;
     s32 i;

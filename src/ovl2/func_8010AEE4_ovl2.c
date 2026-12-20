@@ -39,6 +39,27 @@ extern s32 D_80133BA0;
 extern u8 D_80133BE8[];
 #endif
 
+/* func_8010AEE4_ovl2 - name: setUpScreen23()
+ *
+ * Sets up screen 0x23 (runMatchScreen, func_8010B778_ovl2, calls it there) by D_800A9418: first clears D_800F5510,
+ * D_80106614, the frame counter D_8009ED18, the run record's flags D_80097EC0, D_80106610, D_80133B84, D_80106470 and
+ * D_80133BA0; then:
+ *   - 9: D_80106614 = 0xFF, the scene's light to 0 (func_8011E3AC_ovl2(0, 0)), D_80106610 = 1;
+ *   - 3 and 4: D_80133B84 = 0x29 or 8, the saved texts into D_80133BE8 (loadBlock6E60, func_800E430C_ovl1), the
+ *     scene's light to 0x80 (func_8011E304_ovl2) and the camera path from point 2 to 0x24 (func_800E1DA8_ovl1);
+ *   - 7 and 8: the light to 0x80 and the camera path 2 to 0xD;
+ *   - 2: a camera path by the slot D_800A93C4 and by D_800A958A (slot 0) or D_800A958C (other slots): 2 to 0x24 for
+ *     slot 2 and for other values, 0x24 to 0xE for 5 (also D_80106370 = 0), 0x24 to 0x13 for 4; D_80106614 = 0x1FF;
+ *   - 0: D_80133B84 = 9, D_80133BA0 = 0x100 when the champion slot D_800AA084 is 0 or more, the camera path 2 to
+ *     0x24, D_80106614 = 0x1FF;
+ *   - 1, 5 and 6: nothing.
+ * Then, for 1, 5, 6 and any other value, D_80106518 = D_800BD5A0 and func_8001E7A4(0); for the rest D_80106518 = 0
+ * and func_8001E7A4(1). Calls func_80017568(0) for all but 9, and last func_8011B674_ovl2 and func_800DA494_ovl1.
+ *
+ * Worth knowing:
+ *   - func_8011E304_ovl2 and func_8011E3AC_ovl2 reach moveLightTowards (func_8011E274_ovl2) with values of 0 or
+ *     more, which set the light at once.
+ */
 void func_8010AEE4_ovl2(void) {
     s32 f;
 

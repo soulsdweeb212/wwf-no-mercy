@@ -9,6 +9,11 @@ extern s32 D_80131940[];
 #define D_80131940 (&D_801318A0[10])
 #endif
 
+/* func_8011C3E4_ovl2 - name: drawTwoPartModel(gfx, frame)
+ *
+ * Draws the model D_801318E0 (row 4 of D_801318A0) for frames below 0x13, and from 0x13 on the model D_80131940 (row
+ * 10) at frame - 0x13 (drawModel, func_8011C274_ovl2).
+ */
 #ifdef TARGET_PC
 /* PC: the display-list cursor is a Gfx * (the N64 keeps it in an s32), and the two shapes are rows of D_801318A0
  * (port_decls.h's SceneModelShape). */

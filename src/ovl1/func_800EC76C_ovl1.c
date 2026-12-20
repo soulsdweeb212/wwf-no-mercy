@@ -16,6 +16,18 @@ extern s16 D_801064D8;
 extern u16 D_8010663C;
 #endif
 
+/* func_800EC76C_ovl1 - name: scrollRunGrid()
+ *
+ * Scrolls the view of the grid of the run's matches (buildRunGrid, func_800EC9EC_ovl1) by the C buttons held. When
+ * the view stands still, C-up and C-down move its target D_80106144 by 0x10 between 0 and D_801059F0 * 0x20 - 0x90
+ * (D_801059F0: the rows that are not empty), and, when the longest row (D_80105530) has 7 or more cells, C-left and
+ * C-right move the target D_80105B58 by 0x10 within -(D_80105530 - 6) * 0x10 and +(D_80105530 - 6) * 0x10. Each
+ * frame the view D_801064D8 follows D_80106144 and D_80106434 follows D_80105B58, by a step that grows by one each
+ * frame (D_80105A20, D_801056C8) and stops on the target.
+ *
+ * Worth knowing:
+ *   - The C buttons are bits 8, 4, 2 and 1 of the buttons held D_8010663C (C-up, C-down, C-left, C-right).
+ */
 void func_800EC76C_ovl1(void) {
     if (D_801064D8 == D_80106144 && D_80106434 == D_80105B58) {
         D_80105A20 = 0;

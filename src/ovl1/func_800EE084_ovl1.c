@@ -29,6 +29,18 @@ extern u8 D_800A9358[];
 extern u16 D_800BD4D0[];
 extern Order D_801036C0;
 
+/* func_800EE084_ovl1 - name: orderResults(out)
+ *
+ * Sorts the four places of D_801036C0 by the numbers at D_8009FDEC + 0x6C (largest first) and writes each place's
+ * wrestler code (id | costume << 12) into out: for five or more entrants (D_800457AC) from D_800BD4D0 and D_800A9358
+ * at the index that row place of D_800A3DC0 holds at +0x18 (low 3 bits), else from D_800A4038 and D_800A8958 at the
+ * place's low 2 bits. Sets out's byte 9 to 1.
+ *
+ * Worth knowing:
+ *   - The C names +0x18 of the rows D_800A3DD8.
+ *   - Overlay 4's recordDecision (func_80118A20) writes a loser's match time (D_8016B930[0] * 60 + D_8016B930[1])
+ *     at D_8009FDEC + 0x6C, so the order is who lasted longest (inferred: minutes and seconds).
+ */
 void func_800EE084_ovl1(s16 *arg0) {
     Order t = D_801036C0;
     s32 i;

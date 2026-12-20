@@ -11,7 +11,8 @@ extern u8 *D_800F6134;
 
 /* func_800E3568_ovl1 - name: storeFieldsRecord(index)
  *
- * Packs D_800A9FD4 + 0x70 into saved record index, with the layout D_800F5E04[index] (func_800E27A0_ovl1).
+ * Packs the current fields record D_800AA044 (D_800A9FD4 + 0x70 in the code) into saved record index, with the
+ * layout D_800F5E04[index] (func_800E27A0_ovl1).
  */
 void func_800E3568_ovl1(s32 arg0) {
 #ifdef TARGET_PC

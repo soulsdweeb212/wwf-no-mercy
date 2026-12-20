@@ -4,6 +4,11 @@
 extern s32 D_800BD900;
 #endif
 
+/* func_800D9D34_ovl1 - name: clearProgressBit(n)
+ *
+ * Clears bit n (0 to 0xAE) of the progress bits: setProgressBit (func_800D9A10_ovl1) the other way. Larger numbers
+ * do nothing.
+ */
 void func_800D9D34_ovl1(u32 arg0) {
     s32 byte;
     u32 n;

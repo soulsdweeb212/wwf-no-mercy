@@ -35,6 +35,9 @@ extern Slot D_800A95A0[];
  * Unpacks 16 three-byte entries into the 12-byte slots of D_800A95A0: two wrestler numbers (each through
  * func_8000AE38) and three 2-bit fields. When bit 1 of D_800A957C is set each entry fills two
  * slots, else one (inferred: tag team pairs).
+ *
+ * Worth knowing:
+ *   - D_800A95A0 is the table at +0x128 of the match settings D_800A9478, and D_800A957C their rule flags at +0x104.
  */
 void func_800E39EC_ovl1(Packed *arg0) {
     s32 flag = (D_800A957C & 2) != 0;

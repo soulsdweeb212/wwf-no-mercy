@@ -39,6 +39,16 @@ extern S800A875C D_800A875C;
 extern S800A945C D_800A945C;
 extern u8 *D_800F6134;
 
+/* func_800E2CAC_ovl1 - name: saveOptions()
+ *
+ * Packs the game's options and the four sets of rules into the save image and saves it (func_80004EE8): the nine
+ * option bytes at D_800A945C + 0xC to + 0x14 into 18 bits at +0x6B58 (3, 1, 1, 1, 1, 3, 2, 4 and 2 bits, the lowest
+ * first), and each set of eight rules of D_800A875C + 4 (9 bytes a set, 3 bits a rule) into 3 bytes from +0x6B5B on.
+ *
+ * Worth knowing:
+ *   - The option byte at +0x12 is the one the main program reads as D_800A946E: func_800181F4 picks by it one of the
+ *     four numbers of D_80048178 (0x60, 0x80, 0x90, 0). What that option sets is not known.
+ */
 void func_800E2CAC_ovl1(void) {
     u8 *p = D_800F6134;
     u32 x;

@@ -95,6 +95,8 @@ void func_80002268(void *);
  *
  * Worth knowing:
  *   - func_8001F2D8 is its twin for the first stage, with nothing to free. Called by switchArena (func_8001B3E4).
+ *   - D_800523EC holds rows of three floats, one row per stage: where the second part D_8007E868 stands (guTranslateF,
+ *     func_80038AC0). The code names the second and third floats of a row D_800523F0 and D_800523F4.
  */
 void func_80020B58(s16 id, f32 scale, Vec *pos) {
     f32 m20[16], m60[16], mA0[16];

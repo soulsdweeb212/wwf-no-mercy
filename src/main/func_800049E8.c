@@ -16,6 +16,18 @@ extern s16 D_80062CD0;
 extern s16 D_80062FE4;
 extern s16 D_80062FF0[];
 
+/* func_800049E8 - name: flashWriteChangedChunks()
+ *
+ * Like flashWriteAllChunks (func_80004714), for a save that is already on the flash: each chunk goes through
+ * flashUpdateChunk (func_80004858), which keeps a chunk's page when its bytes have not changed and writes it to a
+ * new page otherwise. Only when some chunk moved does it write a new header (linked to the page of the last chunk
+ * that moved, func_80004534 with D_80062FE4); otherwise it returns 0. Returns 0, or -1 when a write failed.
+ *
+ * Worth knowing:
+ *   - Chunk 0 is passed the header's link (the last chunk's page of the save before) instead of 0x2000, and each
+ *     later chunk the page of the last chunk that moved: the new pages chain on to the old ones, and flashFindChunks
+ *     (func_8000423C) keeps the first page it finds for each chunk (inferred: the newest).
+ */
 s16 func_800049E8(void) {
     s32 res = -1;
     s16 cnt = 0;

@@ -16,6 +16,14 @@ extern s16 D_80062CC4;
 extern s16 D_80062CD0;
 #endif
 
+/* func_80004714 - name: flashWriteAllChunks(firstPage)
+ *
+ * Writes the whole save image to the flash from firstPage on: chunk 0 with the link 0x2000, then each further chunk
+ * linked to the page of the one before (func_8000461C), and notes the count of chunks ((D_80062C24 + 0x77) / 120)
+ * at the header's +0x28 and the first chunk's page at its +0x1C. When all are written, the header links to the last
+ * chunk's page, is marked a header (0x4000) and is written too (func_80004534). Returns 0, or -1 when a write
+ * failed.
+ */
 s16 func_80004714(s16 arg0) {
     s32 res = -1;
     s16 n;

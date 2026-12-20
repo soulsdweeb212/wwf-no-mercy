@@ -33,6 +33,9 @@ s32 func_800049E8(void);
  * did not change), and on failure tries again up to four times from the start of a new sector (func_80003F3C). If
  * all fail it goes back to the newest header on the flash (func_800043D0). Then it notes the chunks' pages again
  * (func_8000423C). Returns 0, or -1 when the save failed.
+ *
+ * Worth knowing:
+ *   - The counter is a u64: the code adds one to the low word and carries into the high one.
  */
 s32 func_80004EE8(void) {
     s32 ret = -1;

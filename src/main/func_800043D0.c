@@ -15,6 +15,16 @@ extern u32 D_80062DB0;
 extern u32 D_80062DB4;
 #endif
 
+/* func_800043D0 - name: flashFindNewestHeader()
+ *
+ * Clears the header buffer D_80062CA8, then reads every page of the flash (func_80004148) and copies each header
+ * page of this game (number 0x4000, func_80004368) whose save counter is larger than the one in D_80062CA8 into
+ * D_80062CA8. So the newest save's header ends up there. Returns 0 when it found one, else -1.
+ *
+ * Worth knowing:
+ *   - It compares the u64 counters as two words: the high words first, the low words when those are equal.
+ *   - Pages that do not read back right are skipped.
+ */
 #ifdef TARGET_PC
 /* PC: the header and the page read are port_decls.h's FlashPage records, and the two save counters are compared half
  * by half by name (FlashSaveCounter), as the N64 compares the u64s' two u32s, the high half first. */

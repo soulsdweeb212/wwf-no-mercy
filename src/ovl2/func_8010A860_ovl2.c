@@ -37,6 +37,14 @@ extern s32 D_801064BC;
 extern s32 D_80133B8C;
 extern s32 D_80133B90;
 
+/* func_8010A860_ovl2 - name: resetOpeningState()
+ *
+ * Clears overlay 2's screen state: no wrestlers (D_801064B0 to D_801064BC, D_801056E0 and D_80105814 = -1), the
+ * screen's frame counter D_8009ED18, the dialog state (D_800A10D4, D_800A9418, D_800A93C4), D_80106138, D_80106260,
+ * D_80133B8C and D_80133B90; sets D_801056CC to 0xFF and D_801056EC to -1; picks the first screen (0x2C when
+ * D_800AA084 is 0 or more, else startScreen(2, 0), func_80109F88_ovl2); then calls func_80109BAC_ovl2, sets
+ * D_8009EDD4 to 1, calls func_80017568(0) and sets D_8009ED1C to 1.
+ */
 void func_8010A860_ovl2(void) {
     D_801056CC = 0xFF;
 #ifdef TARGET_PC

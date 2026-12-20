@@ -10,7 +10,18 @@ typedef struct {
 extern Slot D_80091D9C[];
 #endif
 
-/* Average of a float (as an integer) over the four slots in use; 0x7FFFFFFF when none is. */
+/* func_800DA3F4_ovl1 - name: averageWrestlerDepth()
+ *
+ * The average, as a whole number, of the float at +0x28 of node 1's work block over the four wrestlers' rows of scene
+ * nodes (D_80091CC0) whose node 1 is shown and has a work block; 0x7FFFFFFF when none has. The code names node 1 of
+ * the first row D_80091D9C and steps 0x1810 bytes (one row of 28 nodes) from wrestler to wrestler.
+ *
+ * Worth knowing:
+ *   - A node is hidden when bit 7 of its byte at +0x18 is set.
+ *   - Each float is cut to a whole number before it is added.
+ *   - That the float is a depth is inferred from func_80002400, which sorts the draw list D_80060BA0 by the float at
+ *     +0x28 of its entries.
+ */
 #ifdef TARGET_PC
 /* PC: the N64's D_80091D9C is node 1 of each wrestler's row of D_80091CC0 (it steps by 0x1810 bytes, one row), and
  * its field at +0x14 is the node's first work block, whose float at +0x28 it reads. */

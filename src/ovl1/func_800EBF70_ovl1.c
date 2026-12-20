@@ -18,6 +18,11 @@ extern u16 D_80097EEE;
 #endif
 extern Unk800F8BD4 D_800F8BD4[];
 
+/* func_800EBF70_ovl1 - name: pickFreeOpponent(row)
+ *
+ * Returns the first of the three codes of row `row` of D_800F8BD4 whose id (low 12 bits) is neither of the run's two
+ * wrestlers (run record +0x2C and +0x2E); the third code when the first two both are.
+ */
 u16 func_800EBF70_ovl1(s32 arg0) {
     Unk800F8BD4 *p = &D_800F8BD4[arg0];
     u16 v0 = p->unk0;

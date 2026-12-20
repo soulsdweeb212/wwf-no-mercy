@@ -4,6 +4,14 @@
 extern s32 D_800BD900;
 #endif
 
+/* func_800D9A10_ovl1 - name: setProgressBit(n)
+ *
+ * Sets bit n (0 to 0xAE) of the progress bits: bit n % 8 of byte n / 8. Larger numbers do nothing.
+ *
+ * Terms:
+ *   progress bits   the 25 bytes at D_800BD900 + 0x10 (func_800D9A5C_ovl1 reads them by the name D_800BD910), kept
+ *                   in the save image by saveBlock6B67 (func_800E2C44_ovl1); inferred: what the player has opened.
+ */
 void func_800D9A10_ovl1(u32 arg0) {
     s32 byte;
     u32 n;

@@ -43,7 +43,8 @@ extern void func_8001092C(void *);
  * mesh D_80052D00[func_80013FBC(wrestler)] into D_80088678[slot] from the pool D_80088708[slot], the texture
  * D_80052CEC[kind] + 1 with the palette D_80052CEC[kind] into D_800886B8[slot], tied to the vertex ring
  * D_800885E8[slot] (func_8000DEC4). With wrestler -1, or kind 9 or more, it hides the object instead. Keeps wrestler
- * in D_8008826F[slot * 2].
+ * in D_8008826F[slot * 2] and the node number 3 in D_80088270[slot * 2], the pair's second byte: func_80025F40 reads
+ * the pairs and gives the effect object the palette of that node of the wrestler's row of D_80091CC0.
  *
  * Terms:
  *   effect object   one of the four objects that setUpEffects (func_80023E9C) makes in D_80088278, with a vertex

@@ -14,6 +14,11 @@ extern u8 D_80097ED1;
 #endif
 extern Unk800F8E90 D_800F8E90[];
 
+/* func_800ECC00_ovl1 - name: findGridCell(match)
+ *
+ * Returns the grid cell of match number `match` in the run kind's rows (D_800F8E90's row for run record +0x11, from
+ * +4; see buildRunGrid): (row << 4) | column, or 0xFF when no row up to the first empty one holds it.
+ */
 s32 func_800ECC00_ovl1(s32 arg0) {
     u16 *p = D_800F8E90[D_80097ED1].unk4;
     s32 i;

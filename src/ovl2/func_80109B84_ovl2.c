@@ -11,6 +11,14 @@ extern s32 D_80106444;
 #define D_80106444 D_80106438[3]
 #endif
 
+/* func_80109B84_ovl2 - name: clearStartPlaces()
+ *
+ * Sets the four words D_80106438 to D_80106444, one per wrestler, to -1 (inferred: the wrestlers' start places,
+ * none).
+ *
+ * Worth knowing:
+ *   - Its callers in func_80109F88_ovl2 pass an argument that it does not read.
+ */
 void func_80109B84_ovl2(void) {
 #ifdef TARGET_PC
     /* PC: D_80106438 is the array's first entry. */

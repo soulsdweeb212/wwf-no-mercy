@@ -18,6 +18,12 @@ extern f32 D_80104550;
 extern f32 D_80104554;
 #endif
 
+/* func_800E201C_ovl1 - name: getCameraTrackValues(x0, y0, z0, x1, y1, z1)
+ *
+ * Copies the six floats of D_80104540 to the six places given: the camera path's six track values, which
+ * func_800E18E4_ovl1 starts and cameraPathStep (func_800E1A54_ovl1) moves on and hands to cameraSetVectors
+ * (func_800E2120_ovl1).
+ */
 void func_800E201C_ovl1(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5) {
 #ifdef TARGET_PC
     /* PC: the first entry (see above). */

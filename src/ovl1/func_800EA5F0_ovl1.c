@@ -20,6 +20,17 @@ extern u32 D_800A957C;
 #endif
 extern SrcEntry D_800BD5A8[];
 
+/* func_800EA5F0_ovl1 - name: getMatchKindCode()
+ *
+ * Returns a code a | (b << 8). a: 4 with rule flag 0x100000; else 1 when D_800A9578 is 0; when D_800A9578 is 2, a
+ * value from the place D_800A5710 among the entries of D_800BD5A8 (0xF at most, up to the first whose +2 is 0): 3 for
+ * the last, 2 for the one before, else D_800A5710 + 5; 0 for other values of D_800A9578. b: 1, 2 or 3 for the rule
+ * flags' low 12 bits 1, 2 or 0x200, else 4.
+ *
+ * Worth knowing:
+ *   - D_800A9578 and D_800A957C are +0x100 and +0x104 of D_800A9478 (the match rules).
+ *   - What a and b select is not known.
+ */
 s32 func_800EA5F0_ovl1(void) {
     s32 b = 0;
     s32 a = 0;

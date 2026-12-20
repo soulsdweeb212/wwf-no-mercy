@@ -43,6 +43,23 @@ extern s32 D_800A4038[];
 extern u8 D_800F8BC4[];
 extern u8 D_800F8BCC[];
 
+/* func_800EBC40_ovl1 - name: copyWrestlerState(slot, code, keep, saved)
+ *
+ * For slot (or all four slots when slot < 0) whose wrestler D_800A4038[slot] is above 0:
+ *   - with keep: when the wrestler is one of the run's first two (run record +0x2C, +0x2E), copies the slot's row at
+ *     run record +0xF8 into that wrestler's own copy at +0x44 (or +0x4C), after setting the row to its full values
+ *     (func_80109238_ovl3: 0xFF, five 50s and two 0s) unless bit 0 of the current match's +0x10 is set;
+ *   - without keep: fills the slot's +0xF8 row from code's nibbles when code has bits in 0xFF00 (byte 0 from
+ *     D_800F8BC4[bits 8 to 11], bytes 1 to 5 from D_800F8BCC[bits 12 to 15], byte 6 0), else from the copy number
+ *     `saved` at +0x44 when saved is 0 or more, else with the full values (func_80109238_ovl3).
+ *
+ * Terms:
+ *   +0xF8 row   eight bytes per slot in the run record: health and five body values (inferred: overlay 4's
+ *               func_80114514 writes them at a match's end, and setEntrant gives 100 and five 50s).
+ *
+ * Worth knowing:
+ *   - From code, byte 7 of the row gets whatever the stack held: the code sets bytes 0 to 6 only.
+ */
 void func_800EBC40_ovl1(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
     u8 buf[8];
     u8 *p;

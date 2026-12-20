@@ -30,6 +30,21 @@ extern u16 D_80106640;
 #endif
 extern u16 D_80106646[];
 
+/* func_800DA90C_ovl1 - name: readMenuPad()
+ *
+ * Once a frame: reads the controllers (func_80005818), counts the players whose controllers answer from port 0 on
+ * (D_800F2954), and works out for each port the buttons that count as pressed this frame (D_80106646[port]): a newly
+ * pressed button at once, one held down 6 frames later and then every 3 frames. Then copies the record of the port
+ * that drives the menus (D_80104CFC) into D_80106638, with those buttons at +8, or, for D_80104CFC of 4 or more,
+ * merges several (mergeMenuPads, func_800DA7A4_ovl1). Clears D_80106498.
+ *
+ * Worth knowing:
+ *   - Each button has a counter byte in D_80106328[port]: 4 when pressed, 1 after each repeat, counted down each frame
+ *     it is held; it repeats when the counter had bit 7 set. When D_80104CFC has changed, all counters start again
+ *     from 0.
+ *   - A controller answers when the error byte (+3) of its status record, which D_8009EDA0[port]'s first word points
+ *     to (func_800056C0), is 0.
+ */
 #ifdef TARGET_PC
 /* PC: the controllers' entries D_8009EDA0 are port_decls.h's PadRecord, 12 bytes, which do not keep the address of the
  * port's status record that the N64 keeps at +0 (func_800056C0 puts &D_80063388[port] there). So the test of a plugged
