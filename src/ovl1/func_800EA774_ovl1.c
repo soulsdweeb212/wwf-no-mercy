@@ -168,20 +168,21 @@ extern u16 D_80106640;
 #endif
 extern u16 *D_80106678;
 #ifdef TARGET_PC
-/* PC: overlay 2 uses 0x801581C0, 0x801581E8, 0x8015832C and 0x801595B2 for memory of its own (inside D_80152750); this
- * file means overlay 3's variables, which it reaches only beside overlay 3, the menus: in the states that call
- * overlay 3's functions (pc_rules 3.9; port_decls.h declares them). */
+/* PC: overlay 2 uses 0x801581C0, 0x801581E8, 0x8015832C and 0x801595B2 for memory of its own (inside D_80152750), and
+ * 0x8015B9E0 (inside its frame bank D_8015A750); this file means overlay 3's variables, which it reaches only beside
+ * overlay 3, the menus: in the states that call overlay 3's functions (pc_rules 3.9; port_decls.h declares them). */
 #define D_801581C0 D_801581C0_ovl3
 #define D_801581E8 D_801581E8_ovl3
 #define D_8015832C D_8015832C_ovl3
 #define D_801595B2 D_801595B2_ovl3
+#define D_8015B9E0 D_8015B9E0_ovl3
 #else
 extern s16 D_801581C0;
 extern s8 D_801581E8;
 extern s16 D_8015832C;
 extern u16 D_801595B2;
-#endif
 extern s32 D_8015B9E0;
+#endif
 
 #define SET_STATE(x) { D_800A872C = (x); D_8009ED18 = 0; }
 #define NEXT_STATE() { D_8009ED18 = 0; D_800A872C++; }

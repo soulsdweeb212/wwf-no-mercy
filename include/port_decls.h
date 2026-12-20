@@ -1227,6 +1227,10 @@ extern s32 D_801582C8_ovl3[0x18]; /* 24 words that func_800E4420_ovl1 loads from
                                    * func_800E43DC_ovl1 saves one by one */
 extern s16 D_8015832C_ovl3;     /* a count that func_800E8F74_ovl1 and func_800EA774_ovl1 count down */
 extern u16 D_801595B2_ovl3;     /* func_800EA774_ovl1 tests it (state 0x74) */
+/* Three more in overlay 2's frame bank D_8015A750 (resource 0xF7, 0x2018 bytes, func_8011B190_ovl2). */
+extern u16 D_8015A932_ovl3;     /* func_800E9CA0_ovl1 passes it to overlay 3's func_8010B428_ovl3 */
+extern u8 *D_8015ACE4_ovl3;     /* func_800E9C50_ovl1 passes it + 0x440 to overlay 3's func_80141284_ovl3 */
+extern s32 D_8015B9E0_ovl3;     /* func_800EA774_ovl1 sets it to -1 (state 0x72) */
 /* MenuList: overlay 3's record at 0x80159F68 (D_80159F68_ovl3), which func_800EBB68_ovl1 and func_800EEFE0_ovl1 reach
  * the same way; only the fields they use are named, and overlay 3's files will complete it (phase C). Its +0x14 holds
  * the address of a list of MenuListEntry records (inferred: the menu's entries), so the PC keeps it at +0x18. */
@@ -1415,9 +1419,13 @@ extern SceneNode D_801339C0;
 extern SceneNode D_80133AA0;
 
 /* Names that overlay 3 uses for memory of its own at the same addresses (pc_rules.md 3.9): overlay 2's files say
- * D_80148494 and D_80147F60, and on the PC mean these. Two tables of u16 in the memory after overlay 2's data. */
-extern u16 D_80148494_ovl2[];
-extern u16 D_80147F60_ovl2[];
+ * D_80148494 and D_80147F60, and on the PC mean these. Both addresses lie inside overlay 2's own picture cache
+ * D_80146DC0 (three buffers of 0x1830 bytes from 0x80146DC0 to 0x8014B650, which func_80110698_ovl2 loads pictures
+ * into), so for overlay 2 they are places inside its first buffer, u16 tables in whatever picture it holds: on the PC
+ * macros into the cache (pc_rules.md 3.8), which is one object of its whole size. */
+extern u8 D_80146DC0[3][0x1830];
+#define D_80147F60_ovl2 ((u16 *)&D_80146DC0[0][0x11A0])
+#define D_80148494_ovl2 ((u16 *)&D_80146DC0[0][0x16D4])
 
 /* Variables of the main program's and overlay 1's memory that overlay 2's files use, each declared once with its whole
  * size. The N64 code also names places inside them by their own addresses (D_8010643C for entry 1 of D_80106438, and
@@ -1546,6 +1554,19 @@ extern char *D_8012ED20[15];
 static inline int scene_word_is_address(uptr word) {
     return word >= 0x80000000u;
 }
+/* SceneRow: a row of D_8013046C, 0x1C bytes on the N64 and 0x30 on the PC, where the four words at +0x0C are as wide
+ * as a pointer. Files that step through the rows, or from D_8016CDB8 to the next row, use it on the PC. */
+typedef struct SceneRow {
+    u8 unk0;      /* N64 +0x00: the scene's kind (func_801190D4_ovl2, func_80118F74_ovl2) */
+    s8 unk1;      /* +0x01 */
+    u16 unk2;     /* +0x02: flags */
+    u16 unk4;     /* +0x04: a length; 0: none (func_8011A428_ovl2) */
+    u16 unk6;     /* +0x06 */
+    s16 unk8;     /* +0x08 */
+    s16 unkA;     /* +0x0A */
+    uptr unkC[4]; /* +0x0C: for each wrestler 0, a number below 0x80000000 or his script's address (above) */
+} SceneRow;
+_Static_assert(sizeof(SceneRow) == 0x30, "SceneRow's PC layout");
 
 /* Overlay 2's scene records. Each begins with a scene node (port.h's SceneNode), which overlay 2 hands to the main
  * program's func_800015B4 and func_80002268, and goes on with fields of overlay 2's own. On the PC the node takes
@@ -1583,6 +1604,11 @@ typedef struct ScenePicture {
 } ScenePicture;
 _Static_assert(sizeof(ScenePicture) == 0x110, "ScenePicture's PC layout");
 extern ScenePicture D_8015C908[4];
+/* Where ScenePicture's field at N64 offset n64 (0xDC or more) lies on the PC: the node takes 0xF8 bytes there, and the
+ * address at +0xDC 8. The picture drawers of overlay 2 (func_801111C0_ovl2 to func_801159AC_ovl2) keep views of their
+ * own, which read some fields unsigned where ScenePicture has s16; on the PC each pads up to its first field with
+ * this and checks its fields against ScenePicture's. */
+#define SCENE_PICTURE_PC_OFFSET(n64) ((n64) == 0xDC ? 0xF8 : (n64) + 0x20)
 
 /* The 32 quads of D_8014B730 (0x178 bytes each on the N64): func_8011B224_ovl2 makes them children of a node,
  * func_8011B6A8_ovl2 starts one, func_8011B83C_ovl2 moves them and func_8011BC40_ovl2 places them. Each has two
@@ -1659,10 +1685,18 @@ typedef struct SceneModel {
 } SceneModel;
 _Static_assert(sizeof(SceneModel) == 0x118, "SceneModel's PC layout");
 extern SceneModel D_80150640_ovl2[32];
+/* Where SceneModel's field at N64 offset n64 (0xE4 or more, after the node) lies on the PC: the node takes 0xF8 bytes
+ * there, and the two addresses before it 8 each. The model drawers func_8011CDE4_ovl2 and func_8011CF50_ovl2 keep views
+ * of their own (they read +0xEE as a byte, or +0xEE and +0xEF as one s16), padded with this on the PC and checked
+ * against SceneModel. */
+#define SCENE_MODEL_PC_OFFSET(n64) ((n64) + 0x24)
 
 /* The cursor of overlay 2's display-list buffer for the models (D_8014E640, two buffers of 0x1000 bytes, one for each
  * frame), which func_8011E028_ovl2 sets and func_8011DAFC_ovl2 hands to func_8011CF50_ovl2. */
 extern Gfx *D_8014E638;
+/* The buffer itself: two of 0x200 commands, 0x1000 bytes each on the N64; on the PC port.h's commands take 16 bytes,
+ * so the buffer is twice as large and the models' lists do not run into D_80150640_ovl2 after it. */
+extern Gfx D_8014E640[2][0x200];
 
 /* func_8011B224_ovl2 makes the 32 quads of D_8014B730 children of the node parent (func_8011D640_ovl2 passes
  * D_801055C0); func_8011A714_ovl2 makes the four pictures of D_8015C908 children of parent and returns the first

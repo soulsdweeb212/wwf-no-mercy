@@ -2091,13 +2091,14 @@ def port_choices(root: Path) -> dict:
     parser, so that they stay in one place: the code the port replaces (REPLACED_GAME_FILES, KEEP_SDK_LIBRARIES,
     KEEP_SDK_FUNCTIONS, SDK_ROWS_THAT_ARE_GAME), the overlays each set's program has (SET_OVERLAYS), the labels of
     the overlay table (OVERLAY_TABLE_LABELS), the symbols in an overlay's data that are no labels (NOT_LABELS), the
-    views of files of the main program (MAIN_VIEWS) and the calls of the loaded overlay's entry points
-    (OVERLAY_ENTRY_CALLS). (The tool is not imported: that would write a __pycache__ folder into tools/.)"""
+    views of files of the main program (MAIN_VIEWS), the calls of the loaded overlay's entry points
+    (OVERLAY_ENTRY_CALLS) and the functions of absent overlays that the port stands in for (STAND_INS). (The tool is
+    not imported: that would write a __pycache__ folder into tools/.)"""
     script = root / "tools" / "port_filelist.py"
     if not script.is_file():
         raise Failure(f"{script} not found: it holds the port's choices of the code it replaces")
     wanted = ("REPLACED_GAME_FILES", "KEEP_SDK_LIBRARIES", "KEEP_SDK_FUNCTIONS", "SDK_ROWS_THAT_ARE_GAME",
-              "SET_OVERLAYS", "OVERLAY_TABLE_LABELS", "NOT_LABELS", "MAIN_VIEWS", "OVERLAY_ENTRY_CALLS")
+              "SET_OVERLAYS", "OVERLAY_TABLE_LABELS", "NOT_LABELS", "MAIN_VIEWS", "OVERLAY_ENTRY_CALLS", "STAND_INS")
     found = {}
     for node in ast.parse(script.read_text(encoding="utf-8")).body:
         names = [t.id for t in getattr(node, "targets", ()) if isinstance(t, ast.Name)]
@@ -2108,7 +2109,7 @@ def port_choices(root: Path) -> dict:
             try:
                 value = ast.literal_eval(value)
                 found[names[0]] = {k: tuple(v) for k, v in value.items()} \
-                    if names[0] in ("SET_OVERLAYS", "MAIN_VIEWS", "OVERLAY_ENTRY_CALLS") else set(value)
+                    if names[0] in ("SET_OVERLAYS", "MAIN_VIEWS", "OVERLAY_ENTRY_CALLS", "STAND_INS") else set(value)
             except (ValueError, TypeError, AttributeError):
                 raise Failure(f"{script}: {names[0]} is not a plain table of names") from None
     missing = [w for w in wanted if w not in found]
@@ -2345,6 +2346,11 @@ def build_rows(facts: list, defs: Definitions, file_set: set, report: set, stats
                 reached = [(name,) + defs.function(name) for name in members]
             else:
                 found, no_definition, why = defs.resolve(c["callee"], f["file"])
+                if why and c["callee"] in dec.choices["STAND_INS"].get(dec.set_name, ()):
+                    # a function of an overlay the program does not have, which the port gives a stand-in
+                    # (tools/port_filelist.py, STAND_INS): no call to rate
+                    stats["to the port's stand-ins (STAND_INS)"] += 1
+                    continue
                 if why:
                     elsewhere.append(f"{row['location']}: {why}")
                     continue

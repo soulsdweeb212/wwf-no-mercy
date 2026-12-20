@@ -2,7 +2,7 @@
 
 #ifdef TARGET_PC
 /* PC: overlay 3 uses 0x80148494 and 0x80147F60 for variables of its own; overlay 2's are D_80148494_ovl2 and
- * D_80147F60_ovl2. */
+ * D_80147F60_ovl2, places inside its picture cache (port_decls.h). */
 #define D_80148494 D_80148494_ovl2
 #define D_80147F60 D_80147F60_ovl2
 #endif
@@ -35,8 +35,10 @@ s32 func_800DD740_ovl1(s32);
 void func_800DE4D4_ovl1(Gfx **, s32, s32, s32, s32, s32, s32);
 void func_80107194_ovl2(Gfx **, s32);
 void func_8010719C_ovl2(Gfx **, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h makes both places inside overlay 2's picture cache D_80146DC0 */
 extern u16 D_80147F60[];
 extern u16 D_80148494[];
+#endif
 
 /* func_80107368_ovl2 - name: drawMenuPage(gfx, page, alpha, flags)
  *

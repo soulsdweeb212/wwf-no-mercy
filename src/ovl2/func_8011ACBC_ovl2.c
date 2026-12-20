@@ -16,6 +16,10 @@ typedef struct {
     u8 unk10[4];
 } Unk80130360;
 
+#ifdef TARGET_PC
+/* PC: a row of D_8013046C is port_decls.h's SceneRow, 0x30 bytes, and this file steps from row to row. */
+typedef SceneRow Unk8013046C;
+#else
 typedef struct {
     u8 unk0;
     s8 unk1;
@@ -26,6 +30,7 @@ typedef struct {
     s16 unkA;
     u8 padC[0x10];
 } Unk8013046C;
+#endif
 
 #ifdef TARGET_PC
 /* PC: the records of D_8015C908 are port_decls.h's ScenePicture, whose node takes more room on the PC. */

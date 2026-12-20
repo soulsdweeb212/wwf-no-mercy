@@ -1,5 +1,32 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the display-list cursor is a Gfx ** (pc_rules.md 3.12), as func_800DDFA4_ovl1's definition takes it and the
+ * callers pass it (func_8011E028_ovl2: &D_8014E638); the N64 keeps the command's address in an s32. */
+void func_800DDFA4_ovl1(Gfx **, s32, s32, s32, s32);
+void func_800DE424_ovl1(Gfx **gfx, s32 unused, s16 *colour) {
+    s16 levels[4];
+    Gfx *g;
+    s32 alpha;
+    s32 i;
+
+    (void)unused;
+    alpha = 0;
+    g = *gfx;
+    for (i = 0; i < 3; i++) {
+        if (colour[i] >= 0x80) {
+            levels[i] = (colour[i] & 0x7F) * 2;
+            alpha = 0xFF;
+        } else {
+            levels[i] = 0;
+        }
+    }
+    if (levels[0] != 0 || levels[1] != 0 || levels[2] != 0) {
+        func_800DDFA4_ovl1(&g, levels[0], levels[1], levels[2], alpha);
+    }
+    *gfx = g;
+}
+#else
 void func_800DDFA4_ovl1(s32 *, s32, s32, s32, s32);
 
 void func_800DE424_ovl1(s32 *arg0, s32 arg1, s16 *arg2) {
@@ -23,3 +50,4 @@ void func_800DE424_ovl1(s32 *arg0, s32 arg1, s16 *arg2) {
     }
     *arg0 = sp20;
 }
+#endif

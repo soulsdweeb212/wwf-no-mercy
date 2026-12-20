@@ -501,6 +501,17 @@ says so for such a file, and the summary counts them. `--roots-only` leaves them
 reach (1,261 files today, of 1,280). The self-test runs its controls with `--roots-only`, because they test the
 walk, and first checks that the full list is what the roots reach plus every other compiled file of the overlay.
 
+### Stand-ins
+
+A set's program can name functions of an overlay that it does not have, on paths that run only beside that overlay:
+overlay 1's calls into overlays 3 and 5 in the set `devboot`, and in the set `match` overlay 1's entry, which
+func_800007AC's PC code names for the time overlay 1 is loaded. `STAND_INS` at the top of the tool lists them for each
+set. The port gives each one a stand-in that stops the program with its name (Final Mutiny's `src/stand_ins_boot.c`
+and `src/stand_ins_match.c`). A listed file's use of such a function is then no error and is not followed; `--surface`
+lists each as a `stand-in` row with the files that use it, and the summary counts them. A name in `STAND_INS` that is
+not a function of an overlay outside the set stops the tool (exit status 2). A new call into such an overlay is still
+an error until it is added there and the port has its stand-in.
+
 ### Experiments
 
 `--root FUNCTION` (repeatable) starts the walk from other functions than the set's roots, and `--redirect OLD=NEW`

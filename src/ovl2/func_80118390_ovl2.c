@@ -1,5 +1,9 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: a row of D_8013046C is port_decls.h's SceneRow, 0x30 bytes, and this file steps from row to row. */
+typedef SceneRow Evt;
+#else
 typedef struct {
     u8 unk0;
     s8 unk1;
@@ -7,6 +11,7 @@ typedef struct {
     u16 unk6;
     u8 pad8[0x14];
 } Evt;
+#endif
 
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800DD5A4_ovl1 */
 void func_800DD5A4_ovl1(s32, s32, s32, s32, s32);

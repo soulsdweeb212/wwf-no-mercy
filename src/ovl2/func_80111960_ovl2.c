@@ -23,9 +23,18 @@ typedef struct {
 #endif
 
 typedef struct {
+#ifdef TARGET_PC
+    /* PC: the record is port_decls.h's ScenePicture, whose node is longer on the PC: the fields below lie further on. */
+    u8 pad0[SCENE_PICTURE_PC_OFFSET(0xE6)];
+#else
     u8 pad0[0xE6];
+#endif
     s16 unkE6;
 } Unk80111960;
+#ifdef TARGET_PC /* PC: the view's fields lie where ScenePicture has them */
+_Static_assert(offsetof(Unk80111960, unkE6) == offsetof(ScenePicture, unkE6),
+               "Unk80111960 is this file's view of ScenePicture");
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))

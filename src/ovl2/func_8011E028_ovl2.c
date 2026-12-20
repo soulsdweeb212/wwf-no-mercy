@@ -39,7 +39,9 @@ extern s32 D_8014E634;
 #ifndef TARGET_PC /* on PC, port_decls.h declares D_8014E638 */
 extern Gfx *D_8014E638;
 #endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_8014E640 as port.h's commands */
 extern u8 D_8014E640[][0x1000];
+#endif
 
 /* func_8011E028_ovl2 - name: drawSceneFrame(frame)
  *
@@ -63,7 +65,13 @@ void func_8011E028_ovl2(s32 arg0) {
 #endif
     s32 i;
 
+#ifdef TARGET_PC
+    /* PC: this frame's buffer of D_8014E640, 0x200 of port.h's 16-byte commands (0x1000 bytes of 8-byte ones on the
+     * N64). */
+    D_8014E638 = D_8014E640[D_80132DC0];
+#else
     D_8014E638 = (Gfx *)D_8014E640[D_80132DC0];
+#endif
     if (D_8014E634 >= 0) {
         func_8011DAFC_ovl2(D_8010612C, arg0);
     }

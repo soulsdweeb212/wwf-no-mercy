@@ -7,6 +7,12 @@ typedef struct {
 } Gfx;
 #endif
 
+#ifdef TARGET_PC
+/* PC: the record is port_decls.h's ScenePicture, whose node (port.h's SceneNode) is longer on the PC, so its fields
+ * move; the fields this file reads have the same names and types there. */
+typedef ScenePictureInfo Anim;
+typedef ScenePicture Unk80116ADC;
+#else
 typedef struct {
     u8 pad0[0xA];
     u16 unkA;
@@ -18,6 +24,7 @@ typedef struct {
     u8 padE0[6];
     s16 unkE6;
 } Unk80116ADC;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 #define VXY(x, y) (((u32)((y) << 18) >> 16) | ((x) << 18))

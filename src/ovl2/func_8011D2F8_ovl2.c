@@ -19,8 +19,15 @@ typedef struct {
 #endif
 
 typedef struct {
+#ifdef TARGET_PC
+    /* PC: a row of D_80132CC0 holds two addresses (its places and its sets of info records, func_8011D05C_ovl2), 8
+     * bytes each, so the rows this file indexes are 16 bytes long. */
+    void *unk0;
+    void *unk4;
+#else
     s32 unk0;
     s32 unk4;
+#endif
 } Unk80132CC0;
 
 void func_8011B5E8_ovl2(void);

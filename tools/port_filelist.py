@@ -249,6 +249,32 @@ OVERLAY_ENTRY_CALLS = {("src/main/func_800007AC.c", "func_800D9960"): (1, 4),
                        ("src/ovl1/func_800DA26C_ovl1.c", "func_8010677C_ovl2"): (2, 3, 5),
                        ("src/ovl1/func_800DAAE8_ovl1.c", "func_80106798_ovl2"): (2, 3, 5)}
 
+# Functions of an overlay that a set's program does not have, which the port gives a stand-in of its own (Final Mutiny's
+# src/stand_ins_match.c and src/stand_ins_boot.c): set -> the functions. A listed file's use of such a function is
+# then no error; the walk does not go into it, --surface lists it as a "stand-in", and the summary counts them. Each
+# name must be a function of an overlay outside the set. A stand-in stops the program with its name when it runs, so the
+# list may hold functions that the program reaches only on paths it never takes.
+# - match: func_800007AC calls the loaded overlay's entry by name (OVERLAY_ENTRY_CALLS): overlay 1's while overlay 1 is
+#   loaded, which the match program never runs (its main loop skips overlays 2, 3 and 5, so the entry is only called
+#   with overlay 4 loaded).
+# - devboot: overlay 1's calls of overlays 3 and 5. The second slot's three entries (func_800DA0B0_ovl1,
+#   func_800DA26C_ovl1, func_800DAAE8_ovl1, by port_loaded_overlay) and func_8010684C_ovl5 run only while overlay 3 or
+#   5 is loaded, which the developer boot stops at (Final Mutiny's src/overlay.c). The others are the menus' functions
+#   that overlay 1 calls in the menus' states and screens (func_800E8F74_ovl1, func_800EA774_ovl1 and the rest; wave B1
+#   g3's notes): overlay 1 runs those states only beside overlay 3 (inferred; a stand-in stops the program if not).
+STAND_INS = {"match": ("func_800D9960_ovl1",),
+             "devboot": (
+                 "func_80106760_ovl3", "func_8010677C_ovl3", "func_80106798_ovl3", "func_80106760_ovl5",
+                 "func_8010677C_ovl5", "func_80106798_ovl5", "func_8010684C_ovl5", "func_801091F0_ovl3",
+                 "func_80109238_ovl3", "func_8010AD64_ovl3", "func_8010B254_ovl3", "func_8010B428_ovl3",
+                 "func_8010B468_ovl3", "func_801100B4_ovl3", "func_80110FD0_ovl3", "func_80118064_ovl3",
+                 "func_8011B9E8_ovl3", "func_8012D2EC_ovl3", "func_8012E2F4_ovl3", "func_8012E670_ovl3",
+                 "func_80130B38_ovl3", "func_80133FBC_ovl3", "func_80135728_ovl3", "func_80135EE8_ovl3",
+                 "func_80136CC8_ovl3", "func_80137714_ovl3", "func_80138360_ovl3", "func_801392F0_ovl3",
+                 "func_80139DCC_ovl3", "func_8013B24C_ovl3", "func_8013BA38_ovl3", "func_8013CD50_ovl3",
+                 "func_801409E0_ovl3", "func_80141284_ovl3", "func_8014419C_ovl3", "func_80144FE0_ovl3",
+                 "func_801453D4_ovl3", "func_80145FC4_ovl3")}
+
 # Which overlays a file of the main program sees (file -> overlays). The main program is always in memory, and its
 # code runs while one overlay or another is loaded. A file named here sees only these of the set's overlays; every
 # other file of the main program sees all of them. A name that a file uses and that more than one overlay of its view
@@ -1289,6 +1315,7 @@ class Decomp:
     def __init__(self, root: Path, overlays: tuple[int, ...] = ()):
         self.root = root
         self.overlays = tuple(overlays)             # the overlays the set's program has (SET_OVERLAYS)
+        self.stand_ins: set[str] = set()            # the set's STAND_INS (find_files sets them)
         self.errors: list[str] = []                 # problems with the inputs, each an error line (exit status 2)
         self.files_read: set[Path] = set()          # every file read, so that --self-test can copy exactly these
         try:
@@ -2307,6 +2334,8 @@ class Result:
     collision_uses: dict[str, set[tuple[str, int]]] = field(default_factory=dict)   # name -> (file, line) of each
     # names that more than one overlay of the using file's view gives a meaning: name -> the files that use them
     ambiguous: dict[str, set[str]] = field(default_factory=dict)
+    # functions of STAND_INS that listed files use: name -> the files that use them
+    stand_ins: dict[str, set[str]] = field(default_factory=dict)
 
 
 def walk(d: Decomp, roots: list[str], redirect: dict[str, str], whole: tuple[int, ...] = ()) -> Result:
@@ -2317,7 +2346,8 @@ def walk(d: Decomp, roots: list[str], redirect: dict[str, str], whole: tuple[int
     why: dict[str, tuple[str, int, str]] = {}
     queue: deque[str] = deque()
     res = Result([], defaultdict(set), why, [], [], defaultdict(set), defaultdict(set), set(), defaultdict(set),
-                 collisions=defaultdict(set), collision_uses=defaultdict(set), ambiguous=defaultdict(set))
+                 collisions=defaultdict(set), collision_uses=defaultdict(set), ambiguous=defaultdict(set),
+                 stand_ins=defaultdict(set))
     for r in roots:
         src = d.func_src.get(r)
         if src is None or r not in d.units[src].funcs or d.file_class(src) not in ("game", "keep-SDK"):
@@ -2351,6 +2381,9 @@ def walk(d: Decomp, roots: list[str], redirect: dict[str, str], whole: tuple[int
             shown = f"{name} (read as {redirect[name]} by --redirect)" if name in redirect else name
             if t is None:
                 res.unresolved.append((src, line, shown))
+                continue
+            if t.kind == "outside" and t.name in d.stand_ins:
+                res.stand_ins[t.name].add(src)   # the port's stand-in (STAND_INS): not followed
                 continue
             if t.kind in ("outside", "code-middle"):
                 res.outside.append((src, line, shown, t.note))
@@ -2414,11 +2447,13 @@ def walk(d: Decomp, roots: list[str], redirect: dict[str, str], whole: tuple[int
 def find_files(root: Path, roots: list[str], redirect: dict[str, str], read_port_decls: bool = True,
                overlays: tuple[int, ...] = (), whole: tuple[int, ...] = (),
                views: dict[str, tuple[int, ...] | None] | None = None,
-               drop_calls: list[tuple[str, str]] | None = None) -> tuple[Decomp, Result]:
+               drop_calls: list[tuple[str, str]] | None = None,
+               stand_ins: tuple[str, ...] = ()) -> tuple[Decomp, Result]:
     """Reads the decompilation at `root` and walks from the roots. Raises InputError when the inputs stop it.
     For the controls of --self-test: `views` changes MAIN_VIEWS (file -> overlays, or None to take the file out), and
-    `drop_calls` takes (file, name) pairs out of OVERLAY_ENTRY_CALLS."""
+    `drop_calls` takes (file, name) pairs out of OVERLAY_ENTRY_CALLS. `stand_ins`: the set's STAND_INS."""
     d = Decomp(root, overlays)
+    d.stand_ins = set(stand_ins)
     for src, ovs in (views or {}).items():
         if ovs is None:
             d.main_views.pop(src, None)
@@ -2427,6 +2462,10 @@ def find_files(root: Path, roots: list[str], redirect: dict[str, str], read_port
     for key in drop_calls or ():
         d.entry_calls.pop(key, None)
     d.read_c(read_port_decls)
+    for name in sorted(d.stand_ins):
+        ov = d.overlay(d.func_seg[name]) if name in d.func_seg else None
+        if ov is None or ov in d.overlays:
+            raise InputError(f"STAND_INS: {name} is not a function of an overlay that the set's program does not have")
     return d, walk(d, roots, redirect, whole)
 
 
@@ -2576,6 +2615,11 @@ def summary(d: Decomp, res: Result, set_name: str, roots: list[str], beyond: lis
              + (f", {as_data} of them as a variable, not a function" if as_data else "") + " (--surface lists them)",
              f"  replaced files the set calls into: {len(res.leaves)} (--surface lists them)",
              f"  {d.game_ld_note}"]
+    if d.stand_ins:
+        unused = sorted(d.stand_ins - set(res.stand_ins))
+        lines.append(f"  functions of overlays outside the set that the port stands in for (STAND_INS): "
+                     f"{len(res.stand_ins)} used" + (f", not used: {', '.join(unused)}" if unused else "")
+                     + " (--surface lists them)")
     if len(d.overlays) > 1:
         # only for a program with more than one overlay, so that the summary of the set "match" stays as it was
         entries = ", ".join(f"overlay {ov} {d.entry[ov]} (row {OVERLAY_TABLE_ROWS[ov]}, load address "
@@ -2610,6 +2654,9 @@ def surface(d: Decomp, res: Result) -> str:
         stem = Path(g).stem
         why = REPLACED_GAME_FILES.get(stem) or d.sdk_lib.get(stem, "")
         rows.append(f"replaced\t{g}\t{_CLASS_WORDS[d.file_class(g)]} ({why})\t{', '.join(sorted(res.leaves[g]))}")
+    for name in sorted(res.stand_ins):
+        rows.append(f"stand-in\t{name}\t{d.func_src[name]}\t{', '.join(sorted(res.stand_ins[name]))}\tthe port "
+                    "gives it a stand-in (STAND_INS)")
     for src, line, name, fn, file, as_data in sorted(res.crossings):
         how = "the file declares the name as a variable, not a function: it reads the function's address as data" \
             if as_data else "called, or its address taken"
@@ -2724,8 +2771,9 @@ GAP_CONTROL = "D_80144CF0"
 # includes that header, but the C reader keeps no declaration of a header. The controls below add their uses to the
 # same file.
 PC_ONLY_CONTROL = ("port_filelist_pc_only", "src/main/func_80001340.c")
-# A function of overlay 1 by its own name: overlay 1's entry. The developer program does not have overlay 1.
-OUTSIDE_CONTROL = "func_800D9960_ovl1"
+# A function of overlay 1 by its own name: the one that runs the second slot's first entry. The developer program does
+# not have overlay 1. (Not overlay 1's entry func_800D9960_ovl1: STAND_INS lists that one for the set match.)
+OUTSIDE_CONTROL = "func_800DA0B0_ovl1"
 # A build.json symbol that is another name of an overlay 1 function (func_800E74B8_ovl1). Overlay 4, which the
 # developer program has at that address, has the middle of a function there.
 OUTSIDE_ADDRESS_CONTROL = "func_800E74B8"
@@ -3218,8 +3266,11 @@ def self_test(tree: Path) -> int:
     decompilation itself. Never writes into `tree`."""
     overlays = tuple(SET_OVERLAYS["match"])
     try:
-        d, res = find_files(tree, list(SETS["match"]), {}, True, overlays)     # what the roots reach (--roots-only)
-        full = find_files(tree, list(SETS["match"]), {}, True, overlays, tuple(SET_WHOLE_OVERLAYS["match"]))[1]
+        # what the roots reach (--roots-only), with the set's stand-ins, as the controls' runs of the tool have them
+        stand_ins = STAND_INS["match"]
+        d, res = find_files(tree, list(SETS["match"]), {}, True, overlays, stand_ins=stand_ins)
+        full = find_files(tree, list(SETS["match"]), {}, True, overlays, tuple(SET_WHOLE_OVERLAYS["match"]),
+                          stand_ins=stand_ins)[1]
     except InputError as exc:
         print(f"self-test: the tool cannot run on {tree}: {exc}")
         return 2
@@ -3260,8 +3311,9 @@ def self_test(tree: Path) -> int:
               if f not in res.files]
     unfit += [f"the decompilation already has the name {pc_only}"] if pc_only in d.port_decls or pc_only in d.symbols \
         or pc_only in d.global_funcs or pc_only in d.global_vars else []
-    if OUTSIDE_CONTROL not in d.func_src or in_set(OUTSIDE_CONTROL):
-        unfit.append(f"{OUTSIDE_CONTROL} is not a function of an overlay that the set does not have")
+    if OUTSIDE_CONTROL not in d.func_src or in_set(OUTSIDE_CONTROL) or OUTSIDE_CONTROL in STAND_INS["match"]:
+        unfit.append(f"{OUTSIDE_CONTROL} is not a function of an overlay that the set does not have, or STAND_INS "
+                     "lists it")
     at_other = d.at_vram.get(d.symbols.get(OUTSIDE_ADDRESS_CONTROL, -1), [])
     if not at_other or any(in_set(n) for n in at_other):
         unfit.append(f"{OUTSIDE_ADDRESS_CONTROL} is not another name of a function that only an overlay outside the "
@@ -3380,7 +3432,7 @@ def self_test(tree: Path) -> int:
     # The decompilation's own PC-only names: what its walk cannot name without the tool's reading of port_decls.h.
     # Left unread, they give errors of their own beside the control's name, and only those may.
     try:
-        bare = find_files(tree, list(SETS["match"]), {}, False, overlays)[1]
+        bare = find_files(tree, list(SETS["match"]), {}, False, overlays, stand_ins=STAND_INS["match"])[1]
         own_pc_only = {name for _, _, name in bare.unresolved}
     except InputError as exc:
         print(f"self-test: the tool cannot run on {tree} without its reading of include/port_decls.h: {exc}")
@@ -3586,7 +3638,8 @@ def main() -> int:
                             tuple(SET_OVERLAYS.get(a.set, ())),
                             () if a.root or a.redirect or a.roots_only
                             else tuple(SET_WHOLE_OVERLAYS.get(a.set, ())), views,
-                            [tuple(x.split(":", 1)) for x in a.drop_entry_call])
+                            [tuple(x.split(":", 1)) for x in a.drop_entry_call],
+                            () if a.root or a.redirect else STAND_INS.get(a.set, ()))
         # for another set than "match": the files beyond the match's list (not for an experiment)
         beyond = None
         if a.set != "match" and not (a.root or a.redirect or a.explain or a.roots_only):

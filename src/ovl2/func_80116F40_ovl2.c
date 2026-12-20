@@ -7,6 +7,12 @@ typedef struct {
 } Gfx;
 #endif
 
+#ifdef TARGET_PC
+/* PC: the picture's ScenePictureInfo and its node's work block (port.h's WorkBlock), whose unk24 is the depth that
+ * this function sets. */
+typedef ScenePictureInfo Anim;
+typedef WorkBlock Sub;
+#else
 typedef struct {
     u16 unk0;
     u16 unk2;
@@ -20,6 +26,7 @@ typedef struct {
     u8 pad0[0x24];
     f32 unk24;
 } Sub;
+#endif
 
 #ifdef TARGET_PC
 /* PC: what func_800DF3BC_ovl1 gives for a text is port_decls.h's TextSlot: unk4 is its image, unkC its pitch and unkE
@@ -35,6 +42,41 @@ typedef struct {
 } Img;
 #endif
 
+#ifdef TARGET_PC
+/* PC: the record is port_decls.h's ScenePicture, whose node (port.h's SceneNode) is longer on the PC, so every field
+ * moves. This view keeps the file's names at the PC's places, which the asserts below check against ScenePicture's;
+ * +0xE4, +0xEA and +0xEC stay u16, as this function reads them (lhu). */
+typedef struct {
+    u8 pad0[0x20];
+    Gfx *unk10;      /* N64 +0x10: the node's display list */
+    Sub *unk14;      /* +0x14: the node's first work block */
+    u8 unk18;        /* +0x18 */
+    u8 pad19[3];
+    f32 unk1C[4][4]; /* +0x1C: the node's matrix against its parent */
+    u8 pad5C[0x84];  /* +0x5C: the node's other two matrices, and on the PC its padding */
+    Anim *unkDC;     /* +0xDC */
+    s16 unkE0;       /* +0xE0 */
+    s16 unkE2;       /* +0xE2 */
+    u16 unkE4;       /* +0xE4 */
+    s16 unkE6;       /* +0xE6 */
+    u8 unkE8;        /* +0xE8 */
+    u8 unkE9;        /* +0xE9 */
+    u16 unkEA;       /* +0xEA */
+    u16 unkEC;       /* +0xEC */
+    s16 unkEE;       /* +0xEE */
+} Node;
+_Static_assert(sizeof(Node) == sizeof(ScenePicture), "Node is this file's view of ScenePicture");
+_Static_assert(offsetof(Node, unk10) == offsetof(ScenePicture, node.dl) &&
+                   offsetof(Node, unk14) == offsetof(ScenePicture, node.work) &&
+                   offsetof(Node, unk18) == offsetof(ScenePicture, node.unk18) &&
+                   offsetof(Node, unk1C) == offsetof(ScenePicture, node.local),
+               "Node's node fields lie where SceneNode has them");
+_Static_assert(offsetof(Node, unkDC) == offsetof(ScenePicture, unkDC) &&
+                   offsetof(Node, unkE4) == offsetof(ScenePicture, unkE4) &&
+                   offsetof(Node, unkE8) == offsetof(ScenePicture, unkE8) &&
+                   offsetof(Node, unkEE) == offsetof(ScenePicture, unkEE),
+               "Node's own fields lie where ScenePicture has them");
+#else
 typedef struct {
     u8 pad0[0x10];
     Gfx *unk10;
@@ -54,6 +96,7 @@ typedef struct {
     u16 unkEC;
     s16 unkEE;
 } Node;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))

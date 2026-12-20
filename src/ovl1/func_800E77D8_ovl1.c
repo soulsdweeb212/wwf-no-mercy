@@ -4,7 +4,14 @@
 void func_800082A8(u16, u8, s32, s32 *);
 u16 func_80008350(u8, s32, s32 *);
 #endif
+#ifdef TARGET_PC
+/* PC: D_800F6B6C is byte 4 of D_800F6B68's first 5-byte row, inside that table, the only variable there (docs/port.md,
+ * "Names inside other objects"; func_800E76D0_ovl1 reads bytes 0 to 3 of each row). */
+extern u8 D_800F6B68[];
+#define D_800F6B6C (&D_800F6B68[4])
+#else
 extern u8 D_800F6B6C[];
+#endif
 
 /* func_800E77D8_ovl1 - name: packMoveValues(values, packed, write)
  *

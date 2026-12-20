@@ -17,7 +17,12 @@ typedef struct {
 } Anim;
 
 typedef struct {
+#ifdef TARGET_PC
+    /* PC: the record is port_decls.h's ScenePicture, whose node is longer on the PC: the fields below lie further on. */
+    u8 pad0[SCENE_PICTURE_PC_OFFSET(0xDC)];
+#else
     u8 pad0[0xDC];
+#endif
     Anim *unkDC;
     s16 unkE0;
     s16 unkE2;
@@ -27,6 +32,16 @@ typedef struct {
     u16 unkEC;
     s16 unkEE;
 } Unk80114AB8;
+#ifdef TARGET_PC /* PC: the view's fields lie where ScenePicture has them */
+_Static_assert(offsetof(Unk80114AB8, unkDC) == offsetof(ScenePicture, unkDC) &&
+                   offsetof(Unk80114AB8, unkE0) == offsetof(ScenePicture, unkE0) &&
+                   offsetof(Unk80114AB8, unkE2) == offsetof(ScenePicture, unkE2) &&
+                   offsetof(Unk80114AB8, unkE4) == offsetof(ScenePicture, unkE4) &&
+                   offsetof(Unk80114AB8, unkE6) == offsetof(ScenePicture, unkE6) &&
+                   offsetof(Unk80114AB8, unkEC) == offsetof(ScenePicture, unkEC) &&
+                   offsetof(Unk80114AB8, unkEE) == offsetof(ScenePicture, unkEE),
+               "Unk80114AB8 is this file's view of ScenePicture");
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 #define VXY(x, y) (((u32)((y) << 18) >> 16) | (((u32)((x) * 4) & 0xFFFF) << 16))

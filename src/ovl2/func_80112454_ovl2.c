@@ -23,11 +23,21 @@ typedef struct {
 #endif
 
 typedef struct {
+#ifdef TARGET_PC
+    /* PC: the record is port_decls.h's ScenePicture, whose node is longer on the PC: the fields below lie further on. */
+    u8 pad0[SCENE_PICTURE_PC_OFFSET(0xE4)];
+#else
     u8 pad0[0xE4];
+#endif
     u16 unkE4;
     u8 padE6[6];
     s16 unkEC;
 } Unk80112454;
+#ifdef TARGET_PC /* PC: the view's fields lie where ScenePicture has them */
+_Static_assert(offsetof(Unk80112454, unkE4) == offsetof(ScenePicture, unkE4) &&
+                   offsetof(Unk80112454, unkEC) == offsetof(ScenePicture, unkEC),
+               "Unk80112454 is this file's view of ScenePicture");
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 

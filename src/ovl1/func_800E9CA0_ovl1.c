@@ -20,7 +20,14 @@ extern s32 D_801064B8;
 extern s32 D_801064BC;
 #endif
 extern s32 D_801066DC;
+#ifdef TARGET_PC
+/* PC: overlay 2 uses 0x8015A932 for memory of its own (inside its frame bank D_8015A750); this file means overlay 3's
+ * variable, which it reaches only beside overlay 3, the menus, whose function it calls (pc_rules 3.9; port_decls.h
+ * declares it). */
+#define D_8015A932 D_8015A932_ovl3
+#else
 extern u16 D_8015A932;
+#endif
 
 /* func_800E9CA0_ovl1 - name: placeScreenWrestlers()
  *

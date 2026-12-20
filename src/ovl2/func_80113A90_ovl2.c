@@ -8,9 +8,18 @@ typedef struct {
 #endif
 
 typedef struct {
+#ifdef TARGET_PC
+    /* PC: the record is port_decls.h's ScenePicture, whose node is longer on the PC: the fields below lie further on. */
+    u8 pad0[SCENE_PICTURE_PC_OFFSET(0xEC)];
+#else
     u8 pad0[0xEC];
+#endif
     s16 unkEC;
 } Unk80113A90;
+#ifdef TARGET_PC /* PC: the view's fields lie where ScenePicture has them */
+_Static_assert(offsetof(Unk80113A90, unkEC) == offsetof(ScenePicture, unkEC),
+               "Unk80113A90 is this file's view of ScenePicture");
+#endif
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))

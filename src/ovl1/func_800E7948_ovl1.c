@@ -8,7 +8,14 @@ typedef struct {
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80008350 */
 s32 func_80008350(u8, s32, s32 *);
 #endif
+#ifdef TARGET_PC
+/* PC: D_800F6B6C is byte 4 of D_800F6B68's first 5-byte row, inside that table, the only variable there (docs/port.md,
+ * "Names inside other objects"): its rows, read from there, are this file's 5-byte Unk800F6B6C, bytes only. */
+extern u8 D_800F6B68[];
+#define D_800F6B6C ((Unk800F6B6C *)&D_800F6B68[4])
+#else
 extern Unk800F6B6C D_800F6B6C[];
+#endif
 
 /* func_800E7948_ovl1 - name: packedMoveValue(packed, index)
  *

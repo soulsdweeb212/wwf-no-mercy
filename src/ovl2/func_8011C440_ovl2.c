@@ -16,9 +16,17 @@ typedef struct {
 
 typedef struct {
     Info *unk0;
+#ifdef TARGET_PC
+    /* PC: the record is port_decls.h's SceneModel, whose node is longer on the PC: its matrix and the fields after the
+     * node lie further on. */
+    u8 pad8[0x3C];   /* the shape's address, and the node up to its matrix */
+    f32 unk24[4][4]; /* N64 +0x24: the node's matrix against its parent */
+    u8 pad84[0x84];  /* +0x64: the node's other two matrices, and on the PC its padding */
+#else
     u8 pad4[0x20];
     f32 unk24[4][4];
     u8 pad64[0x80];
+#endif
     s16 unkE4;
     s16 unkE6;
     s16 unkE8;
@@ -31,6 +39,12 @@ typedef struct {
     u8 unkF2;
     u8 unkF3;
 } Spark;
+#ifdef TARGET_PC /* PC: the view's fields lie where SceneModel has them */
+_Static_assert(offsetof(Spark, unk24) == offsetof(SceneModel, node.local) &&
+                   offsetof(Spark, unkE4) == offsetof(SceneModel, unkE4) &&
+                   offsetof(Spark, unkF3) == offsetof(SceneModel, unkF3),
+               "Spark is this file's view of SceneModel");
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 

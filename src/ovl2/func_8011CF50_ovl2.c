@@ -9,7 +9,12 @@ typedef struct {
 
 typedef struct {
     u8 *unk0;
+#ifdef TARGET_PC
+    /* PC: the record is port_decls.h's SceneModel, whose node is longer on the PC: the fields below lie further on. */
+    u8 pad8[SCENE_MODEL_PC_OFFSET(0xEC) - 8];
+#else
     u8 pad4[0xE8];
+#endif
     s16 unkEC;
     s16 unkEE;
     u8 unkF0;
@@ -17,6 +22,13 @@ typedef struct {
     u8 unkF2;
     u8 unkF3;
 } Spr;
+#ifdef TARGET_PC /* PC: the view's fields lie where SceneModel has them */
+_Static_assert(offsetof(Spr, unk0) == offsetof(SceneModel, unk0) &&
+                   offsetof(Spr, unkEC) == offsetof(SceneModel, unkEC) &&
+                   offsetof(Spr, unkEE) == offsetof(SceneModel, unkEE) &&
+                   offsetof(Spr, unkF3) == offsetof(SceneModel, unkF3),
+               "Spr is this file's view of SceneModel");
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
