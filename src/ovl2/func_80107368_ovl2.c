@@ -43,8 +43,9 @@ extern u16 D_80148494[];
  *               codes; the item tag 0x10000000 is cleared before the key is read.
  *
  * Worth knowing:
- *   - D_80148494 and D_80147F60 lie past the end of overlay 2's data, at addresses where overlay 3 keeps variables
- *     of its own (overlay 3's func_8012AFB0_ovl3 reads D_80147F60 too).
+ *   - D_80148494 and D_80147F60 lie inside overlay 2's picture cache D_80146DC0 (+0x16D4 and +0x11A0 of its first
+ *     0x1830-byte buffer): tables inside whatever picture that buffer holds (inferred). Overlay 3 keeps data of its
+ *     own at those addresses (its func_8012AFB0_ovl3 reads D_80147F60 too).
  *   - The mask 0xEFFFFFFF also runs over a text's key; it changes nothing there (an address 0x80xxxxxx and a number
  *     0xC0xxxxxx have bit 28 clear).
  */

@@ -37,6 +37,15 @@ extern s16 D_8015CD78;
 extern s32 D_8015CD8C;
 extern Unk8013046C *D_8016CDB8;
 
+/* func_801178A0_ovl2 - name: startOpening()
+ *
+ * Starts the opening's scenes: clears overlay 2's scene state, and makes the first row of D_8013046C the current
+ * scene (D_8016CDB8), or with bit 4 of D_800A10B0 the first row whose kind (+0x00) is 0x81. Then sets the camera
+ * (func_800E1DA8_ovl1) and the rest of the state.
+ *
+ * Worth knowing:
+ *   - What bit 4 of D_800A10B0 means for the main loop is not known (inferred: a start past the logos).
+ */
 void func_801178A0_ovl2(void) {
     D_8009ED1C = 0;
     D_8015C8E4 = 0;
