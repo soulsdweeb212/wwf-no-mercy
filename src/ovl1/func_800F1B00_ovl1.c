@@ -15,6 +15,15 @@ void func_800F1B00_ovl1(Gfx **gfx, s32 x, s32 y, s32 cell, u8 *size) {
 #else
 void func_800F13C4_ovl1(s32 *, s32, s32, s32, s32);
 
+/* func_800F1B00_ovl1 - name: drawRunGridMark(gfx, x, y, cell, sizes)
+ *
+ * Draws one mark of the run's grid (drawRunGrid, func_800F1B90_ovl1) with drawLine (func_800F13C4_ovl1): from
+ * x - (sizes[0] - 1) * 16 plus the cell's column offset to x - (sizes[1] - 1) * 16 plus its row offset, and from y to
+ * y + 16. The cell's bits 4 to 7 give the column offset ((cell & 0xF0) * 2 + 16), bits 0 to 3 the row offset.
+ *
+ * Worth knowing:
+ *   - What the mark shows, and why both ends start from x, is not known (inferred names).
+ */
 void func_800F1B00_ovl1(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4) {
     s32 pad[8];
     s32 g = *arg0;

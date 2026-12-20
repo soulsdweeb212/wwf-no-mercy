@@ -32,6 +32,12 @@ extern s16 D_8014B728;
 extern s32 D_8015CCC8;
 extern Unk8013046C *D_8016CDB8;
 
+/* func_8011AFE8_ovl2 - name: stepScene(still)
+ *
+ * One step of the opening's scene: starts the scene D_8014B6A0 when it changed (startScene, func_8011ACBC_ovl2),
+ * else follows the row's +0x0A, then the wrestlers' scripts of the scene D_8014B6A8 (func_8011A918_ovl2) and its
+ * music (func_801181EC_ovl2); with still 0 it also updates the scene (func_8011A428_ovl2) and moves by D_8014B728.
+ */
 void func_8011AFE8_ovl2(s32 arg0) {
     s32 a;
     s32 b;
