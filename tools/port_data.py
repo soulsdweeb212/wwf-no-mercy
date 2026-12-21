@@ -99,9 +99,10 @@ PORT_DEFINES = {
     "D_803C7C00": (0x38400, 0x38400),
 }
 
-# Names of PORT_DEFINES that only files beyond the developer match use, so the set "match" does not count them as
-# unused: D_8000030C (overlay 2's func_80106944_ovl2 reads it).
-PORT_DEFINES_BEYOND_MATCH = frozenset({"D_8000030C"})
+# Names in the port's choices (PORT_DEFINES, SIZES, LAYOUTS, MOVED) that only files beyond the developer match use, so
+# the set "match" does not count them as unused: D_8000030C (overlay 2's func_80106944_ovl2 reads it) and D_8012E560
+# (overlay 2's func_8011209C_ovl2 draws it).
+CHOICES_BEYOND_MATCH = frozenset({"D_8000030C", "D_8012E560"})
 
 # Variables of the main program's code that lie in the overlays' zeroed memory, where whichever overlay is loaded has
 # its BSS, so that each memory configuration puts them in another overlay's BSS. The port keeps one variable for each
@@ -137,6 +138,10 @@ LAYOUTS: dict = {
     "D_80146264": ([(2, [2, 4]), (5, 4)],
                    "func_801128C8 reads two rows of a 16-bit number and a float, and then five floats, which the N64 "
                    "code names from an address inside the second row"),
+    "D_8012E560": ([(0x60, VERTEX)],
+                   "overlay 2's 96 vertices of the opening's two walls of names: func_8011209C_ovl2 only hands their "
+                   "address to G_VTX commands, so no C code reads them and the declaration says bytes; the RSP reads "
+                   "16-bit coordinates (step 16, the boot's diagnosis s4)"),
     "D_80144C1C": ([(4, 1), (4, 2)],
                    "func_800DC52C and func_800DC5A8 read its first three bytes; func_800E01A4 reads 16-bit values from "
                    "+4 on, whose smallest index is 1"),
@@ -1259,14 +1264,14 @@ class Data:
                 o.section, o.kind, o.pc_size = "other", "port", pc
                 o.align = max([align_of(t[0], 8) for t in self.types[name]] + [1])
                 self.objects[o.address] = o
-            elif not self.part and name not in PORT_DEFINES_BEYOND_MATCH:
+            elif not self.part and name not in CHOICES_BEYOND_MATCH:
                 self.problem(f"PORT_DEFINES names {name}, which no file uses")
 
     # -- 6. The checks
     def _check(self) -> None:
         for table, what in ((SIZES, "SIZES"), (LAYOUTS, "LAYOUTS"), (MOVED, "MOVED")):
             for name in table:
-                if name not in self.address and not self.part:
+                if name not in self.address and not self.part and name not in CHOICES_BEYOND_MATCH:
                     self.problem(f"{what} names {name}, which no file uses")
         for name, file in NARROW:
             if self.part and (name not in self.address or file not in self.pc):

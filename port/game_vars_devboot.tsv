@@ -5416,7 +5416,7 @@ rom_8012E440	8012E440	ovl2.data	8	8	8	data	8:1:1:0.0.1	-
 rom_8012E448	8012E448	ovl2.data	8	8	8	data	8:1:1:0.0.1	-
 D_8012E450	8012E450	ovl2.data	1c	38	10	table	7:4:8:0.0.p	char *[7]
 D_8012E46C	8012E46C	ovl2.data	f4	f4	10	data	7a:2:2:0.0.2	-
-D_8012E560	8012E560	ovl2.data	600	600	10	data	600:1:1:0.0.1	-
+D_8012E560	8012E560	ovl2.data	600	600	10	data	60:10:10:0.0.2,2.2.2,4.4.2,6.6.2,8.8.2,a.a.2,c.c.1,d.d.1,e.e.1,f.f.1	-
 D_8012EB60	8012EB60	ovl2.data	14c	14c	10	data	14c:1:1:0.0.1	u8[332]
 D_8012ECAC	8012ECAC	ovl2.data	20	20	10	data	20:1:1:0.0.1	u16[16]
 rom_8012ECCC	8012ECCC	ovl2.data	4	4	4	data	4:1:1:0.0.1	-

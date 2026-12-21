@@ -19,13 +19,23 @@ typedef struct {
 } Obj;
 
 typedef struct {
+#ifdef TARGET_PC
+    /* PC: a number or a script's address, as wide as a pointer, as the other views of D_8014B6B8's path records
+     * have it (func_8011A918_ovl2); the fields after it lie 4 bytes further on than on the N64. */
+    uptr unk0;
+#else
     s32 unk0;
+#endif
     f32 unk4;
     f32 unk8;
     f32 unkC;
     s32 unk10;
     s16 unk14;
 } Evt;
+#ifdef TARGET_PC
+/* PC: the path record's layout on the PC (port/game_vars_devboot.tsv, D_8014B6B8): x at +8, the step at +0x18. */
+_Static_assert(offsetof(Evt, unk4) == 0x8 && offsetof(Evt, unk14) == 0x18, "Evt follows D_8014B6B8's PC layout");
+#endif
 
 void func_80110398_ovl2(s32);
 void func_80117A3C_ovl2(Obj *, Evt *);

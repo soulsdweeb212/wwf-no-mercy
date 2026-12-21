@@ -19,8 +19,15 @@ typedef struct {
     s16 unk2F8;
     s16 unk2FA;
     s16 unk2FC;
+#ifdef TARGET_PC
+    /* PC: +0x300 is a 16-bit value whose low byte the N64 reads at +0x301 (overlay 2 writes the whole s16). In the PC's
+     * byte order that byte is the first one, so the PC names the s16 and takes its low byte (see the pose call). */
+    u8 pad2FE[2];
+    s16 unk300;
+#else
     u8 pad2FE[3];
     s8 unk301;
+#endif
     u8 pad302[2];
     u16 unk304;
     s32 unk308;
@@ -85,7 +92,15 @@ void func_800E6274_ovl1(s32 arg0, s32 arg1) {
     f32 a;
 
     p->unk260 &= 0xFFF;
+#ifdef TARGET_PC
+    /* PC: the N64 reads the 16 bits at +0x30A, the low half of the s32 unk308 in its byte order (lhu), and hands them
+     * to func_80014E44 as the draw group of this wrestler's scene nodes (0x80: hidden). On the PC those bytes are the
+     * high half, always 0, so the PC passes the low half by value. */
+    u16 drawGroup = (u16)p->unk308;
+    func_80014E44(arg0, drawGroup);
+#else
     func_80014E44(arg0, *(u16 *)((u8 *)p + 0x30A));
+#endif
     if (p->unk308 == 0x80) {
         return;
     }
@@ -97,8 +112,10 @@ void func_800E6274_ovl1(s32 arg0, s32 arg1) {
     }
 #ifdef TARGET_PC
     /* PC: unk254 to unk260 are the wrestler's place (x, y, z and an angle), the record that func_80012130 reads as
-     * its struct Place_80012130 (port_decls.h). */
-    func_80012130(arg0, p->unk2F4, p->unk2F6, (struct Place_80012130 *)&p->unk254, 0, p->unk301, 0, 0);
+     * its struct Place_80012130 (port_decls.h). The pose flags are the low byte of unk300, which the N64 reads at
+     * +0x301 (lb). */
+    s8 poseFlags = (s8)p->unk300;
+    func_80012130(arg0, p->unk2F4, p->unk2F6, (struct Place_80012130 *)&p->unk254, 0, poseFlags, 0, 0);
 #else
     func_80012130(arg0, p->unk2F4, p->unk2F6, &p->unk254, 0, p->unk301, 0, 0);
 #endif
