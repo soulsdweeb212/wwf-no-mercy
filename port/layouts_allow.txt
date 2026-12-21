@@ -60,3 +60,21 @@ src/ovl4/func_80132940.c	D_800A875C +0x4 to +0x5	f	right: arg0 is a pad's number
 src/ovl4/func_80138F54.c	D_800A5FB8 +0x8A	f	right: the field of the records of 0x24 bytes at +0x88 (D_800A5FB8) and +0x40 (D_800AA050), which every file reads so; the other file's s32 array is declared longer than its index goes
 src/ovl4/func_8013CBAC.c	D_800AA050 +0x40	f	right: the field of the records of 0x24 bytes at +0x88 (D_800A5FB8) and +0x40 (D_800AA050), which every file reads so; the other file's s32 array is declared longer than its index goes
 src/ovl4/func_8013CBAC.c	D_800AA050 +0x42	f	right: the field of the records of 0x24 bytes at +0x88 (D_800A5FB8) and +0x40 (D_800AA050), which every file reads so; the other file's s32 array is declared longer than its index goes
+# The run record's field matchRow (D_80097EC0 +0x54, port_decls.h's RunRecord): the N64 keeps the address of the match's
+# row of D_800F8FA4 there, the PC the row's number, so the 0x118-byte record keeps the N64's layout (accepted 2026-12-19).
+src/ovl1/func_800EA774_ovl1.c	D_80097EC0 +0x54	b	right: the PC keeps the row number of D_800F8FA4 here (RunRecord.matchRow), not an address
+src/ovl1/func_800EBC40_ovl1.c	D_80097EC0 +0x54	b	right: the PC keeps the row number of D_800F8FA4 here (RunRecord.matchRow), not an address
+src/ovl1/func_800EC554_ovl1.c	D_80097EC0 +0x54	b	right: the PC keeps the row number of D_800F8FA4 here (RunRecord.matchRow), not an address
+src/ovl1/func_800ED130_ovl1.c	D_80097EC0 +0x54	b	right: the PC keeps the row number of D_800F8FA4 here (RunRecord.matchRow), not an address
+src/ovl1/func_800ED628_ovl1.c	D_80097EC0 +0x54	b	right: the PC keeps the row number of D_800F8FA4 here (RunRecord.matchRow), not an address
+src/ovl1/func_800EDFBC_ovl1.c	D_80097EC0 +0x54	b	right: the PC keeps the row number of D_800F8FA4 here (RunRecord.matchRow), not an address
+src/ovl1/func_800EE1F0_ovl1.c	D_80097EC0 +0x54	b	right: the PC keeps the row number of D_800F8FA4 here (RunRecord.matchRow), not an address
+src/ovl1/func_800EE3EC_ovl1.c	D_80097EC0 +0x54	b	right: the PC keeps the row number of D_800F8FA4 here (RunRecord.matchRow), not an address
+src/ovl1/func_800EE4FC_ovl1.c	D_80097EC0 +0x54	b	right: the PC keeps the row number of D_800F8FA4 here (RunRecord.matchRow), not an address
+src/ovl1/func_800EE640_ovl1.c	D_80097EC0 +0x54	b	right: the PC keeps the row number of D_800F8FA4 here (RunRecord.matchRow), not an address
+src/ovl1/func_800EEB0C_ovl1.c	D_80097EC0 +0x54	b	right: the PC keeps the row number of D_800F8FA4 here (RunRecord.matchRow), not an address
+src/ovl1/func_800EECE0_ovl1.c	D_80097EC0 +0x54	b	right: the PC keeps the row number of D_800F8FA4 here (RunRecord.matchRow), not an address
+src/ovl1/func_800EEFE0_ovl1.c	D_80097EC0 +0x54	b	right: the PC keeps the row number of D_800F8FA4 here (RunRecord.matchRow), not an address
+src/ovl1/func_800F2028_ovl1.c	D_80097EC0 +0x54	b	right: the PC keeps the row number of D_800F8FA4 here (RunRecord.matchRow), not an address
+src/ovl2/func_8010CFA8_ovl2.c	D_80097EC0 +0x54	b	right: the PC keeps the row number of D_800F8FA4 here (RunRecord.matchRow), not an address
+src/ovl2/func_8010E648_ovl2.c	D_80097EC0 +0x54	b	right: the PC keeps the row number of D_800F8FA4 here (RunRecord.matchRow), not an address

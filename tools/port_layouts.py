@@ -95,6 +95,14 @@ from port_calls import Failure, ignored_by_git, plural                          
 # "names" other names the game's code uses for places among them; "heap" a pointer to a block of them; "listed by" a
 # list in the ROM's data of lists of their addresses. "fields" holds the N64 offsets of the address fields, found by
 # following the addresses (the summary names an address field that is missing here).
+# "arrays" are those of the main program and of the set "match"'s overlay (overlay 4). "overlay arrays" names arrays in
+# the memory of another overlay, {overlay number: {variable: number of records}}: they count only in a memory
+# configuration that has that overlay loaded, since other overlays put other data at the same addresses. A variable
+# there can have its overlay's collision name (D_80150640_ovl2: overlay 5 has another variable at that address).
+# The overlay arrays were found by where their addresses go: the main program's node walker and drawers take them as
+# their own records (the same pointers reach them and the main program's arrays). Overlay 3's other
+# records that hold a node (D_80158360, node at +0x58) and overlay 5's (D_80150810, D_8016CA78 at +8, D_8016CBD0 with
+# a SpritePair at +8) have no PC type yet: phase C.
 N64_LAYOUT, PC_LAYOUT = "N64 layout, addresses as handles", "PC layout, addresses as pointers"
 RECORDS = {
     "man": {
@@ -122,6 +130,10 @@ RECORDS = {
             "D_801520B0": 1, "D_801532E0": 5, "D_80153788": 1, "D_80153868": 1, "D_80153A88": 2, "D_80153C40": 2,
             "D_80154668": 4, "D_80154B80": 4, "D_80155198": 4, "D_801555D8": 1, "D_801556F0": 4, "D_80155B50": 4,
             "D_80157D30": 1, "D_80157E48": 1, "D_80157F60": 12, "D_801589C0": 4, "D_80158F18": 1,},
+        "overlay arrays": {
+            1: {"D_801055C0": 1, "D_80105820": 1, "D_80105900": 1, "D_80105A38": 1, "D_80105B80": 3, "D_80106530": 1},
+            2: {"D_801338E0": 1, "D_801339C0": 1, "D_80133AA0": 1},
+            3: {"D_80156C60": 1, "D_80156F70": 1, "D_80158028": 1}},
         "fields": (0x00, 0x04, 0x08, 0x0C, 0x10, 0x14)},
     "block": {                            # the work blocks: 900 in one heap block
         "size": 0xB8, "rule": PC_LAYOUT, "type": "WorkBlock", "arrays": {}, "heap": "D_80060B90",
@@ -148,6 +160,7 @@ RECORDS = {
             "D_80153E00": 20, "D_80154210": 20, "D_80154AA8": 4, "D_80154F08": 4, "D_80154FD8": 4, "D_801550A8": 4,
             "D_80155508": 4, "D_801556B8": 1, "D_80155A60": 4, "D_80155EC0": 4, "D_80157E10": 1, "D_80157F28": 1,
             "D_80158D30": 4,},
+        "overlay arrays": {3: {"D_80156D68": 10, "D_80157050": 78, "D_80158108": 1}},
         "names": ("D_80153914", "D_801539B4"),        # one record before two of the arrays, for indexes from 1
         "fields": (0x10, 0x14, 0x18, 0x1C, 0x20, 0x24, 0x28, 0x2C, 0x30)},
     "pair": {
@@ -155,6 +168,11 @@ RECORDS = {
         "arrays": {
             "D_80088198": 26, "D_80088AB8": 2, "D_80153730": 11, "D_801549D8": 4, "D_801549F8": 2, "D_80154A08": 20,
             "D_80154EF0": 1, "D_80154EF8": 1, "D_80154F00": 1, "D_80155178": 4, "D_80155B30": 4, "D_80157CD0": 12,},
+        # overlay 5's twelve pairs, which its files declare as Font or Image (8 bytes each); that they are SpritePairs
+        # is inferred from where their addresses go
+        "overlay arrays": {5: {
+            "D_8016D83C": 1, "D_8016D844": 1, "D_8016D84C": 1, "D_8016D854": 1, "D_8016D85C": 1, "D_8016D864": 1,
+            "D_8016D86C": 1, "D_8016D874": 1, "D_8016D87C": 1, "D_8016D884": 1, "D_8016D88C": 1, "D_8016D894": 1}},
         "fields": (0x00, 0x04)},
     "text": {
         "size": 0x1C, "rule": PC_LAYOUT, "type": "TextSlot", "arrays": {}, "heap": "D_80091C84",
@@ -178,6 +196,21 @@ RECORDS = {
         "size": 0xC0, "rule": PC_LAYOUT, "type": "AnimChannel", "arrays": {"D_80069F20": 4},
         "sizes": {"mq": 0x30},            # two of Nintendo's OSMesgQueue, which the PC type holds as pointers only
         "fields": (0x08, 0x0C, 0x8C, 0x90, 0x9C, 0xA4, 0xA8, 0xB4)},
+    # Overlay 2's records that hold a node (the opening's scenes): the main program walks and draws the node in them as
+    # one of its own, and overlay 2's files read the rest.
+    "picture": {                          # a scene's four pictures: the node, then the picture's place and look
+        "size": 0xF0, "rule": PC_LAYOUT, "type": "ScenePicture", "arrays": {},
+        "overlay arrays": {2: {"D_8015C908": 4}},
+        "fields": (0x00, 0x04, 0x08, 0x0C, 0x10, 0x14, 0xDC)},
+    "quad": {                             # 32 quads: the node, then two display lists of their own
+        "size": 0x178, "rule": PC_LAYOUT, "type": "SceneQuad", "arrays": {},
+        "sizes": {"node": 0xE0},          # the node's 0xDC bytes and 4 unused ones: the N64's lists start at +0xE0
+        "overlay arrays": {2: {"D_8014B730": 32}},
+        "fields": (0x00, 0x04, 0x08, 0x0C, 0x10, 0x14)},
+    "model": {                            # 32 scene models: two addresses, the node at +8, then place and colour
+        "size": 0xF4, "rule": PC_LAYOUT, "type": "SceneModel", "arrays": {},
+        "overlay arrays": {2: {"D_80150640_ovl2": 32}},
+        "fields": (0x00, 0x04, 0x08, 0x0C, 0x10, 0x14, 0x18, 0x1C)},
 }
 # ---- end of the records -------------------------------------------------------------------------------------------
 
@@ -196,6 +229,22 @@ _DIMENSIONS = re.compile(r"^(.*?)((?:\[\d*\])+)$")
 
 
 FIXED_SIZES = {(r["type"], field): size for r in RECORDS.values() for field, size in r.get("sizes", {}).items()}
+
+# A variable's name: D_ and its N64 address, and for some an overlay's collision name, _ovl and the overlay's number
+_ARRAY_NAME = re.compile(r"D_(8[0-9A-F]{7})(?:_ovl\d)?$")
+
+
+def address_of(symbol: str) -> int:
+    """The N64 address in a variable's name: D_80150640 and D_80150640_ovl2 both give 0x80150640."""
+    return int(_ARRAY_NAME.match(symbol).group(1), 16)
+
+
+def all_arrays(record: dict) -> dict:
+    """{variable: number of records} of a record: its arrays and those of every overlay, whichever is loaded."""
+    found = dict(record["arrays"])
+    for arrays in record.get("overlay arrays", {}).values():
+        found.update(arrays)
+    return found
 
 
 class Types:
@@ -1338,6 +1387,12 @@ class Memory:
                 a = int(symbol[2:], 16)
                 if known(a):
                     self.arrays.append((a, a + r["size"], name, r["size"]))
+            for overlay, arrays in r.get("overlay arrays", {}).items():
+                if overlay not in decomp.overlays:
+                    continue              # another overlay's data lies at these addresses in this configuration
+                for symbol, count in arrays.items():
+                    a = address_of(symbol)
+                    self.arrays.append((a, a + count * r["size"], name, r["size"]))
         self.others = {int(s[2:], 16) for r in RECORDS.values() for s in r.get("names", ())}
         self.words, self.zeros, self.labels = rom_words(decomp)     # address -> the address that the ROM puts there
         for name, r in RECORDS.items():   # records that only lists of addresses in the ROM's data name
@@ -1369,7 +1424,7 @@ class Memory:
         """(object, offset) of a global variable."""
         key = (symbol, pc)
         if key not in self.known:
-            m = _SYMBOL.match(symbol)
+            m = _ARRAY_NAME.match(symbol)     # (also a collision name: D_80150640_ovl2 is an array of RECORDS)
             place = (("g", symbol), 0)
             hit = self.record_at(int(m.group(1), 16)) if m else None
             if hit:
@@ -1987,7 +2042,7 @@ class Checker:
                 self.names_inside[record].add((name, file))
                 self.report("a", file, 0, record, f"{record} {hexa(obj[2])}", f"{name} names a place inside the N64's "
                             "records; on the PC it is a variable of its own")
-            elif obj[0] == "R" and (offset or name not in RECORDS[record]["arrays"]):
+            elif obj[0] == "R" and (offset or name not in all_arrays(RECORDS[record])):
                 self.names_inside[record].add((name, file))
 
     @staticmethod
@@ -3147,7 +3202,25 @@ def path_controls(root: Path) -> int:
         say(bool(inside) and not wrong and not lost, "an array of RECORDS in overlay 4's memory, read while overlay 3 "
             "is loaded", f"{plural(len(inside), 'array')} of RECORDS lie in overlay 3's memory; taken as records with "
             f"overlays 1 and 3: {', '.join(wrong) or 'none'}; not taken with overlay 4: {', '.join(lost) or 'none'}")
-        # 2. a word of a switch's jump table is no address of data (the build.json names of data stand for the names
+        # 2. RECORDS' overlay arrays count only where their overlay is loaded: overlay 2's, collision names included,
+        # are their records with overlays 1 and 2, and not with overlay 4, which has other data at their addresses (a
+        # record of overlay 4's own, such as a "linked" one at 0x8014B730, is right there)
+        with_2 = port_calls.Decomp(root, "boot", False, (1, 2))
+        m2 = Memory(with_2, set())
+        of_2 = sorted((sym, name) for name, r in RECORDS.items() for sym in r.get("overlay arrays", {}).get(2, {}))
+
+        def taken_as(memory: Memory, sym: str, name: str) -> bool:
+            hit = memory.record_at(address_of(sym))
+            return hit is not None and hit[0] == name
+
+        lost_2 = [sym for sym, name in of_2 if not taken_as(m2, sym, name)]
+        wrong_2 = [sym for sym, name in of_2 if taken_as(m4, sym, name)]
+        named = m2.name("D_80150640_ovl2", True)[0][0] == "R"
+        say(bool(of_2) and not lost_2 and not wrong_2 and named, "an overlay array of RECORDS, read with and without "
+            "its overlay", f"{plural(len(of_2), 'array')} of overlay 2; not taken with overlays 1 and 2: "
+            f"{', '.join(lost_2) or 'none'}; taken with overlay 4: {', '.join(wrong_2) or 'none'}; the collision name "
+            f"D_80150640_ovl2 {'is' if named else 'is not'} a record")
+        # 3. a word of a switch's jump table is no address of data (the build.json names of data stand for the names
         # that C files use, so that the words that hold addresses of data give places)
         program = Program([], Memory(with_3, {n for n in with_3.symbols if _SYMBOL.match(n)}), with_3, False)
         code = with_3.code[3]
@@ -3167,7 +3240,7 @@ def path_controls(root: Path) -> int:
             f"{plural(kept, 'place')} of data kept from the other words")
     else:
         print("note: no set \"boot\" with overlays 1, 3 and 4 in tools/port_filelist.py: its two controls are left out")
-    # 3. the elements of runs: the range search gives what the pairwise search gave
+    # 4. the elements of runs: the range search gives what the pairwise search gave
     import random
     rng, differ, cases = random.Random(16), 0, 300
     stub = SimpleNamespace(memory=SimpleNamespace(words={}), record=lambda obj: None, n64_size={}, pc_symbols=[])
@@ -3188,7 +3261,7 @@ def path_controls(root: Path) -> int:
         differ += {k: list(dict.fromkeys(v)) for k, v in want.items() if v} != {k: v for k, v in got.items() if v}
     say(differ == 0, "the elements of small arrays, found by ranges", f"{cases} generated objects, "
         f"{differ} of them with other units than the pairwise search gives")
-    # 4. copies that would give an object runs without end stop at MOST_RUNS, and the object is named
+    # 5. copies that would give an object runs without end stop at MOST_RUNS, and the object is named
     w = Widths(stub)
     w.rows = {}
     obj = ("g", "D_80FFFF00")
@@ -3264,7 +3337,7 @@ def self_test(a) -> int:
                 path.unlink()
             else:
                 path.write_bytes(old)
-    print(f"port_layouts self-test: {len(CONTROLS)} controls, 4 controls of the set \"boot\"'s paths and an unchanged "
+    print(f"port_layouts self-test: {len(CONTROLS)} controls, 5 controls of the set \"boot\"'s paths and an unchanged "
           f"copy, {plural(bad, 'failure')} "
           f"({time.monotonic() - start:.0f} s)")
     return 1 if bad else 0

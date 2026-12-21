@@ -889,6 +889,12 @@ variables that hold them, their address fields, and one of two rules.
 Records are found by address, not by name: a file that calls the man `Obj` or reads him through a `char *` is checked
 like any other. The names in the table are the tool's own.
 
+A record's `"arrays"` lie in the main program's memory or in overlay 4's. Arrays in another overlay's memory go under
+`"overlay arrays"`, by overlay number: overlay 1's and 2's scene nodes, which the main program walks and draws as its
+own, and overlay 2's records that hold a node (`picture`, `quad`, `model`). They count only in a memory configuration
+that has their overlay loaded, because overlays that are never loaded together put other data at the same addresses.
+An array can go by its overlay's collision name, such as `D_80150640_ovl2`.
+
 ### Classes
 
 | Class | What is wrong |
