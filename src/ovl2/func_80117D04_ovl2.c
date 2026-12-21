@@ -30,6 +30,19 @@ typedef struct {
 void func_80110398_ovl2(s32);
 void func_80117A3C_ovl2(Obj *, Evt *);
 
+/* func_80117D04_ovl2 - name: applyWrestlerPath(index, wrestler, path, still)
+ *
+ * Applies one frame of a path record (D_8014B6B8) to opening wrestler index, a record of D_80106128. When still is
+ * 0, a hidden wrestler (+0x308 bit 0x80) whose idle frame count +0x2FC is 0 and whose +0x266 equals +0x268 comes into
+ * the scene (+0x308 = 4, his idle animation by setWrestlerIdleAnim, func_80110398_ovl2, and +0x30C = 1); any other
+ * hidden wrestler's frame +0x2F8 goes back to 0. Then a path whose step +0x14 is not negative moves on
+ * (stepWrestlerPath, func_80117A3C_ovl2), and the path's x, y, z (+4, +8, +0xC) and angle (+0x10) become the
+ * wrestler's place (+0x254 to +0x260).
+ *
+ * Worth knowing:
+ *   - updateWrestlerPaths (func_80117DA8_ovl2) calls it for each of the four wrestlers, with still 0.
+ *   - The path record starts with a number or a script's address (+0); the place follows it.
+ */
 void func_80117D04_ovl2(s32 arg0, Obj *arg1, Evt *arg2, s32 arg3) {
     if (arg3 == 0 && (arg1->unk308 & 0x80)) {
         if (arg1->unk2FC == 0) {
