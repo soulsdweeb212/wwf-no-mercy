@@ -85,6 +85,10 @@ extern u8 D_80106680;
  * Worth knowing:
  *   - The meanings of D_801056E0's values (-3, -4, -6) and of func_80014494's numbers are inferred to be screen
  *     modes and camera heights.
+ *   - Each frame it first hands func_80014E44 the 16 bits at +0x30A, the low half of the s32 state at +0x308, as the
+ *     draw group of his scene nodes: 0x80 keeps a wrestler who is not in the scene hidden, 4 shows him.
+ *   - The pose flags it gives func_80012130 are the byte at +0x301, the low byte of the 16-bit value at +0x300 that
+ *     overlay 2 writes (2: ease into a new animation, inferred).
  */
 void func_800E6274_ovl1(s32 arg0, s32 arg1) {
     Ent *p = &D_80106128[arg0];
