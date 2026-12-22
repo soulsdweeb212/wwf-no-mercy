@@ -6,7 +6,9 @@ typedef struct {
     u8 pad26[0x12];
 } Stable;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000AEC8 */
 s32 func_8000AEC8(s32, s32);
+#endif
 s32 func_801370FC_ovl3(s32);
 s32 func_801373E4_ovl3(s32);
 extern Stable D_800A9990[];

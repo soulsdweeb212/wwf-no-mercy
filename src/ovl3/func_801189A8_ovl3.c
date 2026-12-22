@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -13,8 +15,14 @@ typedef struct {
 #define gDPPipeSync(pkt) gDPNoParam(pkt, 0xE7)
 #define gDPLoadSync(pkt) gDPNoParam(pkt, 0xE6)
 #define gDPTileSync(pkt) gDPNoParam(pkt, 0xE8)
+#ifdef TARGET_PC
+/* PC: the image's address goes into the command whole, through port.h's port_dl_write_addr; the calls pass a pointer. */
+#define gDPSetTextureImage(pkt, f, s, w, i) \
+    port_dl_write_addr((Gfx *)(pkt), _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w)-1, 0, 12), i)
+#else
 #define gDPSetTextureImage(pkt, f, s, w, i) \
     GW(pkt, _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w)-1, 0, 12), i)
+#endif
 #define gDPSetTile(pkt, fmt, siz, line, tmem, tile, palette, cmt, maskt, shiftt, cms, masks, shifts) \
     GW(pkt, _SHIFTL(0xF5, 24, 8) | _SHIFTL(fmt, 21, 3) | _SHIFTL(siz, 19, 2) | _SHIFTL(line, 9, 9) | _SHIFTL(tmem, 0, 9), \
         _SHIFTL(tile, 24, 3) | _SHIFTL(palette, 20, 4) | _SHIFTL(cmt, 18, 2) | _SHIFTL(maskt, 14, 4) | _SHIFTL(shiftt, 10, 4) | \
@@ -60,16 +68,24 @@ typedef struct {
     s16 s1, t1;
 } TexBox;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E0680_ovl1 and the list D_8014A3B8 */
 s32 func_800E0680_ovl1(s32, s32 *, s32 *);
 extern u8 D_14A3B8[];
+#endif
 extern u8 D_8014A2A0[];
 extern u16 D_8014A62C[];
 extern Box D_8014A638[];
 extern TexBox D_8014A660[];
 
 void func_801189A8_ovl3(Gfx **arg0, s32 arg1) {
+#ifdef TARGET_PC
+    /* PC: the picture's texels and palette, as func_800E0680_ovl1 finds them, are pointers. */
+    u8 *tex;
+    u16 *pal;
+#else
     s32 tex;
     s32 pal;
+#endif
     Gfx *g = *arg0;
     Box *p;
     TexBox *q;
@@ -77,7 +93,12 @@ void func_801189A8_ovl3(Gfx **arg0, s32 arg1) {
     s32 w;
     s32 h;
 
+#ifdef TARGET_PC
+    /* PC: the list's address through port.h's port_dl_write_addr; the N64 writes its physical address D_14A3B8. */
+    port_dl_write_addr(g++, 0xDE000000, D_8014A3B8); /* DL: call the list D_8014A3B8 */
+#else
     GW(g++, 0xDE000000, D_14A3B8);
+#endif
     for (i = 0; i < 5; i++) {
         if (func_800E0680_ovl1(D_8014A62C[i], &tex, &pal) != 0) {
             if (arg1 < 0) {
@@ -97,7 +118,12 @@ void func_801189A8_ovl3(Gfx **arg0, s32 arg1) {
             }
             gDPLoadTextureBlock_4b(g++, tex, 2, w, h, 0, 2, 2, 0, 0, 0, 0);
             gDPPipeSync(g++);
+#ifdef TARGET_PC
+            /* PC: the vertices' address through port.h's port_dl_write_addr. */
+            port_dl_write_addr(g++, 0x01004008, D_8014A2A0); /* VTX: load the 4 vertices at D_8014A2A0 */
+#else
             GW(g++, 0x01004008, D_8014A2A0);
+#endif
             p = &D_8014A638[i];
             if (i < 3) {
                 q = &D_8014A660[0];

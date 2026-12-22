@@ -15,6 +15,34 @@ typedef struct {
 
 extern Save D_800A3E48;
 
+#ifdef TARGET_PC
+/* PC: the cursor is a Gfx * (pc_rules 3.12), an s32 on the N64. */
+void func_80120918_ovl3(Gfx **arg0, Obj *arg1) {
+    Gfx *g;
+    s32 n;
+    s32 x;
+
+    g = *arg0;
+    n = D_800A3E48.unk98[arg1->unk60 & 0x7F].unk0;
+    if (n != 0) {
+        if (n >= 7U) {
+            n = 5;
+        } else {
+            n--;
+        }
+        /* x is never used; the empty loop and this test are what is left of some drawing code */
+        if (arg1->unk60 & 0x80) {
+            x = n * 14;
+        } else {
+            x = n * 28;
+        }
+        while (n >= 0) {
+            n--;
+        }
+        *arg0 = g;
+    }
+}
+#else
 void func_80120918_ovl3(s32 *arg0, Obj *arg1) {
     s32 g;
     s32 n;
@@ -40,3 +68,4 @@ void func_80120918_ovl3(s32 *arg0, Obj *arg1) {
         *arg0 = g;
     }
 }
+#endif

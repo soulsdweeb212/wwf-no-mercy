@@ -5,7 +5,9 @@ typedef struct {
     s32 unk34;
 } S800AA050;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800DD740_ovl1 */
 u8 *func_800DD740_ovl1(s32);
+#endif
 extern S800AA050 D_800AA050;
 extern u16 D_80148B94[];
 extern u16 D_80148BB8[];

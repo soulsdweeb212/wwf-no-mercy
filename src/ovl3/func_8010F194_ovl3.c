@@ -24,8 +24,10 @@ extern S800BD930 D_800BD930;
 extern s32 D_80104CFC;
 extern s32 D_801582A8;
 extern Part *D_801590DC;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 and func_8010AD10_ovl3 */
 s32 func_801091F0_ovl3(void);
 s32 func_8010AD10_ovl3(s32);
+#endif
 s32 func_8010BDF0_ovl3(s32);
 s32 func_8010F170_ovl3(void);
 

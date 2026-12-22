@@ -1,14 +1,21 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
+#ifdef TARGET_PC
+/* PC: port_decls.h's MenuRange, the type of func_8011CE80_ovl3's x and y there. */
+typedef MenuRange Range;
+#else
 typedef struct {
     s32 min;
     s32 max;
 } Range;
+#endif
 
 typedef struct {
     s16 x, y, z;
@@ -32,16 +39,27 @@ typedef struct {
     char name[0x36];
 } Stable;
 
+#ifdef TARGET_PC
+/* PC: a text's entry is port_decls.h's TextSlot, which func_8011CD58_ovl3 and func_8011CE80_ovl3 take there. */
+typedef TextSlot Tex;
+#else
 typedef struct Tex Tex;
+#endif
 
 extern Stable D_800A99B4[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 (an s8) */
 s32 func_801091F0_ovl3(void);
+#endif
 void func_8000A3B8(Gfx **);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800DD6C4_ovl1 and func_800DF3BC_ovl1 */
 Tex *func_800DD6C4_ovl1(s32, s32);
 Tex *func_800DF3BC_ovl1(char *, s32);
+#endif
 void func_8011BD60_ovl3(Gfx *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8011CD58_ovl3 and func_8011CE80_ovl3 */
 s32 func_8011CD58_ovl3(Tex *, Range *, s32);
 void func_8011CE80_ovl3(Gfx **, Tex *, Range *, Range *, s32, s32);
+#endif
 
 void func_8011F4AC_ovl3(Gfx **arg0, Obj *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     Range x;
@@ -59,7 +77,12 @@ void func_8011F4AC_ovl3(Gfx **arg0, Obj *arg1, s32 arg2, s32 arg3, s32 arg4, s32
             tex = func_800DD6C4_ovl1(0xF1CA, 0x8230);
         }
     } else {
+#ifdef TARGET_PC
+        /* PC: the name goes to func_800DF3BC_ovl1 as a text's key (port_decls.h, MenuKey). */
+        tex = func_800DF3BC_ovl1(menu_key_text(D_800A99B4[arg3].name), 0x8230);
+#else
         tex = func_800DF3BC_ovl1(D_800A99B4[arg3].name, 0x8230);
+#endif
     }
     if (tex != NULL) {
         x.min = pos[4].x + arg4;

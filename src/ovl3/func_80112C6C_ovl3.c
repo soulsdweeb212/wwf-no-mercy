@@ -1,6 +1,8 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80007F94 (with byte pointers) */
 char *func_80007F94(char *, char *);
+#endif
 char *func_800096D0(char *, s32, s32);
 char *func_800080B8(char *, s32);
 u16 func_80009934(char *, s32, s32);
@@ -56,7 +58,12 @@ char *func_80112C6C_ovl3(char *out, s16 *arg1, s32 arg2) {
         if (w < width) {
             out = func_800080B8(out, width - w);
         }
+#ifdef TARGET_PC
+        /* PC: port_decls.h declares func_80007F94 with u8 pointers; this file's texts are char, the same bytes. */
+        out = (char *)func_80007F94((u8 *)out, (u8 *)buf);
+#else
         out = func_80007F94(out, buf);
+#endif
         if (id != 0) {
             out = func_800DD7E8_ovl1(out, id);
         }

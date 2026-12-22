@@ -1,4 +1,9 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 1's files name this overlay 3 variable D_8015B9E0_ovl3 (it lies where overlay 2 has memory of its
+ * own); overlay 3 uses the same name, so both reach one variable. */
+#define D_8015B9E0 D_8015B9E0_ovl3
+#endif
 
 typedef struct {
     s16 unk0;
@@ -80,7 +85,9 @@ s32 func_80142BA0_ovl3(Part *, s32);
 extern Menu D_8015AB98;
 extern Row D_8014F7AC[];
 extern u8 D_80106268[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80106638, a PadRecord: this file's Pad.unk6 is its pressed */
 extern Pad D_80106638;
+#endif
 extern s16 D_800457A4;
 extern s32 D_801507C8;
 extern s32 D_801507CC;
@@ -139,6 +146,20 @@ s32 func_80142CAC_ovl3(void) {
                     c &= ~0xF;
                 }
             } else if (!(p->unk62 & 0xC0)) {
+#ifdef TARGET_PC
+                /* PC: D_80106638 is a PadRecord; this file's Pad.unk6 (+0x06) is its pressed. */
+                if (D_80106638.pressed & 8) {
+                    c -= 0x10;
+                    if (c < 0) {
+                        c += 0x30;
+                    }
+                } else if (D_80106638.pressed & 4) {
+                    c += 0x10;
+                    if (c >= 0x30) {
+                        c -= 0x30;
+                    }
+                }
+#else
                 if (D_80106638.unk6 & 8) {
                     c -= 0x10;
                     if (c < 0) {
@@ -150,6 +171,7 @@ s32 func_80142CAC_ovl3(void) {
                         c -= 0x30;
                     }
                 }
+#endif
             }
             if (colours[p->unk4C] != c) {
                 colours[p->unk4C] = c;
@@ -162,6 +184,12 @@ s32 func_80142CAC_ovl3(void) {
         if (row->unk4 >= 2 && (D_80106638.unk8 & 0x330)) {
             old = p->u.s.unk78;
             /* i is not set on this path, as in the ROM */
+#ifdef TARGET_PC
+            /* PC: this path reads i before anything sets it: on the N64 the register s1 as the caller left it. Nothing
+             * calls this function (no jal, j or address of it in the ROM, inferred), so no caller says what s1 holds:
+             * the PC stops here if the path is ever reached. */
+            port_fatal("func_80142CAC_ovl3: path 9 reads the caller's register s1, which the PC does not have");
+#endif
             do {
                 if (D_80106638.unk8 & 0x220) {
                     if (--p->u.s.unk78 < 0) {

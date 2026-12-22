@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 typedef struct {
     s32 min;

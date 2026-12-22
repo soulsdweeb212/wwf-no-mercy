@@ -102,7 +102,9 @@ extern Pads D_8009ED20;
 extern u16 D_800BD4D0[];
 extern u8 D_800A9358[];
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000AEC8 */
 s32 func_8000AEC8(s32, s32);
+#endif
 s32 func_80036110(void);
 void func_80134698_ovl3(s32, s32, s32);
 void func_80134760_ovl3(s32, s32, s32);

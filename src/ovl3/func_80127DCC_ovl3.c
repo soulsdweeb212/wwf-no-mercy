@@ -1,20 +1,32 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
+#ifdef TARGET_PC
+/* PC: Range is port_decls.h's MenuRange, which the functions declared there take. */
+typedef MenuRange Range;
+#else
 typedef struct {
     s32 min;
     s32 max;
 } Range;
+#endif
 
+#ifdef TARGET_PC
+/* PC: Pos is a point of a part's box, port_decls.h's MenuPoint, which the functions declared there take. */
+typedef MenuPoint Pos;
+#else
 typedef struct {
     s16 x, y, s, t;
 } Pos;
+#endif
 
 typedef struct {
     s32 unk0;
@@ -46,6 +58,15 @@ extern u8 *D_80106510;
 u8 *func_8000A830(s32, s32);
 void func_8000A3B8(Gfx **);
 void func_800DAC40_ovl1(s32, Range *, Range *);
+#ifdef TARGET_PC
+/* PC: port_decls.h declares func_800DD740_ovl1, func_800DF3BC_ovl1, func_800E06D8_ovl1, func_8011CE80_ovl3,
+ * func_80122B40_ovl3 and func_8013DD9C_ovl3. func_80127120_ovl3 returns a u8 pointer, as its definition does. */
+void func_8011BD60_ovl3(Gfx *, s32, s32);
+void func_8011CA60_ovl3(Gfx **, Range *, Range *, s32, s32, s32, s32);
+u8 *func_80127120_ovl3(s32);
+s32 func_80127880_ovl3(s32, s32);
+void func_801278DC_ovl3(Gfx **, Part *, s32, s32, s32, s32);
+#else
 u8 *func_800DD740_ovl1(s32);
 s32 func_800DF3BC_ovl1(u8 *, s32);
 s32 func_800E06D8_ovl1(Gfx **, s32);
@@ -57,6 +78,7 @@ u8 *func_80127120_ovl3(s32);
 s32 func_80127880_ovl3(s32, s32);
 void func_801278DC_ovl3(Gfx **, Part *, s32, s32, s32, s32);
 s32 func_8013DD9C_ovl3(s32);
+#endif
 
 void func_80127DCC_ovl3(Gfx **arg0, Part *arg1) {
     Range x;
@@ -68,19 +90,90 @@ void func_80127DCC_ovl3(Gfx **arg0, Part *arg1) {
     s32 w;
     s32 flags;
     s32 id;
+#ifdef TARGET_PC
+    /* PC: the text is a key (port_decls.h, MenuKey): the address of its characters, or a number drawn as digits,
+     * which the N64 keeps in the same u8 pointer; 0 is no text. */
+    MenuKey text;
+#else
     u8 *text;
+#endif
     s32 kind;
     s32 scale;
     s32 count;
     s32 s;
     s32 pic;
+#ifdef TARGET_PC
+    /* PC: the drawn text's entry is a TextSlot (an s32 on the N64). */
+    TextSlot *tex;
+#else
     s32 tex;
+#endif
 
     flags = 0x8030;
     g = *arg0;
     p = arg1->unk68->unk4;
     id = arg1->unk60 & 0xFF7F;
     kind = -1;
+#ifdef TARGET_PC
+    /* PC: each text becomes its key (port_decls.h, MenuKey): an address through menu_key_text, or through
+     * menu_key_text_or_none where it can be NULL (func_80127120_ovl3, and the pointer D_80106510, which overlay 1
+     * sets at run time), and a number tagged 0xC0000000 through menu_key_number; 0 is no text. The block holds the
+     * whole statement, so that each version keeps its braces. */
+    text = 0;
+    if (id >= 0x510D && id <= 0x5110) {
+        text = menu_key_text_or_none(func_80127120_ovl3(id));
+    } else {
+        switch (id) {
+        case 0x5100:
+            text = menu_key_text(func_8000A830(arg1->unk62 & 0xFFF, (arg1->unk62 >> 12) & 3));
+            break;
+        case 0x5101:
+            text = menu_key_text_or_none(D_80106510);
+            break;
+        case 0x5102:
+            text = menu_key_text(D_80105E18);
+            break;
+        case 0x5103:
+            text = menu_key_text(D_80105E3A);
+            break;
+        case 0x5104:
+            text = menu_key_number(arg1->unk74);
+            if (arg1->unk74 >= 0x60) {
+                text = menu_key_text(func_800DD740_ovl1(0xF316));
+            } else {
+                flags |= 0x800;
+            }
+            kind = 0;
+            break;
+        case 0x5105:
+            text = menu_key_number(arg1->unk74);
+            if (arg1->unk74 >= 0x19B) {
+                text = menu_key_text(func_800DD740_ovl1(0xF316));
+            } else {
+                flags |= 0x840;
+            }
+            kind = 1;
+            break;
+        case 0x5106:
+            kind = 2;
+            break;
+        case 0x5107:
+            kind = 3;
+            break;
+        case 0x5108:
+            kind = 4;
+            break;
+        case 0x5109:
+            kind = 5;
+            break;
+        case 0x510A:
+            kind = 6;
+            break;
+        default:
+            return;
+        }
+    }
+#else
     text = NULL;
     if (id >= 0x510D && id <= 0x5110) {
         text = func_80127120_ovl3(id);
@@ -135,11 +228,19 @@ void func_80127DCC_ovl3(Gfx **arg0, Part *arg1) {
             return;
         }
     }
+#endif
     scale = 0;
     if (kind >= 0) {
+#ifdef TARGET_PC
+        /* PC: the character's text as a key, as above. */
+        if (kind != 6 && text == 0) {
+            text = menu_key_text(func_800DD740_ovl1(func_80127880_ovl3(kind, arg1->unk74)));
+        }
+#else
         if (kind != 6 && text == NULL) {
             text = func_800DD740_ovl1(func_80127880_ovl3(kind, arg1->unk74));
         }
+#endif
         if (arg1->unk62 != 0) {
             scale = -arg1->unk48;
             if (scale <= 0) {
@@ -196,6 +297,20 @@ void func_80127DCC_ovl3(Gfx **arg0, Part *arg1) {
     if (count < 20) {
         s = s * count / 20;
     }
+#ifdef TARGET_PC
+    /* PC: the text is already a key, as above, so the test is against 0; the block holds the whole statement. */
+    if (scale != 0) {
+        func_801278DC_ovl3(&g, arg1, scale, kind, w, s);
+    } else if (text != 0) {
+        tex = func_800DF3BC_ovl1(text, flags);
+        if (tex != 0) {
+            func_8000A3B8(&g);
+            x.max -= 4;
+            x.min = p[4].x;
+            func_8011CE80_ovl3(&g, tex, &x, &y, 0, s);
+        }
+    }
+#else
     if (scale != 0) {
         func_801278DC_ovl3(&g, arg1, scale, kind, w, s);
     } else if (text != NULL) {
@@ -207,5 +322,6 @@ void func_80127DCC_ovl3(Gfx **arg0, Part *arg1) {
             func_8011CE80_ovl3(&g, tex, &x, &y, 0, s);
         }
     }
+#endif
     *arg0 = g;
 }

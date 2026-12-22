@@ -11,7 +11,16 @@ typedef struct {
 
 u8 *func_800E6DDC_ovl1(s32);
 u8 *func_80141A78_ovl3(s32, u8 *);
+#ifdef TARGET_PC
+/* PC: D_8014F7B0 is no variable of its own: it is the table D_8014F7AC (20 rows of 10 bytes in overlay 3's data) seen
+ * from its 5th byte, so this file's row i, fields unk2 to unk5, is bytes 6 to 9 of the table's row i. Overlay 4 uses
+ * 0x8014F7B0 for a variable of its own, so on the PC this file reaches the table through D_8014F7AC (pc_rules 3.8 and
+ * 3.9). Row's fields are all single bytes, so the table's bytes can be read as Rows from any place. */
+extern u8 D_8014F7AC[20 * 10];
+#define D_8014F7B0 ((Row *)&D_8014F7AC[4])
+#else
 extern Row D_8014F7B0[];
+#endif
 extern u8 D_8014E3DC[];
 
 void func_80141D50_ovl3(s32 arg0, s32 arg1, u8 *arg2) {

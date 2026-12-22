@@ -56,20 +56,21 @@ void func_800EA5D0_ovl1(s32);
 s32 func_800EA5F0_ovl1(void);
 void func_800EF258_ovl1(void);
 void func_800F2860_ovl1(s16);
-#ifdef TARGET_PC
-/* PC: func_801091F0_ovl3 returns an s8, as its definition does. */
-s8 func_801091F0_ovl3(void);
-#else
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 (an s8, as its definition returns) */
 s32 func_801091F0_ovl3(void);
 #endif
 void func_801100B4_ovl3(s32);
 void func_8012D2EC_ovl3(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80130B38_ovl3 (its PC definition returns the next state) */
 s32 func_80130B38_ovl3(s32, void *);
+#endif
 void func_801392F0_ovl3(void);
 s32 func_8013B24C_ovl3(s32, s32, s32, s32, s32);
 void func_801409E0_ovl3(s32, s32, s32);
 void func_8014419C_ovl3(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80144FE0_ovl3 (its definition takes an s16) */
 s32 func_80144FE0_ovl3(s32);
+#endif
 void func_801453D4_ovl3(void);
 void func_80145FC4_ovl3(void *);
 extern s32 D_800457A0;

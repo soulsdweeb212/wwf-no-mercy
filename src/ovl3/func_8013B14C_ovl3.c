@@ -18,13 +18,17 @@ typedef struct {
 } Unk800A5FB8;
 
 Ent *func_8013B0A4_ovl3();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000AE38 */
 s32 func_8000AE38(s32);
+#endif
 void func_801347B0_ovl3(s32, s32, s32);
 void func_80134800_ovl3(s32, s32, s32);
 void func_80133FBC_ovl3(void);
 void func_80135728_ovl3(s32);
 void func_80136784_ovl3(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80144FE0_ovl3 */
 s32 func_80144FE0_ovl3(s32);
+#endif
 extern S800A9478 D_800A9478;
 extern s32 D_800A4038[];
 extern s32 D_800A8958[];

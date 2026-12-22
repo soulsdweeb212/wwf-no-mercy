@@ -1,4 +1,13 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 4 uses 0x8016B920 and 0x8015961C for variables of its own; overlay 3's are D_8016B920_ovl3 and
+ * D_8015961C_ovl3 (pc_rules 3.9; port_decls.h says what the N64 reads there). Overlay 1's files name the overlay 3
+ * variable D_8015832C_ovl3 (it lies where overlay 2 has memory of its own); overlay 3 uses the same name, so both
+ * reach one variable. */
+#define D_8016B920 D_8016B920_ovl3
+#define D_8015961C D_8015961C_ovl3
+#define D_8015832C D_8015832C_ovl3
+#endif
 
 typedef struct {
     u8 pad0[0x104];
@@ -38,7 +47,9 @@ extern S800A945C D_800A945C;
 extern S800A1974 D_800A1974;
 extern s16 D_8015832C;
 void func_800E665C_ovl1(s32, u16, s32, u16, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 */
 s32 func_801091F0_ovl3(void);
+#endif
 s32 func_80138360_ovl3(void);
 s32 func_80139A44_ovl3(s32);
 void func_8012D2EC_ovl3(s32);

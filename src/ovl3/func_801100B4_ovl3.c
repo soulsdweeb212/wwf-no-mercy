@@ -40,7 +40,9 @@ extern S800A8958 D_800A8958;
 extern S800A945C D_800A945C;
 extern Game D_800A9478;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8010AD10_ovl3 */
 s32 func_8010AD10_ovl3(s32);
+#endif
 s32 func_8010ADC4_ovl3(u32);
 s32 func_8010ADF4_ovl3(u32);
 

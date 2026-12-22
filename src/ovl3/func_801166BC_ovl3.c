@@ -1,14 +1,22 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
 typedef struct {
     u32 w0, w1;
 } Gfx;
+#endif
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define gDPWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (b); }
+#ifdef TARGET_PC
+/* PC: the image's address goes into the command whole, through port.h's port_dl_write_addr; the calls pass a pointer. */
+#define gDPSetTextureImage(pkt, f, s, w, i) \
+    port_dl_write_addr((Gfx *)(pkt), _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w)-1, 0, 12), i)
+#else
 #define gDPSetTextureImage(pkt, f, s, w, i) gDPWords(pkt, _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w)-1, 0, 12), (u32)(i))
+#endif
 #define gDPNoParam(pkt, c) gDPWords(pkt, _SHIFTL(c, 24, 8), 0)
 #define gDPSetTile(pkt, fmt, siz, line, tmem, tile, palette, cmt, maskt, shiftt, cms, masks, shifts) \
     gDPWords(pkt, _SHIFTL(0xF5, 24, 8) | _SHIFTL(fmt, 21, 3) | _SHIFTL(siz, 19, 2) | _SHIFTL(line, 9, 9) | _SHIFTL(tmem, 0, 9), \
@@ -30,11 +38,18 @@ typedef struct {
     gDPSetTileSize(pkt, 0, 0, 0, ((width) - 1) << 2, ((height) - 1) << 2); \
 }
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares the texture D_80148BEC */
 extern u8 D_148BEC[]; /* physical address of D_80148BEC */
+#endif
 
 void func_801166BC_ovl3(Gfx **arg0) {
     Gfx *dl = *arg0;
 
+#ifdef TARGET_PC
+    /* PC: the texture by its address in memory; the N64 names it by its physical address. */
+    gDPLoadTextureBlock_4b(dl++, D_80148BEC, 2, 16, 32, 0, 0, 0, 0, 0, 0, 0);
+#else
     gDPLoadTextureBlock_4b(dl++, D_148BEC, 2, 16, 32, 0, 0, 0, 0, 0, 0, 0);
+#endif
     *arg0 = dl;
 }

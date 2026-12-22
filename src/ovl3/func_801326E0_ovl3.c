@@ -1,4 +1,10 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 1's files name these overlay 3 variables D_8015832C_ovl3 and D_8015B9E0_ovl3 (they lie where overlay 2
+ * has memory of its own); overlay 3 uses the same names, so both reach one variable each. */
+#define D_8015832C D_8015832C_ovl3
+#define D_8015B9E0 D_8015B9E0_ovl3
+#endif
 
 typedef struct {
     s16 unk0;
@@ -112,13 +118,22 @@ extern s32 D_80158344;
 extern s32 D_8015B818[2];
 
 void func_800E3E64_ovl1(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 */
 s32 func_801091F0_ovl3(void);
+#endif
 void func_8012EC60_ovl3(s32);
 s32 func_8012EE3C_ovl3(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80130124_ovl3 */
 s32 func_80130124_ovl3(s32);
+#endif
 s32 func_80130888_ovl3(void);
 s32 func_801320B0_ovl3(s32);
+#ifdef TARGET_PC
+/* PC: the definition's type (src/ovl3/func_80132430_ovl3.c): two parameters. */
+void func_80132430_ovl3(s32 mode, s32 value);
+#else
 void func_80132430_ovl3(s32);
+#endif
 s32 func_801324E8_ovl3(s32, s32);
 void func_80132628_ovl3(void);
 void func_801337A8_ovl3(s32);
@@ -221,7 +236,13 @@ s32 func_801326E0_ovl3(s32 arg0) {
     case 0x642:
         D_80091C88 = D_800A946F;
         D_80097EC8 = D_800AA084;
+#ifdef TARGET_PC
+        /* PC: the N64 call leaves a1 as it was (asm: no write of a1 before the jal at 0x80132A98). For a mode of 0,
+         * func_80132430_ovl3 sets value from each entry before it reads it, so 0 stands for that register here. */
+        func_80132430_ovl3(0, 0);
+#else
         func_80132430_ovl3(0);
+#endif
         r = func_80130888_ovl3();
         D_8015832C = 0;
         func_800E3E64_ovl1();

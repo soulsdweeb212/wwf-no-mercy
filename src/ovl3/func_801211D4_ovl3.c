@@ -32,9 +32,41 @@ typedef struct {
 } Save;
 
 extern Save D_800BD4D0;
+#ifdef TARGET_PC
+/* PC: the cursor is a Gfx * (pc_rules 3.12), which these two take by its address, as their definitions do. */
+void func_8012C85C_ovl3(Gfx **, Obj *, s32, s32);
+void func_8011E2B4_ovl3(Gfx **, s32, s32, s32, Range *, Range *);
+#else
 void func_8012C85C_ovl3(s32 *, Obj *, s32, s32);
 void func_8011E2B4_ovl3(s32 *, s32, s32, s32, Range *, Range *);
+#endif
 
+#ifdef TARGET_PC
+/* PC: the cursor is a Gfx * (pc_rules 3.12), an s32 on the N64 (the functions it calls write a whole pointer through &g). */
+void func_801211D4_ovl3(Gfx **arg0, Obj *arg1) {
+    Range x;
+    Range y;
+    Gfx *g;
+    s32 i;
+    s32 n;
+
+    g = *arg0;
+    n = arg1->unk61;
+    for (i = 0; i < 4; i++) {
+        if (D_800BD4D0.unkDA[n + i].unk0 != 0) {
+            func_8012C85C_ovl3(&g, arg1, n + i, 0x81);
+        }
+    }
+    if (arg1->unk62 >= 5) {
+        x.min = arg1->unk68->unk4[12].x;
+        x.max = arg1->unk68->unk4[13].x;
+        y.min = arg1->unk68->unk4[12].y - 0x26;
+        y.max = y.min + 0x98;
+        func_8011E2B4_ovl3(&g, n, 4, arg1->unk62, &x, &y);
+    }
+    *arg0 = g;
+}
+#else
 void func_801211D4_ovl3(s32 *arg0, Obj *arg1) {
     Range x;
     Range y;
@@ -58,3 +90,4 @@ void func_801211D4_ovl3(s32 *arg0, Obj *arg1) {
     }
     *arg0 = g;
 }
+#endif

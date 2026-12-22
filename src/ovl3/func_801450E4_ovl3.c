@@ -114,7 +114,13 @@ void func_801450E4_ovl3(Part *part, s32 id, s32 arg2) {
     p[15].unk44 = p[16].unk44;
     p[15].unk74 = p[15].unk40;
     p[15].unk76 = p[15].unk44;
+#ifdef TARGET_PC
+    /* PC: the row of D_8014BA98 that part->unk68 points at, by pointer subtraction; the N64 subtracts the two
+     * addresses as u32s and divides by the row's size. */
+    n = part->unk68 - D_8014BA98;
+#else
     n = ((u32)part->unk68 - (u32)D_8014BA98) / sizeof(Sub);
+#endif
     p[15].unk4A &= 0xFFF0;
     func_8010791C_ovl3(q, -4);
     if (id == 0xF451) {

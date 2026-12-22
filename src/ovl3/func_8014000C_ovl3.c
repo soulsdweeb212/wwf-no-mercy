@@ -24,7 +24,9 @@ extern s32 D_800A4038[4];
 extern s32 D_800A8958[4];
 extern s16 D_80105EA0[4];
 extern s8 D_80105A30[4];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 (group 1's section: it returns an s8) */
 s32 func_801091F0_ovl3(void);
+#endif
 
 s32 func_8014000C_ovl3(void) {
     Menu *m = &D_8015A6B8;

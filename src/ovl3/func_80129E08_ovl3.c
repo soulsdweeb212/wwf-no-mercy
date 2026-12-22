@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
@@ -39,9 +41,16 @@ extern u8 *D_80105B64;
 extern u16 *D_801064A8;
 extern u16 D_8014E1AC[];
 
+#ifdef TARGET_PC
+/* PC: port_decls.h declares func_800DD740_ovl1. func_80129144_ovl3 takes the text as a key (port_decls.h, MenuKey),
+ * as its definition does. */
+void func_8011EBB0_ovl3(Gfx **, s32, s32, s32, s32, s32);
+void func_80129144_ovl3(Gfx **gfx, Pos *points, s32 last, MenuKey text, s32 width, s32 offsetY, s32 flags);
+#else
 s32 func_800DD740_ovl1(s32);
 void func_8011EBB0_ovl3(Gfx **, s32, s32, s32, s32, s32);
 void func_80129144_ovl3(Gfx **, Pos *, s32, s32, s32, s32, s32);
+#endif
 void func_80129320_ovl3(Gfx **, Part *, s32, u8, s32, s32);
 void func_80129438_ovl3(Gfx **, Part *, s32, u8, s32, s32);
 void func_80129750_ovl3(Gfx **, Part *, s32, s32, s32);
@@ -53,6 +62,20 @@ void func_80129E08_ovl3(Gfx **arg0, Part *arg1, s32 arg2) {
     Gfx *g;
     Pos *p;
     s32 kind;
+#ifdef TARGET_PC
+    /* PC: the N64 code reads color, and row in case 0x5900, without setting them, as the ROM does. color is a stack
+     * word that no instruction of this function writes (lw 0x3C(sp)): the PC takes 0 (inferred). row is s2, which
+     * holds the caller's s2: func_80106B14_ovl3, the only caller, keeps its cursor's address there (addu s2, a0,
+     * zero), an address that is negative as an s32, so the test row < 0 skips every pass of the loop. The PC starts
+     * row at -1 to skip them too (0, which the port's -ftrivial-auto-var-init=zero would give, draws row 0). */
+    s32 color = 0;
+    s32 t;
+    s32 n;
+    s32 rows;
+    s32 i;
+    s32 j;
+    s32 row = -1;
+#else
     s32 color; /* never set */
     s32 t;
     s32 n;
@@ -60,6 +83,7 @@ void func_80129E08_ovl3(Gfx **arg0, Part *arg1, s32 arg2) {
     s32 i;
     s32 j;
     s32 row;
+#endif
     s32 dy;
     s32 flags;
 
@@ -72,13 +96,23 @@ void func_80129E08_ovl3(Gfx **arg0, Part *arg1, s32 arg2) {
         flags = (arg2 == 6) * 4;
         func_8012990C_ovl3(&g, arg1, 0x5800, 0, flags);
         func_80129C90_ovl3(&g, arg1, 1);
+#ifdef TARGET_PC
+        /* PC: the character's text is an address, which the key holds whole (port_decls.h, MenuKey). */
+        func_80129144_ovl3(&g, p + 12, 1, menu_key_text(func_800DD740_ovl1(D_8014E1AC[arg2])), 0x90, 0, 0x8033);
+#else
         func_80129144_ovl3(&g, p + 12, 1, func_800DD740_ovl1(D_8014E1AC[arg2]), 0x90, 0, 0x8033);
+#endif
         break;
     case 0x5900:
         if (arg1->unk48 == 0 || arg1->unk62 != 0) {
             func_8012990C_ovl3(&g, arg1, 0x5800, 0, 1);
             func_80129C90_ovl3(&g, arg1, 1);
+#ifdef TARGET_PC
+            /* PC: the character's text as a key, as above. */
+            func_80129144_ovl3(&g, p + 12, 2, menu_key_text(func_800DD740_ovl1(0xF2A3 + arg2)), 0x90, 0, 0x8033);
+#else
             func_80129144_ovl3(&g, p + 12, 2, func_800DD740_ovl1(0xF2A3 + arg2), 0x90, 0, 0x8033);
+#endif
         }
         if (arg1->unk76 > 8) {
             rows = 8;

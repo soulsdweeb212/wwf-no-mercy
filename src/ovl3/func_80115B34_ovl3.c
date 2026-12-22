@@ -1,8 +1,10 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
 typedef struct {
     u32 w0, w1;
 } Gfx;
+#endif
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))
 #define gImmp1(pkt, c, p0) { Gfx *_g = (Gfx *)(pkt); _g->w0 = _SHIFTL(c, 24, 8); _g->w1 = (u32)(p0); }
@@ -13,7 +15,9 @@ typedef struct {
     gImmp1(pkt, 0xE1, (_SHIFTL(s, 16, 16) | _SHIFTL(t, 0, 16))); \
     gImmp1(pkt, 0xF1, (_SHIFTL(dsdx, 16, 16) | _SHIFTL(dtdy, 0, 16))); }
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E0AF0_ovl1 */
 s32 func_800E0AF0_ovl1(Gfx **, s32, s32, s32);
+#endif
 
 void func_80115B34_ovl3(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3) {
     Gfx *dl = *arg0;

@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 typedef struct {
     s32 min;
@@ -45,7 +47,9 @@ typedef struct {
 extern u16 D_8015B8A0[];
 extern Game D_800A9478;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E06D8_ovl1 */
 s32 func_800E06D8_ovl1(Gfx **, s32);
+#endif
 void func_800DAC40_ovl1(s32, Range *, Range *);
 void func_8011BD60_ovl3(Gfx *, s32, s32);
 void func_8011CA60_ovl3(Gfx **, Range *, Range *, s32, s32, s32, s32);

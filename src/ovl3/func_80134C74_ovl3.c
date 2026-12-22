@@ -1,4 +1,10 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 4 uses 0x80150520 and 0x80150680 for variables of its own; overlay 3's are D_80150520_ovl3 and
+ * D_80150680_ovl3. */
+#define D_80150520 D_80150520_ovl3
+#define D_80150680 D_80150680_ovl3
+#endif
 
 typedef struct {
     u8 pad0[0x114];
@@ -36,11 +42,16 @@ typedef struct {
     u8 unk4[4];
 } S8009ED20;
 
+#ifdef TARGET_PC
+/* PC: the rows of D_80150520 and D_80150680 are port_decls.h's SurvivalRow. */
+typedef SurvivalRow Row;
+#else
 typedef struct {
     u16 id;
     u16 costume;
     u16 flags;
 } Row;
+#endif
 
 typedef struct {
     s16 unk0;
@@ -52,8 +63,10 @@ typedef struct {
 
 void bzero(void *, s32);
 s32 func_80036110(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800D9AB0_ovl1 and func_8000BAD8 */
 u8 func_800D9AB0_ovl1(s32, s16, s16);
 void func_8000BAD8(s32, s32, E80097FE0 *);
+#endif
 extern E80097FE0 D_80097FE0[];
 extern Game D_800A9478;
 extern S800A5FB8 D_800A5FB8;
@@ -65,8 +78,10 @@ extern u8 D_800A9358[];
 extern s32 D_800A4038[];
 extern s32 D_800A8958[];
 extern s32 D_800457AC;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80150520_ovl3 and D_80150680_ovl3 */
 extern Row D_80150520[];
 extern Row D_80150680[];
+#endif
 extern Rank D_80150780[];
 
 /* the order of the 101 wrestlers of the survival match: two shuffled lists, and the hidden ones at 20, 30 .. 100 */
@@ -178,7 +193,12 @@ void func_80134C74_ovl3(void) {
         }
     }
     for (i = 0; i < 0x65; i++) {
+#ifdef TARGET_PC
+        /* PC: func_8000BAD8 takes the record of 0x114 bytes as bytes (port_decls.h). */
+        func_8000BAD8(D_800BD4D0[i], D_800A9358[i], D_80097FE0[i].pad0);
+#else
         func_8000BAD8(D_800BD4D0[i], D_800A9358[i], &D_80097FE0[i]);
+#endif
         if (D_800A98C8.unk18[i] == 0) {
             if (i < 6) {
                 D_800A98C8.unk18[i] = 0;

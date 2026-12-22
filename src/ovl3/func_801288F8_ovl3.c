@@ -29,6 +29,36 @@ typedef struct {
 
 extern Game D_800A9478;
 
+#ifdef TARGET_PC
+/* PC: port_decls.h declares func_800E06D8_ovl1. func_8011CA60_ovl3 takes the cursor as a Gfx pointer, as its
+ * definition does. */
+void func_800DAC40_ovl1(s32, Range *, Range *);
+void func_8011CA60_ovl3(Gfx **gfx, Range *x, Range *y, s32 s0, s32 t0, s32 s1, s32 t1);
+
+/* PC: the cursor is a Gfx pointer (an s32 on the N64). */
+void func_801288F8_ovl3(Gfx **gfx, Part *part) {
+    Range x;
+    Range y;
+    Range r;
+    Gfx *g;
+
+    g = *gfx;
+    if (func_800E06D8_ovl1(&g, 0x53) != NULL) {
+        x.min = part->unk68->unk4[2].x;
+        y.min = part->unk68->unk4[2].y;
+        x.max = part->unk68->unk4[3].x;
+        y.max = part->unk68->unk4[3].y;
+        func_800DAC40_ovl1(D_800A9478.unk108, &x, &y);
+        r.min = x.min;
+        r.max = part->unk68->unk4[10].x;
+        func_8011CA60_ovl3(&g, &r, &y, 0, 0, 0x10, 0x10);
+        r.min = part->unk68->unk4[11].x;
+        r.max = x.max;
+        func_8011CA60_ovl3(&g, &r, &y, 0x70, 0, 0x80, 0x10);
+    }
+    *gfx = g;
+}
+#else
 s32 func_800E06D8_ovl1(s32 *, s32);
 void func_800DAC40_ovl1(s32, Range *, Range *);
 void func_8011CA60_ovl3(s32 *, Range *, Range *, s32, s32, s32, s32);
@@ -55,3 +85,4 @@ void func_801288F8_ovl3(s32 *arg0, Part *arg1) {
     }
     *arg0 = g;
 }
+#endif

@@ -115,8 +115,14 @@ extern Def D_8014DFC8[0x2B];
 extern Menu D_80158360[0x2B];
 extern S800A945C D_800A945C;
 extern S800A1974 D_800A1974;
+#ifdef TARGET_PC
+/* PC: port_decls.h declares D_800BD94C, an address (8 bytes here), and func_800015B4. The word at +4 of D_800BD94C
+ * that this file clears is its own variable, D_800BD950, as func_80108C54_ovl3 names it. */
+extern s32 D_800BD950;
+#else
 extern S800BD94C D_800BD94C;
 void func_800015B4(void *, s32, f32, f32, f32);
+#endif
 void func_8000161C(void *);
 void func_80001684(void *, s32);
 void func_80035D50(f32 (*)[4], f32, f32, f32, f32, f32, f32, f32);
@@ -200,5 +206,9 @@ void func_801067B4_ovl3(void) {
     }
     D_800A945C.unk5 = -1;
     D_800A1974.unk24BD = 0;
+#ifdef TARGET_PC /* PC: the word after D_800BD94C, as above */
+    D_800BD950 = 0;
+#else
     D_800BD94C.unk4 = 0;
+#endif
 }

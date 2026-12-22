@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
@@ -28,8 +30,14 @@ typedef struct {
 } Obj;
 
 extern u16 D_80147F76;
+#ifdef TARGET_PC
+/* PC: func_8011E804_ovl3's first parameter is a u8, as in its definition (andi a0, 0xFF), so that the call narrows the
+ * number as the N64's callee does. port_decls.h declares func_800E06D8_ovl1. */
+void func_8011E804_ovl3(u8, Box *);
+#else
 s32 func_800E06D8_ovl1(Gfx **, s32);
 void func_8011E804_ovl3(s32, Box *);
+#endif
 void func_8011E83C_ovl3(Gfx **, Box *, s32);
 
 void func_8011E9C0_ovl3(Gfx **arg0, Obj *arg1) {

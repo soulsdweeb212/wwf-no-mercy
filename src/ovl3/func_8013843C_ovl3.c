@@ -1,4 +1,8 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 4 uses 0x801500E0 for a variable of its own; overlay 3's is D_801500E0_ovl3. */
+#define D_801500E0 D_801500E0_ovl3
+#endif
 
 typedef struct {
     u8 pad0[0x104];
@@ -39,7 +43,9 @@ typedef struct {
     Fall unk68[1];
 } S800A8458;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 */
 s32 func_801091F0_ovl3(void);
+#endif
 s32 func_80036110(void);
 s32 func_8000AD94(s32, s32);
 void func_80137E40_ovl3(void);

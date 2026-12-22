@@ -9,7 +9,9 @@ typedef struct Game {
 
 extern Game D_800A9478;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 */
 s32 func_801091F0_ovl3();
+#endif
 s32 func_8010BDF0_ovl3(s32);
 
 s32 func_8010B1C8_ovl3(s32 arg0) {

@@ -1,14 +1,25 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 4 uses 0x8014FCF8 for a variable of its own; overlay 3's is D_8014FCF8_ovl3. */
+#define D_8014FCF8 D_8014FCF8_ovl3
+#endif
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
+#ifdef TARGET_PC
+/* PC: port_decls.h's MenuRange (two s32s), the type of the ranges that func_8011E2B4_ovl3 and func_8011CA60_ovl3 take. */
+typedef MenuRange Range;
+#else
 typedef struct {
     s32 min;
     s32 max;
 } Range;
+#endif
 
 typedef struct {
     s16 x, y, z;
@@ -34,12 +45,21 @@ typedef struct {
 #define MINI(a, b) ((a) < (b) ? (a) : (b))
 #define TXL2WORDS_4b(t) MAXI(1, ((t) / 16))
 #define CALC_DXT_4b(w) (((1 << 11) + TXL2WORDS_4b(w) - 1) / TXL2WORDS_4b(w))
+#ifdef TARGET_PC
+/* PC: the image's address goes into the command whole, through port.h's port_dl_write_addr; the call passes a pointer. */
+#define SETTIMG(g, fmt, siz, w, i) port_dl_write_addr((Gfx *)(g), SHL(0xFD, 24, 8) | SHL(fmt, 21, 3) | SHL(siz, 19, 2) | SHL((w) - 1, 0, 12), i)
+#else
 #define SETTIMG(g, fmt, siz, w, i) GW(g, SHL(0xFD, 24, 8) | SHL(fmt, 21, 3) | SHL(siz, 19, 2) | SHL((w) - 1, 0, 12), i)
+#endif
 #define SETTILE(g, fmt, siz, line, tmem, tile, pal) GW(g, SHL(0xF5, 24, 8) | SHL(fmt, 21, 3) | SHL(siz, 19, 2) | SHL(line, 9, 9) | SHL(tmem, 0, 9), SHL(tile, 24, 3) | SHL(pal, 20, 4))
 #define NOPARAM(g, c) GW(g, SHL(c, 24, 8), 0)
 #define LOADBLOCK(g, tile, lrs, dxt) GW(g, SHL(0xF3, 24, 8), SHL(tile, 24, 3) | SHL(MINI(lrs, 0x7FF), 12, 12) | SHL(dxt, 0, 12))
 #define SETTILESIZE(g, tile, lrs, lrt) GW(g, SHL(0xF2, 24, 8), SHL(tile, 24, 3) | SHL(lrs, 12, 12) | SHL(lrt, 0, 12))
 
+#ifdef TARGET_PC
+/* PC: a text's entry is port_decls.h's TextSlot (Img on the N64: +0x04 the image, +0x0C the pitch, +0x0E the height). */
+typedef TextSlot Img;
+#else
 typedef struct {
     s32 unk0;
     void *unk4;
@@ -47,6 +67,7 @@ typedef struct {
     s16 unkC;
     s16 unkE;
 } Img;
+#endif
 
 typedef struct {
     u8 pad0[0x56];
@@ -68,15 +89,21 @@ extern s32 D_8014FCF8;
 extern s32 D_801582A0[4];
 extern s32 D_801581F0[4];
 
+#ifndef TARGET_PC /* on PC, the vertices' address goes into the command whole (port_dl_write_addr) */
 u32 func_80034AE0(Vtx *);
+#endif
 void func_8000A3B8(Gfx **);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800DF3BC_ovl1 */
 Img *func_800DF3BC_ovl1(u8 *, s32);
+#endif
 u8 *func_80113814_ovl3(s32, s32);
 void func_8011BD60_ovl3(Gfx *, s32, s32);
 void func_8011BDC4_ovl3(Vtx *, s32, s32, s32, s32);
 void func_8011BF8C_ovl3(Vtx *, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_8011CA60_ovl3(Gfx **, Range *, Range *, s32, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8011D894_ovl3 */
 s32 func_8011D894_ovl3(Gfx **, Vtx *, s32, s32 *, s32 *, s32, s32, s32);
+#endif
 void func_8011E2B4_ovl3(Gfx **, s32, s32, s32, Range *, Range *);
 
 void func_801212D8_ovl3(Gfx **arg0, Part *arg1) {
@@ -149,7 +176,12 @@ void func_801212D8_ovl3(Gfx **arg0, Part *arg1) {
         y.min *= 7;
         y.max *= 7;
         d = (D_8014FCF8 / 2 & 3) + 3;
+#ifdef TARGET_PC
+        /* PC: the vertices' address through port.h's port_dl_write_addr; the N64 writes the physical address (func_80034AE0). */
+        port_dl_write_addr(g++, 0x0100C040, D_80158328); /* VTX: 12 vertices at D_80158328 into slots 20 to 31 */
+#else
         GW(g++, 0x0100C040, func_80034AE0(D_80158328));
+#endif
         func_8011BF8C_ovl3(D_80158328++, x.min - 5, y.min - 5, x.max + 5, y.max + 5, 0, 0, 0x18, 0x18);
         D_80158328 += 3;
         v = D_80158328;
@@ -183,8 +215,24 @@ void func_801212D8_ovl3(Gfx **arg0, Part *arg1) {
         x.min = pos[4].x;
         x.max = pos[5].x;
         for (i = 0; i < 6; i++) {
+#ifdef TARGET_PC
+            /* PC: each line of the text goes to func_800DF3BC_ovl1 as a text's key (port_decls.h, MenuKey). */
+            tex = func_800DF3BC_ovl1(menu_key_text(text + i * 64), flags);
+#else
             tex = func_800DF3BC_ovl1(text + i * 64, flags);
+#endif
             if (tex != NULL) {
+#ifdef TARGET_PC
+                /* PC: the entry's fields by TextSlot's names; the image's address goes into SETTIMG whole, where the
+                 * N64 writes it less 0x80000000. */
+                SETTIMG(g++, 2, 2, 1, tex->image);
+                SETTILE(g++, 2, 2, 0, 0, 7, 0);
+                NOPARAM(g++, 0xE6);
+                LOADBLOCK(g++, 7, (((tex->pitch * tex->height) + 3) >> 2) - 1, CALC_DXT_4b(tex->pitch));
+                NOPARAM(g++, 0xE7);
+                SETTILE(g++, 2, 0, (((tex->pitch) >> 1) + 7) >> 3, 0, 0, 0);
+                SETTILESIZE(g++, 0, (tex->pitch - 1) << 2, (tex->height - 1) << 2);
+#else
                 SETTIMG(g++, 2, 2, 1, (u8 *)tex->unk4 - 0x80000000);
                 SETTILE(g++, 2, 2, 0, 0, 7, 0);
                 NOPARAM(g++, 0xE6);
@@ -192,6 +240,7 @@ void func_801212D8_ovl3(Gfx **arg0, Part *arg1) {
                 NOPARAM(g++, 0xE7);
                 SETTILE(g++, 2, 0, (((tex->unkC) >> 1) + 7) >> 3, 0, 0, 0);
                 SETTILESIZE(g++, 0, (tex->unkC - 1) << 2, (tex->unkE - 1) << 2);
+#endif
                 y.min = i * 14;
                 y.max = (i + 1) * 14;
                 if (i == 2) {

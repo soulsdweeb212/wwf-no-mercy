@@ -19,11 +19,57 @@ typedef struct {
     Sub *unk68;
 } Part;
 
+#ifdef TARGET_PC
+/* PC: Tex is a drawn text's entry, port_decls.h's TextSlot (unk10 is its width). */
+typedef TextSlot Tex;
+#else
 typedef struct {
     u8 pad0[0x10];
     s16 unk10;
 } Tex;
+#endif
 
+#ifdef TARGET_PC
+/* PC: port_decls.h declares func_800DF3BC_ovl1, func_8011CD58_ovl3 and func_8011CE80_ovl3, which take the x and y
+ * spans as MenuRanges (port_decls.h). The N64 keeps each in an array of four s32, of which it uses the first two (the
+ * minimum and the maximum), so the PC code names them min and max. */
+void func_800DAC40_ovl1(s32, MenuRange *, MenuRange *);
+
+/* PC: the cursor is a Gfx pointer, and the two texts are keys (port_decls.h, MenuKey); s32s on the N64. */
+void func_8012A4E4_ovl3(Gfx **gfx, Part *part, s32 offsetY, MenuKey label, MenuKey value, s32 width, s32 flags) {
+    MenuRange x;
+    MenuRange y;
+    Gfx *g;
+    Tex *t;
+    Pos *p;
+
+    g = *gfx;
+    p = part->unk68->unk4;
+    t = func_800DF3BC_ovl1(label, flags & 0xFFFE);
+    if (t != NULL) {
+        x.min = p[0].x;
+        y.min = p[0].y + offsetY;
+        x.max = p[1].x;
+        y.max = p[1].y + offsetY;
+        func_8011CE80_ovl3(&g, t, &x, &y, 0, 0x50);
+    }
+    if (width & 0x100) {
+        flags |= 0x8000;
+    }
+    t = func_800DF3BC_ovl1(value, flags & 0xFFFE);
+    if (t != NULL) {
+        x.min = p[4].x;
+        y.min = p[4].y + offsetY;
+        x.max = p[5].x;
+        y.max = p[5].y + offsetY;
+        if (flags & 1) {
+            func_800DAC40_ovl1(part->unk54, &x, &y);
+        }
+        func_8011CE80_ovl3(&g, t, &x, &y, 0, func_8011CD58_ovl3(t, &x, width & 0xFF));
+    }
+    *gfx = g;
+}
+#else
 Tex *func_800DF3BC_ovl1(s32, s32);
 void func_800DAC40_ovl1(s32, s32 *, s32 *);
 s32 func_8011CD58_ovl3(Tex *, s32 *, s32);
@@ -62,3 +108,4 @@ void func_8012A4E4_ovl3(s32 *arg0, Part *arg1, s32 arg2, s32 arg3, s32 arg4, s32
     }
     *arg0 = g;
 }
+#endif

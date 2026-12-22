@@ -57,11 +57,19 @@ typedef struct {
 } S800A9478;
 
 void func_80135180_ovl3(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 */
 s32 func_801091F0_ovl3(void);
+#endif
 void func_8012DE88_ovl3(Part *, s8 *, s32);
 void func_8012DD2C_ovl3(s32, s32);
+#ifdef TARGET_PC
+/* PC: port_decls.h declares func_8010AE4C_ovl3 (it returns the address of a text). func_8000A358 takes a text as an
+ * integer as wide as a pointer, as its definition says (src/main/func_8000A358.c). */
+s32 func_8000A358(uptr text, u16 flags);
+#else
 s32 func_8010AE4C_ovl3(s32);
 void func_8000A358(s32, s32);
+#endif
 extern S800A9478 D_800A9478;
 extern Menu D_8015A1D8;
 extern s8 D_8014FFF0[];
@@ -124,7 +132,13 @@ void func_80135534_ovl3(s32 arg0) {
     }
     if (arg0 != 0) {
         for (i = 0; i < 4; i++) {
+#ifdef TARGET_PC
+            /* PC: the text's address is a pointer; menu_key_text gives it as the integer func_8000A358 takes. */
+            u8 *text = func_8010AE4C_ovl3(i);
+            func_8000A358(menu_key_text(text), 0x8030);
+#else
             func_8000A358(func_8010AE4C_ovl3(i), 0x8030);
+#endif
         }
     }
 }

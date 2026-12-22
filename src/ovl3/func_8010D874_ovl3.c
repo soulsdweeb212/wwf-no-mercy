@@ -1,4 +1,11 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 1's files name this overlay 3 variable D_801582C8_ovl3 (it lies where overlay 2 has memory of its
+ * own); overlay 3 uses the same name, so both reach one variable. port_decls.h declares it as 24 words, which overlay
+ * 1 only copies whole (bcopy, func_800E4420_ovl1 and func_800E43DC_ovl1); this file reads each word's four bytes as
+ * a Rule, as the N64 code does, so the bytes are the same on both machines. */
+#define D_801582C8 ((Rule *)D_801582C8_ovl3)
+#endif
 
 typedef struct {
     s8 unk0;
@@ -22,9 +29,13 @@ extern Career D_800AA050;
 extern s8 D_80158154[6];
 extern s8 D_80158158;
 extern s8 D_80158298;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_801582C8_ovl3 (as 24 words) */
 extern Rule D_801582C8[24];
+#endif
 extern Rule *D_8015B928;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 */
 s32 func_801091F0_ovl3(void);
+#endif
 void func_800E4420_ovl1(void);
 
 void func_8010D874_ovl3(s32 arg0) {

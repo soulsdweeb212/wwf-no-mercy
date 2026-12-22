@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
@@ -46,7 +48,9 @@ extern u16 D_80147F60[];
 extern Vtx *D_80158328;
 
 u32 func_80034AE0(Vtx *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E06D8_ovl1 */
 s32 func_800E06D8_ovl1(Gfx **, s32);
+#endif
 void func_8011BD60_ovl3(Gfx *, s32, s32);
 void func_8011BEE4_ovl3(Vtx *, s32, s32, s32, s32, s32, s32);
 void func_8011BF8C_ovl3(Vtx *, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -80,7 +84,13 @@ void func_80126904_ovl3(Gfx **arg0, Part *arg1) {
         }
         y0 = (p->unk6 - 0.5) * 21.0;
         y1 = (p->unk7 - 5 - 0.5) * 21.0;
+#ifdef TARGET_PC
+        /* PC: the vertices go into the command by their address (DL_ADDR), where the N64 writes the physical address
+         * that func_80034AE0 (osVirtualToPhysical) gives. */
+        port_dl_write_addr(g++, 0x0100600C, D_80158328); /* VTX: 6 vertices, slots 0 to 5 */
+#else
         GW(g++, 0x0100600C, func_80034AE0(D_80158328));
+#endif
         func_8011C1FC_ovl3(D_80158328++, -0x1A, y0 - 3, 0x1A, y1 - 3, 0x40, 0x40);
         D_80158328++;
         func_8011C1FC_ovl3(D_80158328++, -0x1A, y0, 0x1A, y1, 0xC0, 0xFF);
@@ -98,7 +108,12 @@ void func_80126904_ovl3(Gfx **arg0, Part *arg1) {
         if (D_800A10E4.unk24 == 3) {
             w = 0x1A - D_800A10E4.unk28 * 0x1A / 256;
             h = D_800A10E4.unk28 * 3 / 256;
+#ifdef TARGET_PC
+            /* PC: the vertices' address, as above. */
+            port_dl_write_addr(g++, 0x01008010, D_80158328); /* VTX: 8 vertices, slots 0 to 7 */
+#else
             GW(g++, 0x01008010, func_80034AE0(D_80158328));
+#endif
             mid = (y0 + y1) / 2;
             y = y0 + (mid - y0) * D_800A10E4.unk28 / 256;
             func_8011BEE4_ovl3(D_80158328++, -0x1A, -w, y0 - h, y - h, y0 + h, y + h);
@@ -109,7 +124,12 @@ void func_80126904_ovl3(Gfx **arg0, Part *arg1) {
             D_80158328 += 3;
             GW(g++, 0x07080A0E, 0x00080E0C);
         } else {
+#ifdef TARGET_PC
+            /* PC: the vertices' address, as above. */
+            port_dl_write_addr(g++, 0x01004008, D_80158328); /* VTX: 4 vertices, slots 0 to 3 */
+#else
             GW(g++, 0x01004008, func_80034AE0(D_80158328));
+#endif
             func_8011BEE4_ovl3(D_80158328++, -0x1A, 0x1A, y0 - 3, y1 - 3, y0 + 3, y1 + 3);
             D_80158328 += 3;
             GW(g++, 0x07000206, 0x604);
@@ -141,7 +161,12 @@ void func_80126904_ovl3(Gfx **arg0, Part *arg1) {
                 a = 0x20;
                 b = 0x10;
             }
+#ifdef TARGET_PC
+            /* PC: the vertices' address, as above. */
+            port_dl_write_addr(g++, 0x01008010, D_80158328); /* VTX: 8 vertices, slots 0 to 7 */
+#else
             GW(g++, 0x01008010, func_80034AE0(D_80158328));
+#endif
             func_8011BF8C_ovl3(D_80158328++, -0x1A, y0 - 8, -0xA, y0 + 8, 0, a, 0xF, a + 0xF);
             D_80158328 += 3;
             func_8011BF8C_ovl3(D_80158328++, 0xA, y1 - 8, 0x1A, y1 + 8, 0, b, 0xF, b + 0xF);

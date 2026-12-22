@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
@@ -33,15 +35,19 @@ extern s32 D_800457AC;
 extern u16 D_80147F7A;
 extern s32 D_80149D68[][10];
 extern s32 D_80149E80[][10];
+#ifndef TARGET_PC /* on PC, port_decls.h declares overlay 1's lists D_800F3780 and D_800F37B0, and func_801091F0_ovl3 */
 extern u8 D_F3780[];
 extern u8 D_F37B0[];
 
 s32 func_801091F0_ovl3(void);
+#endif
 void func_8000A3B8(Gfx **);
 s32 func_80116194_ovl3(Gfx **, s32, s32);
 void func_80115C28_ovl3(Gfx **, s32, s32);
 void func_80115E0C_ovl3(Gfx **, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800DC3C0_ovl1 */
 void func_800DC3C0_ovl1(Gfx **, s32, s16, s16, s16, s32, u16);
+#endif
 
 void func_8011649C_ovl3(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3) {
     Gfx *g = *arg0;
@@ -50,7 +56,12 @@ void func_8011649C_ovl3(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 n;
 
     x = func_80116194_ovl3(&g, 0xC8, arg2);
+#ifdef TARGET_PC
+    /* PC: the list's address through port.h's port_dl_write_addr; the N64 writes its physical address. */
+    port_dl_write_addr(g++, 0xDE000000, D_800F3780); /* DL: call overlay 1's list D_800F3780 */
+#else
     GW(g++, 0xDE000000, D_F3780);
+#endif
     func_8000A3B8(&g);
     func_80115C28_ovl3(&g, x, 0xAA);
     func_80115E0C_ovl3(&g, x, 0xA0);
@@ -75,6 +86,11 @@ void func_8011649C_ovl3(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3) {
         GW(g++, 0xFA000000, 0xFF);
         func_800DC3C0_ovl1(&g, 0x458E, n, 0xAA, 0xC0, 0, 0xC00);
     }
+#ifdef TARGET_PC
+    /* PC: the list's address through port_dl_write_addr, as above. */
+    port_dl_write_addr(g++, 0xDE000000, D_800F37B0); /* DL: call overlay 1's list D_800F37B0 */
+#else
     GW(g++, 0xDE000000, D_F37B0);
+#endif
     *arg0 = g;
 }

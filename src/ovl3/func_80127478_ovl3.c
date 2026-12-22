@@ -1,16 +1,23 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
+#ifdef TARGET_PC
+/* PC: Range is port_decls.h's MenuRange, which the functions declared there take. */
+typedef MenuRange Range;
+#else
 typedef struct {
     s32 min;
     s32 max;
 } Range;
+#endif
 
 typedef struct {
     s16 x;
@@ -40,6 +47,16 @@ extern u8 *D_80106698[][2];
 
 void func_8000A3B8(Gfx **);
 void func_800DAC40_ovl1(s32, Range *, Range *);
+#ifdef TARGET_PC
+/* PC: port_decls.h declares func_800DD6C4_ovl1, func_800DF3BC_ovl1 and func_8011CE80_ovl3. func_80127274_ovl3 takes
+ * the text's entry, port_decls.h's TextSlot, as its definition does (an s32 here on the N64). */
+void func_8011BD60_ovl3(Gfx *, s32, s32);
+void func_8011CA60_ovl3(Gfx **, Range *, Range *, s32, s32, s32, s32);
+void func_8011ECC0_ovl3(Gfx **, s32, Range *, Range *);
+void func_80122D88_ovl3(Gfx **, s32, Range *, Range *);
+void func_80127274_ovl3(Gfx **gfx, Part *part, Pos *points, s32 offsetX, s32 offsetY, TextSlot *text, s32 right,
+                        s32 width, s32 flags);
+#else
 s32 func_800DD6C4_ovl1(s32, s32);
 s32 func_800DF3BC_ovl1(u8 *, s32);
 void func_8011BD60_ovl3(Gfx *, s32, s32);
@@ -48,6 +65,7 @@ void func_8011CE80_ovl3(Gfx **, s32, Range *, Range *, s32, s32);
 void func_8011ECC0_ovl3(Gfx **, s32, Range *, Range *);
 void func_80122D88_ovl3(Gfx **, s32, Range *, Range *);
 void func_80127274_ovl3(Gfx **, Part *, Pos *, s32, s32, s32, s32, s32, s32);
+#endif
 s32 func_80127428_ovl3(s32);
 
 void func_80127478_ovl3(Gfx **arg0, Part *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
@@ -60,7 +78,12 @@ void func_80127478_ovl3(Gfx **arg0, Part *arg1, s32 arg2, s32 arg3, s32 arg4, s3
     s32 dx;
     s32 dy;
     s32 n;
+#ifdef TARGET_PC
+    /* PC: the drawn text's entry is a TextSlot (an s32 on the N64). */
+    TextSlot *text;
+#else
     s32 text;
+#endif
 
     g = *arg0;
     p = arg1->unk68->unk4;
@@ -113,7 +136,12 @@ void func_80127478_ovl3(Gfx **arg0, Part *arg1, s32 arg2, s32 arg3, s32 arg4, s3
             }
         }
     }
+#ifdef TARGET_PC
+    /* PC: the text's address is a pointer, which the key holds whole (port_decls.h, MenuKey). */
+    text = func_800DF3BC_ovl1(menu_key_text(D_80106698[arg3][arg2]), 0x30);
+#else
     text = func_800DF3BC_ovl1(D_80106698[arg3][arg2], 0x30);
+#endif
     if (text != 0) {
         func_80127274_ovl3(&g, arg1, arg1->unk68->unk4, dx, dy, text, arg5, arg6, arg7);
     }

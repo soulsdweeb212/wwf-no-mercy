@@ -1,14 +1,21 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
+#ifdef TARGET_PC
+/* PC: Range is port_decls.h's MenuRange, which the functions declared there take. */
+typedef MenuRange Range;
+#else
 typedef struct {
     s32 min;
     s32 max;
 } Range;
+#endif
 
 typedef struct {
     s16 x;
@@ -39,10 +46,15 @@ typedef struct {
     u8 pad1[0x35];
 } Career;
 
+#ifdef TARGET_PC
+/* PC: Tex is a drawn text's entry, port_decls.h's TextSlot (unk10 is its width). */
+typedef TextSlot Tex;
+#else
 typedef struct {
     u8 pad0[0x10];
     s16 unk10;
 } Tex;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
@@ -50,11 +62,15 @@ extern Career D_80158170[];
 
 void func_8000A3B8(Gfx **);
 void func_800DAC40_ovl1(s32, Range *, Range *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800DD6C4_ovl1 and func_800DF3BC_ovl1 */
 Tex *func_800DD6C4_ovl1(s32, s32);
 Tex *func_800DF3BC_ovl1(u8 *, s32);
+#endif
 void func_8011BD60_ovl3(Gfx *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8011CD58_ovl3 and func_8011CE80_ovl3 */
 s32 func_8011CD58_ovl3(Tex *, Range *, s32);
 void func_8011CE80_ovl3(Gfx **, Tex *, Range *, Range *, s32, s32);
+#endif
 void func_80122D88_ovl3(Gfx **, s32, Range *, Range *);
 u8 *func_80127120_ovl3(s32);
 
@@ -76,7 +92,13 @@ void func_8012B4F0_ovl3(Gfx **arg0, Part *arg1) {
         x.max = arg1->unk68->unk4[3].x;
         y.max = arg1->unk68->unk4[3].y;
         func_80122D88_ovl3(&g, 0x4593, &x, &y);
+#ifdef TARGET_PC
+        /* PC: the text's address is a pointer, which the key holds whole; func_80127120_ovl3 gives NULL for no text,
+         * the key 0 (port_decls.h, MenuKey and menu_key_text_or_none). */
+        tex = func_800DF3BC_ovl1(menu_key_text_or_none(func_80127120_ovl3(0x510D)), 0x30);
+#else
         tex = func_800DF3BC_ovl1(func_80127120_ovl3(0x510D), 0x30);
+#endif
         if (tex != NULL) {
             x.min = arg1->unk68->unk4[0].x;
             y.min = arg1->unk68->unk4[0].y;
@@ -108,7 +130,12 @@ void func_8012B4F0_ovl3(Gfx **arg0, Part *arg1) {
             func_8011BD60_ovl3(g++, 0, arg1->unk56);
             func_8000A3B8(&g);
             for (i = 0; i < 6; i++) {
+#ifdef TARGET_PC
+                /* PC: the text's address as a key, as above. */
+                tex = func_800DF3BC_ovl1(menu_key_text_or_none(func_80127120_ovl3(i + 0x510D)), 0x8030);
+#else
                 tex = func_800DF3BC_ovl1(func_80127120_ovl3(i + 0x510D), 0x8030);
+#endif
                 if (tex != NULL) {
                     x.min = arg1->unk68->unk4[i * 2 + 2].x;
                     y.min = arg1->unk68->unk4[i * 2 + 2].y;

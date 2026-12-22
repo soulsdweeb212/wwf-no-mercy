@@ -1,14 +1,21 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
+#ifdef TARGET_PC
+/* PC: Range is port_decls.h's MenuRange, which the functions declared there take. */
+typedef MenuRange Range;
+#else
 typedef struct {
     s32 min;
     s32 max;
 } Range;
+#endif
 
 typedef struct {
     s16 x;
@@ -53,11 +60,16 @@ extern Vtx *D_80158328;
 
 s8 func_8000AB9C(s32, s32);
 u32 func_80034AE0(void *);
+#ifdef TARGET_PC
+/* PC: port_decls.h declares func_800DD740_ovl1, func_800DF3BC_ovl1, func_8011D5C8_ovl3 and func_8011D894_ovl3. */
+void func_8011C004_ovl3(Vtx *, Range *, Range *, s32, s32, s32, s32);
+#else
 u8 *func_800DD740_ovl1(s32);
 s32 func_800DF3BC_ovl1(s32, s32);
 void func_8011C004_ovl3(Vtx *, Range *, Range *, s32, s32, s32, s32);
 void func_8011D5C8_ovl3(Gfx **, u8 *, s32, Range *, Range *, s32, s32);
 s32 func_8011D894_ovl3(Gfx **, Vtx *, s32, s32 *, s32 *, s32, u8, s32);
+#endif
 void func_80122D88_ovl3(Gfx **, s32, Range *, Range *);
 
 void func_8012BBB0_ovl3(Gfx **arg0, Pos *arg1, Team *arg2, s32 arg3) {
@@ -387,7 +399,13 @@ void func_8012BBB0_ovl3(Gfx **arg0, Pos *arg1, Team *arg2, s32 arg3) {
         pal = 3; /* a constant in the call is not hoisted out of the loop as in the ROM */
         flags = first ? 6 : 2;
         if (func_8011D894_ovl3(&g, D_80158328, 0x459A, &w, &h, pal, arg3 / 2, flags) != 0) {
+#ifdef TARGET_PC
+            /* PC: the vertices go into the command by their address (DL_ADDR), where the N64 writes the physical
+             * address that func_80034AE0 (osVirtualToPhysical) gives. */
+            port_dl_write_addr(g++, 0x01004008, D_80158328); /* VTX: 4 vertices, slots 0 to 3 */
+#else
             GW(g++, 0x01004008, func_80034AE0(D_80158328));
+#endif
             func_8011C004_ovl3(D_80158328++, &x, &y, 0, 0, w, h);
             D_80158328 += 3;
             GW(g++, 0x07000206, 0x604);
@@ -407,7 +425,12 @@ void func_8012BBB0_ovl3(Gfx **arg0, Pos *arg1, Team *arg2, s32 arg3) {
             x.max = arg1[33].x;
             y.max = arg1[33].y;
             if (func_8011D894_ovl3(&g, D_80158328, 0x45B0, &w, &h, 5, arg3, 6) != 0) {
+#ifdef TARGET_PC
+                /* PC: the vertices' address, as above. */
+                port_dl_write_addr(g++, 0x01004008, D_80158328); /* VTX: 4 vertices, slots 0 to 3 */
+#else
                 GW(g++, 0x01004008, func_80034AE0(D_80158328));
+#endif
                 func_8011C004_ovl3(D_80158328++, &x, &y, 0, 0, w, h);
                 D_80158328 += 3;
                 GW(g++, 0x07000206, 0x604);
@@ -483,9 +506,19 @@ void func_8012BBB0_ovl3(Gfx **arg0, Pos *arg1, Team *arg2, s32 arg3) {
             y.min = arg1[10].y;
             x.max = arg1[11].x;
             y.max = arg1[11].y;
+#ifdef TARGET_PC
+            /* PC: the vertices' address, as above. */
+            port_dl_write_addr(g++, 0x01004008, D_80158328); /* VTX: 4 vertices, slots 0 to 3 */
+#else
             GW(g++, 0x01004008, func_80034AE0(D_80158328));
+#endif
             GW(g++, 0xFA000000, (arg3 & 0xFF) | 0x8000);
+#ifdef TARGET_PC
+            /* PC: the character's text is an address, which the key holds whole (port_decls.h, MenuKey). */
+            func_8011D5C8_ovl3(&g, menu_key_text(func_800DD740_ovl1(0xF1B0)), 0x34, &x, &y, 0x8000, 0x50);
+#else
             func_8011D5C8_ovl3(&g, func_800DD740_ovl1(0xF1B0), 0x34, &x, &y, 0x8000, 0x50);
+#endif
         } else {
             if (p1 >= 0) {
                 GW(g++, 0xFA000000, (arg3 & 0xFF) | 0x8000);

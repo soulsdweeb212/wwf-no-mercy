@@ -83,7 +83,9 @@ typedef struct {
 extern Rule *D_8015B928;
 extern s8 D_80158159[];
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 */
 s32 func_801091F0_ovl3(void);
+#endif
 
 void func_8012E784_ovl3(Part *arg0, s32 arg1) {
     s32 ok;

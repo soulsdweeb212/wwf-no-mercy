@@ -1,19 +1,31 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
+#ifdef TARGET_PC
+/* PC: Range is port_decls.h's MenuRange, which the functions declared there take. */
+typedef MenuRange Range;
+#else
 typedef struct {
     s32 min;
     s32 max;
 } Range;
+#endif
 
+#ifdef TARGET_PC
+/* PC: Tex is a drawn text's entry, port_decls.h's TextSlot (unk10 is its width). */
+typedef TextSlot Tex;
+#else
 typedef struct {
     u8 pad0[0x10];
     s16 unk10;
 } Tex;
+#endif
 
 typedef struct {
     u8 pad0[0x104];
@@ -25,10 +37,14 @@ typedef struct {
 
 extern Game D_800A9478;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800DF3BC_ovl1 */
 Tex *func_800DF3BC_ovl1(s32, s32);
+#endif
 void func_800DAC40_ovl1(s32, Range *, Range *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8011CD58_ovl3 and func_8011CE80_ovl3 */
 s32 func_8011CD58_ovl3(Tex *, Range *, s32);
 void func_8011CE80_ovl3(Gfx **, Tex *, Range *, Range *, s32, s32);
+#endif
 
 void func_8012A964_ovl3(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     Range x;

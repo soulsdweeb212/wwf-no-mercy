@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 typedef struct {
     s32 min;
@@ -50,11 +52,16 @@ typedef struct {
 
 extern Vtx *D_80158328;
 extern Game D_800A9478;
+#ifndef TARGET_PC /* on PC, port_decls.h declares the list D_8014FCD0; the vertices' address goes into the command whole
+ * (port_dl_write_addr) */
 extern u8 D_14FCD0[];
 
 u32 func_80034AE0(Vtx *);
+#endif
 void func_800DAC40_ovl1(s32, Range *, Range *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E0AF0_ovl1 */
 void func_800E0AF0_ovl1(Gfx **, s32, s32, s32);
+#endif
 void func_8011BF8C_ovl3(Vtx *, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_8011C004_ovl3(Vtx *, Range *, Range *, s32, s32, s32, s32);
 
@@ -70,7 +77,12 @@ void func_8011ED80_ovl3(Gfx **arg0, Part *arg1) {
     s32 q;
 
     g = *arg0;
+#ifdef TARGET_PC
+    /* PC: the list's address through port.h's port_dl_write_addr; the N64 writes its physical address D_14FCD0. */
+    port_dl_write_addr(g++, 0xDE000000, D_8014FCD0); /* DL: call the list D_8014FCD0 */
+#else
     GW(g++, 0xDE000000, D_14FCD0);
+#endif
     x.min = arg1->unk68->unk4[0].x;
     y.min = arg1->unk68->unk4[0].y;
     x.max = arg1->unk68->unk4[1].x;
@@ -102,7 +114,12 @@ void func_8011ED80_ovl3(Gfx **arg0, Part *arg1) {
     }
     q = a / 10;
     if (q != 0) {
+#ifdef TARGET_PC
+        /* PC: the vertices' address through port.h's port_dl_write_addr; the N64 writes the physical address (func_80034AE0). */
+        port_dl_write_addr(g++, 0x01008010, D_80158328); /* VTX: 8 vertices at D_80158328 into slots 0 to 7 */
+#else
         GW(g++, 0x01008010, func_80034AE0(D_80158328));
+#endif
         func_8011BF8C_ovl3(D_80158328++, x.min - 0x10, y.min, 8, y.max, 0, 0, 0x1F, 0x2F);
         D_80158328 += 3;
         func_8011BF8C_ovl3(D_80158328++, -8, y.min, x.max + 0x10, y.max, 0, 0, 0x1F, 0x2F);
@@ -112,7 +129,12 @@ void func_8011ED80_ovl3(Gfx **arg0, Part *arg1) {
         func_800E0AF0_ovl1(&g, q * 0x30, 0x30, 0x4588);
         GW(g++, 0x07000206, 0x604);
     } else {
+#ifdef TARGET_PC
+        /* PC: as above. */
+        port_dl_write_addr(g++, 0x01004008, D_80158328); /* VTX: 4 vertices at D_80158328 into slots 0 to 3 */
+#else
         GW(g++, 0x01004008, func_80034AE0(D_80158328));
+#endif
         func_8011C004_ovl3(D_80158328++, &x, &y, 0, 0, 0x1F, 0x2F);
         D_80158328 += 3;
         func_800E0AF0_ovl1(&g, a * 0x30, 0x30, 0x4588);
@@ -120,7 +142,12 @@ void func_8011ED80_ovl3(Gfx **arg0, Part *arg1) {
     }
     q = b / 10;
     if (q != 0) {
+#ifdef TARGET_PC
+        /* PC: as above. */
+        port_dl_write_addr(g++, 0x01008010, D_80158328); /* VTX: 8 vertices at D_80158328 into slots 0 to 7 */
+#else
         GW(g++, 0x01008010, func_80034AE0(D_80158328));
+#endif
         func_8011BF8C_ovl3(D_80158328++, x.min - 0x10, y.min, 8, y.max, 0, 0x2F, 0x1F, 0);
         D_80158328 += 3;
         func_8011BF8C_ovl3(D_80158328++, -8, y.min, x.max + 0x10, y.max, 0, 0x2F, 0x1F, 0);
@@ -130,7 +157,12 @@ void func_8011ED80_ovl3(Gfx **arg0, Part *arg1) {
         func_800E0AF0_ovl1(&g, q * 0x30, 0x30, 0x4588);
         GW(g++, 0x07040602, 0x40200);
     } else {
+#ifdef TARGET_PC
+        /* PC: as above. */
+        port_dl_write_addr(g++, 0x01004008, D_80158328); /* VTX: 4 vertices at D_80158328 into slots 0 to 3 */
+#else
         GW(g++, 0x01004008, func_80034AE0(D_80158328));
+#endif
         func_8011C004_ovl3(D_80158328++, &x, &y, 0, 0x2F, 0x1F, 0);
         D_80158328 += 3;
         func_800E0AF0_ovl1(&g, b * 0x30, 0x30, 0x4588);

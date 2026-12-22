@@ -17,8 +17,13 @@ extern s32 D_80106620[];
 extern s32 D_801066DC;
 extern s32 D_80156950;
 extern s32 D_80105814;
+#ifdef TARGET_PC
+/* PC: port_decls.h declares D_801056A8, overlay 1's array of four words; D_801056AC is its second word (pc_rules 3.8). */
+#define D_801056AC D_801056A8[1]
+#else
 extern s32 D_801056A8;
 extern s32 D_801056AC;
+#endif
 void func_8011AF4C_ovl3(s32, s32);
 void func_8011AD70_ovl3(s32, s32);
 void func_8011AF08_ovl3(s32);
@@ -86,6 +91,18 @@ void func_8011B190_ovl3(s32 arg0) {
             func_8011AF4C_ovl3(arg0, 0);
         }
     } else if (*p == 0) {
+#ifdef TARGET_PC
+        /* PC: the N64 C reads D_801056A8's first word by the array's name; here it is D_801056A8[0]. */
+        if (state != 0) {
+            if (D_80105814 & 0x01000000) {
+                anim = D_801056A8[0] + 1;
+            } else {
+                anim = D_801056AC + arg0 + (state - 1) * 2;
+            }
+        } else {
+            anim = D_801056A8[0] + arg0;
+        }
+#else
         if (state != 0) {
             if (D_80105814 & 0x01000000) {
                 anim = D_801056A8 + 1;
@@ -95,6 +112,7 @@ void func_8011B190_ovl3(s32 arg0) {
         } else {
             anim = D_801056A8 + arg0;
         }
+#endif
     }
     if (man->unk2FE != anim) {
         man->unk2FE = anim;

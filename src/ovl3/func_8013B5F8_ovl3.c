@@ -1,4 +1,8 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 4 uses 0x80159200 for a variable of its own; overlay 3's is D_80159200_ovl3 (port_decls.h). */
+#define D_80159200 D_80159200_ovl3
+#endif
 
 typedef struct {
     u8 pad0[0xC];
@@ -43,7 +47,12 @@ typedef struct {
     u8 pad7E[0xA];
 } Part;
 
+#ifdef TARGET_PC
+/* PC: the tag that port_decls.h declares D_80159200_ovl3 with. */
+typedef struct Menu_80159200 {
+#else
 typedef struct {
+#endif
     s32 unk0;
     s16 unk4;
     s16 unk6;
@@ -99,9 +108,13 @@ typedef struct {
     s8 unk1;
 } S8015B928;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 (group 1's section: it returns an s8) */
 s32 func_801091F0_ovl3(void);
+#endif
 void func_800E3664_ovl1(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800D9AB0_ovl1 (it returns 0, 1 or 2 in an s32) */
 u8 func_800D9AB0_ovl1(s32, s16, s16);
+#endif
 extern u16 D_801507E0[];
 extern Item D_8014BA98[];
 extern Menu D_80159200;

@@ -9,10 +9,18 @@ extern S800A84F0 D_800A84F0;
 extern s32 D_80147F40;
 extern s16 D_800457A4;
 extern s32 D_801581B0;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 */
 s32 func_801091F0_ovl3(void);
+#endif
 s32 func_800EF24C_ovl1(void);
 void func_800030F4(void);
+#ifdef TARGET_PC
+/* PC: the types of its definition (src/main/func_80017C64.c): it reads song as an s32, which the N64 declaration
+ * passes as an s16 (the songs here, -1 to 0x12, are the same in both). */
+void func_80017C64(s32 song, s16 vol, s8 flag);
+#else
 void func_80017C64(s16, s32, s32);
+#endif
 
 void func_8010F3FC_ovl3(void) {
     s32 song = 0xE;

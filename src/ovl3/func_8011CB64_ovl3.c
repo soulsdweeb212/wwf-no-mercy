@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
@@ -15,7 +17,9 @@ typedef struct {
 } Vtx;
 
 extern Vtx *D_80158328;
+#ifndef TARGET_PC /* on PC, the vertices' address goes into the command whole (port_dl_write_addr) */
 u32 func_80034AE0(void *);
+#endif
 void func_8011C49C_ovl3(Vtx *, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_8011C524_ovl3(Vtx *, s32, s32, s32, s32, s32, s32, s32, s32);
 
@@ -26,7 +30,12 @@ void func_8011CB64_ovl3(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
     GW(g++, 0xFC51FEA3, 0x44FE773B);
     GW(g++, 0xE200001C, 0x504240);
     GW(g++, 0xFA000000, arg8 & 0xFF);
+#ifdef TARGET_PC
+    /* PC: the vertices' address through port.h's port_dl_write_addr; the N64 writes the physical address. */
+    port_dl_write_addr(g++, 0x01004008, D_80158328); /* VTX: load the 4 vertices at D_80158328 */
+#else
     GW(g++, 0x01004008, func_80034AE0(D_80158328));
+#endif
     if (arg9 != 0) {
         func_8011C524_ovl3(D_80158328++, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8);
         D_80158328 += 3;

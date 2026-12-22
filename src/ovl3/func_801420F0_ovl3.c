@@ -23,7 +23,9 @@ typedef struct {
 } Part;
 
 void bzero(void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8001AC44 */
 void func_8001AC44(u8 *, s8 *);
+#endif
 s8 func_80141AA0_ovl3(s32);
 s32 func_80141B58_ovl3(s32, s8 *);
 extern Part *D_8015ABAC;
@@ -31,7 +33,16 @@ extern s8 D_80105A00[];
 extern s8 D_801064E0[];
 extern s8 *D_8015B898;
 extern Info *D_80106510;
+#ifdef TARGET_PC
+/* PC: D_8014F7B0 is no variable of its own: it is the table D_8014F7AC (20 rows of 10 bytes in overlay 3's data) seen
+ * from its 5th byte, so this file's row i, fields unk2 to unk5, is bytes 6 to 9 of the table's row i. Overlay 4 uses
+ * 0x8014F7B0 for a variable of its own, so on the PC this file reaches the table through D_8014F7AC (pc_rules 3.8 and
+ * 3.9). Row's fields are all single bytes, so the table's bytes can be read as Rows from any place. */
+extern u8 D_8014F7AC[20 * 10];
+#define D_8014F7B0 ((Row *)&D_8014F7AC[4])
+#else
 extern Row D_8014F7B0[];
+#endif
 
 void func_801420F0_ovl3(void) {
     Part *p = D_8015ABAC;

@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
@@ -45,10 +47,93 @@ extern Part *D_8015A0B4;
 extern s32 D_80158160;
 extern s32 D_8015829C;
 s8 func_8000AB9C(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000A830 */
 char *func_8000A830(s32, s32);
+#endif
 void func_80114294_ovl3(Gfx **, u16, s32, s32, s32, s32, u8);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800DCB14_ovl1 */
 void func_800DCB14_ovl1();
+#endif
 
+#ifdef TARGET_PC
+/* PC: func_800DCB14_ovl1 takes a MenuKey (port_decls.h): a text by its address through menu_key_text, or a number,
+ * which it draws as digits. text holds either, as the N64's s32 does. */
+void func_8011A250_ovl3(Gfx **arg0) {
+    Gfx *g;
+    u16 id;
+    s8 costume;
+    s16 time;
+    s32 min;
+    s32 sec;
+    s32 frac;
+    s32 marks;
+    s32 pins;
+    s32 submits;
+    s32 kos;
+    MenuKey text;
+    u16 pic;
+
+    g = *arg0;
+    GW(g++, 0xE200001C, 0x504240);
+    GW(g++, 0xFC5196A3, 0x112CFE7F);
+    GW(g++, 0xFA000000, 0xFF);
+    func_800DCB14_ovl1(&g, menu_key_text("RESULT"), 0x82, 0x4B, 0xFF, 0x8030, 0x5A, 0x12);
+    id = D_800A4038.unk2;
+    costume = D_800A8958.unk3;
+    time = D_800A8458.unk68;
+    min = (s16)(time / 60);
+    sec = (s16)(time % 60);
+    frac = D_800A8458.unk6A;
+    marks = D_800A1974.unk2458;
+    pins = D_800A1974.unk2459;
+    submits = D_800A1974.unk245A;
+    kos = D_800A1974.unk245B;
+    func_800DCB14_ovl1(&g, menu_key_text(func_8000A830(id, costume)), 0x8C, 0x6E, 0xFF, 0x8030, 0x8C, 0x12);
+    pic = func_8000AB9C(id, costume) + 0x45B3;
+    func_80114294_ovl3(&g, pic, 0x69, 0x8C, 0xA5, 0xB4, 0xFF);
+    func_800DCB14_ovl1(&g, menu_key_text("Time"), 0xFA, 0x50, 0xFF, 0x30, 0x3C, 0xF);
+    if (min < 10) {
+        text = menu_key_text(D_8014A6C0[min]);
+    } else {
+        text = min;
+    }
+    func_800DCB14_ovl1(&g, text, 0x140, 0x50, 0xFF, 0x30, 0x1E, 0xF);
+    func_800DCB14_ovl1(&g, menu_key_text(":"), 0x14F, 0x50, 0xFF, 0x30, 0x14, 0xF);
+    if (sec < 10) {
+        text = menu_key_text(D_8014A6C0[sec]);
+    } else {
+        text = sec;
+    }
+    func_800DCB14_ovl1(&g, text, 0x15E, 0x50, 0xFF, 0x30, 0x1E, 0xF);
+    func_800DCB14_ovl1(&g, menu_key_text(":"), 0x16D, 0x50, 0xFF, 0x30, 0x14, 0xF);
+    if (frac < 10) {
+        text = menu_key_text(D_8014A6C0[frac]);
+    } else {
+        text = frac;
+    }
+    func_800DCB14_ovl1(&g, text, 0x17C, 0x50, 0xFF, 0x30, 0x1E, 0xF);
+    func_800DCB14_ovl1(&g, menu_key_text("Marks"), 0xFA, 0x5F, 0xFF, 0x30, 0x3C, 0xF);
+    text = D_8015829C;
+    func_800DCB14_ovl1(&g, text, 0x15E, 0x5F, 0xFF, 0x30, 0x3C, 0xF);
+    func_800DCB14_ovl1(&g, menu_key_text("Pin Fall"), 0xFA, 0x6E, 0xFF, 0x30, 0x3C, 0xF);
+    func_800DCB14_ovl1(&g, marks, 0x15E, 0x6E, 0xFF, 0x30, 0x3C, 0xF);
+    func_800DCB14_ovl1(&g, menu_key_text("Submit"), 0xFA, 0x7D, 0xFF, 0x30, 0x3C, 0xF);
+    func_800DCB14_ovl1(&g, pins, 0x15E, 0x7D, 0xFF, 0x30, 0x3C, 0xF);
+    /* the ROM gives this string 8 bytes: at least one more zero behind it */
+    func_800DCB14_ovl1(&g, menu_key_text("TKO\0"), 0xFA, 0x8C, 0xFF, 0x30, 0x3C, 0xF);
+    func_800DCB14_ovl1(&g, submits, 0x15E, 0x8C, 0xFF, 0x30, 0x3C, 0xF);
+    func_800DCB14_ovl1(&g, menu_key_text("LOSE"), 0xFA, 0x9B, 0xFF, 0x30, 0x3C, 0xF);
+    func_800DCB14_ovl1(&g, kos, 0x15E, 0x9B, 0xFF, 0x30, 0x3C, 0xF);
+    func_80114294_ovl3(&g, 0x1D9, 0xDC, 0xA0, 0x116, 0xBE, 0xFF);
+    if (D_8015A0B4->unk4C > 0) {
+        text = D_80158160 / 60 * (0x3D - D_8015A0B4->unk4C);
+    } else {
+        text = D_80158160;
+    }
+    func_800DCB14_ovl1(&g, text, 0x15E, 0xAF, 0xFF, 0x30, 0x3C, 0xF);
+    *arg0 = g;
+}
+#else
 void func_8011A250_ovl3(Gfx **arg0) {
     Gfx *g;
     u16 id;
@@ -124,3 +209,4 @@ void func_8011A250_ovl3(Gfx **arg0) {
     func_800DCB14_ovl1(&g, text, 0x15E, 0xAF, 0xFF, 0x30, 0x3C, 0xF);
     *arg0 = g;
 }
+#endif

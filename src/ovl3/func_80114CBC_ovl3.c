@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
@@ -47,10 +49,14 @@ extern s32 D_80149FB4;
 extern S800A9478 D_800A9478;
 extern char D_80154B0C[];
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000AB9C */
 s8 func_8000AB9C(u16, s32);
+#endif
 void func_80113DB4_ovl3(Gfx **, Vtx *, u16, s32, s32, s32, s32, s32, s32, u8);
 void func_80114294_ovl3(Gfx **, u16, s32, s32, s32, s32, u8);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800DCB14_ovl1 */
 void func_800DCB14_ovl1();
+#endif
 
 void func_80114CBC_ovl3(Gfx **arg0, Vtx *arg1) {
     Gfx *g = *arg0;
@@ -75,7 +81,12 @@ void func_80114CBC_ovl3(Gfx **arg0, Vtx *arg1) {
     GW(g++, 0xFB000000, 0xFFFFFF00);
     GW(g++, 0xFA000000, 0x91FF20FF);
     func_800DCB14_ovl1(&g, D_800BD948 + 1 < D_800A9478.unk10A ? D_800BD948 + 1 : D_800A9478.unk10A, 0x16D, 0x82, 0xFF, 0x8030, 0x23, 0x10);
+#ifdef TARGET_PC
+    /* PC: overlay 1 takes the text as a MenuKey (port_decls.h); the N64 passes its address as a number. */
+    func_800DCB14_ovl1(&g, menu_key_text(D_80154B0C), 0x17E, 0x8C, 0xFF, 0x8030, 0x64, 0x64);
+#else
     func_800DCB14_ovl1(&g, D_80154B0C, 0x17E, 0x8C, 0xFF, 0x8030, 0x64, 0x64);
+#endif
     func_800DCB14_ovl1(&g, D_800A9478.unk10A, 0x190, 0x91, 0xFF, 0x8030, 0x23, 0x10);
     *arg0 = g;
 }

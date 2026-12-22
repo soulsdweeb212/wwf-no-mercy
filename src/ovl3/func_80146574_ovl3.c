@@ -8,6 +8,7 @@ typedef struct {
     u8 pad0[0x34];
 } Model;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares these six variables and two functions */
 extern s32 *D_8015704C;
 extern Model D_80157050[0x4E];
 extern s32 *D_80156D40[10];
@@ -16,6 +17,7 @@ extern Obj D_80158028;
 extern Model D_80158108;
 void func_800105B4(Model *, void *, s16);
 void func_8000D3F8(Obj *, Model *);
+#endif
 
 void func_80146574_ovl3(void) {
     u32 i;

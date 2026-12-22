@@ -14,7 +14,9 @@ extern s8 D_80158156;
 extern u8 D_800A946F;
 extern s16 D_8015897C;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800D9AB0_ovl1 */
 u8 func_800D9AB0_ovl1(s32, s16, s16);
+#endif
 
 void func_8012D614_ovl3(void) {
     Part *p = D_8015898C;

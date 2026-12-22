@@ -54,7 +54,9 @@ typedef struct {
 } Menu;
 
 void func_800E875C_ovl1(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E76D0_ovl1 */
 void func_800E76D0_ovl1(u16, u16);
+#endif
 s16 func_800E7F70_ovl1(s32);
 void func_80141284_ovl3(Part *, s32, s32);
 s32 func_80140590_ovl3(void);

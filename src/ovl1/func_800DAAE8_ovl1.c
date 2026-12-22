@@ -8,9 +8,8 @@ s32 func_800DEC64_ovl1(s32);
 s32 func_800E1A54_ovl1(s32);
 s32 func_80106798_ovl2();
 #ifdef TARGET_PC
-/* PC: the third entries of overlays 3 and 5, which can be loaded at 0x80106798 instead of overlay 2. Like overlay 2's,
- * each leaves its callee's result in v0 on the N64, where this caller reads it. */
-s32 func_80106798_ovl3(void);
+/* PC: the third entry of overlay 5, which can be loaded at 0x80106798 instead of overlay 2 (port_decls.h declares
+ * overlay 3's). Like overlay 2's, it leaves its callee's result in v0 on the N64, where this caller reads it. */
 s32 func_80106798_ovl5(void);
 #endif
 extern u8 D_80097FD8;

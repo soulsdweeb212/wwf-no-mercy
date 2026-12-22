@@ -99,7 +99,9 @@ void func_8012FD9C_ovl3(void);
 void func_80145620_ovl3(void);
 void func_801303B0_ovl3(void);
 void func_80130150_ovl3(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80130124_ovl3 */
 s32 func_80130124_ovl3(s32);
+#endif
 void func_80130814_ovl3(void);
 
 s32 func_80130D54_ovl3(void) {

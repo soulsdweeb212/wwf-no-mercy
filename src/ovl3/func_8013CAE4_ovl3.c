@@ -41,7 +41,9 @@ extern Menu D_80159338;
 extern void *D_80106618;
 extern void *D_80106148;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800007D4 */
 void *func_800007D4(s32);
+#endif
 void func_8000093C(void *);
 void func_8013C98C_ovl3(s32, s32);
 

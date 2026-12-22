@@ -20,13 +20,17 @@ void bzero(void *, s32);
 void bcopy(void *, void *, s32);
 void func_8000B168(void);
 void func_8000B1C4(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares these five functions */
 void func_8000B834(s32, s32, Info *);
 void func_8000B914(s32, Moves *);
 Info *func_8000B530(s32, s32);
 Moves *func_8000B5E8(s32);
 void func_8001AC44(u8 *, u8 *);
+#endif
 u8 *func_800E6DDC_ovl1(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E7904_ovl1 */
 void func_800E7904_ovl1(void *, Moves *);
+#endif
 void func_800E7A5C_ovl1(u16 *, u8 *);
 void func_800E7AA4_ovl1(u16 *, u8 *);
 extern Info *D_80106618;
@@ -61,7 +65,12 @@ void func_801405C8_ovl3(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         func_8000B168();
         func_8000B914(arg0, &moves);
         for (j = 0; j < 4; j++) {
+#ifdef TARGET_PC
+            /* PC: func_8000B834's definition takes the costume record as bytes (char *). */
+            func_8000B834(arg0, j, (char *)&info[j]);
+#else
             func_8000B834(arg0, j, &info[j]);
+#endif
         }
         func_8000B1C4();
     } else {
@@ -113,7 +122,12 @@ void func_801405C8_ovl3(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         }
     }
     func_800E7A5C_ovl1(D_80158334, D_80106148->unkB8);
+#ifdef TARGET_PC
+    /* PC: func_800E7904_ovl1's definition reads the wrestler record as packed bytes (u8 *). */
+    func_800E7904_ovl1(D_8015B924, (u8 *)D_80106148);
+#else
     func_800E7904_ovl1(D_8015B924, D_80106148);
+#endif
     func_8001AC44(D_80106510->unk31, D_8015B898);
     bcopy(D_8015B898, func_800E6DDC_ovl1(0), 0x3F);
 }

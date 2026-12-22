@@ -32,8 +32,31 @@ extern Game D_800A9478;
 extern Pairs D_800A84F0;
 
 void func_80147A20_ovl3(s32 *, s8, Edge *);
+#ifdef TARGET_PC
+/* PC: func_80126124_ovl3 takes the cursor as a Gfx pointer and the part as a pointer, as its definition does. */
+void func_80126124_ovl3(Gfx **gfx, void *part, Edge *edge, s32 index, s32 flags);
+#else
 void func_80126124_ovl3(s32 *, s32, Edge *, s32, s32);
+#endif
 
+#ifdef TARGET_PC
+/* PC: the cursor is a Gfx pointer and the part a pointer (an s32 each on the N64). */
+void func_801264E8_ovl3(Gfx **gfx, void *part, s32 current, s32 flags) {
+    Edge x;
+    Edge y;
+    Gfx *g;
+    s32 isCurrent;
+
+    g = *gfx;
+    func_80147A20_ovl3(&D_800A10E4.unk14, D_800A9478.unk112 - 4, &x);
+    isCurrent = current == D_800A9478.unk112 - 2;
+    func_80126124_ovl3(&g, part, &y, D_800A84F0.unk8[D_800A9478.unk112 - 2].unk6[0], flags | (isCurrent << 8));
+    func_80147A20_ovl3(&D_800A10E4.unk14, D_800A9478.unk112 - 3, &x);
+    isCurrent = current == D_800A9478.unk112 - 2;
+    func_80126124_ovl3(&g, part, &y, D_800A84F0.unk8[D_800A9478.unk112 - 2].unk6[1], flags | (isCurrent << 8));
+    *gfx = g;
+}
+#else
 void func_801264E8_ovl3(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     Edge x;
     Edge y;
@@ -49,3 +72,4 @@ void func_801264E8_ovl3(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_80126124_ovl3(&g, arg1, &y, D_800A84F0.unk8[D_800A9478.unk112 - 2].unk6[1], arg3 | (ok << 8));
     *arg0 = g;
 }
+#endif

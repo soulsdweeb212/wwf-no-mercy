@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
@@ -36,8 +38,10 @@ extern Game D_800A9478;
 extern Vtx *D_80158328;
 
 u32 func_80034AE0(void *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E06D8_ovl1 and func_8011BF68_ovl3 */
 s32 func_800E06D8_ovl1(Gfx **, s32);
 void func_8011BF68_ovl3(Vtx *, s32, s32, s32, s32);
+#endif
 void func_8011C128_ovl3(Vtx *, s32, s32, s32, s32, s32, s32);
 
 void func_80125DF4_ovl3(Gfx **arg0, Part *arg1) {
@@ -59,13 +63,24 @@ void func_80125DF4_ovl3(Gfx **arg0, Part *arg1) {
         last = first + 8;
     }
     if (D_800A9478.unk118 >= 0 && D_800A9478.unk118 < D_800A9478.unk112) {
+#ifdef TARGET_PC
+        /* PC: the vertices go into the command by their address (DL_ADDR), where the N64 writes the physical address
+         * that func_80034AE0 (osVirtualToPhysical) gives. */
+        port_dl_write_addr(g++, 0x01004010, D_80158328); /* VTX: 4 vertices, slots 4 to 7 */
+#else
         GW(g++, 0x01004010, func_80034AE0(D_80158328));
+#endif
         func_8011C128_ovl3(D_80158328++, D_800A9478.unk118 * 14, -14, (D_800A9478.unk118 + 1) * 14, 0, 0xFF, 0xFF);
         D_80158328 += 3;
         GW(g++, 0xFC51FEA3, 0x44FE773B);
         GW(g++, 0x07080A0E, 0x00080E0C);
     }
+#ifdef TARGET_PC
+    /* PC: the vertices' address, as above. */
+    port_dl_write_addr(g++, 0x01004008, D_80158328); /* VTX: 4 vertices, slots 0 to 3 */
+#else
     GW(g++, 0x01004008, func_80034AE0(D_80158328));
+#endif
     func_8011BF68_ovl3(D_80158328++, first * 14, 0, 0, first * 16);
     func_8011BF68_ovl3(D_80158328++, first * 14, -14, 0xF, first * 16);
     func_8011BF68_ovl3(D_80158328++, last * 14, 0, 0, last * 16 - 1);

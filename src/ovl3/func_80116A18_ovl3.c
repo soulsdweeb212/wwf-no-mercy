@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 #define VXY(x, y) (((u32)((y) << 18) >> 16) | ((x) << 18))
@@ -67,16 +69,22 @@ extern u16 D_80105EA0[4];
 extern u8 D_80105A30[4];
 extern u8 D_8014A5A8;
 extern u16 D_80147F60[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares overlay 1's lists D_800F3748, D_800F3780 and D_800F37B0 */
 extern u8 D_F3748[];
 extern u8 D_F3780[];
 extern u8 D_F37B0[];
+#endif
 
 u8 *func_80007FF8(u8 *);
 u8 *func_8000A888(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E06D8_ovl1 */
 s32 func_800E06D8_ovl1(Gfx **, s32);
+#endif
 u8 *func_800DD91C_ovl1(s32, s32);
 u8 *func_8010ACD4_ovl3(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8010AD2C_ovl3 */
 s32 func_8010AD2C_ovl3(s32);
+#endif
 u8 *func_80112C34_ovl3(s32);
 void func_801158A8_ovl3(Gfx **, u8 *, s32, s32, s32, s32);
 void func_80115B34_ovl3(Gfx **, s32, s32, s32);
@@ -100,8 +108,14 @@ void func_80116A18_ovl3(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 id;
     s32 y;
 
+#ifdef TARGET_PC
+    /* PC: the lists' addresses through port.h's port_dl_write_addr; the N64 writes their physical addresses. */
+    port_dl_write_addr(g++, 0xDE000000, D_800F3780); /* DL: call overlay 1's list D_800F3780 */
+    port_dl_write_addr(g++, 0xDE000000, D_800F3748); /* DL: call overlay 1's list D_800F3748 */
+#else
     GW(g++, 0xDE000000, D_F3780);
     GW(g++, 0xDE000000, D_F3748);
+#endif
     GW(g++, 0xE200001C, 0x504240);
     GW(g++, 0xFA000000, (arg3 / 2) & 0xFF);
     GW(g++, 0xFC51FEA3, 0x44FE773B);
@@ -115,7 +129,12 @@ void func_80116A18_ovl3(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3) {
     GW(g++, 0x02180004, VXY(0x20, arg2 + 0x12));
     GW(g++, 0x02180006, VXY(0x1C0, arg2 + 0x12));
     GW(g++, 0x07000206, 0x604);
+#ifdef TARGET_PC
+    /* PC: the list's address through port_dl_write_addr, as above. */
+    port_dl_write_addr(g++, 0xDE000000, D_800F37B0); /* DL: call overlay 1's list D_800F37B0 */
+#else
     GW(g++, 0xDE000000, D_F37B0);
+#endif
     flags = D_800A9478.unk104;
     if (arg1 & 0x80) {
         result = D_8015B810;

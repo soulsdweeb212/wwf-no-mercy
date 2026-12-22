@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
@@ -38,10 +40,18 @@ typedef struct {
 
 extern s16 D_8014E570[];
 
+#ifdef TARGET_PC
+/* PC: port_decls.h declares func_800DD6C4_ovl1 and func_800DF4D0_ovl1. func_80127274_ovl3 takes the text's entry,
+ * port_decls.h's TextSlot, as its definition does (an s32 here on the N64). */
+void func_8011E2B4_ovl3(Gfx **, s32, s32, s32, Range *, Range *);
+void func_80127274_ovl3(Gfx **gfx, Part *part, Pos *points, s32 offsetX, s32 offsetY, TextSlot *text, s32 right,
+                        s32 width, s32 flags);
+#else
 s32 func_800DD6C4_ovl1(s32, s32);
 s32 func_800DF4D0_ovl1(s32, s32);
 void func_8011E2B4_ovl3(Gfx **, s32, s32, s32, Range *, Range *);
 void func_80127274_ovl3(Gfx **, Part *, Pos *, s32, s32, s32, s32, s32, s32);
+#endif
 void func_80127478_ovl3(Gfx **, Part *, s32, s32, s32, s32, s32, s32);
 s32 func_80127880_ovl3(s32, s32);
 
@@ -53,7 +63,12 @@ void func_801278DC_ovl3(Gfx **arg0, Part *arg1, s32 arg2, s32 arg3, s32 arg4, s3
     s32 i;
     s32 j;
     s32 max;
+#ifdef TARGET_PC
+    /* PC: the drawn text's entry is a TextSlot (an s32 on the N64). */
+    TextSlot *text;
+#else
     s32 text;
+#endif
     s32 dy;
 
     g = *arg0;

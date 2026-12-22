@@ -12,7 +12,9 @@ typedef struct {
 
 extern Node *D_80159D0C;
 extern Unk80091CA0 D_80091CA0;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 */
 s32 func_801091F0_ovl3(void);
+#endif
 s32 func_80133270_ovl3(u8 *);
 
 s32 func_80133ABC_ovl3(void) {

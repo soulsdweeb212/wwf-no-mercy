@@ -65,7 +65,9 @@ extern s8 D_8014FFF0[];
 extern s8 D_80150000[];
 extern Menu D_80158AB0;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 */
 s32 func_801091F0_ovl3(void);
+#endif
 void func_8012DE88_ovl3(Part *, s8 *, s32);
 void func_8012DD2C_ovl3(s32, s32);
 

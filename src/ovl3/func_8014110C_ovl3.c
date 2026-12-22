@@ -17,10 +17,14 @@ extern void *D_8015B924;
 extern void *D_80158334;
 
 Slot *func_8014056C_ovl3(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000B530 */
 Info *func_8000B530(s32, s32);
+#endif
 u8 *func_8000B5E8(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E78BC_ovl1 and func_800E7A5C_ovl1 */
 void func_800E78BC_ovl1(void *, u8 *);
 void func_800E7A5C_ovl1(void *, u8 *);
+#endif
 void func_800E31C4_ovl1(s32);
 void bcopy(void *, void *, s32);
 
@@ -29,7 +33,12 @@ s32 func_8014110C_ovl3(void) {
     s32 changed = 0;
     Slot *slot = func_8014056C_ovl3();
     Info *a = D_80106618;
+#ifdef TARGET_PC
+    /* PC: func_8000B530 returns the record's address as bytes (u8 *); Info is this file's view of the record. */
+    Info *b = (Info *)func_8000B530(slot->unk0, 0);
+#else
     Info *b = func_8000B530(slot->unk0, 0);
+#endif
     s32 i;
 
     for (i = 0; i < 0x14; i++) {

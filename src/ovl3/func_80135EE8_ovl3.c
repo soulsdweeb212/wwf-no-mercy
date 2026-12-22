@@ -68,7 +68,9 @@ typedef struct {
     u8 unk1;
 } S800A946E;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 */
 s32 func_801091F0_ovl3(void);
+#endif
 s32 func_80036110(void);
 extern Game D_800A9478;
 extern u8 D_800BD929; /* D_800BD900 + 0x29 */
@@ -79,7 +81,13 @@ extern S8009FDEC D_8009FDEC;
 extern S800AA050 D_800AA050;
 extern S800A10E4 D_800A10E4;
 extern S800BD4D0 D_800BD4D0;
+#ifdef TARGET_PC
+/* PC: port_decls.h declares D_80091C84 a TextSlot * (8 bytes here); the s32 that this file reads at its +4 is the
+ * next variable, D_80091C88, which func_800E3960_ovl1 and func_801326E0_ovl3 name. */
+extern s32 D_80091C88;
+#else
 extern S80091C84 D_80091C84;
+#endif
 extern S800A946E D_800A946E;
 extern s32 D_80097EC0;
 extern s32 D_800A9950;
@@ -257,7 +265,12 @@ void func_80135EE8_ovl3(void) {
         }
     } else if (mode != 2) {
         if (mode == 3) {
+#ifdef TARGET_PC
+            /* PC: D_80091C84.unk4 is D_80091C88 (see above). */
+            s32 n = D_80091C88;
+#else
             s32 n = D_80091C84.unk4;
+#endif
 
             D_800BD4D0.unkD0 = n;
             D_800A10E4.unkD = n;

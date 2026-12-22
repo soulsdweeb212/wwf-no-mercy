@@ -1,9 +1,14 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: Range is port_decls.h's MenuRange, which the functions declared there take. */
+typedef MenuRange Range;
+#else
 typedef struct {
     s32 min;
     s32 max;
 } Range;
+#endif
 
 typedef struct {
     s16 x, y, z;
@@ -20,11 +25,37 @@ typedef struct {
     Sub *unk68;
 } Obj;
 
+#ifdef TARGET_PC
+/* PC: Tex is a drawn text's entry, port_decls.h's TextSlot (unk10 is its width). */
+typedef TextSlot Tex;
+#else
 typedef struct {
     u8 pad0[0x10];
     s16 unk10;
 } Tex;
+#endif
 
+#ifdef TARGET_PC
+/* PC: port_decls.h declares func_800DF4D0_ovl1 and func_8011CE80_ovl3. The cursor is a Gfx pointer (an s32 on the
+ * N64). */
+void func_80128800_ovl3(Gfx **gfx, Obj *part, s32 number, s32 offsetY) {
+    Range x;
+    Range y;
+    Gfx *g;
+    Tex *t;
+
+    g = *gfx;
+    y.min = part->unk68->unk4[4].y + offsetY;
+    y.max = part->unk68->unk4[3].y + offsetY;
+    t = func_800DF4D0_ovl1(number, 0x30);
+    if (t != NULL) {
+        x.min = part->unk68->unk4[4].x;
+        x.max = part->unk68->unk4[3].x;
+        func_8011CE80_ovl3(&g, t, &x, &y, 0, 0x30);
+    }
+    *gfx = g;
+}
+#else
 Tex *func_800DF4D0_ovl1(s32, s32);
 void func_8011CE80_ovl3(s32 *, Tex *, Range *, Range *, s32, s32);
 
@@ -45,3 +76,4 @@ void func_80128800_ovl3(s32 *arg0, Obj *arg1, s32 arg2, s32 arg3) {
     }
     *arg0 = g;
 }
+#endif

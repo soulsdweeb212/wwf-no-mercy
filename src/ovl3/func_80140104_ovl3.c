@@ -19,7 +19,9 @@ typedef struct {
 
 extern Menu D_8015A580;
 extern s32 D_8015B930[4][11];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 (group 1's section: it returns an s8) */
 s32 func_801091F0_ovl3(void);
+#endif
 void func_80138D10_ovl3(void);
 
 s32 func_80140104_ovl3(s32 arg0) {

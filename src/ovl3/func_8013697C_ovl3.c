@@ -11,10 +11,14 @@ typedef struct {
 
 s32 func_80036110(void);
 s32 func_8000AD94(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000AE38 and func_800D9AB0_ovl1 */
 s32 func_8000AE38(s32);
 u8 func_800D9AB0_ovl1(s32, s16, s16);
+#endif
 s32 func_80136934_ovl3(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000BAD8 */
 void func_8000BAD8(s32, s32, E80097FE0 *);
+#endif
 extern E80097FE0 D_80097FE0[];
 extern S800A5FB8 D_800A5FB8;
 extern u16 D_800BD4D0[];
@@ -43,7 +47,12 @@ void func_8013697C_ovl3(void) {
             D_800BD4D0[i + 2] = D_800A4038[i + 2] = id;
             D_800A9358[i + 2] = D_800A8958[i + 2] = kind;
             D_800A5FB8.unk70[i + 2] = 0;
+#ifdef TARGET_PC
+            /* PC: func_8000BAD8 takes the record of 0x114 bytes as bytes (port_decls.h). */
+            func_8000BAD8(D_800BD4D0[i + 2], D_800A9358[i + 2], D_80097FE0[i + 2].pad0);
+#else
             func_8000BAD8(D_800BD4D0[i + 2], D_800A9358[i + 2], &D_80097FE0[i + 2]);
+#endif
         }
     }
     if (D_800A9950 & 0x200) {
@@ -75,7 +84,12 @@ void func_8013697C_ovl3(void) {
                 D_800A4038[i + 2] = D_800BD4D0[i + 2] = id;
                 D_800A8958[i + 2] = D_800A9358[i + 2] = kind;
                 D_800A5FB8.unk70[i + 2] = 0;
+#ifdef TARGET_PC
+                /* PC: as above */
+                func_8000BAD8(D_800BD4D0[i + 2], D_800A9358[i + 2], D_80097FE0[i + 2].pad0);
+#else
                 func_8000BAD8(D_800BD4D0[i + 2], D_800A9358[i + 2], &D_80097FE0[i + 2]);
+#endif
             }
         }
     }

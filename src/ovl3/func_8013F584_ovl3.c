@@ -1,4 +1,9 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 1's files name this overlay 3 variable D_8015B9E0_ovl3 (it lies where overlay 2 has memory of its
+ * own); overlay 3 uses the same name, so both reach one variable. */
+#define D_8015B9E0 D_8015B9E0_ovl3
+#endif
 
 typedef struct {
     s16 unk0;
@@ -85,7 +90,9 @@ extern S800A84F0 D_800A84F0;
 extern s8 D_800A9460; /* D_800A945C + 4 */
 extern Row D_80150AA0[];
 extern s8 D_8015834C[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80106638, a PadRecord: this file's Pad.unk6 is its pressed */
 extern Pad D_80106638;
+#endif
 extern s16 D_800457A4;
 extern s32 D_8015B9E0;
 
@@ -110,7 +117,12 @@ s32 func_8013F584_ovl3(void) {
             D_80159950.unk4 = n;
             D_8015B9E0 = 0x401;
         } else {
+#ifdef TARGET_PC
+            /* PC: D_80106638 is a PadRecord; this file's Pad.unk6 (+0x06) is its pressed. */
+            buttons = D_80106638.pressed | D_80106638.unk8;
+#else
             buttons = D_80106638.unk6 | D_80106638.unk8;
+#endif
             if (buttons & 0x9000) {
                 switch (p->unk60) {
                     case 0x61C:
@@ -137,7 +149,12 @@ s32 func_8013F584_ovl3(void) {
             }
         }
     } else {
+#ifdef TARGET_PC
+        /* PC: PadRecord's pressed, as above. */
+        buttons = D_80106638.pressed | D_80106638.unk8;
+#else
         buttons = D_80106638.unk6 | D_80106638.unk8;
+#endif
         if (buttons & 0x1000) {
             if (D_800A9478.unk100 == 10) {
                 func_8012EC18_ovl3();

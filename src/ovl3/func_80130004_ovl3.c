@@ -1,4 +1,8 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 4 uses 0x801500F8 for a variable of its own; overlay 3's is D_801500F8_ovl3. */
+#define D_801500F8 D_801500F8_ovl3
+#endif
 
 typedef struct {
     u8 unk0;

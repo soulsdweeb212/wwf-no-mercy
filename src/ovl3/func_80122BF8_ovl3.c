@@ -1,14 +1,21 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
+#ifdef TARGET_PC
+/* PC: Range is port_decls.h's MenuRange, which the functions declared there take. */
+typedef MenuRange Range;
+#else
 typedef struct {
     s32 min;
     s32 max;
 } Range;
+#endif
 
 typedef struct {
     s32 unk0;
@@ -22,9 +29,40 @@ typedef struct {
 extern u16 D_80148168[];
 
 void func_800DABC0_ovl1(s32, Range *, Range *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E06D8_ovl1 and func_8011C5D4_ovl3 */
 Tex *func_800E06D8_ovl1(Gfx **, s32);
 void func_8011C5D4_ovl3(Gfx **, s32, Tex *, Range *, Range *, s32, s32);
+#endif
 
+#ifdef TARGET_PC
+/* PC: the box is a pointer (an s32 on the N64), and the picture's header is a MenuPicture (port_decls.h). */
+s32 func_80122BF8_ovl3(Gfx **gfx, MenuPoint *box, s32 index, s32 frame) {
+    Range x;
+    Range y;
+    Gfx *g;
+    s32 row;
+    MenuPicture *picture;
+
+    g = *gfx;
+    func_800DABC0_ovl1(frame, &x, &y);
+    row = (index & 0xFF) * 2;
+    if (D_80148168[row] != 0) {
+        GW(g++, 0xFC5196A3, 0x112CFE7F);
+        picture = func_800E06D8_ovl1(&g, D_80148168[row]);
+        func_8011C5D4_ovl3(&g, box, picture, &x, &y, 2, 0);
+    } else {
+        GW(g++, 0xFC51FEA3, 0x44FE773B);
+        func_8011C5D4_ovl3(&g, box, NULL, &x, &y, 2, 0);
+    }
+    GW(g++, 0x07000206, 0x604);
+    if (D_80148168[row] == 0) {
+        GW(g++, 0xE7000000, 0);
+        GW(g++, 0xFC5196A3, 0x112CFE7F);
+    }
+    *gfx = g;
+    return D_80148168[row];
+}
+#else
 s32 func_80122BF8_ovl3(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3) {
     Range x;
     Range y;
@@ -49,3 +87,4 @@ s32 func_80122BF8_ovl3(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3) {
     *arg0 = g;
     return D_80148168[n];
 }
+#endif

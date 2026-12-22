@@ -1,4 +1,9 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 1's files name this overlay 3 variable D_8015B9E0_ovl3 (it lies where overlay 2 has memory of its
+ * own); overlay 3 uses the same name, so both reach one variable. */
+#define D_8015B9E0 D_8015B9E0_ovl3
+#endif
 
 typedef struct {
     s16 unk0;
@@ -79,7 +84,9 @@ extern u16 D_80106640;
 extern u16 D_80106644[];
 extern s32 D_8015B9E0;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8010AD10_ovl3 */
 s32 func_8010AD10_ovl3(s32);
+#endif
 
 s32 func_8012E4D0_ovl3(void) {
     Menu *m = &D_80158D20;

@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 typedef struct {
     s32 min;
@@ -64,7 +66,9 @@ extern Pos *D_8014BE98;
 extern u16 D_80147F78;
 
 u32 func_80034AE0(void *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E06D8_ovl1 */
 s32 func_800E06D8_ovl1(Gfx **, s32);
+#endif
 void func_8011BD60_ovl3(Gfx *, s32, s32);
 void func_8011C004_ovl3(Vtx *, Range *, Range *, s32, s32, s32, s32);
 void func_80122FBC_ovl3(Gfx **, Part *, Pos *);
@@ -115,7 +119,14 @@ void func_8012AAF8_ovl3(Gfx **arg0, Part *arg1) {
         n += 4;
         D_80158328 += 3;
         if (func_800E06D8_ovl1(&g, D_80147F78) != 0) {
+#ifdef TARGET_PC
+            /* PC: the vertices go into the command by their address (DL_ADDR), where the N64 writes the physical
+             * address that func_80034AE0 (osVirtualToPhysical) gives; the first word is the one gSPVertex builds. */
+            port_dl_write_addr(g++, _SHIFTL(1, 24, 8) | _SHIFTL(n, 12, 8) | _SHIFTL(n, 1, 7),
+                               v); /* VTX: n vertices, slots 0 to n - 1 */
+#else
             gSPVertex(g++, func_80034AE0(v), n, 0);
+#endif
             gSP1Quadrangle(g++, 0, 1, 3, 2);
         }
     } else {
@@ -153,7 +164,13 @@ void func_8012AAF8_ovl3(Gfx **arg0, Part *arg1) {
             n += 4;
         }
         if (func_800E06D8_ovl1(&g, D_80147F78) != 0) {
+#ifdef TARGET_PC
+            /* PC: the vertices' address, as above. */
+            port_dl_write_addr(g++, _SHIFTL(1, 24, 8) | _SHIFTL(n, 12, 8) | _SHIFTL(n, 1, 7),
+                               v); /* VTX: n vertices, slots 0 to n - 1 */
+#else
             gSPVertex(g++, func_80034AE0(v), n, 0);
+#endif
             for (i = 0; i < count; i++) {
                 gSP1Quadrangle(g++, i * 4, i * 4 + 1, i * 4 + 3, i * 4 + 2);
             }

@@ -1,4 +1,9 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 1's files name this overlay 3 variable D_8015B9E0_ovl3 (it lies where overlay 2 has memory of its
+ * own); overlay 3 uses the same name, so both reach one variable. */
+#define D_8015B9E0 D_8015B9E0_ovl3
+#endif
 
 typedef struct {
     s16 unk0;
@@ -69,7 +74,9 @@ typedef struct {
     u16 unk8;
 } Pad;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80106638, a PadRecord: this file's Pad.unk6 is its pressed */
 extern Pad D_80106638;
+#endif
 extern s16 D_800457A4;
 extern s32 D_8015B9E0;
 
@@ -85,11 +92,20 @@ s32 func_80143EA0_ovl3(void) {
         case 6:
             rows = 8;
             if (p->unk48 == 0 && (p->unk76 == 1 || (D_8015ACD0.unkA & 0x8000))) {
+#ifdef TARGET_PC
+                /* PC: D_80106638 is a PadRecord; this file's Pad.unk6 (+0x06) is its pressed. */
+                if (p->unk62 == 1 || (D_8015ACD0.unkA & 0x8000)) {
+                    D_80106638.pressed = (D_80106638.pressed & 0x6FFF) | 0x4000;
+                } else {
+                    D_80106638.pressed = (D_80106638.pressed & 0x6FFF) | 0x8000;
+                }
+#else
                 if (p->unk62 == 1 || (D_8015ACD0.unkA & 0x8000)) {
                     D_80106638.unk6 = (D_80106638.unk6 & 0x6FFF) | 0x4000;
                 } else {
                     D_80106638.unk6 = (D_80106638.unk6 & 0x6FFF) | 0x8000;
                 }
+#endif
                 return ret;
             }
             break;
@@ -106,6 +122,18 @@ s32 func_80143EA0_ovl3(void) {
                         rows = 0;
                     } else {
                         if (D_8015ACD0.unkA == 0 && func_80140590_ovl3() == 0) {
+#ifdef TARGET_PC
+                            /* PC: PadRecord's pressed, as above. */
+                            if ((D_80106638.pressed & 1) && (p->unk7C & 0x80)) {
+                                bits = 0x8000;
+                            } else if ((D_80106638.pressed & 0x20) && (p->unk7C & 0x20)) {
+                                bits = 0x2000;
+                            } else if ((D_80106638.pressed & 0x10) && (p->unk7C & 0x40)) {
+                                bits = 0x4000;
+                            } else {
+                                bits = 0;
+                            }
+#else
                             if ((D_80106638.unk6 & 1) && (p->unk7C & 0x80)) {
                                 bits = 0x8000;
                             } else if ((D_80106638.unk6 & 0x20) && (p->unk7C & 0x20)) {
@@ -115,6 +143,7 @@ s32 func_80143EA0_ovl3(void) {
                             } else {
                                 bits = 0;
                             }
+#endif
                             if (bits != 0) {
                                 if (func_800E8754_ovl1(k, bits) != 0) {
                                     D_8015B9E0 = 0x405;
@@ -124,13 +153,23 @@ s32 func_80143EA0_ovl3(void) {
                         }
                     }
                 } else {
+#ifdef TARGET_PC
+                    /* PC: PadRecord's pressed, as above. */
+                    D_80106638.pressed = (D_80106638.pressed & 0x6FFF) | 0x4000;
+#else
                     D_80106638.unk6 = (D_80106638.unk6 & 0x6FFF) | 0x4000;
+#endif
                 }
             }
             break;
         case 8:
             if (D_8015ACD0.unkA & 0x8000) {
+#ifdef TARGET_PC
+                /* PC: PadRecord's pressed, as above. */
+                D_80106638.pressed = (D_80106638.pressed & 0x6FFF) | 0x4000;
+#else
                 D_80106638.unk6 = (D_80106638.unk6 & 0x6FFF) | 0x4000;
+#endif
             } else {
                 rows = 9;
             }

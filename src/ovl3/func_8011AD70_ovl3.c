@@ -25,7 +25,9 @@ extern s16 D_80105B48;
 extern s16 D_80105B4A;
 extern s16 D_80105B4C;
 void func_80035D50(Mtx *, f32, f32, f32, f32, f32, f32, f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80038B20 */
 void func_80038B20(Mtx *, f32, f32, f32, f32 *, f32 *, f32 *);
+#endif
 
 void func_8011AD70_ovl3(s32 arg0, s32 arg1) {
     Man *man = &D_80106128[arg0];

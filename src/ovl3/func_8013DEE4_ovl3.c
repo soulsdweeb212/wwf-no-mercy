@@ -76,11 +76,15 @@ typedef struct {
 
 void bzero(void *, s32);
 u8 *func_8013DC74_ovl3(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8013DDD4_ovl3 (it returns a u8) */
 s32 func_8013DDD4_ovl3(s32);
+#endif
 void func_800DD994_ovl1(u8 *, s32, s32);
 void func_800DDB74_ovl1(u8 *, s32, s32);
 void func_8013E51C_ovl3(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80007F94 */
 void func_80007F94(u8 *, u8 *);
+#endif
 void func_8013DDF0_ovl3(Part *);
 extern Menu D_8015A7F0;
 extern Item D_8014BA98[];

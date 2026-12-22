@@ -11,7 +11,9 @@ extern u16 D_8015A7FA;
 extern u8 D_8010555A[];
 extern Cur D_801582A0;
 u8 *func_8013E47C_ovl3(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8013DDB8_ovl3 (it returns a u8) */
 s32 func_8013DDB8_ovl3(s32);
+#endif
 void func_8013E500_ovl3(u8 *);
 
 void func_8013EAD4_ovl3(void) {

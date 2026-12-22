@@ -17,8 +17,10 @@ extern Stable D_800A99B4[];
 extern u8 *D_800F6130;
 extern Ent *D_800F612C;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000AEC8 and func_8000AEE8 (both return a u16) */
 s32 func_8000AEC8(s32, s32);
 s32 func_8000AEE8(s32, s32);
+#endif
 s32 func_80137160_ovl3(s32);
 
 /* fills D_800F6130 with the known wrestlers, sorted by the arg0'th key (and the ones before it) */

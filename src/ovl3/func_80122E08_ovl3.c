@@ -1,14 +1,26 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
+#ifdef TARGET_PC
+/* PC: both fields hold addresses (an s32 each on the N64), so they are pointers; func_80106B14_ovl3 reads +0x0 as a
+ * display list. */
+typedef struct {
+    Gfx *unk0;       /* N64 +0x0 */
+    MenuPoint *unk4; /* +0x4: the part's box (port_decls.h, MenuPoint), which func_80122FBC_ovl3, func_80122BF8_ovl3
+                      * and func_80122ABC_ovl3 read */
+} Sub;
+#else
 typedef struct {
     s32 unk0;
     s32 unk4;
 } Sub;
+#endif
 
 typedef struct {
     u8 pad0[0xF];
@@ -34,10 +46,18 @@ typedef struct {
 extern u8 D_8014816B[][4];
 extern u16 D_80148494[];
 
+#ifdef TARGET_PC
+/* PC: port_decls.h declares func_80122ABC_ovl3. func_80122FBC_ovl3 and func_80122BF8_ovl3 take the part's box as a
+ * pointer, as their definitions do. */
+void func_80122FBC_ovl3(Gfx **gfx, Part *part, MenuPoint *box);
+void func_8011BD60_ovl3(Gfx *, s32, s32);
+s32 func_80122BF8_ovl3(Gfx **gfx, MenuPoint *box, s32 index, s32 frame);
+#else
 void func_80122FBC_ovl3(Gfx **, Part *, s32);
 void func_8011BD60_ovl3(Gfx *, s32, s32);
 s32 func_80122BF8_ovl3(Gfx **, s32, s32, s32);
 void func_80122ABC_ovl3(Gfx **, Part *, s32, s32, s32, s32);
+#endif
 
 void func_80122E08_ovl3(Gfx **arg0, Part *arg1, s32 arg2) {
     Gfx *g;

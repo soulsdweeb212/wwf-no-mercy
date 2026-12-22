@@ -41,7 +41,9 @@ typedef struct {
 extern Unk800BD930 D_800BD930;
 
 s32 func_8000AE38(u32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 */
 s32 func_801091F0_ovl3(void);
+#endif
 void func_8010ABD8_ovl3(s32, s32, s32);
 
 void func_80110DF4_ovl3(s32 arg0) {

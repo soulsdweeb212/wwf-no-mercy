@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
@@ -62,10 +64,14 @@ extern s32 D_80147F2C;
 extern s32 D_800457A0;
 extern s16 D_800457A4;
 extern s16 D_80155620;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_8015562C, the display lists */
 extern u8 *D_8015562C;
+#endif
 extern Gfx *D_80155630;
 extern s32 D_80155634;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80155638, the vertex blocks */
 extern u8 *D_80155638;
+#endif
 extern f32 D_80155640;
 extern Part *D_801581A8;
 extern u8 D_801581C2;
@@ -111,7 +117,12 @@ s32 func_80108C54_ovl3(void) {
         D_801581C2 = D_80158200 * 2;
     }
     D_80155634 ^= 1;
+#ifdef TARGET_PC
+    /* PC: the two lists hold MENU_DL_COMMANDS commands each (0x9000 bytes on the N64, 16-byte commands here). */
+    D_80155630 = D_8015562C + D_80155634 * MENU_DL_COMMANDS;
+#else
     D_80155630 = (Gfx *)(D_8015562C + D_80155634 * 0x9000);
+#endif
     D_80158328 = D_80155638 + D_80155634 * 0x5000;
     GW(D_80155630++, 0xDF000000, 0);
     if (D_80147F2C != 0) {

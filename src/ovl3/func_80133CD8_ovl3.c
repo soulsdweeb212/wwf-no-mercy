@@ -52,8 +52,14 @@ typedef struct {
 extern Menu D_80159E30;
 extern Unk800A3E48 D_800A3E48;
 void func_800E3664_ovl1(void);
+#ifdef TARGET_PC
+/* PC: port_decls.h declares func_8000A830 (it returns the address of a text). func_8003D7C0 counts the characters of
+ * a text, as its definition says: s8 *. */
+s32 func_8003D7C0(s8 *text);
+#else
 s32 func_8000A830(s32, s32);
 s32 func_8003D7C0(s32);
+#endif
 s16 func_8010BE34_ovl3(Menu *, s32);
 
 void func_80133CD8_ovl3(void) {
@@ -64,7 +70,13 @@ void func_80133CD8_ovl3(void) {
     func_800E3664_ovl1();
     for (i = 0; i < 8; p++, i++) {
         if (i == 7) {
+#ifdef TARGET_PC
+            /* PC: the text's address is a pointer; its characters are bytes, which func_8003D7C0 reads as s8. */
+            u8 *text = func_8000A830(0xC00, 0);
+            if (func_8003D7C0((s8 *)text) == 0) {
+#else
             if (func_8003D7C0(func_8000A830(0xC00, 0)) == 0) {
+#endif
                 p->unk4A |= 1;
             } else {
                 p->unk4A &= 0xFFF0;

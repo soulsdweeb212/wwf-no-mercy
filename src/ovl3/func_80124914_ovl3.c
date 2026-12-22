@@ -1,4 +1,8 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 4 uses 0x8014FC48 for a variable of its own; overlay 3's is D_8014FC48_ovl3. */
+#define D_8014FC48 D_8014FC48_ovl3
+#endif
 
 extern s32 D_8014FC48[];
 

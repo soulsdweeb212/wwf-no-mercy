@@ -1,14 +1,21 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
+#ifdef TARGET_PC
+/* PC: port_decls.h's MenuRange, the type of func_8011CE80_ovl3's x and y there. */
+typedef MenuRange Range;
+#else
 typedef struct {
     s32 min;
     s32 max;
 } Range;
+#endif
 
 typedef struct {
     s16 x, y, z;
@@ -41,17 +48,26 @@ typedef struct {
 extern Vtx *D_80158328;
 
 void func_8011BD60_ovl3(Gfx *, s32, s32);
+#ifndef TARGET_PC /* on PC, the vertices' address goes into the command whole (port_dl_write_addr) */
 u32 func_80034AE0(Vtx *);
+#endif
 void func_8011C128_ovl3(Vtx *, s32, s32, s32, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800DD670_ovl1 (it returns a TextSlot *) and func_8011CE80_ovl3 */
 s32 func_800DD670_ovl1(Gfx **, s32, s32);
 void func_8011CE80_ovl3(Gfx **, s32, Range *, Range *, s32, s32);
+#endif
 
 void func_80120288_ovl3(Gfx **arg0, Obj *arg1) {
     Range x;
     Range y;
     Gfx *g;
     s32 i;
+#ifdef TARGET_PC
+    /* PC: the text's entry, as func_800DD670_ovl1 returns it, is a pointer. */
+    TextSlot *tex;
+#else
     s32 tex;
+#endif
 
     g = *arg0;
     GW(g++, 0xE7000000, 0);
@@ -64,7 +80,12 @@ void func_80120288_ovl3(Gfx **arg0, Obj *arg1) {
         y.min += (i - 5) * 12;
         y.max = arg1->unk68->unk4[2].y;
         y.max += (i - 5) * 12;
+#ifdef TARGET_PC
+        /* PC: the vertices' address through port.h's port_dl_write_addr; the N64 writes the physical address (func_80034AE0). */
+        port_dl_write_addr(g++, 0x01004008, D_80158328); /* VTX: 4 vertices at D_80158328 into slots 0 to 3 */
+#else
         GW(g++, 0x01004008, func_80034AE0(D_80158328));
+#endif
         func_8011C128_ovl3(D_80158328++, x.min, y.min, x.max, y.max, 0, 0xFF);
         D_80158328 += 3;
         GW(g++, 0x07000206, 0x604);

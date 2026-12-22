@@ -1,19 +1,26 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 typedef struct {
     u8 pad0[0x10];
 } Vtx;
 
+#ifdef TARGET_PC
+/* PC: the picture's header is port_decls.h's MenuPicture (width at +4, height at +6). */
+typedef MenuPicture Tex;
+#else
 typedef struct {
     u8 pad0[4];
     u16 unk4;
     u16 unk6;
 } Tex;
+#endif
 
 typedef struct {
     u16 unk0[16];
@@ -23,7 +30,13 @@ typedef struct {
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define gDPWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (b); }
+#ifdef TARGET_PC
+/* PC: the image's address goes into the command whole, through port.h's port_dl_write_addr; the calls pass a pointer. */
+#define gDPSetTextureImage(pkt, f, s, w, i) \
+    port_dl_write_addr((Gfx *)(pkt), _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w)-1, 0, 12), i)
+#else
 #define gDPSetTextureImage(pkt, f, s, w, i) gDPWords(pkt, _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w)-1, 0, 12), (u32)(i))
+#endif
 #define gDPNoParam(pkt, c) gDPWords(pkt, _SHIFTL(c, 24, 8), 0)
 #define gDPSetTile(pkt, fmt, siz, line, tmem, tile, palette, cmt, maskt, shiftt, cms, masks, shifts) \
     gDPWords(pkt, _SHIFTL(0xF5, 24, 8) | _SHIFTL(fmt, 21, 3) | _SHIFTL(siz, 19, 2) | _SHIFTL(line, 9, 9) | _SHIFTL(tmem, 0, 9), \
@@ -73,7 +86,9 @@ typedef struct {
 
 extern Pal D_800F39C0[];
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E0680_ovl1 */
 Tex *func_800E0680_ovl1(s32, u8 **, u16 **);
+#endif
 s32 func_800DE954_ovl1(u16 *, s32, f32);
 void func_800DE8F8_ovl1(Vtx *, s32);
 void func_80113D98_ovl3(Vtx *, u8);
@@ -105,6 +120,19 @@ void func_80113DB4_ovl3(Gfx **arg0, Vtx *arg1, u16 arg2, s32 arg3, s32 x0, s32 y
     func_80113D98_ovl3(arg1, alpha);
     GW(g++, 0xE3001001, 0xC000);
     gDPLoadTLUT(g++, 15, &D_800F39C0[arg3]);
+#ifdef TARGET_PC
+    /* PC: the picture's size by its MenuPicture names; the vertices' address through port.h's port_dl_write_addr. */
+    gDPLoadTextureBlock_4b(g++, img, 3, tex->width, tex->height, 0, 2, 2, 0, 0, 0, 0);
+    port_dl_write_addr(g++, 0x01004008, arg1); /* VTX: load the 4 vertices at arg1 */
+    GW(g++, 0x02180000, VXY(x0, y0));
+    GW(g++, 0x02180002, VXY(x1, y0));
+    GW(g++, 0x02180004, VXY(x0, y1));
+    GW(g++, 0x02180006, VXY(x1, y1));
+    GW(g++, 0x02140000, 0);
+    GW(g++, 0x02140002, tex->width << 21);
+    GW(g++, 0x02140004, (u32)(tex->height << 21) >> 16);
+    GW(g++, 0x02140006, ((u32)(tex->height << 21) >> 16) | (tex->width << 21));
+#else
     gDPLoadTextureBlock_4b(g++, img, 3, tex->unk4, tex->unk6, 0, 2, 2, 0, 0, 0, 0);
     GW(g++, 0x01004008, arg1);
     GW(g++, 0x02180000, VXY(x0, y0));
@@ -115,6 +143,7 @@ void func_80113DB4_ovl3(Gfx **arg0, Vtx *arg1, u16 arg2, s32 arg3, s32 x0, s32 y
     GW(g++, 0x02140002, tex->unk4 << 21);
     GW(g++, 0x02140004, (u32)(tex->unk6 << 21) >> 16);
     GW(g++, 0x02140006, ((u32)(tex->unk6 << 21) >> 16) | (tex->unk4 << 21));
+#endif
     GW(g++, 0x07000206, 0x604);
     GW(g++, 0xE7000000, 0);
     *arg0 = g;

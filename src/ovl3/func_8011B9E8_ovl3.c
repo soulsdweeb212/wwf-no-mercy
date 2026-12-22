@@ -33,11 +33,15 @@ typedef struct {
     u8 unk0[0x2A];
 } Unk80106380;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80011A54 */
 s16 func_80011A54(s16);
+#endif
 void func_80012994(s16, s16, s16);
 void func_8001A5C4(s16, Unk80106380 *);
 s32 func_80036110(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E609C_ovl1 */
 s32 func_800E609C_ovl1(Man *, s16);
+#endif
 void func_800E6AB8_ovl1(s32);
 void func_8011AC08_ovl3(s32, s32);
 void func_8011B47C_ovl3(s32);

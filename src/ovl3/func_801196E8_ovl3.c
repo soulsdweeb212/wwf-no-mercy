@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -13,8 +15,14 @@ typedef struct {
 #define gDPPipeSync(pkt) gDPNoParam(pkt, 0xE7)
 #define gDPLoadSync(pkt) gDPNoParam(pkt, 0xE6)
 #define gDPTileSync(pkt) gDPNoParam(pkt, 0xE8)
+#ifdef TARGET_PC
+/* PC: the image's address goes into the command whole, through port.h's port_dl_write_addr; the calls pass a pointer. */
+#define gDPSetTextureImage(pkt, f, s, w, i) \
+    port_dl_write_addr((Gfx *)(pkt), _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w)-1, 0, 12), i)
+#else
 #define gDPSetTextureImage(pkt, f, s, w, i) \
     GW(pkt, _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w)-1, 0, 12), i)
+#endif
 #define gDPSetTile(pkt, fmt, siz, line, tmem, tile, palette, cmt, maskt, shiftt, cms, masks, shifts) \
     GW(pkt, _SHIFTL(0xF5, 24, 8) | _SHIFTL(fmt, 21, 3) | _SHIFTL(siz, 19, 2) | _SHIFTL(line, 9, 9) | _SHIFTL(tmem, 0, 9), \
         _SHIFTL(tile, 24, 3) | _SHIFTL(palette, 20, 4) | _SHIFTL(cmt, 18, 2) | _SHIFTL(maskt, 14, 4) | _SHIFTL(shiftt, 10, 4) | \
@@ -63,12 +71,17 @@ typedef struct {
     u8 pad2E[8];
 } Career;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000BBF0, func_800E0680_ovl1, func_801131CC_ovl3 (it returns a
+                   * text's address) and func_800DCB14_ovl1 */
 char *func_8000BBF0(u8);
 s32 func_800E0680_ovl1(s32, s32 *, s32 *);
 s32 func_801131CC_ovl3(s32);
 void func_800DCB14_ovl1();
+#endif
 void func_80114294_ovl3(Gfx **, u16, s32, s32, s32, s32, u8);
+#ifndef TARGET_PC /* on PC, port_decls.h declares the list D_800F3748 */
 extern u8 D_F3748[];
+#endif
 extern u8 D_8014A2A0[];
 extern u16 D_8014A694[];
 extern u16 D_8014A69C[];
@@ -78,8 +91,14 @@ extern S800A4480 D_800A4480;
 
 void func_801196E8_ovl3(Gfx **arg0) {
     Gfx *g;
+#ifdef TARGET_PC
+    /* PC: the picture's texels and palette, as func_800E0680_ovl1 finds them, are pointers. */
+    u8 *tex;
+    u16 *pal;
+#else
     s32 tex;
     s32 pal;
+#endif
     s32 x = 0xA0;
     s32 y = 0x17;
     s32 i;
@@ -94,7 +113,12 @@ void func_801196E8_ovl3(Gfx **arg0) {
     for (i = 0; i < 3; i++) {
         GW(g++, 0xFC51FEA3, 0x44FE773B);
         GW(g++, 0xE200001C, 0x504240);
+#ifdef TARGET_PC
+        /* PC: the list's address through port.h's port_dl_write_addr; the N64 writes its physical address D_F3748. */
+        port_dl_write_addr(g++, 0xDE000000, D_800F3748); /* DL: call overlay 1's list D_800F3748 */
+#else
         GW(g++, 0xDE000000, D_F3748);
+#endif
         GW(g++, 0xFA000000, 0xFFFFFF80);
         GW(g++, 0x02100000, 0xFFFFFF80);
         GW(g++, 0x02100002, 0xFFFFFF80);
@@ -120,12 +144,22 @@ void func_801196E8_ovl3(Gfx **arg0) {
                 name = D_80158170[0].unk16;
                 break;
             case 2:
+#ifdef TARGET_PC
+                /* PC: func_8000BBF0 returns the name's address as a u8 *; name keeps the same address. */
+                name = (char *)func_8000BBF0(D_80158170[0].unk2C);
+#else
                 name = func_8000BBF0(D_80158170[0].unk2C);
+#endif
                 break;
             }
         } while (0);
         GW(g++, 0xFA000000, 0x6FFFFF);
+#ifdef TARGET_PC
+        /* PC: the name goes to func_800DCB14_ovl1 as a text's key (port_decls.h, MenuKey). */
+        func_800DCB14_ovl1(&g, menu_key_text(name), 0x136, y - 3, 0xFF, 0x30, 0x118, 0xD);
+#else
         func_800DCB14_ovl1(&g, name, 0x136, y - 3, 0xFF, 0x30, 0x118, 0xD);
+#endif
         x += 0x2D;
         y += 0xF;
     }
@@ -136,7 +170,12 @@ void func_801196E8_ovl3(Gfx **arg0) {
         if (func_800E0680_ovl1(D_8014A69C[i], &tex, &pal) != 0) {
             gDPLoadTLUT(g++, 16, pal);
             gDPLoadTextureBlock_4b(g++, tex, 2, 16, 16, 0, 2, 2, 0, 0, 0, 0);
+#ifdef TARGET_PC
+            /* PC: the vertices' address through port.h's port_dl_write_addr. */
+            port_dl_write_addr(g++, 0x01004008, D_8014A2A0); /* VTX: load the 4 vertices at D_8014A2A0 */
+#else
             GW(g++, 0x01004008, D_8014A2A0);
+#endif
             p = D_8014A6A0[i];
             GW(g++, 0x02180000, VXY(p[0], p[1]));
             GW(g++, 0x02180002, VXY(p[2], p[1]));
@@ -155,7 +194,14 @@ void func_801196E8_ovl3(Gfx **arg0) {
         x2 = i * 22 + 90;
         if (i == D_800A4480.unk1290) {
             func_80114294_ovl3(&g, 0x4858, x2 - 20, y - 8, x2 + 20, y + 8, 0xFF);
+#ifdef TARGET_PC
+            /* PC: func_801131CC_ovl3 returns the address of an ordinal's text ("1st", ...; never NULL), which
+             * func_800DCB14_ovl1 takes as a MenuKey. */
+            u8 *ordinalText = func_801131CC_ovl3(D_800A4480.unk1290);
+            func_800DCB14_ovl1(&g, menu_key_text(ordinalText), x2, y, 0xFF, 0x30, 0x26, 0xC);
+#else
             func_800DCB14_ovl1(&g, func_801131CC_ovl3(D_800A4480.unk1290), x2, y, 0xFF, 0x30, 0x26, 0xC);
+#endif
         } else if (i < D_800A4480.unk1290) {
             func_80114294_ovl3(&g, 0x4858, x2 - 15, y + 4, x2, y - 4, 0xFF);
         } else {

@@ -1,21 +1,34 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
+#ifdef TARGET_PC
+/* PC: Range is port_decls.h's MenuRange, which the functions declared there take. */
+typedef MenuRange Range;
+#else
 typedef struct {
     s32 min;
     s32 max;
 } Range;
+#endif
 
+#ifdef TARGET_PC
+/* PC: Pos is a point of a part's box, port_decls.h's MenuPoint, which the functions declared there take (z and
+ * flag here are its s and t). */
+typedef MenuPoint Pos;
+#else
 typedef struct {
     s16 x;
     s16 y;
     s16 z;
     u16 flag;
 } Pos;
+#endif
 
 typedef struct {
     s32 unk0;
@@ -34,12 +47,17 @@ typedef struct {
     u8 pad6C[0x1C];
 } Part;
 
+#ifdef TARGET_PC
+/* PC: Tex is the header of a picture, port_decls.h's MenuPicture (unk4 is its width, unk6 its height). */
+typedef MenuPicture Tex;
+#else
 typedef struct {
     s32 unk0;
     u16 unk4;
     u16 unk6;
     u8 unk8;
 } Tex;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
@@ -56,8 +74,10 @@ extern u16 D_80148058[];
 extern Menu D_80158978;
 
 void func_800DABC0_ovl1(s32, Range *, Range *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E06D8_ovl1 and func_8011C5D4_ovl3 */
 Tex *func_800E06D8_ovl1(Gfx **, s32);
 void func_8011C5D4_ovl3(Gfx **, Pos *, Tex *, Range *, Range *, s32, s32);
+#endif
 void func_80122FBC_ovl3(Gfx **, Part *, Pos *);
 
 void func_80124698_ovl3(Gfx **arg0, Part *arg1, s32 arg2) {

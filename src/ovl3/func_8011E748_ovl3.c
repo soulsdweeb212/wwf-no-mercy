@@ -8,7 +8,9 @@ typedef struct {
 } Rect;
 
 extern Rect D_8014E224[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8013DD9C_ovl3 (a u8, as its definition returns) */
 s32 func_8013DD9C_ovl3(s32);
+#endif
 
 void func_8011E748_ovl3(u8 arg0, s32 arg1, s32 *arg2) {
     Rect *r = &D_8014E224[arg0];

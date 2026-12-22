@@ -767,6 +767,13 @@ u8 *func_80007FF8(u8 *p);
 s32 func_8000805C(u8 *p);
 u8 *func_80008184(s32 a, s32 b);
 s32 func_80039010(u8 *pfs, u16 flag, u16 address, u8 *buffer, u16 size);
+/* Three more that overlays 2 and 3 call (wave C1), with the types of their definitions: func_8000BBF0, the text of
+ * name i (its definition takes an int, of which the N64 callers pass the whole register); func_8000A3B8, which calls
+ * the list D_80045830 and loads the palette D_80045860 above (it takes the display list's cursor by its address); and
+ * func_8000A388, which takes a text as a uptr (an address or a number). */
+u8 *func_8000BBF0(s32 i);
+void func_8000A3B8(Gfx **gfx);
+s32 func_8000A388(uptr text, u16 flags);
 
 /* ---- The save data: flash, its bit packers, and overlay 1's save code (src/main, src/ovl1) ----
  * The flash wrappers (func_80003EB0 to func_80005390), the bit readers and writers (func_80008350, func_800082A8,
@@ -1153,6 +1160,7 @@ void func_800DD438_ovl1(MenuPageSlot *slot);
 void func_800DD614_ovl1(MenuKey key, s32 arg1, s32 arg2, s32 arg3, s32 flags);
 void func_800DD634_ovl1(s32 number, s32 arg1, s32 arg2, s32 arg3, s32 flags);
 void *func_800DD6C4_ovl1(s32 code, s32 flags);  /* func_800DF3BC_ovl1 of a character's text; overlay 3 calls it */
+TextSlot *func_800DD670_ovl1(Gfx **gfx, s32 code, s32 flags); /* func_800E0E04_ovl1 of a character's text */
 
 /* ---- Overlay 1: the rest, 0x800E5A00 to 0x800E7400 and 0x800E7C00 to its end (src/ovl1) ----
  * The functions of this part that several files call, with the types of their definitions as the PC compiles them
@@ -1734,15 +1742,340 @@ u8 *func_8011BF68_ovl2(s32 frame, s32 arg1);    /* PC definition */
 extern u8 *D_80152700;
 
 /* ---- Overlay 3, the menus: functions 0x80106760 to 0x80110254 (src/ovl3; wave C1 group 1) ---- */
+/* Overlay 3's three entries, which overlay 1 calls at the second slot's addresses 0x80106760, 0x8010677C and
+ * 0x80106798 while overlay 3 is the one loaded there (port.h, port_loaded_overlay): func_80106760_ovl3 sets the menus
+ * up (func_80108B10_ovl3), func_8010677C_ovl3 frees their memory (func_80108BB0_ovl3) and func_80106798_ovl3 runs one
+ * frame of them (func_80108C54_ovl3). On the N64 func_80106798_ovl3 is void and leaves the frame's result in v0 (-1
+ * when the menus are over, else 0), which func_800DAAE8_ovl1 reads; its PC definition returns it. */
+void func_80106760_ovl3(void);
+void func_8010677C_ovl3(void);
+s32 func_80106798_ovl3(void); /* PC definition */
+
+/* Overlay 3's memory for drawing, which func_80108B10_ovl3 allocates and func_80108BB0_ovl3 frees: two display lists
+ * of MENU_DL_COMMANDS commands each at D_8015562C, used in turn (D_80155634 says which one this frame fills, and the
+ * cursor D_80155630 starts at its first command), and two blocks of 0x5000 bytes at D_80155638 for each frame's
+ * vertices (D_80158328 starts in the one of this frame). A vertex is 16 bytes on both machines, a command 8 bytes on
+ * the N64 and 16 on the PC (port.h's Gfx), so the lists are counted in commands. */
+#define MENU_DL_COMMANDS 0x1200 /* commands in each list: 0x9000 bytes of 8-byte commands on the N64 */
+extern Gfx *D_8015562C;
+extern u8 *D_80155638;
+
+/* func_801091F0_ovl3: the game mode, the s8 at +0x100 of the match settings D_800A9478 (MatchRules' unk100, which
+ * the N64 code also names D_800A9578). Files of every group of overlay 3 call it, most through a declaration that
+ * returns s32: the N64 function loads the byte signed (lb), so the PC's s8 widens to the same number. */
+s8 func_801091F0_ovl3(void);
+
+/* Readers of the table of match slots at +0x128 of D_800A9478 (MatchRules' unk128, rows of 0xC bytes: MatchSlot).
+ * func_8010AD10_ovl3 gives row index's byte +0x03, func_8010AD2C_ovl3 the same byte of row n, or of row 2n when bit 1
+ * of the rule flags (+0x104) is set (inferred: a team match, two rows a team). Both load it unsigned (lbu). */
+u8 func_8010AD10_ovl3(s32 index);
+u8 func_8010AD2C_ovl3(s32 n);
+
+/* The texts of a wrestler (inferred: his names), as the main program's func_8000A830 and func_8000A888 find them for
+ * a wrestler and a costume: func_8010AC98_ovl3 and func_8010ACD4_ovl3 for match slot index, func_8010AE4C_ovl3 and
+ * func_8010AE88_ovl3 for entrant index (D_800A4038[index] and D_800A8958[index]). func_8010AD64_ovl3 gives
+ * func_8010AC98_ovl3's text of slot index, or, when bit 1 of the rule flags is set, the two texts of func_8010ACD4_ovl3
+ * for slots 2 index and 2 index + 1 joined by func_8011298C_ovl3 (inferred: a team's name). On the N64 all five are
+ * void and leave the text's address in v0, where their callers read it; their PC definitions return it. */
+u8 *func_8010AC98_ovl3(s32 index); /* PC definition */
+u8 *func_8010ACD4_ovl3(s32 index); /* PC definition */
+u8 *func_8010AD64_ovl3(s32 index); /* PC definition */
+u8 *func_8010AE4C_ovl3(s32 index); /* PC definition */
+u8 *func_8010AE88_ovl3(s32 index); /* PC definition */
+
+/* func_8010B254_ovl3 empties slot (0 to 3) of the four wrestlers on screen (D_801064B0[slot] = -1; overlay 2's section
+ * above declares D_801064B0) and then, when level is 6 or more and D_801056E0 is not -1, puts wrestler there, with
+ * costumeFlags (the costume in the low two bits) in D_80106660[slot]. It returns level, or 6 when it filled the slot.
+ * Every caller passes 6 (what level stands for is not known). func_8010B428_ovl3 puts match
+ * slot index's wrestler and costume there, func_8010B468_ovl3 entrant index's (D_800A4038, D_800A8958), each with
+ * flags ORed into the costume. On the N64 those two take three parameters and pass their caller's a3 on as level
+ * unchanged; their PC definitions take level. (They also leave func_8010B254_ovl3's result in v0, which no caller
+ * reads.) */
+s32 func_8010B254_ovl3(s32 slot, s32 wrestler, s32 costumeFlags, s32 level);
+void func_8010B428_ovl3(s32 slot, s32 index, s32 flags, s32 level); /* PC definition */
+void func_8010B468_ovl3(s32 slot, s32 index, s32 flags, s32 level); /* PC definition */
+
+/* func_8010F0A8_ovl3 turns what a menu entry chose (next: a screen below 0x2B, or a code 0x200 or 0x400 and up) into
+ * the screen to go to: a code 0x4xx runs func_8010DAF8_ovl3 for menu and entry until it gives no 0x4xx code.
+ * menu is a menu record of D_80158360 (0x138 bytes on the N64) and entry one of its entries (0x88 bytes); the N64
+ * keeps both addresses in s32 parameters. They are void * here because each file of overlay 3 has a view of its own of
+ * both records (wave C2 gives them their PC types). */
+s32 func_8010F0A8_ovl3(s32 next, void *menu, void *entry); /* PC definition */
+
+/* Overlay 3's names for two addresses where overlay 4 has variables of its own (pc_rules 3.9); func_8010A19C_ovl3, the
+ * only overlay 3 file that names them, says #define D_8016B920 D_8016B920_ovl3 and the same for D_8015961C. When bit
+ * 0x200 of the rule flags is set it hands overlay 1's func_800E665C_ovl1 the u16 D_8016B920[n] and the s8 at
+ * D_8015961C + 2n + 1 (n = D_8008F99C's +0xC4) as a wrestler and his costume (inferred). What the N64 finds there:
+ * - 0x8016B920 lies past overlay 3's memory (its zeroed data ends at 0x8015BA00, the overlay table's row D_80052DE8),
+ *   where overlay 4 keeps D_8016B920, the four wrestlers of a match (s16 each; func_800E1980). Overlay 3 then reads
+ *   what the last match left there, unless other code used that memory since (inferred).
+ * - 0x8015961C lies in overlay 3's zeroed data, at +0x74 of menu record 15 of D_80158360 (0x138 bytes a record), where
+ *   the record's scene node holds its local matrix (+0x1C of the node at +0x58): the bytes read are bytes of floats.
+ *   Overlay 4 keeps D_8015961C there, four s16 beside its wrestlers (their costumes, inferred), so overlay 3's code
+ *   looks written for overlay 4's memory (inferred).
+ * Neither place has a PC counterpart that gives the N64's bytes, so the PC gives overlay 3 two variables that nothing
+ * writes (0). n is below 4 as far as known (overlay 4's tables have four entries; inferred). */
+extern u16 D_8016B920_ovl3[4];
+extern s8 D_8015961C_ovl3[8];
 
 /* ---- Overlay 3, the menus: functions 0x801104A0 to 0x80118070 (src/ovl3; wave C1 group 2) ---- */
 
+/* The menus' texts that this part builds into the main program's text cache (func_80008184: 40 entries, each 0x50
+ * bytes of text kept under a pair of numbers). Each returns the address of the cached text, or the empty text
+ * D_801488B8 when there is none; other overlay 3 files pass the result on to overlay 1 as a text (menu_key_text). */
+u8 *func_8011298C_ovl3(u8 *name, u8 *name2);  /* two names joined (inferred: a team's); kept under their addresses */
+u8 *func_80112920_ovl3(u8 *dst, u8 *src, u8 *suffix); /* copies src, then suffix between two marks; returns the end */
+u8 *func_80112FF4_ovl3(s32 id);               /* id's low byte as digits, after a letter for its high byte */
+u8 *func_801131CC_ovl3(s32 id);               /* (id & 0xFF) + 1 as an English ordinal: "1st", "2nd", ... */
+/* func_80113814_ovl3: six lines of text for kind (its low byte) and page, in D_80156770 (inferred: a menu's help box);
+ * NULL when a line is missing. The N64 version returns the address in an s32. */
+u8 *func_80113814_ovl3(s32 kind, s32 page);   /* PC definition */
+
+/* Three scene nodes (port.h's SceneNode) in overlay 1's zeroed memory that only overlay 3 names: func_8011388C_ovl3
+ * chains them under a parent node (inferred: the menus' backdrop), each drawing overlay 1's list D_800F36C8 with the
+ * four vertices at 0x800F3688. */
+extern SceneNode D_80105A38;
+extern SceneNode D_80105820;
+extern SceneNode D_80106530;
+SceneNode *func_8011388C_ovl3(SceneNode *parent, SceneNode *next); /* PC definition; returns &D_80105A38 */
+
+/* The address of a heap block that overlay 3 keeps at 0x80105A18 in overlay 1's zeroed memory: func_80111158_ovl3
+ * (state 0x11) and func_80140D08_ovl3 free it with func_8000093C and set it to NULL. No code that stores a block there
+ * was found; that it is one of func_800007D4's blocks follows from the free (inferred). The N64 C declares it s32. */
+extern void *D_80105A18;
+
+/* MenuPoint: a place on the screen and texture coordinates, 8 bytes on both machines (no address). Two kinds of
+ * overlay 3 record are made of them:
+ * - the corners of the quads that func_80118070_ovl3 draws (below);
+ * - the points of a menu part's layout (the functions 0x80118424 to 0x80122978, below): a part's record holds
+ *   the address of a list of them (the files read up to 14), mostly in pairs of a top left and a bottom right corner;
+ *   func_8011C5D4_ovl3 draws the first or the second pair and puts s and t into a box's vertices, in whole texels
+ *   (inferred), and func_80122978_ovl3 reads the first two as a text's box, with a width in s. */
+typedef struct MenuPoint {
+    s16 x; /* N64 +0x0 */
+    s16 y; /* +0x2 */
+    s16 s; /* +0x4 */
+    s16 t; /* +0x6 */
+} MenuPoint;
+_Static_assert(sizeof(MenuPoint) == 8, "MenuPoint keeps the N64's 8 bytes");
+
+/* The quads that func_80118070_ovl3 draws with picture 0x4483 (inferred: a frame or a box of the menus): each corner
+ * is a MenuPoint; a MenuQuadList says how many quads and where they are. Overlay 3's table D_80149030 holds five such
+ * lists (func_80118424_ovl3 passes one), over 14 quads at 0x80148E70 (0x1C0 bytes, up to the table). On the PC the
+ * list's address of the quads takes 8 bytes, so the port provides the table with this layout. */
+typedef struct MenuQuad {
+    MenuPoint v[4]; /* N64 +0x00: the four corners */
+} MenuQuad;
+_Static_assert(sizeof(MenuQuad) == 0x20, "MenuQuad keeps the N64's 0x20 bytes");
+typedef struct MenuQuadList {
+    s32 count;       /* N64 +0x0: how many quads */
+    MenuQuad *quads; /* +0x4, 4 bytes; on the PC +0x8 */
+} MenuQuadList;
+_Static_assert(sizeof(MenuQuadList) == 0x10, "MenuQuadList's PC layout");
+extern MenuQuadList D_80149030[5];
+void func_80118070_ovl3(Gfx **gfx, MenuQuadList *list); /* PC definition */
+
+/* Overlay 3's display lists in its data that this part calls, named by their address in memory as overlay 1's are
+ * (the N64 code names them by their physical address, D_14A568). The port provides each with port.h's 16-byte Gfx;
+ * the count is the list's commands up to and including its end command (G_ENDDL). */
+extern Gfx D_8014A568[8]; /* draws a quad of four vertices (inferred); func_80116194_ovl3 */
+extern Gfx D_80148E10[12]; /* its third command is a G_VTX of overlay 1's four vertices at 0x800F3688;
+                            * func_80117CCC_ovl3 */
+/* A texture in overlay 3's data, 16 x 32 texels of 4 bits (0x100 bytes), which func_801166BC_ovl3 loads (with a
+ * palette that its callers load first, inferred); it stays in the N64's byte order, as LibUltraShip reads textures. */
+extern u8 D_80148BEC[0x100];
+
 /* ---- Overlay 3, the menus: functions 0x80118424 to 0x80122978 (src/ovl3; wave C1 group 3) ---- */
+
+/* MenuRange: the two ends of a span on one axis of the screen, 8 bytes on both machines (no address): min is the left
+ * or top edge, max the right or bottom one. A menu part keeps one for x and one for y; overlay 1's func_800DABC0_ovl1
+ * sets them to an offset from the part's box (inferred) and func_800DAC40_ovl1 widens them. Overlay 3's files call it
+ * Range; a file whose functions are declared here uses this type on the PC (typedef MenuRange Range). */
+typedef struct MenuRange {
+    s32 min; /* N64 +0x0 */
+    s32 max; /* +0x4 */
+} MenuRange;
+
+/* MenuPoint, one point of a menu part's layout (a place on the screen and texture coordinates), is declared above, in
+ * the part for the functions 0x801104A0 to 0x80118070, where the menu quads' corners use it too. */
+
+/* Overlay 3's variables at addresses where overlay 4 has variables of its own (overlays 3 and 4 are never loaded
+ * together), with overlay 3's mark (pc_rules 3.9); a file of overlay 3 that names one says
+ * #define D_8014FC48 D_8014FC48_ovl3.
+ * D_8014FC48_ovl3: 32 small steps in overlay 3's data (0x80 bytes, up to D_8014FCC8), by which func_80124914_ovl3
+ * moves a box's edges frame by frame and func_8011FA20_ovl3 dims a colour (both index it with a frame & 0xF, so they
+ * read only the first 16; no code names the 16 after them). */
+extern s32 D_8014FC48_ovl3[32];
+/* D_8014FCF8_ovl3: a count that func_801212D8_ovl3 raises by one each time it draws, and whose bits 1 and 2 make its
+ * frame pulse (inferred). */
+extern s32 D_8014FCF8_ovl3;
+
+/* The functions of this part that other groups' files call, with the types of their PC definitions. A vertex is one
+ * of the menus' 16-byte vertices (in the buffer that D_80158328 walks); each caller has a view of its own of them, so
+ * the parameter is void *. A part is a menu part's record, which these functions do not read through their own
+ * pointer types (each file has a view of its own). */
+void func_8011BF68_ovl3(void *vertex, s16 x, s16 y, s32 s, s32 t);   /* sets one vertex: z 0, s and t in texels */
+s32 func_8011C5D4_ovl3(Gfx **gfx, MenuPoint *box, MenuPicture *picture, MenuRange *x, MenuRange *y, s8 pair,
+                       s32 grow);                                    /* draws a box; 1 when it has a picture */
+void func_8011C8C0_ovl3(Gfx **gfx, void *part, MenuPoint *box, MenuPicture *picture); /* a part's box */
+s32 func_8011CD58_ovl3(TextSlot *slot, MenuRange *x, s32 width);     /* centres x on a narrower text */
+s32 func_8011CDF8_ovl3(TextSlot *slot, MenuRange *x, s32 width);     /* moves x's left edge to a narrower text */
+s32 func_8011CE80_ovl3(Gfx **gfx, TextSlot *slot, MenuRange *x, MenuRange *y, s32 firstVertex, s32 width);
+void func_8011D5C8_ovl3(Gfx **gfx, MenuKey text, s32 textFlags, MenuRange *x, MenuRange *y, s32 flags, s32 width);
+s32 func_8011D894_ovl3(Gfx **gfx, void *vertices, u16 picture, s32 *width, s32 *height, s8 palette, u8 alpha,
+                       s32 colour);                                  /* loads a picture's texture; 0 when missing */
+void func_80122978_ovl3(Gfx **gfx, void *part, MenuPoint *box, MenuKey text, s32 flags, s32 frame);
+
+/* Overlay 3's display lists in its data, each named by its address in memory, as overlay 1's are (above): the N64
+ * code writes a list's physical address into a DL command and so names it by that (D_14A3B8 for the list at
+ * 0x8014A3B8). The port provides each list with port.h's 16-byte Gfx. Each count is the list's commands up to and
+ * including its end command (G_ENDDL). */
+/* The lists that func_80119F1C_ovl3 calls to draw the frame of a menu screen (inferred). Most of them change the four
+ * vertices that the list before them loaded (G_MODIFYVTX); D_8014A360's second command is a G_VTX of the four vertices
+ * at 0x8014A2E0, whose address the port makes a PC pointer. */
+extern Gfx D_80149FD8[7];
+extern Gfx D_8014A010[7];
+extern Gfx D_8014A048[7];
+extern Gfx D_8014A080[11];
+extern Gfx D_8014A110[7];
+extern Gfx D_8014A148[7];
+extern Gfx D_8014A180[7];
+extern Gfx D_8014A1B8[13];
+extern Gfx D_8014A360[11];
+/* The colour combiner and modes for 4-bit pictures with a palette (inferred): func_8011851C_ovl3, func_801189A8_ovl3. */
+extern Gfx D_8014A3B8[5];
+/* Nine quadrangles of the 16 vertices that func_8011E83C_ovl3 loads: a frame around a box (func_8011EBB0_ovl3,
+ * func_8011ECC0_ovl3). */
+extern Gfx D_8014A930[12];
+/* Four quadrangles of the 8 vertices that func_80121BA0_ovl3 loads last: a frame around the chosen mark (inferred). */
+extern Gfx D_8014E538[7];
+/* The geometry modes, the palette mode and the colour combiner for the digits that func_8011ED80_ovl3 draws. */
+extern Gfx D_8014FCD0[5];
 
 /* ---- Overlay 3, the menus: functions 0x80122ABC to 0x8012CEE8 (src/ovl3; wave C1 group 4) ---- */
 
+/* The menus' text boxes: func_80122ABC_ovl3 draws the text of the special character code (func_800DD740_ovl1) in a
+ * box, through func_80122978_ovl3; func_80122B40_ovl3 takes the character and its flags from row index of the pairs at
+ * D_80148494. part is the menu part being drawn (func_80122978_ovl3 does not read it). box is the part's list of
+ * MenuPoints (declared above, in the part for the functions 0x801104A0 to 0x80118070), which the menus' dispatcher
+ * func_80106B14_ovl3 takes from +0x4 of the record at the part's +0x68; on the N64 both are addresses in s32
+ * parameters. frame goes to func_800DAC40_ovl1, which moves the box's edges by one of 16 steps (D_800F3B3C) as the
+ * menus' frame count goes on (inferred). */
+void func_80122ABC_ovl3(Gfx **gfx, void *part, MenuPoint *box, s32 code, s32 flags, s32 frame); /* PC definition */
+void func_80122B40_ovl3(Gfx **gfx, void *part, MenuPoint *box, u8 index, s32 frame);             /* PC definition */
+
+/* menu_key_text_or_none: the key of the text at chars (MenuKey, "Overlay 1, the front end"), or 0 when chars is NULL.
+ * Overlay 3's drawing code keeps a text's address in a variable or parameter that holds 0 for no text and tests it
+ * against 0 before it draws (func_80127DCC_ovl3, func_80129144_ovl3); some of those addresses come from functions
+ * that return NULL when there is no text (func_800E83A0_ovl1, func_80127120_ovl3). menu_key_text stops the program on
+ * NULL, which on the N64 is the key 0, so those places use this instead. */
+static inline MenuKey menu_key_text_or_none(const void *chars) {
+    if (chars == NULL) {
+        return 0;
+    }
+    return menu_key_text(chars);
+}
+
+/* D_8014FD00_ovl3: overlay 3's s32 at 0x8014FD00 (overlay 4 has a variable of its own there): whether the pulse of
+ * the menus' selection frame grows (1) or shrinks (0); func_80122FBC_ovl3 counts D_8014FCFC between 0 and 10 by it
+ * (inferred: the frame's size grows with that count). */
+extern s32 D_8014FD00_ovl3;
+
 /* ---- Overlay 3, the menus: functions 0x8012D2A0 to 0x8013ABD0 (src/ovl3; wave C1 group 5) ---- */
 
+/* The functions of this part that several files call, with the types of their definitions as the PC compiles them
+ * ("PC definition": the file has a PC version of the function). */
+/* func_80130B38_ovl3 keeps the slots of D_800A9478 whose side matches the one chosen in D_800A9358 +0x6C and returns
+ * func_80130ACC_ovl3's answer, the next state of overlay 1's save menu (0x19 or 0xA). The N64 version is defined void
+ * and leaves that answer in v0, which func_800EA774_ovl1 reads. */
+s32 func_80130B38_ovl3(s32 ignored, u8 *entries);   /* PC definition */
+/* func_801300F8_ovl3 and func_80130124_ovl3 return byte +2 and byte +3 of row index of the rows that
+ * func_80130004_ovl3 finds for D_800A9478's count at +0x112 (D_8015010C), as a u8. */
+u8 func_801300F8_ovl3(s32 index);
+u8 func_80130124_ovl3(s32 index);
+/* func_8012E218_ovl3 copies the first four bytes of row row of D_8014FA0E (6 bytes a row) to byte +3 of the first
+ * four match slots of D_800A9478 and clears that byte in the others. func_8012E2D0_ovl3 calls it and sets D_8015B80C
+ * to 0; its N64 version takes no parameter and passes its caller's a0 on as row (the callers pass a menu entry's
+ * +0x60). */
+void func_8012E218_ovl3(u8 row);
+void func_8012E2D0_ovl3(s32 row);                   /* PC definition */
+
+/* Overlay 3's names for its own data at addresses where overlay 4 has variables of its own (pc_rules 3.9): each file
+ * that uses one says #define D_XXXXXXXX D_XXXXXXXX_ovl3. The sizes run up to the next name that overlay 3's code
+ * uses. */
+/* Twelve lists of 16-bit values, the N64's addresses 0x8014FB58 to 0x8014FC00 in overlay 3's data: func_80133988_ovl3
+ * picks one by bits 8 to 15 of func_80133308_ovl3's answer and reads as many values as its low 8 bits say. The port
+ * fills the twelve addresses. */
+extern u16 *D_8014FC18_ovl3[12];
+/* 22 pairs of 16-bit values; func_8012D720_ovl3 copies pair n to a menu entry's +0x60 and +0x5A. */
+extern u16 D_8014FDB0_ovl3[22 * 2];
+/* 0x18 bytes; func_8013843C_ovl3 copies the first 9 and shuffles them. */
+extern u8 D_801500E0_ovl3[0x18];
+/* 0x14 bytes; func_80130004_ovl3 adds byte n to a row number of D_8015010C. */
+extern u8 D_801500F8_ovl3[0x14];
+
+/* One row of the two lists of wrestlers that func_80134C74_ovl3 builds the survival match's order of 101 from: 6 bytes,
+ * no addresses. A row whose id is 0xFFFF ends a list. */
+typedef struct SurvivalRow {
+    u16 id;      /* N64 +0x0: the wrestler */
+    u16 costume; /* +0x2 */
+    u16 flags;   /* +0x4: bit 0: the row counts only when func_800D9AB0_ovl1 (kind 0) does not answer 0 for the id;
+                  * bits 1 and 2: the costume to take when the row repeats the first wrestler and his costume */
+} SurvivalRow;
+_Static_assert(sizeof(SurvivalRow) == 6, "SurvivalRow keeps the N64's 6 bytes");
+/* The first list: 58 rows (0x15C bytes), func_80134C74_ovl3's limit, then the end mark (4 bytes on the N64, up to
+ * D_80150680), which the limit stops before. */
+extern SurvivalRow D_80150520_ovl3[58];
+/* The second list: 42 rows, then the end mark, whose id func_80134C74_ovl3 reads (row 42). The N64 data ends 4 bytes
+ * into that row, at D_80150780; its flags are never read. */
+extern SurvivalRow D_80150680_ovl3[43];
+
 /* ---- Overlay 3, the menus: functions 0x8013AE64 to 0x80147A20 (src/ovl3; wave C1 group 6) ---- */
+
+/* Three readers of the table D_801502E8 (3 bytes a row, 128 rows): func_8013DD9C_ovl3 gives byte 0 of row
+ * (index & 0x7F), func_8013DDB8_ovl3 byte 1 and func_8013DDD4_ovl3 byte 2. Each returns a u8 (lbu), which callers
+ * that declare an s32 result would read with the upper bits unset on the PC. */
+u8 func_8013DD9C_ovl3(s32 arg0);
+u8 func_8013DDB8_ovl3(s32 arg0);
+u8 func_8013DDD4_ovl3(s32 arg0);
+/* func_80140590_ovl3 asks func_8013702C_ovl3 about the wrestler of the current slot and returns its answer; the N64
+ * version is declared void and leaves that answer in v0, which its callers read. func_80142B48_ovl3 likewise returns
+ * func_800E6E58_ovl1(0)'s answer. */
+s32 func_80140590_ovl3(void);                   /* PC definition */
+s32 func_80142B48_ovl3(void);                   /* PC definition */
+/* func_80144FE0_ovl3 stores its s16 in D_8015B42A and returns 0x28 (the next menu state); func_80146610_ovl3 shows (not
+ * 0) or hides (0) three of overlay 3's objects. Both read only the low 16 bits of their parameter. */
+s32 func_80144FE0_ovl3(s16 arg0);
+void func_80146610_ovl3(s16 arg0);
+/* func_801454E0_ovl3 swaps entries first and second of an array of s32s (func_80145504_ovl3 sorts the standings with
+ * it); the N64 version takes the array's address in an s32. */
+void func_801454E0_ovl3(s32 *list, s32 first, s32 second);  /* PC definition */
+
+/* A name that overlay 4 also uses for memory of its own (pc_rules.md 3.9): overlay 3's files say D_80150DF0 and on the
+ * PC mean this. It is one of four colour tables in overlay 3's data (D_80150DF0, D_80150E70, D_80150EF0, D_80150F70,
+ * 0x80 bytes apart): 32 numbers each, one colour part (0 to 255) a number, 4 parts for each of 8 vertices.
+ * func_80146800_ovl3 copies them into the vertices of a bracket line. */
+extern s32 D_80150DF0_ovl3[32];
+/* Another such name: the menu record at 0x80159200 (0x138 bytes on the N64, in overlay 3's zeroed memory), which only
+ * func_8013B5F8_ovl3 reaches: +0x04 the entry the cursor is on, +0x14 the address of the entries (records of 0x88
+ * bytes on the N64). It is a record of the same kind as MenuList ("Overlay 1, the front end"), whose type does not
+ * cover its 0x138 bytes and entries yet (wave C2), so it is declared with the view of func_8013B5F8_ovl3's file. */
+struct Menu_80159200;
+extern struct Menu_80159200 D_80159200_ovl3;
+
+/* Overlay 3's two small model scenes (inferred: 3D pictures behind a menu), set up by func_80146180_ovl3, moved each
+ * frame by func_801463F0_ovl3 and freed by func_80146574_ovl3: three scene nodes (port.h's SceneNode, 0xDC bytes each
+ * on the N64), their model parts (port.h's ModelPart) and the display lists that func_80010314 builds for the parts
+ * (s32 * in the game files). D_80156D40 holds a list for each of ten versions of D_80156D68's model (each with
+ * textures of its own, D_80150984), which func_801463F0_ovl3 hands to the node D_80156C60 in the order of D_801509AC;
+ * func_80146610_ovl3 hides or shows the three nodes (bit 7 of SceneNode's unk18). */
+extern SceneNode D_80156C60;
+extern Gfx *D_80156D40[10];
+extern ModelPart D_80156D68[10];
+extern SceneNode D_80156F70;
+extern Gfx *D_8015704C;
+extern ModelPart D_80157050[0x4E];
+extern SceneNode D_80158028;
+extern ModelPart D_80158108;
 
 #endif /* PORT_DECLS_H */

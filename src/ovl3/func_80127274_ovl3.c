@@ -1,14 +1,21 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
+#ifdef TARGET_PC
+/* PC: Range is port_decls.h's MenuRange, which the functions declared there take. */
+typedef MenuRange Range;
+#else
 typedef struct {
     s32 min;
     s32 max;
 } Range;
+#endif
 
 typedef struct {
     s16 x;
@@ -29,10 +36,51 @@ typedef struct {
 void func_8000A3B8(Gfx **);
 void func_800DAC40_ovl1(s32, Range *, Range *);
 void func_8011BD60_ovl3(Gfx *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8011CE80_ovl3 */
 void func_8011CE80_ovl3(Gfx **, s32, Range *, Range *, s32, s32);
+#endif
 void func_8011EBB0_ovl3(Gfx **, s32, s32, s32, s32, s32);
 void func_80122D88_ovl3(Gfx **, s32, Range *, Range *);
 
+#ifdef TARGET_PC
+/* PC: the text's entry is a TextSlot (an s32 on the N64). */
+void func_80127274_ovl3(Gfx **gfx, Part *part, Pos *points, s32 offsetX, s32 offsetY, TextSlot *text, s32 right,
+                        s32 width, s32 flags) {
+    Range x;
+    Range y;
+    Gfx *g;
+    s32 dx2;
+
+    g = *gfx;
+    if (flags == 0) {
+        func_8011EBB0_ovl3(&g, 0x810F, part->unk60, part->unk54, offsetX, offsetY);
+    }
+    if (!(flags & 2)) {
+        s32 dx = offsetX - 4;
+
+        y.min = points[4].y + offsetY;
+        y.max = points[5].y + offsetY;
+        x.min = points[4].x + dx;
+        x.max = right + offsetX;
+        if (!(flags & 1)) {
+            func_8011BD60_ovl3(g++, part->unk57, part->unk56);
+            func_800DAC40_ovl1(part->unk54, &x, &y);
+        } else {
+            func_8011BD60_ovl3(g++, 0x80, part->unk56);
+        }
+        func_80122D88_ovl3(&g, 0x51, &x, &y);
+    }
+    func_8011BD60_ovl3(g++, 0, part->unk56);
+    dx2 = offsetX - 4;
+    y.min = points[4].y + offsetY;
+    y.max = points[5].y + offsetY;
+    x.min = points[4].x + offsetX;
+    x.max = right + dx2;
+    func_8000A3B8(&g);
+    func_8011CE80_ovl3(&g, text, &x, &y, 0, width);
+    *gfx = g;
+}
+#else
 void func_80127274_ovl3(Gfx **arg0, Part *arg1, Pos *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
     Range x;
     Range y;
@@ -68,3 +116,4 @@ void func_80127274_ovl3(Gfx **arg0, Part *arg1, Pos *arg2, s32 arg3, s32 arg4, s
     func_8011CE80_ovl3(&g, arg5, &x, &y, 0, arg7);
     *arg0 = g;
 }
+#endif

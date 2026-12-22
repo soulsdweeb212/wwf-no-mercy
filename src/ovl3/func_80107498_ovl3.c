@@ -1,9 +1,16 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 1's files name this overlay 3 variable D_801581E8_ovl3 (it lies where overlay 2 has memory of its
+ * own); overlay 3 uses the same name, so both reach one variable. */
+#define D_801581E8 D_801581E8_ovl3
+#endif
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
@@ -62,7 +69,9 @@ extern s8 D_801581E8;
 extern S800A945C D_800A945C;
 extern Vec3 D_80150D44[];
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 */
 s32 func_801091F0_ovl3(void);
+#endif
 void func_80035D50(void *, f32, f32, f32, f32, f32, f32, f32);
 void func_80106B14_ovl3(Gfx **, Part *, s32, s32);
 

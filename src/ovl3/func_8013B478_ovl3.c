@@ -44,7 +44,9 @@ extern S800BD4D0 D_800BD4D0;
 extern S800A3E48 D_800A3E48;
 extern S800AA050 D_800AA050;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 (group 1's section: it returns an s8) */
 s32 func_801091F0_ovl3(void);
+#endif
 
 s32 func_8013B478_ovl3(s32 arg0, s32 arg1) {
     Src *src = &D_800A3E48.unk68[arg0];

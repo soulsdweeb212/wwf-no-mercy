@@ -1,14 +1,21 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
+#ifdef TARGET_PC
+/* PC: port_decls.h's MenuRange, the type of func_8011CE80_ovl3's x and y there. */
+typedef MenuRange Range;
+#else
 typedef struct {
     s32 min;
     s32 max;
 } Range;
+#endif
 
 typedef struct {
     s16 x, y, z;
@@ -27,7 +34,12 @@ typedef struct {
     Pos *unk4;
 } Sub;
 
+#ifdef TARGET_PC
+/* PC: a text's entry is port_decls.h's TextSlot, which func_8011CD58_ovl3 and func_8011CE80_ovl3 take there. */
+typedef TextSlot Tex;
+#else
 typedef struct Tex Tex;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
@@ -56,17 +68,23 @@ extern u16 D_8014E40C[];
 extern u16 D_8014E420[];
 extern u16 D_8014E430[];
 
+#ifndef TARGET_PC /* on PC, the vertices' address goes into the command whole (port_dl_write_addr) */
 u32 func_80034AE0(Vtx *);
+#endif
 void func_8000A3B8(Gfx **);
 void func_800DAC40_ovl1(s32, Range *, Range *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800DD6C4_ovl1, func_800E06D8_ovl1 and func_800E0AF0_ovl1 */
 Tex *func_800DD6C4_ovl1(s32, s32);
 s32 func_800E06D8_ovl1(Gfx **, s32);
 void func_800E0AF0_ovl1(Gfx **, s32, s32, s32);
+#endif
 void func_8011BD60_ovl3(Gfx *, s32, s32);
 void func_8011C3D8_ovl3(Vtx *, Range *, Range *, s32, s32, s32, s32);
 void func_8011CA60_ovl3(Gfx **, Range *, Range *, s32, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8011CD58_ovl3 and func_8011CE80_ovl3 */
 s32 func_8011CD58_ovl3(Tex *, Range *, s32);
 void func_8011CE80_ovl3(Gfx **, Tex *, Range *, Range *, s32, s32);
+#endif
 
 void func_80122410_ovl3(Gfx **arg0, Part *arg1) {
     Range x;
@@ -92,7 +110,12 @@ void func_80122410_ovl3(Gfx **arg0, Part *arg1) {
     y.max = pos[7].y;
     s = pos[7].s;
     t = pos[7].t;
+#ifdef TARGET_PC
+    /* PC: the vertices' address through port.h's port_dl_write_addr; the N64 writes the physical address (func_80034AE0). */
+    port_dl_write_addr(g++, 0x01004010, D_80158328); /* VTX: 4 vertices at D_80158328 into slots 4 to 7 */
+#else
     GW(g++, 0x01004010, func_80034AE0(D_80158328));
+#endif
     func_8011C3D8_ovl3(D_80158328++, &x, &y, 0, 0, s, t);
     D_80158328 += 3;
     if (n >= D_800F2954) {

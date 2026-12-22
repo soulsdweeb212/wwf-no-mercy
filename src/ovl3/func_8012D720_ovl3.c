@@ -1,4 +1,8 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 4 uses 0x8014FDB0 for a variable of its own; overlay 3's is D_8014FDB0_ovl3. */
+#define D_8014FDB0 D_8014FDB0_ovl3
+#endif
 
 typedef struct {
     s16 unk0;
@@ -89,7 +93,9 @@ extern s8 D_8014FE1C[];
 extern s8 D_8014FE40[];
 extern s8 D_80158154;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 */
 s32 func_801091F0_ovl3(void);
+#endif
 
 void func_8012D720_ovl3(void) {
     Menu *m = &D_80158BE8;

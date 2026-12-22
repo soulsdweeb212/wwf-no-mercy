@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, a command is port.h's Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
@@ -196,7 +198,12 @@ void func_801472C4_ovl3(Gfx **arg0, Vtx **arg1, s32 arg2, s32 arg3, s32 arg4, En
                 pos++;
                 base++;
             }
+#ifdef TARGET_PC
+            /* PC: the vertices' address goes into the command whole (port.h). */
+            port_dl_write_addr(g++, 0x01004008, v); /* VTX: load the 4 vertices at v into slots 0 to 3 */
+#else
             GW(g++, 0x01004008, (u32)v - 0x80000000);
+#endif
             GW(g++, 0xFC51FEA3, 0x44FE773B);
             GW(g++, 0x07000206, 0x604);
             v += 4;

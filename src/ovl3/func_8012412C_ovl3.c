@@ -1,21 +1,34 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
+#ifdef TARGET_PC
+/* PC: Range is port_decls.h's MenuRange, which the functions declared there take. */
+typedef MenuRange Range;
+#else
 typedef struct {
     s32 min;
     s32 max;
 } Range;
+#endif
 
+#ifdef TARGET_PC
+/* PC: Pos is a point of a part's box, port_decls.h's MenuPoint, which the functions declared there take (z and
+ * flag here are its s and t). */
+typedef MenuPoint Pos;
+#else
 typedef struct {
     s16 x, y, z;
     u16 flag;
 } Pos;
+#endif
 
 typedef struct {
     s16 x, y, z;
@@ -29,11 +42,16 @@ typedef struct {
     Pos *unk4;
 } Sub;
 
+#ifdef TARGET_PC
+/* PC: Tex is the header of a picture, port_decls.h's MenuPicture (unk4 is its width, unk6 its height). */
+typedef MenuPicture Tex;
+#else
 typedef struct {
     u8 pad0[4];
     u16 unk4;
     u16 unk6;
 } Tex;
+#endif
 
 typedef struct {
     u8 pad0[0x54];
@@ -68,10 +86,14 @@ extern Vtx *D_80158328;
 
 u32 func_80034AE0(Vtx *);
 void func_800DABC0_ovl1(s32, Range *, Range *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E06D8_ovl1 */
 Tex *func_800E06D8_ovl1(Gfx **, s32);
+#endif
 void func_8011BF8C_ovl3(Vtx *, s32, s32, s32, s32, s32, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8011C5D4_ovl3 and func_80122ABC_ovl3 */
 s32 func_8011C5D4_ovl3(Gfx **, Pos *, Tex *, Range *, Range *, s32, s32);
 void func_80122ABC_ovl3(Gfx **, Part *, Pos *, s32, s32, s32);
+#endif
 void func_80122FBC_ovl3(Gfx **, Part *, Pos *);
 
 void func_8012412C_ovl3(Gfx **arg0, Part *arg1, s32 arg2) {
@@ -133,24 +155,52 @@ void func_8012412C_ovl3(Gfx **arg0, Part *arg1, s32 arg2) {
             } else {
                 GW(g++, 0xFA000000, arg1->unk56 | 0x80808000);
             }
+#ifdef TARGET_PC
+            /* PC: MenuPoint names z and flag s and t. */
+            for (j = 0; j < 2; j++) {
+                pos[j].x = p->unk8[j + 2].x + p->unkC + p->unk10 * i;
+                pos[j].y = p->unk8[j + 2].y;
+                pos[j].s = p->unk8[j + 2].s;
+                pos[j].t = p->unk8[j + 2].t;
+            }
+#else
             for (j = 0; j < 2; j++) {
                 pos[j].x = p->unk8[j + 2].x + p->unkC + p->unk10 * i;
                 pos[j].y = p->unk8[j + 2].y;
                 pos[j].z = p->unk8[j + 2].z;
                 pos[j].flag = p->unk8[j + 2].flag;
             }
+#endif
             tex = func_800E06D8_ovl1(&g, 0x4582);
             GW(g++, 0xE3001001, 0x8000);
+#ifdef TARGET_PC
+            /* PC: the vertices go into the command by their address (DL_ADDR), where the N64 writes the physical
+             * address that func_80034AE0 (osVirtualToPhysical) gives; MenuPicture names the width and the height. */
+            port_dl_write_addr(g++, 0x01004008, D_80158328); /* VTX: 4 vertices, slots 0 to 3 */
+            func_8011BF8C_ovl3(D_80158328++, pos[0].x + x.min, pos[0].y + y.min, pos[1].x + x.max, pos[1].y + y.max,
+                               0, 0, tex->width, tex->height);
+#else
             GW(g++, 0x01004008, func_80034AE0(D_80158328));
             func_8011BF8C_ovl3(D_80158328++, pos[0].x + x.min, pos[0].y + y.min, pos[1].x + x.max, pos[1].y + y.max, 0, 0, tex->unk4, tex->unk6);
+#endif
             D_80158328 += 3;
             GW(g++, 0x07000206, 0x604);
+#ifdef TARGET_PC
+            /* PC: s and t, as above. */
+            for (j = 0; j < 2; j++) {
+                pos[j].x = p->unk8[j].x + p->unkC + p->unk10 * i;
+                pos[j].y = p->unk8[j].y;
+                pos[j].s = p->unk8[j].s;
+                pos[j].t = p->unk8[j].t;
+            }
+#else
             for (j = 0; j < 2; j++) {
                 pos[j].x = p->unk8[j].x + p->unkC + p->unk10 * i;
                 pos[j].y = p->unk8[j].y;
                 pos[j].z = p->unk8[j].z;
                 pos[j].flag = p->unk8[j].flag;
             }
+#endif
             func_80122ABC_ovl3(&g, arg1, pos, p->unk0[i], 0x35, 0);
         }
     }

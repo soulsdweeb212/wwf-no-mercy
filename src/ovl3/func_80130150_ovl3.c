@@ -90,7 +90,9 @@ typedef struct {
 extern Unk800A10E4 D_800A10E4;
 extern Part *D_80158FA4;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 */
 s32 func_801091F0_ovl3(void);
+#endif
 
 void func_80130150_ovl3(s32 arg0) {
     Part *p = D_80158FA4;

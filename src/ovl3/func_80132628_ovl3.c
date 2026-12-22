@@ -11,7 +11,9 @@ extern u8 D_80158155;
 extern u8 D_80158158;
 extern u8 D_80158159;
 extern Out *D_8015B928;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 */
 s32 func_801091F0_ovl3(void);
+#endif
 void func_80134140_ovl3(s32);
 void func_800E43DC_ovl1(s32);
 

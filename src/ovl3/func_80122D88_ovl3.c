@@ -7,9 +7,29 @@ typedef struct {
     u8 unk8;
 } Tex;
 
+#ifdef TARGET_PC
+/* PC: port_decls.h declares func_800E06D8_ovl1. func_8011CA60_ovl3 takes the cursor as a Gfx pointer, as its
+ * definition does. */
+void func_8011CA60_ovl3(Gfx **gfx, s32 *x, s32 *y, s32 s0, s32 t0, s32 s1, s32 t1);
+#else
 Tex *func_800E06D8_ovl1(s32 *, s32);
 void func_8011CA60_ovl3(s32 *, s32 *, s32 *, s32, s32, s32, s32);
+#endif
 
+#ifdef TARGET_PC
+/* PC: the cursor is a Gfx pointer (an s32 on the N64), and the picture's header is a MenuPicture (port_decls.h). */
+void func_80122D88_ovl3(Gfx **gfx, s32 id, s32 *x, s32 *y) {
+    Gfx *g;
+    MenuPicture *picture;
+
+    g = *gfx;
+    picture = func_800E06D8_ovl1(&g, id);
+    if (picture != NULL) {
+        func_8011CA60_ovl3(&g, x, y, 0, 0, picture->width, picture->height);
+    }
+    *gfx = g;
+}
+#else
 void func_80122D88_ovl3(s32 *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
     s32 g;
     Tex *t;
@@ -21,3 +41,4 @@ void func_80122D88_ovl3(s32 *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
     }
     *arg0 = g;
 }
+#endif

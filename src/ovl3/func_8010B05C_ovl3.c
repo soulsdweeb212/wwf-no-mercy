@@ -19,7 +19,9 @@ extern Game D_800A9478;
 extern s32 D_8008FA60;
 extern S800A10E4 D_800A10E4;
 extern S800AA050 D_800AA050;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 */
 s32 func_801091F0_ovl3(void);
+#endif
 
 s32 func_8010B05C_ovl3(void) {
     s32 mode = D_800A9478.unk104;

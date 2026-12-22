@@ -1,4 +1,8 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 4 uses 0x8014FC18 for a variable of its own; overlay 3's is D_8014FC18_ovl3. */
+#define D_8014FC18 D_8014FC18_ovl3
+#endif
 
 typedef struct {
     u8 pad0[0x40];
@@ -38,7 +42,12 @@ extern u16 *D_8014FC18[];
 extern Part *D_80159D0C;
 extern Unk80091CA0 D_80091CA0;
 s32 func_80133308_ovl3(void);
+#ifdef TARGET_PC
+/* PC: func_80133434_ovl3 returns a u16, as its definition does. */
+u16 func_80133434_ovl3(Part *, s32);
+#else
 s32 func_80133434_ovl3(Part *, s32);
+#endif
 s16 func_80107968_ovl3(Part *, s32);
 
 s32 func_80133988_ovl3(s32 arg0) {

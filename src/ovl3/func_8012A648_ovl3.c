@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 typedef struct {
     s16 x;
@@ -52,6 +54,14 @@ extern u16 D_80104D08[];
 extern Page D_8014E194[];
 
 void func_8000A3B8(Gfx **);
+#ifdef TARGET_PC
+/* PC: port_decls.h declares func_8000A888, func_8000AE38 and func_800DD740_ovl1. func_8012A4E4_ovl3 takes the two
+ * texts as keys (port_decls.h, MenuKey), as its definition does. */
+void func_800DAC40_ovl1(s32, s32 *, s32 *);
+void func_8011BD60_ovl3(Gfx *, s32, s32);
+void func_80122D88_ovl3(Gfx **, s32, s32 *, s32 *);
+void func_8012A4E4_ovl3(Gfx **gfx, Part *part, s32 offsetY, MenuKey label, MenuKey value, s32 width, s32 flags);
+#else
 s32 func_8000A888(s32, s32);
 s32 func_8000AE38(s32);
 void func_800DAC40_ovl1(s32, s32 *, s32 *);
@@ -59,6 +69,7 @@ s32 func_800DD740_ovl1(s32);
 void func_8011BD60_ovl3(Gfx *, s32, s32);
 void func_80122D88_ovl3(Gfx **, s32, s32 *, s32 *);
 void func_8012A4E4_ovl3(Gfx **, Part *, s32, s32, s32, s32, s32);
+#endif
 s32 func_80137160_ovl3(s32);
 
 void func_8012A648_ovl3(Gfx **arg0, Part *arg1) {
@@ -71,7 +82,14 @@ void func_8012A648_ovl3(Gfx **arg0, Part *arg1) {
     s32 i;
     s32 dy;
     s32 n;
+#ifdef TARGET_PC
+    /* PC: the text is a key (port_decls.h, MenuKey): a number drawn as digits or the address of a text, which the N64
+     * keeps in the same s32. */
+    MenuKey text;
+    u32 number;
+#else
     s32 text;
+#endif
     s32 w;
     s32 ok;
 
@@ -108,6 +126,29 @@ void func_8012A648_ovl3(Gfx **arg0, Part *arg1) {
             }
             func_8000A3B8(&g);
             w = 0x30;
+#ifdef TARGET_PC
+            /* PC: the number gets its tag through menu_key_number, each text's address through menu_key_text
+             * (port_decls.h). */
+            if (arg1->unk62 < 2) {
+                number = D_80104D08[i];
+                if (number & 0x8000) {
+                    number |= 0x3F0000;
+                }
+                text = menu_key_number(number);
+                w = 0x130;
+            } else if (D_80104D08[i] != 0) {
+                if (func_80137160_ovl3(func_8000AE38(D_80104D08[i])) != 0) {
+                    text = menu_key_text(func_8000A888(func_8000AE38(D_80104D08[i]), 0));
+                } else {
+                    text = menu_key_text(func_800DD740_ovl1(0xF316));
+                }
+            } else {
+                text = menu_key_text(func_800DD740_ovl1(0xF315));
+            }
+            ok = i == arg1->unk4C;
+            func_8012A4E4_ovl3(&g, arg1, dy, menu_key_text(func_800DD740_ovl1(page->unk0[i].unk0)), text, w,
+                               page->unk6 | ok);
+#else
             if (arg1->unk62 < 2) {
                 text = D_80104D08[i];
                 if (text & 0x8000) {
@@ -126,6 +167,7 @@ void func_8012A648_ovl3(Gfx **arg0, Part *arg1) {
             }
             ok = i == arg1->unk4C;
             func_8012A4E4_ovl3(&g, arg1, dy, func_800DD740_ovl1(page->unk0[i].unk0), text, w, page->unk6 | ok);
+#endif
         }
     }
     GW(g++, 0xDF000000, 0);

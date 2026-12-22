@@ -1,4 +1,13 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 1's files name these overlay 3 variables D_801581C0_ovl3, D_801581E8_ovl3, D_8015832C_ovl3 and
+ * D_8015B9E0_ovl3 (they lie where overlay 2 has memory of its own); overlay 3 uses the same names, so both reach one
+ * variable each. */
+#define D_801581C0 D_801581C0_ovl3
+#define D_801581E8 D_801581E8_ovl3
+#define D_8015832C D_8015832C_ovl3
+#define D_8015B9E0 D_8015B9E0_ovl3
+#endif
 
 typedef struct {
     u8 pad0[0xF];
@@ -121,7 +130,9 @@ extern s32 D_800F295C;
 extern s8 D_800F2970;
 extern s32 D_80104CE8;
 extern s32 D_801056E0;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80105A18 (an address) */
 extern s32 D_80105A18;
+#endif
 extern s32 D_80106470;
 extern s32 D_801064B0[4];
 extern s32 D_80106518;
@@ -145,6 +156,7 @@ extern s32 D_8015B80C;
 extern s32 D_8015B9E0;
 extern s32 D_8015B9E4;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000093C, func_800173C0, func_800DD5A4_ovl1, func_800DD614_ovl1 and func_800DF3BC_ovl1 */
 void func_8000093C(s32);
 void func_80003714(s32);
 void func_800173C0(s16);
@@ -152,12 +164,18 @@ void func_800DD5A4_ovl1(s32, s32, s32, s32, s32);
 void func_800DD614_ovl1(s32, s32, s32, s32, s32);
 void func_800DD668_ovl1(s32, s32, s32);
 void func_800DF3BC_ovl1(s32, s32);
+#else
+void func_80003714(s32);
+void func_800DD668_ovl1(s32, s32, s32);
+#endif
 void func_800E2CAC_ovl1(void);
 void func_800E83A0_ovl1(s32, s32);
 void func_800EA774_ovl1(s32);
 void func_800EF258_ovl1(void);
 s32 func_800EF478_ovl1(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 */
 s32 func_801091F0_ovl3(void);
+#endif
 void func_801094B8_ovl3(void);
 s32 func_8010958C_ovl3(s32);
 s32 func_80109928_ovl3(s32);
@@ -166,7 +184,9 @@ s32 func_8010A908_ovl3(s32);
 s32 func_8010A960_ovl3(s32, s32, s32);
 s32 func_8010A9E8_ovl3(void);
 s32 func_8010B254_ovl3(s32, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8010B428_ovl3 */
 void func_8010B428_ovl3(s32, s32, s32, s32); /* the last one only goes on to func_8010B254_ovl3 */
+#endif
 s32 func_8010B66C_ovl3(Menu *);
 s32 func_8010BE34_ovl3(Menu *, s32);
 s32 func_8010BF54_ovl3(Menu *, s32);
@@ -217,7 +237,9 @@ s32 func_80143EA0_ovl3(void);
 s32 func_8014434C_ovl3(void);
 s32 func_80144E74_ovl3(void);
 void func_801463F0_ovl3(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80146610_ovl3 */
 void func_80146610_ovl3(s32);
+#endif
 
 #define SET4(v) D_801064B0[0] = D_801064B0[1] = D_801064B0[2] = D_801064B0[3] = (v)
 #define SETALL(v) D_801056E0 = SET4(v)

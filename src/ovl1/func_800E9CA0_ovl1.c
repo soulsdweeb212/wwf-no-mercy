@@ -1,7 +1,9 @@
 #include "common.h"
 
 s32 func_8010B254_ovl3(s32, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8010B428_ovl3 */
 s32 func_8010B428_ovl3(s32, u16, s32, s32);
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares D_801056A8[4] */
 extern s32 D_801056A8;
 #endif

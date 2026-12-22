@@ -19,9 +19,13 @@ typedef struct {
 extern Career D_800AA050;
 extern s32 D_800457AC;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 and func_800DD740_ovl1 */
 s32 func_801091F0_ovl3(void);
 u8 *func_80113314_ovl3(s32);
 u8 *func_800DD740_ovl1(s32);
+#else
+u8 *func_80113314_ovl3(s32);
+#endif
 void func_801158A8_ovl3(Gfx **, u8 *, s32, s32, s32, s32);
 
 void func_80115C28_ovl3(Gfx **arg0, s32 x, s32 y) {

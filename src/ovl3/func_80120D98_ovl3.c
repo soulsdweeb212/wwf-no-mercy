@@ -1,14 +1,21 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
+#ifdef TARGET_PC
+/* PC: port_decls.h's MenuRange, the type of func_8011D5C8_ovl3's x and y there. */
+typedef MenuRange Range;
+#else
 typedef struct {
     s32 min;
     s32 max;
 } Range;
+#endif
 
 typedef struct {
     s16 x, y, z;
@@ -46,14 +53,20 @@ typedef struct {
 extern Title *D_800F612C;
 extern Wrestler D_800A99B4[];
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000AE38 and func_8000A830 */
 s32 func_8000AE38(s32);
+#endif
 s32 func_8000ADFC(s32);
+#ifndef TARGET_PC /* on PC, as above */
 char *func_8000A830(s32, s32);
+#endif
 void func_8000A3B8(Gfx **);
 void func_8011BD60_ovl3(Gfx *, s32, s32);
 void func_80122D88_ovl3(Gfx **, s32, Range *, Range *);
 char *func_80112DD8_ovl3(Title *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8011D5C8_ovl3, which takes the text as a MenuKey */
 void func_8011D5C8_ovl3(Gfx **, char *, s32, Range *, Range *, s32, s32);
+#endif
 
 void func_80120D98_ovl3(Gfx **arg0, Obj *arg1, s32 arg2, s32 arg3, s32 arg4) {
     Range x;
@@ -93,21 +106,41 @@ void func_80120D98_ovl3(Gfx **arg0, Obj *arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (arg4 != 0) {
         x.min = pos[0].x;
         x.max = pos[7].x;
+#ifdef TARGET_PC
+        /* PC: each text goes to func_8011D5C8_ovl3 as a text's key (port_decls.h, MenuKey). */
+        func_8011D5C8_ovl3(&g, menu_key_text(func_80112DD8_ovl3(title, 1)), 0x30, &x, &y, 0, 0x90);
+#else
         func_8011D5C8_ovl3(&g, func_80112DD8_ovl3(title, 1), 0x30, &x, &y, 0, 0x90);
+#endif
         x.min = pos[1].x;
         x.max = pos[0].x;
     } else {
         x.min = pos[12].x;
         x.max = pos[6].x;
+#ifdef TARGET_PC
+        /* PC: as above. */
+        func_8011D5C8_ovl3(&g, menu_key_text(func_80112DD8_ovl3(title, 0)), 0x30, &x, &y, 0, 0x80);
+        if ((id & 0xF00) < 0xD00) {
+            x.min = pos[13].x;
+            x.max = pos[9].x;
+            func_8011D5C8_ovl3(&g, menu_key_text(D_800A99B4[func_8000ADFC(id)].name), 0x30, &x, &y, 0, 0x60);
+        }
+#else
         func_8011D5C8_ovl3(&g, func_80112DD8_ovl3(title, 0), 0x30, &x, &y, 0, 0x80);
         if ((id & 0xF00) < 0xD00) {
             x.min = pos[13].x;
             x.max = pos[9].x;
             func_8011D5C8_ovl3(&g, D_800A99B4[func_8000ADFC(id)].name, 0x30, &x, &y, 0, 0x60);
         }
+#endif
         x.min = pos[0].x;
         x.max = pos[3].x;
     }
+#ifdef TARGET_PC
+    /* PC: as above. */
+    func_8011D5C8_ovl3(&g, menu_key_text(func_8000A830(id, 0)), 0x30, &x, &y, 0, 0x80);
+#else
     func_8011D5C8_ovl3(&g, func_8000A830(id, 0), 0x30, &x, &y, 0, 0x80);
+#endif
     *arg0 = g;
 }

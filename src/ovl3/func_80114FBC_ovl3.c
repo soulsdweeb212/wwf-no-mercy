@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 typedef struct {
     u8 pad0[0x10];
@@ -74,10 +76,12 @@ extern u16 D_80149FC8[];
 extern Rect D_8014A4E4[];
 
 u8 *func_8000A888(s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000AB9C, func_8000AE38, func_800DCB14_ovl1 and func_801091F0_ovl3 */
 s8 func_8000AB9C(s32, s32);
 s32 func_8000AE38(s32);
 void func_800DCB14_ovl1();
 s32 func_801091F0_ovl3(void);
+#endif
 void func_80113DB4_ovl3(Gfx **, Vtx *, u16, s32, s32, s32, s32, s32, s32, u8);
 void func_80114294_ovl3(Gfx **, u16, s32, s32, s32, s32, u8);
 
@@ -122,7 +126,13 @@ void func_80114FBC_ovl3(Gfx **arg0, Vtx *arg1, s8 arg2, s8 arg3, Rect *arg4, Rec
             x = (q->x0 + q->x1) / 2;
             y = (q->y0 + q->y1) / 2;
             w = r->x1 - r->x0;
+#ifdef TARGET_PC
+            /* PC: overlay 1 takes the name as a MenuKey (port_decls.h); the N64 passes its address as a number. */
+            u8 *name = func_8000A888(id, slot);
+            func_800DCB14_ovl1(&g, menu_key_text(name), x, y, 0xFF, 0x30, w, 0xC);
+#else
             func_800DCB14_ovl1(&g, func_8000A888(id, slot), x, y, 0xFF, 0x30, w, 0xC);
+#endif
             arg1 += 4;
         } else {
             switch (func_801091F0_ovl3()) {

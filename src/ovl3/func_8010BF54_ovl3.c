@@ -23,7 +23,9 @@ typedef struct {
 
 extern Game D_800A9478;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 */
 s32 func_801091F0_ovl3(void);
+#endif
 s32 func_8010BF14_ovl3(s32);
 s32 func_8010C650_ovl3(s32);
 s32 func_801371EC_ovl3(s32);

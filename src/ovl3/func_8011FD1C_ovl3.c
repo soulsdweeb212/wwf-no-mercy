@@ -1,14 +1,21 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
+#ifdef TARGET_PC
+/* PC: port_decls.h's MenuRange, the type of func_8011CE80_ovl3's x and y there. */
+typedef MenuRange Range;
+#else
 typedef struct {
     s32 min;
     s32 max;
 } Range;
+#endif
 
 typedef struct {
     s16 x, y, z;
@@ -27,11 +34,16 @@ typedef struct {
     Pos *unk4;
 } Sub;
 
+#ifdef TARGET_PC
+/* PC: a text's entry is port_decls.h's TextSlot (+0x0E its height, +0x10 its width, at other places on the PC). */
+typedef TextSlot Tex;
+#else
 typedef struct {
     u8 pad0[0xE];
     s16 unkE;
     s16 unk10;
 } Tex;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
@@ -63,20 +75,28 @@ extern s32 D_8015B930[4][11];
 extern u16 D_800BD4D0[];
 extern u8 D_800A9358[];
 
+#ifndef TARGET_PC /* on PC, the vertices' address goes into the command whole (port_dl_write_addr) */
 u32 func_80034AE0(Vtx *);
+#endif
 void func_8000A3B8(Gfx **);
 u8 *func_8000A888(s32, s32);
 s32 func_8010AED8_ovl3(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares these five */
 u8 *func_800DD740_ovl1(s32);
 Tex *func_800E0E04_ovl1(Gfx **, u8 *, s32);
 Tex *func_800DD6C4_ovl1(s32, s32);
 Tex *func_800DF3BC_ovl1(u8 *, s32);
 s32 func_800E06D8_ovl1(Gfx **, s32);
+#endif
 void func_8011BD60_ovl3(Gfx *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8011BF68_ovl3 */
 void func_8011BF68_ovl3(Vtx *, s32, s32, s32, s32);
+#endif
 void func_8011CA60_ovl3(Gfx **, Range *, Range *, s32, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8011CD58_ovl3 and func_8011CE80_ovl3 */
 s32 func_8011CD58_ovl3(Tex *, Range *, s32);
 void func_8011CE80_ovl3(Gfx **, Tex *, Range *, Range *, s32, s32);
+#endif
 void func_8011FAF0_ovl3(Gfx **, s32, s32, Pos *);
 
 void func_8011FD1C_ovl3(Gfx **arg0, Part *arg1) {
@@ -124,18 +144,33 @@ void func_8011FD1C_ovl3(Gfx **arg0, Part *arg1) {
         break;
     }
     if (id != 0) {
+#ifdef TARGET_PC
+        /* PC: the character's text goes to func_800E0E04_ovl1 as a text's key (port_decls.h, MenuKey). */
+        tex = func_800E0E04_ovl1(&g, menu_key_text(func_800DD740_ovl1(id)), 0x80008000);
+#else
         tex = func_800E0E04_ovl1(&g, func_800DD740_ovl1(id), 0x80008000);
+#endif
         if (tex != NULL) {
             x.min = pos[0].x;
             x.max = pos[1].x;
             y.min = pos[1].y;
             y.max = pos[3].y;
             func_8011BD60_ovl3(g++, 0, arg1->unk56 * 0x50 / 256);
+#ifdef TARGET_PC
+            /* PC: the vertices' address through port.h's port_dl_write_addr, where the N64 writes the physical address
+             * (func_80034AE0); the text's height and width by TextSlot's names (the N64 reads the width as s16). */
+            port_dl_write_addr(g++, 0x01004008, D_80158328); /* VTX: 4 vertices at D_80158328 into slots 0 to 3 */
+            func_8011BF68_ovl3(D_80158328++, x.min, y.min, 0, tex->height - 1);
+            func_8011BF68_ovl3(D_80158328++, x.max, y.min, 0, 0);
+            func_8011BF68_ovl3(D_80158328++, x.min, y.max, (s16)tex->width - 1, tex->height - 1);
+            func_8011BF68_ovl3(D_80158328++, x.max, y.max, (s16)tex->width - 1, 0);
+#else
             GW(g++, 0x01004008, func_80034AE0(D_80158328));
             func_8011BF68_ovl3(D_80158328++, x.min, y.min, 0, tex->unkE - 1);
             func_8011BF68_ovl3(D_80158328++, x.max, y.min, 0, 0);
             func_8011BF68_ovl3(D_80158328++, x.min, y.max, tex->unk10 - 1, tex->unkE - 1);
             func_8011BF68_ovl3(D_80158328++, x.max, y.max, tex->unk10 - 1, 0);
+#endif
             GW(g++, 0x07000206, 0x604);
         }
     }
@@ -156,7 +191,12 @@ void func_8011FD1C_ovl3(Gfx **arg0, Part *arg1) {
         y.max = pos[11].y;
         func_8011CE80_ovl3(&g, tex, &x, &y, 4, func_8011CD58_ovl3(tex, &x, 0x60));
     }
+#ifdef TARGET_PC
+    /* PC: the name goes to func_800DF3BC_ovl1 as a text's key (port_decls.h, MenuKey). */
+    tex = func_800DF3BC_ovl1(menu_key_text(func_8000A888(D_800BD4D0[m], D_800A9358[m])), 0x30);
+#else
     tex = func_800DF3BC_ovl1(func_8000A888(D_800BD4D0[m], D_800A9358[m]), 0x30);
+#endif
     if (tex != NULL) {
         x.min = pos[8].x;
         y.min = pos[8].y;

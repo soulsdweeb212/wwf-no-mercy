@@ -19,7 +19,9 @@ extern s32 D_80147F20;
 extern Menu D_80158360[];
 extern Game D_800A9478;
 s32 func_80036110(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000AE38 */
 s32 func_8000AE38(s32);
+#endif
 s32 func_8000ADFC(s32);
 s32 func_801371EC_ovl3(s32);
 s32 func_801373E4_ovl3(s32);

@@ -71,8 +71,10 @@ typedef struct {
 } S800A1974;
 
 void func_800D9DD0_ovl1(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800D9AB0_ovl1 and func_800D9A10_ovl1 */
 u8 func_800D9AB0_ovl1(s16, s16, s16);
 void func_800D9A10_ovl1(s32);
+#endif
 void func_800E2C44_ovl1(void);
 void func_800E4540_ovl1(void);
 s32 func_8013998C_ovl3(void);

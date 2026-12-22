@@ -9,10 +9,7 @@ typedef struct {
 
 void func_8000BA58(s32);
 void func_800E31C4_ovl1(s32);
-#ifdef TARGET_PC
-/* PC: func_801091F0_ovl3 returns an s8, as its definition does. */
-s8 func_801091F0_ovl3(void);
-#else
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 (an s8, as its definition returns) */
 s32 func_801091F0_ovl3(void);
 #endif
 void func_80110FD0_ovl3(s32, s32);

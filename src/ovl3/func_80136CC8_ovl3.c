@@ -15,8 +15,10 @@ typedef struct {
 } S800A5FB8;
 
 void bzero(void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 and func_8000BAD8 */
 s32 func_801091F0_ovl3(void);
 void func_8000BAD8(s32, s32, E80097FE0 *);
+#endif
 void func_8013697C_ovl3(void);
 void func_80135E7C_ovl3(void);
 extern E80097FE0 D_80097FE0[];
@@ -38,18 +40,33 @@ void func_80136CC8_ovl3(void) {
     if (func_801091F0_ovl3() == 8) {
         for (i = 0; i < D_800457AC; i++, p++) {
             if (D_800BD4D0[i] != 0) {
+#ifdef TARGET_PC
+                /* PC: func_8000BAD8 takes the record of 0x114 bytes as bytes (port_decls.h). */
+                func_8000BAD8(D_800BD4D0[i], D_800A9358[i], p->pad0);
+#else
                 func_8000BAD8(D_800BD4D0[i], D_800A9358[i], p);
+#endif
             }
         }
     } else if (D_800A9478.unk104 & 0x200) {
         for (i = 0; i < D_800457AC; i++, p++) {
+#ifdef TARGET_PC
+            /* PC: as above */
+            func_8000BAD8(D_800BD4D0[i], D_800A9358[i], p->pad0);
+#else
             func_8000BAD8(D_800BD4D0[i], D_800A9358[i], p);
+#endif
         }
     } else if ((D_800A9478.unk104 & 0x81) == 1) {
         for (i = 0; i < 2; i++, p++) {
             D_800BD4D0[i] = D_800A4038[i];
             D_800A9358[i] = D_800A8958[i];
+#ifdef TARGET_PC
+            /* PC: as above */
+            func_8000BAD8(D_800A4038[i], D_800A8958[i], p->pad0);
+#else
             func_8000BAD8(D_800A4038[i], D_800A8958[i], p);
+#endif
         }
         D_800A4038[2] = -1;
         D_800A4038[3] = -1;
@@ -72,7 +89,12 @@ void func_80136CC8_ovl3(void) {
             if (D_800A4038[i] > 0) {
                 D_800BD4D0[i] = D_800A4038[i];
                 D_800A9358[i] = D_800A8958[i];
+#ifdef TARGET_PC
+                /* PC: as above */
+                func_8000BAD8(D_800A4038[i], D_800A8958[i], p->pad0);
+#else
                 func_8000BAD8(D_800A4038[i], D_800A8958[i], p);
+#endif
             } else {
                 D_800BD4D0[i] = 0xFFFF;
                 D_800A9358[i] = 0xFF;

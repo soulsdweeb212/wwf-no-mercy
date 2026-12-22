@@ -2,7 +2,9 @@
 
 typedef struct { u8 pad0[0x104]; s32 flags; } S800A9478;
 extern S800A9478 D_800A9478;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 */
 s32 func_801091F0_ovl3(void);
+#endif
 
 s32 func_8010D3B0_ovl3(void) {
     s32 flags = D_800A9478.flags;

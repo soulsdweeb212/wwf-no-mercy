@@ -57,7 +57,9 @@ typedef struct {
 } S800A9478;
 
 s32 func_8010A908_ovl3(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000AEC8 */
 s32 func_8000AEC8(s32, s32);
+#endif
 s32 func_801373E4_ovl3(s32);
 s32 func_801370FC_ovl3(s32);
 s32 func_801372D8_ovl3(s32);

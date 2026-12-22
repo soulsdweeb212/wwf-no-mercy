@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
@@ -62,7 +64,9 @@ extern Ring D_800A10E4;
 extern Vtx *D_80158328;
 
 u32 func_80034AE0(Vtx *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E06D8_ovl1 */
 s32 func_800E06D8_ovl1(Gfx **, s32);
+#endif
 s32 func_8010A070_ovl3(s32, s32);
 void func_8011BD60_ovl3(Gfx *, s32, s32);
 void func_8011C39C_ovl3(Vtx *, s32, s32, s32, s32, s32);
@@ -136,7 +140,13 @@ void func_801252B0_ovl3(Gfx **arg0, Part *arg1) {
             GW(g++, 0xFC5196A3, 0x112CFE7F);
         }
         for (i = row0, n = vrow; i < row1; i++, n += 11) {
+#ifdef TARGET_PC
+            /* PC: the vertices go into the command by their address (DL_ADDR), where the N64 writes the physical
+             * address that func_80034AE0 (osVirtualToPhysical) gives. */
+            port_dl_write_addr(g++, 0x0101602C, &base[n]); /* VTX: 22 vertices, slots 0 to 21 */
+#else
             GW(g++, 0x0101602C, func_80034AE0(&base[n]));
+#endif
             for (j = col0, v = vcol; j < col1; j++, v++) {
                 if (k == 0) {
                     c = ((i + j) & 1) * 0x30;

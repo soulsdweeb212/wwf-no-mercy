@@ -1,4 +1,9 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 1's files name this overlay 3 variable D_801581C0_ovl3 (it lies where overlay 2 has memory of its
+ * own); overlay 3 uses the same name, so both reach one variable. */
+#define D_801581C0 D_801581C0_ovl3
+#endif
 
 typedef struct {
     u8 pad0[0x48];
@@ -40,17 +45,27 @@ extern s32 D_800457AC;
 extern S800A84F0 D_800A84F0;
 extern Game D_800A9478;
 extern s32 D_800BD948; /* D_800BD930 + 0x18 */
+#ifdef TARGET_PC
+/* PC: port_decls.h declares D_801064B0[4], one entry for each wrestler on screen; the N64's names of entries 1 to 3
+ * reach them through the array (pc_rules 3.8), and entry 0 is written [0] below. */
+#define D_801064B4 D_801064B0[1]
+#define D_801064B8 D_801064B0[2]
+#define D_801064BC D_801064B0[3]
+#else
 extern s32 D_801064B0;
 extern s32 D_801064B4;
 extern s32 D_801064B8;
 extern s32 D_801064BC;
+#endif
 extern s32 D_80147F20;
 extern Menu D_80158360[];
 extern s16 D_801581C0;
 extern s32 D_8015B9E4;
 void func_800E5A44_ovl1(s32);
 s32 func_800ED28C_ovl1(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 */
 s32 func_801091F0_ovl3(void);
+#endif
 s32 func_8010ABA0_ovl3(void);
 s32 func_8010B1C8_ovl3(s32);
 s32 func_8012E2F4_ovl3(s32);
@@ -142,13 +157,21 @@ s32 func_8010C928_ovl3(void) {
         D_8015B9E4 = next;
         if (side != next) {
             D_80147F20 = 0;
+#ifdef TARGET_PC /* PC: entry 0 of the array D_801064B0 by index, as above */
+            D_801064B0[0] = D_801064B4 = D_801064B8 = D_801064BC = -1;
+#else
             D_801064B0 = D_801064B4 = D_801064B8 = D_801064BC = -1;
+#endif
             r = (D_800457A4 == 0x1A) ? 0x1B : 0x1A;
         } else {
             r = D_800457A4;
         }
     } else {
+#ifdef TARGET_PC /* PC: entry 0 of the array D_801064B0 by index, as above */
+        D_801064B0[0] = D_801064B4 = D_801064B8 = D_801064BC = -1;
+#else
         D_801064B0 = D_801064B4 = D_801064B8 = D_801064BC = -1;
+#endif
     }
     return r;
 }

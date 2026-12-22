@@ -29,7 +29,9 @@ extern Place D_80105B18[][2];
 extern s16 D_80105B48;
 extern s16 D_80105B4C;
 void func_80035D50(Mtx *, f32, f32, f32, f32, f32, f32, f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80038B20 */
 void func_80038B20(Mtx *, f32, f32, f32, f32 *, f32 *, f32 *);
+#endif
 f32 func_80011A78(s32);
 
 void func_8011AF4C_ovl3(s32 arg0, s32 arg1) {

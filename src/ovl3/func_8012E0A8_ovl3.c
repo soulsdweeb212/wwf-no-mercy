@@ -86,8 +86,10 @@ extern u8 D_8014FA0C[][6];
 extern s32 D_800F2954;
 extern s8 D_80158155;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 and func_8012E218_ovl3 */
 s32 func_801091F0_ovl3(void);
 void func_8012E218_ovl3(s32);
+#endif
 
 void func_8012E0A8_ovl3(s32 arg0) {
     s8 *tab;

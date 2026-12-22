@@ -15,8 +15,41 @@ typedef struct {
     s8 unk7;
 } Info;
 
+#ifdef TARGET_PC
+/* PC: func_80126124_ovl3 takes the cursor as a Gfx pointer and the part as a pointer, as its definition does. */
+void func_80126124_ovl3(Gfx **gfx, void *part, Edge *edge, s32 index, s32 flags);
+#else
 void func_80126124_ovl3(s32 *, s32, Edge *, s32, s32);
+#endif
 
+#ifdef TARGET_PC
+/* PC: the cursor is a Gfx pointer and the part a pointer (an s32 each on the N64). */
+void func_80126418_ovl3(Gfx **gfx, void *part, Edge *line, Edge *edge, Info *info, s32 flags) {
+    Gfx *g;
+    s32 index;
+
+    g = *gfx;
+    if ((line->unk0 < 0 && line->unk0 < line->unk4) || (line->unk0 > 0 && line->unk0 > line->unk4)) {
+        edge->unk0 = line->unk4;
+        edge->unk2 = line->unk2;
+        edge->unk4 = line->unk0;
+        index = info->unk6;
+        if (info->unk2 == 2) {
+            flags |= 0x200;
+        }
+    } else {
+        edge->unk0 = line->unk0;
+        edge->unk2 = line->unk6;
+        edge->unk4 = line->unk4;
+        index = info->unk7;
+        if (info->unk2 == 1) {
+            flags |= 0x200;
+        }
+    }
+    func_80126124_ovl3(&g, part, edge, index, flags);
+    *gfx = g;
+}
+#else
 void func_80126418_ovl3(s32 *arg0, s32 arg1, Edge *arg2, Edge *arg3, Info *arg4, s32 arg5) {
     s32 g;
     s32 n;
@@ -42,3 +75,4 @@ void func_80126418_ovl3(s32 *arg0, s32 arg1, Edge *arg2, Edge *arg3, Info *arg4,
     func_80126124_ovl3(&g, arg1, arg3, n, arg5);
     *arg0 = g;
 }
+#endif

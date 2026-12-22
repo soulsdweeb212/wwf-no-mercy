@@ -1,14 +1,21 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
+#ifdef TARGET_PC
+/* PC: Range is port_decls.h's MenuRange, which the functions declared there take. */
+typedef MenuRange Range;
+#else
 typedef struct {
     s32 min;
     s32 max;
 } Range;
+#endif
 
 typedef struct {
     s16 x;
@@ -32,10 +39,15 @@ typedef struct {
     Sub *unk68;
 } Obj;
 
+#ifdef TARGET_PC
+/* PC: Tex is a drawn text's entry, port_decls.h's TextSlot (unk10 is its width). */
+typedef TextSlot Tex;
+#else
 typedef struct {
     u8 pad0[0x10];
     s16 unk10;
 } Tex;
+#endif
 
 typedef struct {
     u8 pad0[0x1290];
@@ -47,9 +59,11 @@ typedef struct {
 extern Unk800A4480 D_800A4480;
 
 void func_80122D88_ovl3(Gfx **, s32, Range *, Range *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801131CC_ovl3, func_800E0E04_ovl1 and func_8011CE80_ovl3 */
 u8 *func_801131CC_ovl3(s32);
 Tex *func_800E0E04_ovl1(Gfx **, u8 *, s32);
 void func_8011CE80_ovl3(Gfx **, Tex *, Range *, Range *, s32, s32);
+#endif
 void func_8012C85C_ovl3(Gfx **, Obj *, s32, s32);
 
 void func_8012CD2C_ovl3(Gfx **arg0, Obj *arg1) {
@@ -67,7 +81,12 @@ void func_8012CD2C_ovl3(Gfx **arg0, Obj *arg1) {
         x.max = arg1->unk68->unk4[3].x;
         y.max = arg1->unk68->unk4[3].y;
         func_80122D88_ovl3(&g, 0x4C, &x, &y);
+#ifdef TARGET_PC
+        /* PC: the text's address is a pointer, which the key holds whole (port_decls.h, MenuKey). */
+        t = func_800E0E04_ovl1(&g, menu_key_text(func_801131CC_ovl3((arg1->unk60 & 0xF) | 0x8000)), 0x30);
+#else
         t = func_800E0E04_ovl1(&g, func_801131CC_ovl3((arg1->unk60 & 0xF) | 0x8000), 0x30);
+#endif
         if (t != NULL) {
             x.min = arg1->unk68->unk4[0].x;
             y.min = arg1->unk68->unk4[0].y;

@@ -12,7 +12,9 @@ typedef struct {
 } Info; /* 0x4E */
 
 void bcopy(void *, void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8001AC44 */
 void func_8001AC44(u8 *, u8 *);
+#endif
 u8 *func_800E6DDC_ovl1(s32);
 void func_801420F0_ovl3(void);
 extern Part *D_8015B1C4;

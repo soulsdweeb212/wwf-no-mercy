@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 typedef struct {
     s16 x;
@@ -40,7 +42,13 @@ void func_801262C4_ovl3(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     Gfx *g;
 
     g = *arg0;
+#ifdef TARGET_PC
+    /* PC: the vertices go into the command by their address (DL_ADDR), where the N64 writes the physical address that
+     * func_80034AE0 (osVirtualToPhysical) gives; 0x0100600C is the first word that gSPVertex builds. */
+    port_dl_write_addr(g++, 0x0100600C, D_80158328); /* VTX: 6 vertices, slots 0 to 5 */
+#else
     gSPVertex(g++, func_80034AE0(D_80158328), 6, 0);
+#endif
     if (arg1 < arg3) {
         func_8011C2CC_ovl3(D_80158328++, arg1 + 0x30, arg2, arg3 - 0x30, arg4, 0xC0, 0xFF, 0x40, 0xFF);
         D_80158328 += 5;

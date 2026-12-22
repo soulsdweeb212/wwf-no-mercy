@@ -1,16 +1,29 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
+#ifdef TARGET_PC
+/* PC: the record at a part's +0x68 (a row of D_8014BA98, 12 bytes on the N64) holds two addresses: a display list to
+ * call after the part, and the part's box (port_decls.h's MenuPoint, its corners), which func_80122ABC_ovl3 and
+ * func_8011C8C0_ovl3 take as pointers. Only the two fields this file reads are named; wave C2 gives the record its PC
+ * type. */
+typedef struct {
+    Gfx *unk0;       /* N64 +0x00 */
+    MenuPoint *unk4; /* +0x04 */
+} Sub;
+#else
 typedef struct {
     Gfx *unk0;
     s32 unk4;
 } Sub;
+#endif
 
 typedef struct {
     u8 pad0[0x54];
@@ -25,9 +38,11 @@ typedef struct {
 extern u16 D_80147F60[];
 extern u16 D_80148494[];
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E06D8_ovl1, func_8011C8C0_ovl3 and func_80122ABC_ovl3 */
 s32 func_800E06D8_ovl1(Gfx **, s32);
 void func_8011C8C0_ovl3(Gfx **, Part *, s32, s32, s32);
 void func_80122ABC_ovl3(Gfx **, Part *, s32, s32, s32, s32);
+#endif
 void func_8011ED80_ovl3(Gfx **, Part *, s32);
 void func_8011F304_ovl3(Gfx **, Part *);
 void func_8011F60C_ovl3(Gfx **, Part *, s32);
@@ -78,6 +93,9 @@ void func_80106B14_ovl3(Gfx **arg0, Part *part, s32 arg2, s32 arg3) {
     Gfx *g = *arg0;
     s32 k = part->unk60 & 0xFF;
     s32 done = 0;
+#ifdef TARGET_PC /* PC: the picture of the default case, in a named local */
+    MenuPicture *picture;
+#endif
 
     switch (part->unk60 & 0xFF00) {
     case 0x5400:
@@ -253,11 +271,23 @@ void func_80106B14_ovl3(Gfx **arg0, Part *part, s32 arg2, s32 arg3) {
         done = 1;
         break;
     default:
+#ifdef TARGET_PC
+        /* PC: func_8011C8C0_ovl3 takes the picture as a pointer and four parameters (port_decls.h); it never reads the
+         * N64's fifth argument, 0. */
+        picture = func_800E06D8_ovl1(&g, D_80147F60[part->unk60]);
+        func_8011C8C0_ovl3(&g, part, part->unk68->unk4, picture);
+#else
         func_8011C8C0_ovl3(&g, part, part->unk68->unk4, func_800E06D8_ovl1(&g, D_80147F60[part->unk60]), 0);
+#endif
         break;
     }
     if (done == 0 && part->unk68->unk0 != NULL) {
+#ifdef TARGET_PC
+        /* PC: the command holds the list's address whole (port.h). */
+        port_dl_write_addr(g++, 0xDE000000, part->unk68->unk0); /* DL: call the part's display list */
+#else
         GW(g++, 0xDE000000, (u32)part->unk68->unk0 - 0x80000000);
+#endif
     }
     *arg0 = g;
 }

@@ -9,6 +9,19 @@ typedef struct Vtx {
     s16 unkA;
 } Vtx;
 
+#ifdef TARGET_PC
+/* PC: the vertex comes as void *, as port_decls.h declares it: each caller has a view of its own of the menus' 16-byte
+ * vertices. */
+void func_8011BF68_ovl3(void *vertex, s16 x, s16 y, s32 s, s32 t) {
+    Vtx *vtx = vertex;
+
+    vtx->unk0 = x;
+    vtx->unk2 = y;
+    vtx->unk4 = 0;
+    vtx->unk8 = s << 5;
+    vtx->unkA = t << 5;
+}
+#else
 void func_8011BF68_ovl3(Vtx *vtx, s16 arg1, s16 arg2, s32 arg3, s32 arg4) {
     vtx->unk0 = arg1;
     vtx->unk2 = arg2;
@@ -16,3 +29,4 @@ void func_8011BF68_ovl3(Vtx *vtx, s16 arg1, s16 arg2, s32 arg3, s32 arg4) {
     vtx->unk8 = arg3 << 5;
     vtx->unkA = arg4 << 5;
 }
+#endif

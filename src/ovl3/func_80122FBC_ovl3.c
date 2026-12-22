@@ -1,9 +1,15 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 4 uses 0x8014FD00 for a variable of its own; overlay 3's is D_8014FD00_ovl3. */
+#define D_8014FD00 D_8014FD00_ovl3
+#endif
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 typedef struct {
     s32 min;
@@ -35,7 +41,9 @@ extern s32 D_8014FD00;
 
 u32 func_80034AE0(Vtx *);
 void func_800DAC40_ovl1(s32, Range *, Range *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8011D894_ovl3 */
 s32 func_8011D894_ovl3(Gfx **, Vtx *, s32, s32 *, s32 *, s32, s32, s32);
+#endif
 void func_8011C004_ovl3(Vtx *, Range *, Range *, s32, s32, s32, s32);
 
 void func_80122FBC_ovl3(Gfx **arg0, Part *arg1, Pos *arg2) {
@@ -74,7 +82,13 @@ void func_80122FBC_ovl3(Gfx **arg0, Part *arg1, Pos *arg2) {
     y.max = v[1].y;
     func_800DAC40_ovl1(arg1->unk54, &x, &y);
     if (func_8011D894_ovl3(&g, D_80158328, 0x4583, &w, &h, 10, 0xFF, -1) != 0) {
+#ifdef TARGET_PC
+        /* PC: the vertices go into the command by their address (DL_ADDR), where the N64 writes the physical address
+         * that func_80034AE0 (osVirtualToPhysical) gives. */
+        port_dl_write_addr(g++, 0x01004008, D_80158328); /* VTX: four vertices, slots 0 to 3 */
+#else
         GW(g++, 0x01004008, func_80034AE0(D_80158328));
+#endif
         func_8011C004_ovl3(D_80158328++, &x, &y, 0, 0, w, h);
         D_80158328 += 3;
         GW(g++, 0x07000206, 0x604);

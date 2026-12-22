@@ -91,7 +91,9 @@ extern s32 D_8015B80C;
 extern Career D_80158170[];
 extern Save D_800AA050;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 */
 s32 func_801091F0_ovl3(void);
+#endif
 s32 func_8012E670_ovl3(s32);
 
 s32 func_8012E9F0_ovl3(void) {

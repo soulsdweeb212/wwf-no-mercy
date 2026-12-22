@@ -7,9 +7,11 @@ typedef struct {
     u8 pad19[0xC3];
 } Obj;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares the three nodes as SceneNodes, whose unk18 is Obj's unk18 */
 extern Obj D_80156C60;
 extern Obj D_80156F70;
 extern Obj D_80158028;
+#endif
 
 void func_80146610_ovl3(s16 arg0) {
     if (arg0 != 0) {

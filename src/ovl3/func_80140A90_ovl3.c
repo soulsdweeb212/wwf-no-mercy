@@ -56,7 +56,9 @@ extern s32 D_8015B80C;
 extern s32 D_801581FC;
 extern s32 D_801581D8;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800007D4 */
 void *func_800007D4(s32);
+#endif
 void func_801405C8_ovl3(s32, s32, s32, s32);
 void func_801420F0_ovl3(void);
 void func_8010791C_ovl3(Part *, s32);

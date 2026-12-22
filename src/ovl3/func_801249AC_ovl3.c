@@ -1,16 +1,23 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
+#ifdef TARGET_PC
+/* PC: Range is port_decls.h's MenuRange, which the functions declared there take. */
+typedef MenuRange Range;
+#else
 typedef struct {
     s32 min;
     s32 max;
 } Range;
+#endif
 
 typedef struct {
     s16 x;
@@ -70,18 +77,23 @@ extern Vtx *D_80158328;
 void func_8000A3B8(Gfx **);
 u32 func_80034AE0(void *);
 void func_800DAC40_ovl1(s32, Range *, Range *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800DD740_ovl1, func_800DF3BC_ovl1, func_800E0AF0_ovl1,
+                   * func_801091F0_ovl3 and func_8010AD64_ovl3 */
 u8 *func_800DD740_ovl1(s32);
 s32 func_800DF3BC_ovl1(u8 *, s32);
 s32 func_800E0AF0_ovl1(Gfx **, s32, s32, s32);
 s32 func_801091F0_ovl3(void);
 u8 *func_8010AD64_ovl3(s32);
+#endif
 s32 func_8010ADF4_ovl3(s32);
 void func_8011BD60_ovl3(Gfx *, s32, s32);
 void func_8011C004_ovl3(Vtx *, Range *, Range *, s32, s32, s32, s32);
 void func_8011CA60_ovl3(Gfx **, Range *, Range *, s32, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8011CD58_ovl3, func_8011CE80_ovl3 and func_8011D894_ovl3 */
 s32 func_8011CD58_ovl3(s32, Range *, s32);
 void func_8011CE80_ovl3(Gfx **, s32, Range *, Range *, s32, s32);
 s32 func_8011D894_ovl3(Gfx **, Vtx *, u16, s32 *, s32 *, s8, u8, s32);
+#endif
 void func_80122D88_ovl3(Gfx **, s32, Range *, Range *);
 void func_80124914_ovl3(s32, Range *, Range *);
 
@@ -94,7 +106,12 @@ void func_801249AC_ovl3(Gfx **arg0, Part *arg1, Pos *arg2, s32 arg3, s32 arg4, s
     s32 n;
     u8 *text;
     s32 kind;
+#ifdef TARGET_PC
+    /* PC: the drawn text's entry is a TextSlot (an s32 on the N64). */
+    TextSlot *tex;
+#else
     s32 tex;
+#endif
     s32 k;
     s32 bottom;
 
@@ -106,7 +123,13 @@ void func_801249AC_ovl3(Gfx **arg0, Part *arg1, Pos *arg2, s32 arg3, s32 arg4, s
     func_80124914_ovl3(D_800A9478.unk108, &x, &y);
     if (!(arg3 & 0x800)) {
         if ((arg3 & 0x100) && func_8011D894_ovl3(&g, D_80158328, 0x4583, &w, &h, 10, arg1->unk56, -1) != 0) {
+#ifdef TARGET_PC
+            /* PC: the vertices go into the command by their address (DL_ADDR), where the N64 writes the physical
+             * address that func_80034AE0 (osVirtualToPhysical) gives. */
+            port_dl_write_addr(g++, 0x01004008, D_80158328); /* VTX: 4 vertices, slots 0 to 3 */
+#else
             GW(g++, 0x01004008, func_80034AE0(D_80158328));
+#endif
             func_8011C004_ovl3(D_80158328++, &x, &y, 0, 0, w, h);
             D_80158328 += 3;
             GW(g++, 0x07000206, 0x604);
@@ -173,7 +196,12 @@ void func_801249AC_ovl3(Gfx **arg0, Part *arg1, Pos *arg2, s32 arg3, s32 arg4, s
                 kind |= 0x400;
             }
         }
+#ifdef TARGET_PC
+        /* PC: the text's address is a pointer, which the key holds whole (port_decls.h, MenuKey). */
+        tex = func_800DF3BC_ovl1(menu_key_text(text), kind);
+#else
         tex = func_800DF3BC_ovl1(text, kind);
+#endif
         if (tex != 0) {
             func_8000A3B8(&g);
             func_8011CE80_ovl3(&g, tex, &x, &y, 4, func_8011CD58_ovl3(tex, &x, 0x60));

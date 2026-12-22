@@ -1,8 +1,10 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
 typedef struct {
     u32 w0, w1;
 } Gfx;
+#endif
 
 void func_80114294_ovl3(Gfx **, s32, s32, s32, s32, s32, u8);
 extern s32 D_8014A5AC;

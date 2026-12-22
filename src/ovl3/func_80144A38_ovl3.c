@@ -21,7 +21,9 @@ extern Slot D_801569A0[50];
 extern s32 D_800BD948; /* = D_800BD930 + 0x18 */
 extern s32 D_8015B80C;
 s32 func_80137160_ovl3(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000AE38 */
 s32 func_8000AE38(s32);
+#endif
 s32 func_8000ADFC(s32);
 s32 func_80137318_ovl3(s32, s32);
 Slot *func_8014056C_ovl3(void);

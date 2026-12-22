@@ -89,7 +89,9 @@ typedef struct {
 extern Game D_800A9478;
 extern Menu D_80158BE8;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 */
 s32 func_801091F0_ovl3(void);
+#endif
 
 void func_8012D918_ovl3(void) {
     Part *p = &D_80158BE8.unk14[D_80158BE8.unk4];

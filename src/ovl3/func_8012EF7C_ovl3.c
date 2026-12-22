@@ -102,7 +102,9 @@ typedef struct {
 extern Game D_800A9478;
 extern Match D_800A8788;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000AE38 */
 s32 func_8000AE38(s32);
+#endif
 void func_8010ABD8_ovl3(s32, s32, s32);
 void func_8010AC34_ovl3(s32, s32, s32);
 

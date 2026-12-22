@@ -1,7 +1,9 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80008184 (it takes two s32s) and func_80112920_ovl3 */
 u8 *func_80008184(u8 *, s32);
 s8 *func_80112920_ovl3(u8 *, u8 *, u8 *);
+#endif
 extern u8 D_801488B8[];
 
 u8 *func_8011298C_ovl3(u8 *s, u8 *arg1) {
@@ -10,7 +12,18 @@ u8 *func_8011298C_ovl3(u8 *s, u8 *arg1) {
     if (*s == 0) {
         return D_801488B8;
     }
+#ifdef TARGET_PC
+    /* PC: func_80008184 keeps up to 40 entries under a pair of s32 numbers (+0x50 and +0x54 of an entry); this file
+     * passes the addresses of the two names as that pair, which are never used as addresses there (the cache only
+     * compares them and tests them for 0). So the PC passes each address's low 32 bits, as func_8010CBA0_ovl2 does
+     * for one name: the names are those that func_8000A830 and func_8000A888 find, places in the same few objects,
+     * so two of them do not share their low 32 bits (inferred, func_8010CBA0_ovl2 gives the reasons). */
+    s32 nameKey = (s32)(uptr)s;
+    s32 name2Key = (s32)(uptr)arg1;
+    p = func_80008184(nameKey, name2Key);
+#else
     p = func_80008184(s, (s32)arg1);
+#endif
     if (p == NULL) {
         return D_801488B8;
     }
