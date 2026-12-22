@@ -38,7 +38,13 @@ typedef struct {
     s32 unk18;
 } Unk800BD930;
 
+#ifdef TARGET_PC
+/* PC: the s32 at D_800BD930 + 0x18 is the variable D_800BD948 (D_800BD930 is the main program's message queue, which
+ * ends there). */
+extern s32 D_800BD948;
+#else
 extern Unk800BD930 D_800BD930;
+#endif
 
 s32 func_8000AE38(u32);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 */
@@ -54,18 +60,30 @@ void func_80110DF4_ovl3(s32 arg0) {
             func_8010ABD8_ovl3(0, func_8000AE38(p->unk2[0]), p->unk4[0]);
             func_8010ABD8_ovl3(1, func_8000AE38(p->unk2[1]), p->unk4[1]);
             if (arg0 != 0) {
+#ifdef TARGET_PC /* PC: the s32 at D_800BD930 + 0x18 is the variable D_800BD948 (above) */
+                D_800BD948 = 2;
+#else
                 D_800BD930.unk18 = 2;
+#endif
             }
         } else {
             func_8010ABD8_ovl3(0, func_8000AE38(p->unk2[0]), p->unk4[0]);
             if (arg0 != 0) {
+#ifdef TARGET_PC /* PC: the s32 at D_800BD930 + 0x18 is the variable D_800BD948 (above) */
+                D_800BD948 = 1;
+#else
                 D_800BD930.unk18 = 1;
+#endif
             }
         }
     } else if (D_800A9478.unk104 & 0x200) {
         func_8010ABD8_ovl3(0, func_8000AE38(p->unk2[0]), p->unk4[0]);
         if (arg0 != 0) {
+#ifdef TARGET_PC /* PC: the s32 at D_800BD930 + 0x18 is the variable D_800BD948 (above) */
+            D_800BD948 = 1;
+#else
             D_800BD930.unk18 = 1;
+#endif
         }
     } else if (D_800A9478.unk104 & 2) {
         func_8010ABD8_ovl3(2, func_8000AE38(p->unk2[0]), p->unk4[0]);

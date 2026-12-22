@@ -1,5 +1,15 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 1's files name the menus' screens D_80158360_ovl3 (they lie where overlay 2 has memory of its own);
+ * overlay 3 uses the same name, so both reach one variable. */
+#define D_80158360 D_80158360_ovl3
+#endif
 
+#ifdef TARGET_PC
+/* PC: the menus' screens and entries are port_decls.h's MenuScreen and MenuEntry. */
+typedef MenuEntry Part;
+typedef MenuScreen Menu;
+#else
 typedef struct {
     u8 pad0[0x4A];
     u16 unk4A;
@@ -20,6 +30,7 @@ typedef struct {
     s32 unk10;
     Part *unk14;
 } Menu;
+#endif
 
 typedef struct {
     u8 pad0[0x1290];
@@ -31,24 +42,60 @@ typedef struct {
     u8 unkD1;
 } S800BD4D0;
 
+#ifdef TARGET_PC
+/* PC: the fields of D_800BD4D0 that this file uses lie behind its 0xD0 bytes: D_800BD5A1 (+0xD1) is a variable of its own. */
+extern s8 D_800BD5A1;
+#else
 extern S800BD4D0 D_800BD4D0;
+#endif
+#ifdef TARGET_PC
+/* PC: D_801595A8 is a place inside the screens D_80158360 (port_decls.h). */
+#define D_801595A8 (D_80158360[15])
+#else
 extern Menu D_801595A8;
+#endif
+#ifdef TARGET_PC
+/* PC: the only field of D_800A4480 that this file uses, the s8 at +0x1290, is D_800A5710, a variable of its own. */
+extern s8 D_800A5710;
+#else
 extern S800A4480 D_800A4480;
+#endif
+#ifdef TARGET_PC
+/* PC: D_8015819D is +0x2D of the career record D_80158170 (port_decls.h's CareerRecord), the one variable there. */
+extern CareerRecord D_80158170[];
+#define D_8015819D (D_80158170[0].unk2D)
+#else
 extern u8 D_8015819D;
+#endif
 
 void func_8013913C_ovl3(s32 arg0) {
     Menu *m = &D_801595A8;
     Part *p = &m->unk14[6];
 
     if (arg0 >= D_8015819D) {
+#ifdef TARGET_PC
+        /* PC: the s8 at +0x1290 of D_800A4480 is D_800A5710, a variable of its own. */
+        D_800A5710 = D_8015819D;
+    } else {
+        D_800A5710 = arg0;
+    }
+    if (m->unkA == 2) {
+        D_800BD5A1 = D_800A5710;
+#else
         D_800A4480.unk1290 = D_8015819D;
     } else {
         D_800A4480.unk1290 = arg0;
     }
     if (m->unkA == 2) {
         D_800BD4D0.unkD1 = D_800A4480.unk1290;
+#endif
     } else {
+#ifdef TARGET_PC
+        /* PC: the fields behind D_800BD4D0's 0xD0 bytes are variables of their own (see above). */
+        D_800BD5A1 = 0;
+#else
         D_800BD4D0.unkD1 = 0;
+#endif
     }
     p->unk60 = 0x6900;
 }

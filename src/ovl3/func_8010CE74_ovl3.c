@@ -1,12 +1,22 @@
 #include "common.h"
 #ifdef TARGET_PC
-/* PC: overlay 1's files name these overlay 3 variables D_8015832C_ovl3, D_801595B2_ovl3 and D_8015B9E0_ovl3 (they
- * lie where overlay 2 has memory of its own); overlay 3 uses the same names, so both reach one variable each. */
+/* PC: overlay 1's files name these overlay 3 variables D_80158360_ovl3, D_8015832C_ovl3 and D_8015B9E0_ovl3 (they lie
+ * where overlay 2 has memory of its own); overlay 3 uses the same names, so both reach one variable each. */
+#define D_80158360 D_80158360_ovl3
 #define D_8015832C D_8015832C_ovl3
-#define D_801595B2 D_801595B2_ovl3
 #define D_8015B9E0 D_8015B9E0_ovl3
 #endif
 
+#ifdef TARGET_PC
+/* PC: the records are port_decls.h's MenuEntry, MenuEntryDef and MenuScreen; D_801595B2 is +0xA of screen 15 of
+ * D_80158360, D_80158155 and D_80158157 bytes of D_80158154 (docs/port.md, "Names inside other objects"). */
+typedef MenuEntryDef ItemDef;
+typedef MenuEntry Part;
+typedef MenuScreen Menu;
+#define D_801595B2 (D_80158360[15].unkA)
+#define D_80158155 (D_80158154[1])
+#define D_80158157 (D_80158154[3])
+#else
 typedef struct {
     u8 pad0[0x12];
     s16 unk12;
@@ -27,6 +37,7 @@ typedef struct {
     Part *unk14;
     u8 pad18[0x120];
 } Menu;
+#endif
 
 typedef struct {
     u8 pad0[0x100];
@@ -61,20 +72,46 @@ typedef struct {
 } S800A93C8;
 
 extern s16 D_800457A4;
+#ifdef TARGET_PC
+/* PC: D_8009ED0C + 0xC, D_800A84F0 + 0x23C and D_800A93C8 + 0x50 are the variables D_8009ED18, D_800A872C and
+ * D_800A9418 (as func_800E91A0_ovl1). */
+extern s32 D_8009ED18;
+extern s32 D_800A872C;
+extern s32 D_800A9418;
+#else
 extern S8009ED0C D_8009ED0C;
 extern S800A84F0 D_800A84F0;
 extern S800A93C8 D_800A93C8;
+#endif
+#ifdef TARGET_PC
+/* PC: D_800A946F is the second byte of D_800A946E (u8 [3], as the main program's and overlay 1's files name it). */
+extern u8 D_800A946E[3];
+#define D_800A946F D_800A946E[1]
+#else
 extern u8 D_800A946F;
+#endif
 extern Game D_800A9478;
+#ifdef TARGET_PC /* PC: D_800A9FD4 + 0x70 is the fields record D_800AA044 (port_decls.h) */
+extern u8 D_800AA044[12];
+#else
 extern S800A9FD4 D_800A9FD4;
+#endif
+#ifdef TARGET_PC /* PC: D_8010663C is +0x4 of overlay 1's PadRecord D_80106638 (port_decls.h) */
+#define D_8010663C (D_80106638.held)
+#else
 extern u16 D_8010663C;
+#endif
 extern s32 D_80158150;
 extern s8 D_80158154[6];
+#ifndef TARGET_PC /* on PC, a place inside another object (above) */
 extern s8 D_80158155;
 extern s8 D_80158157;
+#endif
 extern s16 D_8015832C;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80158360; a place inside another object (above) */
 extern Menu D_80158360[];
 extern u16 D_801595B2;
+#endif
 extern s32 D_8015B9E0;
 
 void func_80017C64(s32, s16, s8);
@@ -153,9 +190,15 @@ s32 func_8010CE74_ovl3(Menu *menu, s32 arg1) {
         func_80017C64(0, 0, 0x50);
         D_80158150 = 0;
         if (D_8010663C & 0x2000) {
+#ifdef TARGET_PC /* PC: variables of their own, as above */
+            D_800A872C = 0x50;
+            D_8009ED18 = 0;
+            D_800A9418 = 1;
+#else
             D_800A84F0.unk23C = 0x50;
             D_8009ED0C.unkC = 0;
             D_800A93C8.unk50 = 1;
+#endif
             break;
         }
     case 1:
@@ -221,7 +264,11 @@ s32 func_8010CE74_ovl3(Menu *menu, s32 arg1) {
                 break;
             }
             func_8010CC24_ovl3();
+#ifdef TARGET_PC /* PC: D_800AA044, as above */
+            if (func_80133270_ovl3(D_800AA044) == 0) {
+#else
             if (func_80133270_ovl3(D_800A9FD4.unk70) == 0) {
+#endif
                 if ((D_800A9478.unk104 & 0x10000) && D_800A9478.unk10A >= 5) {
                     r = func_8012E2F4_ovl3(0);
                 } else {
@@ -260,7 +307,11 @@ s32 func_8010CE74_ovl3(Menu *menu, s32 arg1) {
                     break;
                 }
                 func_80134140_ovl3(1);
+#ifdef TARGET_PC /* PC: D_800AA044, as above */
+                if (func_80133270_ovl3(D_800AA044) == 0) {
+#else
                 if (func_80133270_ovl3(D_800A9FD4.unk70) == 0) {
+#endif
                     func_80135EE8_ovl3();
                     r = 0x1A;
                 } else {

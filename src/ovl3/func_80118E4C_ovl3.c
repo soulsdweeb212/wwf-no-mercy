@@ -1,17 +1,22 @@
 #include "common.h"
 #ifdef TARGET_PC
-/* PC: overlay 1's files name this overlay 3 variable D_801595B2_ovl3 (it lies where overlay 2 has memory of its
- * own); overlay 3 uses the same name, so both reach one variable. */
-#define D_801595B2 D_801595B2_ovl3
+/* PC: overlay 1's files name the menus' screens D_80158360_ovl3 (they lie where overlay 2 has memory of its own);
+ * overlay 3 uses the same name, so both reach one variable. */
+#define D_80158360 D_80158360_ovl3
+#endif
+#ifdef TARGET_PC
+/* PC: D_801595B2 is +0xA of menu screen 15 of D_80158360 (port_decls.h's MenuScreen), the one variable there, as
+ * overlay 1's func_800EA774_ovl1 reaches it too. */
+#define D_801595B2 (D_80158360[15].unkA)
 #endif
 
 extern s8 D_80158168;
-extern u16 D_801595B2;
 #ifdef TARGET_PC
 /* PC: port_decls.h declares func_801091F0_ovl3 (an s8); the cursor is a Gfx * (pc_rules 3.12), which
  * func_80118F78_ovl3 takes by its address, as its definition does. */
 void func_80118F78_ovl3(Gfx **, s32, s32);
 #else
+extern u16 D_801595B2;
 s32 func_801091F0_ovl3(void);
 void func_80118F78_ovl3(s32 *, s32, s32);
 #endif

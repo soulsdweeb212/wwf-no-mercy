@@ -89,9 +89,16 @@ extern Vtx *D_80158328;
 extern s16 D_800457A4;
 extern Save D_800A3E48;
 extern u16 D_801480FC[];
+#ifdef TARGET_PC
+/* PC: D_80147F82 is entry 0x11 of the picture ids D_80147F60, and D_8014BE6C entry 2 of the table D_8014BE64, the
+ * one variable in each place (port_decls.h declares both). */
+#define D_80147F82 (&D_80147F60[0x11])
+#define D_8014BE6C D_8014BE64[2]
+#else
 extern u16 D_80147F82[];
 extern Pos *D_8014BE64[];
 extern Pos *D_8014BE6C;
+#endif
 
 u32 func_80034AE0(Vtx *);
 void func_8000A3B8(Gfx **);

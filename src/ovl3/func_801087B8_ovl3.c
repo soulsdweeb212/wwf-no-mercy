@@ -1,5 +1,15 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the draw nodes, the entries, their definitions and looks, and the screens are port_decls.h's MenuDrawNode,
+ * MenuEntry, MenuEntryDef, MenuEntryStyle and MenuScreen. */
+typedef MenuDrawNode Node;
+typedef MenuEntryDef ItemDef;
+typedef MenuEntryStyle Sub;
+typedef MenuEntry Part;
+typedef MenuScreenDef Def;
+typedef MenuScreen Menu;
+#else
 typedef struct {
     u8 pad0[0x24];
     f32 unk24;
@@ -54,10 +64,43 @@ typedef struct {
 } Menu;
 
 extern s32 D_800F3930;
+#endif
 Node *func_80108664_ovl3(void);
 void func_8010869C_ovl3(Part *, Node *);
 void func_80001684(Node *, s32);
 
+#ifdef TARGET_PC
+/* PC: a draw node's scene node (port.h's SceneNode) names the fields +0x0, +0x8, +0xC, +0x10, +0x14 and
+ * +0x18 parent, next, vtx, dl, work and unk18. The screen's node is its unk58; its first child (+0x5C, the N64's
+ * unk5C) and MenuScreen's unk134 both get the first entry's draw node */
+void func_801087B8_ovl3(Menu *arg0) {
+    Part *p = arg0->unk14;
+    Node *node;
+    s32 i;
+
+    for (i = 0; i < arg0->unk0->unk4; i++, p++) {
+        node = func_80108664_ovl3();
+        node->unk120 = p;
+        p->unk6C = node;
+        func_8010869C_ovl3(p, node);
+        p->unk6C->node.vtx = node->unkE0;
+        p->unk6C->node.dl = D_800F3930;
+        func_80001684(p->unk6C, 4);
+        p->unk6C->node.unk18 |= 0x80;
+        p->unk6C->node.work->unk24 = p->unk68->unkA << 10;
+        if (p->unk64->unk14 & 0x400) {
+            p->unk6C->node.work->unk24 -= 3192.0f;
+        }
+        p->unk6C->node.parent = &arg0->unk58;
+        p->unk6C->node.next = NULL;
+    }
+    arg0->unk58.child = &arg0->unk14->unk6C->node;
+    arg0->unk134 = arg0->unk14->unk6C;
+    for (i = 0, p = arg0->unk14; i < arg0->unk0->unk4 - 1; i++, p++) {
+        p[0].unk6C->node.next = &p[1].unk6C->node;
+    }
+}
+#else
 void func_801087B8_ovl3(Menu *arg0) {
     Part *p = arg0->unk14;
     Node *node;
@@ -84,3 +127,4 @@ void func_801087B8_ovl3(Menu *arg0) {
         p[0].unk6C->unk8 = p[1].unk6C;
     }
 }
+#endif

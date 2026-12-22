@@ -1,5 +1,12 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the screens, their entries and the entries' definitions are port_decls.h's MenuScreen, MenuEntry and
+ * MenuEntryDef. */
+typedef MenuEntryDef ItemDef;
+typedef MenuEntry Part;
+typedef MenuScreen Menu;
+#else
 typedef struct {
     u8 pad0[6];
     u8 unk6[4]; /* next item up, down, left, right */
@@ -18,6 +25,7 @@ typedef struct {
     u8 pad6[0xE];
     Part *unk14;
 } Menu;
+#endif
 
 extern s16 D_80158338;
 void func_8010C71C_ovl3(Menu *, s32);
@@ -27,7 +35,11 @@ s32 func_8010BE34_ovl3(Menu *m, s32 btn) {
     ItemDef *it;
 
     for (;;) {
+#ifdef TARGET_PC /* PC: the N64 reads the first word of the screen's definition, MenuScreenDef's unk0 */
+        it = &m->unk0->unk0[n];
+#else
         it = &(*m->unk0)[n];
+#endif
         if (btn & 0x800) {
             n = it->unk6[0];
             D_80158338 = 0x800;

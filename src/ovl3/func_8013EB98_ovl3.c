@@ -1,6 +1,13 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: D_8010555A is no variable of its own: it is the second of the text entry's two buffers of 0x22 bytes at
+ * D_80105538 (func_8013DEE4_ovl3). */
+extern u8 D_80105538[2][0x22];
+#define D_8010555A D_80105538[1]
+#else
 extern u8 D_8010555A[];
+#endif
 extern struct { s32 col; s32 row; s32 unk8; s32 pos; } D_801582A0;
 void func_8013E500_ovl3(u8 *);
 

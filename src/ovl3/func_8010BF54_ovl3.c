@@ -1,5 +1,10 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the screens and their entries are port_decls.h's MenuScreen and MenuEntry. */
+typedef MenuEntry Part;
+typedef MenuScreen Menu;
+#else
 typedef struct {
     u8 pad0[0x4A];
     u16 unk4A;
@@ -14,6 +19,7 @@ typedef struct {
     u8 pad6[0xE];
     Part *unk14;
 } Menu;
+#endif
 
 typedef struct {
     u8 pad0[0x10C];

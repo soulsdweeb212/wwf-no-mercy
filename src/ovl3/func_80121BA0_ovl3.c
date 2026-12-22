@@ -61,10 +61,15 @@ extern Vtx *D_80158328;
 extern Cur D_801582A0;
 extern u8 D_801581C2;
 extern u8 D_8014E20C[];
+#ifdef TARGET_PC
+/* PC: the text entry's two texts of 0x22 bytes are one object, D_80105538 (as func_8013DEE4_ovl3 declares it);
+ * D_8010555A is the second. */
+extern u8 D_80105538[2][0x22];
+#define D_8010555A D_80105538[1]
+/* port_decls.h declares the list D_8014E538; the vertices' address goes into the command whole (port_dl_write_addr). */
+#else
 extern u8 D_80105538[];
 extern u8 D_8010555A[];
-#ifndef TARGET_PC /* on PC, port_decls.h declares the list D_8014E538; the vertices' address goes into the command whole
- * (port_dl_write_addr) */
 extern u8 D_14E538[];
 
 u32 func_80034AE0(Vtx *);
@@ -110,7 +115,12 @@ void func_80121BA0_ovl3(Gfx **arg0, Part *arg1) {
     id = (arg1->unk60 & 0x7F) | 0x5100;
     if (arg1->unk60 & 0x80) {
         title = func_800DD740_ovl1(0xF16F);
+#ifdef TARGET_PC
+        /* PC: the first of the two texts of D_80105538, as above. */
+        text = D_80105538[0];
+#else
         text = D_80105538;
+#endif
     } else {
         switch (id) {
         case 0x5115:

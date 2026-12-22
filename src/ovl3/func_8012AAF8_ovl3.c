@@ -12,12 +12,18 @@ typedef struct {
     s32 max;
 } Range;
 
+#ifdef TARGET_PC
+/* PC: Pos is a point of a part's box, port_decls.h's MenuPoint, the type of D_8014BE64's lists (z and flag here are
+ * its s and t). */
+typedef MenuPoint Pos;
+#else
 typedef struct {
     s16 x;
     s16 y;
     s16 z;
     u16 flag;
 } Pos;
+#endif
 
 typedef struct {
     s16 x;
@@ -62,8 +68,15 @@ extern Spot D_8014F87A[];
 extern Spot D_8014F884[];
 extern Spot D_8014F892[];
 extern Spot D_8014F89A[];
+#ifdef TARGET_PC
+/* PC: D_8014BE98 is entry 13 of the table D_8014BE64, which port_decls.h declares. */
+#define D_8014BE98 D_8014BE64[13]
+/* PC: D_80147F78 is entry 0xC of the picture ids D_80147F60 (port_decls.h), the one variable there. */
+#define D_80147F78 (D_80147F60[0xC])
+#else
 extern Pos *D_8014BE98;
 extern u16 D_80147F78;
+#endif
 
 u32 func_80034AE0(void *);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800E06D8_ovl1 */

@@ -1,9 +1,16 @@
 #include "common.h"
 #ifdef TARGET_PC
-/* PC: overlay 1's files name this overlay 3 variable D_8015B9E0_ovl3 (it lies where overlay 2 has memory of its
- * own); overlay 3 uses the same name, so both reach one variable. */
+/* PC: overlay 1's files name these overlay 3 variables D_80158360_ovl3 and D_8015B9E0_ovl3 (they lie where overlay 2
+ * has memory of its own); overlay 3 uses the same names, so both reach one variable each. */
+#define D_80158360 D_80158360_ovl3
 #define D_8015B9E0 D_8015B9E0_ovl3
-#endif
+/* PC: the menus' screens, their entries and the entries' definitions are port_decls.h's MenuScreen, MenuEntry and
+ * MenuEntryDef, and the rows of D_80150AA0 its MenuChoiceRow (fields named as in this file's views). */
+typedef MenuEntryDef ItemDef;
+typedef MenuEntry Part;
+typedef MenuScreen Menu;
+typedef MenuChoiceRow Row;
+#else
 
 typedef struct {
     s16 unk0;
@@ -63,6 +70,7 @@ typedef struct {
     s16 unk4;
     u8 pad6[0xE];
 } Row;
+#endif
 
 typedef struct {
     u8 pad0[0x100];
@@ -84,11 +92,22 @@ s32 func_8010BE34_ovl3(Menu *, s32);
 s32 func_8012EC18_ovl3(void);
 void func_8010B5D4_ovl3(s32, s32);
 void func_8012D2EC_ovl3(s32);
+#ifdef TARGET_PC
+/* PC: D_80159950 is no variable of its own: it is screen 18 of D_80158360; port_decls.h declares D_80150AA0. The s32
+ * that this file's view reaches at D_800A84F0 + 0x23C is the variable D_800A872C, and D_800A9460 is byte 4 of the
+ * 0x12 bytes at D_800A945C. */
+#define D_80159950 (D_80158360[18])
+extern Game D_800A9478;
+extern s32 D_800A872C;
+extern s8 D_800A945C[];
+#define D_800A9460 (D_800A945C[4])
+#else
 extern Menu D_80159950;
 extern Game D_800A9478;
 extern S800A84F0 D_800A84F0;
 extern s8 D_800A9460; /* D_800A945C + 4 */
 extern Row D_80150AA0[];
+#endif
 extern s8 D_8015834C[];
 #ifndef TARGET_PC /* on PC, port_decls.h declares D_80106638, a PadRecord: this file's Pad.unk6 is its pressed */
 extern Pad D_80106638;
@@ -138,7 +157,12 @@ s32 func_8013F584_ovl3(void) {
                         break;
                     case 0x628:
                         func_8012EC18_ovl3();
+#ifdef TARGET_PC
+                        /* PC: D_800A872C by name, as above. */
+                        D_800A872C = 0x75;
+#else
                         D_800A84F0.unk23C = 0x75;
+#endif
                         D_8015B9E0 = 0x402;
                         break;
                 }

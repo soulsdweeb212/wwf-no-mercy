@@ -1,5 +1,20 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 1's files name the menus' screens D_80158360_ovl3 (they lie where overlay 2 has memory of its own);
+ * overlay 3 uses the same name, so both reach one variable. */
+#define D_80158360 D_80158360_ovl3
+#endif
 
+#ifdef TARGET_PC
+/* PC: the draw nodes, the screens, their entries and their definitions are port_decls.h's MenuDrawNode, MenuScreen,
+ * MenuEntry, MenuScreenDef and MenuEntryDef; the rows of D_8014BA98 are MenuEntryStyle. */
+typedef MenuDrawNode DrawNode;
+typedef MenuEntryDef ItemDef;
+typedef MenuScreenDef Def;
+typedef MenuEntryStyle Sub;
+typedef MenuEntry Part;
+typedef MenuScreen Menu;
+#else
 typedef struct Node {
     struct Node *unk0;
     struct Node *unk4;
@@ -89,6 +104,7 @@ typedef struct {
     u8 pad18[0x40];
     Node unk58;
 } Menu;
+#endif
 
 typedef struct {
     u8 pad0[5];
@@ -106,15 +122,23 @@ typedef struct {
 } S800BD94C;
 
 extern u8 D_800F38C0[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_800F3930, D_80155624, D_80155628, D_8014DFC8 and D_80158360 */
 extern u8 D_800F3930[];
 extern Part *D_80155624;
 extern DrawNode *D_80155628;
+#endif
 extern s16 D_8015563C;
 extern Sub D_8014BA98[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_8014DFC8 and D_80158360, as above */
 extern Def D_8014DFC8[0x2B];
 extern Menu D_80158360[0x2B];
+#endif
 extern S800A945C D_800A945C;
+#ifdef TARGET_PC /* PC: the s8 at D_800A1974 + 0x24BD is the variable D_800A3E31 (D_800A1974 ends at + 0x244C) */
+extern s8 D_800A3E31;
+#else
 extern S800A1974 D_800A1974;
+#endif
 #ifdef TARGET_PC
 /* PC: port_decls.h declares D_800BD94C, an address (8 bytes here), and func_800015B4. The word at +4 of D_800BD94C
  * that this file clears is its own variable, D_800BD950, as func_80108C54_ovl3 names it. */
@@ -141,8 +165,13 @@ void func_801067B4_ovl3(void) {
     for (j = 0, n = D_80155628; j < 0x60; j++, n++) {
         n->unk120 = 0;
         func_800015B4(n, 3, 0.0f, 0.0f, 0.0f);
+#ifdef TARGET_PC /* PC: SceneNode names its vertices vtx and its display list dl */
+        n->node.vtx = D_800F38C0;
+        n->node.dl = D_800F3930;
+#else
         n->node.unkC = D_800F38C0;
         n->node.unk10 = D_800F3930;
+#endif
         func_80001684(n, 1);
         func_8000161C(n);
         n->node.unk18 |= 0x80;
@@ -160,12 +189,20 @@ void func_801067B4_ovl3(void) {
             m->unkE = 0x88;
             m->unk12 = 0x10;
         }
+#ifdef TARGET_PC /* PC: +0x134, the word after the node, is MenuScreen's unk134, an address */
+        m->unk134 = NULL;
+#else
         m->unk58.unkDC = 0;
+#endif
         p = &D_80155624[D_8015563C];
         m->unk14 = p;
         d = it->unk0;
         func_800015B4(&m->unk58, 3, 0.0f, 0.0f, 0.0f);
+#ifdef TARGET_PC /* PC: the node's local matrix, +0x1C, is SceneNode's local */
+        func_80035D50(m->unk58.local, 0.0f, 0.0f, 180.0f, 1.0f, 0.0f, 214.0f, -900.0f);
+#else
         func_80035D50(m->unk58.unk1C, 0.0f, 0.0f, 180.0f, 1.0f, 0.0f, 214.0f, -900.0f);
+#endif
         for (j = 0; j < it->unk4; j++, p++, d++) {
             p->unk48 = 0;
             p->unk4F = 0;
@@ -187,11 +224,20 @@ void func_801067B4_ovl3(void) {
             func_8010791C_ovl3(p, 0);
             p->unk60 = d->unkA;
             p->unk62 = 0;
+#ifdef TARGET_PC
+            /* PC: the byte +0x15 that the N64 reads is the low byte of the definition's 16-bit +0x14. */
+            p->unk4C = (u8)d->unk14 >> 4;
+            p->unk4D = (u8)d->unk14 >> 4;
+            p->unk4E = (u8)d->unk14 >> 4;
+            p->unk5A = d->unkC;
+            p->unk4A = (u8)d->unk14 << 8;
+#else
             p->unk4C = d->unk15 >> 4;
             p->unk4D = d->unk15 >> 4;
             p->unk4E = d->unk15 >> 4;
             p->unk5A = d->unkC;
             p->unk4A = d->unk15 << 8;
+#endif
             if (d->unk10 != -1) {
                 p->unk70 = &m->unk14[d->unk10];
             } else {
@@ -205,7 +251,11 @@ void func_801067B4_ovl3(void) {
         }
     }
     D_800A945C.unk5 = -1;
+#ifdef TARGET_PC /* PC: D_800A3E31, as above */
+    D_800A3E31 = 0;
+#else
     D_800A1974.unk24BD = 0;
+#endif
 #ifdef TARGET_PC /* PC: the word after D_800BD94C, as above */
     D_800BD950 = 0;
 #else

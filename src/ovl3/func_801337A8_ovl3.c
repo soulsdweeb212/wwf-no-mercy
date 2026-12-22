@@ -1,8 +1,8 @@
 #include "common.h"
 #ifdef TARGET_PC
-/* PC: overlay 1's files name this overlay 3 variable D_801595B2_ovl3 (it lies where overlay 2 has memory of its
- * own); overlay 3 uses the same name, so both reach one variable. */
-#define D_801595B2 D_801595B2_ovl3
+/* PC: overlay 1's files name the menus' screens D_80158360_ovl3 (they lie where overlay 2 has memory of its own);
+ * overlay 3 uses the same name, so both reach one variable. */
+#define D_80158360 D_80158360_ovl3
 #endif
 
 typedef struct {
@@ -44,16 +44,36 @@ typedef struct {
     s8 unk1290;
 } Unk800A4480;
 
+#ifdef TARGET_PC
+/* PC: the twelve bytes at +0x70 of D_800A9FD4 are port_decls.h's D_800AA044 (u8 [12]), a variable of its own;
+ * this view of them keeps the N64 names of the fields (below). */
+typedef struct {
+    u8 unk70[12];
+} S800AA044;
+#else
 typedef struct {
     u8 pad0[0x70];
     u8 unk70[12];
 } Unk800A9FD4;
+#endif
 
+#ifdef TARGET_PC
+/* PC: D_801595B2 is a place inside the screens D_80158360 (port_decls.h). */
+#define D_801595B2 (D_80158360[15].unkA)
+#else
 extern u16 D_801595B2;
+#endif
 extern s8 D_800BD5A1;
 extern Team D_800BD5A8[];
+#ifdef TARGET_PC
+/* PC: the only field of D_800A4480 that this file uses, the s8 at +0x1290, is D_800A5710, a variable of its own;
+ * D_800A9FD4 is the view of D_800AA044's twelve bytes (above). */
+extern s8 D_800A5710;
+#define D_800A9FD4 (*(S800AA044 *)D_800AA044)
+#else
 extern Unk800A4480 D_800A4480;
 extern Unk800A9FD4 D_800A9FD4;
+#endif
 Ent *func_8013B0E4_ovl3(void);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 */
 s32 func_801091F0_ovl3(void);
@@ -76,7 +96,12 @@ void func_801337A8_ovl3(s32 arg0) {
             if (D_801595B2 == 2) {
                 bcopy(D_800BD5A8[D_800BD5A1].unkF, D_800A9FD4.unk70, 12);
             } else {
+#ifdef TARGET_PC
+                /* PC: the s8 at +0x1290 of D_800A4480 is D_800A5710, a variable of its own. */
+                bcopy(D_800BD5A8[D_800A5710].unkF, D_800A9FD4.unk70, 12);
+#else
                 bcopy(D_800BD5A8[D_800A4480.unk1290].unkF, D_800A9FD4.unk70, 12);
+#endif
             }
         }
         break;

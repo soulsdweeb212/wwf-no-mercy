@@ -87,7 +87,13 @@ extern u16 D_8014A694[];
 extern u16 D_8014A69C[];
 extern s32 D_8014A6A0[][4];
 extern Career D_80158170[];
+#ifdef TARGET_PC
+/* PC: overlay 3 reads only +0x1290 of D_800A4480, which is D_800A5710, an s8 of its own (as func_801392F0_ovl3
+ * names it). */
+extern s8 D_800A5710;
+#else
 extern S800A4480 D_800A4480;
+#endif
 
 void func_801196E8_ovl3(Gfx **arg0) {
     Gfx *g;
@@ -192,17 +198,20 @@ void func_801196E8_ovl3(Gfx **arg0) {
     y = 0x44;
     for (i = 0; i < 15; i++) {
         x2 = i * 22 + 90;
+#ifdef TARGET_PC
+        /* PC: +0x1290 of D_800A4480 is D_800A5710, as above. func_801131CC_ovl3 returns the address of an ordinal's
+         * text ("1st", ...; never NULL), which func_800DCB14_ovl1 takes as a MenuKey. */
+        if (i == D_800A5710) {
+            func_80114294_ovl3(&g, 0x4858, x2 - 20, y - 8, x2 + 20, y + 8, 0xFF);
+            u8 *ordinalText = func_801131CC_ovl3(D_800A5710);
+            func_800DCB14_ovl1(&g, menu_key_text(ordinalText), x2, y, 0xFF, 0x30, 0x26, 0xC);
+        } else if (i < D_800A5710) {
+#else
         if (i == D_800A4480.unk1290) {
             func_80114294_ovl3(&g, 0x4858, x2 - 20, y - 8, x2 + 20, y + 8, 0xFF);
-#ifdef TARGET_PC
-            /* PC: func_801131CC_ovl3 returns the address of an ordinal's text ("1st", ...; never NULL), which
-             * func_800DCB14_ovl1 takes as a MenuKey. */
-            u8 *ordinalText = func_801131CC_ovl3(D_800A4480.unk1290);
-            func_800DCB14_ovl1(&g, menu_key_text(ordinalText), x2, y, 0xFF, 0x30, 0x26, 0xC);
-#else
             func_800DCB14_ovl1(&g, func_801131CC_ovl3(D_800A4480.unk1290), x2, y, 0xFF, 0x30, 0x26, 0xC);
-#endif
         } else if (i < D_800A4480.unk1290) {
+#endif
             func_80114294_ovl3(&g, 0x4858, x2 - 15, y + 4, x2, y - 4, 0xFF);
         } else {
             alpha = 0x80;

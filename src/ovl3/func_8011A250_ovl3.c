@@ -1,4 +1,9 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 1's files name the menus' screens D_80158360_ovl3 (they lie where overlay 2 has memory of its own);
+ * overlay 3 uses the same name, so both reach one variable. */
+#define D_80158360 D_80158360_ovl3
+#endif
 
 #ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
 typedef struct {
@@ -41,9 +46,20 @@ typedef struct {
 extern S800A8458 D_800A8458;
 extern S800A4038 D_800A4038;
 extern S800A8958 D_800A8958;
+#ifdef TARGET_PC
+/* PC: +0x2458 to +0x245B of D_800A1974 are +0xC to +0xF of the first of the four rows at D_800A3DC0 (port_decls.h's
+ * EntrantRow, as func_800EE084_ovl1 declares it), a variable of its own: that row's unk3[9] to unk3[12]. */
+extern EntrantRow D_800A3DC0[];
+#else
 extern S800A1974 D_800A1974;
+#endif
 extern char D_8014A6C0[][3];
+#ifdef TARGET_PC
+/* PC: D_8015A0B4 is +0x14 of menu screen 24 of D_80158360 (port_decls.h's MenuScreen): its entries. */
+#define D_8015A0B4 (D_80158360[24].unk14)
+#else
 extern Part *D_8015A0B4;
+#endif
 extern s32 D_80158160;
 extern s32 D_8015829C;
 s8 func_8000AB9C(s32, s32);
@@ -84,10 +100,10 @@ void func_8011A250_ovl3(Gfx **arg0) {
     min = (s16)(time / 60);
     sec = (s16)(time % 60);
     frac = D_800A8458.unk6A;
-    marks = D_800A1974.unk2458;
-    pins = D_800A1974.unk2459;
-    submits = D_800A1974.unk245A;
-    kos = D_800A1974.unk245B;
+    marks = D_800A3DC0[0].unk3[9];
+    pins = D_800A3DC0[0].unk3[10];
+    submits = D_800A3DC0[0].unk3[11];
+    kos = D_800A3DC0[0].unk3[12];
     func_800DCB14_ovl1(&g, menu_key_text(func_8000A830(id, costume)), 0x8C, 0x6E, 0xFF, 0x8030, 0x8C, 0x12);
     pic = func_8000AB9C(id, costume) + 0x45B3;
     func_80114294_ovl3(&g, pic, 0x69, 0x8C, 0xA5, 0xB4, 0xFF);

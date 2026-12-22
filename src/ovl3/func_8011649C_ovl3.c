@@ -30,9 +30,20 @@ typedef struct {
     u8 unkD0;
 } S800BD4D0;
 
+#ifdef TARGET_PC
+/* PC: D_800BD4D0 is 0xD0 bytes; the byte at its +0xD0 is the variable D_800BD5A0 (as the developer boot's table). */
+extern u8 D_800BD5A0;
+#else
 extern S800BD4D0 D_800BD4D0;
+#endif
 extern s32 D_800457AC;
+#ifdef TARGET_PC
+/* PC: D_80147F7A is entry 0xD of overlay 3's picture ids D_80147F60 (port_decls.h; docs/port.md, "Names inside other
+ * objects"). */
+#define D_80147F7A (D_80147F60[0xD])
+#else
 extern u16 D_80147F7A;
+#endif
 extern s32 D_80149D68[][10];
 extern s32 D_80149E80[][10];
 #ifndef TARGET_PC /* on PC, port_decls.h declares overlay 1's lists D_800F3780 and D_800F37B0, and func_801091F0_ovl3 */
@@ -76,10 +87,20 @@ void func_8011649C_ovl3(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (D_800AA050.unk34 >= 0) {
         if (func_801091F0_ovl3() == 3) {
             if (D_800457AC == D_800A9478.unk112 - 2) {
+#ifdef TARGET_PC
+                /* PC: D_800BD5A0 (see above) */
+                n = D_80149E80[D_800AA050.unk34][D_800BD5A0];
+#else
                 n = D_80149E80[D_800AA050.unk34][D_800BD4D0.unkD0];
+#endif
             }
         } else {
+#ifdef TARGET_PC
+            /* PC: D_800BD5A0 (see above) */
+            n = D_80149D68[D_800AA050.unk34][D_800BD5A0];
+#else
             n = D_80149D68[D_800AA050.unk34][D_800BD4D0.unkD0];
+#endif
         }
     }
     if (n != 0) {

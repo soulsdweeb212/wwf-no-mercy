@@ -43,7 +43,12 @@ typedef struct {
 } Row;
 
 extern Row D_8014FB4C[];
+#ifdef TARGET_PC
+/* PC: D_80106640 is a field of port_decls.h's PadRecord D_80106638 (names inside other objects). */
+#define D_80106640 D_80106638.unk8
+#else
 extern u16 D_80106640;
+#endif
 extern s32 D_8015B9E0;
 
 s32 func_80133668_ovl3(Part *arg0) {

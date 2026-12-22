@@ -1,4 +1,9 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 1's files name the menus' screens D_80158360_ovl3 (they lie where overlay 2 has memory of its own);
+ * overlay 3 uses the same name, so both reach one variable. */
+#define D_80158360 D_80158360_ovl3
+#endif
 
 typedef struct {
     u8 pad0[0x10C];
@@ -6,6 +11,7 @@ typedef struct {
     s16 unk10E;
 } Game;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80158360, the screens (MenuScreen) */
 typedef struct {
     u8 pad0[4];
     s16 unk4;
@@ -13,10 +19,13 @@ typedef struct {
     s16 unkC;
     u8 padE[0x12A];
 } Menu;
+#endif
 
 extern s16 D_800457A4;
 extern s32 D_80147F20;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80158360 */
 extern Menu D_80158360[];
+#endif
 extern Game D_800A9478;
 s32 func_80036110(void);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8000AE38 */

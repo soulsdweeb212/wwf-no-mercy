@@ -2,10 +2,17 @@
 
 typedef struct Gfx Gfx;
 
+#ifdef TARGET_PC /* PC: D_800A9478 is 0x448 bytes; n is 4 bits, so its table at +0x380 has 0x10 entries here */
+typedef struct {
+    u8 pad0[0x380];
+    u8 unk380[0x10];
+} Game;
+#else
 typedef struct {
     u8 pad0[0x380];
     u8 unk380[0x100];
 } Game;
+#endif
 
 extern Game D_800A9478;
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8010AD64_ovl3 and func_800DD094_ovl1 */

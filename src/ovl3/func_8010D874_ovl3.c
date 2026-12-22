@@ -27,7 +27,12 @@ typedef struct {
 extern Game D_800A9478;
 extern Career D_800AA050;
 extern s8 D_80158154[6];
+#ifdef TARGET_PC
+/* PC: D_80158158 is byte 4 of D_80158154 (docs/port.md, "Names inside other objects"). */
+#define D_80158158 (D_80158154[4])
+#else
 extern s8 D_80158158;
+#endif
 extern s8 D_80158298;
 #ifndef TARGET_PC /* on PC, port_decls.h declares D_801582C8_ovl3 (as 24 words) */
 extern Rule D_801582C8[24];

@@ -1,9 +1,12 @@
 #include "common.h"
 #ifdef TARGET_PC
-/* PC: overlay 1's files name these overlay 3 variables D_801581E8_ovl3 and D_801595B2_ovl3 (they lie where overlay 2
- * has memory of its own); overlay 3 uses the same names, so both reach one variable each. */
+/* PC: overlay 1's files name these overlay 3 variables D_80158360_ovl3 and D_801581E8_ovl3 (they lie where overlay 2
+ * has memory of its own); overlay 3 uses the same names, so both reach one variable each. D_801595B2 is +0xA of menu
+ * screen 15 of D_80158360 (port_decls.h's MenuScreen), the one variable there, as overlay 1's func_800EA774_ovl1
+ * reaches it too. */
+#define D_80158360 D_80158360_ovl3
 #define D_801581E8 D_801581E8_ovl3
-#define D_801595B2 D_801595B2_ovl3
+#define D_801595B2 (D_80158360[15].unkA)
 #endif
 
 #ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
@@ -26,9 +29,17 @@ typedef struct {
 } S800BD4D0;
 
 extern S800A945C D_800A945C;
+#ifdef TARGET_PC
+/* PC: overlay 3 reads only +0xD0 of D_800BD4D0, which is D_800BD5A0, a byte of its own (the developer boot's table
+ * has it so). */
+extern u8 D_800BD5A0;
+#else
 extern S800BD4D0 D_800BD4D0;
+#endif
 extern s16 D_800457A4;
+#ifndef TARGET_PC /* on PC, D_801595B2 is a place in D_80158360 (above) */
 extern u16 D_801595B2;
+#endif
 extern s8 D_801581E8;
 #ifdef TARGET_PC
 /* PC: these four names are fields of overlay 3's scene nodes D_80105820 and D_80105A38 (port_decls.h, port.h's
@@ -140,7 +151,12 @@ void func_8011A81C_ovl3(Gfx **arg0, s32 arg1) {
             func_80117CCC_ovl3(&g, 0xA, 0x3FF, 0);
             break;
         case 0x19:
+#ifdef TARGET_PC
+            /* PC: D_800BD5A0, as above. */
+            func_80117CCC_ovl3(&g, D_800BD5A0 + 0xD, 0x3FF, 0);
+#else
             func_80117CCC_ovl3(&g, D_800BD4D0.unkD0 + 0xD, 0x3FF, 0);
+#endif
             break;
         }
         break;
@@ -150,7 +166,12 @@ void func_8011A81C_ovl3(Gfx **arg0, s32 arg1) {
         break;
     case 0x19:
     case 0x1D:
+#ifdef TARGET_PC
+        /* PC: D_800BD5A0, as above. */
+        func_80117CCC_ovl3(&g, D_800BD5A0 + 0xD, 0x3FF, 0);
+#else
         func_80117CCC_ovl3(&g, D_800BD4D0.unkD0 + 0xD, 0x3FF, 0);
+#endif
         break;
     case 0xA:
         func_80117CCC_ovl3(&g, 0xB, 0x3FF, 0);

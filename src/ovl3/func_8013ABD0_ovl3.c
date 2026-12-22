@@ -1,10 +1,17 @@
 #include "common.h"
 #ifdef TARGET_PC
-/* PC: overlay 1's files name this overlay 3 variable D_8015832C_ovl3 (it lies where overlay 2 has memory of its
- * own); overlay 3 uses the same name, so both reach one variable. */
+/* PC: overlay 1's files name these overlay 3 variables D_80158360_ovl3 and D_8015832C_ovl3 (they lie where overlay 2
+ * has memory of its own); overlay 3 uses the same names, so both reach one variable each. */
+#define D_80158360 D_80158360_ovl3
 #define D_8015832C D_8015832C_ovl3
 #endif
 
+#ifdef TARGET_PC
+/* PC: the menus' screens and entries are port_decls.h's MenuScreen and MenuEntry, an entry's definition MenuEntryDef. */
+typedef MenuEntryDef ItemDef;
+typedef MenuEntry Part;
+typedef MenuScreen Menu;
+#else
 typedef struct {
     s16 unk0;
     s16 unk2;
@@ -56,6 +63,7 @@ typedef struct {
     Part *unk14;
     u8 pad18[0x120];
 } Menu;
+#endif
 
 typedef struct {
     s16 unk0;
@@ -83,10 +91,18 @@ typedef struct {
     Team unkD8[15];
 } S800BD4D0;
 
+#ifdef TARGET_PC
+/* PC: the twelve bytes at +0x70 of D_800A9FD4 are port_decls.h's D_800AA044 (u8 [12]), a variable of its own;
+ * this view of them keeps the N64 names of the fields (below). */
+typedef struct {
+    u8 unk70[12];
+} S800AA044;
+#else
 typedef struct {
     u8 pad0[0x70];
     u8 unk70[12];
 } S800A9FD4;
+#endif
 
 typedef struct {
     u8 pad0[0x34];
@@ -105,11 +121,26 @@ void bcopy(void *, void *, s32);
 s32 func_801391B0_ovl3(s32);
 void func_8012EC60_ovl3(s32);
 extern Game D_800A9478;
+#ifdef TARGET_PC
+/* PC: the fields of D_800BD4D0 that this file uses lie behind its 0xD0 bytes: D_800BD5A8 (+0xD8, the 15 teams) is a variable of its own. */
+extern Team D_800BD5A8[15];
+#else
 extern S800BD4D0 D_800BD4D0;
+#endif
+#ifdef TARGET_PC
+/* PC: the view of D_800AA044's twelve bytes (above). */
+#define D_800A9FD4 (*(S800AA044 *)D_800AA044)
+#else
 extern S800A9FD4 D_800A9FD4;
+#endif
 extern S800AA050 D_800AA050;
 extern Career D_80158170[];
+#ifdef TARGET_PC
+/* PC: D_801595A8 is a place inside the screens D_80158360 (port_decls.h). */
+#define D_801595A8 (D_80158360[15])
+#else
 extern Menu D_801595A8;
+#endif
 extern s8 D_80156C48[];
 extern s8 D_800A5710;
 extern s16 D_8015832C;
@@ -117,7 +148,12 @@ extern s16 D_801581B4;
 
 s32 func_8013ABD0_ovl3(void) {
     Part *p = &D_801595A8.unk14[6];
+#ifdef TARGET_PC
+    /* PC: the fields behind D_800BD4D0's 0xD0 bytes are variables of their own (see above). */
+    Team *t = &D_800BD5A8[D_800A5710];
+#else
     Team *t = &D_800BD4D0.unkD8[D_800A5710];
+#endif
     s32 count;
     s32 i;
 

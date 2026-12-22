@@ -1,5 +1,16 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 1's files name the menus' screens D_80158360_ovl3 (they lie where overlay 2 has memory of its own);
+ * overlay 3 uses the same name, so both reach one variable. */
+#define D_80158360 D_80158360_ovl3
+#endif
 
+#ifdef TARGET_PC
+/* PC: the menus' screens and entries are port_decls.h's MenuScreen and MenuEntry, an entry's definition MenuEntryDef. */
+typedef MenuEntryDef ItemDef;
+typedef MenuEntry Part;
+typedef MenuScreen Menu;
+#else
 typedef struct {
     s16 unk0;
     s16 unk2;
@@ -48,6 +59,7 @@ typedef struct {
     Part *unk14;
     u8 pad18[0x120];
 } Menu;
+#endif
 
 typedef struct {
     s16 unk0;
@@ -82,11 +94,37 @@ s32 func_800173C0(s32);
 void func_8012D2EC_ovl3(s32);
 extern Unlock D_80150780[];
 extern S800AA050 D_800AA050;
+#ifdef TARGET_PC
+/* PC: D_800A1974 has 0x244C bytes; its +0x2462 is +0x16 of the first row of D_800A3DC0 (port_decls.h's EntrantRow)
+ * and its +0x24BD is D_800A3E31, variables of their own. */
+extern EntrantRow D_800A3DC0[4];
+extern s8 D_800A3E31;
+#else
 extern S800A1974 D_800A1974;
+#endif
+#ifdef TARGET_PC
+/* PC: D_800A9460 and D_800A9461 are bytes +4 and +5 of D_800A945C, as func_800EA774_ovl1 reaches them (names inside
+ * another object). */
+extern s8 D_800A945C[];
+#define D_800A9460 D_800A945C[4]
+#define D_800A9461 D_800A945C[5]
+#else
 extern s8 D_800A9460;
 extern s8 D_800A9461;
+#endif
+#ifdef TARGET_PC
+/* PC: D_80090B94 is the s32 at +4 of D_80090B90, as func_800E451C_ovl1 reaches it (a name inside another object). */
+extern u8 D_80090B90[];
+#define D_80090B94 (*(s32 *)(D_80090B90 + 4))
+#else
 extern s32 D_80090B94;
+#endif
+#ifdef TARGET_PC
+/* PC: D_8015A0A0 is a place inside the screens D_80158360 (port_decls.h). */
+#define D_8015A0A0 (D_80158360[24])
+#else
 extern Menu D_8015A0A0;
+#endif
 extern s32 D_80158160;
 extern s32 D_8015829C;
 
@@ -119,7 +157,12 @@ s32 func_8013977C_ovl3(s32 arg0) {
         func_800E2C44_ovl1();
         func_800D9DD0_ovl1();
         D_80158160 = func_8013998C_ovl3();
+#ifdef TARGET_PC
+        /* PC: the first row of D_800A3DC0 and D_800A3E31 (see above). */
+        D_8015829C = D_800A3DC0[0].unk16;
+#else
         D_8015829C = D_800A1974.unk2462;
+#endif
         if (D_80158160 != 0) {
             D_8015A0A0.unk14->unk4C = 0x3C;
         } else {
@@ -137,7 +180,12 @@ s32 func_8013977C_ovl3(s32 arg0) {
         r = D_800A9460;
     }
     k = -D_800A9460;
+#ifdef TARGET_PC
+    /* PC: as above. */
+    D_800A3E31 = k;
+#else
     D_800A1974.unk24BD = k;
+#endif
     D_800A9461 = D_800A9460 - 2;
     return r;
 }

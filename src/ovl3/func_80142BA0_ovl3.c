@@ -9,7 +9,12 @@ typedef struct {
     u8 pad78[0x10];
 } Part;
 
+#ifdef TARGET_PC
+/* PC: D_80106640 is no variable of its own: fields of overlay 1's PadRecord D_80106638 (D_80106640 +0x08). */
+#define D_80106640 (D_80106638.unk8)
+#else
 extern u16 D_80106640;
+#endif
 
 s32 func_80142BA0_ovl3(Part *arg0, s32 arg1) {
     s32 old = arg0->unk4C + arg0->unk74;

@@ -23,7 +23,11 @@ typedef struct {
 } S800A3E48;
 
 extern Game D_800A9478;
+#ifdef TARGET_PC /* PC: the byte at D_80091CB4 + 1 is D_80091CB5, an s8 [4] of its own (overlay 1's and 2's files) */
+extern s8 D_80091CB5[4];
+#else
 extern S80091CB4 D_80091CB4;
+#endif
 extern S800A3E48 D_800A3E48;
 extern s32 D_801056E0;
 extern s32 D_801064B0[];
@@ -55,7 +59,11 @@ s32 func_8010B254_ovl3(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         if ((arg2 & 0x1F00) == 0x1F00) {
             arg2 &= ~0x1F00;
             func_80025C98(0, 0, -1);
+#ifdef TARGET_PC /* PC: D_80091CB5, as above */
+            D_80091CB5[0] = -1;
+#else
             D_80091CB4.unk1 = -1;
+#endif
             if (func_801091F0_ovl3() == 8) {
                 n = D_800A9478.unk101;
                 if (n < 7 && func_800D9AB0_ovl1(8, n, 0) != 0) {

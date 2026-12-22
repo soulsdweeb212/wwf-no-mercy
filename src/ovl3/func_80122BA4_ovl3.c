@@ -1,15 +1,17 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80122B40_ovl3 and D_80148168, whose rows' codes the N64
+                   * reaches from D_8014816A */
 extern u16 D_8014816A[][2];
-#ifndef TARGET_PC /* on PC, port_decls.h declares func_80122B40_ovl3 */
 void func_80122B40_ovl3(s32 *, s32, s32, s32, s32);
 #endif
 
 #ifdef TARGET_PC
-/* PC: the cursor is a Gfx pointer, and the part and its box are pointers (each an s32 on the N64). */
+/* PC: the cursor is a Gfx pointer, and the part and its box are pointers (each an s32 on the N64). The code of row
+ * index is D_80148168[index * 2 + 1], which the N64 names D_8014816A[index][0]. */
 void func_80122BA4_ovl3(Gfx **gfx, void *part, MenuPoint *box, u8 index, s32 frame) {
     Gfx *g = *gfx;
-    u8 tableIndex = D_8014816A[index][0];
+    u8 tableIndex = D_80148168[index * 2 + 1];
 
     func_80122B40_ovl3(&g, part, box, tableIndex, frame);
     *gfx = g;

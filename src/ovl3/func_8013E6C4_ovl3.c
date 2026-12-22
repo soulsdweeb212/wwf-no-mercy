@@ -1,5 +1,17 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 1's files name the menus' screens D_80158360_ovl3 (they lie where overlay 2 has memory of its own);
+ * overlay 3 uses the same name, so both reach one variable. */
+#define D_80158360 D_80158360_ovl3
+#endif
 
+#ifdef TARGET_PC
+/* PC: the menus' screens, their entries and the entries' definitions are port_decls.h's MenuScreen, MenuEntry and
+ * MenuEntryDef, whose fields have the names of this file's views. */
+typedef MenuEntryDef ItemDef;
+typedef MenuEntry Part;
+typedef MenuScreen Menu;
+#else
 typedef struct {
     s16 unk0;
     s16 unk2;
@@ -36,6 +48,7 @@ typedef struct {
     s32 unk10;
     Part *unk14;
 } Menu;
+#endif
 
 typedef struct {
     s32 col;
@@ -48,13 +61,35 @@ typedef struct {
     s32 year;
     s32 month;
     s32 day;
+#ifdef TARGET_PC
+    /* PC: +0xC, D_8015B824: 0x8015B818 to 0x8015B827 is one object of four s32 (func_801324E8_ovl3 keeps a pair at
+     * +0x8), whose last is no variable of its own. */
+    s32 unkC;
+#endif
 } Date;
 
 extern Cur D_801582A0;
+#ifdef TARGET_PC
+/* PC: D_8015A804 is no variable of its own: it is the entries (+0x14) of screen 30 of D_80158360. */
+#define D_8015A804 (D_80158360[30].unk14)
+#else
 extern Part *D_8015A804;
+#endif
 extern Date D_8015B818;
+#ifdef TARGET_PC
+/* PC: D_8015B824 is Date's unkC (above). */
+#define D_8015B824 (D_8015B818.unkC)
+#else
 extern s32 D_8015B824;
+#endif
+#ifdef TARGET_PC
+/* PC: D_8010555A is no variable of its own: it is the second of the text entry's two buffers of 0x22 bytes at
+ * D_80105538 (func_8013DEE4_ovl3). */
+extern u8 D_80105538[2][0x22];
+#define D_8010555A D_80105538[1]
+#else
 extern u8 D_8010555A[];
+#endif
 
 s32 func_8013DBD0_ovl3(s32, s32);
 void func_8013E500_ovl3(u8 *);

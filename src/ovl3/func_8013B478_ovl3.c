@@ -40,7 +40,12 @@ typedef struct {
     Team unkD8[0x19];
 } S800BD4D0;
 
+#ifdef TARGET_PC
+/* PC: D_800BD4D0 is 0xD0 bytes; the rows at its +0xD8 are the variable D_800BD5A8 (as the developer boot's table). */
+extern Team D_800BD5A8[0x19];
+#else
 extern S800BD4D0 D_800BD4D0;
+#endif
 extern S800A3E48 D_800A3E48;
 extern S800AA050 D_800AA050;
 
@@ -57,6 +62,18 @@ s32 func_8013B478_ovl3(s32 arg0, s32 arg1) {
     if ((src->unk32 & 0x10) || ((src->unk32 & 1) && arg1 != 0) || ((src->unk32 == 1) & (kind != 3))) {
         r = src->unk32;
     } else if (kind == 2) {
+#ifdef TARGET_PC
+        /* PC: D_800BD5A8 (see above) */
+        for (i = 0; i < 0xF; i++) {
+            if (D_800BD5A8[i].unk2[0] == 0) {
+                break;
+            }
+            if (D_800BD5A8[i].unk0 >= 0) {
+                r = (D_800AA050.unk38 * 0x10) | 0x10;
+                break;
+            }
+        }
+#else
         for (i = 0; i < 0xF; i++) {
             if (D_800BD4D0.unkD8[i].unk2[0] == 0) {
                 break;
@@ -66,6 +83,7 @@ s32 func_8013B478_ovl3(s32 arg0, s32 arg1) {
                 break;
             }
         }
+#endif
     }
     return r;
 }

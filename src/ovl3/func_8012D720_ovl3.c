@@ -1,9 +1,17 @@
 #include "common.h"
 #ifdef TARGET_PC
-/* PC: overlay 4 uses 0x8014FDB0 for a variable of its own; overlay 3's is D_8014FDB0_ovl3. */
+/* PC: overlay 4 uses 0x8014FDB0 for a variable of its own; overlay 3's is D_8014FDB0_ovl3. Overlay 1's files name the
+ * menus' screens D_80158360_ovl3 (they lie where overlay 2 has memory of its own); overlay 3 uses the same name. */
 #define D_8014FDB0 D_8014FDB0_ovl3
+#define D_80158360 D_80158360_ovl3
 #endif
 
+#ifdef TARGET_PC
+/* PC: the menus' screens and entries are port_decls.h's MenuScreen and MenuEntry, an entry's definition MenuEntryDef. */
+typedef MenuEntryDef ItemDef;
+typedef MenuEntry Part;
+typedef MenuScreen Menu;
+#else
 typedef struct {
     s16 unk0;
     s16 unk2;
@@ -51,6 +59,7 @@ typedef struct {
     Part *unk14;
     u8 pad18[0x120];
 } Menu;
+#endif
 
 typedef struct {
     u16 unk0;
@@ -81,7 +90,12 @@ typedef struct {
 
 extern Game D_800A9478;
 
+#ifdef TARGET_PC
+/* PC: D_80158BE8 is a place inside the screens D_80158360 (port_decls.h). */
+#define D_80158BE8 (D_80158360[7])
+#else
 extern Menu D_80158BE8;
+#endif
 extern u16 D_8014FDB0[];
 extern s8 D_8014FE28[];
 extern s8 D_8014FE08[];
@@ -91,7 +105,9 @@ extern s8 D_8014FE10[];
 extern s8 D_8014FE14[];
 extern s8 D_8014FE1C[];
 extern s8 D_8014FE40[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80158154 (s8 [6]) */
 extern s8 D_80158154;
+#endif
 
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 */
 s32 func_801091F0_ovl3(void);
@@ -149,8 +165,14 @@ void func_8012D720_ovl3(void) {
     for (; i < 17; i++, p++) {
         p->unk4A |= 1;
     }
+#ifdef TARGET_PC
+    /* PC: D_80158154 is an array of six bytes (port_decls.h); this is its first. */
+    if (D_80158154[0] >= 0) {
+        D_80158BE8.unk4 = D_80158154[0];
+#else
     if (D_80158154 >= 0) {
         D_80158BE8.unk4 = D_80158154;
+#endif
     } else {
         D_80158BE8.unk4 = 0;
     }

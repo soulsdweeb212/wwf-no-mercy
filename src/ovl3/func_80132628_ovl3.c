@@ -7,9 +7,16 @@ typedef struct {
 } Out;
 
 extern s8 D_80158298;
+#ifdef TARGET_PC
+/* PC: D_80158155, D_80158158 and D_80158159 are bytes 1, 4 and 5 of D_80158154 (s8 [6], port_decls.h; names inside another object); this file copies them into bytes. */
+#define D_80158155 (D_80158154[1])
+#define D_80158158 (D_80158154[4])
+#define D_80158159 (D_80158154[5])
+#else
 extern u8 D_80158155;
 extern u8 D_80158158;
 extern u8 D_80158159;
+#endif
 extern Out *D_8015B928;
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 */
 s32 func_801091F0_ovl3(void);

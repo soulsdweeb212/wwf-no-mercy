@@ -12,7 +12,31 @@ typedef struct {
 #ifndef TARGET_PC /* on PC, port_decls.h declares overlay 1's list D_800F37B0 */
 extern u8 D_F37B0[];
 #endif
+#ifdef TARGET_PC
+/* PC: D_80145448 is no variable. 0x80145448 lies in overlay 3's code, and the N64 reads the text at 0x80145448 + 8 * id
+ * in overlay 3 as its load from the ROM left it: for the ids that func_8000AE38 gives (1 to 0xC00), code or overlay 3's
+ * data from 0x80147EE0 on; for the created wrestlers' ids 0xB01 to 0xB12, data whose rows begin with a 0 byte, an empty
+ * text. The PC reads the same bytes from the ROM, at the place the overlay table's row for overlay 3 (D_80052DE8: its
+ * start in the ROM at [0], its load address at [2]) gives, up to OVERLAY3_TEXT_BYTES - 1 of them (inferred: nothing
+ * writes those bytes while the menus run). */
+#define OVERLAY3_TEXT_BYTES 0x50 /* a text cache entry's size (func_80008184), more than a name takes */
+#define OVERLAY3_TEXT_BASE 0x80145448u
+extern s32 D_80052DE8[9];
+
+static u8 *overlay3_text(s32 id) {
+    static u8 overlay3TextBuffer[OVERLAY3_TEXT_BYTES]; /* one place, so that the text keeps one address */
+    u32 address = OVERLAY3_TEXT_BASE + (u32)id * 8;
+    u32 romStart = (u32)D_80052DE8[0];
+    u32 loadAddress = (u32)D_80052DE8[2];
+    RomAddr source = romStart + (address - loadAddress);
+
+    port_rom_read(overlay3TextBuffer, source, OVERLAY3_TEXT_BYTES - 1);
+    overlay3TextBuffer[OVERLAY3_TEXT_BYTES - 1] = 0;
+    return overlay3TextBuffer;
+}
+#else
 extern char D_80145448[][8]; /* an index base: the first real index is larger */
+#endif
 
 extern char D_80154AB0[]; /* " \?\?" */
 extern char D_80154AB8[]; /* "\?\?\?" */
@@ -49,7 +73,7 @@ void func_80113A30_ovl3(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3) {
     port_dl_write_addr(g++, 0xDE000000, D_800F37B0); /* DL: call overlay 1's list D_800F37B0 */
     GW(g++, 0xFA000000, arg3 & 0xFF);
     if (func_801091F0_ovl3() == 0xC && func_8003D7C0((char *)func_8000A830(arg1, arg2)) == 0) {
-        func_800DCB14_ovl1(&g, menu_key_text(D_80145448[arg1]), 0x7D, 0xC6, arg3, 0x8030, 0xA5, 0x12);
+        func_800DCB14_ovl1(&g, menu_key_text(overlay3_text(arg1)), 0x7D, 0xC6, arg3, 0x8030, 0xA5, 0x12);
     } else {
         u8 *name = func_8000A830(arg1, arg2);
         func_800DCB14_ovl1(&g, menu_key_text(name), 0x7D, 0xC6, arg3, 0x8030, 0xA5, 0x12);

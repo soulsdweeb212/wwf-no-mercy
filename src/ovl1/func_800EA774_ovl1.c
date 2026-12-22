@@ -80,11 +80,11 @@ extern S80097EC0 D_80097EC0;
 extern s32 D_8009ED18;
 extern s32 D_800A10D4;
 #ifdef TARGET_PC
-/* PC: D_800A10EC is the s32 at +8 of D_800A10E4, the only variable there (docs/port.md, "Names inside other objects").
- */
+/* PC: D_800A10EC and D_800A1114 are the s32s at +8 and +0x30 of D_800A10E4, the only variable there (docs/port.md,
+ * "Names inside other objects"; overlay 3 reaches +0x30 as D_800A10E4 + 0x30). */
 extern s32 D_800A10E4[];
 #define D_800A10EC D_800A10E4[2]
-extern s32 D_800A1114;
+#define D_800A1114 D_800A10E4[0x30 / 4]
 #else
 extern s32 D_800A10EC;
 extern s32 D_800A1114;
@@ -171,11 +171,12 @@ extern u16 *D_80106678;
 #ifdef TARGET_PC
 /* PC: overlay 2 uses 0x801581C0, 0x801581E8, 0x8015832C and 0x801595B2 for memory of its own (inside D_80152750), and
  * 0x8015B9E0 (inside its frame bank D_8015A750); this file means overlay 3's variables, which it reaches only beside
- * overlay 3, the menus: in the states that call overlay 3's functions (pc_rules 3.9; port_decls.h declares them). */
+ * overlay 3, the menus: in the states that call overlay 3's functions (pc_rules 3.9; port_decls.h declares them).
+ * D_801595B2 is +0xA of overlay 3's menu screen 15 (D_80158360_ovl3, MenuScreen; pc_rules 3.8). */
 #define D_801581C0 D_801581C0_ovl3
 #define D_801581E8 D_801581E8_ovl3
 #define D_8015832C D_8015832C_ovl3
-#define D_801595B2 D_801595B2_ovl3
+#define D_801595B2 (D_80158360_ovl3[15].unkA)
 #define D_8015B9E0 D_8015B9E0_ovl3
 #else
 extern s16 D_801581C0;

@@ -69,8 +69,16 @@ typedef struct {
 } S800A1974;
 
 extern Vtx *D_80158328;
+#ifdef TARGET_PC
+/* PC: D_80147F62 is entry 0x1 of the picture ids D_80147F60 (port_decls.h), the one variable there. */
+#define D_80147F62 (&D_80147F60[1])
+/* PC: the four rows at +0x244C of D_800A1974 are D_800A3DC0, a variable of its own (port_decls.h's EntrantRow, as
+ * func_800EE084_ovl1 declares it); unk244C[n].b[0] and b[1] are its unk0 and unk1. */
+extern EntrantRow D_800A3DC0[];
+#else
 extern u16 D_80147F62[];
 extern S800A1974 D_800A1974;
+#endif
 extern s32 D_8015B930[4][11];
 extern u16 D_800BD4D0[];
 extern u8 D_800A9358[];
@@ -113,7 +121,12 @@ void func_8011FD1C_ovl3(Gfx **arg0, Part *arg1) {
     g = *arg0;
     pos = arg1->unk68->unk4;
     n = arg1->unk60 & 3;
+#ifdef TARGET_PC
+    /* PC: row n of D_800A3DC0, as above. */
+    m = D_800A3DC0[n].unk18;
+#else
     m = D_800A1974.unk244C[n].unk18;
+#endif
     GW(g++, 0xFC5196A3, 0x112CFE7F);
     func_8011BD60_ovl3(g++, 0, arg1->unk56 * 0xA0 / 256);
     func_800E06D8_ovl1(&g, D_80147F62[n]);
@@ -175,6 +188,17 @@ void func_8011FD1C_ovl3(Gfx **arg0, Part *arg1) {
         }
     }
     func_8011BD60_ovl3(g++, 0, arg1->unk56);
+#ifdef TARGET_PC
+    /* PC: row n of D_800A3DC0, as above. */
+    if (D_800A3DC0[n].unk0 == 0) {
+        id = 0xF603;
+    } else {
+        id = 0xF602;
+        if (D_800A3DC0[n].unk1 != 0) {
+            id = 0xF604;
+        }
+    }
+#else
     if (D_800A1974.unk244C[n].b[0] == 0) {
         id = 0xF603;
     } else {
@@ -183,6 +207,7 @@ void func_8011FD1C_ovl3(Gfx **arg0, Part *arg1) {
             id = 0xF604;
         }
     }
+#endif
     tex = func_800DD6C4_ovl1(id, 0x30);
     if (tex != NULL) {
         x.min = pos[10].x;

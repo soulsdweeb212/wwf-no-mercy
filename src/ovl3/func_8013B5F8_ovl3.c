@@ -1,9 +1,20 @@
 #include "common.h"
 #ifdef TARGET_PC
-/* PC: overlay 4 uses 0x80159200 for a variable of its own; overlay 3's is D_80159200_ovl3 (port_decls.h). */
-#define D_80159200 D_80159200_ovl3
+/* PC: overlay 1's files name the menus' screens D_80158360_ovl3 (they lie where overlay 2 has memory of its own);
+ * overlay 3 uses the same name, so both reach one variable. */
+#define D_80158360 D_80158360_ovl3
 #endif
 
+#ifdef TARGET_PC
+/* PC: the menus' screens, their entries, the entries' definitions and their looks (the rows of D_8014BA98) are
+ * port_decls.h's MenuScreen, MenuEntry, MenuEntryDef and MenuEntryStyle, whose fields have the names of this file's
+ * views. D_80159200 is no variable of its own: it is screen 12 of the screens D_80158360. */
+#define D_80159200 (D_80158360[12])
+typedef MenuEntryStyle Item;
+typedef MenuEntryDef ItemDef;
+typedef MenuEntry Part;
+typedef MenuScreen Menu;
+#else
 typedef struct {
     u8 pad0[0xC];
 } Item;
@@ -47,12 +58,7 @@ typedef struct {
     u8 pad7E[0xA];
 } Part;
 
-#ifdef TARGET_PC
-/* PC: the tag that port_decls.h declares D_80159200_ovl3 with. */
-typedef struct Menu_80159200 {
-#else
 typedef struct {
-#endif
     s32 unk0;
     s16 unk4;
     s16 unk6;
@@ -64,6 +70,7 @@ typedef struct {
     Part *unk14;
     u8 pad18[0x120];
 } Menu;
+#endif
 
 typedef struct {
     u16 unk0;
@@ -78,7 +85,12 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x68];
+#ifdef TARGET_PC
+    /* PC: seven rows, as D_800A3E48 has (0x1D8 bytes); the ids that index them, D_801507E0's, are 0 to 6. */
+    Src unk68[7];
+#else
     Src unk68[0x19];
+#endif
 } S800A3E48;
 
 typedef struct {
@@ -116,14 +128,26 @@ void func_800E3664_ovl1(void);
 u8 func_800D9AB0_ovl1(s32, s16, s16);
 #endif
 extern u16 D_801507E0[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_8014BA98, and D_80159200 is a macro (above) */
 extern Item D_8014BA98[];
 extern Menu D_80159200;
+#endif
 extern Game D_800A9478;
 extern S800A3E48 D_800A3E48;
+#ifdef TARGET_PC
+/* PC: D_800BD4D0 is 0xD0 bytes; the rows at its +0xD8 are the variable D_800BD5A8 (as the developer boot's table). */
+extern Team D_800BD5A8[15];
+#else
 extern S800BD4D0 D_800BD4D0;
+#endif
 extern Career D_80158170[];
 extern S8015B928 *D_8015B928;
+#ifdef TARGET_PC
+/* PC: D_80158158 is byte 4 of D_80158154 (port_decls.h, s8 [6]; pc_rules 3.8). */
+#define D_80158158 (D_80158154[4])
+#else
 extern s8 D_80158158;
+#endif
 
 s32 func_8013B5F8_ovl3(s32 arg0) {
     Part *p;
@@ -167,7 +191,12 @@ s32 func_8013B5F8_ovl3(s32 arg0) {
                                 p->unk4A |= 8;
                             }
                         } else if (func_801091F0_ovl3() == 2) {
+#ifdef TARGET_PC
+                            /* PC: D_800BD5A8 (see above) */
+                            for (j = 0, t = D_800BD5A8; j < D_80158170[0].unk2D; j++, t++) {
+#else
                             for (j = 0, t = D_800BD4D0.unkD8; j < D_80158170[0].unk2D; j++, t++) {
+#endif
                                 if (t->unk0 == id) {
                                     p->unk4A |= 8;
                                     break;

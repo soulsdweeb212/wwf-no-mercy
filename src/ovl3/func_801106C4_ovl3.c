@@ -5,7 +5,12 @@
 #define D_8015B9E0 D_8015B9E0_ovl3
 #endif
 
+#ifdef TARGET_PC
+/* PC: D_80106640 is no variable of its own: +0x08 of overlay 1's PadRecord D_80106638. */
+#define D_80106640 (D_80106638.unk8)
+#else
 extern u16 D_80106640;
+#endif
 extern s32 D_8015B9E0;
 
 s32 func_801106C4_ovl3(s32 arg0, s32 arg1, s32 arg2) {

@@ -26,9 +26,9 @@ _Static_assert(offsetof(S80097EC0, matchRow) == offsetof(RunRecord, matchRow), "
 #endif
 
 #ifdef TARGET_PC
-/* PC: arg0 and D_80159F68's +0x14 point to port_decls.h's MenuListEntry records; the N64's +0xD2 of the first is +0x4A
- * of the second entry (0x88 bytes each). */
-typedef MenuListEntry S80159F7C;
+/* PC: arg0 and D_80159F68's +0x14 point to overlay 3's menu entries (MenuEntry); the N64's +0xD2 of the first is +0x4A
+ * of the second entry (0x88 bytes each on the N64). */
+typedef MenuEntry S80159F7C;
 #else
 typedef struct {
     u8 pad0[0xD2];
@@ -48,10 +48,10 @@ extern s32 D_800A872C;
 extern s32 D_800A93C4;
 extern s16 D_801066D8;
 #ifdef TARGET_PC
-/* PC: D_80159F6C is +4 of overlay 3's record at D_80159F68, whose +0x14 holds an address (at +0x18 on the PC). This
- * function runs only beside overlay 3, so the PC reaches both through D_80159F68_ovl3 (pc_rules 3.9), port_decls.h's
- * MenuList. */
-#define D_80159F68 D_80159F68_ovl3
+/* PC: D_80159F6C is +4 of overlay 3's menu screen 23 at D_80159F68, whose +0x14 holds an address (at +0x18 on the PC).
+ * This function runs only beside overlay 3, so the PC reaches both through D_80158360_ovl3[23] (MenuScreen; pc_rules
+ * 3.8 and 3.9). */
+#define D_80159F68 (D_80158360_ovl3[23])
 #else
 extern struct {
     s16 unk0;

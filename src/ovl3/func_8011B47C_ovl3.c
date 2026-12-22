@@ -31,8 +31,15 @@ extern s32 D_801056E0;
 extern s32 D_80105814;
 extern s32 D_80106460[]; /* only [0]; an array element so that it is read again after each store */
 extern s32 D_801064B0[];
+#ifdef TARGET_PC
+/* PC: D_80106642 and D_80106643 are the stick's x and y of the pad record D_80106638 (port_decls.h's PadRecord), the
+ * one variable there. */
+#define D_80106642 (D_80106638.stickX)
+#define D_80106643 (D_80106638.stickY)
+#else
 extern s8 D_80106642;
 extern s8 D_80106643;
+#endif
 extern s32 D_801066DC;
 extern s16 D_8014A6E0[];
 extern Place D_8014A7C8[];

@@ -51,7 +51,13 @@ typedef struct {
 } Wrestler;
 
 extern Title *D_800F612C;
+#ifdef TARGET_PC
+/* PC: D_800A99B4 is +0x24 of the first of the twelve rows of D_800A9990 (port_decls.h's Stable, 0x38 bytes a row), the
+ * one variable there: D_800A99B4[k].name is row k's name. */
+extern Stable D_800A9990[12];
+#else
 extern Wrestler D_800A99B4[];
+#endif
 
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8000AE38 and func_8000A830 */
 s32 func_8000AE38(s32);
@@ -118,12 +124,12 @@ void func_80120D98_ovl3(Gfx **arg0, Obj *arg1, s32 arg2, s32 arg3, s32 arg4) {
         x.min = pos[12].x;
         x.max = pos[6].x;
 #ifdef TARGET_PC
-        /* PC: as above. */
+        /* PC: as above; the wrestler's name is a row of D_800A9990 (above). */
         func_8011D5C8_ovl3(&g, menu_key_text(func_80112DD8_ovl3(title, 0)), 0x30, &x, &y, 0, 0x80);
         if ((id & 0xF00) < 0xD00) {
             x.min = pos[13].x;
             x.max = pos[9].x;
-            func_8011D5C8_ovl3(&g, menu_key_text(D_800A99B4[func_8000ADFC(id)].name), 0x30, &x, &y, 0, 0x60);
+            func_8011D5C8_ovl3(&g, menu_key_text(D_800A9990[func_8000ADFC(id)].name), 0x30, &x, &y, 0, 0x60);
         }
 #else
         func_8011D5C8_ovl3(&g, func_80112DD8_ovl3(title, 0), 0x30, &x, &y, 0, 0x80);

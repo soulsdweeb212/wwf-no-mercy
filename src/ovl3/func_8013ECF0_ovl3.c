@@ -1,9 +1,19 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: D_8010555A, D_801582A8 and D_801582AC are no variables of their own: D_8010555A is the second of the text
+ * entry's two buffers of 0x22 bytes at D_80105538 (func_8013DEE4_ovl3), D_801582A8 and D_801582AC the text id (+0x8)
+ * and the position (+0xC) of the menus' cursor D_801582A0 (four s32). */
+extern u8 D_80105538[2][0x22];
+#define D_8010555A D_80105538[1]
+extern s32 D_801582A0[4];
+#define D_801582A8 D_801582A0[2]
+#define D_801582AC D_801582A0[3]
+/* PC: port_decls.h declares func_8013DDB8_ovl3 (it returns a u8). */
+#else
 extern u8 D_8010555A[];
 extern s32 D_801582A8;
 extern s32 D_801582AC;
-#ifndef TARGET_PC /* on PC, port_decls.h declares func_8013DDB8_ovl3 (it returns a u8) */
 s32 func_8013DDB8_ovl3(s32);
 #endif
 

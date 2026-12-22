@@ -57,9 +57,11 @@ typedef struct {
     u8 pad4[8];
 } Slot;
 
+#ifndef TARGET_PC /* on PC, port_decls.h defines Stable, the rows of D_800A9990 */
 typedef struct {
     u8 pad0[0x38];
 } Stable;
+#endif
 
 typedef struct {
     u8 pad0[0x100];
@@ -80,7 +82,12 @@ typedef struct {
     s16 unk11E;
     s16 unk120;
     u8 pad122[2];
+#ifdef TARGET_PC
+    /* PC: port_decls.h's MatchRules.chosenRow: which row, as a number (MATCH_ROW_MAIN, MATCH_ROW_OVL3). */
+    s32 unk124;
+#else
     Stable *unk124;
+#endif
     Slot unk128[50];
     u8 unk380[16];
     u8 unk390[16];

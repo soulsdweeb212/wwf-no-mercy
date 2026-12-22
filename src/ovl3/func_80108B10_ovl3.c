@@ -9,12 +9,7 @@ s32 func_8010A458_ovl3();
 s32 func_8011C5B0_ovl3();
 extern s32 D_800457A0;
 extern s32 D_800F5CF0;
-#ifdef TARGET_PC
-/* PC: these hold the addresses of heap blocks. port_decls.h declares D_8015562C (the display lists); the menu entries
- * at D_80155624 and the nodes at D_80155628 have no PC type yet (each file that reads them has a view of its own). */
-extern void *D_80155624;
-extern void *D_80155628;
-#else
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80155624 (entries), D_80155628 (draw nodes) and D_8015562C */
 extern s32 D_80155624;
 extern s32 D_80155628;
 extern s32 D_8015562C;
@@ -37,8 +32,15 @@ void func_80108B10_ovl3(void) {
     D_8015562C = func_800007D4(0x12000);
 #endif
     D_80155638 = func_800007D4(0xA000);
+#ifdef TARGET_PC
+    /* PC: the blocks hold as many entries and draw nodes as on the N64, in their PC sizes (port_decls.h's MenuEntry
+     * and MenuDrawNode). */
+    D_80155624 = func_800007D4(MENU_ENTRY_COUNT * sizeof(MenuEntry));
+    D_80155628 = func_800007D4(MENU_DRAW_NODE_COUNT * sizeof(MenuDrawNode));
+#else
     D_80155624 = func_800007D4(0x11000);
     D_80155628 = func_800007D4(0x6F00);
+#endif
     func_80108574_ovl3();
     func_8010A458_ovl3();
     func_8011C5B0_ovl3();

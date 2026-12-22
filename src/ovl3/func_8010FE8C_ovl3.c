@@ -1,4 +1,9 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 1's files name the menus' screens D_80158360_ovl3 (they lie where overlay 2 has memory of its own);
+ * overlay 3 uses the same name, so both reach one variable. */
+#define D_80158360 D_80158360_ovl3
+#endif
 
 typedef struct {
     u8 pad0[0x104];
@@ -12,6 +17,10 @@ typedef struct {
 
 extern Game D_800A9478;
 
+#ifdef TARGET_PC
+/* PC: the rows of D_800A84F8 are port_decls.h's SaveEntry. */
+typedef SaveEntry Res;
+#else
 typedef struct {
     u8 unk0;
     u8 unk1;
@@ -21,13 +30,18 @@ typedef struct {
     s8 unk6;
     s8 unk7;
 } Res;
+#endif
 
 typedef struct {
     u8 pad0[8];
     Res unk8[1];
 } S800A84F0;
 
+#ifdef TARGET_PC /* PC: D_800A84F0 is 8 bytes; its +0x8 is D_800A84F8 (port_decls.h) */
+extern SaveEntry D_800A84F8[16];
+#else
 extern S800A84F0 D_800A84F0;
+#endif
 
 typedef struct {
     u8 pad0[0x18];
@@ -41,6 +55,11 @@ typedef struct {
 
 extern Work D_800A10E4;
 
+#ifdef TARGET_PC
+/* PC: the records are port_decls.h's MenuEntry and MenuScreen. */
+typedef MenuEntry Part;
+typedef MenuScreen Menu;
+#else
 typedef struct {
     u8 pad0[0x4A];
     u16 unk4A;
@@ -56,8 +75,11 @@ typedef struct {
     Part *unk14;
     u8 pad18[0x120];
 } Menu;
+#endif
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80158360 */
 extern Menu D_80158360[];
+#endif
 extern s32 D_80158344;
 
 s32 func_8010FBE4_ovl3(s16 (*)[2], s32);
@@ -98,17 +120,30 @@ s32 func_8010FE8C_ovl3(Res *arg0) {
                 n = func_801300F8_ovl3(D_800A10E4.unk30);
                 if (n != 0) {
                     if (n & 0x80) {
+#ifdef TARGET_PC /* PC: D_800A84F8, as above */
+                        D_800A84F8[n & 0xF].unk7 = a;
+#else
                         D_800A84F0.unk8[n & 0xF].unk7 = a;
+#endif
                     } else {
+#ifdef TARGET_PC /* PC: D_800A84F8, as above */
+                        D_800A84F8[n & 0xF].unk6 = a;
+#else
                         D_800A84F0.unk8[n & 0xF].unk6 = a;
+#endif
                     }
                     func_80130E98_ovl3(2);
                 } else {
                     D_800A9478.unk116 = a;
                     D_800A9478.unk118 = b;
                     D_800A10E4.unk30 = D_800A9478.unk112 - 1;
+#ifdef TARGET_PC /* PC: D_800A84F8, as above */
+                    D_800A84F8[D_800A10E4.unk30].unk6 = a;
+                    D_800A84F8[D_800A10E4.unk30].unk7 = b;
+#else
                     D_800A84F0.unk8[D_800A10E4.unk30].unk6 = a;
                     D_800A84F0.unk8[D_800A10E4.unk30].unk7 = b;
+#endif
                     r = a;
                 }
                 D_800A10E4.unk24 = 1;
@@ -119,7 +154,11 @@ s32 func_8010FE8C_ovl3(Res *arg0) {
             } else {
                 n = D_80158344;
             }
+#ifdef TARGET_PC /* PC: D_800A84F8, as above */
+            func_80109FF4_ovl3(&D_800A84F8[D_800A10E4.unk30], n);
+#else
             func_80109FF4_ovl3(&D_800A84F0.unk8[D_800A10E4.unk30], n);
+#endif
             if (n != 0) {
                 D_800A10E4.unk28 = 1;
                 D_800A10E4.unk2C = 8;

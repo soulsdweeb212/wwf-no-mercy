@@ -1,5 +1,15 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 1's files name the menus' screens D_80158360_ovl3 (they lie where overlay 2 has memory of its own);
+ * overlay 3 uses the same name, so both reach one variable. */
+#define D_80158360 D_80158360_ovl3
+#endif
 
+#ifdef TARGET_PC
+/* PC: the menus' screens and entries are port_decls.h's MenuScreen and MenuEntry. */
+typedef MenuEntry Part;
+typedef MenuScreen Menu;
+#else
 typedef struct {
     u8 pad0[0x40];
     f32 unk40;
@@ -38,6 +48,7 @@ typedef struct {
     Part *unk14;
     u8 pad18[0x138 - 0x18];
 } Menu;
+#endif
 
 typedef struct {
     s16 unk0;
@@ -71,15 +82,33 @@ typedef struct {
     s32 unk28;
     s32 unk2C;
     s32 unk30;
+#ifdef TARGET_PC
+    /* PC: on the N64 func_80130718_ovl3 leaves the address of D_800A84F0's rows here, which no code reads; the PC
+     * keeps no address in D_800A10E4. */
+    s32 unk34;
+#else
     void *unk34;
+#endif
 } Unk800A10E4;
 
 extern Unk800A10E4 D_800A10E4;
 
+#ifdef TARGET_PC
+/* PC: D_80158FA4, D_80158F94 are places inside the screens D_80158360 (port_decls.h). */
+#define D_80158FA4 (D_80158360[10].unk14)
+#define D_80158F94 (D_80158360[10].unk4)
+#else
 extern Part *D_80158FA4;
 extern s16 D_80158F94;
+#endif
 extern s32 D_801581F0[4];
+#ifdef TARGET_PC
+/* PC: D_8015B820 is the third and fourth numbers of D_8015B818, one object of four s32 (D_8015B824 is the fourth). */
+extern s32 D_8015B818[4];
+#define D_8015B820 (&D_8015B818[2])
+#else
 extern s32 D_8015B820[2];
+#endif
 void func_8010B4A0_ovl3(s32, s32);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 */
 s32 func_801091F0_ovl3(void);

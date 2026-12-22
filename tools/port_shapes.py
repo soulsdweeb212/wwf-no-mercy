@@ -10,6 +10,7 @@ A shape says what lies at an address of the ROM's data. It holds sizes and count
     N(x)             a number or an address of x: a pointer-wide integer on the PC
     F                the address of a function
     GFX              a display list: N64 commands, up to and with the one that ends it
+    Arr(n, GFX)      a list of exactly n commands that no command ends (one the code calls a part of)
     VTX(n)           n vertices
     RAW(bytes)       data that stays in the N64's byte order on the PC: a palette, a texture, or data that the code
                      reads with READ_BE16 (port.h). RAW(AUTO): up to the next object

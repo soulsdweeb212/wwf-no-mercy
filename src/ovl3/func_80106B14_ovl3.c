@@ -10,20 +10,16 @@ typedef struct {
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
 #ifdef TARGET_PC
-/* PC: the record at a part's +0x68 (a row of D_8014BA98, 12 bytes on the N64) holds two addresses: a display list to
- * call after the part, and the part's box (port_decls.h's MenuPoint, its corners), which func_80122ABC_ovl3 and
- * func_8011C8C0_ovl3 take as pointers. Only the two fields this file reads are named; wave C2 gives the record its PC
- * type. */
-typedef struct {
-    Gfx *unk0;       /* N64 +0x00 */
-    MenuPoint *unk4; /* +0x04 */
-} Sub;
+/* PC: the part is a screen's entry, port_decls.h's MenuEntry; the record at its +0x68 (a row of D_8014BA98) is
+ * MenuEntryStyle, which holds two addresses: a display list to call after the part, and the part's box (MenuPoint, its
+ * corners), which func_80122ABC_ovl3 and func_8011C8C0_ovl3 take as pointers. */
+typedef MenuEntryStyle Sub;
+typedef MenuEntry Part;
 #else
 typedef struct {
     Gfx *unk0;
     s32 unk4;
 } Sub;
-#endif
 
 typedef struct {
     u8 pad0[0x54];
@@ -34,6 +30,7 @@ typedef struct {
     s32 unk64;
     Sub *unk68;
 } Part;
+#endif
 
 extern u16 D_80147F60[];
 extern u16 D_80148494[];

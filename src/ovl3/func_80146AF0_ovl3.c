@@ -26,6 +26,12 @@ typedef struct {
     u8 unkF;
 } Arg;
 
+#ifdef TARGET_PC
+/* PC: the bracket's paths and their steps are port_decls.h's MenuBracketPath and MenuBracketStep, with the fields of
+ * this file's views. */
+typedef MenuBracketStep Pair;
+typedef MenuBracketPath Count;
+#else
 typedef struct {
     s32 unk0;
     s32 unk4;
@@ -37,6 +43,7 @@ typedef struct {
     s32 unk8;
     Pair *unkC;
 } Count;
+#endif
 
 typedef struct {
     s32 unk0;
@@ -51,7 +58,13 @@ typedef struct {
     u16 unk1A;
 } Pad;
 
+#ifdef TARGET_PC
+/* PC: the u16 that this file reads at D_8009EDB0 + 0x1A is the buttons pressed of port 3 of the main program's
+ * PadRecord D_8009EDA0[4] (0x10 + 0x1A = 3 * 0xC + 6). */
+extern PadRecord D_8009EDA0[4];
+#else
 extern Pad D_8009EDB0;
+#endif
 extern Ent *D_80151508[];
 extern Ent *D_8015152C[];
 extern void *D_801511C0[];
@@ -97,11 +110,20 @@ void func_80146AF0_ovl3(Gfx **arg0, void **arg1, Arg *arg2) {
     v = *arg1;
     if (D_80151564 != -1) {
         if (D_8015156C == 0) {
+#ifdef TARGET_PC
+            /* PC: D_8009EDA0[3].pressed, as above. */
+            if (D_8009EDA0[3].pressed & 0x8000) {
+                D_8015156C = 1;
+            } else if (D_8009EDA0[3].pressed & 0x4000) {
+                D_8015156C = 2;
+            }
+#else
             if (D_8009EDB0.unk1A & 0x8000) {
                 D_8015156C = 1;
             } else if (D_8009EDB0.unk1A & 0x4000) {
                 D_8015156C = 2;
             }
+#endif
         }
         if (D_8015156C != 0) {
             if (D_8015156C == 1) {

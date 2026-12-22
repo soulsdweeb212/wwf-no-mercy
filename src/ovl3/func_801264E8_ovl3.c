@@ -29,7 +29,9 @@ typedef struct {
 
 extern Ring D_800A10E4;
 extern Game D_800A9478;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_800A84F8, the rows that the N64 reaches as D_800A84F0.unk8 */
 extern Pairs D_800A84F0;
+#endif
 
 void func_80147A20_ovl3(s32 *, s8, Edge *);
 #ifdef TARGET_PC
@@ -40,7 +42,8 @@ void func_80126124_ovl3(s32 *, s32, Edge *, s32, s32);
 #endif
 
 #ifdef TARGET_PC
-/* PC: the cursor is a Gfx pointer and the part a pointer (an s32 each on the N64). */
+/* PC: the cursor is a Gfx pointer and the part a pointer (an s32 each on the N64). D_800A84F0.unk8 is D_800A84F8
+ * (port_decls.h's SaveEntry rows), whose +6 and +7 the N64 reads as unk6[0] and unk6[1]. */
 void func_801264E8_ovl3(Gfx **gfx, void *part, s32 current, s32 flags) {
     Edge x;
     Edge y;
@@ -50,10 +53,10 @@ void func_801264E8_ovl3(Gfx **gfx, void *part, s32 current, s32 flags) {
     g = *gfx;
     func_80147A20_ovl3(&D_800A10E4.unk14, D_800A9478.unk112 - 4, &x);
     isCurrent = current == D_800A9478.unk112 - 2;
-    func_80126124_ovl3(&g, part, &y, D_800A84F0.unk8[D_800A9478.unk112 - 2].unk6[0], flags | (isCurrent << 8));
+    func_80126124_ovl3(&g, part, &y, D_800A84F8[D_800A9478.unk112 - 2].unk6, flags | (isCurrent << 8));
     func_80147A20_ovl3(&D_800A10E4.unk14, D_800A9478.unk112 - 3, &x);
     isCurrent = current == D_800A9478.unk112 - 2;
-    func_80126124_ovl3(&g, part, &y, D_800A84F0.unk8[D_800A9478.unk112 - 2].unk6[1], flags | (isCurrent << 8));
+    func_80126124_ovl3(&g, part, &y, D_800A84F8[D_800A9478.unk112 - 2].unk7, flags | (isCurrent << 8));
     *gfx = g;
 }
 #else

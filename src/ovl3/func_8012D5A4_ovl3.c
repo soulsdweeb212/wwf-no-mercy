@@ -1,5 +1,18 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the seven 0x34-byte groups of D_800A3E48 start at its +0x68 (it has 0x1D8 bytes; this file's N64 view, from
+ * +0x9A, would run 0x2E bytes past them); unk9A[i].unk0 is the s16 at +0x32 of group i, at the same address. */
+typedef struct {
+    u8 pad0[0x32];
+    s16 unk0;
+} Pak;
+
+typedef struct {
+    u8 pad0[0x68];
+    Pak unk9A[7];
+} Joy;
+#else
 typedef struct {
     s16 unk0;
     u8 pad2[0x32];
@@ -9,6 +22,7 @@ typedef struct {
     u8 pad0[0x9A];
     Pak unk9A[7];
 } Joy;
+#endif
 
 extern Joy D_800A3E48;
 

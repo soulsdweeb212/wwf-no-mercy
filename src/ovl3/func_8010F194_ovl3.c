@@ -1,4 +1,9 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 1's files name the menus' screens D_80158360_ovl3 (they lie where overlay 2 has memory of its own);
+ * overlay 3 uses the same name, so both reach one variable. */
+#define D_80158360 D_80158360_ovl3
+#endif
 
 typedef struct {
     u8 pad0[0x104];
@@ -12,19 +17,37 @@ typedef struct {
     s32 unk18;
 } S800BD930;
 
+#ifdef TARGET_PC
+/* PC: the records are port_decls.h's MenuEntry; D_801590DC is a place inside other objects (docs/port.md, "Names
+ * inside other objects"). */
+typedef MenuEntry Part;
+#define D_801590DC (D_80158360[11].unk14)
+#else
 typedef struct {
     u8 pad0[0x62];
     u16 unk62;
     u8 pad64[0x24];
 } Part;
+#endif
 
 extern s16 D_800457A4;
 extern Game D_800A9478;
+#ifdef TARGET_PC
+/* PC: the s32 at D_800BD930 + 0x18 is the variable D_800BD948 (D_800BD930 is the main program's message queue, which
+ * ends there). */
+extern s32 D_800BD948;
+#else
 extern S800BD930 D_800BD930;
+#endif
 extern s32 D_80104CFC;
+#ifdef TARGET_PC /* PC: D_801582A8 is [2] of the menus' cursor D_801582A0, four s32 (group D's decision) */
+extern s32 D_801582A0[4];
+#define D_801582A8 D_801582A0[2]
+#else
 extern s32 D_801582A8;
+#endif
+#ifndef TARGET_PC /* on PC, D_801590DC is a field (above); port_decls.h declares the two functions */
 extern Part *D_801590DC;
-#ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 and func_8010AD10_ovl3 */
 s32 func_801091F0_ovl3(void);
 s32 func_8010AD10_ovl3(s32);
 #endif
@@ -42,9 +65,17 @@ void func_8010F194_ovl3(void) {
         case 5:
         case 6:
             if ((D_800A9478.unk104 & 0x10000) && D_800A9478.unk114 >= 5) {
+#ifdef TARGET_PC /* PC: the s32 at D_800BD930 + 0x18 is the variable D_800BD948 (above) */
+                D_80104CFC = func_8010AD10_ovl3(((u32)func_8010BDF0_ovl3(D_800BD948) >> 8) & 3);
+#else
                 D_80104CFC = func_8010AD10_ovl3(((u32)func_8010BDF0_ovl3(D_800BD930.unk18) >> 8) & 3);
+#endif
             } else {
+#ifdef TARGET_PC /* PC: the s32 at D_800BD930 + 0x18 is the variable D_800BD948 (above) */
+                D_80104CFC = func_8010AD10_ovl3(D_800BD948);
+#else
                 D_80104CFC = func_8010AD10_ovl3(D_800BD930.unk18);
+#endif
             }
             if (D_80104CFC != 0) {
                 D_80104CFC--;

@@ -1,14 +1,25 @@
 #include "common.h"
 #ifdef TARGET_PC
-/* PC: overlay 1's files name these overlay 3 variables D_801581C0_ovl3, D_8015832C_ovl3, D_801595B2_ovl3 and
+/* PC: overlay 1's files name these overlay 3 variables D_80158360_ovl3, D_801581C0_ovl3, D_8015832C_ovl3 and
  * D_8015B9E0_ovl3 (they lie where overlay 2 has memory of its own); overlay 3 uses the same names, so both reach one
  * variable each. */
+#define D_80158360 D_80158360_ovl3
 #define D_801581C0 D_801581C0_ovl3
 #define D_8015832C D_8015832C_ovl3
-#define D_801595B2 D_801595B2_ovl3
 #define D_8015B9E0 D_8015B9E0_ovl3
 #endif
 
+#ifdef TARGET_PC
+/* PC: the records are port_decls.h's MenuEntry, MenuEntryDef and MenuScreen; D_801595B2, D_80158155,
+ * D_80158156, D_80158157 are places inside other objects (docs/port.md, "Names inside other objects"). */
+typedef MenuEntryDef ItemDef;
+typedef MenuEntry Part;
+typedef MenuScreen Menu;
+#define D_801595B2 (D_80158360[15].unkA)
+#define D_80158155 (D_80158154[1])
+#define D_80158156 (D_80158154[2])
+#define D_80158157 (D_80158154[3])
+#else
 typedef struct {
     u8 pad0[0x12];
     s16 unk12;
@@ -56,6 +67,7 @@ typedef struct {
     Part *unk14;
     u8 pad18[0x120];
 } Menu;
+#endif
 
 typedef struct {
     s16 unk0;
@@ -142,16 +154,46 @@ extern s16 D_800457A6;
 extern s32 D_80097EC0;
 extern s32 D_800A10D4; /* D_800A10CC + 8 */
 extern Work D_800A10E4;
+#ifdef TARGET_PC /* PC: the s8 at D_800A1974 + 0x24BD is the variable D_800A3E31 (D_800A1974 ends at + 0x244C) */
+extern s8 D_800A3E31;
+#else
 extern S800A1974 D_800A1974;
+#endif
+#ifdef TARGET_PC /* PC: the s8 at D_800A4480 + 0x1290 is the variable D_800A5710 (as func_801392F0_ovl3 names it) */
+extern s8 D_800A5710;
+#else
 extern S800A4480 D_800A4480;
+#endif
+#ifdef TARGET_PC /* PC: the s32 at D_800A84F0 + 0x23C is the variable D_800A872C (as func_800E91A0_ovl1) */
+extern s32 D_800A872C;
+#else
 extern S800A84F0 D_800A84F0;
+#endif
 extern S800A945C D_800A945C;
+#ifdef TARGET_PC /* PC: D_800A9460 is +4 of D_800A945C, this file's view's unk4 (pc_rules 3.8) */
+#define D_800A9460 (D_800A945C.unk4)
+#else
 extern s8 D_800A9460; /* D_800A945C + 4 */
+#endif
+#ifdef TARGET_PC
+/* PC: D_800A946F is the second byte of D_800A946E (u8 [3], as the main program's and overlay 1's files name it). */
+extern u8 D_800A946E[3];
+#define D_800A946F D_800A946E[1]
+#else
 extern u8 D_800A946F;
+#endif
 extern Game D_800A9478;
+#ifdef TARGET_PC /* PC: D_800A9FD4 + 0x70 is the fields record D_800AA044 (port_decls.h) */
+extern u8 D_800AA044[12];
+#else
 extern S800A9FD4 D_800A9FD4;
+#endif
 extern Career D_800AA050;
+#ifdef TARGET_PC /* PC: D_800BD4D0 + 0xD8 is the variable D_800BD5A8 (D_800BD4D0 is 0xD0 bytes) */
+extern Team D_800BD5A8[15];
+#else
 extern S800BD4D0 D_800BD4D0;
+#endif
 extern u8 D_800BD5A0; /* D_800BD4D0 + 0xD0 */
 extern s32 D_800BD948; /* D_800BD930 + 0x18 */
 extern u16 D_80104D08[];
@@ -159,17 +201,27 @@ extern s32 D_801056E0;
 extern s32 D_801064B0[4];
 extern s32 D_80147F20;
 extern s32 D_80158150;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80158154 (six bytes); the others are places in it (above) */
 extern s8 D_80158154;
 extern s8 D_80158155;
 extern s8 D_80158156;
 extern s8 D_80158157;
+#endif
+#ifdef TARGET_PC
+/* PC: D_8015819C is +0x2C of the career record D_80158170 (port_decls.h's CareerRecord), the one variable there. */
+extern CareerRecord D_80158170[];
+#define D_8015819C (D_80158170[0].unk2C)
+#else
 extern u8 D_8015819C;
+#endif
 extern s16 D_801581B4;
 extern s16 D_801581C0;
 extern s8 D_80158298;
 extern s16 D_8015832C;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80158360; D_801595B2 is a place inside it (above) */
 extern Menu D_80158360[];
 extern u16 D_801595B2;
+#endif
 extern s32 D_8015B80C;
 extern s32 D_8015B9E0;
 
@@ -280,7 +332,11 @@ s32 func_8010DAF8_ovl3(Menu *menu, s32 id, Part *part) {
     case 0x401:
         r = D_800A9460;
         func_8012D2EC_ovl3(r);
+#ifdef TARGET_PC /* PC: D_800A3E31, as above */
+        D_800A3E31 = 1;
+#else
         D_800A1974.unk24BD = 1;
+#endif
         D_800A945C.unk5 = D_800A9460 + 4;
         break;
     case 0x402:
@@ -325,7 +381,11 @@ s32 func_8010DAF8_ovl3(Menu *menu, s32 id, Part *part) {
         break;
     case 0x405:
         D_800A9460 = 4;
+#ifdef TARGET_PC /* PC: D_800A872C, as above */
+        D_800A872C = 0x70;
+#else
         D_800A84F0.unk23C = 0x70;
+#endif
         D_800457A6 = 4;
         code = 0x405;
         break;
@@ -350,7 +410,11 @@ s32 func_8010DAF8_ovl3(Menu *menu, s32 id, Part *part) {
     case 0x406:
         D_800A9460 = 2;
         func_8010D874_ovl3(3);
+#ifdef TARGET_PC /* PC: D_800A872C, as above */
+        D_800A872C = 0x74;
+#else
         D_800A84F0.unk23C = 0x74;
+#endif
         func_80109264_ovl3();
         D_801581C0 = 0xF;
         code = 0x406;
@@ -401,14 +465,22 @@ s32 func_8010DAF8_ovl3(Menu *menu, s32 id, Part *part) {
     case 0x416:
         func_80109264_ovl3();
         func_8012D918_ovl3();
+#ifdef TARGET_PC /* PC: port_decls.h declares D_80158154 as its six bytes; this is byte 0 */
+        if (D_80158154[0] != menu->unk4) {
+#else
         if (D_80158154 != menu->unk4) {
+#endif
             if (func_801091F0_ovl3() == 2) {
                 func_8010D874_ovl3(4);
             } else {
                 func_8010D874_ovl3(2);
             }
         }
+#ifdef TARGET_PC /* PC: port_decls.h declares D_80158154 as its six bytes; this is byte 0 */
+        D_80158154[0] = menu->unk4;
+#else
         D_80158154 = menu->unk4;
+#endif
         switch (func_801091F0_ovl3()) {
         case 2:
             r = 0x15;
@@ -579,9 +651,17 @@ s32 func_8010DAF8_ovl3(Menu *menu, s32 id, Part *part) {
                     r = 0x19;
                 } else {
                     D_80158157 = 1;
+#ifdef TARGET_PC /* PC: D_800AA044, D_800BD5A8 and D_800A5710, as above */
+                    bcopy(D_800AA044, D_800BD5A8[D_800A5710].unkF, 0xC);
+#else
                     bcopy(D_800A9FD4.unk70, D_800BD4D0.unkD8[D_800A4480.unk1290].unkF, 0xC);
+#endif
                     if (func_801370A4_ovl3() == 0) {
+#ifdef TARGET_PC /* PC: D_800AA044, as above */
+                        if (func_80133270_ovl3(D_800AA044) == 0) {
+#else
                         if (func_80133270_ovl3(D_800A9FD4.unk70) == 0) {
+#endif
                             r = 0x1A;
                         } else {
                             func_800E91A0_ovl1(0x403, 0x1A);
@@ -606,7 +686,11 @@ s32 func_8010DAF8_ovl3(Menu *menu, s32 id, Part *part) {
                     func_80135EE8_ovl3();
                     if (func_801370A4_ovl3() == 0) {
                         func_8010CC24_ovl3();
+#ifdef TARGET_PC /* PC: D_800AA044, as above */
+                        if (func_80133270_ovl3(D_800AA044) == 0) {
+#else
                         if (func_80133270_ovl3(D_800A9FD4.unk70) == 0) {
+#endif
                             if ((D_800A9478.unk104 & 0x10000) && D_800A9478.unk10A >= 5) {
                                 r = func_8012E2F4_ovl3(0);
                             } else {
@@ -628,7 +712,11 @@ s32 func_8010DAF8_ovl3(Menu *menu, s32 id, Part *part) {
         if (func_801091F0_ovl3() != 2) {
             func_8010CC24_ovl3();
         }
+#ifdef TARGET_PC /* PC: D_800AA044, as above */
+        if (func_80133270_ovl3(D_800AA044) != 0) {
+#else
         if (func_80133270_ovl3(D_800A9FD4.unk70) != 0) {
+#endif
             func_800E91A0_ovl1(0x403, 0x1A);
         } else if ((D_800A9478.unk104 & 0x10000) && D_800A9478.unk10A >= 5) {
             r = func_8012E2F4_ovl3(0);
@@ -660,7 +748,11 @@ s32 func_8010DAF8_ovl3(Menu *menu, s32 id, Part *part) {
         break;
     case 0x44F:
         if (part->unk60 == 0x734) {
+#ifdef TARGET_PC /* PC: D_800A872C, as above */
+            D_800A872C = 0x69;
+#else
             D_800A84F0.unk23C = 0x69;
+#endif
             D_80097EC0 |= 0x8000000;
         } else {
             D_80158360[25].unk4 = 0;
@@ -683,8 +775,13 @@ s32 func_8010DAF8_ovl3(Menu *menu, s32 id, Part *part) {
         break;
     case 0x460:
         D_800A9478.unk100 = 2;
+#ifdef TARGET_PC /* PC: D_800BD5A8 and D_800A5710, as above */
+        if (D_800BD5A8[D_800A5710].unk2 != 0) {
+            part->unk74 = D_800A5710;
+#else
         if (D_800BD4D0.unkD8[D_800A4480.unk1290].unk2 != 0) {
             part->unk74 = D_800A4480.unk1290;
+#endif
         } else {
             part->unk74 = -1;
         }

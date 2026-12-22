@@ -1,11 +1,21 @@
 #include "common.h"
 #ifdef TARGET_PC
-/* PC: overlay 1's files name these overlay 3 variables D_8015832C_ovl3 and D_8015B9E0_ovl3 (they lie where overlay 2
- * has memory of its own); overlay 3 uses the same names, so both reach one variable each. */
+/* PC: overlay 1's files name these overlay 3 variables D_80158360_ovl3, D_8015832C_ovl3 and D_8015B9E0_ovl3 (they lie
+ * where overlay 2 has memory of its own); overlay 3 uses the same names, so both reach one variable each. */
+#define D_80158360 D_80158360_ovl3
 #define D_8015832C D_8015832C_ovl3
 #define D_8015B9E0 D_8015B9E0_ovl3
 #endif
 
+#ifdef TARGET_PC
+/* PC: the screens, their entries and the entries' definitions are port_decls.h's MenuScreen, MenuEntry and
+ * MenuEntryDef; port_decls.h declares D_80158360, and D_80159F72 is +0xA of its screen 23 (docs/port.md, "Names inside
+ * other objects"). */
+typedef MenuEntryDef ItemDef;
+typedef MenuEntry Part;
+typedef MenuScreen Menu;
+#define D_80159F72 (D_80158360[23].unkA)
+#else
 typedef struct {
     u8 pad0[0x12];
     s16 unk12;
@@ -28,6 +38,7 @@ typedef struct {
     Part *unk14;
     u8 pad18[0x120];
 } Menu;
+#endif
 
 typedef struct {
     u8 pad0[0x116];
@@ -41,7 +52,12 @@ typedef struct {
 
 extern s16 D_800457A4;
 extern Work D_800A10E4;
+#ifdef TARGET_PC /* PC: D_800A9460 is +4 of D_800A945C (pc_rules 3.8; as func_800EA774_ovl1) */
+extern s8 D_800A945C[];
+#define D_800A9460 D_800A945C[4]
+#else
 extern s8 D_800A9460; /* D_800A945C + 4 */
+#endif
 extern Game D_800A9478;
 #ifdef TARGET_PC
 /* PC: port_decls.h declares D_801064B0[4], one entry for each wrestler on screen; the N64's names of entries 1 to 3
@@ -57,10 +73,16 @@ extern s32 D_801064BC;
 #endif
 extern u16 D_80106644;
 extern s32 D_801581F0;
+#ifndef TARGET_PC /* on PC, the back stack D_80158218 and D_80158360 (above) */
 extern u8 D_80158219[];
+#endif
 extern s16 D_8015832C;
+#ifdef TARGET_PC
+extern u16 D_80158218[];
+#else
 extern Menu D_80158360[];
 extern u16 D_80159F72;
+#endif
 extern s32 D_8015B9E0;
 
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 */
@@ -167,7 +189,13 @@ s32 func_8010D44C_ovl3(Menu *menu, Part *part) {
             if (D_8015832C > 0) {
                 D_8015832C--;
             }
+#ifdef TARGET_PC
+            /* PC: the N64 reads the byte at +1 of the back stack's 16-bit entry D_8015832C (D_80158219 + 2n): its low
+             * byte, the screen (func_8010B5D4_ovl3 pushes screen | entry << 8). */
+            if ((u8)D_80158218[D_8015832C] == 7) {
+#else
             if (D_80158219[D_8015832C * 2] == 7) {
+#endif
                 if (D_8015832C > 0) {
                     D_8015832C--;
                 }

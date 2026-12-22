@@ -60,7 +60,9 @@ typedef struct {
 } S800A9478;
 
 extern S800A9478 D_800A9478;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_800A84F8, the rows at D_800A84F0 + 8 */
 extern S800A84F0 D_800A84F0;
+#endif
 extern S800A8458 D_800A8458;
 extern S800A875C D_800A875C;
 extern s32 D_8015B810;
@@ -151,6 +153,26 @@ void func_80116A18_ovl3(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3) {
             name3 = func_8000A888(D_80105EA0[3], D_80105A30[3]);
         }
     } else {
+#ifdef TARGET_PC
+        /* PC: the rows at D_800A84F0 + 8 are D_800A84F8 (port_decls.h's SaveEntry; the N64 reads +4 with lhu). */
+        result = D_800A84F8[arg1].unk2;
+        min = D_800A84F8[arg1].unk0;
+        sec = D_800A84F8[arg1].unk1;
+        id = (u16)D_800A84F8[arg1].unk4;
+        slot0 = func_8010AD2C_ovl3(D_800A84F8[arg1].unk6);
+        slot1 = func_8010AD2C_ovl3(D_800A84F8[arg1].unk7);
+        if (flags & 0x11) {
+            name0 = func_8010ACD4_ovl3(D_800A84F8[arg1].unk6);
+            name2 = func_8010ACD4_ovl3(D_800A84F8[arg1].unk7);
+        } else {
+            name0 = func_8010ACD4_ovl3(D_800A84F8[arg1].unk6 * 2);
+            name1 = func_8010ACD4_ovl3((D_800A84F8[arg1].unk6 * 2) | 1);
+            slot0 += 2;
+            name2 = func_8010ACD4_ovl3(D_800A84F8[arg1].unk7 * 2);
+            slot1 += 2;
+            name3 = func_8010ACD4_ovl3((D_800A84F8[arg1].unk7 * 2) | 1);
+        }
+#else
         result = D_800A84F0.unk8[arg1].unk2;
         min = D_800A84F0.unk8[arg1].unk0;
         sec = D_800A84F0.unk8[arg1].unk1;
@@ -168,6 +190,7 @@ void func_80116A18_ovl3(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3) {
             slot1 += 2;
             name3 = func_8010ACD4_ovl3((D_800A84F0.unk8[arg1].unk7 * 2) | 1);
         }
+#endif
     }
     if (flags & 0x11) {
         func_801158A8_ovl3(&g, name0, 0xB0, arg2, 0x78, 0x10);

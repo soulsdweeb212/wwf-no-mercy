@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port_decls.h's Stable is the whole 0x38-byte row */
 typedef struct {
     u16 unk0;
     u8 pad2[0x36];
 } Stable; /* 0x38 */
+#endif
 
 typedef struct {
     s16 unk0;
@@ -13,7 +15,13 @@ typedef struct {
     s16 unk8;
 } Ent; /* 0xA */
 
+#ifdef TARGET_PC
+/* PC: D_800A99B4 is no variable of its own: it is the count (+0x24) of row 0 of the stables D_800A9990 (port_decls.h's
+ * Stable, 0x38 bytes a row), so this file's D_800A99B4[i].unk0 is D_800A9990[i].count. */
+extern Stable D_800A9990[12];
+#else
 extern Stable D_800A99B4[];
+#endif
 extern u8 *D_800F6130;
 extern Ent *D_800F612C;
 
@@ -38,11 +46,20 @@ s32 func_8013C5B0_ovl3(s32 arg0) {
         if (k == 0) {
             n = 0;
             for (i = 0; i < 12; i++) {
+#ifdef TARGET_PC
+                /* PC: row i's count, as above. */
+                for (j = 0; j < D_800A9990[i].count; j++) {
+                    if (func_80137160_ovl3(func_8000AEC8(i, j)) != 0) {
+                        D_800F6130[n++] = func_8000AEE8(i, j);
+                    }
+                }
+#else
                 for (j = 0; j < D_800A99B4[i].unk0; j++) {
                     if (func_80137160_ovl3(func_8000AEC8(i, j)) != 0) {
                         D_800F6130[n++] = func_8000AEE8(i, j);
                     }
                 }
+#endif
             }
         } else {
             for (i = n - 2; i >= 0; i--) {

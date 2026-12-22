@@ -1,11 +1,18 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 1's files name the menus' screens D_80158360_ovl3 (they lie where overlay 2 has memory of its own);
+ * overlay 3 uses the same name, so both reach one variable. */
+#define D_80158360 D_80158360_ovl3
+#endif
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80158360, the screens (MenuScreen), whose nodes are at +0x58 */
 typedef struct {
     void *parent;
     void *child;
     void *next;
     u8 padC[0x12C];
 } Menu;
+#endif
 
 void func_801067B4_ovl3(void);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800015B4 and func_8011388C_ovl3 */
@@ -18,30 +25,42 @@ extern u8 D_80105900[];
 extern void *D_80105904;
 #endif
 extern s16 D_8015563C;
+#ifndef TARGET_PC /* on PC, the nodes are reached through D_80158360 (port_decls.h) */
 extern Menu D_801583B8[];
+#endif
 
+#ifdef TARGET_PC
+/* PC: D_80105900 is port.h's SceneNode, and D_80105904 its field child. D_801583B8 is the node of screen 0, +0x58 of
+ * D_80158360, and the N64 steps from screen to screen by the screen's 0x138 bytes: here each screen's node is
+ * D_80158360[i].unk58, and the node after it that of screen i + 1. */
+void func_80108574_ovl3(void) {
+    SceneNode *nextNode;
+    s32 i;
+
+    D_8015563C = 0;
+    func_801067B4_ovl3();
+    func_800015B4(&D_80105900, 0, 0.0f, 0.0f, 0.0f);
+    D_80105900.child = func_8011388C_ovl3(&D_80105900, &D_80158360[0].unk58);
+    for (i = 0; i < 0x2B; i++) {
+        D_80158360[i].unk58.parent = &D_80105900;
+        if (i < 0x2A) {
+            nextNode = &D_80158360[i + 1].unk58;
+            D_80158360[i].unk58.next = nextNode;
+        }
+    }
+    func_80108550_ovl3();
+}
+#else
 void func_80108574_ovl3(void) {
     Menu *p;
     s32 i;
 
     D_8015563C = 0;
     func_801067B4_ovl3();
-#ifdef TARGET_PC
-    /* PC: D_80105900 is port.h's SceneNode, and D_80105904 its field child. The menus' nodes at D_801583B8 are scene
-     * nodes too (one in each 0x138-byte menu record of D_80158360, at +0x58); this file's view names only their first
-     * three fields, so the first one is passed as the SceneNode it is (wave C2 gives the menu records their PC type). */
-    func_800015B4(&D_80105900, 0, 0.0f, 0.0f, 0.0f);
-    D_80105900.child = func_8011388C_ovl3(&D_80105900, (SceneNode *)&D_801583B8[0]);
-#else
     func_800015B4(D_80105900, 0, 0.0f, 0.0f, 0.0f);
     D_80105904 = func_8011388C_ovl3(D_80105900, D_801583B8);
-#endif
     for (i = 0, p = &D_801583B8[1]; i < 0x2B; i++) {
-#ifdef TARGET_PC /* PC: the root node's address, as above */
-        D_801583B8[i].parent = &D_80105900;
-#else
         D_801583B8[i].parent = D_80105900;
-#endif
         if (i < 0x2A) {
             D_801583B8[i].next = p;
         }
@@ -49,3 +68,4 @@ void func_80108574_ovl3(void) {
     }
     func_80108550_ovl3();
 }
+#endif

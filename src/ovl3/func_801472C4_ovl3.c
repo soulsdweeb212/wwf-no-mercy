@@ -35,6 +35,12 @@ typedef struct {
     u8 unk13; /* 1 = another entry follows */
 } Ent;
 
+#ifdef TARGET_PC
+/* PC: the bracket's paths and their steps are port_decls.h's MenuBracketPath and MenuBracketStep, with the fields of
+ * this file's views. */
+typedef MenuBracketStep Pair;
+typedef MenuBracketPath Count;
+#else
 typedef struct {
     s32 unk0;
     s32 unk4;
@@ -46,6 +52,7 @@ typedef struct {
     s32 unk8;
     Pair *unkC;
 } Count;
+#endif
 
 typedef struct {
     s32 unk0;

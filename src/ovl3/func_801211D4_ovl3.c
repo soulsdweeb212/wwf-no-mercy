@@ -31,12 +31,20 @@ typedef struct {
     } unkDA[1];
 } Save;
 
-extern Save D_800BD4D0;
 #ifdef TARGET_PC
+/* PC: the 15 teams of 0x22 bytes at +0xD8 of D_800BD4D0 are D_800BD5A8, a variable of its own (as func_800E430C_ovl1
+ * names it); the N64 reads the s16 at +2 of team k as D_800BD4D0.unkDA[k]. */
+typedef struct {
+    u8 pad0[2];
+    s16 unk2; /* N64 +0x2 */
+    u8 pad4[0x1E];
+} Team;
+extern Team D_800BD5A8[];
 /* PC: the cursor is a Gfx * (pc_rules 3.12), which these two take by its address, as their definitions do. */
 void func_8012C85C_ovl3(Gfx **, Obj *, s32, s32);
 void func_8011E2B4_ovl3(Gfx **, s32, s32, s32, Range *, Range *);
 #else
+extern Save D_800BD4D0;
 void func_8012C85C_ovl3(s32 *, Obj *, s32, s32);
 void func_8011E2B4_ovl3(s32 *, s32, s32, s32, Range *, Range *);
 #endif
@@ -53,7 +61,7 @@ void func_801211D4_ovl3(Gfx **arg0, Obj *arg1) {
     g = *arg0;
     n = arg1->unk61;
     for (i = 0; i < 4; i++) {
-        if (D_800BD4D0.unkDA[n + i].unk0 != 0) {
+        if (D_800BD5A8[n + i].unk2 != 0) {
             func_8012C85C_ovl3(&g, arg1, n + i, 0x81);
         }
     }

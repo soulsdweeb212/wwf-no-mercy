@@ -54,7 +54,13 @@ extern S8009FDEC D_8009FDEC;
 extern S800A945C D_800A945C;
 extern S800A875C D_800A875C;
 extern S800A8458 D_800A8458;
+#ifdef TARGET_PC
+/* PC: D_800A10EC is the 32-bit word at +8 of D_800A10E4 (a name inside another object). */
+extern u32 D_800A10E4[];
+#define D_800A10EC D_800A10E4[2]
+#else
 extern u32 D_800A10EC; /* D_800A10E4 + 8, the result's bits */
+#endif
 extern s32 D_800A9950;
 extern s32 D_800A4038[];
 extern u8 D_801500C4[];

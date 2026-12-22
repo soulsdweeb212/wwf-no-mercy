@@ -1,12 +1,20 @@
 #include "common.h"
 #ifdef TARGET_PC
-/* PC: overlay 1's files name these overlay 3 variables D_801581C0_ovl3, D_8015832C_ovl3 and D_8015B9E0_ovl3 (they
- * lie where overlay 2 has memory of its own); overlay 3 uses the same names, so both reach one variable each. */
+/* PC: overlay 1's files name these overlay 3 variables D_80158360_ovl3, D_801581C0_ovl3, D_8015832C_ovl3 and
+ * D_8015B9E0_ovl3 (they lie where overlay 2 has memory of its own); overlay 3 uses the same names, so both reach one
+ * variable each. */
+#define D_80158360 D_80158360_ovl3
 #define D_801581C0 D_801581C0_ovl3
 #define D_8015832C D_8015832C_ovl3
 #define D_8015B9E0 D_8015B9E0_ovl3
 #endif
 
+#ifdef TARGET_PC
+/* PC: the menus' screens and entries are port_decls.h's MenuScreen and MenuEntry, an entry's definition MenuEntryDef. */
+typedef MenuEntryDef ItemDef;
+typedef MenuEntry Part;
+typedef MenuScreen Menu;
+#else
 typedef struct {
     s16 unk0;
     s16 unk2;
@@ -55,6 +63,7 @@ typedef struct {
     Part *unk14;
     u8 pad18[0x120];
 } Menu;
+#endif
 
 typedef struct {
     u8 unk0;
@@ -112,13 +121,40 @@ void func_80136CC8_ovl3(s32);
 s32 func_8013843C_ovl3(void);
 s32 func_80138360_ovl3(void);
 void func_80139554_ovl3(s32);
+#ifdef TARGET_PC
+/* PC: D_800AA088, the current career, is the s8 at +0x38 of overlay 4's D_800AA050 (a name inside another object). */
+typedef struct {
+    u8 pad0[0x38];
+    s8 unk38; /* N64 +0x38 */
+} S800AA050;
+extern S800AA050 D_800AA050;
+#define D_800AA088 D_800AA050.unk38
+#else
 extern s8 D_800AA088; /* D_800AA050 + 0x38, the current career */
+#endif
+#ifdef TARGET_PC
+/* PC: the rows at +8 of D_800A84F0 are port_decls.h's D_800A84F8, a variable of its own, and its s32 at +0x23C is D_800A872C. */
+extern s32 D_800A872C;
+#else
 extern S800A84F0 D_800A84F0;
+#endif
+#ifdef TARGET_PC
+/* PC: the fields of D_800BD4D0 that this file uses lie behind its 0xD0 bytes: D_800BD5A1 (+0xD1), D_800BD5A8 (+0xD8, the 15 teams) are variables of its own. */
+extern s8 D_800BD5A1;
+extern Team D_800BD5A8[15];
+#else
 extern S800BD4D0 D_800BD4D0;
+#endif
 extern S800A5FB8 D_800A5FB8;
 extern Career D_80158170[];
+#ifdef TARGET_PC
+/* PC: D_801595A8, D_8015A1D8 are places inside the screens D_80158360 (port_decls.h). */
+#define D_801595A8 (D_80158360[15])
+#define D_8015A1D8 (D_80158360[25])
+#else
 extern Menu D_801595A8;
 extern Menu D_8015A1D8;
+#endif
 extern u16 D_8015039C[][6];
 extern s8 D_80156C48[];
 extern s8 D_800A5710;
@@ -126,7 +162,13 @@ extern s16 D_8015832C;
 extern s16 D_800457A4;
 extern s16 D_801581C0;
 extern s32 D_8015B9E0;
+#ifdef TARGET_PC
+/* PC: D_8015B824 is the fourth number of D_8015B818, one object of four s32. */
+extern s32 D_8015B818[4];
+#define D_8015B824 D_8015B818[3]
+#else
 extern s32 D_8015B824;
+#endif
 extern s32 D_80097EC0;
 
 /* the career menu: what the chosen item does; returns the next screen */
@@ -162,7 +204,12 @@ s32 func_8013A0A4_ovl3(s32 arg0) {
         D_8015B9E0 = 0x402;
         break;
     case 0x5113:
+#ifdef TARGET_PC
+        /* PC: the N64 tests the address of the text at +0x16, which is never 0, so it always takes +0x30. */
+        D_8015B824 = D_80158170[D_800AA088].unk30;
+#else
         D_8015B824 = D_80158170[D_800AA088].unk16 ? D_80158170[D_800AA088].unk30 : 1;
+#endif
         r = func_8014194C_ovl3(0x5113);
         D_8015B9E0 = 0x402;
         break;
@@ -222,7 +269,12 @@ s32 func_8013A0A4_ovl3(s32 arg0) {
         break;
     case 0x619:
         for (i = 0; i < 15; i++) {
+#ifdef TARGET_PC
+            /* PC: the fields behind D_800BD4D0's 0xD0 bytes are variables of their own (see above). */
+            D_800BD5A8[i].unk1E = 0;
+#else
             D_800BD4D0.unkD8[i].unk1E = 0;
+#endif
         }
         func_800E4218_ovl1(&D_80158170[D_800AA088]);
         r = func_8013B24C_ovl3(1, 3, 0xF, 0, r);
@@ -247,7 +299,12 @@ s32 func_8013A0A4_ovl3(s32 arg0) {
         default:
             r = D_800457A4;
             D_801581C0 = 2;
+#ifdef TARGET_PC
+            /* PC: the rows are D_800A84F8 (see above). */
+            D_800A872C = 0x74;
+#else
             D_800A84F0.unk23C = 0x74;
+#endif
             break;
         }
         D_8015B9E0 = 0x403;
@@ -262,7 +319,12 @@ s32 func_8013A0A4_ovl3(s32 arg0) {
         func_800E430C_ovl1(&D_80158170[D_800AA088]);
         if (D_80158170[D_800AA088].unk0 != 0) {
             m->unkA = 2;
+#ifdef TARGET_PC
+            /* PC: as above. */
+            func_8012EC60_ovl3(D_800BD5A8[func_801391B0_ovl3(-2)].unk1E != 0 ? 0x102 : 0x101);
+#else
             func_8012EC60_ovl3(D_800BD4D0.unkD8[func_801391B0_ovl3(-2)].unk1E != 0 ? 0x102 : 0x101);
+#endif
             q->unk4C = -1;
             D_800A5710 = -1;
             q->unk56 = 0xFF;
@@ -281,11 +343,21 @@ s32 func_8013A0A4_ovl3(s32 arg0) {
         break;
     case 0x623:
     case 0x624:
+#ifdef TARGET_PC
+        /* PC: as above. */
+        r = func_8013AA48_ovl3(D_800BD5A1);
+#else
         r = func_8013AA48_ovl3(D_800BD4D0.unkD1);
+#endif
         D_8015B9E0 = 0x402;
         break;
     case 0x625:
+#ifdef TARGET_PC
+        /* PC: as above. */
+        r = func_8013AA48_ovl3(D_800BD5A1);
+#else
         r = func_8013AA48_ovl3(D_800BD4D0.unkD1);
+#endif
         func_80136CC8_ovl3(0);
         if (func_8013843C_ovl3() == 0) {
             func_80139554_ovl3(func_80138360_ovl3());

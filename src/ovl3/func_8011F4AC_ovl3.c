@@ -34,10 +34,12 @@ typedef struct {
     Sub *unk68;
 } Obj;
 
+#ifndef TARGET_PC /* on PC, port_decls.h defines Stable, the rows of D_800A9990 */
 typedef struct {
     s16 unk0;
     char name[0x36];
 } Stable;
+#endif
 
 #ifdef TARGET_PC
 /* PC: a text's entry is port_decls.h's TextSlot, which func_8011CD58_ovl3 and func_8011CE80_ovl3 take there. */
@@ -46,8 +48,13 @@ typedef TextSlot Tex;
 typedef struct Tex Tex;
 #endif
 
+#ifdef TARGET_PC
+/* PC: D_800A99B4 is +0x24 of the first of the twelve rows of D_800A9990 (port_decls.h's Stable, 0x38 bytes a row), the
+ * one variable there: D_800A99B4[k].name is row k's name. */
+extern Stable D_800A9990[12];
+/* port_decls.h declares func_801091F0_ovl3 (an s8). */
+#else
 extern Stable D_800A99B4[];
-#ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 (an s8) */
 s32 func_801091F0_ovl3(void);
 #endif
 void func_8000A3B8(Gfx **);
@@ -78,8 +85,9 @@ void func_8011F4AC_ovl3(Gfx **arg0, Obj *arg1, s32 arg2, s32 arg3, s32 arg4, s32
         }
     } else {
 #ifdef TARGET_PC
-        /* PC: the name goes to func_800DF3BC_ovl1 as a text's key (port_decls.h, MenuKey). */
-        tex = func_800DF3BC_ovl1(menu_key_text(D_800A99B4[arg3].name), 0x8230);
+        /* PC: the name of row arg3 of D_800A9990 (above) goes to func_800DF3BC_ovl1 as a text's key (port_decls.h,
+         * MenuKey). */
+        tex = func_800DF3BC_ovl1(menu_key_text(D_800A9990[arg3].name), 0x8230);
 #else
         tex = func_800DF3BC_ovl1(D_800A99B4[arg3].name, 0x8230);
 #endif

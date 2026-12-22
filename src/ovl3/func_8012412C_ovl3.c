@@ -62,6 +62,10 @@ typedef struct {
     Sub *unk68;
 } Part;
 
+#ifdef TARGET_PC
+/* PC: Row is a row of D_80150AA0, port_decls.h's MenuChoiceRow. */
+typedef MenuChoiceRow Row;
+#else
 typedef struct {
     u16 *unk0;
     s16 unk4;
@@ -69,16 +73,28 @@ typedef struct {
     f32 unkC;
     f32 unk10;
 } Row;
+#endif
 
+#ifdef TARGET_PC
+/* PC: D_80091CA0 is 0x14 bytes, up to D_80091CB4: its +8 holds the 12 option bytes (func_80134140_ovl3 and
+ * func_80133DF8_ovl3 copy 12 of them). */
+typedef struct {
+    u8 pad0[8];
+    s8 unk8[12];
+} Rules;
+#else
 typedef struct {
     u8 pad0[8];
     s8 unk8[0x20];
 } Rules;
+#endif
 
 extern s16 D_800457A4;
 extern Rules D_80091CA0;
 extern u16 D_801480D0[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80150AA0 */
 extern Row D_80150AA0[];
+#endif
 extern s8 D_80150CF4[];
 extern s8 D_8015834C[];
 extern s8 D_80158168;

@@ -1,10 +1,15 @@
 #include "common.h"
 #ifdef TARGET_PC
-/* PC: overlay 1's files name these overlay 3 variables D_8015A932_ovl3 and D_8015B9E0_ovl3 (they lie where overlay 2
+/* PC: overlay 1's files name these overlay 3 variables D_80158360_ovl3 and D_8015B9E0_ovl3 (they lie where overlay 2
  * has memory of its own); overlay 3 uses the same names, so both reach one variable each. */
-#define D_8015A932 D_8015A932_ovl3
+#define D_80158360 D_80158360_ovl3
 #define D_8015B9E0 D_8015B9E0_ovl3
-#endif
+/* PC: the menus' screens, their entries and the entries' definitions are port_decls.h's MenuScreen, MenuEntry and
+ * MenuEntryDef, whose fields have the names of this file's views. */
+typedef MenuEntryDef ItemDef;
+typedef MenuEntry Part;
+typedef MenuScreen Menu;
+#else
 
 typedef struct {
     s16 unk0;
@@ -53,6 +58,7 @@ typedef struct {
     Part *unk14;
     u8 pad18[0x120];
 } Menu;
+#endif
 
 typedef struct {
     s16 unk0;
@@ -71,15 +77,36 @@ typedef struct {
     s32 unk18;
 } S800BD930;
 
+#ifdef TARGET_PC
+/* PC: D_8015AE08 and D_8015A932 are no variables of their own: screen 35 of D_80158360, and +0xA of screen 31 (which
+ * overlay 1's files name D_8015A932_ovl3). */
+#define D_8015AE08 (D_80158360[35])
+#define D_8015A932 (D_80158360[31].unkA)
+#else
 extern Menu D_8015AE08;
 extern u16 D_8015A932; /* D_8015A928.unkA */
+#endif
 extern u16 D_80104D08[6];
 extern u16 D_80106712[];
 extern s32 D_8015B9E0;
 extern s32 D_8015B80C;
+#ifdef TARGET_PC
+/* PC: the backup of the match slots has the 40 slots (0x1E0 bytes) up to the next variable, D_80156B80. The N64
+ * copies 50 (0x258 bytes: sizeof of its declaration) both ways, so its last 10 slots go into the first 0x78 bytes of
+ * the result table D_80156B80, which func_80138D10_ovl3 fills anew before it is read; no code names slots 40 to 49
+ * (inferred: they hold nothing). */
+extern Slot D_801569A0[40];
+#else
 extern Slot D_801569A0[50];
+#endif
 extern Game D_800A9478;
+#ifdef TARGET_PC
+/* PC: D_800BD930 is main's message queue (0x18 bytes); the s32 that this file's view reaches at its +0x18 is the
+ * variable D_800BD948. */
+extern s32 D_800BD948;
+#else
 extern S800BD930 D_800BD930;
+#endif
 s32 func_80140590_ovl3(void);
 void func_80133478_ovl3(s32);
 void func_8010791C_ovl3(Part *, s32);
@@ -162,7 +189,12 @@ void func_801445CC_ovl3(s32 arg0) {
                 p->unk4C = p->unk62 - 2;
                 p->unk62 = 2;
                 bcopy(D_801569A0, D_800A9478.unk128, sizeof(D_801569A0));
+#ifdef TARGET_PC
+                /* PC: D_800BD948 by name, as above. */
+                D_800BD948 = D_8015A932 + 1;
+#else
                 D_800BD930.unk18 = D_8015A932 + 1;
+#endif
                 p = NULL;
                 break;
         }

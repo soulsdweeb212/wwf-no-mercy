@@ -26,14 +26,19 @@ typedef struct {
     s32 unk6C;
 } Unk800A9358;
 
+#ifdef TARGET_PC
+/* PC: the s32 at D_800A9358 + 0x6C is the variable D_800A93C4 (as func_800E91A0_ovl1). */
+extern s32 D_800A93C4;
+#else
 extern Unk800A9358 D_800A9358;
+#endif
 void bcopy(void *, void *, s32);
 s32 func_80130ACC_ovl3(void);
 
 #ifdef TARGET_PC
 /* PC: the N64 version is defined void; its last call, func_80130ACC_ovl3, leaves the next state in v0 (asm: the jal
  * at 0x80130D1C, then only the restores of the saved registers), and func_800EA774_ovl1 reads it. The PC version
- * returns it. ignored is not read (asm: a0 is never used). */
+ * returns it. ignored is not read (asm: a0 is never used). D_800A93C4: see above. */
 s32 func_80130B38_ovl3(s32 ignored, u8 *entries) {
     Slot buf[24];
     s32 count;
@@ -41,7 +46,7 @@ s32 func_80130B38_ovl3(s32 ignored, u8 *entries) {
 
     (void)ignored; /* not read, as on the N64 */
     for (i = 0, count = 0; i < D_800A9478.unk112; i++, entries += 2) {
-        if ((D_800A9358.unk6C == -1 && entries[0] == 1) || (D_800A9358.unk6C == -2 && entries[0] == 2)) {
+        if ((D_800A93C4 == -1 && entries[0] == 1) || (D_800A93C4 == -2 && entries[0] == 2)) {
             if (D_800A9478.unk104 & 1) {
                 bcopy(&D_800A9478.unk128[entries[1]], &buf[count], sizeof(Slot));
             } else {

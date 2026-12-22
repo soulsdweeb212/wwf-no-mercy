@@ -1,11 +1,23 @@
 #include "common.h"
 #ifdef TARGET_PC
-/* PC: overlay 1's files name these overlay 3 variables D_8015832C_ovl3 and D_8015B9E0_ovl3 (they lie where overlay 2
- * has memory of its own); overlay 3 uses the same names, so both reach one variable each. */
+/* PC: overlay 1's files name these overlay 3 variables D_80158360_ovl3, D_8015832C_ovl3 and D_8015B9E0_ovl3 (they lie
+ * where overlay 2 has memory of its own); overlay 3 uses the same names, so both reach one variable each. */
+#define D_80158360 D_80158360_ovl3
 #define D_8015832C D_8015832C_ovl3
 #define D_8015B9E0 D_8015B9E0_ovl3
 #endif
 
+#ifdef TARGET_PC
+/* PC: the screens, their entries and the entries' definitions are port_decls.h's MenuScreen, MenuEntry and
+ * MenuEntryDef, and port_decls.h declares D_80158360. D_8015A1E2, D_8015A31C and D_8015AA64 are fields of its screens
+ * 25, 26 and 32 (docs/port.md, "Names inside other objects"). */
+typedef MenuEntryDef ItemDef;
+typedef MenuEntry Part;
+typedef MenuScreen Menu;
+#define D_8015A1E2 (D_80158360[25].unkA)
+#define D_8015A31C (D_80158360[26].unkC)
+#define D_8015AA64 (D_80158360[32].unk4)
+#else
 typedef struct {
     u8 pad0[0x12];
     s16 unk12;
@@ -34,15 +46,18 @@ typedef struct {
     Part *unk14;
     u8 pad18[0x120];
 } Menu;
+#endif
 
 typedef struct {
     s16 unk0;
     u8 pad2[0xA];
 } Slot;
 
+#ifndef TARGET_PC /* on PC, port_decls.h defines Stable, the rows of D_800A9990 */
 typedef struct {
     u8 pad0[0x38];
 } Stable;
+#endif
 
 typedef struct {
     u8 pad0[0x104];
@@ -52,7 +67,12 @@ typedef struct {
     s16 unk10C;
     s16 unk10E;
     u8 pad110[0x14];
+#ifdef TARGET_PC
+    /* PC: port_decls.h's MatchRules.chosenRow: which row, as a number (MATCH_ROW_MAIN, MATCH_ROW_OVL3). */
+    s32 unk124;
+#else
     Stable *unk124;
+#endif
     Slot unk128[0x32];
 } Game;
 
@@ -72,14 +92,25 @@ typedef struct {
 
 extern s16 D_8015832C;
 extern u16 D_80158218[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80158360, and the names inside it are fields (above) */
 extern Menu D_80158360[];
+#endif
 extern s16 D_800457A4;
 extern s32 D_8015B80C;
+#ifndef TARGET_PC /* on PC, a field of D_80158360 (above) */
 extern s16 D_8015AA64;
+#endif
 extern s32 D_8015B9E0;
 extern s32 D_801064B0[];
+#ifndef TARGET_PC /* on PC, a field of D_80158360 (above) */
 extern s16 D_8015A1E2;
+#endif
+#ifdef TARGET_PC /* PC: D_800AA084 is the s32 at +0x34 of D_800AA050 (pc_rules 3.8; as func_800E6824_ovl1) */
+extern s32 D_800AA050[];
+#define D_800AA084 D_800AA050[0x34 / 4]
+#else
 extern s32 D_800AA084; /* D_800AA050 + 0x34 */
+#endif
 extern Src D_801062F0;
 extern S800A3E48 D_800A3E48;
 extern S800A8788 D_800A8788;
@@ -88,7 +119,9 @@ extern s16 D_8015B7C8;
 extern Game D_800A9478;
 extern s32 D_800BD948; /* D_800BD930 + 0x18 */
 extern s32 D_80147F20;
+#ifndef TARGET_PC /* on PC, a field of D_80158360 (above) */
 extern s16 D_8015A31C;
+#endif
 extern Stable D_800A9990[];
 extern s32 D_8015B9E4;
 
@@ -247,7 +280,12 @@ s32 func_8010B66C_ovl3(Menu *arg0) {
         m = &D_80158360[next];
         D_800A9478.unk10E = func_8000ADFC(D_800A9478.unk128[D_800BD948].unk0);
         D_800A9478.unk10C = func_80137318_ovl3(D_800A9478.unk10E, D_800A9478.unk128[D_800BD948].unk0);
+#ifdef TARGET_PC
+        /* PC: the chosen row is kept as a number: row n of D_800A9990 is MATCH_ROW_MAIN + n (port_decls.h). */
+        D_800A9478.unk124 = MATCH_ROW_MAIN + D_800A9478.unk10E;
+#else
         D_800A9478.unk124 = &D_800A9990[D_800A9478.unk10E];
+#endif
         if (D_800BD948 == 0) {
             func_80109264_ovl3();
         } else {

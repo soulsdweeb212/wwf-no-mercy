@@ -1,5 +1,19 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 1's files name the menus' screens D_80158360_ovl3 (they lie where overlay 2 has memory of its own);
+ * overlay 3 uses the same name, so both reach one variable. */
+#define D_80158360 D_80158360_ovl3
+#endif
 
+#ifdef TARGET_PC
+/* PC: the menus' screens, their entries, the entries' definitions and their looks (the rows of D_8014BA98) are
+ * port_decls.h's MenuScreen, MenuEntry, MenuEntryDef and MenuEntryStyle, whose fields have the names of this file's
+ * views. */
+typedef MenuEntryStyle Item;
+typedef MenuEntryDef ItemDef;
+typedef MenuEntry Part;
+typedef MenuScreen Menu;
+#else
 typedef struct {
     u8 pad0[0xC];
 } Item;
@@ -55,6 +69,7 @@ typedef struct {
     Part *unk14;
     u8 pad18[0x120];
 } Menu;
+#endif
 
 typedef struct {
     s32 col;
@@ -67,6 +82,11 @@ typedef struct {
     s32 year;
     s32 month;
     s32 day;
+#ifdef TARGET_PC
+    /* PC: +0xC, D_8015B824: 0x8015B818 to 0x8015B827 is one object of four s32 (func_801324E8_ovl3 keeps a pair at
+     * +0x8), whose last is no variable of its own. */
+    s32 unkC;
+#endif
 } Date;
 
 typedef struct {
@@ -86,14 +106,29 @@ void func_8013E51C_ovl3(void);
 void func_80007F94(u8 *, u8 *);
 #endif
 void func_8013DDF0_ovl3(Part *);
+#ifdef TARGET_PC
+/* PC: D_8015A7F0 is no variable of its own: it is screen 30 of D_80158360; port_decls.h declares D_8014BA98. */
+#define D_8015A7F0 (D_80158360[30])
+#else
 extern Menu D_8015A7F0;
 extern Item D_8014BA98[];
+#endif
 extern S800AA050 D_800AA050;
 extern Cur D_801582A0;
 extern Date D_8015B818;
+#ifdef TARGET_PC
+/* PC: D_8015B824 is Date's unkC (above). */
+#define D_8015B824 (&D_8015B818.unkC)
+#else
 extern s32 D_8015B824[];
+#endif
 extern u8 D_80105538[2][0x22];
+#ifdef TARGET_PC
+/* PC: D_8010555A is no variable of its own: it is the first byte of the second buffer, D_80105538[1]. */
+#define D_8010555A D_80105538[1][0]
+#else
 extern u8 D_8010555A;
+#endif
 extern s8 D_800A5710;
 extern s32 D_80158208;
 extern s32 D_8015820C;

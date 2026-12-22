@@ -31,13 +31,27 @@ typedef struct {
 } Rule;
 
 extern Game D_800A9478;
+#ifdef TARGET_PC /* PC: D_800AA084 is the s32 at +0x34 of D_800AA050 (pc_rules 3.8; as func_800E6824_ovl1) */
+extern s32 D_800AA050[];
+#define D_800AA084 D_800AA050[0x34 / 4]
+#else
 extern s32 D_800AA084;
+#endif
 extern S800A3E48 D_800A3E48;
 extern Rule *D_8015B928;
+#ifdef TARGET_PC
+/* PC: D_80158155, D_80158157, D_80158158 and D_80158159 are bytes 1, 3, 4 and 5 of D_80158154 (port_decls.h;
+ * docs/port.md, "Names inside other objects"). */
+#define D_80158155 (D_80158154[1])
+#define D_80158157 (D_80158154[3])
+#define D_80158158 (D_80158154[4])
+#define D_80158159 (D_80158154[5])
+#else
 extern s8 D_80158155;
 extern s8 D_80158157;
 extern s8 D_80158158;
 extern s8 D_80158159;
+#endif
 void func_800E3664_ovl1(void);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 */
 s32 func_801091F0_ovl3(void);

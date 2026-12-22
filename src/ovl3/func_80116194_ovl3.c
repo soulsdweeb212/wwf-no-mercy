@@ -35,7 +35,12 @@ typedef struct {
     u8 unkD0;
 } S800BD4D0;
 
+#ifdef TARGET_PC
+/* PC: D_800BD4D0 is 0xD0 bytes; the byte at its +0xD0 is the variable D_800BD5A0 (as the developer boot's table). */
+extern u8 D_800BD5A0;
+#else
 extern S800BD4D0 D_800BD4D0;
+#endif
 extern Pic *D_801497FC[];
 #ifndef TARGET_PC /* on PC, port_decls.h declares the lists D_800F3748, D_800F3780, D_8014A568 and func_800E06D8_ovl1 */
 extern u8 D_F3748[];
@@ -48,7 +53,12 @@ void func_800DB0D0_ovl1(Gfx **, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 s32 func_80116194_ovl3(Gfx **arg0, s32 arg1, s32 arg2) {
     Gfx *dl = *arg0;
+#ifdef TARGET_PC
+    /* PC: D_800BD5A0 (see above) */
+    s32 n = D_800BD5A0;
+#else
     s32 n = D_800BD4D0.unkD0;
+#endif
     Gfx *g = dl; /* g is in memory; the load of n stands between its first value and its store */
     Pic *e;
     s32 alpha;

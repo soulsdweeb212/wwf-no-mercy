@@ -30,7 +30,14 @@ extern S800A3E48 D_800A3E48;
 extern S800AA050 D_800AA050;
 extern Src D_801062F0;
 extern s32 D_80158208;
+#ifdef TARGET_PC
+/* PC: D_8015B824 is no variable of its own: 0x8015B818 to 0x8015B827 is one object of four s32, and this is
+ * its last. */
+extern s32 D_8015B818[4];
+#define D_8015B824 D_8015B818[3]
+#else
 extern s32 D_8015B824;
+#endif
 extern Item D_8015B9E8;
 
 Item *func_800E35A8_ovl1(Src *, s32);

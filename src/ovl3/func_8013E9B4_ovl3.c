@@ -9,9 +9,19 @@ typedef struct {
 
 extern Cur D_801582A0;
 extern s32 D_8015B818;
+#ifdef TARGET_PC
+/* PC: D_8015B81C, D_8015B824 and D_8010555A are no variables of their own: 0x8015B818 to 0x8015B827 is one object of
+ * four s32, whose second and fourth they are (this file reads D_8015B824 as an array), and D_8010555A is the second
+ * of the text entry's two buffers of 0x22 bytes at D_80105538 (func_8013DEE4_ovl3). */
+#define D_8015B81C (&D_8015B818)[1]
+#define D_8015B824 (&D_8015B818 + 3)
+extern u8 D_80105538[2][0x22];
+#define D_8010555A D_80105538[1]
+#else
 extern s32 D_8015B81C;
 extern s32 D_8015B824[];
 extern u8 D_8010555A[];
+#endif
 
 void func_8013E500_ovl3(u8 *);
 void bzero(void *, s32);

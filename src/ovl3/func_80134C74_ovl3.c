@@ -114,7 +114,13 @@ void func_80134C74_ovl3(void) {
     D_800BD4D0[0] = id = D_800A9478.unk128[0].unk0;
     D_800A9358[0] = costume = D_800A9478.unk128[0].unk2;
     for (k = 0; k < 2; k++) {
+#ifdef TARGET_PC
+        /* PC: the second list is a SurvivalList (port_decls.h): its rows, then the end mark's id and costume, which
+         * lie where row 42 starts, so the loop reads the mark's id as row 42's id, as on the N64. */
+        p = (k == 0) ? D_80150520 : D_80150680.rows;
+#else
         p = (k == 0) ? D_80150520 : D_80150680;
+#endif
         start = n + 1;
         m = 0;
         for (i = 0; i < 0x3A; p++, i++) {
@@ -212,11 +218,26 @@ void func_80134C74_ovl3(void) {
                 D_800A98C8.unk18[i] = 4;
             }
         }
+#ifdef TARGET_PC
+        /* PC: the first four wrestlers are copied in a loop of their own after this one (below), so that the tools
+         * see the index of D_800A4038 and D_800A8958 stay below 4. */
+#else
         if (i < 4) {
             D_800A4038[i] = D_800BD4D0[i];
             D_800A8958[i] = D_800A9358[i];
             D_800A5FB8.unk70[i] = D_800A9478.unk128[i].unk3;
             D_8009ED0C.unk4[i] = D_800A98C8.unk18[i];
         }
+#endif
     }
+#ifdef TARGET_PC
+    /* PC: the copies that the N64 makes under i < 4 in the loop above. The loop's later rounds change none of what they
+     * read (func_8000BAD8 fills only D_80097FE0[i]; inferred from its code), so the values are the same. */
+    for (i = 0; i < 4; i++) {
+        D_800A4038[i] = D_800BD4D0[i];
+        D_800A8958[i] = D_800A9358[i];
+        D_800A5FB8.unk70[i] = D_800A9478.unk128[i].unk3;
+        D_8009ED0C.unk4[i] = D_800A98C8.unk18[i];
+    }
+#endif
 }

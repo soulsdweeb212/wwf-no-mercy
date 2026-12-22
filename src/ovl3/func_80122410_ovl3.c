@@ -62,7 +62,12 @@ typedef struct {
 extern Vtx *D_80158328;
 extern s32 D_800F2954;
 extern Game D_800A9478;
+#ifdef TARGET_PC
+/* PC: D_80147F62 is entry 0x1 of the picture ids D_80147F60 (port_decls.h), the one variable there. */
+#define D_80147F62 (&D_80147F60[1])
+#else
 extern u16 D_80147F62[];
+#endif
 extern u16 D_8015B8A0[];
 extern u16 D_8014E40C[];
 extern u16 D_8014E420[];

@@ -19,6 +19,24 @@ typedef struct {
     s32 unk2488;
 } S800A5FB8;
 
+#ifdef TARGET_PC
+/* PC: the twelve bytes at +0x70 of D_800A9FD4 are port_decls.h's D_800AA044 (u8 [12]), a variable of its own;
+ * this view of them keeps the N64 names of the fields (below). */
+typedef struct {
+    u8 unk70;
+    u8 unk71;
+    u8 unk72;
+    u8 unk73;
+    u8 unk74;
+    u8 unk75;
+    u8 unk76;
+    u8 unk77;
+    u8 unk78;
+    u8 unk79;
+    u8 unk7A;
+    u8 unk7B;
+} S800AA044;
+#else
 typedef struct {
     u8 pad0[0x71];
     u8 unk71;
@@ -33,6 +51,7 @@ typedef struct {
     u8 unk7A;
     u8 unk7B;
 } S800A9FD4;
+#endif
 
 typedef struct {
     u8 pad0[0x80];
@@ -76,11 +95,21 @@ extern Game D_800A9478;
 extern u8 D_800BD929; /* D_800BD900 + 0x29 */
 extern S800A945C D_800A945C;
 extern S800A5FB8 D_800A5FB8;
+#ifdef TARGET_PC
+/* PC: the view of D_800AA044's twelve bytes (above). */
+#define D_800A9FD4 (*(S800AA044 *)D_800AA044)
+#else
 extern S800A9FD4 D_800A9FD4;
+#endif
 extern S8009FDEC D_8009FDEC;
 extern S800AA050 D_800AA050;
 extern S800A10E4 D_800A10E4;
+#ifdef TARGET_PC
+/* PC: the fields of D_800BD4D0 that this file uses lie behind its 0xD0 bytes: D_800BD5A0 (+0xD0) is a variable of its own. */
+extern u8 D_800BD5A0;
+#else
 extern S800BD4D0 D_800BD4D0;
+#endif
 #ifdef TARGET_PC
 /* PC: port_decls.h declares D_80091C84 a TextSlot * (8 bytes here); the s32 that this file reads at its +4 is the
  * next variable, D_80091C88, which func_800E3960_ovl1 and func_801326E0_ovl3 name. */
@@ -272,7 +301,12 @@ void func_80135EE8_ovl3(void) {
             s32 n = D_80091C84.unk4;
 #endif
 
+#ifdef TARGET_PC
+            /* PC: the fields behind D_800BD4D0's 0xD0 bytes are variables of their own (see above). */
+            D_800BD5A0 = n;
+#else
             D_800BD4D0.unkD0 = n;
+#endif
             D_800A10E4.unkD = n;
         } else {
             s32 n;
@@ -281,7 +315,12 @@ void func_80135EE8_ovl3(void) {
                 D_800A946E.unk1 = 0;
             }
             n = D_800A946E.unk1;
+#ifdef TARGET_PC
+            /* PC: as above. */
+            D_800BD5A0 = n;
+#else
             D_800BD4D0.unkD0 = n;
+#endif
             D_800AA050.unk28 = D_800AA050.unk2C;
             D_800A10E4.unkD = n;
         }

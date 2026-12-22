@@ -56,7 +56,13 @@ typedef struct {
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
+#ifdef TARGET_PC
+/* PC: overlay 3 reads only +0x1290 of D_800A4480, which is D_800A5710, an s8 of its own (as func_801392F0_ovl3
+ * names it). */
+extern s8 D_800A5710;
+#else
 extern Unk800A4480 D_800A4480;
+#endif
 
 void func_80122D88_ovl3(Gfx **, s32, Range *, Range *);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_801131CC_ovl3, func_800E0E04_ovl1 and func_8011CE80_ovl3 */
@@ -94,10 +100,19 @@ void func_8012CD2C_ovl3(Gfx **arg0, Obj *arg1) {
             y.max = arg1->unk68->unk4[1].y;
             func_8011CE80_ovl3(&g, t, &x, &y, 0, 0x50);
         }
+#ifdef TARGET_PC
+    /* PC: D_800A5710, as above. */
+    } else if (arg1->unk57 == 0) {
+        func_8012C85C_ovl3(&g, arg1, D_800A5710, 0);
+    } else {
+        func_8012C85C_ovl3(&g, arg1, D_800A5710, 0x80);
+    }
+#else
     } else if (arg1->unk57 == 0) {
         func_8012C85C_ovl3(&g, arg1, D_800A4480.unk1290, 0);
     } else {
         func_8012C85C_ovl3(&g, arg1, D_800A4480.unk1290, 0x80);
     }
+#endif
     *arg0 = g;
 }

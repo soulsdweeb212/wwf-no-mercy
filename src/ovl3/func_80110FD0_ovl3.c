@@ -12,7 +12,12 @@ typedef struct {
     u8 pad108[6];
     s16 unk10E;
     u8 pad110[0x14];
+#ifdef TARGET_PC
+    /* PC: port_decls.h's MatchRules.chosenRow: which row, as a number (MATCH_ROW_MAIN, MATCH_ROW_OVL3). */
+    s32 unk124;
+#else
     Row *unk124;
+#endif
 } Game;
 
 extern Game D_800A9478;
@@ -47,10 +52,20 @@ void func_80110FD0_ovl3(s32 arg0, s32 arg1) {
     }
     if (func_801091F0_ovl3() == 0xC) {
         func_80110F58_ovl3(arg0 - 0x1A);
+#ifdef TARGET_PC
+        /* PC: the chosen row is kept as a number: row n of D_8015B828 is MATCH_ROW_OVL3 + n (port_decls.h). */
+        D_800A9478.unk124 = MATCH_ROW_OVL3 + (arg0 - 0x1A);
+#else
         D_800A9478.unk124 = &D_8015B828[arg0 - 0x1A];
+#endif
         D_8015B80C = 0x83;
     } else {
+#ifdef TARGET_PC
+        /* PC: the chosen row is kept as a number: row n of D_800A9990 is MATCH_ROW_MAIN + n (port_decls.h). */
+        D_800A9478.unk124 = MATCH_ROW_MAIN + D_800A9478.unk10E;
+#else
         D_800A9478.unk124 = &D_800A9990[D_800A9478.unk10E];
+#endif
     }
     func_80137714_ovl3(arg0);
     if (D_800457A4 != 0x1A && D_800457A4 != 0x1B) {

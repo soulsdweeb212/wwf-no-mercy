@@ -1,10 +1,14 @@
 #include "common.h"
 #ifdef TARGET_PC
-/* PC: overlay 1's files name this overlay 3 variable D_801595B2_ovl3 (it lies where overlay 2 has memory of its
- * own); overlay 3 uses the same name, so both reach one variable. */
-#define D_801595B2 D_801595B2_ovl3
+/* PC: overlay 1's files name the menus' screens D_80158360_ovl3 (they lie where overlay 2 has memory of its own);
+ * overlay 3 uses the same name, so both reach one variable. */
+#define D_80158360 D_80158360_ovl3
 #endif
 
+#ifdef TARGET_PC
+/* PC: the menus' screens and entries are port_decls.h's MenuScreen and MenuEntry. */
+typedef MenuEntry Part;
+#else
 typedef struct {
     u8 pad0[0x40];
     f32 unk40;
@@ -33,16 +37,30 @@ typedef struct {
     s16 unk7A;
     u8 pad7C[0x88 - 0x7C];
 } Part;
+#endif
 
 typedef struct {
     u8 pad0[8];
+#ifdef TARGET_PC
+    /* PC: the 12 option values (D_800AA044 holds a copy); the variable ends at D_80091CB4. */
+    u8 unk8[12];
+#else
     u8 unk8[0x20];
+#endif
 } Unk80091CA0;
 
+#ifdef TARGET_PC
+/* PC: the twelve bytes at +0x70 of D_800A9FD4 are port_decls.h's D_800AA044 (u8 [12]), a variable of its own;
+ * this view of them keeps the N64 names of the fields (below). */
+typedef struct {
+    u8 unk70[12];
+} S800AA044;
+#else
 typedef struct {
     u8 pad0[0x70];
     u8 unk70[12];
 } Unk800A9FD4;
+#endif
 
 typedef struct {
     u8 pad0[5];
@@ -55,14 +73,36 @@ typedef struct {
 } Unk800A1974;
 
 extern Unk80091CA0 D_80091CA0;
+#ifdef TARGET_PC
+/* PC: the view of D_800AA044's twelve bytes (above). */
+#define D_800A9FD4 (*(S800AA044 *)D_800AA044)
+#else
 extern Unk800A9FD4 D_800A9FD4;
+#endif
 extern Unk800A945C D_800A945C;
+#ifdef TARGET_PC
+/* PC: D_800A1974 has 0x244C bytes; its +0x24BD is D_800A3E31, a variable of its own. */
+extern s8 D_800A3E31;
+#else
 extern Unk800A1974 D_800A1974;
+#endif
 extern u16 *D_80150D0C[];
+#ifdef TARGET_PC
+/* PC: D_80159D0C, D_80159CFC, D_801595B2 are places inside the screens D_80158360 (port_decls.h). */
+#define D_80159D0C (D_80158360[21].unk14)
+#define D_80159CFC (D_80158360[21].unk4)
+#define D_801595B2 (D_80158360[15].unkA)
+#else
 extern Part *D_80159D0C;
 extern s16 D_80159CFC;
 extern u16 D_801595B2;
+#endif
+#ifdef TARGET_PC
+/* PC: D_80158157 is byte 3 of D_80158154 (s8 [6], port_decls.h; a name inside another object). */
+#define D_80158157 (D_80158154[3])
+#else
 extern s8 D_80158157;
+#endif
 extern s8 D_80158168;
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 */
 s32 func_801091F0_ovl3(void);
@@ -136,6 +176,11 @@ void func_80133DF8_ovl3(void) {
     D_80158168 = func_80133C44_ovl3();
     if (func_801091F0_ovl3() == 8) {
         D_800A945C.unk5 = 1;
+#ifdef TARGET_PC
+        /* PC: D_800A3E31 (see above). */
+        D_800A3E31 = -3;
+#else
         D_800A1974.unk24BD = -3;
+#endif
     }
 }

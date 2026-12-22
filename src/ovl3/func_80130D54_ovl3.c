@@ -1,5 +1,15 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 1's files name the menus' screens D_80158360_ovl3 (they lie where overlay 2 has memory of its own);
+ * overlay 3 uses the same name, so both reach one variable. */
+#define D_80158360 D_80158360_ovl3
+#endif
 
+#ifdef TARGET_PC
+/* PC: the menus' screens and entries are port_decls.h's MenuScreen and MenuEntry. */
+typedef MenuEntry Part;
+typedef MenuScreen Menu;
+#else
 typedef struct {
     u8 pad0[0x40];
     f32 unk40;
@@ -38,6 +48,7 @@ typedef struct {
     Part *unk14;
     u8 pad18[0x138 - 0x18];
 } Menu;
+#endif
 
 typedef struct {
     s16 unk0;
@@ -60,6 +71,10 @@ typedef struct {
 
 extern Unk800A9478 D_800A9478;
 
+#ifdef TARGET_PC
+/* PC: the rows are port_decls.h's SaveEntry (D_800A84F8). */
+typedef SaveEntry Res;
+#else
 typedef struct {
     u8 unk0;
     u8 unk1;
@@ -69,13 +84,18 @@ typedef struct {
     s8 unk6;
     s8 unk7;
 } Res;
+#endif
 
 typedef struct {
     u8 pad0[8];
     Res unk8[0x46];
 } Unk800A84F0;
 
+#ifdef TARGET_PC
+/* PC: the rows at +8 of D_800A84F0 are port_decls.h's D_800A84F8, a variable of its own. */
+#else
 extern Unk800A84F0 D_800A84F0;
+#endif
 
 typedef struct {
     u8 pad0[0x14];
@@ -87,14 +107,27 @@ typedef struct {
     s32 unk28;
     s32 unk2C;
     s32 unk30;
+#ifdef TARGET_PC
+    /* PC: on the N64 func_80130718_ovl3 leaves the address of D_800A84F0's rows here, which no code reads; the PC
+     * keeps no address in D_800A10E4. */
+    s32 unk34;
+#else
     void *unk34;
+#endif
 } Unk800A10E4;
 
 extern Unk800A10E4 D_800A10E4;
 
+#ifdef TARGET_PC
+/* PC: D_80158F90, D_80158FA4, D_80158F94 are places inside the screens D_80158360 (port_decls.h). */
+#define D_80158F90 (D_80158360[10])
+#define D_80158FA4 (D_80158360[10].unk14)
+#define D_80158F94 (D_80158360[10].unk4)
+#else
 extern Menu D_80158F90;
 extern Part *D_80158FA4;
 extern s16 D_80158F94;
+#endif
 void func_8012FD9C_ovl3(void);
 void func_80145620_ovl3(void);
 void func_801303B0_ovl3(void);
@@ -132,8 +165,14 @@ s32 func_80130D54_ovl3(void) {
             p->unk4A |= 8;
         }
     }
+#ifdef TARGET_PC
+    /* PC: the rows are D_800A84F8 (see above). */
+    D_800A9478.unk116 = D_800A84F8[D_800A10E4.unk30].unk6;
+    D_800A9478.unk118 = D_800A84F8[D_800A10E4.unk30].unk7;
+#else
     D_800A9478.unk116 = D_800A84F0.unk8[D_800A10E4.unk30].unk6;
     D_800A9478.unk118 = D_800A84F0.unk8[D_800A10E4.unk30].unk7;
+#endif
     D_80158F94 = 0x14;
     func_80130814_ovl3();
     return 10;

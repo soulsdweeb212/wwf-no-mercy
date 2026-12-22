@@ -17,7 +17,13 @@ typedef struct {
 
 void bzero(void *, s32);
 s32 func_80036110(void);
+#ifdef TARGET_PC
+/* PC: D_800A10EC is the s32 at +8 of D_800A10E4 (a name inside another object). */
+extern s32 D_800A10E4[];
+#define D_800A10EC D_800A10E4[2]
+#else
 extern s32 D_800A10EC; /* D_800A10E4 + 8 */
+#endif
 extern Rec D_800A3DC0[4]; /* D_800A1974 + 0x244C */
 extern S800A5FB8 D_800A5FB8;
 extern S8009ED20 D_8009ED20;

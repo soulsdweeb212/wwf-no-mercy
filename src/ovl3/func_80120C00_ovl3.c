@@ -37,7 +37,53 @@ typedef struct {
     s8 unk0[4];
 } Team;
 
+#ifdef TARGET_PC
+/* PC: the N64 reads the bytes at D_800F612C + index * 4 themselves (lb and lhu at %lo(D_800F612C), with no lw of the
+ * pointer first): for index 0 to 4 the four bytes of overlay 1's pointers D_800F612C to D_800F613C, for 5 the first
+ * four of the bytes D_800F6140. Screen 14's entries with the codes 0x7B00 to 0x7B05 come here (func_80106B14_ovl3) with
+ * index 0 to 5, the code's low byte (inferred). A NULL pointer is 0 on both machines; the N64 address that a pointer
+ * holds otherwise has no PC counterpart, so the PC stops there. ovl1_save_word gives the N64's big-endian word. */
+extern void *D_800F612C;
+extern void *D_800F6130;
+extern void *D_800F6134;
+extern void *D_800F6138;
+extern void *D_800F613C;
+extern u8 D_800F6140[];
+
+static u32 ovl1_save_word(s32 index) {
+    void *pointer;
+
+    switch (index) {
+    case 0:
+        pointer = D_800F612C;
+        break;
+    case 1:
+        pointer = D_800F6130;
+        break;
+    case 2:
+        pointer = D_800F6134;
+        break;
+    case 3:
+        pointer = D_800F6138;
+        break;
+    case 4:
+        pointer = D_800F613C;
+        break;
+    case 5:
+        return ((u32)D_800F6140[0] << 24) | ((u32)D_800F6140[1] << 16) | ((u32)D_800F6140[2] << 8) | D_800F6140[3];
+    default:
+        port_fatal("func_80120C00_ovl3: the N64 reads the word at 0x800F612C + %d * 4, which the PC does not have",
+                   index);
+    }
+    if (pointer != NULL) {
+        port_fatal("func_80120C00_ovl3: the N64 reads overlay 1's pointer at 0x800F612C + %d * 4 as data",
+                   index);
+    }
+    return 0;
+}
+#else
 extern Team D_800F612C[];
+#endif
 void func_800DAC40_ovl1(s32, Range *, Range *);
 void func_80122D88_ovl3(Gfx **, s32, Range *, Range *);
 void func_8012096C_ovl3(Gfx **, s32, Range *, Range *);
@@ -60,7 +106,12 @@ void func_80120C00_ovl3(Gfx **arg0, Obj *arg1) {
     func_800DAC40_ovl1(arg1->unk54, &x, &y);
     n = arg1->unk61;
     tex = 0x50;
+#ifdef TARGET_PC
+    /* PC: the N64's byte at D_800F612C + n * 4 + 3, the low byte of ovl1_save_word(n), as above. */
+    if ((s8)(ovl1_save_word(n) & 0xFF) < 0) {
+#else
     if (D_800F612C[n].unk0[3] < 0) {
+#endif
         tex = 0x4F;
     }
     func_80122D88_ovl3(&g, tex, &x, &y);

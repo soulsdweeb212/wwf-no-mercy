@@ -19,8 +19,12 @@ typedef struct {
     Range x;
 } Box;
 
+#ifdef TARGET_PC
+/* PC: D_80147F76 is entry 0xB of the picture ids D_80147F60 (port_decls.h), the one variable there. */
+#define D_80147F76 (D_80147F60[0xB])
+/* port_decls.h declares the list D_8014A930 and func_800E06D8_ovl1. */
+#else
 extern u16 D_80147F76;
-#ifndef TARGET_PC /* on PC, port_decls.h declares the list D_8014A930 and func_800E06D8_ovl1 */
 extern u8 D_14A930[];
 s32 func_800E06D8_ovl1(Gfx **, s32);
 #endif

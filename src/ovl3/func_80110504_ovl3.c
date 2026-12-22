@@ -1,10 +1,18 @@
 #include "common.h"
 #ifdef TARGET_PC
-/* PC: overlay 1's files name this overlay 3 variable D_801595B2_ovl3 (it lies where overlay 2 has memory of its
- * own); overlay 3 uses the same name, so both reach one variable. */
-#define D_801595B2 D_801595B2_ovl3
+/* PC: overlay 1's files name the menus' screens D_80158360_ovl3 (they lie where overlay 2 has memory of its own);
+ * overlay 3 uses the same name, so both reach one variable. */
+#define D_80158360 D_80158360_ovl3
 #endif
 
+#ifdef TARGET_PC
+/* PC: the records are port_decls.h's MenuEntry and MenuEntryDef; D_801595B2, D_80159F72 are places inside other
+ * objects (docs/port.md, "Names inside other objects"). */
+typedef MenuEntryDef ItemDef;
+typedef MenuEntry Part;
+#define D_801595B2 (D_80158360[15].unkA)
+#define D_80159F72 (D_80158360[23].unkA)
+#else
 typedef struct {
     u8 pad0[0x12];
     s16 unk12;
@@ -16,10 +24,13 @@ typedef struct {
     u8 pad5C[8];
     ItemDef *unk64;
 } Part;
+#endif
 
 extern s16 D_800457A4;
+#ifndef TARGET_PC /* on PC, a place inside another object (above) */
 extern u16 D_801595B2;
 extern u16 D_80159F72;
+#endif
 extern u16 D_80106644;
 extern s8 D_80158168;
 
@@ -34,14 +45,22 @@ s32 func_80110504_ovl3(Part *part) {
 
     if (part->unk5A != 0) {
         if (func_801104A0_ovl3(0xF0CF, 0, 0) < 0) {
+#ifdef TARGET_PC /* PC: the N64 loads +0x5A unsigned here (lhu); MenuEntry's unk5A is signed */
+            func_801450E4_ovl3(part, (u16)part->unk5A, 0);
+#else
             func_801450E4_ovl3(part, part->unk5A, 0);
+#endif
             return 0;
         }
     }
     up = 0;
     if (part->unk64->unk12 == 0x41F) {
         if (func_801091F0_ovl3() != 0xC) {
+#ifdef TARGET_PC /* PC: the N64 loads +0x5A unsigned here (lhu); MenuEntry's unk5A is signed */
+            func_801104A0_ovl3(0xF0D0, 0, (u16)part->unk5A);
+#else
             func_801104A0_ovl3(0xF0D0, 0, part->unk5A);
+#endif
         }
         return -1;
     }

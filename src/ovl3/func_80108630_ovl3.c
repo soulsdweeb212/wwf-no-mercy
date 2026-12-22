@@ -1,5 +1,9 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the draw nodes are port_decls.h's MenuDrawNode, and port_decls.h declares D_80155628. */
+typedef MenuDrawNode Node;
+#else
 typedef struct {
     u8 pad0[0x120];
     s32 unk120;
@@ -7,6 +11,7 @@ typedef struct {
 } Node;
 
 extern Node *D_80155628;
+#endif
 
 s32 func_80108630_ovl3(void) {
     s32 n = 0;

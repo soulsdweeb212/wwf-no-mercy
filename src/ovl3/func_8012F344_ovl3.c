@@ -79,6 +79,10 @@ typedef struct {
     s32 unk1C4;
 } Match;
 
+#ifdef TARGET_PC
+/* PC: the rows are port_decls.h's SaveEntry (D_800A84F8). */
+typedef SaveEntry Res;
+#else
 typedef struct {
     u8 unk0;
     u8 unk1;
@@ -88,6 +92,7 @@ typedef struct {
     s8 unk6;
     s8 unk7;
 } Res;
+#endif
 
 typedef struct {
     u8 pad0[8];
@@ -95,12 +100,28 @@ typedef struct {
 } Bracket;
 
 extern Match D_800A8788;
+#ifdef TARGET_PC
+/* PC: the rows at +8 of D_800A84F0 are port_decls.h's D_800A84F8, a variable of its own. */
+#else
 extern Bracket D_800A84F0;
+#endif
+#ifdef TARGET_PC
+/* PC: D_8014FD38 is the table of six lists that the N64 code reaches from 0x40 bytes (16 addresses) before it, for the
+ * kinds of match 0x10 to 0x15 (tools/port_data.py, MOVED; inferred: the function has no caller). */
+#define ORDER_TABLE_FIRST_KIND 0x10 /* the kind of match of D_8014FD38's first list */
+extern u8 *D_8014FD38[6];
+#else
 extern u8 *D_8014FD38[];
+#endif
 
 void func_8012F344_ovl3(s32 arg0) {
     u8 *order = D_800A9478.unk390;
+#ifdef TARGET_PC
+    /* PC: the table starts at the first kind (see above). */
+    u8 *tab = D_8014FD38[D_800A8788.unk1C4 - ORDER_TABLE_FIRST_KIND];
+#else
     u8 *tab = D_8014FD38[D_800A8788.unk1C4];
+#endif
     u8 *p;
     s32 i;
     s32 n;
@@ -118,10 +139,21 @@ void func_8012F344_ovl3(s32 arg0) {
     }
     D_800A9478.unk380[order[arg0]] = tab[0];
     for (i = D_800A9478.unk112 - 2; i >= 0; i--) {
+#ifdef TARGET_PC
+        /* PC: the rows are D_800A84F8 (see above). */
+        if (D_800A84F8[i].unk2 == 1) {
+            p = &order[D_800A84F8[i].unk7];
+#else
         if (D_800A84F0.unk8[i].unk2 == 1) {
             p = &order[D_800A84F0.unk8[i].unk7];
+#endif
         } else {
+#ifdef TARGET_PC
+            /* PC: as above. */
+            p = &order[D_800A84F8[i].unk6];
+#else
             p = &order[D_800A84F0.unk8[i].unk6];
+#endif
         }
         n = *p;
         k = i + 1;

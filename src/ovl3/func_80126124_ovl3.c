@@ -12,12 +12,18 @@ typedef struct {
     s32 max;
 } Range;
 
+#ifdef TARGET_PC
+/* PC: Pos is a point of a part's box, port_decls.h's MenuPoint, the type of D_8014BA98's lists (z and flag here are
+ * its s and t). */
+typedef MenuPoint Pos;
+#else
 typedef struct {
     s16 x;
     s16 y;
     s16 z;
     u16 flag;
 } Pos;
+#endif
 
 typedef struct {
     s16 unk0;
@@ -37,7 +43,13 @@ typedef struct {
     s16 unk118;
 } Game;
 
+#ifdef TARGET_PC
+/* PC: D_8014BBD4 is +0x4 of row 26 of the entries' looks D_8014BA98 (port_decls.h's MenuEntryStyle, 12 bytes a row
+ * on the N64): that row's list of points. */
+#define D_8014BBD4 (D_8014BA98[26].unk4)
+#else
 extern Pos *D_8014BBD4;
+#endif
 extern u32 D_80156960;
 extern Game D_800A9478;
 

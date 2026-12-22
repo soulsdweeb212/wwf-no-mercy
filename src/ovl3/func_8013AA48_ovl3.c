@@ -1,10 +1,17 @@
 #include "common.h"
 #ifdef TARGET_PC
-/* PC: overlay 1's files name this overlay 3 variable D_8015832C_ovl3 (it lies where overlay 2 has memory of its
- * own); overlay 3 uses the same name, so both reach one variable. */
+/* PC: overlay 1's files name these overlay 3 variables D_80158360_ovl3 and D_8015832C_ovl3 (they lie where overlay 2
+ * has memory of its own); overlay 3 uses the same names, so both reach one variable each. */
+#define D_80158360 D_80158360_ovl3
 #define D_8015832C D_8015832C_ovl3
 #endif
 
+#ifdef TARGET_PC
+/* PC: the menus' screens and entries are port_decls.h's MenuScreen and MenuEntry, an entry's definition MenuEntryDef. */
+typedef MenuEntryDef ItemDef;
+typedef MenuEntry Part;
+typedef MenuScreen Menu;
+#else
 typedef struct {
     s16 unk0;
     s16 unk2;
@@ -52,6 +59,7 @@ typedef struct {
     Part *unk14;
     u8 pad18[0x120];
 } Menu;
+#endif
 
 typedef struct {
     s8 unk0;
@@ -106,20 +114,36 @@ void func_8013486C_ovl3(void);
 void func_80135728_ovl3(s32);
 s32 func_80136784_ovl3(s32);
 void func_80109264_ovl3(s32);
+#ifdef TARGET_PC
+/* PC: the fields of D_800BD4D0 that this file uses lie behind its 0xD0 bytes: D_800BD5A0 (+0xD0), D_800BD5A8 (+0xD8, the 15 teams) are variables of its own. */
+extern u8 D_800BD5A0;
+extern Team D_800BD5A8[15];
+#else
 extern S800BD4D0 D_800BD4D0;
+#endif
 extern S800AA050 D_800AA050;
 extern S800A9478 D_800A9478;
 extern S8009ED20 D_8009ED20;
 extern S800A10E4 D_800A10E4;
 extern Career D_80158170[];
+#ifdef TARGET_PC
+/* PC: D_801595A8 is a place inside the screens D_80158360 (port_decls.h). */
+#define D_801595A8 (D_80158360[15])
+#else
 extern Menu D_801595A8;
+#endif
 extern s32 D_8014FFAC[];
 extern s32 D_800457AC;
 extern s16 D_801581B4;
 extern s16 D_8015832C;
 
 s32 func_8013AA48_ovl3(s32 arg0) {
+#ifdef TARGET_PC
+    /* PC: the fields behind D_800BD4D0's 0xD0 bytes are variables of their own (see above). */
+    Team *t = &D_800BD5A8[arg0];
+#else
     Team *t = &D_800BD4D0.unkD8[arg0];
+#endif
     s32 i;
 
     if (D_801595A8.unkA == 2) {
@@ -137,7 +161,12 @@ s32 func_8013AA48_ovl3(s32 arg0) {
         }
         func_80135728_ovl3(1);
         func_80136784_ovl3(1);
+#ifdef TARGET_PC
+        /* PC: as above. */
+        D_800A10E4.unkD = D_800BD5A0 = D_80158170[D_800AA050.unk38].unk2C;
+#else
         D_800A10E4.unkD = D_800BD4D0.unkD0 = D_80158170[D_800AA050.unk38].unk2C;
+#endif
         return 0x15;
     }
     D_800A9478.unk100 = 2;

@@ -24,9 +24,9 @@ extern s32 D_801064BC;
 extern s32 D_801066DC;
 #ifdef TARGET_PC
 /* PC: overlay 2 uses 0x8015A932 for memory of its own (inside its frame bank D_8015A750); this file means overlay 3's
- * variable, which it reaches only beside overlay 3, the menus, whose function it calls (pc_rules 3.9; port_decls.h
- * declares it). */
-#define D_8015A932 D_8015A932_ovl3
+ * memory, which it reaches only beside overlay 3, the menus, whose function it calls: +0xA of overlay 3's menu screen
+ * 31 (D_80158360_ovl3, MenuScreen; pc_rules 3.8 and 3.9). */
+#define D_8015A932 (D_80158360_ovl3[31].unkA)
 #else
 extern u16 D_8015A932;
 #endif

@@ -1,8 +1,13 @@
 #include "common.h"
 #ifdef TARGET_PC
-/* PC: overlay 1's files name this overlay 3 variable D_801595B2_ovl3 (it lies where overlay 2 has memory of its
- * own); overlay 3 uses the same name, so both reach one variable. */
-#define D_801595B2 D_801595B2_ovl3
+/* PC: overlay 1's files name the menus' screens D_80158360_ovl3 (they lie where overlay 2 has memory of its own);
+ * overlay 3 uses the same name, so both reach one variable. */
+#define D_80158360 D_80158360_ovl3
+#endif
+#ifdef TARGET_PC
+/* PC: D_801595B2 is +0xA of menu screen 15 of D_80158360 (port_decls.h's MenuScreen), the one variable there, as
+ * overlay 1's func_800EA774_ovl1 reaches it too. */
+#define D_801595B2 (D_80158360[15].unkA)
 #endif
 
 #ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
@@ -30,10 +35,16 @@ typedef struct {
 } S800BD4D0;
 
 extern s8 D_800A3E31;
+#ifdef TARGET_PC
+/* PC: overlay 3 reads only +0x1290 of D_800A4480 and the teams at +0xD8 of D_800BD4D0, which are variables of their
+ * own, D_800A5710 and D_800BD5A8 (as func_801392F0_ovl3 and func_800E430C_ovl1 name them). */
+extern s8 D_800A5710;
+extern Team D_800BD5A8[];
+/* port_decls.h declares these lists by their addresses in memory (D_800F3748, D_8014A360, ...). */
+#else
 extern S800A4480 D_800A4480;
 extern S800BD4D0 D_800BD4D0;
 extern u16 D_801595B2;
-#ifndef TARGET_PC /* on PC, port_decls.h declares these lists by their addresses in memory (D_800F3748, D_8014A360, ...) */
 extern Gfx D_F3748[];
 extern Gfx D_F3780[];
 extern Gfx D_149FD8[];
@@ -67,7 +78,7 @@ void func_80119F1C_ovl3(Gfx **arg0, s32 arg1, s32 arg2) {
         }
         GW(g++, 0xFB000000, 0xFFFFFF00);
         GW(g++, 0xE200001C, 0x504240);
-        if (arg1 == 4 && D_800BD4D0.unkD8[D_800A4480.unk1290].unk1E != 0) {
+        if (arg1 == 4 && D_800BD5A8[D_800A5710].unk1E != 0) {
             GW(g++, 0xFA000000, 0x20);
             port_dl_write_addr(g++, 0xDE000000, D_8014A010); /* DL: call the list D_8014A010 */
         } else {

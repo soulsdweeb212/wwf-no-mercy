@@ -1,5 +1,17 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 1's files name the menus' screens D_80158360_ovl3 (they lie where overlay 2 has memory of its own);
+ * overlay 3 uses the same name, so both reach one variable. */
+#define D_80158360 D_80158360_ovl3
+#endif
 
+#ifdef TARGET_PC
+/* PC: the menus' screens, their entries and the entries' definitions are port_decls.h's MenuScreen, MenuEntry and
+ * MenuEntryDef, whose fields have the names of this file's views. */
+typedef MenuEntryDef ItemDef;
+typedef MenuEntry Part;
+typedef MenuScreen Menu;
+#else
 typedef struct {
     s16 unk0;
     s16 unk2;
@@ -52,6 +64,7 @@ typedef struct {
     Part *unk14;
     u8 pad18[0x120];
 } Menu;
+#endif
 
 u8 *func_800E6DDC_ovl1(s32);
 s32 func_80141F34_ovl3(void);
@@ -59,14 +72,28 @@ void func_80141EA4_ovl3(s32);
 void func_80142700_ovl3(Part *);
 void func_8010791C_ovl3(Part *, s32);
 void func_8012D2A0_ovl3(Part *, s32, s32, s32);
+#ifdef TARGET_PC
+/* PC: D_8015AB98 and D_8015B1B0 are no variables of their own: screens 33 and 38 of D_80158360. */
+#define D_8015AB98 (D_80158360[33])
+#define D_8015B1B0 (D_80158360[38])
+#else
 extern Menu D_8015AB98;
 extern Menu D_8015B1B0;
+#endif
 extern u8 D_80106268[];
 extern s8 D_80105A00[];
 extern u8 D_801064E0[];
+#ifdef TARGET_PC
+/* PC: D_801064FA, D_801064FE and D_80106500 are no variables of their own: they are bytes 0x1A, 0x1E and 0x20 of the
+ * 0x30 bytes at D_801064E0, which func_801420F0_ovl3 clears and fills. */
+#define D_801064FA D_801064E0[0x1A]
+#define D_801064FE D_801064E0[0x1E]
+#define D_80106500 D_801064E0[0x20]
+#else
 extern u8 D_801064FA;
 extern u8 D_801064FE;
 extern u8 D_80106500;
+#endif
 
 void func_801430DC_ovl3(s32 arg0) {
     Menu *m;

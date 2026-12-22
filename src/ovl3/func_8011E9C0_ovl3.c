@@ -29,12 +29,14 @@ typedef struct {
     u16 unk62;
 } Obj;
 
-extern u16 D_80147F76;
 #ifdef TARGET_PC
+/* PC: D_80147F76 is entry 0xB of the picture ids D_80147F60 (port_decls.h), the one variable there. */
+#define D_80147F76 (D_80147F60[0xB])
 /* PC: func_8011E804_ovl3's first parameter is a u8, as in its definition (andi a0, 0xFF), so that the call narrows the
  * number as the N64's callee does. port_decls.h declares func_800E06D8_ovl1. */
 void func_8011E804_ovl3(u8, Box *);
 #else
+extern u16 D_80147F76;
 s32 func_800E06D8_ovl1(Gfx **, s32);
 void func_8011E804_ovl3(s32, Box *);
 #endif

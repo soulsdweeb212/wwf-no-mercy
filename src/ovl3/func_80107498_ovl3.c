@@ -31,6 +31,11 @@ typedef struct {
     f32 unk24;
 } Anim;
 
+#ifdef TARGET_PC
+/* PC: the entry and its definition are port_decls.h's MenuEntry and MenuEntryDef. */
+typedef MenuEntryDef ItemDef;
+typedef MenuEntry Part;
+#else
 typedef struct {
     u8 pad0[0x10];
     Gfx *unk10;
@@ -55,6 +60,7 @@ typedef struct {
     u8 pad68[4];
     Node *unk6C;
 } Part;
+#endif
 
 typedef struct {
     u8 pad0[4];
@@ -63,7 +69,9 @@ typedef struct {
 } S800A945C;
 
 extern Gfx *D_80155630;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_800F3930 */
 extern Gfx D_800F3930[];
+#endif
 extern s16 D_800457A4;
 extern s8 D_801581E8;
 extern S800A945C D_800A945C;
@@ -75,6 +83,63 @@ s32 func_801091F0_ovl3(void);
 void func_80035D50(void *, f32, f32, f32, f32, f32, f32, f32);
 void func_80106B14_ovl3(Gfx **, Part *, s32, s32);
 
+#ifdef TARGET_PC
+/* PC: the entry's draw node is port_decls.h's MenuDrawNode, whose scene node (port.h's SceneNode) names the
+ * display list (+0x10) dl, the work block (+0x14) work and the local matrix (+0x1C) local */
+void func_80107498_ovl3(Part *part, Place *place, s32 flags, s32 arg3, s32 arg4) {
+    f32 scale;
+
+    if (part->unk6C != NULL) {
+        if (part->unk56 != 0) {
+            part->unk6C->node.dl = D_80155630;
+            part->unk6C->node.unk18 &= 0x7F;
+            scale = 1.0f;
+            if (func_801091F0_ovl3() == 8 && (D_800457A4 == 0x15 || D_800457A4 == 0x16 || D_800457A4 == 0x17 || D_800457A4 == 0x12 || D_800457A4 == 0x14)) {
+                func_80035D50(part->unk6C->node.local, place->rot.x, place->rot.y, place->rot.z, place->scale * scale,
+                              scale * (place->scale + place->pos.x + D_80150D44[1].x),
+                              scale * (place->scale + place->pos.y + D_80150D44[1].y),
+                              scale * (place->scale + place->pos.z + D_80150D44[1].z));
+            } else if (func_801091F0_ovl3() == 2 && D_801581E8 != 0) {
+                func_80035D50(part->unk6C->node.local, place->rot.x, place->rot.y, place->rot.z, place->scale * scale,
+                              scale * place->scale + place->pos.x,
+                              scale * place->scale + place->pos.y,
+                              scale * place->scale + place->pos.z);
+            } else if (D_800A945C.unk5 < 0) {
+                func_80035D50(part->unk6C->node.local, place->rot.x, place->rot.y, place->rot.z, place->scale * scale,
+                              scale * place->scale + place->pos.x,
+                              scale * place->scale + place->pos.y,
+                              scale * place->scale + place->pos.z);
+            } else {
+                s8 n = D_800A945C.unk5;
+
+                func_80035D50(part->unk6C->node.local, place->rot.x, place->rot.y, place->rot.z, place->scale * scale,
+                              scale * (place->scale + place->pos.x + D_80150D44[n % 3].x),
+                              scale * (place->scale + place->pos.y + D_80150D44[n % 3].y),
+                              scale * (place->scale + place->pos.z + D_80150D44[n % 3].z));
+            }
+            part->unk6C->node.work->unk24 = part->unk5E << 10;
+            if (flags & 2) {
+                part->unk6C->node.work->unk24 -= 2048.0f;
+            }
+            GW(D_80155630++, 0xE7000000, 0);
+            if (part->unk56 == 0xFF && !(part->unk64->unk14 & 0x800)) {
+                GW(D_80155630++, 0xE200001C, 0x0F0A4000);
+                GW(D_80155630++, 0xE2001E01, 0);
+            } else {
+                GW(D_80155630++, 0xE200001C, 0x504240);
+                GW(D_80155630++, 0xE2001E01, 0);
+            }
+            GW(D_80155630++, 0xFB000000, 0xFF);
+            GW(D_80155630++, 0xFA000000, part->unk56);
+            func_80106B14_ovl3(&D_80155630, part, arg3, arg4);
+            GW(D_80155630++, 0xDF000000, 0);
+        } else {
+            part->unk6C->node.dl = D_800F3930;
+            part->unk6C->node.unk18 |= 0x80;
+        }
+    }
+}
+#else
 void func_80107498_ovl3(Part *part, Place *place, s32 flags, s32 arg3, s32 arg4) {
     f32 scale;
 
@@ -128,3 +193,4 @@ void func_80107498_ovl3(Part *part, Place *place, s32 flags, s32 arg3, s32 arg4)
         }
     }
 }
+#endif

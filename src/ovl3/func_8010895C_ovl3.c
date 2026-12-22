@@ -1,5 +1,10 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the screens and their entries are port_decls.h's MenuScreen and MenuEntry. */
+typedef MenuEntry Part;
+typedef MenuScreen Menu;
+#else
 typedef struct {
     u8 pad0[0x120];
     s32 unk120;
@@ -26,13 +31,18 @@ typedef struct {
     u8 pad60[0xD4];
     s32 unk134;
 } Menu;
+#endif
 
 void func_8010895C_ovl3(Menu *arg0) {
     Part *p;
     s32 i;
 
     arg0->unk134 = 0;
+#ifdef TARGET_PC /* PC: +0x5C is the first child of the screen's node (SceneNode's child) */
+    arg0->unk58.child = NULL;
+#else
     arg0->unk5C = 0;
+#endif
     p = arg0->unk14;
     for (i = 0; i < arg0->unk0->unk4; i++, p++) {
         p->unk6C->unk120 = 0;

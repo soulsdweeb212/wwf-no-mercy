@@ -1,10 +1,17 @@
 #include "common.h"
 #ifdef TARGET_PC
-/* PC: overlay 1's files name this overlay 3 variable D_8015B9E0_ovl3 (it lies where overlay 2 has memory of its
- * own); overlay 3 uses the same name, so both reach one variable. */
+/* PC: overlay 1's files name these overlay 3 variables D_80158360_ovl3 and D_8015B9E0_ovl3 (they lie where overlay 2
+ * has memory of its own); overlay 3 uses the same names, so both reach one variable each. */
+#define D_80158360 D_80158360_ovl3
 #define D_8015B9E0 D_8015B9E0_ovl3
 #endif
 
+#ifdef TARGET_PC
+/* PC: the menus' screens and entries are port_decls.h's MenuScreen and MenuEntry, an entry's definition MenuEntryDef. */
+typedef MenuEntryDef ItemDef;
+typedef MenuEntry Part;
+typedef MenuScreen Menu;
+#else
 typedef struct {
     s16 unk0;
     s16 unk2;
@@ -56,10 +63,13 @@ typedef struct {
     Part *unk14;
     u8 pad18[0x120];
 } Menu;
+#endif
 
+#ifndef TARGET_PC /* on PC, port_decls.h defines Stable, the rows of D_800A9990 */
 typedef struct {
     u8 pad0[0x38];
 } Stable;
+#endif
 
 typedef struct {
     u8 pad0[0x10C];
@@ -67,7 +77,12 @@ typedef struct {
     s16 unk10E;
     s16 unk110;
     u8 pad112[0x12];
+#ifdef TARGET_PC
+    /* PC: port_decls.h's MatchRules.chosenRow: which row, as a number (MATCH_ROW_MAIN, MATCH_ROW_OVL3). */
+    s32 unk124;
+#else
     Stable *unk124;
+#endif
 } S800A9478;
 
 void func_8012D2A0_ovl3(Part *, s32, s32, s32);
@@ -76,7 +91,9 @@ s32 func_8013765C_ovl3(s32, Menu *);
 s32 func_801371EC_ovl3(s32);
 extern S800A9478 D_800A9478;
 extern Stable D_800A9990[];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80158360 */
 extern Menu D_80158360[];
+#endif
 extern s16 D_8015B8A0[];
 extern s32 D_8015B80C;
 extern s32 D_8015B9E0;
@@ -92,7 +109,12 @@ void func_801378B8_ovl3(s32 arg0) {
     p += 9;
     if (p->unk60 & 0x80) {
         D_800A9478.unk10E = D_8015B8A0[p->unk7A];
+#ifdef TARGET_PC
+        /* PC: the chosen row is kept as a number: row n of D_800A9990 is MATCH_ROW_MAIN + n (port_decls.h). */
+        D_800A9478.unk124 = MATCH_ROW_MAIN + D_800A9478.unk10E;
+#else
         D_800A9478.unk124 = &D_800A9990[D_800A9478.unk10E];
+#endif
         if (D_8015B80C != 1) {
             p->unk4A |= 8;
         }

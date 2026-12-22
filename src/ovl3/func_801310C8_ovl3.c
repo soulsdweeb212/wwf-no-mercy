@@ -55,7 +55,12 @@ typedef struct {
 
 extern Unk800A9478 D_800A9478;
 
+#ifdef TARGET_PC
+/* PC: D_80106640 is a field of port_decls.h's PadRecord D_80106638 (names inside other objects). */
+#define D_80106640 D_80106638.unk8
+#else
 extern u16 D_80106640;
+#endif
 extern s16 D_800457A4;
 extern s32 D_8015B9E0;
 void func_8010B5D4_ovl3(s32, s32);

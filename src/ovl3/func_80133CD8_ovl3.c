@@ -1,5 +1,15 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 1's files name the menus' screens D_80158360_ovl3 (they lie where overlay 2 has memory of its own);
+ * overlay 3 uses the same name, so both reach one variable. */
+#define D_80158360 D_80158360_ovl3
+#endif
 
+#ifdef TARGET_PC
+/* PC: the menus' screens and entries are port_decls.h's MenuScreen and MenuEntry. */
+typedef MenuEntry Part;
+typedef MenuScreen Menu;
+#else
 typedef struct {
     u8 pad0[0x40];
     f32 unk40;
@@ -38,6 +48,7 @@ typedef struct {
     Part *unk14;
     u8 pad18[0x138 - 0x18];
 } Menu;
+#endif
 
 typedef struct {
     u8 pad0[0x32];
@@ -49,7 +60,12 @@ typedef struct {
     Src unk68[7];
 } Unk800A3E48;
 
+#ifdef TARGET_PC
+/* PC: D_80159E30 is a place inside the screens D_80158360 (port_decls.h). */
+#define D_80159E30 (D_80158360[22])
+#else
 extern Menu D_80159E30;
+#endif
 extern Unk800A3E48 D_800A3E48;
 void func_800E3664_ovl1(void);
 #ifdef TARGET_PC
@@ -62,6 +78,36 @@ s32 func_8003D7C0(s32);
 #endif
 s16 func_8010BE34_ovl3(Menu *, s32);
 
+#ifdef TARGET_PC
+/* PC: the same steps, with the seven groups of D_800A3E48 in a loop of their own and entry 7's test of the text after
+ * it: the N64 loop runs to 8 and takes i == 7 apart inside, so the tools would see unk68[7], one group past the
+ * object's end. The text's address is a pointer; its characters are bytes, which func_8003D7C0 reads as s8. */
+void func_80133CD8_ovl3(void) {
+    Menu *m = &D_80159E30;
+    Part *p = m->unk14;
+    s32 i;
+    u8 *text;
+
+    func_800E3664_ovl1();
+    for (i = 0; i < 7; p++, i++) {
+        if (D_800A3E48.unk68[i].unk32 != 0 && !(D_800A3E48.unk68[i].unk32 & 2)) {
+            p->unk4A |= 8;
+        } else {
+            p->unk4A &= ~8;
+        }
+    }
+    text = func_8000A830(0xC00, 0);
+    if (func_8003D7C0((s8 *)text) == 0) {
+        p->unk4A |= 1;
+    } else {
+        p->unk4A &= 0xFFF0;
+    }
+    D_80159E30.unk4 = 0;
+    if (m->unk14[m->unk4].unk4A & 0xF) {
+        m->unk4 = func_8010BE34_ovl3(m, 0x100);
+    }
+}
+#else
 void func_80133CD8_ovl3(void) {
     Menu *m = &D_80159E30;
     Part *p = m->unk14;
@@ -70,13 +116,7 @@ void func_80133CD8_ovl3(void) {
     func_800E3664_ovl1();
     for (i = 0; i < 8; p++, i++) {
         if (i == 7) {
-#ifdef TARGET_PC
-            /* PC: the text's address is a pointer; its characters are bytes, which func_8003D7C0 reads as s8. */
-            u8 *text = func_8000A830(0xC00, 0);
-            if (func_8003D7C0((s8 *)text) == 0) {
-#else
             if (func_8003D7C0(func_8000A830(0xC00, 0)) == 0) {
-#endif
                 p->unk4A |= 1;
             } else {
                 p->unk4A &= 0xFFF0;
@@ -94,3 +134,4 @@ void func_80133CD8_ovl3(void) {
         m->unk4 = func_8010BE34_ovl3(m, 0x100);
     }
 }
+#endif

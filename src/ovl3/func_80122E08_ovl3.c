@@ -43,7 +43,9 @@ typedef struct {
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80148168, whose rows' codes the N64 reads from D_8014816B */
 extern u8 D_8014816B[][4];
+#endif
 extern u16 D_80148494[];
 
 #ifdef TARGET_PC
@@ -79,7 +81,13 @@ void func_80122E08_ovl3(Gfx **arg0, Part *arg1, s32 arg2) {
     if (arg1->unk57 != 0 || (arg1->unk64->unkF & 0x20)) {
         func_8011BD60_ovl3(g++, 0, arg1->unk56);
     }
+#ifdef TARGET_PC
+    /* PC: the low byte of the code of row unk61 of D_80148168 (port_decls.h), which the N64 reads as a byte of
+     * D_8014816B. */
+    n = (D_80148168[arg1->unk61 * 2 + 1] & 0xFF) * 2;
+#else
     n = D_8014816B[arg1->unk61][0] * 2;
+#endif
     flags = D_80148494[n + 1];
     if (arg1->unk64->unkF & 0x20) {
         flags &= 0x68CF;

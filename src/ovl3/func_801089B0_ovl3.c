@@ -1,5 +1,10 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the screens and their entries are port_decls.h's MenuScreen and MenuEntry. */
+typedef MenuEntry Part;
+typedef MenuScreen Menu;
+#else
 typedef struct {
     u8 pad0[0x18];
     u8 unk18;
@@ -28,6 +33,7 @@ typedef struct {
     u8 pad18[0x11C];
     s32 unk134;
 } Menu;
+#endif
 
 s32 func_80108630_ovl3(void);
 void func_801087B8_ovl3(Menu *);
@@ -42,7 +48,11 @@ s32 func_801089B0_ovl3(Menu *arg0, s32 arg1) {
         if (p->unk56 != 0) {
             r = 1;
         } else if (p->unk6C != NULL) {
+#ifdef TARGET_PC /* PC: the draw node's scene node */
+            p->unk6C->node.unk18 |= 0x80;
+#else
             p->unk6C->unk18 |= 0x80;
+#endif
         }
     }
     if (r != 0) {

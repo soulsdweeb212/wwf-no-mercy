@@ -1,5 +1,20 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 1's files name the menus' screens D_80158360_ovl3 (they lie where overlay 2 has memory of its own);
+ * overlay 3 uses the same name, so both reach one variable. */
+#define D_80158360 D_80158360_ovl3
+#endif
 
+#ifdef TARGET_PC
+/* PC: the screens and their entries are port_decls.h's MenuScreen and MenuEntry. D_8015B2FC is +0x14 of screen 39 of
+ * D_80158360, the address of its entries, and D_8014BAD4 row 5 of the entries' looks D_8014BA98 (12 bytes a row on the
+ * N64, port_decls.h's MenuEntryStyle) (docs/port.md, "Names inside other objects"). */
+typedef MenuEntry Part;
+typedef MenuScreen Menu;
+#define D_8015B2FC (D_80158360[39].unk14)
+#define D_8014BAD4 (&D_8014BA98[5])
+extern MenuEntryStyle D_8014BA98[];
+#else
 typedef struct {
     u8 pad0[0x40];
     f32 unk40;
@@ -15,6 +30,7 @@ typedef struct {
     u8 pad0[0x14];
     Part *unk14;
 } Menu;
+#endif
 
 typedef struct {
     s8 unk0;
@@ -25,9 +41,13 @@ typedef struct {
 
 extern s16 D_800457A4;
 extern u16 D_80158338;
+#ifndef TARGET_PC /* on PC, a field of D_80158360 and a row of D_8014BA98 (above) */
 extern Part *D_8015B2FC;
+#endif
 extern Mark D_8015B7D0[7];
+#ifndef TARGET_PC /* on PC, a row of D_8014BA98 (above) */
 extern s32 D_8014BAD4[];
+#endif
 s32 func_80036110(void);
 
 void func_8010C71C_ovl3(Menu *arg0, s32 arg1) {

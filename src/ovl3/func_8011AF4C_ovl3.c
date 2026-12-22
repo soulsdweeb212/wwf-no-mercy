@@ -24,7 +24,13 @@ typedef struct {
 
 extern Man *D_80106128;
 extern s32 D_80104CD0;
+#ifdef TARGET_PC
+/* PC: D_800A11AC is +0x7C of the first of the four records at D_800A1130 (port_decls.h, WrestlerRecord), the only
+ * variable there; D_800A11AC[i] + 0x54 is record i's position at +0xD0. */
+extern WrestlerRecord D_800A1130[];
+#else
 extern Fighter D_800A11AC[];
+#endif
 extern Place D_80105B18[][2];
 extern s16 D_80105B48;
 extern s16 D_80105B4C;
@@ -37,7 +43,12 @@ f32 func_80011A78(s32);
 void func_8011AF4C_ovl3(s32 arg0, s32 arg1) {
     f32 v[3];
     Mtx m;
+#ifdef TARGET_PC
+    /* PC: record arg0 of D_800A1130, as above. */
+    WrestlerRecord *fighter = &D_800A1130[arg0];
+#else
     Fighter *fighter = &D_800A11AC[arg0];
+#endif
     Man *man = &D_80106128[arg0];
 
     if (arg1 == 0) {
@@ -47,7 +58,12 @@ void func_8011AF4C_ovl3(s32 arg0, s32 arg1) {
         D_80105B18[arg0][0].angle = D_80105B18[arg0][1].angle;
     } else {
         func_80035D50(&m, 0.0f, -(D_80104CD0 + 0x400) * 360 * (1.0 / 4096), 0.0f, 1.0f, 0.0f, 0.0f, 0.0f);
+#ifdef TARGET_PC
+        /* PC: the record's x and z (N64: unk54 and unk5C of the view from D_800A11AC), as above. */
+        func_80038B20(&m, fighter->x - D_80105B48, 0.0f, fighter->z - D_80105B4C, &v[0], &v[1], &v[2]);
+#else
         func_80038B20(&m, fighter->unk54 - D_80105B48, 0.0f, fighter->unk5C - D_80105B4C, &v[0], &v[1], &v[2]);
+#endif
         D_80105B18[arg0][0].x = v[0];
         D_80105B18[arg0][0].z = v[2];
         D_80105B18[arg0][0].angle = D_80105B18[arg0][1].angle + func_80011A78(man->unk2F4) * (4096.0f / 360.0f);

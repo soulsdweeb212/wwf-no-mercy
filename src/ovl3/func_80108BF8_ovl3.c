@@ -8,6 +8,12 @@ typedef struct {
     s16 unk118;
 } S800A9478;
 
+#ifdef TARGET_PC
+/* PC: the entry, its definition and the screen are port_decls.h's MenuEntry, MenuEntryDef and MenuScreen. */
+typedef MenuEntryDef Sub;
+typedef MenuEntry Obj;
+typedef MenuScreen Arg;
+#else
 typedef struct {
     u8 pad0[0x10];
     s16 unk10;
@@ -23,6 +29,7 @@ typedef struct {
     s32 unk0;
     s16 unk4;
 } Arg;
+#endif
 
 extern S800A9478 D_800A9478;
 

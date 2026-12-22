@@ -52,7 +52,13 @@ typedef struct {
 extern u16 D_80148168[];
 extern u16 D_801487CC[];
 extern u8 D_80105E18[];
+#ifdef TARGET_PC
+/* PC: D_80105E3A is the second of the two names of 0x22 bytes at D_80105E18 (func_8014130C_ovl3), the only variable
+ * there. */
+#define D_80105E3A (D_80105E18 + 0x22)
+#else
 extern u8 D_80105E3A[];
+#endif
 extern u8 *D_80106510;
 
 u8 *func_8000A830(s32, s32);

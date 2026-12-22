@@ -57,9 +57,11 @@ typedef struct {
     u8 pad4[8];
 } Slot;
 
+#ifndef TARGET_PC /* on PC, port_decls.h defines Stable, the rows of D_800A9990 */
 typedef struct {
     u8 pad0[0x38];
 } Stable;
+#endif
 
 typedef struct {
     u8 pad0[0x100];
@@ -80,7 +82,12 @@ typedef struct {
     s16 unk11E;
     s16 unk120;
     u8 pad122[2];
+#ifdef TARGET_PC
+    /* PC: port_decls.h's MatchRules.chosenRow: which row, as a number (MATCH_ROW_MAIN, MATCH_ROW_OVL3). */
+    s32 unk124;
+#else
     Stable *unk124;
+#endif
     Slot unk128[50];
     u8 unk380[16];
     u8 unk390[16];
@@ -97,7 +104,12 @@ typedef struct {
 } Pads;
 
 extern Game D_800A9478;
+#ifdef TARGET_PC
+/* PC: D_800A99B4[team] is the count at +0x24 of row team of D_800A9990 (port_decls.h's Stable). */
+extern Stable D_800A9990[12];
+#else
 extern Team D_800A99B4[12];
+#endif
 extern Pads D_8009ED20;
 extern u16 D_800BD4D0[];
 extern u8 D_800A9358[];
@@ -151,7 +163,12 @@ void func_8013486C_ovl3(void) {
         team = 0;
         while (i < D_800A9478.unk114) {
             n = 0;
+#ifdef TARGET_PC
+            /* PC: the count of row team (see above). */
+            for (j = 0; j < D_800A9990[team].count; j++) {
+#else
             for (j = 0; j < D_800A99B4[team].count; j++) {
+#endif
                 id = func_8000AEC8(team, j);
                 if (func_80134830_ovl3(id) != 0 && id != D_800BD4D0[0] && id != D_800BD4D0[1] && id != D_800BD4D0[2] && id != D_800BD4D0[3]) {
                     list[n++] = id;

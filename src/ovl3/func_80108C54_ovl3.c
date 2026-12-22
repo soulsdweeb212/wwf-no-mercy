@@ -1,4 +1,9 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 1's files name the menus' screens D_80158360_ovl3 (they lie where overlay 2 has memory of its own);
+ * overlay 3 uses the same name, so both reach one variable. */
+#define D_80158360 D_80158360_ovl3
+#endif
 
 #ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
 typedef struct {
@@ -21,6 +26,12 @@ typedef struct {
     f32 scale;
 } Place;
 
+#ifdef TARGET_PC
+/* PC: the screens, their definitions and their entries are port_decls.h's MenuScreen, MenuScreenDef and MenuEntry. */
+typedef MenuEntry Part;
+typedef MenuScreenDef Def;
+typedef MenuScreen Menu;
+#else
 typedef struct {
     u8 pad0[0x88];
 } Part;
@@ -39,6 +50,7 @@ typedef struct {
     void *unk5C;
     u8 pad60[0xD8];
 } Menu;
+#endif
 
 typedef struct {
     u8 pad0[4];
@@ -51,11 +63,17 @@ typedef struct {
     s32 unk23C;
 } S800A84F0;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80158360 */
 extern Menu D_80158360[];
+#endif
 extern S800A945C D_800A945C;
 extern s8 D_800A3E31; /* D_800A1974 + 0x24BD */
 extern s32 D_800BD950; /* D_800BD94C + 4 */
+#ifdef TARGET_PC /* PC: the s32 at D_800A84F0 + 0x23C is the variable D_800A872C (as func_800E91A0_ovl1) */
+extern s32 D_800A872C;
+#else
 extern S800A84F0 D_800A84F0;
+#endif
 /* pairs, read as [n * 2] and [n * 2 + 1] */
 extern s16 D_80147F10[];
 extern s16 D_80147EE0[];
@@ -184,10 +202,18 @@ s32 func_80108C54_ovl3(void) {
                 func_80107498_ovl3(p, &place, f, j, i);
             }
         } else {
+#ifdef TARGET_PC /* PC: +0x5C is the first child of the screen's node (SceneNode's child) */
+            m->unk58.child = NULL;
+#else
             m->unk5C = NULL;
+#endif
         }
     }
+#ifdef TARGET_PC /* PC: D_800A872C, as above */
+    if (D_800457A0 == 0 && D_800A872C == 0) {
+#else
     if (D_800457A0 == 0 && D_800A84F0.unk23C == 0) {
+#endif
         if (D_801056D0 > 0) {
             D_801056D0 -= 0x20;
             if (D_801056D0 < 0) {

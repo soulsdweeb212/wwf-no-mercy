@@ -11,7 +11,13 @@ typedef struct {
     Rec unk244C[4];
 } S800A1974;
 
+#ifdef TARGET_PC
+/* PC: the four rows at +0x244C of D_800A1974 are D_800A3DC0 (port_decls.h's EntrantRow), a variable of its own;
+ * D_800A1974 itself is a place inside D_800A1130 (+0x844), whose whole 0x2C90 bytes overlay 4 uses. */
+extern EntrantRow D_800A3DC0[4];
+#else
 extern S800A1974 D_800A1974;
+#endif
 extern s32 D_8015B930[4][11];
 extern u16 D_80156B80[4][25];
 
@@ -68,12 +74,22 @@ void func_801401BC_ovl3(s32 arg0) {
         break;
     }
     for (i = 0; i < 4; i++) {
+#ifdef TARGET_PC
+        /* PC: D_800A3DC0 (see above) */
+        if (D_800A3DC0[i].unk0 != 0) {
+#else
         if (D_800A1974.unk244C[i].unk0 != 0) {
+#endif
             D_8015B930[i][arg0] = D_80156B80[i][a];
             if (c >= 0) {
                 D_8015B930[i][arg0] |= (D_80156B80[i][c] & 0x3F) << 12;
             }
+#ifdef TARGET_PC
+            /* PC: D_800A3DC0 (see above) */
+            if (D_800A3DC0[i].unk1 != 0) {
+#else
             if (D_800A1974.unk244C[i].unk1 != 0) {
+#endif
                 D_8015B930[i][arg0] |= ((D_80156B80[i][b] & 0x3F) << 6) | 0x1000000;
                 if (d >= 0) {
                     D_8015B930[i][arg0] |= (D_80156B80[i][d] & 0x3F) << 18;

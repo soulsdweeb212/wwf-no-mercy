@@ -15,7 +15,12 @@ typedef struct {
 
 extern Game D_800A9478;
 extern S800AA050 D_800AA050;
+#ifdef TARGET_PC
+/* PC: D_80158158 is byte 4 of D_80158154 (port_decls.h, s8 [6]; pc_rules 3.8). */
+#define D_80158158 (D_80158154[4])
+#else
 extern s8 D_80158158;
+#endif
 
 s32 func_8012E2F4_ovl3(s32);
 

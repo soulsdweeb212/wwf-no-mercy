@@ -1,5 +1,16 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 1's files name the menus' screens D_80158360_ovl3 (they lie where overlay 2 has memory of its own);
+ * overlay 3 uses the same name, so both reach one variable. */
+#define D_80158360 D_80158360_ovl3
+#endif
 
+#ifdef TARGET_PC
+/* PC: the menus' screens and entries are port_decls.h's MenuScreen and MenuEntry, an entry's definition MenuEntryDef. */
+typedef MenuEntryDef ItemDef;
+typedef MenuEntry Part;
+typedef MenuScreen Menu;
+#else
 typedef struct {
     s16 unk0;
     s16 unk2;
@@ -48,6 +59,7 @@ typedef struct {
     Part *unk14;
     u8 pad18[0x120];
 } Menu;
+#endif
 
 typedef struct {
     u8 pad0[6];
@@ -61,7 +73,12 @@ s32 func_80134280_ovl3(Pad *);
 void func_801342C0_ovl3(s32, s32, s32);
 void func_80134314_ovl3(s32);
 s32 func_800173C0(s32);
+#ifdef TARGET_PC
+/* PC: D_80159BC0 is a place inside the screens D_80158360 (port_decls.h). */
+#define D_80159BC0 (D_80158360[20])
+#else
 extern Menu D_80159BC0;
+#endif
 extern Pad D_8009EDA0[];
 extern u16 D_80106646[];
 extern s16 D_800457A4;

@@ -1,5 +1,16 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 1's files name the menus' screens D_80158360_ovl3 (they lie where overlay 2 has memory of its own);
+ * overlay 3 uses the same name, so both reach one variable. */
+#define D_80158360 D_80158360_ovl3
+#endif
 
+#ifdef TARGET_PC
+/* PC: the menus' screens and entries are port_decls.h's MenuScreen and MenuEntry, an entry's definition MenuEntryDef. */
+typedef MenuEntryDef ItemDef;
+typedef MenuEntry Part;
+typedef MenuScreen Menu;
+#else
 typedef struct {
     s16 unk0;
     s16 unk2;
@@ -49,6 +60,7 @@ typedef struct {
     Part *unk14;
     u8 pad18[0x120];
 } Menu;
+#endif
 
 typedef struct {
     u16 unk0;
@@ -57,9 +69,11 @@ typedef struct {
     u8 pad4[8];
 } Slot;
 
+#ifndef TARGET_PC /* on PC, port_decls.h defines Stable, the rows of D_800A9990 */
 typedef struct {
     u8 pad0[0x38];
 } Stable;
+#endif
 
 typedef struct {
     u8 pad0[0x100];
@@ -80,7 +94,12 @@ typedef struct {
     s16 unk11E;
     s16 unk120;
     u8 pad122[2];
+#ifdef TARGET_PC
+    /* PC: port_decls.h's MatchRules.chosenRow: which row, as a number (MATCH_ROW_MAIN, MATCH_ROW_OVL3). */
+    s32 unk124;
+#else
     Stable *unk124;
+#endif
     Slot unk128[50];
     u8 unk380[16];
     u8 unk390[16];
@@ -93,10 +112,21 @@ typedef struct {
 
 extern Game D_800A9478;
 extern Bracket D_800A10E4;
+#ifdef TARGET_PC
+/* PC: D_80158F90 is a place inside the screens D_80158360 (port_decls.h). */
+#define D_80158F90 (D_80158360[10])
+#else
 extern Menu D_80158F90;
+#endif
 extern s32 D_801581F0[4];
+#ifdef TARGET_PC
+/* PC: D_8015B818 is one object of four s32; D_8015B820 is its third and fourth numbers. */
+extern s32 D_8015B818[4];
+#define D_8015B820 (&D_8015B818[2])
+#else
 extern s32 D_8015B818[2];
 extern s32 D_8015B820[2];
+#endif
 extern s32 D_801582A0[4];
 
 void func_80131ED8_ovl3(s32, s32);

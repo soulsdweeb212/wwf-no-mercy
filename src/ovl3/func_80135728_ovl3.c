@@ -1,5 +1,15 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 1's files name the menus' screens D_80158360_ovl3 (they lie where overlay 2 has memory of its own);
+ * overlay 3 uses the same name, so both reach one variable. */
+#define D_80158360 D_80158360_ovl3
+#endif
 
+#ifdef TARGET_PC
+/* PC: the menus' screens and entries are port_decls.h's MenuScreen and MenuEntry. */
+typedef MenuEntry Part;
+typedef MenuScreen Menu;
+#else
 typedef struct {
     u8 pad0[0x4A];
     u16 unk4A;
@@ -21,6 +31,7 @@ typedef struct {
     Part *unk14;
     u8 pad18[0x120];
 } Menu;
+#endif
 
 typedef struct {
     s16 unk0;
@@ -65,11 +76,16 @@ typedef struct {
     s32 unk30;
 } S800A10E4;
 
+#ifdef TARGET_PC
+/* PC: the rows are port_decls.h's SaveEntry (D_800A84F8). */
+typedef SaveEntry Res;
+#else
 typedef struct {
     u8 pad0[6];
     s8 unk6;
     s8 unk7;
 } Res;
+#endif
 
 typedef struct {
     u8 pad0[8];
@@ -90,13 +106,22 @@ void func_80109238_ovl3(u8 *);
 s32 func_8010ABA0_ovl3(void);
 void func_801347B0_ovl3(s32, s32, s32);
 void func_80134760_ovl3(s32, s32, s32);
+#ifdef TARGET_PC
+/* PC: D_8015A1D8 is a place inside the screens D_80158360 (port_decls.h). */
+#define D_8015A1D8 (D_80158360[25])
+#else
 extern Menu D_8015A1D8;
+#endif
 extern Game D_800A9478;
 extern S80097EC0 D_80097EC0;
 extern s8 D_800BD5A1;    /* D_800BD4D0 + 0xD1 */
 extern Team D_800BD5A8[]; /* D_800BD4D0 + 0xD8 */
 extern S800A10E4 D_800A10E4;
+#ifdef TARGET_PC
+/* PC: the rows at +8 of D_800A84F0 are port_decls.h's D_800A84F8, a variable of its own. */
+#else
 extern S800A84F0 D_800A84F0;
+#endif
 extern S800AA050 D_800AA050;
 extern s32 D_800A4038[];
 extern s32 D_800457AC;
@@ -204,8 +229,14 @@ void func_80135728_ovl3(s32 arg0) {
             a = D_800A9478.unk116;
             b = D_800A9478.unk118;
         } else {
+#ifdef TARGET_PC
+            /* PC: the rows are D_800A84F8 (see above). */
+            a = D_800A84F8[D_800457AC].unk6;
+            b = D_800A84F8[D_800457AC].unk7;
+#else
             a = D_800A84F0.unk8[D_800457AC].unk6;
             b = D_800A84F0.unk8[D_800457AC].unk7;
+#endif
         }
         if (func_801091F0_ovl3() == 3) {
             if (D_800457AC == D_800A9478.unk112 - 2) {

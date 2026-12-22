@@ -37,6 +37,10 @@ typedef struct {
     s16 unk112;
 } Game;
 
+#ifdef TARGET_PC
+/* PC: Info is a row of D_800A84F8, port_decls.h's SaveEntry. */
+typedef SaveEntry Info;
+#else
 typedef struct {
     u8 pad0[2];
     s8 unk2;
@@ -44,6 +48,7 @@ typedef struct {
     s8 unk6;
     s8 unk7;
 } Info;
+#endif
 
 typedef struct {
     u8 pad0[8];
@@ -52,7 +57,9 @@ typedef struct {
 
 extern Ring D_800A10E4;
 extern Game D_800A9478;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_800A84F8, the rows that the N64 reaches as D_800A84F0.unk8 */
 extern Infos D_800A84F0;
+#endif
 extern u32 D_80156960;
 extern void *D_80158328;
 
@@ -99,9 +106,16 @@ void func_80126624_ovl3(Gfx **arg0, Part *arg1) {
         n = D_800A9478.unk112 - 2;
     }
     bit = (cur == D_800A9478.unk112 - 1) << 8;
+#ifdef TARGET_PC
+    /* PC: D_800A84F0.unk8 is D_800A84F8, a variable of its own (port_decls.h). */
+    func_80126124_ovl3(&g, arg1, pos[2], D_800A84F8[D_800A9478.unk112 - 1].unk6, flags | bit);
+    for (; n >= 0; n--) {
+        p = &D_800A84F8[n];
+#else
     func_80126124_ovl3(&g, arg1, pos[2], D_800A84F0.unk8[D_800A9478.unk112 - 1].unk6, flags | bit);
     for (; n >= 0; n--) {
         p = &D_800A84F0.unk8[n];
+#endif
         func_80147A20_ovl3(&D_800A10E4.unk14, n, pos);
         GW(g++, 0xE7000000, 0);
         GW(g++, 0xFC5196A3, 0x112CFE7F);

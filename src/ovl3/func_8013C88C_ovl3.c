@@ -1,5 +1,17 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 1's files name the menus' screens D_80158360_ovl3 (they lie where overlay 2 has memory of its own);
+ * overlay 3 uses the same name, so both reach one variable. */
+#define D_80158360 D_80158360_ovl3
+#endif
 
+#ifdef TARGET_PC
+/* PC: the menus' screens, their entries and the entries' definitions are port_decls.h's MenuScreen, MenuEntry and
+ * MenuEntryDef, whose fields have the names of this file's views. */
+typedef MenuEntryDef ItemDef;
+typedef MenuEntry Part;
+typedef MenuScreen Menu;
+#else
 typedef struct {
     s16 unk0;
     s16 unk2;
@@ -35,6 +47,7 @@ typedef struct {
     s32 unk10;
     Part *unk14;
 } Menu;
+#endif
 
 typedef struct {
     s8 unk0;
@@ -50,9 +63,20 @@ typedef struct {
     Team unkD8[0x19];
 } S800BD4D0;
 
+#ifdef TARGET_PC
+/* PC: D_800BD4D0 is 0xD0 bytes; the rows at its +0xD8 are the variable D_800BD5A8 (as the developer boot's table). */
+extern Team D_800BD5A8[0x19];
+#else
 extern S800BD4D0 D_800BD4D0;
+#endif
+#ifdef TARGET_PC
+/* PC: D_80159338 and D_8014BC24 are no variables of their own: screen 13 of D_80158360, and row 33 of D_8014BA98. */
+#define D_80159338 (D_80158360[13])
+#define D_8014BC24 (&D_8014BA98[33])
+#else
 extern Menu D_80159338;
 extern u8 D_8014BC24[];
+#endif
 
 s32 func_8013C88C_ovl3(void) {
     Menu *m = &D_80159338;
@@ -65,7 +89,12 @@ s32 func_8013C88C_ovl3(void) {
     p->unk60 = 0x3400;
     p->unk4A &= 0xFFF0;
     for (i = 0; i < 0x19; i++) {
+#ifdef TARGET_PC
+        /* PC: D_800BD5A8 (see above) */
+        if (D_800BD5A8[i].unk2[0] == 0) {
+#else
         if (D_800BD4D0.unkD8[i].unk2[0] == 0) {
+#endif
             break;
         }
     }

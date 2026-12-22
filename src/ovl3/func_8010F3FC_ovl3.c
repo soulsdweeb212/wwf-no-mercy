@@ -5,7 +5,11 @@ typedef struct {
     s32 unk23C;
 } S800A84F0;
 
+#ifdef TARGET_PC /* PC: the s32 at D_800A84F0 + 0x23C is the variable D_800A872C (as func_800E91A0_ovl1) */
+extern s32 D_800A872C;
+#else
 extern S800A84F0 D_800A84F0;
+#endif
 extern s32 D_80147F40;
 extern s16 D_800457A4;
 extern s32 D_801581B0;
@@ -26,9 +30,17 @@ void func_8010F3FC_ovl3(void) {
     s32 song = 0xE;
     s32 fade;
 
+#ifdef TARGET_PC /* PC: D_800A872C, as above */
+    if (D_800A872C == 0x2A) {
+#else
     if (D_800A84F0.unk23C == 0x2A) {
+#endif
         song = 0xA;
+#ifdef TARGET_PC /* PC: D_800A872C, as above */
+    } else if (D_800A872C == 0x70) {
+#else
     } else if (D_800A84F0.unk23C == 0x70) {
+#endif
         D_80147F40++;
         song = 0x12;
     } else {

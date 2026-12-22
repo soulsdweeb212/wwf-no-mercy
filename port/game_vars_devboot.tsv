@@ -2763,8 +2763,7 @@ D_800A10CC	800A10CC	main.bss	8	8	4	zero	-	-
 D_800A10D4	800A10D4	main.bss	4	4	4	zero	-	-
 D_800A10D9	800A10D9	main.bss	7	7	1	zero	-	-
 D_800A10E0	800A10E0	main.bss	4	4	4	zero	-	-
-D_800A10E4	800A10E4	main.bss	30	30	10	zero	-	-
-D_800A1114	800A1114	main.bss	4	4	4	zero	-	-
+D_800A10E4	800A10E4	main.bss	4c	4c	10	zero	-	-
 D_800A1130	800A1130	main.bss	2c90	2c90	10	zero	-	-
 D_800A3DC0	800A3DC0	main.bss	71	71	10	zero	-	-
 D_800A3E31	800A3E31	main.bss	1	1	1	zero	-	-

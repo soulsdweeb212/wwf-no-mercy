@@ -65,7 +65,12 @@ typedef struct {
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
+#ifdef TARGET_PC
+/* PC: the teams at +0xD8 of D_800BD4D0 are D_800BD5A8, a variable of its own (as func_800E430C_ovl1 names it). */
+extern Team D_800BD5A8[];
+#else
 extern Unk800BD4D0 D_800BD4D0;
+#endif
 extern Vtx *D_80158328;
 extern u16 D_801480FC[];
 extern u16 D_8014810C[];
@@ -96,7 +101,12 @@ void func_8012C85C_ovl3(Gfx **arg0, Part *arg1, s32 arg2, s32 arg3) {
 
     g = *arg0;
     p = arg1->unk68->unk4;
+#ifdef TARGET_PC
+    /* PC: team arg2 of D_800BD5A8, as above. */
+    team = &D_800BD5A8[arg2];
+#else
     team = &D_800BD4D0.unkD8[arg2];
+#endif
     func_8011BD60_ovl3(g++, 0, arg1->unk56);
     func_8000A3B8(&g);
     if (team->unk2[0] == 0) {

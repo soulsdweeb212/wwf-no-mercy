@@ -84,7 +84,12 @@ extern s8 D_8014FFF0[];
 extern s8 D_80150000[];
 extern u8 D_8014FA0C[][6];
 extern s32 D_800F2954;
+#ifdef TARGET_PC
+/* PC: D_80158155 is byte 1 of D_80158154 (s8 [6], port_decls.h; a name inside another object). */
+#define D_80158155 (D_80158154[1])
+#else
 extern s8 D_80158155;
+#endif
 
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 and func_8012E218_ovl3 */
 s32 func_801091F0_ovl3(void);

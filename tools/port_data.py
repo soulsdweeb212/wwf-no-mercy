@@ -85,9 +85,10 @@ from port_calls import Failure, plural                                          
 from port_shapes import ANY, AUTO, F, GFX, P, RAW, VERTEX, VTX, ZERO, Address, Arr                   # noqa: E402
 
 # ---- The port's choices ---------------------------------------------------------------------------------------------
-# Two names stand on the PC for tables that the N64's code reaches from an address before them (docs/port.md, "Names
-# inside other objects").
-MOVED = {"D_80143CE6": 0x80144670, "D_80143D32": 0x801446BC}
+# Three names stand on the PC for tables that the N64's code reaches from an address before them (docs/port.md, "Names
+# inside other objects"). D_8014FD38 (wave C2-data): func_8012F344_ovl3 indexes it by the kind of match, 0x10 to 0x15;
+# its six addresses start 0x40 bytes after the name, where the ROM's data before them is the lists they point to.
+MOVED = {"D_80143CE6": 0x80144670, "D_80143D32": 0x801446BC, "D_8014FD38": 0x8014FD78}
 
 # What the port defines by hand, with its size in bytes on the N64 and on the PC.
 PORT_DEFINES = {
@@ -97,12 +98,16 @@ PORT_DEFINES = {
     "D_800BD960": (0x1C000, 0x1C000),    # the memory that func_80003420 gives to the music library
     "D_8038F800": (0x38400, 0x38400),    # the two frame buffers: 480 x 240 pixels of 2 bytes
     "D_803C7C00": (0x38400, 0x38400),
+    "D_8016B920_ovl3": (8, 8),           # overlay 3's four u16 at 0x8016B920, past its memory, where the N64 finds
+                                         # what overlay 4 left there (port_decls.h); the port keeps four zeros
+                                         # (decided 2026-12-22: as wave C1 made it, for now)
 }
 
 # Names in the port's choices (PORT_DEFINES, SIZES, LAYOUTS, MOVED) that only files beyond the developer match use, so
-# the set "match" does not count them as unused: D_8000030C (overlay 2's func_80106944_ovl2 reads it) and D_8012E560
-# (overlay 2's func_8011209C_ovl2 draws it).
-CHOICES_BEYOND_MATCH = frozenset({"D_8000030C", "D_8012E560"})
+# the set "match" does not count them as unused: D_8000030C (overlay 2's func_80106944_ovl2 reads it), D_8012E560
+# (overlay 2's func_8011209C_ovl2 draws it), D_8014FD38 and D_8016B920_ovl3 (overlay 3's func_8012F344_ovl3 and
+# func_8010A19C_ovl3).
+CHOICES_BEYOND_MATCH = frozenset({"D_8000030C", "D_8012E560", "D_8014FD38", "D_8016B920_ovl3"})
 
 # Variables of the main program's code that lie in the overlays' zeroed memory, where whichever overlay is loaded has
 # its BSS, so that each memory configuration puts them in another overlay's BSS. The port keeps one variable for each
@@ -598,7 +603,7 @@ class Data:
                 self.elsewhere.add(n)
                 continue
             if n in PORT_DEFINES:
-                a = int(n[2:], 16)
+                a = int(n[2:10], 16)       # (the address's digits, also of a name with an overlay's mark)
             elif a is None or self.rom.section(a) is None:
                 self.problem(f"{n}: no address in the game's data. {self._users(n)}")
                 continue
@@ -836,8 +841,10 @@ class Data:
 
     def _describe(self, o: Object, shape) -> None:
         limit = self._limit(o.address) - o.address
-        if shape == GFX:
-            count = self._walk(o.address, o.name)
+        if shape == GFX or isinstance(shape, Arr) and shape.elem == GFX:
+            # Arr(n, GFX): a list of exactly n commands, which no command ends (overlay 1's one-command D_800F3930,
+            # whose next object starts right behind it; wave C2-data).
+            count = self._walk(o.address, o.name, None if shape == GFX else shape.count)
             o.shape, o.size, o.why = (GFX, count), count * 8, "the commands of the list"
         else:
             elem, count = (shape.elem, shape.count) if isinstance(shape, Arr) else (shape, 1)
@@ -937,8 +944,8 @@ class Data:
     def _plausible(self, w: int) -> bool:
         return w == 0 or self.rom.section(w) is not None or self._code(w)
 
-    def _walk(self, a: int, where: str) -> int:
-        """The commands of a display list, and claims for what they load."""
+    def _walk(self, a: int, where: str, length: int | None = None) -> int:
+        """The commands of a display list, and claims for what they load; with `length`, exactly that many commands."""
         n = 0
         while True:
             w0, w1 = self.rom.word(a + 8 * n), self.rom.word(a + 8 * n + 4)
@@ -960,7 +967,7 @@ class Data:
                 raise Failure(f"{here}: sets a segment, which this tool does not describe")
             elif op not in (0x00, 0x02, 0x05, 0x06, 0x07) and op < 0xD7:
                 raise Failure(f"{here}: 0x{op:02X} is no command that this tool knows")
-            if op == 0xDF or op == 0xDE and (w0 >> 16) & 0xFF == 1:
+            if op == 0xDF or op == 0xDE and (w0 >> 16) & 0xFF == 1 or n == length:
                 return n
 
     def _place(self) -> None:
@@ -1278,7 +1285,7 @@ class Data:
                         self.rows.append((self.decomp.function_vram[real], name, real))
         for name, (n64, pc) in PORT_DEFINES.items():
             if name in self.used:
-                o = Object(name, int(name[2:], 16), n64, "PORT_DEFINES")
+                o = Object(name, int(name[2:10], 16), n64, "PORT_DEFINES")
                 o.section, o.kind, o.pc_size = "other", "port", pc
                 o.align = max([align_of(t[0], 8) for t in self.types[name]] + [1])
                 self.objects[o.address] = o
@@ -1638,14 +1645,14 @@ def run_configurations(a, root: Path, facts: list, tables, configurations: list)
                 print(f"port_data: in {label}:")
                 explain(d, name)
     used = set().union(*(d.address for _, d in parts))
+    # A choice or description for a variable that only files outside this set use (overlay 3's, read with the set
+    # "devboot") is for another set, not stale: stale is a name that no game file uses at all.
+    anywhere = names_in_game_files(root)
     extra = [f"{what} names {name}, which no file uses" for table, what in
              ((SIZES, "SIZES"), (LAYOUTS, "LAYOUTS"), (MOVED, "MOVED"), (PORT_DEFINES, "PORT_DEFINES"),
               (OVERLAYS_BSS, "OVERLAYS_BSS"))
-             for name in table if name not in used and not (what == "PORT_DEFINES" and any(name in d.used
-                                                                                         for _, d in parts))]
-    # A description of a variable that only files outside this set use (overlay 3's tables, read with the set
-    # "devboot") is for another set, not stale: stale is a name that no game file uses at all.
-    anywhere = names_in_game_files(root)
+             for name in table if name not in used and name not in anywhere
+             and not (what == "PORT_DEFINES" and any(name in d.used for _, d in parts))]
     extra += [f"tools/port_tables.py describes {name}, which is no variable in the ROM's data that the files use"
               for name in [*tables.TABLES, *tables.DISPLAY_LISTS] if name not in used and name not in anywhere]
     extra += [f"NARROW names {name} in {file}, which no file of the program uses" for name, file in NARROW

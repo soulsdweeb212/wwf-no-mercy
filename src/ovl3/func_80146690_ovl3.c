@@ -28,7 +28,13 @@ typedef struct {
     u16 unk1A;
 } Pad;
 
+#ifdef TARGET_PC
+/* PC: the u16 that this file reads at D_8009EDB0 + 0x1A is the buttons pressed of port 3 of the main program's
+ * PadRecord D_8009EDA0[4] (0x10 + 0x1A = 3 * 0xC + 6). */
+extern PadRecord D_8009EDA0[4];
+#else
 extern Pad D_8009EDB0;
+#endif
 extern s32 D_80151550;
 extern Ent *D_80151508[];
 extern Ent *D_8015152C[];
@@ -44,9 +50,16 @@ void func_80146690_ovl3(Gfx **arg0, void **arg1, Arg *arg2) {
     void *v = *arg1;
 
     GW(g++, 0xFA000000, arg2->unkF);
+#ifdef TARGET_PC
+    /* PC: D_8009EDA0[3].pressed, as above. */
+    if (D_8009EDA0[3].pressed & 0x2000) {
+        D_80151550 ^= 1;
+    }
+#else
     if (D_8009EDB0.unk1A & 0x2000) {
         D_80151550 ^= 1;
     }
+#endif
     func_80146800_ovl3(&g, &v, D_80151508[arg2->unk4], D_801511C0[0], D_80151454[0], 0, D_80151550, arg2);
     if (arg2->unk8 != 0) {
         func_80146800_ovl3(&g, &v, D_8015152C[arg2->unk8], D_801513C0[0], D_801514DC[0], 1, D_80151550, arg2);

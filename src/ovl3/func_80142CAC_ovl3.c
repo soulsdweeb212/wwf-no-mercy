@@ -1,9 +1,15 @@
 #include "common.h"
 #ifdef TARGET_PC
-/* PC: overlay 1's files name this overlay 3 variable D_8015B9E0_ovl3 (it lies where overlay 2 has memory of its
- * own); overlay 3 uses the same name, so both reach one variable. */
+/* PC: overlay 1's files name these overlay 3 variables D_80158360_ovl3 and D_8015B9E0_ovl3 (they lie where overlay 2
+ * has memory of its own); overlay 3 uses the same names, so both reach one variable each. */
+#define D_80158360 D_80158360_ovl3
 #define D_8015B9E0 D_8015B9E0_ovl3
-#endif
+/* PC: the menus' screens, their entries and the entries' definitions are port_decls.h's MenuScreen, MenuEntry and
+ * MenuEntryDef, whose fields have the names of this file's views (but for the union at +0x74, below). */
+typedef MenuEntryDef ItemDef;
+typedef MenuEntry Part;
+typedef MenuScreen Menu;
+#else
 
 typedef struct {
     s16 unk0;
@@ -62,6 +68,7 @@ typedef struct {
     Part *unk14;
     u8 pad18[0x120];
 } Menu;
+#endif
 
 typedef struct {
     u8 unk0[4];
@@ -82,7 +89,12 @@ void func_80141EA4_ovl3(s32);
 void func_801425B8_ovl3(Part *);
 void func_801426D8_ovl3(Part *);
 s32 func_80142BA0_ovl3(Part *, s32);
+#ifdef TARGET_PC
+/* PC: D_8015AB98 is no variable of its own: it is screen 33 of D_80158360. */
+#define D_8015AB98 (D_80158360[33])
+#else
 extern Menu D_8015AB98;
+#endif
 extern Row D_8014F7AC[];
 extern u8 D_80106268[];
 #ifndef TARGET_PC /* on PC, port_decls.h declares D_80106638, a PadRecord: this file's Pad.unk6 is its pressed */
@@ -110,7 +122,12 @@ s32 func_80142CAC_ovl3(void) {
             func_801425B8_ovl3(p);
             return D_800457A4;
         }
+#ifdef TARGET_PC
+        /* PC: MenuEntry names this file's u.unk74 (the bytes from +0x74) text74. */
+        colours = p->text74;
+#else
         colours = p->u.unk74;
+#endif
         c = colours[p->unk4C];
         for (i = 0, n = 0; i < 6; i++) {
             n += (p->unk62 >> i) & 1;
@@ -182,7 +199,12 @@ s32 func_80142CAC_ovl3(void) {
     } else if (D_8015AB98.unk4 == 9) {
         row = &D_8014F7AC[p->unk60 & 0xFF];
         if (row->unk4 >= 2 && (D_80106638.unk8 & 0x330)) {
+#ifdef TARGET_PC
+            /* PC: MenuEntry names this file's u.s.unk74 to u.s.unk7C unk74 to unk7C. */
+            old = p->unk78;
+#else
             old = p->u.s.unk78;
+#endif
             /* i is not set on this path, as in the ROM */
 #ifdef TARGET_PC
             /* PC: this path reads i before anything sets it: on the N64 the register s1 as the caller left it. Nothing
@@ -191,6 +213,18 @@ s32 func_80142CAC_ovl3(void) {
             port_fatal("func_80142CAC_ovl3: path 9 reads the caller's register s1, which the PC does not have");
 #endif
             do {
+#ifdef TARGET_PC
+                /* PC: unk78, as above. */
+                if (D_80106638.unk8 & 0x220) {
+                    if (--p->unk78 < 0) {
+                        p->unk78 = row->unk4 - 1;
+                    }
+                } else {
+                    if (++p->unk78 >= row->unk4) {
+                        p->unk78 = 0;
+                    }
+                }
+#else
                 if (D_80106638.unk8 & 0x220) {
                     if (--p->u.s.unk78 < 0) {
                         p->u.s.unk78 = row->unk4 - 1;
@@ -200,13 +234,24 @@ s32 func_80142CAC_ovl3(void) {
                         p->u.s.unk78 = 0;
                     }
                 }
+#endif
             } while ((i & 0xFF) == 0);
+#ifdef TARGET_PC
+            /* PC: unk76 and unk78, as above. */
+            if (old != p->unk78) {
+                p->unk76 = i & 0xFF;
+                D_8015B9E0 = 0x40A;
+                func_80141284_ovl3(p, 8, ((u32)i >> 16) & 0xFF);
+                m->unk14[p->unk62].unk78 = p->unk78;
+            }
+#else
             if (old != p->u.s.unk78) {
                 p->u.s.unk76 = i & 0xFF;
                 D_8015B9E0 = 0x40A;
                 func_80141284_ovl3(p, 8, ((u32)i >> 16) & 0xFF);
                 m->unk14[p->unk62].u.s.unk78 = p->u.s.unk78;
             }
+#endif
         } else if (func_80142BA0_ovl3(p, 8) != 0) {
             D_801507C8 = 0;
             D_8015B9E0 = 0x404;
@@ -215,6 +260,16 @@ s32 func_80142CAC_ovl3(void) {
             func_801425B8_ovl3(&m->unk14[10]);
             D_801507C8 = 0;
         }
+#ifdef TARGET_PC
+        /* PC: unk74 and unk78, as above. */
+        if (D_801507CC != p->unk4C + p->unk74 + (p->unk78 << 8)) {
+            if (++D_801507C8 >= 7) {
+                D_801507CC = p->unk4C + p->unk74 + (p->unk78 << 8);
+                func_80141EA4_ovl3(D_80106268[p->unk4C + p->unk74]);
+                D_801507C8 = -1;
+            }
+        }
+#else
         if (D_801507CC != p->unk4C + p->u.s.unk74 + (p->u.s.unk78 << 8)) {
             if (++D_801507C8 >= 7) {
                 D_801507CC = p->unk4C + p->u.s.unk74 + (p->u.s.unk78 << 8);
@@ -222,6 +277,7 @@ s32 func_80142CAC_ovl3(void) {
                 D_801507C8 = -1;
             }
         }
+#endif
     }
     return -1;
 }

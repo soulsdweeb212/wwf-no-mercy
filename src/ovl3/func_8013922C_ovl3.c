@@ -26,7 +26,12 @@ typedef struct {
 
 void bzero(void *, s32);
 void func_800E4218_ovl1(Career *);
+#ifdef TARGET_PC
+/* PC: the fields of D_800BD4D0 that this file uses lie behind its 0xD0 bytes: D_800BD5A8 (+0xD8, the 15 teams) is a variable of its own. */
+extern Team D_800BD5A8[15];
+#else
 extern S800BD4D0 D_800BD4D0;
+#endif
 extern Career D_80158170[];
 
 void func_8013922C_ovl3(s32 arg0) {
@@ -34,10 +39,18 @@ void func_8013922C_ovl3(s32 arg0) {
     s32 i;
 
     bzero(&D_80158170[arg0], sizeof(Career));
+#ifdef TARGET_PC
+    /* PC: the fields behind D_800BD4D0's 0xD0 bytes are variables of their own (see above). */
+    t = D_800BD5A8;
+    D_80158170[arg0].unk2C = 0xFF;
+    D_80158170[arg0].unk34 = 0xFF;
+    bzero(t, sizeof(D_800BD5A8));
+#else
     t = D_800BD4D0.unkD8;
     D_80158170[arg0].unk2C = 0xFF;
     D_80158170[arg0].unk34 = 0xFF;
     bzero(t, sizeof(D_800BD4D0.unkD8));
+#endif
     for (i = 0; i < 15; i++, t++) {
         t->unk0 = -1;
     }

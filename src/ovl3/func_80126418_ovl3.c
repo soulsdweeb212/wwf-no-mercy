@@ -7,6 +7,10 @@ typedef struct {
     s16 unk6;
 } Edge;
 
+#ifdef TARGET_PC
+/* PC: Info is a row of D_800A84F8, port_decls.h's SaveEntry. */
+typedef SaveEntry Info;
+#else
 typedef struct {
     u8 pad0[2];
     s8 unk2;
@@ -14,6 +18,7 @@ typedef struct {
     s8 unk6;
     s8 unk7;
 } Info;
+#endif
 
 #ifdef TARGET_PC
 /* PC: func_80126124_ovl3 takes the cursor as a Gfx pointer and the part as a pointer, as its definition does. */

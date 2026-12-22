@@ -1,7 +1,8 @@
 #include "common.h"
 #ifdef TARGET_PC
-/* PC: overlay 1's files name this overlay 3 variable D_8015832C_ovl3 (it lies where overlay 2 has memory of its
- * own); overlay 3 uses the same name, so both reach one variable. */
+/* PC: overlay 1's files name these overlay 3 variables D_80158360_ovl3 and D_8015832C_ovl3 (they lie where overlay 2
+ * has memory of its own); overlay 3 uses the same names, so both reach one variable each. */
+#define D_80158360 D_80158360_ovl3
 #define D_8015832C D_8015832C_ovl3
 #endif
 
@@ -21,18 +22,31 @@ typedef struct {
     s8 unk24BD;
 } S800A1974;
 
+#ifdef TARGET_PC
+/* PC: the entries are port_decls.h's MenuEntry. D_80158FA4 is +0x14 of screen 10 of D_80158360, the address of its
+ * entries (docs/port.md, "Names inside other objects"). */
+typedef MenuEntry Part;
+#define D_80158FA4 (D_80158360[10].unk14)
+#else
 typedef struct {
     u8 pad0[0x4C];
     s8 unk4C;
 } Part;
+#endif
 
 extern s16 D_800457A4;
 extern s16 D_800457A6;
 extern s32 D_80158344;
+#ifndef TARGET_PC /* on PC, a field of D_80158360 (above) */
 extern Part *D_80158FA4;
+#endif
 extern S800A10E4 D_800A10E4;
 extern S800A945C D_800A945C;
+#ifdef TARGET_PC /* PC: the s8 at D_800A1974 + 0x24BD is the variable D_800A3E31 (D_800A1974 ends at + 0x244C) */
+extern s8 D_800A3E31;
+#else
 extern S800A1974 D_800A1974;
+#endif
 extern s16 D_8015832C;
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 */
 s32 func_801091F0_ovl3(void);
@@ -84,7 +98,11 @@ s32 func_8010A2E8_ovl3(void) {
 
             func_8012D2EC_ovl3(q->unk4);
             r = q->unk4;
+#ifdef TARGET_PC /* PC: D_800A3E31, as above */
+            D_800A3E31 = -r;
+#else
             D_800A1974.unk24BD = -r;
+#endif
             q->unk5 = q->unk4 - 2;
             break;
         }

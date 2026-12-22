@@ -1,5 +1,10 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the records are port_decls.h's MenuEntry and MenuEntryDef. */
+typedef MenuEntryDef Info;
+typedef MenuEntry Man;
+#else
 typedef struct {
     u8 pad0[0xE];
     u8 unkE;
@@ -14,6 +19,7 @@ typedef struct {
     u8 pad60[4];
     Info *unk64;
 } Man;
+#endif
 
 s32 func_80107968_ovl3(Man *arg0, s32 arg1) {
     switch (arg0->unk64->unkF & 0xF) {

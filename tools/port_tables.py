@@ -297,22 +297,135 @@ BEYOND_MATCH_DISPLAY_LISTS += [
 ]
 
 # Overlay 3's data and the menus' other tables (wave C2, group A)
+# The definition of a menu entry (port_decls.h's MenuEntryDef, 0x16 bytes): x, y, a 16-bit number, four bytes, two
+# 16-bit numbers, two bytes, three 16-bit numbers.
+MENU_ENTRY_DEF = [2, 2, 2, 1, 1, 1, 1, 2, 2, 1, 1, 2, 2, 2]
+# A picture of func_80116194_ovl3's lists: an id, x, y, width, height and flags; a list ends with an id of 0, whose
+# row is read too.
+MENU_PICTURE = [2, 2, 2, 2, 2, 2]
 BEYOND_MATCH_TABLES.update({
+    # func_80108B10_ovl3 hands row 0 to overlay 1's func_800E18E4_ovl1: the menus' camera moves, as overlay 2's
+    # D_80124148 (six lists of keys and the two camera places it goes between), up to a row whose address is 0.
+    "D_800F5CF0": Arr(ZERO, [P(Arr(6, P(Arr(AUTO, CAMERA_KEY)))), 2, 2]),
+    # func_801067B4_ovl3: the definitions of the 0x2B screens (port_decls.h's MenuScreenDef): the address of the
+    # screen's entry definitions and their count, a byte (the lists follow one another, each as long as its count).
+    "D_8014DFC8": Arr(0x2B, [P(Arr(AUTO, MENU_ENTRY_DEF)), 1, 1, 1, 1]),
+    # func_80116194_ovl3: ten lists of pictures, by D_800BD5A0 (D_800BD4D0 + 0xD0); the words after the ten are no
+    # addresses.
+    "D_801497FC": Arr(10, P(Arr(AUTO, MENU_PICTURE))),
+    # Overlay 1's display list of one command (G_SPNOOP; the next object starts right behind it), which
+    # func_801067B4_ovl3, func_80107498_ovl3 and func_801087B8_ovl3 give a hidden draw node: Arr(1, GFX) is exactly one
+    # command (tools/port_data.py, Data._describe).
+    "D_800F3930": Arr(1, GFX),
 })
-BEYOND_MATCH_DISPLAY_LISTS += []
+# Overlay 3's display lists that port_decls.h declares in this group's sections: D_80148E10 (func_80117CCC_ovl3) and
+# D_8014A568 (func_80116194_ovl3).
+BEYOND_MATCH_DISPLAY_LISTS += ["D_80148E10", "D_8014A568"]
 
 # Overlay 3's data and the menus' other tables (wave C2, group B)
+# A point of a menu part's box (port_decls.h's MenuPoint): x, y, s, t.
+MENU_POINT = [2, 2, 2, 2]
+# A quad of func_80118070_ovl3 (port_decls.h's MenuQuad): its four corners.
+MENU_QUAD = Arr(4, MENU_POINT)
+# A tab of a menu screen's top line (func_80118F78_ovl3's Tab): its name (0x20 bytes of text), x, an id, the addresses
+# of the eight numbers (four corners) of its chosen and its other shape, and the name's width.
+MENU_TAB = [Arr(0x20, 1), 4, 4, P(Arr(8, 4)), P(Arr(8, 4)), 4]
+# An entry of a list of func_80128D2C_ovl3 and func_80128A3C_ovl3 (their Item): an id that func_801288B4_ovl3 looks
+# for, and two more numbers.
+MENU_ITEM = [2, 2, 2]
 BEYOND_MATCH_TABLES.update({
+    # func_80118424_ovl3 hands func_80118070_ovl3 one of five lists of quads (port_decls.h's MenuQuadList): a count
+    # and the address of the quads, as many as the count (1, 2, 3, 4 and 4; the lists lie back to back before the
+    # table).
+    "D_80149030": [[4, P(Arr(n, MENU_QUAD))] for n in (1, 2, 3, 4, 4)],
+    # func_80118F78_ovl3: the tabs of five screens (5, 6, 3, 5 and 2 of them, as its switch counts).
+    "D_80149924": Arr(5, MENU_TAB),
+    "D_80149A28": Arr(6, MENU_TAB),
+    "D_80149B60": Arr(3, MENU_TAB),
+    "D_80149BFC": Arr(5, MENU_TAB),
+    "D_80149D00": Arr(2, MENU_TAB),
+    # func_80123588_ovl3: 14 addresses of lists of points (port_decls.h), entry 0 none; func_80122FBC_ovl3 and
+    # func_8011C5D4_ovl3 read the first two points of a list.
+    "D_8014BE64": Arr(14, P(Arr(AUTO, MENU_POINT))),
+    # func_8012A648_ovl3: three pages (its Page), each the address of pairs of 16-bit numbers (the first two pages
+    # six, the third five, up to the table), a picture's id and one more number.
+    "D_8014E194": Arr(3, [P(Arr(AUTO, [2, 2])), 2, 2]),
+    # func_801293F4_ovl3: the addresses of six texts of overlay 3's data (port_decls.h).
+    "D_8014E1F4": Arr(6, P(BYTES)),
+    # func_80128D2C_ovl3 and func_80128A3C_ovl3: 41 lists (their ItemList) up to D_8014F7AC: the address of the
+    # entries, a text's code and the count of entries.
+    "D_8014F664": Arr(41, [P(Arr(AUTO, MENU_ITEM)), 2, 2]),
 })
-BEYOND_MATCH_DISPLAY_LISTS += []
+BEYOND_MATCH_DISPLAY_LISTS += [
+    # Overlay 3's lists that this part calls (port_decls.h, "Overlay 3, the menus: functions 0x80118424 to
+    # 0x80122978"): the frame of a menu screen (func_80119F1C_ovl3; D_8014A360 loads four vertices of overlay 3's
+    # data), the combiner of 4-bit pictures (func_8011851C_ovl3, func_801189A8_ovl3), a box's frame
+    # (func_8011EBB0_ovl3, func_8011ECC0_ovl3), the chosen mark's frame (func_80121BA0_ovl3) and the digits' modes
+    # (func_8011ED80_ovl3).
+    "D_80149FD8", "D_8014A010", "D_8014A048", "D_8014A080", "D_8014A110", "D_8014A148", "D_8014A180", "D_8014A1B8",
+    "D_8014A360", "D_8014A3B8", "D_8014A930", "D_8014E538", "D_8014FCD0",
+]
 
 # Overlay 3's data and the menus' other tables (wave C2, group C)
 BEYOND_MATCH_TABLES.update({
+    # func_80133988_ovl3: the entries of the options screens, twelve lists of entry codes (16 bits each), picked by bits
+    # 8 to 15 of func_80133308_ovl3's answer; it reads as many codes as the answer's low 8 bits say.
+    "D_8014FC18_ovl3": Arr(12, P(IDS)),
+    # func_8012F344_ovl3 (no caller found): for each kind of match 0x10 to 0x15 of D_800A8788 +0x1C4, a list of bytes,
+    # one for each place of the order. The N64 code names the table from 0x40 bytes before it; on the PC D_8014FD38 is
+    # the table itself (tools/port_data.py, MOVED).
+    "D_8014FD38": Arr(6, P(BYTES)),
+    # func_80133DF8_ovl3: the entries of screen 21 (D_80158360), 14 lists of entry codes (16 bits each), picked by bits 8
+    # to 15 of func_80133B34_ovl3's answer; it reads as many codes as the answer's low 8 bits say.
+    "D_80150D0C": Arr(14, P(IDS)),
 })
 BEYOND_MATCH_DISPLAY_LISTS += []
 
 # Overlay 3's data and the menus' other tables (wave C2, group D)
+# A point of a menu entry's box (port_decls.h's MenuPoint): x, y, s, t.
+MENU_BOX_POINT = [2, 2, 2, 2]
+# A position of the tournament bracket (func_80146800_ovl3's Pos): x and y; a block is the eight positions that one
+# line's two quads add to its corners.
+BRACKET_BLOCK = Arr(8, [4, 4])
+# A line of the bracket (func_80146800_ovl3's Ent): two corners as floats, its kind, its block, a light flag, and 1 when
+# another line of the list follows.
+BRACKET_LINE = [4, 4, 4, 4, 1, 1, 1, 1]
+# The path of an entrant through the lines (port_decls.h's MenuBracketPath): two counters, the number of steps, and
+# the steps, two line numbers each.
+BRACKET_PATH = [4, 4, 4, P(Arr(AUTO, [4, 4]))]
+# A match of the bracket (func_80147098_ovl3's Node): five numbers.
+BRACKET_MATCH = [4, 4, 4, 4, 4]
 BEYOND_MATCH_TABLES.update({
+    # The looks of the menus' entries (port_decls.h's MenuEntryStyle), which an entry's +0x68 points to: a display
+    # list called after the entry (func_80106B14_ovl3) or 0, the points of its box (func_80122ABC_ovl3), and two
+    # numbers. Lists of points overlap; the next table starts at D_8014BE64.
+    "D_8014BA98": Arr(81, [P(GFX), P(Arr(AUTO, MENU_BOX_POINT)), 2, 2]),
+    # func_80146180_ovl3: the texture of each of the ten versions of D_80156D68's model, one 16-bit picture id each,
+    # which it hands to func_80010314 (count 1).
+    "D_80150984": Arr(10, P(IDS)),
+    # The settings with choices (port_decls.h's MenuChoiceRow): the text id of each choice, their count, two pairs of
+    # box corners (func_8012412C_ovl3 reads points 0 to 3), and two floats. Row 7 is 0.
+    "D_80150AA0": Arr(22, [P(IDS), 2, P(Arr(AUTO, MENU_BOX_POINT)), 4, 4]),
+    # func_80146800_ovl3 and func_801472C4_ovl3: the corner offsets of a line for each of its four kinds.
+    "D_80151070": Arr(4, P(BRACKET_BLOCK)),
+    # func_80146690_ovl3 and func_80146AF0_ovl3 hand only entry 0 on: the blocks of the first and the second side's
+    # lines of kind 0 and 1 (D_801511C0, D_801513C0: five blocks, the lines' block 0 to 4) and of kind 2 and 3
+    # (D_80151454, D_801514DC: two blocks). The other entries point to the later blocks of the same data.
+    "D_801511C0": [P(Arr(5, BRACKET_BLOCK)), P(ANY), P(ANY), P(ANY), P(ANY)],
+    "D_801513C0": [P(Arr(5, BRACKET_BLOCK)), P(ANY), P(ANY), P(ANY), P(ANY)],
+    "D_80151454": [P(Arr(2, BRACKET_BLOCK)), P(ANY)],
+    "D_801514DC": [P(Arr(2, BRACKET_BLOCK)), P(ANY)],
+    # The lines of the bracket's first and second side for each number of entrants on that side (D_8015155C,
+    # D_80151560; the first three or four entries are 0). A list ends with a line whose last byte is not 1.
+    "D_80151508": Arr(9, P(Arr(AUTO, BRACKET_LINE))),
+    "D_8015152C": Arr(9, P(Arr(AUTO, BRACKET_LINE))),
+    # The paths of the entrants for each number of entrants on the first side, k: k rows (func_80147098_ovl3 and
+    # func_801472C4_ovl3 read row n for n below k; entries 0 to 2 are 0).
+    "D_801511D4": [P(Arr(max(k, 1), BRACKET_PATH)) for k in range(9)],
+    # The matches for each number of entrants n (D_80151558): n - 1 rows (func_80147040_ovl3 copies them from
+    # D_8015123C's list to D_801511F8's; entries 0 to 2 are 0).
+    "D_801511F8": [P(Arr(max(k - 1, 1), BRACKET_MATCH)) for k in range(17)],
+    "D_8015123C": [P(Arr(max(k - 1, 1), BRACKET_MATCH)) for k in range(17)],
 })
 BEYOND_MATCH_DISPLAY_LISTS += []
 

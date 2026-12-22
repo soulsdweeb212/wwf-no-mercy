@@ -1,5 +1,13 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the entry, its look (a row of D_8014BA98) with its box's points, and its draw node are port_decls.h's
+ * MenuEntry, MenuEntryStyle, MenuPoint and MenuDrawNode. */
+typedef MenuPoint Pos;
+typedef MenuEntryStyle Sub;
+typedef MenuEntry Part;
+typedef MenuDrawNode Node;
+#else
 typedef struct {
     s16 x;
     s16 y;
@@ -32,6 +40,7 @@ typedef struct {
     u8 pad0[0xE0];
     Vtx unkE0[4];
 } Node;
+#endif
 
 typedef struct {
     s32 min;

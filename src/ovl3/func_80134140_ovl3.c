@@ -23,16 +23,34 @@ extern Unk800A9478 D_800A9478;
 
 typedef struct {
     u8 pad0[8];
+#ifdef TARGET_PC
+    /* PC: the 12 option values (D_800AA044 holds a copy); the variable ends at D_80091CB4. */
+    u8 unk8[12];
+#else
     u8 unk8[0x20];
+#endif
 } Unk80091CA0;
 
+#ifdef TARGET_PC
+/* PC: the twelve bytes at +0x70 of D_800A9FD4 are port_decls.h's D_800AA044 (u8 [12]), a variable of its own;
+ * this view of them keeps the N64 names of the fields (below). */
+typedef struct {
+    u8 unk70[12];
+} S800AA044;
+#else
 typedef struct {
     u8 pad0[0x70];
     u8 unk70[12];
 } Unk800A9FD4;
+#endif
 
 extern Unk80091CA0 D_80091CA0;
+#ifdef TARGET_PC
+/* PC: the view of D_800AA044's twelve bytes (above). */
+#define D_800A9FD4 (*(S800AA044 *)D_800AA044)
+#else
 extern Unk800A9FD4 D_800A9FD4;
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 */
 s32 func_801091F0_ovl3(void);
 #endif

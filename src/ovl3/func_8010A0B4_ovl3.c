@@ -17,6 +17,10 @@ typedef struct {
 
 extern Game D_800A9478;
 
+#ifdef TARGET_PC
+/* PC: the rows of D_800A84F8 are port_decls.h's SaveEntry. */
+typedef SaveEntry Res;
+#else
 typedef struct {
     u8 unk0;
     u8 unk1;
@@ -25,6 +29,7 @@ typedef struct {
     s16 unk4;
     s16 unk6;
 } Res;
+#endif
 
 typedef struct {
     u8 pad0[8];
@@ -32,7 +37,11 @@ typedef struct {
 } S800A84F0;
 
 void func_80109FF4_ovl3(Res *, s32);
+#ifdef TARGET_PC /* PC: D_800A84F0 is 8 bytes, before the rows D_800A84F8 (port_decls.h) */
+extern SaveEntry D_800A84F0;
+#else
 extern S800A84F0 D_800A84F0;
+#endif
 
 s32 func_8010A0B4_ovl3(s32 arg0, s32 arg1, s32 arg2) {
     s32 n;
@@ -57,6 +66,14 @@ s32 func_8010A0B4_ovl3(s32 arg0, s32 arg1, s32 arg2) {
             arg2 = 1;
         }
     }
+#ifdef TARGET_PC
+/* PC: the N64 hands func_80109FF4_ovl3 row n of D_800A84F8 (asm: D_800A84F0 + 8 + 8n). n is -1, the 8 bytes before
+ * the rows, D_800A84F0 itself, and it writes a row's fields there; the PC does the same to D_800A84F0. */
+    Res *row = n < 0 ? &D_800A84F0 : &D_800A84F8[n];
+
+    func_80109FF4_ovl3(row, arg2);
+#else
     func_80109FF4_ovl3(&D_800A84F0.unk8[n], arg2);
+#endif
     return arg2;
 }

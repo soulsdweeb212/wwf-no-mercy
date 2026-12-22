@@ -81,7 +81,12 @@ typedef struct {
 } Rule;
 
 extern Rule *D_8015B928;
+#ifdef TARGET_PC
+/* PC: D_80158159 is byte 5 of D_80158154 (s8 [6], port_decls.h; a name inside another object). */
+#define D_80158159 (&D_80158154[5])
+#else
 extern s8 D_80158159[];
+#endif
 
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_801091F0_ovl3 */
 s32 func_801091F0_ovl3(void);

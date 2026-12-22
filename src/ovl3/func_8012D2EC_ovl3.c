@@ -1,10 +1,17 @@
 #include "common.h"
 #ifdef TARGET_PC
-/* PC: overlay 1's files name this overlay 3 variable D_801581E8_ovl3 (it lies where overlay 2 has memory of its
- * own); overlay 3 uses the same name, so both reach one variable. */
+/* PC: overlay 1's files name these overlay 3 variables D_80158360_ovl3 and D_801581E8_ovl3 (they lie where overlay 2
+ * has memory of its own); overlay 3 uses the same names, so both reach one variable each. */
+#define D_80158360 D_80158360_ovl3
 #define D_801581E8 D_801581E8_ovl3
 #endif
 
+#ifdef TARGET_PC
+/* PC: the menus' screens and entries are port_decls.h's MenuScreen and MenuEntry, an entry's definition MenuEntryDef. */
+typedef MenuEntryDef ItemDef;
+typedef MenuEntry Part;
+typedef MenuScreen Menu;
+#else
 typedef struct {
     s16 unk0;
     s16 unk2;
@@ -54,6 +61,7 @@ typedef struct {
     Part *unk14;
     u8 pad18[0x120];
 } Menu;
+#endif
 
 typedef struct {
     u16 unk0;
@@ -62,9 +70,11 @@ typedef struct {
     u8 pad4[8];
 } Slot;
 
+#ifndef TARGET_PC /* on PC, port_decls.h defines Stable, the rows of D_800A9990 */
 typedef struct {
     u8 pad0[0x38];
 } Stable;
+#endif
 
 typedef struct {
     u8 pad0[0x100];
@@ -85,7 +95,12 @@ typedef struct {
     s16 unk11E;
     s16 unk120;
     u8 pad122[2];
+#ifdef TARGET_PC
+    /* PC: port_decls.h's MatchRules.chosenRow: which row, as a number (MATCH_ROW_MAIN, MATCH_ROW_OVL3). */
+    s32 unk124;
+#else
     Stable *unk124;
+#endif
     Slot unk128[50];
     u8 unk380[16];
     u8 unk390[16];
@@ -108,9 +123,16 @@ typedef struct {
 } Career;
 
 extern Game D_800A9478;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80158360 */
 extern Menu D_80158360[];
+#endif
 extern Stable D_800A9990[];
+#ifdef TARGET_PC
+/* PC: the s32 at +0x18 of D_800BD930 (main's message queue, 0x18 bytes) is D_800BD948, a variable of its own. */
+extern s32 D_800BD948;
+#else
 extern Rumble D_800BD930;
+#endif
 extern Career D_800AA050;
 extern Save D_800A945C;
 extern s16 D_800457A4;
@@ -142,9 +164,19 @@ void func_8012D2EC_ovl3(s32 arg0) {
     D_800A9478.unk116 = 0;
     D_800A9478.unk118 = 0;
     D_800A9478.unk104 = 0;
+#ifdef TARGET_PC
+    /* PC: D_800BD948 (see above). */
+    D_800BD948 = 0;
+#else
     D_800BD930.unk18 = 0;
+#endif
     D_800457AC = 0;
+#ifdef TARGET_PC
+    /* PC: the chosen row is kept as a number: row n of D_800A9990 is MATCH_ROW_MAIN + n (port_decls.h). */
+    D_800A9478.unk124 = MATCH_ROW_MAIN + D_800A9478.unk10E;
+#else
     D_800A9478.unk124 = &D_800A9990[D_800A9478.unk10E];
+#endif
     func_8010B5A8_ovl3();
     m = &D_80158360[arg0];
     p = m->unk14;

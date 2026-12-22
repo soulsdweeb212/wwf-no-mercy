@@ -1,8 +1,9 @@
 #include "common.h"
 #ifdef TARGET_PC
-/* PC: overlay 1's files name these overlay 3 variables D_801581C0_ovl3, D_801581E8_ovl3, D_8015832C_ovl3 and
- * D_8015B9E0_ovl3 (they lie where overlay 2 has memory of its own); overlay 3 uses the same names, so both reach one
- * variable each. */
+/* PC: overlay 1's files name these overlay 3 variables D_80158360_ovl3, D_801581C0_ovl3, D_801581E8_ovl3,
+ * D_8015832C_ovl3 and D_8015B9E0_ovl3 (they lie where overlay 2 has memory of its own); overlay 3 uses the same names,
+ * so both reach one variable each. */
+#define D_80158360 D_80158360_ovl3
 #define D_801581C0 D_801581C0_ovl3
 #define D_801581E8 D_801581E8_ovl3
 #define D_8015832C D_8015832C_ovl3
@@ -51,7 +52,12 @@ typedef struct {
     s16 unk116;
     s16 unk118;
     u8 pad11A[0xA];
+#ifdef TARGET_PC
+    /* PC: port_decls.h's MatchRules.chosenRow: which row, as a number (MATCH_ROW_MAIN, MATCH_ROW_OVL3). */
+    s32 unk124;
+#else
     Row *unk124;
+#endif
     Slot unk128[50];
 } S800A9478;
 
@@ -75,16 +81,40 @@ typedef struct {
     s32 unk23C;
 } S800A84F0;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80158360, the screens (MenuScreen) */
 typedef struct {
     u8 pad0[0xA];
     s16 unkA;
     u8 padC[0x12C];
 } Menu;
+#endif
 
+#ifdef TARGET_PC
+/* PC: the words that the N64 reaches through views of the variables before them are variables of their own (as
+ * func_800E91A0_ovl1's PC version): D_8009ED0C + 0xC and + 0x10 are D_8009ED18 and D_8009ED1C, D_800A10CC + 8 is
+ * D_800A10D4, D_800A93C8 + 0x50 D_800A9418, D_800A9358 + 0x6C D_800A93C4 and D_800A84F0 + 0x23C D_800A872C. */
+extern s32 D_8009ED18;
+extern s32 D_8009ED1C;
+#else
+#ifdef TARGET_PC
+/* PC: the words that the N64 reaches through views of the variables before them are variables of their own (as
+ * func_800E91A0_ovl1's PC version): D_8009ED0C + 0xC and + 0x10 are D_8009ED18 and D_8009ED1C, D_800A10CC + 8 is
+ * D_800A10D4, D_800A93C8 + 0x50 D_800A9418, D_800A9358 + 0x6C D_800A93C4 and D_800A84F0 + 0x23C D_800A872C. */
+extern s32 D_8009ED18;
+extern s32 D_8009ED1C;
+#else
 extern S8009ED0C D_8009ED0C;
+#endif
+#endif
 extern s32 D_8015B9E0;
 extern s32 D_80106138;
+#ifdef TARGET_PC
+/* PC: the s32 at D_800BD930 + 0x18 is the variable D_800BD948 (D_800BD930 is the main program's message queue, which
+ * ends there). */
+extern s32 D_800BD948;
+#else
 extern S800BD930 D_800BD930;
+#endif
 extern s16 D_8015832C;
 extern s16 D_8015B7C8;
 extern s32 D_80104CFC;
@@ -101,16 +131,37 @@ extern s32 D_80147F2C;
 extern s32 D_801056D0;
 extern s8 D_801581E8;
 extern Row D_800A9990[];
+#ifdef TARGET_PC /* PC: D_800A10EC is the s32 at +8 of D_800A10E4 (pc_rules 3.8; as func_800ED958_ovl1) */
+extern s32 D_800A10E4[];
+#define D_800A10EC D_800A10E4[2]
+#else
 extern s32 D_800A10EC; /* D_800A10E4 + 8 */
+#endif
 extern s32 D_80097EC0;
+#ifdef TARGET_PC /* PC: variables of their own, as above */
+extern s32 D_800A10D4;
+extern s32 D_800A9418;
+extern s32 D_800A93C4;
+extern s32 D_800A872C;
+#else
+#ifdef TARGET_PC /* PC: variables of their own, as above */
+extern s32 D_800A10D4;
+extern s32 D_800A9418;
+extern s32 D_800A93C4;
+extern s32 D_800A872C;
+#else
 extern S800A10CC D_800A10CC;
 extern S800A93C8 D_800A93C8;
 extern S800A9358 D_800A9358;
 extern S800A84F0 D_800A84F0;
+#endif
+#endif
 extern s32 D_80158164;
 extern s32 D_8015B810;
 extern s32 D_801582C0;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80158360 */
 extern Menu D_80158360[];
+#endif
 extern s32 D_80106518;
 extern s8 D_800F2970;
 
@@ -140,9 +191,21 @@ void func_8010A458_ovl3(void) {
     s32 i;
 
     D_8015B9E0 = -1;
+#ifdef TARGET_PC /* PC: D_8009ED1C, as above */
+    D_8009ED1C = 3;
+#else
+#ifdef TARGET_PC /* PC: D_8009ED1C, as above */
+    D_8009ED1C = 3;
+#else
     D_8009ED0C.unk10 = 3;
+#endif
+#endif
     D_80106138 = 0;
+#ifdef TARGET_PC /* PC: the s32 at D_800BD930 + 0x18 is the variable D_800BD948 (above) */
+    D_800BD948 = 0;
+#else
     D_800BD930.unk18 = 0;
+#endif
     D_8015832C = 0;
     D_8015B7C8 = 1;
     D_80104CFC = 0;
@@ -171,7 +234,12 @@ void func_8010A458_ovl3(void) {
         D_800A9478.unk112 = 8;
         D_800A9478.unk100 = 0;
         D_800A9478.unk104 = 0;
+#ifdef TARGET_PC
+        /* PC: the chosen row is kept as a number: row n of D_800A9990 is MATCH_ROW_MAIN + n (port_decls.h). */
+        D_800A9478.unk124 = MATCH_ROW_MAIN + D_800A9478.unk10E;
+#else
         D_800A9478.unk124 = &D_800A9990[D_800A9478.unk10E];
+#endif
         for (i = 0; i < 50; i++) {
             D_800A9478.unk128[i].unk0 = -1;
         }
@@ -182,11 +250,27 @@ void func_8010A458_ovl3(void) {
         D_800A9478.unk10A = 8;
         D_800A10EC = 0;
     } else {
+#ifdef TARGET_PC /* PC: variables of their own, as above */
+        D_800A10D4 = 0;
+        D_800A9418 = 0;
+        D_800A93C4 = 0;
+        D_8009ED18 = 0;
+        D_800A872C = 0;
+#else
+#ifdef TARGET_PC /* PC: variables of their own, as above */
+        D_800A10D4 = 0;
+        D_800A9418 = 0;
+        D_800A93C4 = 0;
+        D_8009ED18 = 0;
+        D_800A872C = 0;
+#else
         D_800A10CC.unk8 = 0;
         D_800A93C8.unk50 = 0;
         D_800A9358.unk6C = 0;
         D_8009ED0C.unkC = 0;
         D_800A84F0.unk23C = 0;
+#endif
+#endif
         D_80158164 = -1;
         if (D_80097EC0 & 0x8000000) {
             D_801056D0 = 0;
@@ -211,9 +295,21 @@ void func_8010A458_ovl3(void) {
                 }
             } else {
                 D_800457A4 = func_8014000C_ovl3(func_8010B05C_ovl3());
+#ifdef TARGET_PC /* PC: variables of their own, as above */
+                D_800A872C = 0x5D;
+                D_800A9418 = -2;
+                D_8009ED18 = 0;
+#else
+#ifdef TARGET_PC /* PC: variables of their own, as above */
+                D_800A872C = 0x5D;
+                D_800A9418 = -2;
+                D_8009ED18 = 0;
+#else
                 D_800A84F0.unk23C = 0x5D;
                 D_800A93C8.unk50 = -2;
                 D_8009ED0C.unkC = 0;
+#endif
+#endif
                 D_80158360[D_800457A4].unkA = 1;
             }
         }

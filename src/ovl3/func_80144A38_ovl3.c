@@ -17,7 +17,15 @@ typedef struct {
 
 extern u16 D_80104D08[5];
 extern Game D_800A9478;
+#ifdef TARGET_PC
+/* PC: the backup of the match slots has the 40 slots (0x1E0 bytes) up to the next variable, D_80156B80. The N64
+ * copies 50 (0x258 bytes: sizeof of its declaration) both ways, so its last 10 slots go into the first 0x78 bytes of
+ * the result table D_80156B80, which func_80138D10_ovl3 fills anew before it is read; no code names slots 40 to 49
+ * (inferred: they hold nothing). */
+extern Slot D_801569A0[40];
+#else
 extern Slot D_801569A0[50];
+#endif
 extern s32 D_800BD948; /* = D_800BD930 + 0x18 */
 extern s32 D_8015B80C;
 s32 func_80137160_ovl3(s32);

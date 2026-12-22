@@ -6,6 +6,12 @@
 #define D_8015B9E0 D_8015B9E0_ovl3
 #endif
 
+#ifdef TARGET_PC
+/* PC: the records are port_decls.h's MenuEntry, MenuEntryDef and MenuScreen. */
+typedef MenuEntryDef ItemDef;
+typedef MenuEntry Part;
+typedef MenuScreen Menu;
+#else
 typedef struct {
     u8 pad0[0x12];
     s16 unk12;
@@ -20,9 +26,17 @@ typedef struct {
     s32 unk0;
     s16 unk4;
 } Menu;
+#endif
 
+#ifdef TARGET_PC
+/* PC: D_8010663E and D_80106640 are no variables of their own: fields of overlay 1's PadRecord D_80106638 (D_8010663E
+ * +0x06 and D_80106640 +0x08). */
+#define D_8010663E (D_80106638.pressed)
+#define D_80106640 (D_80106638.unk8)
+#else
 extern u16 D_8010663E;
 extern u16 D_80106640;
+#endif
 extern s16 D_800457A4;
 extern s16 D_8015832C;
 extern s16 D_8015B7C8;
