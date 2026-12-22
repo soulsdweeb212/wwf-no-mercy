@@ -1733,4 +1733,16 @@ u8 *func_8011BF34_ovl2(s32 id);                 /* PC definition */
 u8 *func_8011BF68_ovl2(s32 frame, s32 arg1);    /* PC definition */
 extern u8 *D_80152700;
 
+/* ---- Overlay 3, the menus: functions 0x80106760 to 0x80110254 (src/ovl3; wave C1 group 1) ---- */
+
+/* ---- Overlay 3, the menus: functions 0x801104A0 to 0x80118070 (src/ovl3; wave C1 group 2) ---- */
+
+/* ---- Overlay 3, the menus: functions 0x80118424 to 0x80122978 (src/ovl3; wave C1 group 3) ---- */
+
+/* ---- Overlay 3, the menus: functions 0x80122ABC to 0x8012CEE8 (src/ovl3; wave C1 group 4) ---- */
+
+/* ---- Overlay 3, the menus: functions 0x8012D2A0 to 0x8013ABD0 (src/ovl3; wave C1 group 5) ---- */
+
+/* ---- Overlay 3, the menus: functions 0x8013AE64 to 0x80147A20 (src/ovl3; wave C1 group 6) ---- */
+
 #endif /* PORT_DECLS_H */
