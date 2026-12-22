@@ -12,6 +12,12 @@ typedef struct {
     s16 unk16;
     u8 pad18[4];
 } Unk8014B6B8;
+#ifdef TARGET_PC
+/* PC: the path record's layout on the PC (port/game_vars_devboot.tsv, D_8014B6B8): the step at +0x18, 0x20 bytes a
+ * record. */
+_Static_assert(offsetof(Unk8014B6B8, unk14) == 0x18 && sizeof(Unk8014B6B8) == 0x20,
+               "Unk8014B6B8 follows D_8014B6B8's PC layout");
+#endif
 
 typedef struct {
     u8 pad0[0xC];

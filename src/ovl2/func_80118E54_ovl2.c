@@ -1,5 +1,10 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the record is port_decls.h's ScenePicture, whose node (port.h's SceneNode) is longer on the PC, so its fields
+ * lie further on; this file reads +0xEE and writes +0xE0 and +0xE2, which have the same names and types there. */
+typedef ScenePicture Unk80118E54;
+#else
 typedef struct {
     u8 pad0[0xE0];
     s16 unkE0;
@@ -7,6 +12,7 @@ typedef struct {
     u8 padE4[0xA];
     s16 unkEE;
 } Unk80118E54;
+#endif
 
 f32 func_80034EF0(f32);
 f32 func_80036460(f32);

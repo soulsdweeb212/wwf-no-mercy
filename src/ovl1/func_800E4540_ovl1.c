@@ -22,6 +22,11 @@ void func_800E4540_ovl1(void) {
         D_80090B94 = 99999990;
     }
     D_800F6134[0x6B83] = D_800A9350;
+#ifdef TARGET_PC
+    /* PC: the save image keeps the N64's byte order, so the word is written big-endian (func_800E451C_ovl1 reads it). */
+    WRITE_BE32(D_800F6134 + 0x6B84, D_80090B94);
+#else
     *(s32 *) (D_800F6134 + 0x6B84) = D_80090B94;
+#endif
     func_80004EE8();
 }

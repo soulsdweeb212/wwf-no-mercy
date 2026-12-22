@@ -31,20 +31,22 @@ extern void *D_80106140;
  *   - A free entry has key -1, data 0 and flags 0.
  */
 #ifdef TARGET_PC
-/* PC: the tables' entries are port_decls.h's MenuCacheEntry, whose key and data take 8 bytes each. */
+/* PC: the tables' entries are port_decls.h's MenuCacheEntry, whose key and data take 8 bytes each. The N64 walks both
+ * tables with one pointer; the PC gives each table a pointer of its own, so each one only ever points into its table. */
 void func_800DF1F0_ovl1(void) {
-    MenuCacheEntry *e;
+    MenuCacheEntry *cacheEntry;
+    MenuCacheEntry *rowEntry;
     s32 i;
 
-    for (e = D_80104D30, i = 0; i < 0x80; i++, e++) {
-        e->key = MENU_KEY_NONE;
-        e->flags = 0;
-        e->data = NULL;
+    for (cacheEntry = D_80104D30, i = 0; i < 0x80; i++, cacheEntry++) {
+        cacheEntry->key = MENU_KEY_NONE;
+        cacheEntry->flags = 0;
+        cacheEntry->data = NULL;
     }
-    for (e = D_80105EA8, i = 0; i < 0x28; i++, e++) {
-        e->key = MENU_KEY_NONE;
-        e->flags = 0;
-        e->data = NULL;
+    for (rowEntry = D_80105EA8, i = 0; i < 0x28; i++, rowEntry++) {
+        rowEntry->key = MENU_KEY_NONE;
+        rowEntry->flags = 0;
+        rowEntry->data = NULL;
     }
     D_80106140 = func_800007D4(0x9620);
     D_80105B70 = func_800007D4(0x9360);

@@ -20,8 +20,8 @@ typedef struct {
 
 void func_800EBE0C_ovl1(s32, s32);
 #ifdef TARGET_PC
-/* PC: func_800EBFDC_ovl1 returns a u16, as its definition does. It takes a record of its own (four u16, then two
- * bytes), which this file reaches as the u16 that start it. */
+/* PC: func_800EBFDC_ovl1 returns a u16, as its definition does. It takes a row of the run record's +0x58
+ * (port_decls.h, RunMatchLog), which its file reads through a view of its own. */
 u16 func_800EBFDC_ovl1(s32, void *);
 #else
 s32 func_800EBFDC_ovl1(s32, u16 *);
@@ -51,13 +51,13 @@ void func_800EDFBC_ovl1(void) {
     RunMatch *match = &D_800F8FA4[D_80097EC0.matchRow];
 
     if (!(match->unkC & 0x10) && !(D_800A10E4.unk8 & 0xA0000)) {
-        /* N64: unk4E[unk10], the five numbers at +0x4E + unk10 * 10: the current match's row unk58[unk10 - 1] (unk10
+        /* N64: unk4E[unk10], the ten bytes at +0x4E + unk10 * 10: the current match's row unk58[unk10 - 1] (unk10
          * counts the matches from 1, as func_800EE640_ovl1 shows). */
-        u16 *matchNumbers = D_80097EC0.unk58[D_80097EC0.unk10 - 1];
+        RunMatchLog *matchLog = &D_80097EC0.unk58[D_80097EC0.unk10 - 1];
 
-        a = func_800EBFDC_ovl1(4, matchNumbers);
+        a = func_800EBFDC_ovl1(4, matchLog);
         if (D_80097EC0.unk11 == 1) {
-            b = func_800EBFDC_ovl1(5, matchNumbers);
+            b = func_800EBFDC_ovl1(5, matchLog);
         }
         func_800EBE0C_ovl1(a, b);
     }

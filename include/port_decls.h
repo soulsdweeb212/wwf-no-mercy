@@ -1260,6 +1260,20 @@ typedef struct RunWrestlerState {
     u8 unk0[8]; /* +0x00 */
 } RunWrestlerState;
 
+/* One row of the run record's +0x58 (10 bytes, one row for each match of the run): who fought the match, its kind and
+ * its result. func_800EE640_ovl1 writes the four codes and the kind when it sets the match up; after the match
+ * func_800EE1F0_ovl1 writes the result, or func_800EE084_ovl1 writes the codes again in the order the wrestlers
+ * lasted (inferred) and sets the result to 1. func_800EBFDC_ovl1 reads the kind and the result to pick an entrant.
+ * Every N64 reader and writer of +0x8 and +0x9 uses single bytes (lbu, sb), so they are two u8 here and not a fifth
+ * u16: the PC gives the same numbers. The rows go byte for byte into the save image and back (func_800ECFFC_ovl1,
+ * func_800ECEF0_ovl1). */
+typedef struct RunMatchLog {
+    u16 entrants[4]; /* N64 +0x0: the four wrestlers' codes (id | costume << 12, func_800EE640_ovl1) */
+    u8 kind;         /* +0x8: the kind of match, RunMatch +0x0D (func_800EE640_ovl1) */
+    u8 result;       /* +0x9: func_80138360_ovl3's answer (func_800EE1F0_ovl1), or 1 (func_800EE084_ovl1) */
+} RunMatchLog;
+_Static_assert(sizeof(RunMatchLog) == 10, "RunMatchLog keeps the N64's 10 bytes");
+
 /* The run record D_80097EC0 (0x118 bytes, in the main program's zeroed memory): the settings of the game mode that
  * runs, whose flags overlay 4 tests at +0 (bit 0x2000000: the attract demo), and the state of a run of several matches
  * (inferred) that overlay 1 keeps from match to match. The PC keeps the N64's layout, so the overlay 4 files, which
@@ -1293,12 +1307,15 @@ typedef struct RunRecord {
     s32 matchRow;                 /* +0x54: N64: the address of the current match's row of D_800F8FA4; PC: the row's
                                    * number, so that the record keeps its N64 size (func_800ED130_ovl1 writes it).
                                    * A reader takes &D_800F8FA4[D_80097EC0.matchRow]. */
-    u16 unk58[10][5];             /* +0x58: D_80097F18; one row of five numbers for each match of the run */
+    RunMatchLog unk58[10];        /* +0x58: D_80097F18; one row for each match of the run; unk10 - 1 is the current
+                                   * match's */
     u8 unkBC[10];                 /* +0xBC */
     u8 unkC6[0x32];               /* +0xC6: a bit array (func_800ECCA0_ovl1, func_800ECCC4_ovl1) */
     RunWrestlerState unkF8[4];    /* +0xF8: D_80097FB8; one for each of the four wrestlers of a match */
 } RunRecord;
 _Static_assert(sizeof(RunRecord) == 0x118, "RunRecord keeps the N64's 0x118 bytes");
+_Static_assert(offsetof(RunRecord, unk58) == 0x58 && offsetof(RunRecord, unkBC) == 0xBC,
+               "RunRecord's rows of matches keep the N64's offsets");
 
 /* One of the four 0x1C-byte rows at D_800A3DC0 (the main program's zeroed memory), one for each wrestler of a match
  * (inferred; overlay 4's func_80113E30 reaches them too). The N64 C names D_800A3DC2 (+2 of row 0) and D_800A3DD8
@@ -1588,27 +1605,27 @@ _Static_assert(sizeof(ScenePictureInfo) == 0x10, "ScenePictureInfo keeps the N64
 
 /* The four pictures of a scene, D_8015C908 (0xF0 bytes each on the N64): func_8011A714_ovl2 makes them children of a
  * node, func_8011ACBC_ovl2 gives them their ScenePictureInfo, func_801190D4_ovl2 moves them frame by frame, and
- * func_80116F40_ovl2 builds each one's display list. */
+ * func_80116F40_ovl2 builds each one's display list, through the picture drawers of overlay 2 (func_801111C0_ovl2 to
+ * func_801159AC_ovl2, func_80111650_ovl2 and others), which reach the picture through this type. Each field has the
+ * width and sign that the N64 code reads it with: every read of +0xE4 and +0xEA in the picture code (the drawers,
+ * func_80116394_ovl2, func_80116F40_ovl2) is unsigned (lhu), so those two are u16; +0xE6 and +0xEC are read signed
+ * (lh) where the sign matters, and the two files whose own views have them unsigned (func_801111C0_ovl2,
+ * func_80112B40_ovl2) keep only bits that the sign does not change. */
 typedef struct ScenePicture {
     SceneNode node;          /* N64 +0x00 */
     ScenePictureInfo *unkDC; /* +0xDC: NULL: nothing is drawn */
     s16 unkE0;               /* +0xE0: x */
     s16 unkE2;               /* +0xE2: y */
-    s16 unkE4;               /* +0xE4: the scale, 0x100 for 1 */
-    s16 unkE6;               /* +0xE6 */
+    u16 unkE4;               /* +0xE4: the scale, 0x100 for 1 */
+    s16 unkE6;               /* +0xE6: a step (inferred); bits 12 to 14 pick a text in func_801111C0_ovl2 */
     u8 unkE8;                /* +0xE8: flags; 0x10 and 0x20 make it drawn */
     u8 unkE9;                /* +0xE9: its depth (inferred) */
-    s16 unkEA;               /* +0xEA: its alpha */
+    u16 unkEA;               /* +0xEA: its alpha */
     s16 unkEC;               /* +0xEC */
     s16 unkEE;               /* +0xEE: an angle */
 } ScenePicture;
 _Static_assert(sizeof(ScenePicture) == 0x110, "ScenePicture's PC layout");
 extern ScenePicture D_8015C908[4];
-/* Where ScenePicture's field at N64 offset n64 (0xDC or more) lies on the PC: the node takes 0xF8 bytes there, and the
- * address at +0xDC 8. The picture drawers of overlay 2 (func_801111C0_ovl2 to func_801159AC_ovl2) keep views of their
- * own, which read some fields unsigned where ScenePicture has s16; on the PC each pads up to its first field with
- * this and checks its fields against ScenePicture's. */
-#define SCENE_PICTURE_PC_OFFSET(n64) ((n64) == 0xDC ? 0xF8 : (n64) + 0x20)
 
 /* The 32 quads of D_8014B730 (0x178 bytes each on the N64): func_8011B224_ovl2 makes them children of a node,
  * func_8011B6A8_ovl2 starts one, func_8011B83C_ovl2 moves them and func_8011BC40_ovl2 places them. Each has two
@@ -1677,7 +1694,7 @@ typedef struct SceneModel {
     s16 unkEA;            /* +0xEA */
     s16 unkEC;            /* +0xEC: a frame counter; -1: stopped */
     s8 unkEE;             /* +0xEE: 1: not drawn */
-    s8 unkEF;             /* +0xEF */
+    u8 unkEF;             /* +0xEF: the colour func_8011CDE4_ovl2 picks by default (read unsigned, lbu) */
     u8 unkF0;             /* +0xF0 to +0xF3: the colour func_8011CF50_ovl2 draws with (func_8011CDE4_ovl2) */
     u8 unkF1;             /* +0xF1 */
     u8 unkF2;             /* +0xF2 */
@@ -1685,11 +1702,6 @@ typedef struct SceneModel {
 } SceneModel;
 _Static_assert(sizeof(SceneModel) == 0x118, "SceneModel's PC layout");
 extern SceneModel D_80150640_ovl2[32];
-/* Where SceneModel's field at N64 offset n64 (0xE4 or more, after the node) lies on the PC: the node takes 0xF8 bytes
- * there, and the two addresses before it 8 each. The model drawers func_8011CDE4_ovl2 and func_8011CF50_ovl2 keep views
- * of their own (they read +0xEE as a byte, or +0xEE and +0xEF as one s16), padded with this on the PC and checked
- * against SceneModel. */
-#define SCENE_MODEL_PC_OFFSET(n64) ((n64) + 0x24)
 
 /* The cursor of overlay 2's display-list buffer for the models (D_8014E640, two buffers of 0x1000 bytes, one for each
  * frame), which func_8011E028_ovl2 sets and func_8011DAFC_ovl2 hands to func_8011CF50_ovl2. */

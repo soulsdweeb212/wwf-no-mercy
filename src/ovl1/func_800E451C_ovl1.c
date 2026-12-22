@@ -23,13 +23,17 @@ extern u8 *D_800F6134;
 void func_800E451C_ovl1(void) {
     u8 *p = D_800F6134;
     u8 a = p[0x6B83];
-    s32 b = *(s32 *)(p + 0x6B84);
-
 #ifdef TARGET_PC
-    /* PC: the same two stores, by the names of func_800E4540_ovl1 (see above). */
+    /* PC: the save image keeps the N64's byte order (its bit stream has none of its own, and the run's 16-bit numbers
+     * at +0x6D5C are big-endian too: func_800ECFFC_ovl1), so the word is read big-endian, as func_800E4540_ovl1
+     * writes it. The two stores use the names of func_800E4540_ovl1 (see above). */
+    s32 b = (s32)READ_BE32(p + 0x6B84);
+
     D_800A9350 = a;
     D_80090B94 = b;
 #else
+    s32 b = *(s32 *)(p + 0x6B84);
+
     D_800A8BD5[0x77B] = a;
     *(s32 *)(D_80090B90 + 4) = b;
 #endif

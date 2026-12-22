@@ -25,6 +25,12 @@ typedef struct {
     u16 cnt;
     s32 sum;
 } S8694;
+#ifdef TARGET_PC
+/* PC: S8694 is this file's view of a TextSlot (port_decls.h); its fields lie where TextSlot's do. */
+_Static_assert(offsetof(S8694, flags) == offsetof(TextSlot, flags) && offsetof(S8694, cnt) == offsetof(TextSlot, length) &&
+                   offsetof(S8694, sum) == offsetof(TextSlot, sum),
+               "S8694's layout");
+#endif
 
 void func_80008694(S8694 *s) {
     u8 *p = s->str;

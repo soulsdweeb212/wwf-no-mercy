@@ -13,6 +13,13 @@ typedef struct TextWin {
     s16 unkE;
     s16 unk10;
 } TextWin;
+#ifdef TARGET_PC
+/* PC: TextWin is this file's view of a TextSlot (port_decls.h); its fields lie where TextSlot's do. */
+_Static_assert(offsetof(TextWin, unk4) == offsetof(TextSlot, image) && offsetof(TextWin, unkC) == offsetof(TextSlot, pitch) &&
+                   offsetof(TextWin, unkE) == offsetof(TextSlot, height) &&
+                   offsetof(TextWin, unk10) == offsetof(TextSlot, width),
+               "TextWin's layout");
+#endif
 extern u8 D_80069660;
 extern u8 D_80069661;
 extern u8 D_80069662;

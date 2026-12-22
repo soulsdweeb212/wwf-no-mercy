@@ -13,6 +13,12 @@ typedef struct {
     s16 fE;
     u16 f10;
 } T;
+#ifdef TARGET_PC
+/* PC: T is this file's view of a TextSlot (port_decls.h); its fields lie where TextSlot's do. */
+_Static_assert(offsetof(T, f8) == offsetof(TextSlot, size) && offsetof(T, fC) == offsetof(TextSlot, pitch) &&
+                   offsetof(T, fE) == offsetof(TextSlot, height) && offsetof(T, f10) == offsetof(TextSlot, width),
+               "T's layout");
+#endif
 extern s32 D_80069664;
 extern s32 func_80007F34(u8 *);
 extern s32 func_80008594(u8 *, s32);

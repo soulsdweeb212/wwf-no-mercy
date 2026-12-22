@@ -7,6 +7,13 @@ typedef struct {
 } Gfx;
 #endif
 
+#ifdef TARGET_PC
+/* PC: the record is port_decls.h's ScenePicture, whose node (port.h's SceneNode) is longer on the PC, so its fields
+ * lie further on, and the record at +0xDC is its ScenePictureInfo. Its +0xEC is an s16 where this view has a u16,
+ * which gives the same numbers here: the code keeps only bits 0 to 11 and bit 14 of it. */
+typedef ScenePictureInfo Anim;
+typedef ScenePicture Unk80112B40;
+#else
 typedef struct {
     u16 unk0;
     u16 unk2;
@@ -17,12 +24,7 @@ typedef struct {
 } Anim;
 
 typedef struct {
-#ifdef TARGET_PC
-    /* PC: the record is port_decls.h's ScenePicture, whose node is longer on the PC: the fields below lie further on. */
-    u8 pad0[SCENE_PICTURE_PC_OFFSET(0xDC)];
-#else
     u8 pad0[0xDC];
-#endif
     Anim *unkDC;
     s16 unkE0;
     s16 unkE2;
@@ -32,15 +34,6 @@ typedef struct {
     u16 unkEC;
     s16 unkEE;
 } Unk80112B40;
-#ifdef TARGET_PC /* PC: the view's fields lie where ScenePicture has them */
-_Static_assert(offsetof(Unk80112B40, unkDC) == offsetof(ScenePicture, unkDC) &&
-                   offsetof(Unk80112B40, unkE0) == offsetof(ScenePicture, unkE0) &&
-                   offsetof(Unk80112B40, unkE2) == offsetof(ScenePicture, unkE2) &&
-                   offsetof(Unk80112B40, unkE4) == offsetof(ScenePicture, unkE4) &&
-                   offsetof(Unk80112B40, unkE6) == offsetof(ScenePicture, unkE6) &&
-                   offsetof(Unk80112B40, unkEC) == offsetof(ScenePicture, unkEC) &&
-                   offsetof(Unk80112B40, unkEE) == offsetof(ScenePicture, unkEE),
-               "Unk80112B40 is this file's view of ScenePicture");
 #endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }

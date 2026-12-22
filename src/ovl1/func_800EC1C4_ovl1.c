@@ -2,10 +2,10 @@
 
 #ifdef TARGET_PC
 /* PC: D_80097EEC (+0x2C, the four wrestler ids) and D_80097F18 (+0x58, the rows of the matches) are fields of the run
- * record D_80097EC0 (port_decls.h, RunRecord), the only variable there. */
+ * record D_80097EC0 (port_decls.h, RunRecord), the only variable there. The PC reads the rows through their type,
+ * RunMatchLog (below). */
 extern RunRecord D_80097EC0;
 #define D_80097EEC D_80097EC0.unk2C
-#define D_80097F18 D_80097EC0.unk58
 #else
 extern u16 D_80097EEC[];
 extern u16 D_80097F18[10][5];
@@ -30,7 +30,12 @@ s32 func_800EC1C4_ovl1(s32 arg0) {
     }
     for (j = 0; j < 10; j++) {
         for (i = 0; i < 4; i++) {
+#ifdef TARGET_PC
+            /* PC: entrant i of match j's row, the N64's D_80097F18[j][i] (port_decls.h, RunMatchLog). */
+            if (arg0 == (D_80097EC0.unk58[j].entrants[i] & 0xFFF)) {
+#else
             if (arg0 == (D_80097F18[j][i] & 0xFFF)) {
+#endif
                 return 0;
             }
         }

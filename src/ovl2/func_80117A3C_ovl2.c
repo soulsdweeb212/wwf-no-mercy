@@ -53,6 +53,12 @@ typedef struct {
     u16 unk18;
     u8 pad1A[2];
 } Evt;
+#ifdef TARGET_PC
+/* PC: the path record's layout on the PC (port/game_vars_devboot.tsv, D_8014B6B8): x at +8, the step at +0x18, 0x20
+ * bytes a record. */
+_Static_assert(offsetof(Evt, unk4) == 0x8 && offsetof(Evt, unk14) == 0x18 && sizeof(Evt) == 0x20,
+               "Evt follows D_8014B6B8's PC layout");
+#endif
 
 void func_80035D50(f32 (*)[4], f32, f32, f32, f32, f32, f32, f32);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80038B20 */

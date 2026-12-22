@@ -15,9 +15,11 @@ u32 func_800ECDCC_ovl1(u16);
  */
 s32 func_800ECE78_ovl1(void) {
 #ifdef TARGET_PC
-    /* PC: func_800E3934_ovl1 returns void * (port_decls.h); the record it points to starts with this 16-bit value. */
+    /* PC: func_800E3934_ovl1 returns void * (port_decls.h); the record it points to starts with this 16-bit value. The
+     * record lies in the save image, which keeps the N64's byte order (see func_800E451C_ovl1), so
+     * the value is read big-endian. */
     u16 *record = func_800E3934_ovl1();
-    u16 v = *record;
+    u16 v = READ_BE16(record);
 #else
     u16 v = *func_800E3934_ovl1();
 #endif

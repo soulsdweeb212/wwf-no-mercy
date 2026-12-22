@@ -34,10 +34,14 @@ typedef struct {
     E58 unk58[10];
 } S80097EC0;
 #ifdef TARGET_PC
-/* PC: this view of the run record keeps the offsets of port_decls.h's RunRecord. */
+/* PC: this view of the run record keeps the offsets of port_decls.h's RunRecord, and E58 those of its rows,
+ * RunMatchLog (unk8 the match's kind, unk9 its result). */
 _Static_assert(offsetof(S80097EC0, matchRow) == offsetof(RunRecord, matchRow) &&
                    offsetof(S80097EC0, unk58) == offsetof(RunRecord, unk58),
                "S80097EC0 follows RunRecord");
+_Static_assert(sizeof(E58) == sizeof(RunMatchLog) && offsetof(E58, unk8) == offsetof(RunMatchLog, kind) &&
+                   offsetof(E58, unk9) == offsetof(RunMatchLog, result),
+               "E58 follows RunMatchLog");
 #endif
 
 typedef struct {

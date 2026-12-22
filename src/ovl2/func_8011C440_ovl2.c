@@ -7,6 +7,13 @@ typedef struct {
 } Gfx;
 #endif
 
+#ifdef TARGET_PC
+/* PC: the record is port_decls.h's SceneModel, whose node (port.h's SceneNode) is longer on the PC, so the fields after
+ * it lie further on; the fields this file reads after the node have the same names and types there, its info record
+ * is SceneModelInfo, and the node's matrix (N64 +0x24) is read by its SceneNode name below. */
+typedef SceneModelInfo Info;
+typedef SceneModel Spark;
+#else
 typedef struct {
     u8 unk0;
     u8 unk1;
@@ -16,17 +23,9 @@ typedef struct {
 
 typedef struct {
     Info *unk0;
-#ifdef TARGET_PC
-    /* PC: the record is port_decls.h's SceneModel, whose node is longer on the PC: its matrix and the fields after the
-     * node lie further on. */
-    u8 pad8[0x3C];   /* the shape's address, and the node up to its matrix */
-    f32 unk24[4][4]; /* N64 +0x24: the node's matrix against its parent */
-    u8 pad84[0x84];  /* +0x64: the node's other two matrices, and on the PC its padding */
-#else
     u8 pad4[0x20];
     f32 unk24[4][4];
     u8 pad64[0x80];
-#endif
     s16 unkE4;
     s16 unkE6;
     s16 unkE8;
@@ -39,11 +38,6 @@ typedef struct {
     u8 unkF2;
     u8 unkF3;
 } Spark;
-#ifdef TARGET_PC /* PC: the view's fields lie where SceneModel has them */
-_Static_assert(offsetof(Spark, unk24) == offsetof(SceneModel, node.local) &&
-                   offsetof(Spark, unkE4) == offsetof(SceneModel, unkE4) &&
-                   offsetof(Spark, unkF3) == offsetof(SceneModel, unkF3),
-               "Spark is this file's view of SceneModel");
 #endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
@@ -238,7 +232,12 @@ void func_8011C440_ovl2(Gfx **arg0, Spark *arg1) {
                         z2 = z - e / 2;
                         break;
                     }
+#ifdef TARGET_PC
+                    /* PC: the node's matrix against its parent (N64 +0x24) by its SceneNode name. */
+                    func_80035D50(arg1->node.local, 0.0f, 0.0f, 0.0f, 1.0f, x, y, z);
+#else
                     func_80035D50(arg1->unk24, 0.0f, 0.0f, 0.0f, 1.0f, x, y, z);
+#endif
                     func_8011C32C_ovl2(&g);
                     func_8011B6A8_ovl2(x, y, z, 1, 0x30, -0x10, 0xA0 - arg1->unkEC * 8, 0);
                     func_8011B6A8_ovl2(x2, y2, z2, 1, 0x30, -0x10, 0x9C - arg1->unkEC * 8, 0);

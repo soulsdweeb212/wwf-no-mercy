@@ -1,12 +1,12 @@
 #include "common.h"
 
-typedef struct {
 #ifdef TARGET_PC
-    /* PC: the record is port_decls.h's SceneModel, whose node is longer on the PC: the fields below lie further on. */
-    u8 pad0[SCENE_MODEL_PC_OFFSET(0xEC)];
+/* PC: the record is port_decls.h's SceneModel, whose node (port.h's SceneNode) is longer on the PC, so its fields lie
+ * further on; the fields this file reads and writes have the same names and types there. */
+typedef SceneModel Spark;
 #else
+typedef struct {
     u8 pad0[0xEC];
-#endif
     s16 unkEC;
     u8 unkEE;
     u8 unkEF;
@@ -14,11 +14,6 @@ typedef struct {
     u8 unkF1;
     u8 unkF2;
 } Spark;
-#ifdef TARGET_PC /* PC: the view's fields lie where SceneModel has them */
-_Static_assert(offsetof(Spark, unkEC) == offsetof(SceneModel, unkEC) &&
-                   offsetof(Spark, unkEF) == offsetof(SceneModel, unkEF) &&
-                   offsetof(Spark, unkF2) == offsetof(SceneModel, unkF2),
-               "Spark is this file's view of SceneModel");
 #endif
 
 s32 func_80036110(void);

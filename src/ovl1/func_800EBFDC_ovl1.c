@@ -9,6 +9,13 @@ typedef struct {
     u8 unk8;
     u8 unk9;
 } Arg;
+#ifdef TARGET_PC
+/* PC: Arg is this file's view of a row of the run record's +0x58 (port_decls.h, RunMatchLog): unk8 is the match's kind
+ * and unk9 its result, single bytes on both machines. */
+_Static_assert(sizeof(Arg) == sizeof(RunMatchLog) && offsetof(Arg, unk8) == offsetof(RunMatchLog, kind) &&
+                   offsetof(Arg, unk9) == offsetof(RunMatchLog, result),
+               "Arg follows RunMatchLog");
+#endif
 
 extern Order D_80103660;
 

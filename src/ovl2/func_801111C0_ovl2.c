@@ -23,18 +23,16 @@ typedef struct {
 } Img;
 #endif
 
-typedef struct {
 #ifdef TARGET_PC
-    /* PC: the record is port_decls.h's ScenePicture, whose node is longer on the PC: the fields below lie further on. */
-    u8 pad0[SCENE_PICTURE_PC_OFFSET(0xE6)];
+/* PC: the record is port_decls.h's ScenePicture, whose node (port.h's SceneNode) is longer on the PC, so its fields
+ * lie further on. Its +0xE6 is an s16 where this view has a u16, which gives the same numbers here: the code keeps
+ * only bits 0 to 7 and 12 to 14 of it. */
+typedef ScenePicture Unk801111C0;
 #else
+typedef struct {
     u8 pad0[0xE6];
-#endif
     u16 unkE6;
 } Unk801111C0;
-#ifdef TARGET_PC /* PC: the view's fields lie where ScenePicture has them */
-_Static_assert(offsetof(Unk801111C0, unkE6) == offsetof(ScenePicture, unkE6),
-               "Unk801111C0 is this file's view of ScenePicture");
 #endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }

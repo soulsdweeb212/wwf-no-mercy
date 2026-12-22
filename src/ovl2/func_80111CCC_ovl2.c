@@ -13,23 +13,18 @@ typedef struct {
     u16 unk6;
 } Tex;
 
-typedef struct {
 #ifdef TARGET_PC
-    /* PC: the record is port_decls.h's ScenePicture, whose node is longer on the PC: the fields below lie further on. */
-    u8 pad0[SCENE_PICTURE_PC_OFFSET(0xE4)];
+/* PC: the record is port_decls.h's ScenePicture, whose node (port.h's SceneNode) is longer on the PC, so its fields
+ * lie further on; the fields this file reads have the same names and types there. */
+typedef ScenePicture Unk80111CCC;
 #else
+typedef struct {
     u8 pad0[0xE4];
-#endif
     u16 unkE4;
     s16 unkE6;
     u8 padE8[4];
     s16 unkEC;
 } Unk80111CCC;
-#ifdef TARGET_PC /* PC: the view's fields lie where ScenePicture has them */
-_Static_assert(offsetof(Unk80111CCC, unkE4) == offsetof(ScenePicture, unkE4) &&
-                   offsetof(Unk80111CCC, unkE6) == offsetof(ScenePicture, unkE6) &&
-                   offsetof(Unk80111CCC, unkEC) == offsetof(ScenePicture, unkEC),
-               "Unk80111CCC is this file's view of ScenePicture");
 #endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
