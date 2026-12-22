@@ -1032,7 +1032,7 @@ first address, end and ROM offset (`-`: it starts as zero).
 
 | Column | Meaning |
 | :-- | :-- |
-| name | The C name. `D_XXXXXXXX`: a variable that game files use. `rom_XXXXXXXX`: data that no game file names, only an address in one of the ROM's tables. |
+| name | The C name. `D_XXXXXXXX`: a variable that game files use. `rom_XXXXXXXX`: data that no game file names, only an address in one of the ROM's tables; in overlay 3's or 5's data with the overlay's mark (`rom_8014BEC8_ovl3`), since those overlays share their addresses with overlays 2 and 4. |
 | address | The N64 address of its first byte. It is the name's number, except for `D_80143CE6` and `D_80143D32`. |
 | section | `main.data` or `ovl4.data` (filled from the ROM), `main.bss` or `ovl4.bss` (start as zero), `code`, or `other` (the port defines it by hand). |
 | n64_bytes, pc_bytes | Its size on the two machines. |

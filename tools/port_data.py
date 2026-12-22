@@ -435,6 +435,24 @@ class Rom:
         return int.from_bytes(self.read(a, 4), "big")
 
 
+# The overlays whose data gets the overlay's mark in the names this tool makes for data that no C file names.
+# Overlays 2, 3, 4 and 5 are loaded at the same address (never together), so the same address can be data of each:
+# rom_8014BEC8 is a list in overlay 4's data and another in overlay 3's. The names of overlays 2 and 4 came first (the
+# match's and the developer boot's tables use them) and stay plain; overlays 3 and 5 take the mark, as their variables
+# do in a collision (tools/port_filelist.py reports those).
+MARKED_ROM_NAMES = ("ovl3", "ovl5")
+
+
+def rom_name(address: int, section: tuple | None) -> str:
+    """The name of data that no C file names: rom_ and its address, and in overlay 3's or 5's data the overlay's mark
+    (rom_8014BEC8_ovl3)."""
+    name = f"rom_{address:08X}"
+    overlay = section[0].split(".")[0] if section else ""
+    if overlay in MARKED_ROM_NAMES:
+        name += f"_{overlay}"
+    return name
+
+
 class Object:
     """One row of the table."""
 
@@ -954,7 +972,7 @@ class Data:
                 continue
             o = self.at(a)
             if o is None:
-                o = Object(f"rom_{a:08X}", a, size, where)
+                o = Object(rom_name(a, self.rom.section(a)), a, size, where)
                 o.shape = (elem, count)
                 limit = self._limit(a)
                 if o.end > limit:
@@ -1405,6 +1423,14 @@ def explain(d: Data, name: str) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------------------
+def names_in_game_files(root: Path) -> set:
+    """Every D_ name (with its overlay mark, if any) that any C file of the game's src/ writes."""
+    names: set = set()
+    for path in (root / "src").rglob("*.c"):
+        names.update(re.findall(r"\bD_[0-9A-F]{8}(?:_ovl\d)?\b", path.read_text(errors="replace")))
+    return names
+
+
 def load_tables(path: Path, set_name: str = "match"):
     """tools/port_tables.py, or a copy of it. For every set but "match" its TABLES and DISPLAY_LISTS also hold
     BEYOND_MATCH_TABLES and BEYOND_MATCH_DISPLAY_LISTS: the descriptions of data that only files beyond the developer
@@ -1617,8 +1643,11 @@ def run_configurations(a, root: Path, facts: list, tables, configurations: list)
               (OVERLAYS_BSS, "OVERLAYS_BSS"))
              for name in table if name not in used and not (what == "PORT_DEFINES" and any(name in d.used
                                                                                          for _, d in parts))]
+    # A description of a variable that only files outside this set use (overlay 3's tables, read with the set
+    # "devboot") is for another set, not stale: stale is a name that no game file uses at all.
+    anywhere = names_in_game_files(root)
     extra += [f"tools/port_tables.py describes {name}, which is no variable in the ROM's data that the files use"
-              for name in [*tables.TABLES, *tables.DISPLAY_LISTS] if name not in used]
+              for name in [*tables.TABLES, *tables.DISPLAY_LISTS] if name not in used and name not in anywhere]
     extra += [f"NARROW names {name} in {file}, which no file of the program uses" for name, file in NARROW
               if name not in used]
     sections: dict = {}
