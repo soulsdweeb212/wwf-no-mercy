@@ -295,3 +295,28 @@ BEYOND_MATCH_DISPLAY_LISTS += [
     "D_8012E248", "D_8012E2A8", "D_8012E300", "D_8012E360", "D_8012E3A0",
     "D_80131218", "D_801312F0", "D_80131360", "D_80131398",
 ]
+
+# Overlay 3's data and the menus' other tables (wave C2, group A)
+BEYOND_MATCH_TABLES.update({
+})
+BEYOND_MATCH_DISPLAY_LISTS += []
+
+# Overlay 3's data and the menus' other tables (wave C2, group B)
+BEYOND_MATCH_TABLES.update({
+})
+BEYOND_MATCH_DISPLAY_LISTS += []
+
+# Overlay 3's data and the menus' other tables (wave C2, group C)
+BEYOND_MATCH_TABLES.update({
+})
+BEYOND_MATCH_DISPLAY_LISTS += []
+
+# Overlay 3's data and the menus' other tables (wave C2, group D)
+BEYOND_MATCH_TABLES.update({
+})
+BEYOND_MATCH_DISPLAY_LISTS += []
+
+# Overlay 3's data and the menus' other tables (wave C2, group E)
+BEYOND_MATCH_TABLES.update({
+})
+BEYOND_MATCH_DISPLAY_LISTS += []
