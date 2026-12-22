@@ -12,6 +12,19 @@ typedef struct {
 } Unk80118DC0;
 #endif
 
+/* func_80118DC0_ovl2 - name: fadePictureOut(picture, frame, start, length, lead)
+ *
+ * Sets a scene picture's alpha (+0xEA) for frame: fully shown (0xFF) from lead frames before start up to start, then
+ * fading out over length frames, and 0 outside that time. Returns -1 while the picture shows, 0 when it does not.
+ *
+ * Terms:
+ *   alpha   how solid the picture is drawn: 0 not at all, 0xFF fully.
+ *
+ * Worth knowing:
+ *   - During the fade the alpha is (start + length - frame - 1) * (0x100 / length): it starts at 0x100 - 0x100 /
+ *     length (0xE0 for length 8) and is 0 on the fade's last frame, which still returns -1.
+ *   - Only func_801190D4_ovl2 calls it (length 8, lead 0 or 3).
+ */
 s32 func_80118DC0_ovl2(Unk80118DC0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 k;
     if (arg1 < arg2 - arg4 || arg1 >= arg2 + arg3) {

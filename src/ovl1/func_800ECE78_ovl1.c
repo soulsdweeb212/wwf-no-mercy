@@ -7,8 +7,8 @@ u32 func_800ECDCC_ovl1(u16);
 
 /* func_800ECE78_ovl1 - name: savedRunRow()
  *
- * The row (0 to 6) of the run kept in the save (the first u16 of func_800E3934_ovl1's block, through
- * func_800ECDCC_ovl1), or -1 when none is kept or the row is 7 or more.
+ * The row (0 to 6) of the run kept in the save (from the first u16 of func_800E3934_ovl1's block, its current match,
+ * through func_800ECDCC_ovl1), or -1 when none is kept (the match is 0) or the row is 7 or more.
  *
  * Worth knowing:
  *   - func_800E3934_ovl1 returns an address in an s32.
