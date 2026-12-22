@@ -34,9 +34,11 @@ extern Unk80097EC0 D_80097EC0;
 
 /* func_800ECEF0_ovl1 - name: loadRun()
  *
- * Copies the run kept in the save (func_800E3934_ovl1's block) into D_80097EC0: when its id is not 0, the id (+0x14),
- * row and match (+0x11, +0x10, from func_800ECDCC_ovl1), the eight wrestler codes (+0x2C, +0x3C), +0x18 and three
- * byte arrays; always the 0x31 bytes at +0xC6. Returns the id.
+ * Copies the run kept in the save (func_800E3934_ovl1's block, written by saveRun, func_800ECFFC_ovl1) into
+ * D_80097EC0: when its current match (the block's first u16, a row of D_800F8FA4; 0 means no run is kept) is not 0,
+ * that match (+0x14), the run's row and the match's number in it (+0x11, and +0x10 counted from 1; func_800ECDCC_ovl1
+ * gives both), the eight wrestler codes (+0x2C, +0x3C), +0x18 and three byte arrays; always the 0x31 bytes at +0xC6.
+ * Returns the match.
  */
 u16 func_800ECEF0_ovl1(void) {
     Unk800E3934 *src = func_800E3934_ovl1();

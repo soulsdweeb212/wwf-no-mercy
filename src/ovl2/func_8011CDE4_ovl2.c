@@ -14,6 +14,24 @@ s32 func_80036110(void);
 extern u8 D_80131408[];
 extern s16 D_801525BC;
 
+/* func_8011CDE4_ovl2 - name: pickModelColour(model)
+ *
+ * Sets a scene model's colour (+0xF0 to +0xF2: red, green, blue) from the table D_80131408 (three bytes a colour),
+ * picking the colour by the scene's colour mode D_801525BC:
+ *   1: colour 3; 2: a random colour of the first 8; 3: by the model's frame counter (+0xEC / 4, in turn colours 1, 6
+ *   and 2); 4: colour 1; 5: colour 4; 6: colour 2; 7: colour 5; 8: blinks between colours 6 and 0 every 4 frames;
+ *   9: between colours 6 and 7 every frame; any other: the model's own colour (+0xEF).
+ *
+ * Terms:
+ *   scene model   one of the 32 records of D_80150640 (0xF4 bytes each, fillSceneModels, func_8011D05C_ovl2): two
+ *                 addresses, a scene node, then its own fields (place, frame counter at +0xEC, colour at +0xEF to
+ *                 +0xF2).
+ *
+ * Worth knowing:
+ *   - func_80036110 gives a random number (inferred); func_8011D05C_ovl2 also sets +0xEF from it.
+ *   - Only func_8011CF50_ovl2 calls it, for a model that is not drawn by func_8011C440_ovl2.
+ *   - "Every 4 frames" and "every frame" take it that +0xEC counts up by one a frame (inferred).
+ */
 void func_8011CDE4_ovl2(Spark *arg0) {
     s32 n;
     s16 t = D_801525BC - 1;

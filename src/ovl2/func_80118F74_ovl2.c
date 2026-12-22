@@ -17,6 +17,22 @@ typedef struct {
 
 extern Unk8016CDB8 *D_8016CDB8;
 
+/* func_80118F74_ovl2 - name: spinPictureByScene(picture, frame)
+ *
+ * Spins a scene picture by one degree a frame (its angle +0xEE is -frame * 10, in tenths of a degree) and sets its
+ * place (+0xE0, +0xE2) and size (+0xE4, 0x100 for its own size) by the first byte of the current scene's row (the row
+ * of D_8013046C that D_8016CDB8 points at):
+ *   0x22   over the first 30 frames from (0, 0) towards the screen's centre (0xF0, 0x78), shrinking from 2 to 1; then
+ *          at the centre at size 1.
+ *   0x11   at (-0xF0, -0x78), size 4.
+ *   0x24   hidden (size 0) for the first 20 frames, then at the centre, shrinking from 1.5.
+ *   others at (0, 0), size 2 (0x21 is a case of its own that does the same).
+ *
+ * Worth knowing:
+ *   - Only func_801190D4_ovl2 calls it.
+ *   - For 0x24 the shrinking has no end: size 1 at frame 40, 0 at frame 80, and below 0 after that (inferred: the
+ *     scene is over by then).
+ */
 void func_80118F74_ovl2(Unk80118F74 *arg0, s32 arg1) {
     arg0->unkEE = -arg1 * 10;
     switch (D_8016CDB8->unk0) {

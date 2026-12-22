@@ -14,6 +14,38 @@ extern s32 func_80008594(u8 *, s32);
 extern s32 func_80008630(u8);
 extern s32 func_800088D4(u8 *, s32);
 
+/* func_80008E9C - name: measureText(slot, flags)
+ *
+ * Measures the text of a text slot (+0x00) before it is drawn: walks it code by code, adding up each line's width in
+ * pixels, and writes the size of the image that will hold it: the width (+0x10, the widest line + 1), the height
+ * (+0x0E, the lines times the line height, + 1), the pitch (+0x0C) and the image's bytes (+0x08, pitch * height / 2:
+ * 4 bits a pixel). Width and height both grow by twice the border D_80069664; flag 8 adds 8 columns more (16 with
+ * flag 0x8000).
+ *
+ * The codes of a text, as this function and drawTextImage (func_800090CC) read them:
+ *   0x0A        a new line; with flag 1 the text ends there (one line only).
+ *   #n          a space n pixels wide (n one base-36 digit, func_80008630).
+ *   %xyz        a name, by the three-digit code xyz (func_800088D4 measures it, func_80008968 draws it).
+ *   $n          picture n, 20 pixels wide and 14 high (func_80008D6C draws it).
+ *   @c          the colour changes to the one the letter c names (func_80008A58); it takes no room.
+ *   ## %% $$ @@ the character itself ('#', '%', '$' or '@').
+ *   other       a character of one or two bytes (func_80007F34), as wide as its glyph (func_80008594).
+ *
+ * Terms:
+ *   text slot     an entry of the text table D_80091C84 (see textChecksum, func_80008694).
+ *   pitch         the pixels from one row of the image to the next: the width + 2, rounded up to a multiple of 16.
+ *   line height   14 pixels, or 24 with flag 0x8000 (the large font, func_800084E0).
+ *   border        D_80069664: pixels of room on every side, which func_80009F6C sets from flags & 0x30 (0x10: 8,
+ *                 0x20: 2, 0x30: 1, else 0) for the outline that func_80009DD0 then draws round the letters
+ *                 (inferred).
+ *
+ * Worth knowing:
+ *   - Callers: func_80009F6C, which then allocates the image and draws the text into it, and overlay 3's
+ *     func_80113540_ovl3, which wants only the width (+0x10) and passes flags 0 and a slot on the stack. That caller
+ *     does not set D_80069664, so its width includes twice the border that the last text drawn left there.
+ *   - Flag 8 makes room for func_80009B30, which shifts each row of a line sideways by an amount that grows towards
+ *     the line's top (inferred: slanted letters).
+ */
 void func_80008E9C(T *arg0, s32 arg1) {
     u8 *s;
     s32 done;
