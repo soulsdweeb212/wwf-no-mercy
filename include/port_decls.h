@@ -2317,4 +2317,12 @@ extern ModelPart D_80157050[0x4E];
 extern SceneNode D_80158028;
 extern ModelPart D_80158108;
 
+/* ---- Overlay 5, create-a-wrestler and the Smackdown Mall: functions 0x80106760 to 0x8011BE74 (src/ovl5; wave D1 group A) ---- */
+
+/* ---- Overlay 5, create-a-wrestler and the Smackdown Mall: functions 0x8011BF94 to 0x80126400 (src/ovl5; wave D1 group B) ---- */
+
+/* ---- Overlay 5, create-a-wrestler and the Smackdown Mall: functions 0x80126864 to 0x8013A690 (src/ovl5; wave D1 group C) ---- */
+
+/* ---- Overlay 5, create-a-wrestler and the Smackdown Mall: functions 0x8013AB54 to 0x80146EC0 (src/ovl5; wave D1 group D) ---- */
+
 #endif /* PORT_DECLS_H */

@@ -433,3 +433,23 @@ BEYOND_MATCH_DISPLAY_LISTS += []
 BEYOND_MATCH_TABLES.update({
 })
 BEYOND_MATCH_DISPLAY_LISTS += []
+
+# Overlay 5's data: create-a-wrestler and the Smackdown Mall (wave D1, group A)
+BEYOND_MATCH_TABLES.update({
+})
+BEYOND_MATCH_DISPLAY_LISTS += []
+
+# Overlay 5's data: create-a-wrestler and the Smackdown Mall (wave D1, group B)
+BEYOND_MATCH_TABLES.update({
+})
+BEYOND_MATCH_DISPLAY_LISTS += []
+
+# Overlay 5's data: create-a-wrestler and the Smackdown Mall (wave D1, group C)
+BEYOND_MATCH_TABLES.update({
+})
+BEYOND_MATCH_DISPLAY_LISTS += []
+
+# Overlay 5's data: create-a-wrestler and the Smackdown Mall (wave D1, group D)
+BEYOND_MATCH_TABLES.update({
+})
+BEYOND_MATCH_DISPLAY_LISTS += []
