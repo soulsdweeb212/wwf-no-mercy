@@ -1,4 +1,8 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 4 uses 0x80150710 for a variable of its own; overlay 5's is D_80150710_ovl5. */
+#define D_80150710 D_80150710_ovl5
+#endif
 
 typedef struct {
     u8 pad0[0x2F6];
@@ -7,6 +11,10 @@ typedef struct {
     u8 unk423;
 } Scene;
 
+#ifdef TARGET_PC
+/* PC: the move record is port_decls.h's MoveRecord (0x4C bytes), the type of D_80150710_ovl5 there. */
+typedef MoveRecord MoveRec;
+#else
 typedef struct {
     u8 flags;
     u16 unk2;
@@ -16,6 +24,7 @@ typedef struct {
     s16 unkA;
     u8 name[0x40];
 } MoveRec; /* 0x4C bytes */
+#endif
 
 typedef struct {
     u8 pad0[0x66];
@@ -29,6 +38,10 @@ void func_8012AD00_ovl5(Scene *, s32, s16, s32, f32, f32, f32, s16, s16);
 void func_8012D408_ovl5(s32, s32, s32, Scene *);
 s16 func_8012E550_ovl5(u8);
 s16 func_8012E5AC_ovl5(u8);
+#ifdef TARGET_PC
+/* PC: bzero (port.h's port_bzero) needs its prototype. */
+void bzero(void *dst, s32 len);
+#endif
 
 extern Move D_80148390[];
 extern s32 D_80150664;

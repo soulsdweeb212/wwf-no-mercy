@@ -1,6 +1,13 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: overlay 4 uses 0x80150648 for a variable of its own; overlay 5's is D_80150648_ovl5. Page is port_decls.h's
+ * CreatePage (the page to go back to, at +4, is an address). */
+#define D_80150648 D_80150648_ovl5
+typedef CreatePage Page;
+#else
 typedef struct { s32 unk0; s32 unk4; } Page;
+#endif
 typedef struct { s8 b[0x3F]; } Parts;
 typedef struct {
     s8 pad0[0x2AF];
@@ -36,7 +43,9 @@ typedef struct {
 
 void func_80108548_ovl5(s16, u32);
 void func_80121BD0_ovl5(u8);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80123074_ovl5 (u8 parameters) */
 void func_80123074_ovl5(s32, u8, s32, s32);
+#endif
 extern u8 D_801479A4;
 extern u8 D_80150610;
 extern s32 D_80150620;
@@ -45,8 +54,10 @@ extern s16 D_80150626;
 extern s16 D_80150628;
 extern u16 D_8015062A;
 extern s32 D_80150640;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80150644 and D_80150648 (CreatePage *) */
 extern s32 *D_80150644;
 extern s32 *D_80150648;
+#endif
 extern s32 *D_8016D9D0;
 extern s32 *D_8016D9DC;
 extern Parts D_8016D9E8;
@@ -61,7 +72,12 @@ s32 func_80120170_ovl5(Work *arg0) {
             arg0->sub->parts = D_8016D9E8;
             D_801479A4 = 0;
             arg0->unk260 = 0;
+#ifdef TARGET_PC
+            /* PC: the page to go back to lies in this screen's record at +0xD4 (its PC layout is the next wave's). */
+            D_80150648 = (CreatePage *)&arg0->unkD4;
+#else
             D_80150648 = &arg0->unkD4;
+#endif
             D_80150640 = 3;
             D_80150644 = 0;
             arg0->sub->unk304 |= 2;

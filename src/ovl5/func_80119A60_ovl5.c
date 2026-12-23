@@ -1,6 +1,8 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801409D4_ovl5 */
 s32 func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
+#endif
 void func_801390A8_ovl5(s32, s32, s32, s32, s32, s32, s16, s16, s32, s32, s32);
 
 /* Draws one page (arg0) of the 5 x 5 icons whose ids are in arg1, or fades them out. */

@@ -1,4 +1,8 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 4 uses 0x80150400 for a variable of its own; overlay 5's is D_80150400_ovl5. */
+#define D_80150400 D_80150400_ovl5
+#endif
 
 typedef struct {
     char pad0[0x254];
@@ -30,7 +34,9 @@ u8 *func_8011B46C_ovl5(s32, u8 *);
 void func_801390A8_ovl5(s32, s32, s32, s32, s32, s32, s16, s16, s32, s32, s32);
 void func_8013AB54_ovl5(s32, s32, s32, s32, s32, s32, u8 *, s32, s32, s32);
 void func_8013C4B4_ovl5(s32, s32, s32, Point *, u32 *, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801409D4_ovl5 */
 s32 func_801409D4_ovl5();
+#endif
 extern u8 D_8014C14C[];
 extern s32 D_8015031C;
 extern s32 D_80150400;
@@ -57,9 +63,20 @@ void func_80113C3C_ovl5(Scene *arg0) {
     a.n = 5;
     a.x = 45.0f;
     a.y = 120.0f;
+#ifdef TARGET_PC
+    /* PC: func_801409D4_ovl5 takes its two values as pointer-wide integers (port_decls.h), so
+     * the addresses pass whole. */
+    func_801409D4_ovl5(1, id, 0xB, (intptr_t)&a, 0, 0);
+#else
     func_801409D4_ovl5(1, id, 0xB, &a, 0, 0);
+#endif
     a.x = 125.0f;
+#ifdef TARGET_PC
+    /* PC: as above. */
+    func_801409D4_ovl5(1, id, 0xB, (intptr_t)&a, 0, 2);
+#else
     func_801409D4_ovl5(1, id, 0xB, &a, 0, 2);
+#endif
     func_8013AB54_ovl5(1, 0x1C, 45, 147, 10, 12, "Min.", 5, -1, -1);
     func_801390A8_ovl5(1, 0x1E, 125, 148, 90, 10, 0x4A12, 0x4A11, 0x1C, -1, 0);
     func_801409D4_ovl5(1, 0x1E, 0, 0x80, 0x64, 0);
@@ -137,7 +154,12 @@ void func_80113C3C_ovl5(Scene *arg0) {
             func_801409D4_ovl5(1, 0x28, 0x10, 10, 0, 0);
         }
     }
+#ifdef TARGET_PC
+    /* PC: as above. */
+    func_801409D4_ovl5(0, 0xA, 0xB, (intptr_t)&a, 0, 0);
+#else
     func_801409D4_ovl5(0, 0xA, 0xB, &a, 0, 0);
+#endif
     arg0->unk4BC->unk254 = 60.0f;
     arg0->unk4BC->unk258 = 90.0f;
     arg0->unk4BC->unk25C = -750.0f;

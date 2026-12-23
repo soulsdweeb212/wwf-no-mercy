@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 typedef struct {
     s16 x, y, z;
@@ -12,6 +14,11 @@ typedef struct {
     u8 r, g, b, a;
 } Vtx;
 
+#ifdef TARGET_PC
+/* PC: the objects are port_decls.h's LayerObjects, and their pictures port.h's SpritePairs. */
+typedef SpritePair Image;
+typedef LayerObject Obj;
+#else
 typedef struct {
     s32 unk0;
     s32 unk4;
@@ -43,8 +50,11 @@ typedef struct Obj {
     u8 unk138;
     u8 pad139[3];
 } Obj;
+#endif
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80001E08 */
 void func_80001E08(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
+#endif
 void func_80141E98_ovl5(f32 (*)[4], f32, f32, f32, f32, f32);
 void func_8014216C_ovl5(Obj *);
 void func_801421D8_ovl5(Obj *);
@@ -69,9 +79,16 @@ void func_80140D48_ovl5(Obj *arg0) {
         arg0->unk138--;
         return;
     }
+#ifdef TARGET_PC
+    /* PC: the object is a LayerObject; its node's +0x18 is the N64's +0x20. */
+    if (arg0->node.unk18 == 0x80) {
+        return;
+    }
+#else
     if (arg0->unk20 == 0x80) {
         return;
     }
+#endif
     flags = arg0->unk104;
     if (flags == 0) {
         return;
@@ -115,6 +132,12 @@ void func_80140D48_ovl5(Obj *arg0) {
     if (flags & 0x2000) {
         func_80142BE8_ovl5(arg0);
     }
+#ifdef TARGET_PC
+    /* PC: LayerObject's fields by name. */
+    func_80141E98_ovl5(m, arg0->x, arg0->y, arg0->angle, arg0->scaleX, arg0->scaleY);
+    func_80001E08(m, D_8016CA38, arg0->node.unk9C);
+#else
     func_80141E98_ovl5(m, arg0->unkEC, arg0->unkF0, arg0->unkF4, arg0->unkF8, arg0->unkFC);
     func_80001E08(m, D_8016CA38, arg0->unkA4);
+#endif
 }

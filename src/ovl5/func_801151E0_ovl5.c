@@ -26,7 +26,9 @@ typedef struct {
 } Scene;
 
 s32 func_801458A0_ovl5(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80108548_ovl5 */
 void func_80108548_ovl5(s32, s32);
+#endif
 void func_80114E50_ovl5(s32, u8 *, s32, s16 *);
 extern s32 D_8015040C;
 

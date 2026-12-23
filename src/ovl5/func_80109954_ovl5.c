@@ -64,8 +64,10 @@ void func_8011D1A4_ovl5(s32, s32, s32, s32);
 void func_80138FF4_ovl5(void);
 void func_801390A8_ovl5(s32, s32, s32, s32, s32, s32, s16, s16, s32, s32, s32);
 s32 func_8013AB54_ovl5(s32, s32, s32, s32, s32, s32, u8 *, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8013DCA4_ovl5 and func_801409D4_ovl5 */
 void func_8013DCA4_ovl5(s32, s32, s32, s32, s32);
 s32 func_801409D4_ovl5();
+#endif
 extern s32 D_80147474[];
 extern Pts D_8014BD8C;
 extern u8 D_8014BDBC[]; /* "Type%d" */
@@ -112,7 +114,13 @@ void func_80109954_ovl5(Scene *arg0) {
             func_8013DCA4_ovl5(0, i + 0x17, pts.v[i].x + 0xA0, pts.v[i].y + 0x3B, 0);
             func_8013DCA4_ovl5(0, i + 0x1D, pts.v[i].x + 0xA0, pts.v[i].y + 0x3B, 0);
             func_801409D4_ovl5(0, i + 0x1D, 8, 0xFF000000, 0, 0);
+#ifdef TARGET_PC
+            /* PC: func_801409D4_ovl5 takes its two values as pointer-wide integers (port_decls.h), so
+             * the addresses pass whole. */
+            func_801409D4_ovl5(0, i + 0x1D, 6, (intptr_t)&sx, (intptr_t)&sy, 0);
+#else
             func_801409D4_ovl5(0, i + 0x1D, 6, &sx, &sy, 0);
+#endif
             func_801409D4_ovl5(0, i + 0x17, 0x10, 0xA, 0, 0);
             func_801409D4_ovl5(0, i + 0x1D, 0x10, 0xA, 0, 0);
         }
@@ -241,7 +249,12 @@ void func_80109954_ovl5(Scene *arg0) {
     func_801409D4_ovl5(0, 0xA, 0x1A, 0, 0, 0);
     func_801409D4_ovl5(0, 0xA, 0, 5, 0x3E8, 0);
     sx = 1.0f;
+#ifdef TARGET_PC
+    /* PC: as above. */
+    func_801409D4_ovl5(0, 0x31, 6, (intptr_t)&sx, (intptr_t)&sx, 0);
+#else
     func_801409D4_ovl5(0, 0x31, 6, &sx, &sx, 0);
+#endif
     if (arg0->unk18->unk0 == 6 || arg0->unk18->unk0 == 7) {
         if (D_8015033C != 0) {
             func_801409D4_ovl5(0, 0x31, 2, 0x6E, 0xDA, 0);

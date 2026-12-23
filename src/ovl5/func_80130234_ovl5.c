@@ -23,12 +23,18 @@ typedef struct {
 
 u8 func_80130C6C_ovl5(s16 file, s32 i, s32 *arg2, u8 *arg3, u8 *name, u8 *text, u8 *arg6, s16 *arg7, s16 *arg8);
 void func_8013086C_ovl5(Scene *, u8 *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801409D4_ovl5 */
 s32 func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
+#endif
 void func_8000B168(void);
 void func_8000B1C4(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000B834 */
 void func_8000B834(s32, s32, u8 *);
+#endif
 void func_8001A4A4(s32, s32, u8 *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8001AC44 */
 void func_8001AC44(u8 *, u8 *);
+#endif
 extern s32 D_801056DC;
 extern s16 D_801507B0;
 extern s16 D_801507C0;
@@ -134,7 +140,12 @@ void func_80130234_ovl5(Scene *arg0, s32 i) {
         break;
     case 'W':
         func_8000B168();
+#ifdef TARGET_PC
+        /* PC: func_8000B834 fills the 0x50 bytes of data, which port_decls.h's prototype takes as char *. */
+        func_8000B834(a, 0, (char *)data);
+#else
         func_8000B834(a, 0, data);
+#endif
         func_8000B1C4();
         func_8001AC44(data + 0x31, arg0->unk4BC->unk2AF);
         break;

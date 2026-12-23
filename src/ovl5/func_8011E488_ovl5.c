@@ -3,9 +3,17 @@
 typedef struct { s16 image; s16 time; } Frame;
 typedef struct { Frame *frames; s32 unk4; s32 unk8; } Face;
 
+#ifdef TARGET_PC
+/* PC: the definitions' types of func_801409D4_ovl5 (its two values are pointer-wide integers) and func_8013FAC8_ovl5
+ * (the picture's id is an s16), which group D's section of port_decls.h declares the same. port_decls.h declares
+ * D_800F50CC (PictureShow[58]). */
+s32 func_801409D4_ovl5(s32 layer, s32 n, s32 op, intptr_t value1, intptr_t value2, s32 which);
+void func_8013FAC8_ovl5(s32 layer, s32 index, s16 file);
+#else
 s32 func_801409D4_ovl5();
 void func_8013FAC8_ovl5(s32, s32, s32);
 extern Face D_800F50CC[];
+#endif
 extern s16 D_80147988;
 extern s16 D_80150302;
 extern s16 D_80150304;
@@ -24,7 +32,12 @@ void func_8011E488_ovl5(s16 arg0) {
         func_801409D4_ovl5(3, 2, 0, 0x80, 0, 0);
         return;
     }
+#ifdef TARGET_PC
+    /* PC: PictureShow's frames are the pairs of s16 (a picture's id and its time) that Frame names. */
+    frames = (Frame *)D_800F50CC[arg0].frames;
+#else
     frames = D_800F50CC[arg0].frames;
+#endif
     if (arg0 != D_80147988) {
         D_8015030C = -20000;
         if (arg0 == 0) {

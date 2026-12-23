@@ -34,17 +34,27 @@ typedef struct {
     Man *unk4BC;
 } Scene;
 
+#ifdef TARGET_PC
+/* PC: port_decls.h declares func_800007D4, func_80003C94 and func_80005EFC. */
+void func_8000093C(void *);
+void func_80005EC0(Slot *, u8 *, s16 *, u8 *);
+#else
 void *func_800007D4(s32);
 void func_8000093C(void *);
 V func_80003C94(u16, u8 *);
 void func_80005EC0(Slot *, u8 *, s16 *, u8 *);
 void func_80005EFC(u8 *, Slot *, u8 *, s16 *);
+#endif
 u8 *func_8000B530(s32 id, s32 costume);
 u8 *func_8000B5E8(s32 id);
 s32 func_80036110(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800D9A10_ovl1 */
 void func_800D9A10_ovl1(s32);
+#endif
 void func_800E31C4_ovl1(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801084CC_ovl5 (group A's section): an Ovl5Resource * */
 u8 *func_801084CC_ovl5(s16 id);
+#endif
 void func_80106AEC_ovl5(u8 *);
 void func_80106FFC_ovl5(s32, u8 *);
 extern u16 D_80147A4C[][8];
@@ -60,7 +70,12 @@ void func_801366E4_ovl5(Rec *arg0, s8 arg1, Scene *arg2) {
     u8 *q;
     Slot *slots;
     s16 *w;
+#ifdef TARGET_PC
+    /* PC: func_801084CC_ovl5 returns the resource record (port_decls.h, group A's section). */
+    Ovl5Resource *file;
+#else
     u8 *file;
+#endif
     u8 *p;
 
     slots = func_800007D4(0x124 * sizeof(Slot));
@@ -156,7 +171,12 @@ void func_801366E4_ovl5(Rec *arg0, s8 arg1, Scene *arg2) {
     }
     func_80106AEC_ovl5(arg2->unk4BC->unk2AF);
     for (i = 0; i < 16; i++) {
+#ifdef TARGET_PC
+        /* PC: the resource's bytes follow its 8-byte header (Ovl5Resource's data). */
+        q = file->data;
+#else
         q = file + 8;
+#endif
         n = *q++;
         for (j = 0; j < n; j++) {
             id = *q++;

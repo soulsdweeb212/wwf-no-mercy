@@ -1,4 +1,8 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 3 uses 0x801507E0 for a variable of its own; overlay 5's is D_801507E0_ovl5. */
+#define D_801507E0 D_801507E0_ovl5
+#endif
 
 typedef struct List {
     s32 unk0;
@@ -36,7 +40,9 @@ s32 func_80036AD0(u8 *, char *, s32);
 void func_800E4540_ovl1(void);
 s32 func_800E5B04_ovl1(void);
 s32 func_800E5BF4_ovl1(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80108548_ovl5 (group A's section) */
 void func_80108548_ovl5(s32, s32);
+#endif
 u8 *func_80130DF0_ovl5(s32, u8 *);
 void func_80131710_ovl5(Scene *);
 void func_80131848_ovl5(Scene *);
@@ -46,13 +52,24 @@ s32 func_80135DF8_ovl5(s32);
 s32 func_80135E4C_ovl5(Scene *, Pak *, u8, s32);
 u8 func_80136508_ovl5(void);
 void func_801366E4_ovl5(Rec *, s8, Scene *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80136C7C_ovl5 */
 void func_80136C7C_ovl5(s32, s32);
+#endif
 s32 func_801386E0_ovl5(Scene *);
 void func_801388D0_ovl5();
 s32 func_8013AB54_ovl5(s32, s32, s32, s32, s32, s32, u8 *, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8013B0D8_ovl5 and func_801409D4_ovl5 */
 void func_8013B0D8_ovl5(s32, s32, s32, s32, s32, s32, u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
+#endif
+#ifdef TARGET_PC
+/* PC: D_80090B94 is the s32 at +4 of D_80090B90, whose whole 0x10F4 bytes overlay 4 uses (docs/port.md, "Names inside
+ * other objects"). */
+extern u8 D_80090B90[];
+#define D_80090B94 (*(s32 *)(D_80090B90 + 4))
+#else
 extern s32 D_80090B94;
+#endif
 extern u8 D_800A9350;
 extern u8 D_80147A44;
 extern char D_8014D560[]; /* "x %d" */

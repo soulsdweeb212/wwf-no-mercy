@@ -26,6 +26,16 @@ typedef struct {
     Ent unk128[12];
 } S800A9478;
 
+#ifdef TARGET_PC
+/* PC: the teams are the variable D_800BD5A8 (15 rows of 0x22 bytes), as overlay 3's files name it; the N64 code
+ * reaches them as D_800BD4D0 + 0xD8, but D_800BD4D0 ends at +0xD0. A team's four wrestler ids follow a 16-bit
+ * number (the N64 reads D_800BD4D0 + 0xDA + 0x22 * i + 2 * j). port_decls.h declares func_800E3934_ovl1. */
+typedef struct {
+    s16 unk0;       /* N64 +0x00 */
+    s16 id[4];      /* +0x02 */
+    u8 padA[0x18];  /* +0x0A */
+} Team;
+#else
 typedef struct {
     s16 id[4];
     u8 pad8[0x1A];
@@ -37,9 +47,17 @@ typedef struct {
 } S800BD4D0;
 
 Ids *func_800E3934_ovl1(void);
+#endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801409D4_ovl5 */
 s32 func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
+#endif
 extern S800A9478 D_800A9478;
+#ifdef TARGET_PC
+/* PC: the teams, as above. */
+extern Team D_800BD5A8[15];
+#else
 extern S800BD4D0 D_800BD4D0;
+#endif
 extern u8 D_801507D2;
 
 u8 func_801362BC_ovl5(s32 id) {
@@ -92,7 +110,12 @@ u8 func_801362BC_ovl5(s32 id) {
     found = 0;
     for (i = 0; i < D_801507D2 && !found; i++) {
         for (j = 0; j < 4; j++) {
+#ifdef TARGET_PC
+            /* PC: D_800BD5A8, as above. */
+            if (D_800BD5A8[i].id[j] == id) {
+#else
             if (*(D_800BD4D0.unkDA[i].id + j) == id) {
+#endif
                 found = 1;
                 break;
             }

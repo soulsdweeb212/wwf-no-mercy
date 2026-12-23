@@ -10,7 +10,9 @@ void func_801463FC_ovl5(void);
 void func_801466BC_ovl5(void);
 s32 func_801467F8_ovl5(void);
 void func_80146844_ovl5(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80108548_ovl5 (group A) */
 void func_80108548_ovl5(s32, s32);
+#endif
 
 s32 func_801458A0_ovl5(s32 cmd) {
     s32 old;

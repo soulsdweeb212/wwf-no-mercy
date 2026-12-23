@@ -12,9 +12,11 @@ typedef struct {
 } Pair;
 
 void bzero(void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80108548_ovl5, func_80136C7C_ovl5 and func_801409D4_ovl5 */
 void func_80108548_ovl5(s32, s32);
 void func_80136C7C_ovl5(s32, s32);
 s32 func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
+#endif
 extern u8 D_80147AAC;
 extern s32 D_801507FC;
 extern u8 D_80150800;

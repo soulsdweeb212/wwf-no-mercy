@@ -1,4 +1,8 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 4 uses 0x801506A0 for a variable of its own; overlay 5's is D_801506A0_ovl5. */
+#define D_801506A0 D_801506A0_ovl5
+#endif
 
 typedef struct {
     u8 unk0;
@@ -55,7 +59,9 @@ extern s16 D_801506A0[5];
 extern s16 *D_801506B0;
 extern u8 D_801479D8;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800007D4 */
 void *func_800007D4(s32);
+#endif
 void func_80138FF4_ovl5(void);
 void func_80145060_ovl5(List *);
 s32 func_80126FFC_ovl5(s32, s32, s32);
@@ -68,8 +74,10 @@ s32 func_801284EC_ovl5(s16 *, s16 *);
 s32 func_801286A4_ovl5(s32);
 void func_801390A8_ovl5(s32, s32, s32, s32, s32, s32, s16, s16, s32, s32, s32);
 void func_8013AF70_ovl5(s32, s32, s32, s32, s32, s32, u8 *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8013B0D8_ovl5 and func_801409D4_ovl5 */
 void func_8013B0D8_ovl5(s32, s32, s32, s32, s32, s32, u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
+#endif
 
 void func_80127BD0_ovl5(Scene *arg0) {
     List list;

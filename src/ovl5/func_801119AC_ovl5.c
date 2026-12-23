@@ -34,13 +34,17 @@ typedef struct {
 } Arg;
 
 void func_800030F4(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80108548_ovl5 */
 void func_80108548_ovl5(s32, s32);
+#endif
 void func_80111910_ovl5(s32, s32, u8 *);
 void func_8011AF2C_ovl5(s32, s32, s32, s32);
 u8 func_8011D630_ovl5(u8, Scene *);
 void func_8011E900_ovl5(s32, s32);
 void func_8013AB54_ovl5(s32, s32, s32, s32, s32, s32, u8 *, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801409D4_ovl5 */
 s32 func_801409D4_ovl5();
+#endif
 extern u8 D_8014BE10[];
 extern u8 D_8014C410[];
 extern u8 D_801503C0;
@@ -126,7 +130,13 @@ void func_801119AC_ovl5(Scene *arg0) {
         } else {
             pos.y = arg0->unk18->cursor % 4 * 0x1B + 0x64;
         }
+#ifdef TARGET_PC
+        /* PC: func_801409D4_ovl5 takes its two values as pointer-wide integers (port_decls.h), so
+         * the addresses pass whole. */
+        func_801409D4_ovl5(0, 0xA, 0xB, (intptr_t)&pos, 0, 0);
+#else
         func_801409D4_ovl5(0, 0xA, 0xB, &pos, 0, 0);
+#endif
         func_8011AF2C_ovl5((s32)pos.x, (s32)pos.y - 0xF, 0, dir);
         func_8011AF2C_ovl5((s32)pos.x, (s32)pos.y + 0xF, 0, dir);
         func_8011AF2C_ovl5((s32)pos.x - 0xF, (s32)pos.y, 1, dir);

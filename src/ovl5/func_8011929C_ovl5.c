@@ -1,4 +1,8 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 3 uses 0x8015045C for a variable of its own; overlay 5's is D_8015045C_ovl5. */
+#define D_8015045C D_8015045C_ovl5
+#endif
 
 typedef struct List {
     s32 unk0;
@@ -19,10 +23,20 @@ typedef struct { s16 unk0; char name[0x36]; } Ent;
 void func_80138FF4_ovl5(void);
 void func_8011D1A4_ovl5(s32, s32, s32, s32);
 void func_80124148_ovl5(Scene *, s8 *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8013B0D8_ovl5 */
 void func_8013B0D8_ovl5(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+#endif
 void func_801390A8_ovl5(s32, s32, s32, s32, s32, s32, s16, s16, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801409D4_ovl5 */
 s32 func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
+#endif
+#ifdef TARGET_PC
+/* PC: D_800A99B4 is the count (+0x24) of D_800A9990's row 0 (port_decls.h's Stable), and the N64 code reaches the rows'
+ * names (+0x26) through it; the PC reaches them through the rows (pc_rules 3.8). */
+extern Stable D_800A9990[12];
+#else
 extern Ent D_800A99B4[];
+#endif
 extern s8 D_8015045C[12];
 extern s32 D_80150310;
 extern s32 D_80150314;
@@ -45,11 +59,23 @@ void func_8011929C_ovl5(Scene *arg0) {
         x = i % 2 * 120 + 100;
         y = i / 2 * 20 + 80;
         if (i == 0) {
+#ifdef TARGET_PC
+            /* PC: the row's name, as above. */
+            func_8013B0D8_ovl5(1, 0, x, y, 8, 10, (u8 *)D_800A9990[D_8015045C[0]].name, 5, 0, 0,
+                               100, 12, 0x4A10, 0x4A0F, -1, -1);
+#else
             func_8013B0D8_ovl5(1, 0, x, y, 8, 10, D_800A99B4[D_8015045C[0]].name, 5, 0, 0,
                                100, 12, 0x4A10, 0x4A0F, -1, -1);
+#endif
         } else {
+#ifdef TARGET_PC
+            /* PC: as above. */
+            func_8013B0D8_ovl5(1, i, x, y, 8, 10, (u8 *)D_800A9990[D_8015045C[i]].name, 5, 0, 0,
+                               100, 12, 0x4A10, 0x4A0F, -1, 0);
+#else
             func_8013B0D8_ovl5(1, i, x, y, 8, 10, D_800A99B4[D_8015045C[i]].name, 5, 0, 0,
                                100, 12, 0x4A10, 0x4A0F, -1, 0);
+#endif
         }
     }
     D_80150310 = 0;

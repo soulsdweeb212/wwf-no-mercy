@@ -1,13 +1,26 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: overlay 4 uses 0x80150508 and 0x80150648 for variables of its own; overlay 5's are D_80150508_ovl5 and
+ * D_80150648_ovl5. Team is port_decls.h's CreateTeam, the rows of D_80150508_ovl5. */
+#define D_80150508 D_80150508_ovl5
+#define D_80150648 D_80150648_ovl5
+typedef CreateTeam Team;
+#else
 typedef struct {
     s8 id;
     u8 unk1;
     s16 count;
     s16 ids[9];
 } Team; /* 0x16 bytes */
+#endif
 
+#ifdef TARGET_PC
+/* PC: port_decls.h's CreatePage (the page to go back to, at +4, is an address). */
+typedef CreatePage Page;
+#else
 typedef struct { s32 unk0; s32 unk4; } Page;
+#endif
 
 typedef struct {
     s8 pad0[0xE];
@@ -36,22 +49,32 @@ void func_80123074_ovl5(s32, u8, u8, s32);
 extern s32 D_801504FC;
 extern s32 D_80150500;
 extern s32 D_80150504;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80150508 (D_80150508_ovl5) */
 extern Team D_80150508[];
+#endif
 extern u8 D_80150610;
 extern s32 D_80150614;
 extern s32 D_80150618;
 extern s32 D_8015061C;
 extern s32 D_80150620;
 extern s32 D_80150640;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80150644 and D_80150648 (CreatePage *) */
 extern s32 *D_80150644;
 extern s32 D_80150648;
+#endif
 extern s32 D_8016DA2C;
 
 s32 func_80120550_ovl5(Scene *arg0) {
     s32 i;
 
     if (D_80150620 == 2) {
+#ifdef TARGET_PC
+        /* PC: the page that the next screen starts with lies in this screen's record at +0xFC (its PC layout is
+         * the next wave's). */
+        D_80150644 = (CreatePage *)&arg0->unkFC;
+#else
         D_80150644 = &arg0->unkFC;
+#endif
         D_80150648 = 0;
         D_80150640 = 3;
         return 0;

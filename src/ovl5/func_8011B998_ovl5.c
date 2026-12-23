@@ -2,10 +2,21 @@
 
 extern s16 D_80147950[];
 extern u8 D_8014C708[];   /* "Error" */
+#ifdef TARGET_PC
+/* PC: the N64 C calls func_80036AD0 without declaring it; this is its definition's type. port_decls.h declares
+ * func_801084CC_ovl5. */
+s32 func_80036AD0(u8 *buf, u8 *fmt, ...);
+#else
 u8 *func_801084CC_ovl5(s32);
+#endif
 
 u8 *func_8011B998_ovl5(s32 arg0, s32 arg1, u8 *arg2) {
+#ifdef TARGET_PC
+    /* PC: func_801084CC_ovl5 returns its Ovl5Resource, whose data starts at +8 on the N64. */
+    u8 *p = func_801084CC_ovl5(D_80147950[arg0])->data;
+#else
     u8 *p = func_801084CC_ovl5(D_80147950[arg0]) + 8;
+#endif
     s32 count = *p++;
     s32 def = *p++;
     s32 i;

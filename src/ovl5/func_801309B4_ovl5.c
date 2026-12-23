@@ -4,9 +4,13 @@ u8 func_80130C6C_ovl5(s16 file, s32 i, s32 *arg2, u8 *arg3, u8 *name, u8 *text, 
 u8 *func_80130DF0_ovl5(s32 n, u8 *buf);
 void func_801390A8_ovl5(s32, s32, s32, s32, s32, s32, s16, s16, s32, s32, s32);
 s32 func_8013AB54_ovl5(s32, s32, s32, s32, s32, s32, u8 *, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8013B0D8_ovl5 and func_801409D4_ovl5 */
 void func_8013B0D8_ovl5(s32, s32, s32, s32, s32, s32, u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
+#endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800D9A5C_ovl1 */
 u8 func_800D9A5C_ovl1(u8);
+#endif
 extern s16 D_801507B0;
 extern u8 D_801507B2;
 

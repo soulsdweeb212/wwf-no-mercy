@@ -12,6 +12,7 @@ typedef struct {
     u16 *unk4;
 } Image;
 
+#ifndef TARGET_PC /* on PC, the object is port_decls.h's LayerObject */
 typedef struct {
     u8 pad0[0x14];
     Vtx *vtx;
@@ -40,10 +41,35 @@ typedef struct {
     f32 toScaleY;
     u8 pad130[0xC];
 } Obj;
+#endif
 
 f32 func_80036460(f32);
 f32 func_80034EF0(f32);
 
+#ifdef TARGET_PC
+/* PC: the object is a LayerObject (port_decls.h), its fields by name. */
+void func_80142A10_ovl5(LayerObject *object) {
+    s32 i;
+    Vtx *v;
+    s16 c = func_80036460(object->unk108[LAYER_DANGLE]) * 127.5f + 127.5f;
+
+    if (c < 0) {
+        c = 0;
+    } else if (c > 0xFF) {
+        c = 0xFF;
+    }
+    v = object->node.vtx;
+    for (i = 0; i < object->node.unk1B; i++, v++) {
+        v->cn[0] = c / 2 + 0x20;
+        v->cn[1] = c / 2 + 0x20;
+        v->cn[2] = c;
+    }
+    object->unk108[LAYER_DANGLE] += 0.3141592741012573;
+    if (object->unk108[LAYER_DANGLE] >= 6.2831855f) {
+        object->unk108[LAYER_DANGLE] -= 6.2831855f;
+    }
+}
+#else
 void func_80142A10_ovl5(Obj *arg0) {
     s32 i;
     Vtx *v;
@@ -65,3 +91,4 @@ void func_80142A10_ovl5(Obj *arg0) {
         arg0->dAngle -= 6.2831855f;
     }
 }
+#endif

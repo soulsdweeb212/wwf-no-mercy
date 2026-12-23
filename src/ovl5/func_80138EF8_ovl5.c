@@ -2,8 +2,10 @@
 
 s32 func_800030F4();
 s32 func_80138E10_ovl5();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80138FE8_ovl5 and func_801409D4_ovl5 */
 s32 func_80138FE8_ovl5(s32);
 s32 func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
+#endif
 extern s32 D_80147BF0;
 extern s8 D_8016CBB4;
 

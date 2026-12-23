@@ -5,7 +5,13 @@ typedef struct Scene {
     s32 unk4C4;
 } Scene;
 
+#ifdef TARGET_PC
+/* PC: the definition's types (group D's section of port_decls.h declares the same): its two values are
+ * pointer-wide integers. */
+s32 func_801409D4_ovl5(s32 layer, s32 n, s32 op, intptr_t value1, intptr_t value2, s32 which);
+#else
 s32 func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
+#endif
 
 void func_8011D36C_ovl5(Scene *scene, s8 *arg1) {
     func_801409D4_ovl5(0, 0, 0x12, 5, 0, 0);

@@ -1,4 +1,8 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 4 uses 0x801506A0 for a variable of its own; overlay 5's is D_801506A0_ovl5. */
+#define D_801506A0 D_801506A0_ovl5
+#endif
 
 typedef struct Entry {
     s32 unk0;
@@ -40,7 +44,9 @@ extern u8 D_8016D9D8;
 extern char D_8014CD74[]; /* "%d" */
 
 void func_800030F4(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80108548_ovl5 (group A's section) */
 void func_80108548_ovl5(s32, s32);
+#endif
 s32 func_801458A0_ovl5(s32);
 s32 func_80126FFC_ovl5(s32, s32, s32);
 u8 func_80127048_ovl5(s32, s32, s32);
@@ -51,7 +57,13 @@ void func_8012878C_ovl5(Scene *, s32, MoveRec *);
 void func_80127AD0_ovl5(s32, u8);
 void func_8012ADBC_ovl5(Scene *);
 void func_8013AB54_ovl5(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801409D4_ovl5 */
 s32 func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
+#endif
+#ifdef TARGET_PC
+/* PC: func_80036AD0 (sprintf) takes variable arguments, which a call reaches only through its prototype. */
+s32 func_80036AD0(char *buf, char *fmt, ...);
+#endif
 
 void func_801268F0_ovl5(Scene *arg0) {
     MoveRec rec;

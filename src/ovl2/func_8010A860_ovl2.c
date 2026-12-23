@@ -19,8 +19,15 @@ extern s32 D_800AA050[];
 extern s32 D_800AA084;
 #endif
 extern s32 D_801056CC;
+#ifdef TARGET_PC
+/* PC: overlay 5 writes four s32s from D_801056E0 (its scene's unk4C0, func_80107200_ovl5), so D_801056E0 is one
+ * object of 0x10 bytes and D_801056EC is its fourth (pc_rules 3.8). */
+extern s32 D_801056E0[4];
+#define D_801056EC (D_801056E0[3])
+#else
 extern s32 D_801056E0;
 extern s32 D_801056EC;
+#endif
 extern s32 D_80105814;
 extern s32 D_80106138;
 extern s32 D_80106260;
@@ -48,8 +55,8 @@ extern s32 D_80133B90;
 void func_8010A860_ovl2(void) {
     D_801056CC = 0xFF;
 #ifdef TARGET_PC
-    /* PC: D_801064B0 is the array's first entry (port_decls.h). */
-    D_80105814 = D_801056E0 = D_801064B0[0] = D_801064B4 = D_801064B8 = D_801064BC = -1;
+    /* PC: D_801064B0 is the array's first entry (port_decls.h), D_801056E0 the first s32 of its 0x10 bytes (above). */
+    D_80105814 = D_801056E0[0] = D_801064B0[0] = D_801064B4 = D_801064B8 = D_801064BC = -1;
 #else
     D_80105814 = D_801056E0 = D_801064B0 = D_801064B4 = D_801064B8 = D_801064BC = -1;
 #endif

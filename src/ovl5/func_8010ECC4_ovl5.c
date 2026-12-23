@@ -35,12 +35,16 @@ typedef struct {
     s32 v[13];
 } Words13;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80108548_ovl5 */
 void func_80108548_ovl5(s32, s32);
+#endif
 void func_8010ACA0_ovl5(void);
 void func_8010DC80_ovl5(Scene *, u8, u8);
 void func_8011AF2C_ovl5(s32, s32, s32, s32);
 u8 func_8011D630_ovl5(u8, Scene *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801409D4_ovl5 */
 s32 func_801409D4_ovl5();
+#endif
 extern Bytes13 D_8014BF58;
 extern Bytes13 D_8014BF68;
 extern Words13 D_8014BF78;
@@ -133,7 +137,13 @@ void func_8010ECC4_ovl5(Scene *arg0) {
         } else {
             pos.y = y; /* stored in both arms in the ROM */
         }
+#ifdef TARGET_PC
+        /* PC: func_801409D4_ovl5 takes its two values as pointer-wide integers (port_decls.h), so
+         * the addresses pass whole. */
+        func_801409D4_ovl5(0, 0xA, 0xB, (intptr_t)&pos, 0, 0);
+#else
         func_801409D4_ovl5(0, 0xA, 0xB, &pos, 0, 0);
+#endif
         func_8011AF2C_ovl5((s32)pos.x, (s32)pos.y - 5, 0, dir);
         func_8011AF2C_ovl5((s32)pos.x, (s32)pos.y + 5, 0, dir);
         func_8011AF2C_ovl5((s32)pos.x - 0x28, (s32)pos.y, 1, dir);

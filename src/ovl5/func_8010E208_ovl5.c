@@ -41,9 +41,11 @@ void func_8010DC80_ovl5(Scene *, u8, u8);
 s32 func_80114FD0_ovl5(s32, u8 *, s32, s16 *);
 void func_8011D1A4_ovl5(s32, s32, s32, s32);
 void func_80138FF4_ovl5(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801390A8_ovl5, func_8013B0D8_ovl5 and func_801409D4_ovl5 */
 void func_801390A8_ovl5(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_8013B0D8_ovl5(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
+#endif
 extern char D_8014BDC4[]; /* "%s" */
 extern char D_8014BE10[]; /* "None" */
 extern Bytes13 D_8014BF58;
@@ -125,11 +127,26 @@ void func_8010E208_ovl5(Scene *arg0) {
     n = 13;
     for (i = 0; i < 13; i++) {
         if (i == 12) {
+#ifdef TARGET_PC
+            /* PC: func_8013B0D8_ovl5 takes the text as a u8 * (port_decls.h); these are chars. */
+            func_8013B0D8_ovl5(1, i, 0, 0, 8, 0xC, (u8 *)labels[i], 5, 0, 1, 0x4A, 4, 0x4A14, 0x4A13, -1, -1);
+#else
             func_8013B0D8_ovl5(1, i, 0, 0, 8, 0xC, labels[i], 5, 0, 1, 0x4A, 4, 0x4A14, 0x4A13, -1, -1);
+#endif
         } else if (i & 1) {
+#ifdef TARGET_PC
+            /* PC: the text as a u8 *, as above. */
+            func_8013B0D8_ovl5(1, i, 0, 0, 8, 0xC, (u8 *)labels[i], 5, 0, 1, 0x4A, 4, 0x4A10, 0x4A0F, -1, -1);
+#else
             func_8013B0D8_ovl5(1, i, 0, 0, 8, 0xC, labels[i], 5, 0, 1, 0x4A, 4, 0x4A10, 0x4A0F, -1, -1);
+#endif
         } else {
+#ifdef TARGET_PC
+            /* PC: the text as a u8 *, as above. */
+            func_8013B0D8_ovl5(1, i, 0, 0, 8, 0xC, (u8 *)labels[i], 5, 0, 1, 0x4A, 4, 0x4A12, 0x4A11, -1, -1);
+#else
             func_8013B0D8_ovl5(1, i, 0, 0, 8, 0xC, labels[i], 5, 0, 1, 0x4A, 4, 0x4A12, 0x4A11, -1, -1);
+#endif
         }
         for (j = 0; j < 6; j++) {
             if (i == 12) {
@@ -143,9 +160,19 @@ void func_8010E208_ovl5(Scene *arg0) {
                 break;
             }
             if (i & 1) {
+#ifdef TARGET_PC
+                /* PC: the text as a u8 *, as above. */
+                func_8013B0D8_ovl5(1, n, 0, 0, 9, 0xB, (u8 *)*(choices[i] + j), 5, 0, 0, widths.v[i], 0xB, 0x4A10, 0x4A0F, i, -1);
+#else
                 func_8013B0D8_ovl5(1, n, 0, 0, 9, 0xB, *(choices[i] + j), 5, 0, 0, widths.v[i], 0xB, 0x4A10, 0x4A0F, i, -1);
+#endif
             } else {
+#ifdef TARGET_PC
+                /* PC: the text as a u8 *, as above. */
+                func_8013B0D8_ovl5(1, n, 0, 0, 9, 0xB, (u8 *)*(choices[i] + j), 5, 0, 0, widths.v[i], 0xB, 0x4A12, 0x4A11, i, -1);
+#else
                 func_8013B0D8_ovl5(1, n, 0, 0, 9, 0xB, *(choices[i] + j), 5, 0, 0, widths.v[i], 0xB, 0x4A12, 0x4A11, i, -1);
+#endif
             }
             n++;
         }

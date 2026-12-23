@@ -20,11 +20,30 @@ typedef struct {
 typedef struct { s32 ofs; u8 b[0x17]; } Out;
 typedef struct { s32 unk0, unk4, unk8, unkC; } Ent10;
 void func_80011BD8(Out *, s16);
+#ifdef TARGET_PC
+/* PC: func_8012E5AC_ovl5's definition returns an s16. D_80150774 is +4 of the places D_80150770 (16 bytes each: x, y,
+ * z and an angle, func_8012ADBC_ovl5); the N64 writes the word 0 there, the float y 0.0. */
+s16 func_8012E5AC_ovl5(u8 index);
+typedef struct {
+    f32 x;      /* N64 +0x0 */
+    f32 y;      /* +0x4 */
+    f32 z;      /* +0x8 */
+    s32 angle;  /* +0xC */
+} Place;
+extern Place D_80150770[3];
+#else
 s32 func_8012E5AC_ovl5(u8);
 extern Ent10 D_80150774[];
+#endif
 extern s16 D_801507A0[];
 extern s16 D_80150762[];
+#ifdef TARGET_PC
+/* PC: the N64 reads D_801479BC + 2 * n for n from 0x14 to 0x2F (lhu), the 28 ids at 0x801479E4; D_801479BC itself is
+ * entry 3 of the text table D_801479B0. */
+extern u16 D_801479E4[28];
+#else
 extern u16 D_801479BC[];   /* the 28 entries are at 0x801479E4, first index 0x14 */
+#endif
 
 u8 func_8012CC20_ovl5(Scene *arg0, s32 arg1) {
     Out o;
@@ -33,7 +52,12 @@ u8 func_8012CC20_ovl5(Scene *arg0, s32 arg1) {
 
     func_80011BD8(&o, arg0->unk4BC[arg1].unk2FE);
     if (o.b[2] == 2) {
+#ifdef TARGET_PC
+        /* PC: the place's y, as above. */
+        D_80150770[arg1].y = 0.0f;
+#else
         D_80150774[arg1].unk0 = 0;
+#endif
         D_801507A0[arg1] = 2;
     }
     ret = 1;
@@ -83,7 +107,12 @@ u8 func_8012CC20_ovl5(Scene *arg0, s32 arg1) {
         break;
     default:
         if (o.b[3] >= 0x14 && o.b[3] < 0x30) {
+#ifdef TARGET_PC
+            /* PC: the ids at 0x801479E4, as above. */
+            id = D_801479E4[o.b[3] - 0x14];
+#else
             id = D_801479BC[o.b[3]];
+#endif
         } else {
             id = 0x30E7;
         }

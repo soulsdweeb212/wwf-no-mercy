@@ -24,7 +24,15 @@ typedef struct { s32 n; f32 x; f32 y; f32 unkC; f32 unk10; } Arg;
 char *func_8011B38C_ovl5(s32, char *);
 char *func_8011B46C_ovl5(s32, char *);
 void func_8013AB54_ovl5(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32);
+#ifdef TARGET_PC
+/* PC: func_801409D4_ovl5 with its definition's types (group D's section of port_decls.h declares the same): its two
+ * values are pointer-wide integers. The N64 C calls func_80036AD0 (the game's sprintf) without a declaration; this is
+ * its definition's. */
+s32 func_801409D4_ovl5(s32 layer, s32 n, s32 op, intptr_t value1, intptr_t value2, s32 which);
+s32 func_80036AD0(char *buf, char *fmt, ...);
+#else
 s32 func_801409D4_ovl5();
+#endif
 extern s32 D_801479A8;
 extern s32 D_801479AC;
 extern s32 D_801504F4;
@@ -75,24 +83,70 @@ void func_80123318_ovl5(Scene *arg0, u8 arg1) {
             a.x = 0.5f;
             a.y = 0.5f;
             if (func_801409D4_ovl5(0, 0x3B, 0x16, 0, 0, 0) != 0) {
+#ifdef TARGET_PC
+                /* PC: func_801409D4_ovl5 takes its two values as pointer-wide integers (group D's section of
+                 * port_decls.h), so the addresses pass whole. */
+                func_801409D4_ovl5(0, 0x3B, 0xE, (intptr_t)&a, 0, 0);
+#else
                 func_801409D4_ovl5(0, 0x3B, 0xE, &a, 0, 0);
+#endif
                 func_801409D4_ovl5(0, 0x3B, 0xF, a.n, 0, 0);
+#ifdef TARGET_PC
+                /* PC: as above. */
+                func_801409D4_ovl5(1, 0x2D, 0xE, (intptr_t)&a, 0, 0);
+#else
                 func_801409D4_ovl5(1, 0x2D, 0xE, &a, 0, 0);
+#endif
                 func_801409D4_ovl5(1, 0x2D, 0xF, a.n, 0, 0);
+#ifdef TARGET_PC
+                /* PC: as above. */
+                func_801409D4_ovl5(1, 0x2E, 0xE, (intptr_t)&a, 0, 0);
+#else
                 func_801409D4_ovl5(1, 0x2E, 0xE, &a, 0, 0);
+#endif
                 func_801409D4_ovl5(1, 0x2E, 0xF, a.n, 0, 0);
+#ifdef TARGET_PC
+                /* PC: as above. */
+                func_801409D4_ovl5(1, 2, 0xE, (intptr_t)&a, 0, 0);
+#else
                 func_801409D4_ovl5(1, 2, 0xE, &a, 0, 0);
+#endif
                 func_801409D4_ovl5(1, 2, 0xF, a.n, 0, 0);
                 if (arg1 != 0 || func_801409D4_ovl5(1, 0x39, 0x16, 0, 0, 0) != 0) {
+#ifdef TARGET_PC
+                    /* PC: as above. */
+                    func_801409D4_ovl5(1, 0x39, 0xE, (intptr_t)&a, 0, 0);
+#else
                     func_801409D4_ovl5(1, 0x39, 0xE, &a, 0, 0);
+#endif
                     func_801409D4_ovl5(1, 0x39, 0xF, a.n, 0, 0);
+#ifdef TARGET_PC
+                    /* PC: as above. */
+                    func_801409D4_ovl5(1, 0x3A, 0xE, (intptr_t)&a, 0, 0);
+#else
                     func_801409D4_ovl5(1, 0x3A, 0xE, &a, 0, 0);
+#endif
                     func_801409D4_ovl5(1, 0x3A, 0xF, a.n, 0, 0);
+#ifdef TARGET_PC
+                    /* PC: as above. */
+                    func_801409D4_ovl5(1, 0x2F, 0xE, (intptr_t)&a, 0, 0);
+#else
                     func_801409D4_ovl5(1, 0x2F, 0xE, &a, 0, 0);
+#endif
                     func_801409D4_ovl5(1, 0x2F, 0xF, a.n, 0, 0);
+#ifdef TARGET_PC
+                    /* PC: as above. */
+                    func_801409D4_ovl5(1, 0x30, 0xE, (intptr_t)&a, 0, 0);
+#else
                     func_801409D4_ovl5(1, 0x30, 0xE, &a, 0, 0);
+#endif
                     func_801409D4_ovl5(1, 0x30, 0xF, a.n, 0, 0);
+#ifdef TARGET_PC
+                    /* PC: as above. */
+                    func_801409D4_ovl5(1, 0x31, 0xE, (intptr_t)&a, 0, 0);
+#else
                     func_801409D4_ovl5(1, 0x31, 0xE, &a, 0, 0);
+#endif
                     func_801409D4_ovl5(1, 0x31, 0xF, a.n, 0, 0);
                 }
             }
@@ -109,16 +163,33 @@ void func_80123318_ovl5(Scene *arg0, u8 arg1) {
             func_801409D4_ovl5(1, 0x2E, 8, 0xFFC8C800, 0, 0);
             a.x = 0.5f;
             a.y = 0.5f;
+#ifdef TARGET_PC
+            /* PC: as above. */
+            func_801409D4_ovl5(0, 0x3B, 6, (intptr_t)&a.x, (intptr_t)&a.y, 0);
+            func_801409D4_ovl5(1, 0x2D, 6, (intptr_t)&a.x, (intptr_t)&a.y, 0);
+            func_801409D4_ovl5(1, 0x2E, 6, (intptr_t)&a.x, (intptr_t)&a.y, 0);
+            func_801409D4_ovl5(1, 0x31, 6, (intptr_t)&a.x, (intptr_t)&a.y, 0);
+            func_801409D4_ovl5(1, 2, 6, (intptr_t)&a.x, (intptr_t)&a.y, 0);
+#else
             func_801409D4_ovl5(0, 0x3B, 6, &a.x, &a.y, 0);
             func_801409D4_ovl5(1, 0x2D, 6, &a.x, &a.y, 0);
             func_801409D4_ovl5(1, 0x2E, 6, &a.x, &a.y, 0);
             func_801409D4_ovl5(1, 0x31, 6, &a.x, &a.y, 0);
             func_801409D4_ovl5(1, 2, 6, &a.x, &a.y, 0);
+#endif
             if (arg1 != 0) {
+#ifdef TARGET_PC
+                /* PC: as above. */
+                func_801409D4_ovl5(1, 0x39, 6, (intptr_t)&a.x, (intptr_t)&a.y, 0);
+                func_801409D4_ovl5(1, 0x3A, 6, (intptr_t)&a.x, (intptr_t)&a.y, 0);
+                func_801409D4_ovl5(1, 0x2F, 6, (intptr_t)&a.x, (intptr_t)&a.y, 0);
+                func_801409D4_ovl5(1, 0x30, 6, (intptr_t)&a.x, (intptr_t)&a.y, 0);
+#else
                 func_801409D4_ovl5(1, 0x39, 6, &a.x, &a.y, 0);
                 func_801409D4_ovl5(1, 0x3A, 6, &a.x, &a.y, 0);
                 func_801409D4_ovl5(1, 0x2F, 6, &a.x, &a.y, 0);
                 func_801409D4_ovl5(1, 0x30, 6, &a.x, &a.y, 0);
+#endif
                 func_80036AD0(buf, "%d", arg0->unk25C + 1);
                 func_8013AB54_ovl5(1, 0x31, 0xD6, y + 0x10, 0xC, 0xE, buf, 5, -1, -1);
             }
@@ -135,34 +206,89 @@ void func_80123318_ovl5(Scene *arg0, u8 arg1) {
             a.n = 4;
             a.x = 1.0f;
             a.y = 1.0f;
+#ifdef TARGET_PC
+            /* PC: as above. */
+            func_801409D4_ovl5(0, 0x3B, 0xE, (intptr_t)&a, 0, 0);
+#else
             func_801409D4_ovl5(0, 0x3B, 0xE, &a, 0, 0);
+#endif
             func_801409D4_ovl5(0, 0x3B, 0x10, a.n, 0, 0);
+#ifdef TARGET_PC
+            /* PC: as above. */
+            func_801409D4_ovl5(1, 0x2D, 0xE, (intptr_t)&a, 0, 0);
+#else
             func_801409D4_ovl5(1, 0x2D, 0xE, &a, 0, 0);
+#endif
             func_801409D4_ovl5(1, 0x2D, 0x10, a.n, 0, 0);
+#ifdef TARGET_PC
+            /* PC: as above. */
+            func_801409D4_ovl5(1, 0x2E, 0xE, (intptr_t)&a, 0, 0);
+#else
             func_801409D4_ovl5(1, 0x2E, 0xE, &a, 0, 0);
+#endif
             func_801409D4_ovl5(1, 0x2E, 0x10, a.n, 0, 0);
+#ifdef TARGET_PC
+            /* PC: as above. */
+            func_801409D4_ovl5(1, 2, 0xE, (intptr_t)&a, 0, 0);
+#else
             func_801409D4_ovl5(1, 2, 0xE, &a, 0, 0);
+#endif
             func_801409D4_ovl5(1, 2, 0x10, a.n, 0, 0);
             func_801409D4_ovl5(1, 2, 0, 5, 0xC8, 0);
             if (arg1 != 0) {
+#ifdef TARGET_PC
+                /* PC: as above. */
+                func_801409D4_ovl5(1, 0x39, 0xE, (intptr_t)&a, 0, 0);
+#else
                 func_801409D4_ovl5(1, 0x39, 0xE, &a, 0, 0);
+#endif
                 func_801409D4_ovl5(1, 0x39, 0x10, a.n, 0, 0);
+#ifdef TARGET_PC
+                /* PC: as above. */
+                func_801409D4_ovl5(1, 0x3A, 0xE, (intptr_t)&a, 0, 0);
+#else
                 func_801409D4_ovl5(1, 0x3A, 0xE, &a, 0, 0);
+#endif
                 func_801409D4_ovl5(1, 0x3A, 0x10, a.n, 0, 0);
+#ifdef TARGET_PC
+                /* PC: as above. */
+                func_801409D4_ovl5(1, 0x2F, 0xE, (intptr_t)&a, 0, 0);
+#else
                 func_801409D4_ovl5(1, 0x2F, 0xE, &a, 0, 0);
+#endif
                 func_801409D4_ovl5(1, 0x2F, 0x10, a.n, 0, 0);
+#ifdef TARGET_PC
+                /* PC: as above. */
+                func_801409D4_ovl5(1, 0x30, 0xE, (intptr_t)&a, 0, 0);
+#else
                 func_801409D4_ovl5(1, 0x30, 0xE, &a, 0, 0);
+#endif
                 func_801409D4_ovl5(1, 0x30, 0x10, a.n, 0, 0);
+#ifdef TARGET_PC
+                /* PC: as above. */
+                func_801409D4_ovl5(1, 0x31, 0xE, (intptr_t)&a, 0, 0);
+#else
                 func_801409D4_ovl5(1, 0x31, 0xE, &a, 0, 0);
+#endif
                 func_801409D4_ovl5(1, 0x31, 0x10, a.n, 0, 0);
             }
             a.n = 10;
             a.x = 0.0f;
             a.y = 1.0f;
+#ifdef TARGET_PC
+            /* PC: as above. */
+            func_801409D4_ovl5(1, 0x3B, 6, (intptr_t)&a.x, (intptr_t)&a.y, 0);
+#else
             func_801409D4_ovl5(1, 0x3B, 6, &a.x, &a.y, 0);
+#endif
             a.x = 6.0f;
             a.y = 0.5f;
+#ifdef TARGET_PC
+            /* PC: as above. */
+            func_801409D4_ovl5(1, 0x3B, 0xE, (intptr_t)&a, 0, 0);
+#else
             func_801409D4_ovl5(1, 0x3B, 0xE, &a, 0, 0);
+#endif
             func_801409D4_ovl5(1, 0x3B, 0, 0x8005, 0x1F4, 0);
             func_801409D4_ovl5(1, 0x3B, 0xF, a.n + 5, 0, 0);
         }

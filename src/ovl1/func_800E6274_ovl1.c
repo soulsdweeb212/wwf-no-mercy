@@ -64,8 +64,15 @@ void func_800E2784_ovl1(s32 *, f32, f32, f32);
 s16 func_800E609C_ovl1(Ent *, s16);
 extern S80091CC0 D_80091CC0[];
 #endif
+#ifdef TARGET_PC
+/* PC: overlay 5 writes four s32s from D_801056E0 (its scene's unk4C0, func_80107200_ovl5), so D_801056E0 is one
+ * object of 0x10 bytes and D_801056E8 the byte at +8; no code reads that s32 whole (pc_rules 3.8). */
+extern s32 D_801056E0[4];
+#define D_801056E8 (((u8 *)D_801056E0)[8])
+#else
 extern s32 D_801056E0;
 extern u8 D_801056E8;
+#endif
 extern Ent *D_80106128;
 #ifdef TARGET_PC
 /* PC: three floats, the light's direction, which func_800E2784_ovl1 sets and func_80001AA4 reads as f32. */
@@ -131,10 +138,20 @@ void func_800E6274_ovl1(s32 arg0, s32 arg1) {
             func_80014494(arg0, 90.0f, 0.0f);
         }
     } else {
+#ifdef TARGET_PC
+        /* PC: D_801056E0's first s32 (above). */
+        if (D_801056E0[0] == -4 || D_801056E0[0] == -3) {
+#else
         if (D_801056E0 == -4 || D_801056E0 == -3) {
+#endif
             y = 0.0f;
             func_80014494(arg0, y, y);
+#ifdef TARGET_PC
+        /* PC: as above. */
+        } else if (D_801056E0[0] == -6) {
+#else
         } else if (D_801056E0 == -6) {
+#endif
             func_80014494(arg0, p->unk258, p->unk258);
         } else {
             y = -1000.0f;

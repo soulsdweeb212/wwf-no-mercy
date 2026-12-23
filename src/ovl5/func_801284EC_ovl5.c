@@ -2,7 +2,9 @@
 
 s32 func_801286E0_ovl5(s16 *);
 s32 func_80128750_ovl5(s16);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800D9AB0_ovl1 */
 u8 func_800D9AB0_ovl1(s32, s16, s16);
+#endif
 
 s32 func_801284EC_ovl5(s16 *arg0, s16 *arg1) {
     s32 total;

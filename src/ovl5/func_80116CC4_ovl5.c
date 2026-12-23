@@ -1,11 +1,23 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 4 uses the addresses of D_801502F8, D_80150410 and D_80150418 for variables of their own; overlay 5's
+ * have the mark _ovl5. */
+#define D_801502F8 D_801502F8_ovl5
+#define D_80150410 D_80150410_ovl5
+#define D_80150418 D_80150418_ovl5
+#endif
 
+#ifdef TARGET_PC
+/* PC: a place is port_decls.h's Ovl5Place, the record of D_801477D0's table. */
+typedef Ovl5Place Place;
+#else
 typedef struct {
     f32 x;
     f32 y;
     f32 z;
     s32 angle;
 } Place;
+#endif
 
 typedef struct { s8 b[3]; } Part;
 typedef union { s8 b[63]; Part p[21]; } Parts;   /* 21 parts of {item, colour, second colour} */
@@ -56,11 +68,18 @@ void bzero(void *, s32);
 s32 func_80036AD0(char *, char *, ...);
 void func_8001A4A4(s32, s32, Parts *, s32);
 s32 func_8001A97C(s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80108548_ovl5 */
 void func_80108548_ovl5(s32, s32);
+#endif
 void func_80116830_ovl5(u8);
 void func_8011AF2C_ovl5(s32, s32, s32, s32);
 u8 *func_8011B998_ovl5(s32, s32, u8 *);
+#ifdef TARGET_PC
+/* PC: func_8011BB20_ovl5's definition returns a u8 (docs/port.md, "Prototypes on PC"). */
+u8 func_8011BB20_ovl5(s32 arg0, s32 arg1, s32 arg2);
+#else
 s32 func_8011BB20_ovl5(s32, s32, s32);
+#endif
 u8 *func_8011BBD0_ovl5(s32, s32, s32, u8, u8 *, s32, s16 *);
 void func_8011BE74_ovl5(s32, s32, u8 *);
 void func_8011BF94_ovl5(s32, s32, s32, u8, Scene *);
@@ -69,14 +88,18 @@ void func_8011C858_ovl5(s32, s32, s32, u8);
 u8 func_8011CB7C_ovl5(Scene *, s32, s32, s32, s32, s32);
 void func_801390A8_ovl5(s32, s32, s32, s32, s32, s32, s16, s16, s32, s32, s32);
 void func_8013AB54_ovl5(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8013B0D8_ovl5 and func_801409D4_ovl5 */
 void func_8013B0D8_ovl5(s32, s32, s32, s32, s32, s32, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_801409D4_ovl5();
+#endif
 void func_80145754_ovl5(void);
 s32 func_801458A0_ovl5(s32);
 extern s32 D_8014748C[][5];
 extern s32 D_801475E0[][5];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_801477D0, whose kindTexts the N64 reaches as D_801478E4[kind] */
 extern Place D_801477D0[];
 extern char *D_801478E4[];
+#endif
 extern char D_8014BDC4[];      /* "%s" */
 extern PartMap D_8014C7A8;     /* part number of each setting */
 extern s32 D_801502F4;
@@ -144,7 +167,13 @@ void func_80116CC4_ovl5(Scene *arg0) {
     }
     if (D_80150424 == 0 && (kind == 0x17 || kind == 0x18 || kind == 0x19 || kind == 0x1A)) {
         if (func_801409D4_ovl5(1, 0x20, 0x16, 0, 0, 0) == 0 || D_801502F4 != kind) {
+#ifdef TARGET_PC
+            /* PC: D_801478E4 lies inside D_801477D0's places; its entries 0x17 to 0x1A are the table's kindTexts. */
+            s32 kindText = kind - 0x17;
+            func_8013AB54_ovl5(1, 0x21, 275, 218, 8, 16, D_801477D0.kindTexts[kindText], 5, -1, -1);
+#else
             func_8013AB54_ovl5(1, 0x21, 275, 218, 8, 16, D_801478E4[kind], 5, -1, -1);
+#endif
             func_801409D4_ovl5(1, 0x20, 0, 0x8005, 0, 0);
             func_801409D4_ovl5(1, 0x21, 0, 0x8005, 0, 0);
         }
@@ -195,7 +224,12 @@ void func_80116CC4_ovl5(Scene *arg0) {
             }
             func_8011BE74_ovl5(kind, part, item);
             func_80036AD0(text, D_8014BDC4, item + 3);
+#ifdef TARGET_PC
+            /* PC: func_8013B0D8_ovl5 takes the text as a u8 * (port_decls.h); these are chars. */
+            func_8013B0D8_ovl5(1, n + 0x17, 160, n * 40 + 85, 10, 12, (u8 *)text, 5, 0, 1, 80, 10, 0x4A10, 0x4A0F, n * 2 + 0x12, -1);
+#else
             func_8013B0D8_ovl5(1, n + 0x17, 160, n * 40 + 85, 10, 12, text, 5, 0, 1, 80, 10, 0x4A10, 0x4A0F, n * 2 + 0x12, -1);
+#endif
             func_801409D4_ovl5(1, n + 0x17, 0, 0x8005, 0, 0);
             D_8015043C = func_8011CB7C_ovl5(arg0, D_8015031C, D_80150434[0], D_80150434[1], D_80150440, D_80150444);
             func_8011C858_ovl5(D_8015031C, D_8015042C[0], D_8015042C[1], D_8015043C);
@@ -270,7 +304,13 @@ void func_80116CC4_ovl5(Scene *arg0) {
                 a.x = 70.0f;
             }
             a.y = arg0->unk18->unk0 * 20 + 85;
+#ifdef TARGET_PC
+            /* PC: func_801409D4_ovl5 takes its two values as pointer-wide integers (port_decls.h), so
+             * the addresses pass whole. */
+            func_801409D4_ovl5(0, 0xA, 0xB, (intptr_t)&a, 0, 0);
+#else
             func_801409D4_ovl5(0, 0xA, 0xB, &a, 0, 0);
+#endif
             func_8011AF2C_ovl5(a.x, (s32)a.y - 7, 0, dir);
             func_8011AF2C_ovl5(a.x, (s32)a.y + 6, 0, dir);
             func_8011AF2C_ovl5((s32)a.x - 50, a.y, 1, dir);
@@ -281,7 +321,12 @@ void func_80116CC4_ovl5(Scene *arg0) {
                 row--;
             } while (k == 0x1B || k == 0x1C || k == 0x1D);
             if (k != 0x1E) {
+#ifdef TARGET_PC
+                /* PC: the places are the first field of D_801477D0's table. */
+                arg0->unk4BC->unk254 = D_801477D0.places[k - 4];
+#else
                 arg0->unk4BC->unk254 = D_801477D0[k - 4];
+#endif
             }
         }
         if (*arg0->unk4C0 != -0x13) {
@@ -455,10 +500,21 @@ void func_80116CC4_ovl5(Scene *arg0) {
                         a.n = 5;
                         a.x = 70.0f;
                         a.y = 85.0f;
+#ifdef TARGET_PC
+                        /* PC: as above. */
+                        func_801409D4_ovl5(1, i + 0x12, 0xB, (intptr_t)&a, 0, 0);
+                        func_801409D4_ovl5(0, 0xA, 0xB, (intptr_t)&a, 0, 0);
+#else
                         func_801409D4_ovl5(1, i + 0x12, 0xB, &a, 0, 0);
                         func_801409D4_ovl5(0, 0xA, 0xB, &a, 0, 0);
+#endif
                         a.x = 160.0f;
+#ifdef TARGET_PC
+                        /* PC: as above. */
+                        func_801409D4_ovl5(1, (arg0->unk18->unk0 == 0) ? 0x17 : 0x18, 0xB, (intptr_t)&a, 0, 0);
+#else
                         func_801409D4_ovl5(1, (arg0->unk18->unk0 == 0) ? 0x17 : 0x18, 0xB, &a, 0, 0);
+#endif
                     }
                 }
                 if (D_8015043C & 1) {
@@ -562,8 +618,14 @@ void func_80116CC4_ovl5(Scene *arg0) {
                         a.n = 5;
                         a.x = 70.0f;
                         a.y = arg0->unk18->unk0 * 20 + 85;
+#ifdef TARGET_PC
+                        /* PC: as above. */
+                        func_801409D4_ovl5(1, i + 0x12, 0xB, (intptr_t)&a, 0, 0);
+                        func_801409D4_ovl5(0, 0xA, 0xB, (intptr_t)&a, 0, 0);
+#else
                         func_801409D4_ovl5(1, i + 0x12, 0xB, &a, 0, 0);
                         func_801409D4_ovl5(0, 0xA, 0xB, &a, 0, 0);
+#endif
                     }
                 }
             }
@@ -578,10 +640,20 @@ void func_80116CC4_ovl5(Scene *arg0) {
             a.x = 160.0f;
             a.y = 85.0f;
             n = (arg0->unk18->unk0 == 0) ? 0x17 : 0x18;
+#ifdef TARGET_PC
+            /* PC: the text as a u8 *, as above. */
+            func_8013B0D8_ovl5(1, n, a.x, a.y, 10, 12, (u8 *)text, 5, 0, 1, 80, 10, 0x4A10, 0x4A0F, arg0->unk18->unk0 + 0x12, -1);
+#else
             func_8013B0D8_ovl5(1, n, a.x, a.y, 10, 12, text, 5, 0, 1, 80, 10, 0x4A10, 0x4A0F, arg0->unk18->unk0 + 0x12, -1);
+#endif
             func_801409D4_ovl5(1, n, 0, 0x8005, 0, 0);
             a.y = arg0->unk18->unk0 * 20 + 85;
+#ifdef TARGET_PC
+            /* PC: as above. */
+            func_801409D4_ovl5(1, n, 0xB, (intptr_t)&a, 0, 0);
+#else
             func_801409D4_ovl5(1, n, 0xB, &a, 0, 0);
+#endif
             func_80145754_ovl5();
             D_80150424 = 0;
         } else if (arg0->unk4.pressed & 0x4000) {
@@ -597,8 +669,14 @@ void func_80116CC4_ovl5(Scene *arg0) {
                         a.n = 5;
                         a.x = 70.0f;
                         a.y = arg0->unk18->unk0 * 20 + 85;
+#ifdef TARGET_PC
+                        /* PC: as above. */
+                        func_801409D4_ovl5(1, i + 0x12, 0xB, (intptr_t)&a, 0, 0);
+                        func_801409D4_ovl5(0, 0xA, 0xB, (intptr_t)&a, 0, 0);
+#else
                         func_801409D4_ovl5(1, i + 0x12, 0xB, &a, 0, 0);
                         func_801409D4_ovl5(0, 0xA, 0xB, &a, 0, 0);
+#endif
                     }
                 }
             }
@@ -611,7 +689,12 @@ void func_80116CC4_ovl5(Scene *arg0) {
             a.n = 5;
             a.x = 160.0f;
             a.y = arg0->unk18->unk0 * 20 + 85;
+#ifdef TARGET_PC
+            /* PC: as above. */
+            func_801409D4_ovl5(1, (arg0->unk18->unk0 == 0) ? 0x17 : 0x18, 0xB, (intptr_t)&a, 0, 0);
+#else
             func_801409D4_ovl5(1, (arg0->unk18->unk0 == 0) ? 0x17 : 0x18, 0xB, &a, 0, 0);
+#endif
             D_80150424 = 0;
         }
     } else if (D_80150424 == 2) {
@@ -662,13 +745,26 @@ void func_80116CC4_ovl5(Scene *arg0) {
                 a.x = 160.0f;
                 a.y = 85.0f;
                 n = (arg0->unk18->unk0 == 0) ? 0x17 : 0x18;
+#ifdef TARGET_PC
+                /* PC: the text as a u8 *, as above. */
+                func_8013B0D8_ovl5(1, n, a.x, a.y, 10, 12, (u8 *)text, 5, 0, 1, 80, 10, 0x4A10, 0x4A0F, arg0->unk18->unk0 + 0x12,
+                                   -1);
+                func_8013B0D8_ovl5(1, n, a.x, a.y, 10, 12, (u8 *)text, 5, 0, 1, 80, 10, 0x4A10, 0x4A0F, arg0->unk18->unk0 + 0x12,
+                                   -1);
+#else
                 func_8013B0D8_ovl5(1, n, a.x, a.y, 10, 12, text, 5, 0, 1, 80, 10, 0x4A10, 0x4A0F, arg0->unk18->unk0 + 0x12,
                                    -1);
                 func_8013B0D8_ovl5(1, n, a.x, a.y, 10, 12, text, 5, 0, 1, 80, 10, 0x4A10, 0x4A0F, arg0->unk18->unk0 + 0x12,
                                    -1);
+#endif
                 func_801409D4_ovl5(1, n, 0, 0x8005, 0, 0);
                 a.y = arg0->unk18->unk0 * 20 + 85;
+#ifdef TARGET_PC
+                /* PC: as above. */
+                func_801409D4_ovl5(1, n, 0xB, (intptr_t)&a, 0, 0);
+#else
                 func_801409D4_ovl5(1, n, 0xB, &a, 0, 0);
+#endif
                 func_80116830_ovl5(0);
                 D_80150424 = 1;
             } else {

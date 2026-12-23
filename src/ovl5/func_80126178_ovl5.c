@@ -18,8 +18,15 @@ typedef struct {
 
 typedef struct { s32 n; f32 x; f32 y; f32 unkC; f32 unk10; } Arg;
 
+#ifdef TARGET_PC
+/* PC: the definitions' types of func_801409D4_ovl5 (its two values are pointer-wide integers; group D's section of
+ * port_decls.h declares the same) and func_80108548_ovl5 (an s16 and a u32; group A's section). */
+s32 func_801409D4_ovl5(s32 layer, s32 n, s32 op, intptr_t value1, intptr_t value2, s32 which);
+void func_80108548_ovl5(s16 arg0, u32 arg1);
+#else
 s32 func_801409D4_ovl5();
 void func_80108548_ovl5(s32, s32);
+#endif
 void func_8011AF2C_ovl5(s32, s32, s32, s32);
 void func_8012ADBC_ovl5(Scene *);
 void func_8012D408_ovl5(s32, s32, s32, Scene *);
@@ -53,7 +60,13 @@ void func_80126178_ovl5(Scene *arg0) {
         a.n = 2;
         a.x = 90.0f;
         a.y = arg0->unk18->unk0 * 11.0f + 81.0f;
+#ifdef TARGET_PC
+        /* PC: func_801409D4_ovl5 takes its two values as pointer-wide integers (group D's section of
+         * port_decls.h), so the addresses pass whole. */
+        func_801409D4_ovl5(0, 0xA, 0xB, (intptr_t)&a, 0, 0);
+#else
         func_801409D4_ovl5(0, 0xA, 0xB, &a, 0, 0);
+#endif
         func_8011AF2C_ovl5((s32)a.x, (s32)a.y - 5, 0, dir);
         func_8011AF2C_ovl5((s32)a.x, (s32)a.y + 5, 0, dir);
         func_8011AF2C_ovl5((s32)a.x - 0x28, (s32)a.y, 1, dir);

@@ -24,9 +24,13 @@ typedef struct {
 typedef struct { s32 n; f32 x; f32 y; f32 unkC; f32 unk10; } Arg;
 typedef struct { s32 v[5]; } Pages;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80108548_ovl5 */
 void func_80108548_ovl5(s32, s32);
+#endif
 void func_8011AF2C_ovl5(s32, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801409D4_ovl5 */
 s32 func_801409D4_ovl5();
+#endif
 extern Pages D_8014BD60;   /* only used here; not an initialiser because of the jump table */
 extern s32 D_80150310;
 extern s32 D_80150318;
@@ -61,7 +65,13 @@ void func_80109564_ovl5(Scene *arg0) {
         a.n = 1;
         a.x = 80.0f;
         a.y = arg0->unk18->unk0 * 20.0f + 70.0f;
+#ifdef TARGET_PC
+        /* PC: func_801409D4_ovl5 takes its two values as pointer-wide integers (port_decls.h), so
+         * the addresses pass whole. */
+        func_801409D4_ovl5(0, 10, 0xB, (intptr_t)&a, 0, 0);
+#else
         func_801409D4_ovl5(0, 10, 0xB, &a, 0, 0);
+#endif
         func_8011AF2C_ovl5((s32)a.x, (s32)a.y - 8, 0, dir);
         func_8011AF2C_ovl5((s32)a.x, (s32)a.y + 8, 0, dir);
         func_8011AF2C_ovl5((s32)a.x - 50, (s32)a.y, 1, dir);

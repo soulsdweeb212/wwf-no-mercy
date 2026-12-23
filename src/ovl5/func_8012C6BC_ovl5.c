@@ -1,4 +1,8 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 4 uses 0x80150768 for a variable of its own; overlay 5's is D_80150768_ovl5. */
+#define D_80150768 D_80150768_ovl5
+#endif
 
 typedef struct {
     u8 pad0[0x2F2];
@@ -11,7 +15,9 @@ typedef struct {
     u8 pad0[0x4BC];
     Man *unk4BC;
 } Scene;
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80011A54 */
 s16 func_80011A54(s16);
+#endif
 extern s16 D_8015075C[];
 extern u8 D_80150768;
 

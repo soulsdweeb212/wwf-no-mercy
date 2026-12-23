@@ -23,9 +23,11 @@ typedef struct {
 
 u8 func_80130C6C_ovl5(s16 file, s32 i, s32 *arg2, u8 *arg3, u8 *name, u8 *text, u8 *arg6, s16 *arg7, s16 *arg8);
 void func_801390A8_ovl5(s32, s32, s32, s32, s32, s32, s16, s16, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80108548_ovl5, func_800D9A10_ovl1 and func_801409D4_ovl5 */
 void func_80108548_ovl5(s32, s32);
 void func_800D9A10_ovl1(u8);
 s32 func_801409D4_ovl5();
+#endif
 s32 func_801458A0_ovl5(s32);
 extern s16 D_801507B0;
 extern u8 D_801507B2;
@@ -78,7 +80,13 @@ s32 func_801310A8_ovl5(Scene *arg0, u8 arg1) {
             D_801507B3 = 2;
             func_80130C6C_ovl5(D_801507B0, func_801458A0_ovl5(6), &price, &kind, name, text, &unk, &a, &b);
             func_800D9A10_ovl1(kind);
+#ifdef TARGET_PC
+            /* PC: func_801409D4_ovl5 takes its two values as pointer-wide integers (port_decls.h), so
+             * the addresses pass whole. */
+            func_801409D4_ovl5(2, func_801458A0_ovl5(8) + 0xC, 0x20, (intptr_t)&pos.x, (intptr_t)&pos.y, 0);
+#else
             func_801409D4_ovl5(2, func_801458A0_ovl5(8) + 0xC, 0x20, &pos.x, &pos.y, 0);
+#endif
             if (kind < 0xC) {
                 func_801390A8_ovl5(1, 0xD, pos.x, pos.y, 0x28, 0xE, 0x4AA0, 0x4A9F, -1, -1, 0);
             } else {
@@ -86,9 +94,19 @@ s32 func_801310A8_ovl5(Scene *arg0, u8 arg1) {
             }
             pos.n = 8;
             pos.x = pos.y = 3.0f;
+#ifdef TARGET_PC
+            /* PC: as above. */
+            func_801409D4_ovl5(1, 0xD, 6, (intptr_t)&pos.x, (intptr_t)&pos.y, 0);
+#else
             func_801409D4_ovl5(1, 0xD, 6, &pos.x, &pos.y, 0);
+#endif
             pos.x = pos.y = 1.0f;
+#ifdef TARGET_PC
+            /* PC: as above. */
+            func_801409D4_ovl5(1, 0xD, 0xE, (intptr_t)&pos, 0, 0);
+#else
             func_801409D4_ovl5(1, 0xD, 0xE, &pos, 0, 0);
+#endif
             func_801409D4_ovl5(1, 0xD, 5, 45, 0, 0);
             func_801409D4_ovl5(1, 0xD, 0xD, -pos.n * 8, 0, 0);
             func_801409D4_ovl5(1, 0xD, 0x10, pos.n, 0, 0);

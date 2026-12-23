@@ -5,6 +5,10 @@ typedef struct {
     f32 x, y, unkC, unk10;
 } Arg;
 
+#ifdef TARGET_PC
+/* PC: the list is port_decls.h's ScrollList, which port_decls.h declares D_8016D8A0 with. */
+typedef ScrollList List;
+#else
 typedef struct {
     /* 0x00 */ s32 count;
     /* 0x04 */ s32 rows;
@@ -20,8 +24,11 @@ typedef struct {
     /* 0x2C */ void *arg;
     /* 0x30 */ s32 (*draw)(s32, s32, void *);
 } List;
+#endif
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_8016D8A0 */
 extern List D_8016D8A0;
+#endif
 extern s32 D_8016D8D4;
 extern s32 D_8016D8D8;
 extern s32 D_8016D8DC;
@@ -29,7 +36,9 @@ extern s32 D_8016D8E0;
 extern u8 D_8016D8E9[];
 
 void func_800030F4(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801409D4_ovl5 */
 s32 func_801409D4_ovl5();
+#endif
 void func_80145994_ovl5(void);
 
 /* Next page of the list; on the last page to its end. */

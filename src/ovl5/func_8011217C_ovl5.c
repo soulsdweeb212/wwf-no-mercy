@@ -1,4 +1,10 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 3 and overlay 4 use the addresses of D_801503D8 and D_801503F8 for variables of their own; overlay 5's
+ * have the mark _ovl5. */
+#define D_801503D8 D_801503D8_ovl5
+#define D_801503F8 D_801503F8_ovl5
+#endif
 
 typedef struct Node {
     s32 cursor;
@@ -27,11 +33,15 @@ s32 func_80036AD0(u8 *, u8 *, ...);
 s32 func_8003D7C0(u8 *);
 void bcopy(void *, void *, s32);
 void func_80138FF4_ovl5(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801390A8_ovl5 */
 void func_801390A8_ovl5(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+#endif
 void func_8013AB54_ovl5(s32, s32, s32, s32, s32, s32, u8 *, s32, s32, s32);
 void func_8013BB54_ovl5(s32, s32, s32, s32, s32, s32, u32 *, s32, s32);
 void func_8013E7D8_ovl5(s32, s32, s32, s32, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801409D4_ovl5 */
 s32 func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
+#endif
 extern s32 D_80150310;
 extern s32 D_80150314;
 extern s32 D_80150318;

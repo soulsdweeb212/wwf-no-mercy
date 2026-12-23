@@ -7,7 +7,9 @@ typedef struct Scene {
 
 extern s32 D_801507BC;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801409D4_ovl5 */
 s32 func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
+#endif
 
 void func_8012E640_ovl5(Scene *scene) {
     func_801409D4_ovl5(0, 0, 0x12, 5, 0, 0);

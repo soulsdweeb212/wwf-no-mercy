@@ -1,4 +1,10 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 4 uses the addresses of D_80150470 and D_80150478 for variables of their own; overlay 5's
+ * have the mark _ovl5. */
+#define D_80150470 D_80150470_ovl5
+#define D_80150478 D_80150478_ovl5
+#endif
 
 typedef struct List {
     s32 unk0;
@@ -23,12 +29,16 @@ typedef struct {
 } Scene;
 
 u8 func_80138EF8_ovl5();
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8010783C_ovl5 */
 void func_8010783C_ovl5(s32);
+#endif
 s32 func_800D9DE8_ovl1(s32, s32, s16 *);
 s32 func_80119A60_ovl5(s8, s8 *, u8);
 void func_801390A8_ovl5(s32, s32, s32, s32, s32, s32, s16, s16, s32, s32, s32);
 void func_8013AB54_ovl5(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801409D4_ovl5 */
 s32 func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
+#endif
 s32 func_80036AD0(char *, char *, ...);
 extern char D_8014C9D0[];   /* "Page %d/%d" */
 extern s32 D_80150318;

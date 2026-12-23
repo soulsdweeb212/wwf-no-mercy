@@ -28,10 +28,23 @@ extern u8 *D_8015044C;
 extern u8 *D_80150450;
 extern u8 *D_80150454;
 extern s32 D_8016DA2C;
+#ifdef TARGET_PC
+/* PC: port_decls.h declares func_801084CC_ovl5 (group A's section: it returns its Ovl5Resource). bcopy (port.h
+ * renames it port_bcopy) and func_8003D7C0 have no declaration in the N64 C; func_8003D7C0 counts a text's
+ * characters, which it only compares with the 0 that ends it, so their sign does not matter. */
+void *bcopy(const void *src, void *dst, s32 len);
+s32 func_8003D7C0(u8 *text);
+#else
 u8 *func_801084CC_ovl5(s32);
+#endif
 u8 *func_8011BBD0_ovl5(s32, s32, s32, u8, u8 *, s32, s16 *);
 s32 func_8011C328_ovl5(s32, s32, Scene *);
+#ifdef TARGET_PC
+/* PC: the definition's types: an s32 item, of which it reads the low 16 bits. */
+s32 func_800D9DE8_ovl1(s32 kind, s32 item, s16 *out);
+#else
 s32 func_800D9DE8_ovl1(s32, s16, s16 *);
+#endif
 void func_80145060_ovl5(List *);
 
 void func_8011BF94_ovl5(s32 arg0, s32 arg1, s32 arg2, u8 arg3, Scene *arg4) {
@@ -51,7 +64,12 @@ void func_8011BF94_ovl5(s32 arg0, s32 arg1, s32 arg2, u8 arg3, Scene *arg4) {
     u8 id;
     u8 found;
 
+#ifdef TARGET_PC
+    /* PC: the resource's bytes start at +8 of the record on the N64, so +10 is their third byte. */
+    p = func_801084CC_ovl5(D_80147950[arg0])->data + 2;
+#else
     p = func_801084CC_ovl5(D_80147950[arg0]) + 10;
+#endif
     for (i = 0; i < arg1; i++) {
         while (*p++ != 0) {
         }

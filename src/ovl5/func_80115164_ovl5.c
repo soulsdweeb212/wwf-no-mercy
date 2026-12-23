@@ -1,13 +1,24 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 4 uses 0x80150408 for a variable of its own; overlay 5's is D_80150408_ovl5. */
+#define D_80150408 D_80150408_ovl5
+#endif
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801409D4_ovl5 */
 s32 func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
+#endif
 s32 func_80145754_ovl5();
 
+#ifdef TARGET_PC
+/* PC: the three bytes are port_decls.h's Ovl5Vec3b, the type of D_80150408_ovl5. */
+typedef Ovl5Vec3b Vec3b;
+#else
 typedef struct {
     s8 x;
     s8 y;
     s8 z;
 } Vec3b;
+#endif
 
 typedef struct {
     char pad0[0x2E8];

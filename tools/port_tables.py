@@ -435,17 +435,49 @@ BEYOND_MATCH_TABLES.update({
 BEYOND_MATCH_DISPLAY_LISTS += []
 
 # Overlay 5's data: create-a-wrestler and the Smackdown Mall (wave D1, group A)
+# A place of a wrestler's model (func_80115A38_ovl5's Place, port_decls.h's Ovl5Place): x, y, z and an angle.
+OVL5_PLACE = [4, 4, 4, 4]
 BEYOND_MATCH_TABLES.update({
+    # func_80107200_ovl5: the address of a heap block, 0 until the game sets it; it frees the block when the scene ends.
+    "D_80147104": P(ANY),
+    # The functions of the scene's 0x1C pages (port_decls.h's Ovl5PageFunctions), which func_801077D8_ovl5 copies into
+    # the pages: when the page opens, when it closes, and each frame. Rows 0x11, 0x12 and 0x19 to 0x1B are 0.
+    "D_80147108": Arr(0x1C, [F, F, F]),
+    # func_80115A38_ovl5: for a look's kind (bits 0 to 3 of its third byte), the list of bytes that func_8011BBD0_ovl5
+    # and func_8011BF94_ovl5 compare with (up to a 0, at most 0x16); D_801472C8 for slot 6 of the looks, D_80147378 for
+    # slot 3 and D_8014741C for slot 9. The lists lie back to back behind D_80147108 and behind each table; the 0 word
+    # behind D_801472C8's entries is an empty list of D_80147378, the one behind D_80147378's an empty list of
+    # D_8014741C.
+    "D_801472C8": Arr(15, P(BYTES)),
+    "D_80147378": Arr(14, P(BYTES)),
+    "D_8014741C": Arr(14, P(BYTES)),
+    # port_decls.h's Ovl5PlaceTable: 23 places that func_80115A38_ovl5 copies into a wrestler's record, then the texts
+    # of the kinds 0x17 to 0x1A that func_80116CC4_ovl5 shows (its N64 code names them D_801478E4[0x17] to [0x1A]).
+    "D_801477D0": [Arr(23, OVL5_PLACE), Arr(4, P(BYTES))],
+    # The texts that func_80114E50_ovl5 and func_80114FD0_ovl5 (21), func_80115A38_ovl5 (23, the names of the parts
+    # of a look) and func_8011B46C_ovl5 (4) copy as a whole and pick from.
+    "D_8014C6B4": Arr(21, P(BYTES)),
+    "D_8014C74C": Arr(23, P(BYTES)),
+    "D_8014CA30": Arr(4, P(BYTES)),
 })
 BEYOND_MATCH_DISPLAY_LISTS += []
 
 # Overlay 5's data: create-a-wrestler and the Smackdown Mall (wave D1, group B)
 BEYOND_MATCH_TABLES.update({
+    # func_80125B90_ovl5: the titles of the Smackdown Mall's ten groups (inferred), the address of a text each, picked
+    # by D_8016DA28; the next object is D_801479D8 (D_801479BC is a name 20 entries before the table at 0x801479E4).
+    "D_801479B0": Arr(10, P(BYTES)),
 })
 BEYOND_MATCH_DISPLAY_LISTS += []
 
 # Overlay 5's data: create-a-wrestler and the Smackdown Mall (wave D1, group C)
 BEYOND_MATCH_TABLES.update({
+    # func_801337E0_ovl5: the text it shows for an empty superstar slot of the Controller Pak.
+    "D_80147A40": P(BYTES),
+    # func_80136244_ovl5: the stable name it returns for the ids above 0xB00.
+    "D_80147A48": P(BYTES),
+    # func_8012743C_ovl5 and func_801277E0_ovl5 copy the three texts of a move's kind (none, a pin, a submission).
+    "D_8014CD98": Arr(3, P(BYTES)),
 })
 BEYOND_MATCH_DISPLAY_LISTS += []
 

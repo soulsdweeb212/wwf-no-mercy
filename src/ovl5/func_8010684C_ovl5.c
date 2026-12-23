@@ -26,10 +26,14 @@ typedef struct {
 
 void func_800E6AB8_ovl1(s32);
 void func_8011D194_ovl5(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800E609C_ovl1 and func_80011A54 */
 s16 func_800E609C_ovl1(Ent318 *, s16);
 s16 func_80011A54(s16);
+#endif
 void func_80012994(s16, s16, s16);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80024F84 */
 void func_80024F84(s16, s16, s16, s32);
+#endif
 void func_80025F40(void);
 void func_80108494_ovl5(s32);
 extern Ent318 *D_80106128;

@@ -2318,11 +2318,351 @@ extern SceneNode D_80158028;
 extern ModelPart D_80158108;
 
 /* ---- Overlay 5, create-a-wrestler and the Smackdown Mall: functions 0x80106760 to 0x8011BE74 (src/ovl5; wave D1 group A) ---- */
+/* Overlay 5's three entries, which overlay 1 calls at the second slot's addresses 0x80106760, 0x8010677C and
+ * 0x80106798 while overlay 5 is the one loaded there (port.h, port_loaded_overlay): func_80106760_ovl5 sets
+ * create-a-wrestler and the Mall up (func_801067B4_ovl5), func_8010677C_ovl5 ends them (func_80106818_ovl5) and
+ * func_80106798_ovl5 runs one frame of their scene (func_80107200_ovl5). On the N64 func_80106798_ovl5 is void and
+ * leaves the frame's result in v0 (1 when the scene is over, else 0), which func_800DAAE8_ovl1 reads; its PC
+ * definition returns it. */
+void func_80106760_ovl5(void);
+void func_8010677C_ovl5(void);
+s32 func_80106798_ovl5(void); /* PC definition */
+
+/* The scene of create-a-wrestler and the Mall, D_8014E100 (0xCC8 bytes on the N64), which func_80107200_ovl5 clears
+ * and runs each frame, and which it hands to the functions of its pages. A page is one screen of the scene (inferred);
+ * the scene shows one at a time (unk18) and runs the functions that D_80147108 gives it when it opens, when it closes
+ * and each frame. The pages' functions keep numbers and texts of their own in unk2B6 and unk4DC, each in its own way
+ * (the files' views of those bytes differ). */
+typedef struct Ovl5Scene Ovl5Scene;
+
+/* The first controller as func_80146EC0_ovl5 reads it each frame: the stick, and the buttons held, pressed, released,
+ * changed and pressed with auto-repeat (two speeds). */
+typedef struct {
+    f32 x;        /* N64 +0x00 */
+    f32 y;        /* N64 +0x04 */
+    u16 held;     /* N64 +0x08 */
+    u16 pressed;  /* N64 +0x0A */
+    u16 released; /* N64 +0x0C */
+    u16 changed;  /* N64 +0x0E */
+    u16 repeat;   /* N64 +0x10 */
+    u16 repeat2;  /* N64 +0x12 */
+} Ovl5Input;
+_Static_assert(sizeof(Ovl5Input) == 0x14, "Ovl5Input keeps the N64's 0x14 bytes");
+
+/* The functions of a page (one row of D_80147108). */
+typedef struct {
+    void (*open)(Ovl5Scene *scene);  /* N64 +0x0 */
+    void (*close)(Ovl5Scene *scene); /* N64 +0x4 */
+    void (*frame)(Ovl5Scene *scene); /* N64 +0x8 */
+} Ovl5PageFunctions;
+_Static_assert(sizeof(Ovl5PageFunctions) == 0x18, "Ovl5PageFunctions' PC layout");
+extern Ovl5PageFunctions D_80147108[0x1C];
+
+typedef struct Ovl5Page {
+    s32 unk0;                         /* N64 +0x00: the entry chosen on the page (inferred) */
+    struct Ovl5Page *unk4;            /* N64 +0x04: the page to go back to; on the PC +0x08 */
+    void (*unk8)(Ovl5Scene *scene);   /* N64 +0x08: D_80147108's open; on the PC +0x10 */
+    void (*unkC)(Ovl5Scene *scene);   /* N64 +0x0C: close; on the PC +0x18 */
+    void (*unk10)(Ovl5Scene *scene);  /* N64 +0x10: frame; on the PC +0x20 */
+} Ovl5Page;
+_Static_assert(sizeof(Ovl5Page) == 0x28, "Ovl5Page's PC layout");
+
+struct Ovl5Scene {
+    s32 unk0;             /* N64 +0x000: the scene's state (inferred; 6 runs func_80130F08_ovl5) */
+    Ovl5Input unk4;       /* N64 +0x004 */
+    Ovl5Page *unk18;      /* N64 +0x018: the page shown; NULL ends the scene */
+    Ovl5Page *unk1C;      /* N64 +0x01C: the page shown in the frame before; on the PC +0x20 */
+    Ovl5Page unk20[0x1C]; /* N64 +0x020: the pages; on the PC +0x28 */
+    s16 unk250;           /* N64 +0x250: the song (func_80017C64; inferred); on the PC +0x488 */
+    u8 pad252[6];         /* N64 +0x252 */
+    s32 wrestler;         /* N64 +0x258: the id of the wrestler being edited (0xA00 and up: a created one; inferred) */
+    s32 costume;          /* N64 +0x25C */
+    s32 unk260;           /* N64 +0x260 */
+    s32 unk264;           /* N64 +0x264 */
+    u8 profile[0x4E];     /* N64 +0x268: a copy of the wrestler's record (func_8000B530) */
+    u8 unk2B6[0x206];     /* N64 +0x2B6: the pages' own numbers and texts */
+    void *unk4BC;         /* N64 +0x4BC: overlay 1's wrestlers (D_80106128, 0x318 bytes each); on the PC +0x6F8 */
+    s32 *unk4C0;          /* N64 +0x4C0: a number for each of the four players (D_801056E0; inferred) */
+    s32 unk4C4[4];        /* N64 +0x4C4: a number for each player (0x80 at the start; inferred) */
+    s32 unk4D4;           /* N64 +0x4D4: D_80090B94 when the scene starts */
+    u8 unk4D8;            /* N64 +0x4D8: D_800A9350 when the scene starts */
+    u8 pad4D9[3];         /* N64 +0x4D9 */
+    u8 unk4DC[0xA4];      /* N64 +0x4DC: the pages' own numbers and texts; on the PC +0x720 */
+    u8 moves[0x6D8];      /* N64 +0x580: what func_80005EC0 packs and func_80005EFC unpacks as the moves */
+    s16 settings[0x37];   /* N64 +0xC58: what they pack and unpack as the settings (inferred) */
+    u8 unkCC6;            /* N64 +0xCC6 */
+    u8 padCC7;            /* N64 +0xCC7 */
+};
+_Static_assert(offsetof(Ovl5Scene, unk250) == 0x488 && offsetof(Ovl5Scene, unk4BC) == 0x6F8 &&
+                   offsetof(Ovl5Scene, unk4DC) == 0x720 && sizeof(Ovl5Scene) == 0xF10,
+               "Ovl5Scene's PC layout");
+extern Ovl5Scene D_8014E100;
+
+/* The places of a wrestler's model (x, y, z and an angle) that func_80115A38_ovl5 copies into a wrestler's record, one
+ * for each part of a look from the fifth on (inferred), and behind them the texts of the kinds 0x17 to 0x1A that
+ * func_80116CC4_ovl5 shows: its N64 code reaches them as D_801478E4[0x17] to [0x1A], from an address inside place 17.
+ * D_801477D0, 0x180 bytes. */
+typedef struct {
+    f32 x;     /* N64 +0x0 */
+    f32 y;     /* N64 +0x4 */
+    f32 z;     /* N64 +0x8 */
+    s32 angle; /* N64 +0xC */
+} Ovl5Place;
+typedef struct {
+    Ovl5Place places[23]; /* N64 +0x000 */
+    char *kindTexts[4];   /* N64 +0x170: the texts of the kinds 0x17 to 0x1A */
+} Ovl5PlaceTable;
+_Static_assert(sizeof(Ovl5PlaceTable) == 0x190, "Ovl5PlaceTable's PC layout");
+extern Ovl5PlaceTable D_801477D0;
+
+/* D_80147950 (0x36 bytes): func_8011B998_ovl5, func_8011BB20_ovl5, func_8011BBD0_ovl5, func_8011BE74_ovl5 and
+ * func_8011BF94_ovl5 read the s16 at entry n, n from 4 to 0x1A: the id of the resource with the texts of a kind of
+ * setting (inferred), which func_801084CC_ovl5 loads. Entries 0 to 3 are, on the N64, two s32 counters that
+ * func_8011AF2C_ovl5 counts (D_80147950 and D_80147954, values 0xB to 0x16); the PC keeps each in its lower half, the
+ * s16 at entries 1 and 3. */
+extern s16 D_80147950[0x1B];
+
+/* The one resource that func_801084CC_ovl5 keeps loaded in D_8014EDD0 (0x1510 bytes): its id, its size and its bytes.
+ * It loads a resource only when asked for another id, and returns the record; its callers read the texts in data. */
+typedef struct {
+    s16 id;          /* N64 +0x0 */
+    s32 size;        /* N64 +0x4: the size in memory that func_80003BD0 gives */
+    u8 data[0x1508]; /* N64 +0x8 */
+} Ovl5Resource;
+_Static_assert(sizeof(Ovl5Resource) == 0x1510, "Ovl5Resource keeps the N64's 0x1510 bytes");
+extern Ovl5Resource D_8014EDD0;
+Ovl5Resource *func_801084CC_ovl5(s16 arg0);
+
+/* Functions of this part that other parts of overlay 5 call, with the types of their definitions, so that the PC
+ * narrows the arguments as the N64 definitions do (callers declare s32). */
+void func_8010783C_ovl5(u8 arg0);
+void func_80108548_ovl5(s16 arg0, u32 arg1);
+/* func_80113B2C_ovl5 sets up the page that types a name (func_8011217C_ovl5, func_80112ADC_ovl5): the title it shows,
+ * the text it changes, the shortest and longest text it takes and the page that comes next (inferred from those two
+ * pages' uses). The N64 version takes the two addresses in s32s. */
+void func_80113B2C_ovl5(char *title, char *text, s32 minLength, s32 maxLength, s32 nextPage); /* PC definition */
+/* func_80119A60_ovl5 draws one page of the 5 x 5 icons whose ids are in the s8 array icons (D_80150478_ovl5). */
+s32 func_80119A60_ovl5(s8 page, s8 *icons, u8 show);
+
+/* Overlay 5's variables at addresses where overlay 3 or 4 has variables of its own (pc_rules 3.9): overlay 5's files
+ * say #define D_X D_X_ovl5. D_80150408_ovl5 keeps the three bytes at +0x2E8 of a wrestler's record, which
+ * func_80114A8C_ovl5 saves and func_80115164_ovl5 puts back (inferred: to undo a change). */
+typedef struct {
+    s8 x; /* N64 +0x0 */
+    s8 y; /* N64 +0x1 */
+    s8 z; /* N64 +0x2 */
+} Ovl5Vec3b;
+extern Ovl5Vec3b D_80150408_ovl5;
+extern f32 D_801502E8_ovl5;
+extern s32 D_801502F8_ovl5;
+extern u8 D_80150300_ovl5;
+extern u8 D_801503D8_ovl5[0x20];
+extern s32 D_801503F8_ovl5;
+extern s32 D_80150400_ovl5;
+extern s32 D_80150410_ovl5;
+extern s32 D_80150418_ovl5;
+extern s8 D_8015045C_ovl5[12];
+extern s8 D_80150470_ovl5;
+extern s8 D_80150478_ovl5[101];
 
 /* ---- Overlay 5, create-a-wrestler and the Smackdown Mall: functions 0x8011BF94 to 0x80126400 (src/ovl5; wave D1 group B) ---- */
+/* A page of create-a-wrestler's and the Mall's screens: one of the scene's page rows (group A's Ovl5Page; the files of
+ * this part read its first two fields, the chosen row and the page to go back to). A screen record points to its page
+ * at +0x18 (func_8011F40C_ovl5). Before a screen ends, its code leaves in D_80150644 the page that the next screen
+ * starts with (0: none) and in D_80150648 the page to go back to, which func_8011F40C_ovl5 takes. */
+typedef Ovl5Page CreatePage;
+extern CreatePage *D_80150644;
+/* Overlay 4 has variables of its own at 0x80150508 and 0x80150648 (data of 8 bytes each), so overlay 5's take the mark
+ * (pc_rules 3.9). D_80150508_ovl5 holds the teams of the stables' screens, which func_801214C8_ovl5 fills (inferred
+ * from it: a stable of D_800A9990, or -1 for the two "Edit Work" teams; the count of wrestlers; their ids). */
+typedef struct CreateTeam {
+    s8 id;      /* N64 +0x00: the stable's row in D_800A9990, or -1 */
+    u8 unk1;    /* +0x01 */
+    s16 count;  /* +0x02 */
+    s16 ids[9]; /* +0x04: the wrestlers' ids (func_801214C8_ovl5 sets bit 0x8000 or -2 on some) */
+} CreateTeam;
+_Static_assert(sizeof(CreateTeam) == 0x16, "CreateTeam keeps the N64's 0x16 bytes");
+extern CreateTeam D_80150508_ovl5[12];
+extern CreatePage *D_80150648_ovl5;
+
+/* The record of the wrestler that create-a-wrestler edits (inferred) is the scene D_8014E100 (group A's Ovl5Scene),
+ * which func_80107200_ovl5 hands to its pages: func_80124060_ovl5 fills its profile, moves and settings from a wrestler
+ * (an id and a costume) and func_801240D4_ovl5 writes them back. The callers pass their own views of the scene, so the
+ * two functions take a void *. */
+typedef Ovl5Scene CreateWork;
+void func_80124060_ovl5(void *work, s32 wrestler, s32 costume); /* PC definition */
+void func_801240D4_ovl5(void *work, s32 wrestler, s32 costume); /* PC definition */
+
+/* Steps the picture show of D_800F50CC that create-a-wrestler shows (inferred: the face being edited) one frame on;
+ * -1 hides it. The definition takes an s16 and narrows the register itself on the N64. */
+void func_8011E488_ovl5(s16 show);
+/* Functions of create-a-wrestler's screens whose callers declare s32 where the definitions take a u8 (each definition
+ * narrows the register itself on the N64, `andi 0xFF`): with these prototypes the PC narrows at the call. */
+void func_80121CE4_ovl5(u8 arg0);
+void func_80121E68_ovl5(u8 arg0);
+void func_80123074_ovl5(s32 arg0, u8 arg1, u8 arg2, s32 arg3);
+void func_80123E40_ovl5(u8 arg0);
 
 /* ---- Overlay 5, create-a-wrestler and the Smackdown Mall: functions 0x80126864 to 0x8013A690 (src/ovl5; wave D1 group C) ---- */
 
+/* Overlay 5's 2D objects: the pictures, texts and boxes that create-a-wrestler's and the Smackdown Mall's screens show,
+ * in four layers. func_801388E0_ovl5 sets the objects up in D_80150810_ovl5 and points D_8016CA20 (layer 0),
+ * D_8016CA24[2] (layer 1, two sets of which D_8016CA34 picks the one in use), D_8016CA2C (layer 2) and D_8016CA30
+ * (layer 3) at its parts; func_80141D34_ovl5 finds object n of a layer, func_80138CC0_ovl5 frees them all.
+ * Each object holds a scene node (port.h's SceneNode), whose display list func_801390A8_ovl5, func_80139B90_ovl5 and
+ * func_8013A690_ovl5 build for a picture, and its picture (port.h's SpritePair: an 8-byte header with the width - 1,
+ * the height - 1 and 1 for 8-bit texels in its first three bytes, the texels behind it, and the palette), which
+ * func_801407C8_ovl5 loads and func_80140918_ovl5 lets go. 0x13C bytes on the N64, 0x168 on the PC. */
+typedef struct LayerObject {
+    struct LayerObject *child; /* N64 +0x000: the first child (func_80141E30_ovl5) */
+    struct LayerObject *next;  /* +0x004: the next sibling (func_80141E64_ovl5) */
+    SceneNode node;            /* +0x008: node.vtx holds node.unk1B vertices (func_801390A8_ovl5) */
+    SpritePair picture;        /* +0x0E4 */
+    f32 x;                     /* +0x0EC */
+    f32 y;                     /* +0x0F0 */
+    f32 angle;                 /* +0x0F4: func_80141E98_ovl5 builds the matrix from x, y, angle and the scales */
+    f32 scaleX;                /* +0x0F8 */
+    f32 scaleY;                /* +0x0FC */
+    f32 unk100;                /* +0x100 */
+    s32 unk104;                /* +0x104: bits of what func_80141034_ovl5 moves each frame (inferred) */
+    f32 unk108[10];            /* +0x108 */
+    s32 unk130;                /* +0x130 */
+    s16 fileId;                /* +0x134: the picture's resource id, as func_801407C8_ovl5 is given it */
+    s16 paletteId;             /* +0x136: its palette's */
+    u8 unk138;                 /* +0x138 */
+} LayerObject;
+_Static_assert(offsetof(LayerObject, picture) == 0x108 && offsetof(LayerObject, unk138) == 0x164 &&
+               sizeof(LayerObject) == 0x168, "LayerObject's PC layout");
+
+/* The objects of the four layers (238 of them, the N64's 0x125C8 bytes). pad125C8 is the 8 bytes up to D_80162DE0,
+ * which no code reads (inferred: alignment). Overlay 3 has a variable of its own at 0x80150810 (pc_rules 3.9), so
+ * overlay 5's name has the mark; func_801388E0_ovl5 says #define D_80150810 D_80150810_ovl5. */
+typedef struct LayerObjectPool {
+    LayerObject layer0[0x50];    /* N64 +0x00000 */
+    LayerObject layer1[2][0x41]; /* +0x062C0 */
+    LayerObject layer2[0x19];    /* +0x10338: their display lists are the rows of D_80162DE0 */
+    LayerObject layer3[3];       /* +0x12214 */
+    u8 pad125C8[8];              /* +0x125C8 */
+} LayerObjectPool;
+extern LayerObjectPool D_80150810_ovl5;
+/* An object outside the layers: func_801388E0_ovl5 sets up its node, func_801404F4_ovl5 gives it a display list of one
+ * triangle of three zero vertices, func_80138CC0_ovl5 frees its node. The N64 C names its node D_8016CA80
+ * (func_80138CC0_ovl5); on the PC that is &D_8016CA78.node. */
+extern LayerObject D_8016CA78;
+
+/* 28 16-bit ids in overlay 5's data that func_8012CC20_ovl5 gives a man's +0x2FE (as the other cases there give
+ * 0x2E85 and up: inferred, his animation) for the kinds 0x14 to 0x2F. The N64 C reads them as D_801479BC[kind]; on
+ * the PC that is D_801479E4[kind - 0x14], and D_801479BC, entry 3 of the text table D_801479B0, is not named. */
+extern u16 D_801479E4[28];
+
+/* The functions of this part that files of other parts call, with the types of their definitions. */
+void func_80136C7C_ovl5(s32 message, u8 group); /* opens message message of group group, or closes (-1) the window */
+void func_80138FE8_ovl5(s8 value);              /* sets D_8016CBB4 */
+/* Make object n of a layer a w x h sprite of the picture file with the palette palette (func_80139B90_ovl5: of the
+ * part s0, t0 to s1, t1 of it), hung under parent or behind brother (-1: neither). */
+void func_801390A8_ovl5(s32 layer, s32 n, s32 x, s32 y, s32 w, s32 h, s16 file, s16 palette, s32 parent, s32 brother,
+                        s32 flags);
+void func_80139B90_ovl5(s32 layer, s32 n, s32 x, s32 y, s32 w, s32 h, s16 file, s16 palette, s32 s0, s32 t0, s32 s1,
+                        s32 t1, s32 parent, s32 brother, s32 flags);
+/* The move id at place index of the list D_801506B0 (0 when there is none); its callers declare an s32. */
+s16 func_8012865C_ovl5(s32 index);
+
+/* Overlay 5's names for its own variables at addresses where overlay 3 or overlay 4 has variables of its own (pc_rules
+ * 3.9): each overlay 5 file that uses one says #define D_XXXXXXXX D_XXXXXXXX_ovl5. */
+extern s16 D_801506A0_ovl5[5]; /* the five move groups of the list (func_801270BC_ovl5; inferred) */
+/* A move of create-a-wrestler's lists as func_801272A4_ovl5 reads it from a resource: 0x4C bytes, no address.
+ * D_801506C0 and D_80150710_ovl5 hold one each (func_8012878C_ovl5 copies and clears 0x4C bytes); the files' own
+ * views (MoveRec, Unk801506C0) are this type on the PC. The N64 C names the field +6 of D_80150710 D_80150716. */
+typedef struct MoveRecord {
+    u8 flags;      /* N64 +0x00: bits 4 to 7 its grade (func_8012743C_ovl5) */
+    u16 unk2;      /* +0x02: flag bits */
+    s16 unk4;      /* +0x04 */
+    s16 unk6;      /* +0x06 */
+    s16 unk8;      /* +0x08: -1 for none (inferred, func_8012C794_ovl5) */
+    s16 unkA;      /* +0x0A */
+    u8 name[0x40]; /* +0x0C */
+} MoveRecord;
+_Static_assert(sizeof(MoveRecord) == 0x4C, "MoveRecord keeps the N64's 0x4C bytes");
+extern MoveRecord D_80150710_ovl5;
+extern u8 D_80150768_ovl5;
+extern u8 D_801507D0_ovl5;
+extern s32 D_801507E0_ovl5;    /* the state of the Controller Pak and Game Boy screen (func_801337E0_ovl5; inferred) */
+
 /* ---- Overlay 5, create-a-wrestler and the Smackdown Mall: functions 0x8013AB54 to 0x80146EC0 (src/ovl5; wave D1 group D) ---- */
+
+/* The ten floats of a 2D object's LayerObject.unk108 (N64 +0x108 to +0x12C, group C's section), by what
+ * func_80141034_ovl5 sets in them and func_80140D48_ovl5's effects step each frame: a step and a goal for the position
+ * and the scale, a step for the angle and the alpha (the names of func_801421D8_ovl5's view). Some effects keep another
+ * value in a slot: func_80142770_ovl5 an angle in LAYER_DX, func_8014241C_ovl5 one in LAYER_DSCALEX. */
+enum LayerMotion {
+    LAYER_DX,       /* N64 +0x108 */
+    LAYER_DY,       /* +0x10C */
+    LAYER_DANGLE,   /* +0x110 */
+    LAYER_DSCALEX,  /* +0x114 */
+    LAYER_DSCALEY,  /* +0x118 */
+    LAYER_DALPHA,   /* +0x11C */
+    LAYER_TOX,      /* +0x120 */
+    LAYER_TOY,      /* +0x124 */
+    LAYER_TOSCALEX, /* +0x128 */
+    LAYER_TOSCALEY  /* +0x12C */
+};
+
+/* An operation on 2D objects: func_80141034_ovl5 runs operation op on one object, func_80140FB4_ovl5 on an object and
+ * everything hung under and behind it, func_801409D4_ovl5 on object n of a layer, on its children or on whole layers
+ * (which). The operation's two values travel in one 32-bit register each on the N64: a number for most operations, the
+ * address of two floats or of a move (count, x, y) for others (3, 6, 0xB, 0xC, 0xE, 0x1E, 0x20). On the PC they are as
+ * wide as a pointer; a caller that passes an address writes (intptr_t)&x. */
+struct LayerObject;
+s32 func_801409D4_ovl5(s32 layer, s32 n, s32 op, intptr_t value1, intptr_t value2, s32 which);
+s32 func_80140FB4_ovl5(struct LayerObject *object, s32 op, intptr_t value1, intptr_t value2);
+s32 func_80141034_ovl5(struct LayerObject *object, s32 op, intptr_t value1, intptr_t value2);
+/* Hang child under parent, behind its last child; hang object behind sibling and the objects behind it. */
+void func_80141E30_ovl5(struct LayerObject *parent, struct LayerObject *child);
+void func_80141E64_ovl5(struct LayerObject *sibling, struct LayerObject *object);
+
+/* The 2D objects' picture cache: func_801407C8_ovl5 gives an object the picture of a file and a palette, from an entry
+ * here when one holds it already, and func_80140918_ovl5 gives it back; the last user's return frees it. 0x10 bytes an
+ * entry on the N64, 0x18 on the PC. */
+typedef struct LayerPicture {
+    s16 file;           /* N64 +0x00 */
+    s16 palette;        /* +0x02 */
+    u8 users;           /* +0x04: 0: the entry is free */
+    SpritePair picture; /* +0x08: func_8000F944 loads it */
+} LayerPicture;
+_Static_assert(sizeof(LayerPicture) == 0x18, "LayerPicture's PC layout");
+extern LayerPicture D_8016CBD0[0x50];
+
+/* A scrolling list of the menus' screens: its caller describes it in one of these and func_80145060_ovl5 copies that
+ * into D_8016D8A0, makes a row object for each visible entry (layer 2, objects 0 to rows - 1) and the scroll bar
+ * (objects 0x12 to 0x15); func_801458A0_ovl5 moves through it. draw makes the row object of one entry. 0x34 bytes on
+ * the N64, 0x40 on the PC. The N64 code of func_801466BC_ovl5, func_801467F8_ovl5 and func_80146844_ovl5 names the
+ * fields D_8016D8A4 to D_8016D8D0; on the PC those names are macros into D_8016D8A0. */
+typedef struct ScrollList {
+    s32 count;                             /* N64 +0x00: the entries */
+    s32 rows;                              /* +0x04: how many show at once, at most 5 */
+    s32 x;                                 /* +0x08: the first row's place */
+    s32 y;                                 /* +0x0C */
+    s32 width;                             /* +0x10 */
+    s32 rowHeight;                         /* +0x14 */
+    s32 first;                             /* +0x18: the entry chosen when the list opens */
+    s32 barX;                              /* +0x1C: the scroll bar's centre (0: worked out from the rows) */
+    s32 barY;                              /* +0x20 */
+    s32 barWidth;                          /* +0x24 */
+    s32 barHeight;                         /* +0x28 */
+    void *arg;                             /* +0x2C: handed to draw */
+    s32 (*draw)(s32 row, s32 entry, void *arg); /* +0x30: its result's low byte is the row's second colour (op 0x23) */
+} ScrollList;
+_Static_assert(sizeof(ScrollList) == 0x40, "ScrollList's PC layout");
+extern ScrollList D_8016D8A0;
+
+/* The builders of 2D objects that other parts call, with the types of their definitions. */
+void func_8013AF70_ovl5(s32 layer, s32 index, s32 x, s32 y, s32 width, s32 height, u8 *text, s32 parent, s32 brother);
+void func_8013B0D8_ovl5(s32 layer, s32 index, s32 x, s32 y, s32 width, s32 height, u8 *text, u32 flags, s32 pictureX,
+                        s32 pictureY, s32 pictureWidth, s32 pictureHeight, s16 file, s16 palette, s32 parent,
+                        s32 brother);
+void func_8013CA58_ovl5(s32 layer, s32 id, s32 id2, s32 x, s32 y, s32 x2, s32 y2, s32 h, u32 colour, s16 file,
+                        s16 palette);
+void func_8013DCA4_ovl5(s32 layer, s32 index, s32 x, s32 y, u8 narrow); /* narrow: 60 wide, else 80 (inferred) */
+void func_8013FAC8_ovl5(s32 layer, s32 index, s16 file);
 
 #endif /* PORT_DECLS_H */

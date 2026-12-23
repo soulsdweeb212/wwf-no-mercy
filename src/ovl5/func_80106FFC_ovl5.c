@@ -11,10 +11,14 @@ typedef struct {
 } Rec;
 
 u8 *func_800E5AF8_ovl1(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800007D4 */
 void *func_800007D4(s32);
+#endif
 void bcopy(void *, void *, s32);
 void bzero(void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8001AC44 */
 void func_8001AC44(u8 *, u8 *);
+#endif
 void func_80106BEC_ovl5(u8 *, u8 *);
 void func_8001A9A0(u8 *, u8 *);
 void func_8000093C(void *);

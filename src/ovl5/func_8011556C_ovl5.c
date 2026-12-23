@@ -8,9 +8,13 @@ typedef struct {
 
 u8 *func_8011B518_ovl5(s32, u8 *, s32, s16 *);
 s32 func_80036AD0(u8 *, u8 *, ...);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801390A8_ovl5 */
 void func_801390A8_ovl5(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+#endif
 void func_8013AB54_ovl5(s32, s32, s32, s32, s32, s32, u8 *, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800D9AB0_ovl1 (it returns 0, 1 or 2, so the tests agree) */
 u8 func_800D9AB0_ovl1(s32, s32, s32);
+#endif
 extern u8 D_8014BDC4[];   /* "%s" */
 
 s32 func_8011556C_ovl5(s32 arg0, s32 arg1, Scene *arg2) {

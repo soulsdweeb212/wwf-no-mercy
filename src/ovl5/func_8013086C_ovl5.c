@@ -5,11 +5,18 @@ typedef struct {
     s32 *unk4C0;
 } Scene;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801084CC_ovl5 (group A's section): an Ovl5Resource * */
 u8 *func_801084CC_ovl5(s16 id);
+#endif
 extern s32 D_801056DC;
 
 void func_8013086C_ovl5(Scene *arg0, u8 *parts, s32 i) {
+#ifdef TARGET_PC
+    /* PC: the resource's bytes follow its 8-byte header (Ovl5Resource's data). */
+    u8 *p = func_801084CC_ovl5(0x4AAC)->data;
+#else
     u8 *p = func_801084CC_ovl5(0x4AAC) + 8;
+#endif
 
     p += i * 12;
 

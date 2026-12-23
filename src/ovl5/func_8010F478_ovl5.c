@@ -41,9 +41,13 @@ typedef struct {
 s32 func_80036AD0(char *, char *, ...);
 void func_8011D1A4_ovl5(s32, s32, s32, s32);
 void func_80138FF4_ovl5(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801390A8_ovl5 */
 void func_801390A8_ovl5(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+#endif
 void func_8013AB54_ovl5(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801409D4_ovl5 */
 s32 func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
+#endif
 extern char D_8014BE38[]; /* "Body" */
 extern char D_8014BE40[]; /* "Head" */
 extern u8 D_80147488;

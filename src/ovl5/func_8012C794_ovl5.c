@@ -1,4 +1,8 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 4 uses 0x80150710 for a variable of its own; overlay 5's is D_80150710_ovl5. */
+#define D_80150710 D_80150710_ovl5
+#endif
 
 typedef struct {
     u8 pad0[0x2FE];
@@ -14,6 +18,10 @@ typedef struct {
     Man *unk4BC;
 } Scene;
 
+#ifdef TARGET_PC
+/* PC: the move record is port_decls.h's MoveRecord (0x4C bytes), the type of D_80150710_ovl5 there. */
+typedef MoveRecord MoveRec;
+#else
 typedef struct {
     u8 flags;
     s16 unk2;
@@ -23,6 +31,7 @@ typedef struct {
     s16 unkA;
     u8 name[0x44];
 } MoveRec; /* 0x50 bytes */
+#endif
 
 extern MoveRec D_801506C0;
 extern MoveRec D_80150710;

@@ -20,7 +20,9 @@ typedef struct {
     s32 v[13];
 } Words13;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801409D4_ovl5 */
 s32 func_801409D4_ovl5();
+#endif
 extern Bytes13 D_8014BF58;
 extern Bytes13 D_8014BF68;
 extern Words13 D_8014BF78;
@@ -76,7 +78,13 @@ void func_8010DC80_ovl5(Scene *arg0, u8 arg1, u8 arg2) {
         pos.x = px;
         pos.y = y + (*row - 1) * 6;
         func_801409D4_ovl5(1, i, 2, x, (s32)(pos.y + dy), 0);
+#ifdef TARGET_PC
+        /* PC: func_801409D4_ovl5 takes its two values as pointer-wide integers (port_decls.h), so
+         * the addresses pass whole. */
+        func_801409D4_ovl5(1, i, 0xB, (intptr_t)&pos, 0, 0);
+#else
         func_801409D4_ovl5(1, i, 0xB, &pos, 0, 0);
+#endif
         w = widths.v[i];
         for (j = 0; j < counts.v[i]; j++) {
             if (rows.v[i] == 2) {
@@ -92,7 +100,12 @@ void func_8010DC80_ovl5(Scene *arg0, u8 arg1, u8 arg2) {
                 pos.y = y;
             }
             func_801409D4_ovl5(1, ids.v[i] + j, 2, (s32)pos.x, (s32)(pos.y + dy), 0);
+#ifdef TARGET_PC
+            /* PC: as above. */
+            func_801409D4_ovl5(1, ids.v[i] + j, 0xB, (intptr_t)&pos, 0, 0);
+#else
             func_801409D4_ovl5(1, ids.v[i] + j, 0xB, &pos, 0, 0);
+#endif
         }
         if (i != 0xC) {
             func_801409D4_ovl5(1, i, 8, 0xFF7F7F7F, 0, 2);

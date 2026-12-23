@@ -1,4 +1,8 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 3 uses 0x801507E0 for a variable of its own; overlay 5's is D_801507E0_ovl5. */
+#define D_801507E0 D_801507E0_ovl5
+#endif
 
 typedef struct List {
     s32 unk0;
@@ -38,9 +42,15 @@ typedef struct {
 } Pak;
 
 s32 func_80036AD0(u8 *, char *, ...);
+#ifdef TARGET_PC
+/* PC: port_decls.h declares func_8000A830 and func_8000A888, which return u8 * texts; the texts stay u8 * here, and
+ * func_8003D7C0 takes them as other overlay 5 files declare it. */
+s32 func_8003D7C0(u8 *text);
+#else
 s32 func_8003D7C0(char *);
 char *func_8000A830(s32, s32);
 char *func_8000A888(s32, s32);
+#endif
 void func_800E3DD0_ovl1(void);
 void func_800E430C_ovl1(u8 *);
 Pak *func_800E5AF8_ovl1(void);
@@ -49,14 +59,20 @@ char *func_80136244_ovl5(s32);
 u8 func_801362BC_ovl5(s32);
 void func_8013655C_ovl5(s32 *, s32);
 u8 func_80138EF8_ovl5(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8010783C_ovl5 (group A's section) */
 void func_8010783C_ovl5(s32);
+#endif
 void func_801390A8_ovl5(s32, s32, s32, s32, s32, s32, s16, s16, s32, s32, s32);
 void func_8013A690_ovl5(s32, s32, s32, s32);
 void func_8013AB54_ovl5(s32, s32, s32, s32, s32, s32, u8 *, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8013B0D8_ovl5 */
 void func_8013B0D8_ovl5(s32, s32, s32, s32, s32, s32, u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+#endif
 void func_8013BB54_ovl5(s32, s32, s32, s32, s32, s32, u32 *, s32, s32);
 void func_8013F53C_ovl5(s32, s32, s32, s32, s32, s32, s32, u32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801409D4_ovl5 */
 s32 func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
+#endif
 extern u8 D_801507D1;
 extern u8 D_801507D2;
 extern s8 D_801507D3;
@@ -75,8 +91,14 @@ void func_80131848_ovl5(Scene *arg0) {
     s32 ids[18];
     u8 buf[0x20];
     u32 colors[4] = { 0xBF000000, 0xBF000000, 0xBF000000, 0xBF000000 };
+#ifdef TARGET_PC
+    /* PC: u8 * texts, as above. */
+    u8 *name;
+    u8 *text;
+#else
     char *name;
     char *text;
+#endif
     s32 i;
     s32 n;
     s32 x;
@@ -168,7 +190,12 @@ void func_80131848_ovl5(Scene *arg0) {
             func_801409D4_ovl5(1, 0x2C, 8, 0xFF7F7F7F, 0, 3);
             func_801409D4_ovl5(1, 0x2C, 0x10, 0xA, 0, 3);
             if (D_801507DC != 0) {
+#ifdef TARGET_PC
+                /* PC: a u8 * text, as above. */
+                u8 *chosen;
+#else
                 char *chosen;
+#endif
 
                 arg0->unk18->unk0 = D_801507D4 < 0xB01 ? D_801507D4 - 0xA01 : D_801507D4 - 0xAEF;
                 func_801409D4_ovl5(1, arg0->unk18->unk0 + 3, 8, -1, 0, 0);

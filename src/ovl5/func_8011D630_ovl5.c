@@ -22,23 +22,43 @@ typedef struct {
 
 void bcopy(void *, void *, s32);
 void bzero(void *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000B530 */
 void *func_8000B530(s32, s32);
+#endif
 void func_80015378(s32);
 void func_8001E7A4(s16);
 void func_80107160_ovl5(s32, s32);
+#ifdef TARGET_PC
+/* PC: the definition's types (group A's section of port_decls.h declares the same): an s16 and a u32. */
+void func_80108548_ovl5(s16 arg0, u32 arg1);
+#else
 void func_80108548_ovl5(s32, s32);
+#endif
 void func_80109954_ovl5(Scene *);
 void func_8010CD78_ovl5(s32, Scene *);
 void func_8011D36C_ovl5(Scene *, u8 *);
 void func_8011D4CC_ovl5(Scene *, u8 *);
 void func_8011E274_ovl5(Scene *, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801240D4_ovl5 (it takes the record as a void *) */
 void func_801240D4_ovl5(Scene *, s32, s32);
+#endif
 void func_8012D408_ovl5(s32, s32, s32, Scene *);
+#ifdef TARGET_PC
+/* PC: the definition's type (group C's section of port_decls.h declares the same): an s8. */
+void func_80138FE8_ovl5(s8 value);
+#else
 void func_80138FE8_ovl5(s32);
+#endif
 void func_80138FF4_ovl5(void);
 void func_8013AB54_ovl5(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32);
 void func_8013EC90_ovl5(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+#ifdef TARGET_PC
+/* PC: the definition's types (group D's section of port_decls.h declares the same): its two values are
+ * pointer-wide integers. */
+s32 func_801409D4_ovl5(s32 layer, s32 n, s32 op, intptr_t value1, intptr_t value2, s32 which);
+#else
 void func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
+#endif
 void func_801469D0_ovl5(s32);
 extern s32 D_801056DC;
 extern u8 D_80147986;

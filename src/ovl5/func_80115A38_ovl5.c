@@ -1,11 +1,16 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: a place is port_decls.h's Ovl5Place, the record of D_801477D0's table. */
+typedef Ovl5Place Place;
+#else
 typedef struct {
     f32 x;
     f32 y;
     f32 z;
     s32 angle;
 } Place;
+#endif
 
 typedef struct { s8 b[0x3F]; } Parts;
 
@@ -45,15 +50,21 @@ u8 func_8011CB7C_ovl5(Scene *, s32, s32, s32, s32, s32);
 void func_8011C858_ovl5(s32, s32, s32, u8);
 void func_801390A8_ovl5(s32, s32, s32, s32, s32, s32, s16, s16, s32, s32, s32);
 void func_8013AB54_ovl5(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8013B0D8_ovl5 */
 void func_8013B0D8_ovl5(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+#endif
 void func_8013BB54_ovl5(s32, s32, s32, s32, s32, s32, u32 *, s32, s32);
 void func_8013E30C_ovl5(s32, s32, s32, s32, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801409D4_ovl5 */
 s32 func_801409D4_ovl5();
+#endif
 extern u8 *D_801472C8[];
 extern u8 *D_80147378[];
 extern u8 *D_8014741C[];
 extern s32 D_8014748C[][5];
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_801477D0, an Ovl5PlaceTable */
 extern Place D_801477D0[];
+#endif
 extern char D_8014BDC4[];      /* "%s" */
 extern char D_8014C4F0[];      /* "Decision" */
 extern Names D_8014C74C;       /* "Body", "Head", "Face" .. */
@@ -107,7 +118,13 @@ void func_80115A38_ovl5(Scene *arg0) {
     a.n = 5;
     a.x = 80.0f;
     a.y = 70.0f;
+#ifdef TARGET_PC
+    /* PC: func_801409D4_ovl5 takes its two values as pointer-wide integers (port_decls.h), so
+     * the addresses pass whole. */
+    func_801409D4_ovl5(1, D_80150420, 0xB, (intptr_t)&a, 0, 0);
+#else
     func_801409D4_ovl5(1, D_80150420, 0xB, &a, 0, 0);
+#endif
     D_80150310 = 0x12;
     D_80150314 = 0x11;
     D_8015042C[0] = -1;
@@ -125,7 +142,12 @@ void func_80115A38_ovl5(Scene *arg0) {
         case -1:
             break;
         case 0x1E:
+#ifdef TARGET_PC
+            /* PC: func_8013B0D8_ovl5 takes the text as a u8 * (port_decls.h); these are chars. */
+            func_8013B0D8_ovl5(1, i + 0x12, x - 18, y, 10, 12, (u8 *)D_8014C4F0, 5, 0, 0, 64, 16, 0x4A24, 0x4A23, -1, -1);
+#else
             func_8013B0D8_ovl5(1, i + 0x12, x - 18, y, 10, 12, D_8014C4F0, 5, 0, 0, 64, 16, 0x4A24, 0x4A23, -1, -1);
+#endif
             func_801409D4_ovl5(1, i + 0x12, 0x10, 10, 0, 0);
             D_80150314++;
             break;
@@ -148,7 +170,12 @@ void func_80115A38_ovl5(Scene *arg0) {
             D_80150314++;
             break;
         default:
+#ifdef TARGET_PC
+            /* PC: the text as a u8 *, as above. */
+            func_8013B0D8_ovl5(1, i + 0x12, x - 10, y, 8, 12, (u8 *)names.v[kind - 4], 5, 0, 1, 80, 10, 0x4A12, 0x4A11, -1, -1);
+#else
             func_8013B0D8_ovl5(1, i + 0x12, x - 10, y, 8, 12, names.v[kind - 4], 5, 0, 1, 80, 10, 0x4A12, 0x4A11, -1, -1);
+#endif
             func_801409D4_ovl5(1, i + 0x12, 0x10, 10, 0, 0);
             part = arg0->unk4BC->parts.b[map.v[kind - 4] * 3];
             switch (kind) {
@@ -181,7 +208,12 @@ void func_80115A38_ovl5(Scene *arg0) {
             }
             func_8011BE74_ovl5(kind, part, item);
             func_80036AD0(text, D_8014BDC4, item + 3);
+#ifdef TARGET_PC
+            /* PC: the text as a u8 *, as above. */
+            func_8013B0D8_ovl5(1, n + 0x17, x + 80, y, 10, 12, (u8 *)text, 5, 0, 1, 80, 10, 0x4A10, 0x4A0F, i + 0x12, -1);
+#else
             func_8013B0D8_ovl5(1, n + 0x17, x + 80, y, 10, 12, text, 5, 0, 1, 80, 10, 0x4A10, 0x4A0F, i + 0x12, -1);
+#endif
             func_801409D4_ovl5(1, n + 0x17, 0x10, 10, 0, 0);
             n++;
             D_80150314++;
@@ -213,7 +245,12 @@ void func_80115A38_ovl5(Scene *arg0) {
         n--;
     } while (part == 0x1B || part == 0x1C || part == 0x1D);
     if (part != 0x1E) {
+#ifdef TARGET_PC
+        /* PC: the places are the first field of D_801477D0's table. */
+        arg0->unk4BC->unk254 = D_801477D0.places[part - 4];
+#else
         arg0->unk4BC->unk254 = D_801477D0[part - 4];
+#endif
     }
     arg0->unk4C4 = 4;
     D_80150424 = 0;

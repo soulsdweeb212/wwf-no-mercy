@@ -70,6 +70,11 @@ typedef struct {
     s16 unk54[13];
 } Params; /* 0x6E bytes */
 
+#ifdef TARGET_PC
+/* PC: port_decls.h declares func_800007D4, func_8000093C, func_8001AC44, func_80005EFC, and func_8000B530 and
+ * func_8000B5E8, which return the records' addresses as u8 *. */
+void func_8001A9A0(Parts *, u8 *);
+#else
 void *func_800007D4(s32);
 void func_8000093C(void *);
 Profile *func_8000B530(s32, s32);
@@ -77,6 +82,7 @@ Data *func_8000B5E8(s32);
 void func_8001AC44(u8 *, Parts *);
 void func_8001A9A0(Parts *, u8 *);
 void func_80005EFC(u8 *, Slot *, u8 *, Params *);
+#endif
 void func_80005EC0(Slot *, u8 *, Params *, u8 *);
 void bcopy(void *, void *, s32);
 s32 func_8003D7C0(char *);
@@ -91,17 +97,31 @@ void func_801256FC_ovl5(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s8 *arg4) {
     Slot *slots = func_800007D4(0x124 * sizeof(Slot));
     Params *fromParams = func_800007D4(sizeof(Params));
     Params *params = func_800007D4(sizeof(Params));
+#ifdef TARGET_PC
+    /* PC: func_8000B530 returns the bytes of the wrestler's record, which this file reads as a Profile. */
+    Profile *from = (Profile *)func_8000B530(arg2, arg3);
+    Profile *to = (Profile *)func_8000B530(arg0, arg1);
+#else
     Profile *from = func_8000B530(arg2, arg3);
     Profile *to = func_8000B530(arg0, arg1);
+#endif
     Data *data;
     s32 i;
 
     func_8001AC44(from->parts, &fromParts);
     func_8001AC44(to->parts, &parts);
+#ifdef TARGET_PC
+    /* PC: as above, func_8000B5E8's bytes are a Data; func_80005EFC writes the settings as the s16 of a Params. */
+    data = (Data *)func_8000B5E8(arg2);
+    func_80005EFC(data->moves, fromSlots, data->params, (s16 *)fromParams);
+    data = (Data *)func_8000B5E8(arg0);
+    func_80005EFC(data->moves, slots, data->params, (s16 *)params);
+#else
     data = func_8000B5E8(arg2);
     func_80005EFC(data->moves, fromSlots, data->params, fromParams);
     data = func_8000B5E8(arg0);
     func_80005EFC(data->moves, slots, data->params, params);
+#endif
     if (arg4[0] == 1) {
         copystr(from->name, to->name);
         copystr(from->shortName, to->shortName);
@@ -160,7 +180,12 @@ void func_801256FC_ovl5(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s8 *arg4) {
         params->unk52 = 0;
     }
     func_8001A9A0(&parts, to->parts);
+#ifdef TARGET_PC
+    /* PC: as above. */
+    data = (Data *)func_8000B5E8(arg0);
+#else
     data = func_8000B5E8(arg0);
+#endif
     func_80005EC0(slots, data->moves, params, data->params);
     if (fromSlots != NULL) {
         func_8000093C(fromSlots);

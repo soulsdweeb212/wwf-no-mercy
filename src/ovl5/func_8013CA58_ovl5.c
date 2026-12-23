@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 typedef struct {
     s16 x, y, z;
@@ -12,6 +14,11 @@ typedef struct {
     u8 r, g, b, a;
 } Vtx;
 
+#ifdef TARGET_PC
+/* PC: the objects are port_decls.h's LayerObjects, and their pictures port.h's SpritePairs. */
+typedef SpritePair Image;
+typedef LayerObject Obj;
+#else
 typedef struct {
     u8 *file;
     u16 *palette;
@@ -45,6 +52,7 @@ typedef struct Obj {
     u8 unk138;
     u8 pad139[3];
 } Obj;
+#endif
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -60,8 +68,15 @@ typedef struct Obj {
 #define gDPPipeSync(pkt) gDPNoParam(pkt, 0xE7)
 #define gDPLoadSync(pkt) gDPNoParam(pkt, 0xE6)
 #define gDPTileSync(pkt) gDPNoParam(pkt, 0xE8)
+#ifdef TARGET_PC
+/* PC: the image's address goes into the command whole (port.h's port_dl_write_addr); the calls pass a pointer. */
+#define gDPSetTextureImage(pkt, f, s, w, i) \
+    port_dl_write_addr((Gfx *)(pkt), \
+                       _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w)-1, 0, 12), i)
+#else
 #define gDPSetTextureImage(pkt, f, s, w, i) \
     GW(pkt, _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w)-1, 0, 12), i)
+#endif
 #define gDPSetTile(pkt, fmt, siz, line, tmem, tile, palette, cmt, maskt, shiftt, cms, masks, shifts) \
     GW(pkt, _SHIFTL(0xF5, 24, 8) | _SHIFTL(fmt, 21, 3) | _SHIFTL(siz, 19, 2) | _SHIFTL(line, 9, 9) | _SHIFTL(tmem, 0, 9), \
         _SHIFTL(tile, 24, 3) | _SHIFTL(palette, 20, 4) | _SHIFTL(cmt, 18, 2) | _SHIFTL(maskt, 14, 4) | _SHIFTL(shiftt, 10, 4) | \
@@ -94,17 +109,27 @@ typedef struct Obj {
         gDPSetTile(pkt, fmt, 0, ((((width) >> 1) + 7) >> 3), 0, 0, pal, cmt, maskt, shiftt, cms, masks, shifts); \
         gDPSetTileSize(pkt, 0, 0, 0, ((width)-1) << 2, ((height)-1) << 2); \
     }
+#ifdef TARGET_PC
+/* PC: the vertices' address goes into the command whole (port_dl_write_addr); the calls pass a pointer. */
+#define gSPVertex(pkt, v, n, v0) \
+    port_dl_write_addr((Gfx *)(pkt), _SHIFTL(0x01, 24, 8) | _SHIFTL(n, 12, 8) | _SHIFTL((v0) + (n), 1, 7), v)
+#else
 #define gSPVertex(pkt, v, n, v0) GW(pkt, _SHIFTL(0x01, 24, 8) | _SHIFTL(n, 12, 8) | _SHIFTL((v0) + (n), 1, 7), v)
+#endif
 #define TRI(a, b, c) (_SHIFTL((a) * 2, 16, 8) | _SHIFTL((b) * 2, 8, 8) | _SHIFTL((c) * 2, 0, 8))
 #define gSP2Triangles(pkt, a, b, c, d, e, f) GW(pkt, _SHIFTL(0x06, 24, 8) | TRI(a, b, c), TRI(d, e, f))
 #define K0_TO_PHYS(x) ((u32)(x)-0x80000000)
 
 Obj *func_80141D34_ovl5(s32, s32);
 void func_80141E30_ovl5(Obj *, Obj *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800007D4 */
 void *func_800007D4(s32);
+#endif
 void func_8000093C(void *);
 u32 func_80034AE0(void *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80001E08 */
 void func_80001E08(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
+#endif
 void func_80141E98_ovl5(f32 (*)[4], f32, f32, f32, f32, f32);
 void func_80140918_ovl5(Image *);
 void func_801407C8_ovl5(s16 file, s16 palette, Image *out, s32 flags);
@@ -129,6 +154,144 @@ extern f32 D_8016CA38[4][4];
 
 /* Makes object id a header across the screen, as deep as y on the left (up to x) and as y2 on the right (from x2), and object id2 its
    textured edge of height h. */
+#ifdef TARGET_PC
+static void set_coloured_corner(Vtx *corner, s32 x, s32 y, u32 colour) {
+    corner->x = x;
+    corner->y = y;
+    corner->z = 0;
+    corner->flag = 0;
+    corner->s = 0;
+    corner->t = 0;
+    corner->r = (colour & 0xFF0000) >> 16;
+    corner->g = (colour & 0xFF00) >> 8;
+    corner->b = colour % 256;
+    corner->a = (colour & 0xFF000000) >> 24;
+}
+
+static void set_picture_corner(Vtx *corner, s32 x, s32 y, s32 s, s32 t) {
+    corner->x = x;
+    corner->y = y;
+    corner->z = 0;
+    corner->flag = 0;
+    corner->s = s;
+    corner->t = t;
+    corner->r = 255;
+    corner->g = 255;
+    corner->b = 255;
+    corner->a = 255;
+}
+
+/* PC: a whole version: the object is a LayerObject (port_decls.h), its fields by name, and the commands take the
+ * picture's and the vertices' addresses whole (gDPSetTextureImage and gSPVertex above). */
+void func_8013CA58_ovl5(s32 layer, s32 id, s32 id2, s32 x, s32 y, s32 x2, s32 y2, s32 h, u32 colour, s16 file, s16 palette) {
+    f32 m[4][4];
+    u32 tw, th;
+    Gfx *dl;
+    Vtx *objectCorners;
+    Vtx *childCorners;
+    Obj *object;
+    Obj *child;
+
+    object = func_80141D34_ovl5(layer, id);
+    if (object == NULL) {
+        return;
+    }
+    child = func_80141D34_ovl5(layer, id2);
+    if (child == NULL) {
+        return;
+    }
+    func_80141E30_ovl5(object, child);
+    object->node.unk18 = 0x80;
+    child->node.unk18 = 0x80;
+    object->unk104 = 0;
+    child->unk104 = 0;
+    if (object->node.work != NULL) {
+        object->node.work->unk24 = 0.0f;
+    }
+    if (child->node.work != NULL) {
+        child->node.work->unk24 = 0.0f;
+    }
+    gSPEndDisplayList(object->node.dl);
+    gSPEndDisplayList(child->node.dl);
+    if (object->node.unk1B < 6) {
+        if (object->node.vtx != NULL) {
+            func_8000093C(object->node.vtx);
+            object->node.vtx = NULL;
+        }
+        object->node.unk1B = 6;
+        object->node.vtx = func_800007D4(object->node.unk1B * sizeof(Vtx));
+    }
+    if (child->node.unk1B < 8) {
+        if (child->node.vtx != NULL) {
+            func_8000093C(child->node.vtx);
+            child->node.vtx = NULL;
+        }
+        child->node.unk1B = 8;
+        child->node.vtx = func_800007D4(child->node.unk1B * sizeof(Vtx));
+    }
+    object->node.unk19 = 1;
+    object->x = 0.0f;
+    object->y = 0.0f;
+    object->angle = 0.0f;
+    object->scaleX = 1.0f;
+    object->scaleY = 1.0f;
+    func_80141E98_ovl5(m, object->x, object->y, object->angle, object->scaleX, object->scaleY);
+    func_80001E08(m, D_8016CA38, object->node.unk9C);
+    child->node.unk19 = 1;
+    child->x = 0.0f;
+    child->y = 0.0f;
+    child->angle = 0.0f;
+    child->scaleX = 1.0f;
+    child->scaleY = 1.0f;
+    func_80141E98_ovl5(m, child->x, child->y, child->angle, child->scaleX, child->scaleY);
+    func_80001E08(m, D_8016CA38, child->node.unk9C);
+    func_80140918_ovl5(&object->picture);
+    func_80140918_ovl5(&child->picture);
+    func_801407C8_ovl5(file, palette, &child->picture, 0);
+    tw = child->picture.tex[0];
+    th = child->picture.tex[1];
+    tw++;
+    th++;
+    objectCorners = object->node.vtx;
+    childCorners = child->node.vtx;
+    set_coloured_corner(&objectCorners[0], 0, 0, colour);
+    set_coloured_corner(&objectCorners[1], 320, 0, colour);
+    set_coloured_corner(&objectCorners[2], 0, y, colour);
+    set_coloured_corner(&objectCorners[3], x, y, colour);
+    set_coloured_corner(&objectCorners[4], x2, y2, colour);
+    set_coloured_corner(&objectCorners[5], 320, y2, colour);
+    set_picture_corner(&childCorners[0], 0, y, 0, 0);
+    set_picture_corner(&childCorners[1], x, y, tw * 32, 0);
+    set_picture_corner(&childCorners[2], x2, y2, tw * 32, 0);
+    set_picture_corner(&childCorners[3], 320, y2, tw * 32, 0);
+    set_picture_corner(&childCorners[4], 0, y + h, 0, th * 32);
+    set_picture_corner(&childCorners[5], x, y + h, tw * 32, th * 32);
+    set_picture_corner(&childCorners[6], x2, y2 + h, tw * 32, th * 32);
+    set_picture_corner(&childCorners[7], 320, y2 + h, tw * 32, th * 32);
+    dl = object->node.dl;
+    GW(dl++, 0xE3000A01, 0);
+    GW(dl++, 0xFCFFFFFF, 0xFFFE793C);
+    GW(dl++, 0xE200001C, 0x00504240);
+    gSPVertex(dl++, object->node.vtx, 6, 0);
+    gSP2Triangles(dl++, 0, 4, 5, 0, 5, 1);
+    gSP2Triangles(dl++, 0, 2, 3, 0, 3, 4);
+    gDPPipeSync(dl++);
+    gSPEndDisplayList(dl++);
+    dl = child->node.dl;
+    GW(dl++, 0xE3000A01, 0);
+    GW(dl++, 0xFA000000, 1);
+    GW(dl++, 0xFC40C281, 0xFF87F7FB);
+    GW(dl++, 0xE3001001, 0x8000);
+    gDPLoadTLUT(dl++, 16, child->picture.pal);
+    gDPLoadTextureBlock_4b(dl++, child->picture.tex + 8, 2, tw, th, 0, 2, 2, 0, 0, 0, 0);
+    gSPVertex(dl++, child->node.vtx, 8, 0);
+    gSP2Triangles(dl++, 0, 4, 5, 0, 5, 1);
+    gSP2Triangles(dl++, 1, 5, 6, 1, 6, 2);
+    gSP2Triangles(dl++, 2, 6, 7, 2, 7, 3);
+    gDPPipeSync(dl++);
+    gSPEndDisplayList(dl++);
+}
+#else
 void func_8013CA58_ovl5(s32 layer, s32 id, s32 id2, s32 x, s32 y, s32 x2, s32 y2, s32 h, u32 colour, s16 file, s16 palette) {
     f32 m[4][4];
     u32 tw, th;
@@ -233,3 +396,4 @@ void func_8013CA58_ovl5(s32 layer, s32 id, s32 id2, s32 x, s32 y, s32 x2, s32 y2
     gDPPipeSync(dl++);
     gSPEndDisplayList(dl++);
 }
+#endif

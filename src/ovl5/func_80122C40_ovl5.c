@@ -8,8 +8,15 @@ typedef struct {
 } Team; /* 0x16 bytes */
 
 void func_801390A8_ovl5(s32, s32, s32, s32, s32, s32, s16, s16, s32, s32, s32);
+#ifdef TARGET_PC
+/* PC: port_decls.h declares func_8000AB9C (s32 a; the ids passed fit in an s16). func_801409D4_ovl5 with its
+ * definition's types (group D's section of port_decls.h declares the same): its two values are pointer-wide
+ * integers. */
+s32 func_801409D4_ovl5(s32 layer, s32 n, s32 op, intptr_t value1, intptr_t value2, s32 which);
+#else
 s32 func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
 s8 func_8000AB9C(s16, s32);
+#endif
 extern u32 D_8016D9D4;
 extern u8 D_801504F0;
 

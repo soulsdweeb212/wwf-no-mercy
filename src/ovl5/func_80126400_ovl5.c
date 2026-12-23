@@ -44,8 +44,19 @@ void func_80145060_ovl5(List *);
 s32 func_80126D88_ovl5(s32, s32, Scene *);
 void func_801390A8_ovl5(s32, s32, s32, s32, s32, s32, s16, s16, s32, s32, s32);
 void func_8013AB54_ovl5(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32);
+#ifdef TARGET_PC
+/* PC: the definitions' types of func_8013B0D8_ovl5 (its text is u8 *, its picture and palette ids s16) and
+ * func_801409D4_ovl5 (its two values are pointer-wide integers), which group D's section of port_decls.h declares the
+ * same. The N64 C calls func_80036AD0 (the game's sprintf) without a declaration; this is its definition's. */
+void func_8013B0D8_ovl5(s32 layer, s32 index, s32 x, s32 y, s32 width, s32 height, u8 *text, u32 flags, s32 pictureX,
+                        s32 pictureY, s32 pictureWidth, s32 pictureHeight, s16 file, s16 palette, s32 parent,
+                        s32 brother);
+s32 func_801409D4_ovl5(s32 layer, s32 n, s32 op, intptr_t value1, intptr_t value2, s32 which);
+s32 func_80036AD0(char *buf, char *fmt, ...);
+#else
 void func_8013B0D8_ovl5(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_801409D4_ovl5();
+#endif
 
 void func_80126400_ovl5(Scene *arg0) {
     List list;
@@ -85,12 +96,23 @@ void func_80126400_ovl5(Scene *arg0) {
             func_801409D4_ovl5(1, 0, 0, 0x8005, -200, 3);
         }
     }
+#ifdef TARGET_PC
+    /* PC: the definition reads the text as u8 (above); the characters pass as they are. */
+    func_8013B0D8_ovl5(1, 0xD, 0x5A, 0x3C, 9, 10, (u8 *)p->name, 5, 0, 0, 0x90, 0x10, 0x4A16, 0x4A15, -1, -1);
+#else
     func_8013B0D8_ovl5(1, 0xD, 0x5A, 0x3C, 9, 10, p->name, 5, 0, 0, 0x90, 0x10, 0x4A16, 0x4A15, -1, -1);
+#endif
     func_801409D4_ovl5(1, 0xD, 0xA, -10000, 0, 0);
     func_801409D4_ovl5(1, 0xD, 0x10, 10, 0, 0);
     func_801390A8_ovl5(1, 8, 0, 0, 0x18, 0x10, 0x4A0A, 0x4A09, -1, -1, 0);
     scale = 1.0f;
+#ifdef TARGET_PC
+    /* PC: func_801409D4_ovl5 takes its two values as pointer-wide integers (group D's section of
+     * port_decls.h), so the addresses pass whole. */
+    func_801409D4_ovl5(0, 0x31, 6, (intptr_t)&scale, (intptr_t)&scale, 0);
+#else
     func_801409D4_ovl5(0, 0x31, 6, &scale, &scale, 0);
+#endif
     func_801409D4_ovl5(0, 0x31, 2, 0xE6, 0xDA, 0);
     func_8013AB54_ovl5(1, 0xB, 0x102, 0xDA, 8, 0x10, "Favorite :", 5, -1, -1);
     n = 20;

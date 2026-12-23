@@ -44,7 +44,14 @@ extern s16 D_801056D6;
 extern s16 D_801056D8;
 extern s16 D_801056DA;
 #endif
+#ifdef TARGET_PC
+/* PC: overlay 5 writes four s32s from D_801056E0 (its scene's unk4C0, func_80107200_ovl5), so D_801056E0 is one
+ * object of 0x10 bytes and D_801056EC is its fourth (pc_rules 3.8). */
+extern s32 D_801056E0[4];
+#define D_801056EC (D_801056E0[3])
+#else
 extern s32 D_801056EC;
+#endif
 #ifndef TARGET_PC /* on PC, port_decls.h declares D_80105B80 */
 extern Obj D_80105B80[];
 #endif

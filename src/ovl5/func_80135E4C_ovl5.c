@@ -17,13 +17,23 @@ typedef struct {
 
 void bcopy(void *, void *, s32);
 s32 func_8003D7C0(u8 *);
+#ifdef TARGET_PC
+/* PC: func_80036AD0 (sprintf) takes variable arguments, which a call reaches only through its prototype; the buffer
+ * is this file's u8 text (the definition says char *). */
+s32 func_80036AD0(u8 *buf, char *fmt, ...);
+#else
 s32 func_80036AD0(u8 *, char *, s32);
+#endif
 u8 *func_8000B530(s32 id, s32 costume);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8001AC44 */
 void func_8001AC44(u8 *, u8 *);
+#endif
 void func_80106FFC_ovl5(s32, u8 *);
 void func_80106BEC_ovl5(u8 *, u8 *);
 u8 func_80136508_ovl5(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801409D4_ovl5 */
 s32 func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
+#endif
 void func_801390A8_ovl5(s32, s32, s32, s32, s32, s32, s16, s16, s32, s32, s32);
 s32 func_8013AB54_ovl5(s32, s32, s32, s32, s32, s32, u8 *, s32, s32, s32);
 extern u8 D_8014D504[]; /* "No Data" */

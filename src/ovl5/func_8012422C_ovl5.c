@@ -27,7 +27,9 @@ typedef struct {
     Slot unk580[1];
 } Scene;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801084CC_ovl5 (group A's section: it returns its Ovl5Resource) */
 u8 *func_801084CC_ovl5(s16);
+#endif
 
 void func_8012422C_ovl5(Scene *arg0) {
     s16 lists[5];
@@ -81,7 +83,12 @@ void func_8012422C_ovl5(Scene *arg0) {
         found = 0;
         for (j = 0; (j < 5) & (found == 0); j++) {
             if (lists[j] != -1) {
+#ifdef TARGET_PC
+                /* PC: the resource's bytes start at +8 of the record on the N64. */
+                p = func_801084CC_ovl5(lists[j] + 0x4B79)->data;
+#else
                 p = func_801084CC_ovl5(lists[j] + 0x4B79) + 8;
+#endif
                 left = *p++;
                 while (left-- != 0) {
                     p += 9;

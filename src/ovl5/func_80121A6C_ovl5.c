@@ -11,6 +11,11 @@ typedef struct {
 void bcopy(void *, void *, s32);
 s32 func_8003D7C0(u8 *);
 u8 *func_8000B530(s32, s32);
+#ifdef TARGET_PC
+/* PC: the N64 C calls func_80036AD0 (the game's sprintf) without a declaration; its definition takes char * for the
+ * buffer, whose characters' sign does not matter to it. */
+s32 func_80036AD0(u8 *buf, char *fmt, ...);
+#endif
 
 void func_80121A6C_ovl5(Scene *arg0, s32 arg1, s32 arg2) {
     u8 *name;

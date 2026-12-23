@@ -1,4 +1,8 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 3 uses 0x8015045C for a variable of its own; overlay 5's is D_8015045C_ovl5. */
+#define D_8015045C D_8015045C_ovl5
+#endif
 
 typedef struct List {
     s32 unk0;
@@ -22,12 +26,20 @@ typedef struct {
 typedef struct { s32 n; f32 x; f32 y; f32 unkC; f32 unk10; } Arg;
 typedef struct { s16 unk0; char name[0x36]; } Ent;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80108548_ovl5 and func_801409D4_ovl5 */
 void func_80108548_ovl5(s32, s32);
 s32 func_801409D4_ovl5();
+#endif
 void func_8011AF2C_ovl5(s32, s32, s32, s32);
 void func_80113B2C_ovl5(char *, char *, s32, s32, s32);
 void func_800E30B8_ovl1(void);
+#ifdef TARGET_PC
+/* PC: D_800A99B4 is the count (+0x24) of D_800A9990's row 0 (port_decls.h's Stable), and the N64 code reaches the rows'
+ * names (+0x26) through it; the PC reaches them through the rows (pc_rules 3.8). */
+extern Stable D_800A9990[12];
+#else
 extern Ent D_800A99B4[];
+#endif
 extern s8 D_8015045C[12];
 extern s32 D_80150310;
 extern s32 D_80150318;
@@ -89,7 +101,13 @@ void func_80119658_ovl5(Scene *arg0) {
         a.n = 2;
         a.x = arg0->unk18->unk0 % 2 * 120 + 100;
         a.y = arg0->unk18->unk0 / 2 * 20 + 80;
+#ifdef TARGET_PC
+        /* PC: func_801409D4_ovl5 takes its two values as pointer-wide integers (port_decls.h), so
+         * the addresses pass whole. */
+        func_801409D4_ovl5(0, 10, 0xB, (intptr_t)&a, 0, 0);
+#else
         func_801409D4_ovl5(0, 10, 0xB, &a, 0, 0);
+#endif
         func_8011AF2C_ovl5(a.x, (s32)a.y - 8, 0, dir);
         func_8011AF2C_ovl5(a.x, (s32)a.y + 8, 0, dir);
         func_8011AF2C_ovl5((s32)a.x - 50, a.y, 1, dir);
@@ -98,7 +116,12 @@ void func_80119658_ovl5(Scene *arg0) {
     if (arg0->unkE & 0x8000) {
         func_80108548_ovl5(0x402, 0x80);
         D_8016D9E4 = D_8015045C[arg0->unk18->unk0];
+#ifdef TARGET_PC
+        /* PC: the row's name, as above. */
+        func_80113B2C_ovl5("Stable Name", D_800A9990[D_8016D9E4].name, 1, 14, 10);
+#else
         func_80113B2C_ovl5("Stable Name", D_800A99B4[D_8016D9E4].name, 1, 14, 10);
+#endif
         arg0->unk18 = p = &arg0->unk5C;
         if (p != NULL) {
             p->unk4 = arg0->unk1C;

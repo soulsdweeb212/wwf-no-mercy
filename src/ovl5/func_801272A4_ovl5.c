@@ -12,7 +12,9 @@ typedef struct {
 
 void bcopy(void *, void *, s32);
 s32 func_8003D7C0(u8 *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801084CC_ovl5 (group A's section): an Ovl5Resource * */
 u8 *func_801084CC_ovl5(s16);
+#endif
 
 void func_801272A4_ovl5(MoveRec *arg0, s32 arg1, s16 *arg2) {
     s32 i;
@@ -23,7 +25,12 @@ void func_801272A4_ovl5(MoveRec *arg0, s32 arg1, s16 *arg2) {
 
     for (i = 0; i < 5; i++) {
         if (arg2[i] >= 0) {
+#ifdef TARGET_PC
+            /* PC: the resource's bytes follow its 8-byte header (Ovl5Resource's data). */
+            p = func_801084CC_ovl5(arg2[i] + 0x4B79)->data;
+#else
             p = func_801084CC_ovl5(arg2[i] + 0x4B79) + 8;
+#endif
             n = *p++;
             if (arg1 < n) {
                 while (--arg1 != -1) {

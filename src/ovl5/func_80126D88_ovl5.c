@@ -27,7 +27,14 @@ s32 func_80126FFC_ovl5(s32, s32, s32);
 void func_801390A8_ovl5(s32, s32, s32, s32, s32, s32, s16, s16, s32, s32, s32);
 void func_8013AB54_ovl5(s32, s32, s32, s32, s32, s32, u8 *, s32, s32, s32);
 void func_8013AF70_ovl5(s32, s32, s32, s32, s32, s32, u8 *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801409D4_ovl5 */
 s32 func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
+#endif
+#ifdef TARGET_PC
+/* PC: func_80036AD0 (sprintf) takes variable arguments, which a call reaches only through its prototype; the buffer
+ * is this file's u8 text (the definition says char *). */
+s32 func_80036AD0(u8 *buf, char *fmt, ...);
+#endif
 
 s32 func_80126D88_ovl5(s32 arg0, s32 arg1, Scene *arg2) {
     u8 buf[0x20];

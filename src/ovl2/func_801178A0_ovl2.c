@@ -14,7 +14,14 @@ void func_80015D2C(s32);
 void func_800E1DA8_ovl1(s32, s32);
 extern s32 D_8009ED1C;
 extern s32 D_800A10B0;
+#ifdef TARGET_PC
+/* PC: overlay 5 writes four s32s from D_801056E0 (its scene's unk4C0, func_80107200_ovl5), so D_801056E0 is one
+ * object of 0x10 bytes and D_801056EC is its fourth (pc_rules 3.8). */
+extern s32 D_801056E0[4];
+#define D_801056EC (D_801056E0[3])
+#else
 extern s32 D_801056EC;
+#endif
 extern s32 D_80106518;
 extern Unk8013046C D_8013046C[];
 extern s32 D_8014B6A0;

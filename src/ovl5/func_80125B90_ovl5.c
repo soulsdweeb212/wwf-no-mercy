@@ -34,8 +34,18 @@ extern s16 D_8009EDD4;
 void func_80138FF4_ovl5(void);
 void func_8012D408_ovl5(s32, s32, s32, Scene *);
 void func_801390A8_ovl5(s32, s32, s32, s32, s32, s32, s16, s16, s32, s32, s32);
+#ifdef TARGET_PC
+/* PC: the definitions' types of func_8013B0D8_ovl5 (its text is u8 *, its picture and palette ids s16) and
+ * func_801409D4_ovl5 (its two values are pointer-wide integers), which group D's section of port_decls.h declares the
+ * same. */
+void func_8013B0D8_ovl5(s32 layer, s32 index, s32 x, s32 y, s32 width, s32 height, u8 *text, u32 flags, s32 pictureX,
+                        s32 pictureY, s32 pictureWidth, s32 pictureHeight, s16 file, s16 palette, s32 parent,
+                        s32 brother);
+s32 func_801409D4_ovl5(s32 layer, s32 n, s32 op, intptr_t value1, intptr_t value2, s32 which);
+#else
 void func_8013B0D8_ovl5(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_801409D4_ovl5();
+#endif
 
 void func_80125B90_ovl5(Scene *arg0) {
     Arg a;
@@ -47,23 +57,56 @@ void func_80125B90_ovl5(Scene *arg0) {
     a.n = 10;
     a.x = 0.0f;
     a.y = 55.0f;
+#ifdef TARGET_PC
+    /* PC: func_801409D4_ovl5 takes its two values as pointer-wide integers (group D's section of
+     * port_decls.h), so the addresses pass whole. */
+    func_801409D4_ovl5(0, 4, 0xB, (intptr_t)&a, 0, 0);
+    func_801409D4_ovl5(0, 5, 0xB, (intptr_t)&a, 0, 0);
+#else
     func_801409D4_ovl5(0, 4, 0xB, &a, 0, 0);
     func_801409D4_ovl5(0, 5, 0xB, &a, 0, 0);
+#endif
     a.y = 207.0f;
+#ifdef TARGET_PC
+    /* PC: as above. */
+    func_801409D4_ovl5(0, 6, 0xB, (intptr_t)&a, 0, 0);
+#else
     func_801409D4_ovl5(0, 6, 0xB, &a, 0, 0);
+#endif
     a.x = 320.0f;
     a.y = 55.0f;
+#ifdef TARGET_PC
+    /* PC: as above. */
+    func_801409D4_ovl5(0, 7, 0xB, (intptr_t)&a, 0, 0);
+#else
     func_801409D4_ovl5(0, 7, 0xB, &a, 0, 0);
+#endif
     a.x = 320.0f;
     a.y = 152.0f;
+#ifdef TARGET_PC
+    /* PC: as above. */
+    func_801409D4_ovl5(0, 4, 0xE, (intptr_t)&a, 0, 0);
+#else
     func_801409D4_ovl5(0, 4, 0xE, &a, 0, 0);
+#endif
     a.x = 320.0f;
     a.y = 1.0f;
+#ifdef TARGET_PC
+    /* PC: as above. */
+    func_801409D4_ovl5(0, 5, 0xE, (intptr_t)&a, 0, 0);
+    func_801409D4_ovl5(0, 6, 0xE, (intptr_t)&a, 0, 0);
+#else
     func_801409D4_ovl5(0, 5, 0xE, &a, 0, 0);
     func_801409D4_ovl5(0, 6, 0xE, &a, 0, 0);
+#endif
     a.x = 1.0f;
     a.y = 152.0f;
+#ifdef TARGET_PC
+    /* PC: as above. */
+    func_801409D4_ovl5(0, 7, 0xE, (intptr_t)&a, 0, 0);
+#else
     func_801409D4_ovl5(0, 7, 0xE, &a, 0, 0);
+#endif
     for (i = 0; i < 6; i++) {
         func_801409D4_ovl5(0, i + 0x17, 0xF, 5, 0, 0);
         func_801409D4_ovl5(0, i + 0x1D, 0xF, 5, 0, 0);
@@ -73,7 +116,13 @@ void func_80125B90_ovl5(Scene *arg0) {
     func_801409D4_ovl5(0, 0x2E, 0xF, 5, 0, 0);
     func_801409D4_ovl5(0, 0x2B, 0xF, 5, 0, 0);
     func_801409D4_ovl5(0, 0x33, 0xF, 5, 0, 0);
+#ifdef TARGET_PC
+    /* PC: the definition reads the text as u8 (above); the characters pass as they are. */
+    func_8013B0D8_ovl5(1, 0xA, 0x5A, 0x3C, 9, 10, (u8 *)D_801479B0[D_8016DA28], 5, 0, 0, 0x90, 0x10, 0x4A16, 0x4A15,
+                       -1, -1);
+#else
     func_8013B0D8_ovl5(1, 0xA, 0x5A, 0x3C, 9, 10, D_801479B0[D_8016DA28], 5, 0, 0, 0x90, 0x10, 0x4A16, 0x4A15, -1, -1);
+#endif
     func_801409D4_ovl5(1, 0xA, 0x10, 10, 0, 0);
     p = D_80147D20;
     while (p->unk0 != D_8016DA28) {
@@ -82,7 +131,12 @@ void func_80125B90_ovl5(Scene *arg0) {
     i = 0;
     y = 80;
     while (p->unk0 == D_8016DA28) {
+#ifdef TARGET_PC
+        /* PC: as above. */
+        func_8013B0D8_ovl5(1, i + 1, 0x5A, y, 12, 10, (u8 *)p->name, 0x85, 0, 1, 0x90, 4, 0x4A10, 0x4A0F, -1, -1);
+#else
         func_8013B0D8_ovl5(1, i + 1, 0x5A, y, 12, 10, p->name, 0x85, 0, 1, 0x90, 4, 0x4A10, 0x4A0F, -1, -1);
+#endif
         func_801409D4_ovl5(1, i + 1, 0x10, 10, 0, 0);
         i++;
         p++;

@@ -32,7 +32,9 @@ typedef struct { s8 pad0[0x2B0]; s8 parts[60]; } Sub;
 typedef struct { s8 pad0[0x4BC]; Sub *sub; } Work;
 
 void func_8001A5C4(s16, Colors *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801084CC_ovl5 (group A's section: it returns its Ovl5Resource) */
 s32 func_801084CC_ovl5(s32);
+#endif
 extern u16 D_80150340[2][32];
 
 u8 func_8011CFD8_ovl5(Work *arg0, s32 arg1) {
@@ -98,7 +100,12 @@ u8 func_8011CFD8_ovl5(Work *arg0, s32 arg1) {
         return 0;
     }
     if (D_80150340[0][1] == 0) {
+#ifdef TARGET_PC
+        /* PC: the resource's bytes start at +8 of the record on the N64, so +0x28 is their byte 0x20. */
+        p = (u16 *)(func_801084CC_ovl5(0x10F5)->data + 0x20);
+#else
         p = (u16 *)(func_801084CC_ovl5(0x10F5) + 0x28);
+#endif
         for (i = 1; i < 32; i++) {
             D_80150340[0][i] = *p;
             D_80150340[1][i] = *p;

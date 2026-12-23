@@ -30,9 +30,11 @@ void func_8010CD78_ovl5(s32, Scene *);
 void func_8011D1A4_ovl5(s32, s32, s32, s32);
 void func_8012D408_ovl5(s32, s32, s32, Scene *);
 void func_80138FF4_ovl5(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801390A8_ovl5, func_8013B0D8_ovl5 and func_801409D4_ovl5 */
 void func_801390A8_ovl5(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_8013B0D8_ovl5(s32, s32, s32, s32, s32, s32, u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
+#endif
 void func_801469D0_ovl5(s32);
 void func_80146B30_ovl5(s32);
 extern s32 D_80150310;

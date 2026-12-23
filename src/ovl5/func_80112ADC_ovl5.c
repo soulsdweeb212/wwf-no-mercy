@@ -1,4 +1,10 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 3 and overlay 4 use the addresses of D_801503D8 and D_801503F8 for variables of their own; overlay 5's
+ * have the mark _ovl5. */
+#define D_801503D8 D_801503D8_ovl5
+#define D_801503F8 D_801503F8_ovl5
+#endif
 
 typedef struct Node {
     s32 cursor;
@@ -25,12 +31,18 @@ typedef struct { s32 n; f32 x; f32 y; f32 unkC; f32 unk10; } Arg;
 void bzero(void *, s32);
 s32 func_80036AD0(u8 *, char *, ...);
 void func_800030F4(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80108548_ovl5 */
 void func_80108548_ovl5(s32, s32);
+#endif
 s32 func_80113BA4_ovl5(u8 *);
 void func_80113BDC_ovl5(u8 *, u8 *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801390A8_ovl5 */
 void func_801390A8_ovl5(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+#endif
 void func_8013AB54_ovl5(s32, s32, s32, s32, s32, s32, u8 *, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801409D4_ovl5 */
 s32 func_801409D4_ovl5();
+#endif
 extern s32 D_801477C8;
 extern char D_8014C4EC[];      /* "%c" */
 extern s32 D_80150318;
@@ -69,7 +81,13 @@ void func_80112ADC_ovl5(Scene *arg0) {
     }
     if (D_801503FC != 0) {
         func_800030F4();
+#ifdef TARGET_PC
+        /* PC: func_801409D4_ovl5 takes its two values as pointer-wide integers (port_decls.h), so
+         * the addresses pass whole. */
+        func_801409D4_ovl5(0, 0xA, 0x20, (intptr_t)&pos.x, (intptr_t)&pos.y, 0);
+#else
         func_801409D4_ovl5(0, 0xA, 0x20, &pos.x, &pos.y, 0);
+#endif
         func_801390A8_ovl5(0, 0xA, pos.x, pos.y, 100, 30, 0x4A02, 0x4A01, -1, -1, 1);
         func_801409D4_ovl5(0, 0xA, 9, 0xFF00FF00, 0, 0);
         func_801409D4_ovl5(0, 0xA, 0x1A, 0, 0, 0);
@@ -201,7 +219,12 @@ void func_80112ADC_ovl5(Scene *arg0) {
         if (flag) {
             if (arg0->unk18->cursor >= 0 && arg0->unk18->cursor < 0x5A) {
                 func_800030F4();
+#ifdef TARGET_PC
+                /* PC: as above. */
+                func_801409D4_ovl5(0, 0xA, 0x20, (intptr_t)&pos.x, (intptr_t)&pos.y, 0);
+#else
                 func_801409D4_ovl5(0, 0xA, 0x20, &pos.x, &pos.y, 0);
+#endif
                 func_801390A8_ovl5(0, 0xA, pos.x, pos.y, 20, 20, 0x4A02, 0x4A01, -1, -1, 1);
                 func_801409D4_ovl5(0, 0xA, 9, 0xFF00FF00, 0, 0);
                 func_801409D4_ovl5(0, 0xA, 0x1A, 0, 0, 0);

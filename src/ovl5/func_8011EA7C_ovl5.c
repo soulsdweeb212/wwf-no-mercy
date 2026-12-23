@@ -1,13 +1,25 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: overlay 4 uses 0x80150508 for a variable of its own; overlay 5's is D_80150508_ovl5. Team is port_decls.h's
+ * CreateTeam, the rows of D_80150508_ovl5. */
+#define D_80150508 D_80150508_ovl5
+typedef CreateTeam Team;
+#else
 typedef struct {
     s8 id;
     u8 unk1;
     s16 count;
     s16 ids[9];
 } Team; /* 0x16 bytes */
+#endif
 
+#ifdef TARGET_PC
+/* PC: port_decls.h's CreatePage (the page to go back to, at +4, is an address). */
+typedef CreatePage Page;
+#else
 typedef struct { s32 unk0; s32 unk4; } Page;
+#endif
 typedef struct { s8 b[0x3F]; } Parts;
 
 typedef struct {
@@ -38,24 +50,48 @@ typedef struct {
 } Scene;
 
 s32 func_800D9DE8_ovl1(s32, s32, s16 *);
+#ifdef TARGET_PC
+/* PC: the definition's type (group A's section of port_decls.h declares the same): a u8. */
+void func_8010783C_ovl5(u8 arg0);
+#else
 void func_8010783C_ovl5(s32);
+#endif
 void func_80121A6C_ovl5(Scene *, s32, s32);
 void func_80121B5C_ovl5(s32, s32 *, s32 *, s32, Team *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80121CE4_ovl5 and func_80121E68_ovl5 (u8 parameters) */
 void func_80121CE4_ovl5(s32);
 void func_80121E68_ovl5(s32);
+#endif
 s32 func_801214C8_ovl5(Team *, u8, u8);
 void func_801221C4_ovl5(s32, Team *, u8, s32);
 void func_80122660_ovl5(s32, s32, s32, Team *, u8, s32);
 void func_80122C40_ovl5(s32, s32, s32, Team *, s32, u8);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80123E40_ovl5 (u8 parameters) */
 void func_80123E40_ovl5(s32);
+#endif
 u8 func_80138EF8_ovl5(void);
+#ifdef TARGET_PC
+/* PC: the definition's types (group C's section of port_decls.h declares the same): the picture's and the palette's
+ * resource ids are s16, which the definition narrows itself on the N64. */
+void func_801390A8_ovl5(s32 layer, s32 n, s32 x, s32 y, s32 w, s32 h, s16 file, s16 palette, s32 parent, s32 brother,
+                        s32 flags);
+#else
 void func_801390A8_ovl5(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+#endif
 void func_8013AB54_ovl5(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32);
+#ifdef TARGET_PC
+/* PC: the definition's types (group D's section of port_decls.h declares the same): its two values are
+ * pointer-wide integers. */
+s32 func_801409D4_ovl5(s32 layer, s32 n, s32 op, intptr_t value1, intptr_t value2, s32 which);
+#else
 s32 func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
+#endif
 extern s32 D_801504FC;
 extern s32 D_80150500;
 extern s32 D_80150504;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80150508 (D_80150508_ovl5) */
 extern Team D_80150508[];
+#endif
 extern u8 D_80150610;
 extern u8 D_80150611;
 extern s32 D_80150620;

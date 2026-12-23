@@ -1,5 +1,10 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the scene and its pages are port_decls.h's Ovl5Scene and Ovl5Page, which also declares D_8014E100. */
+typedef Ovl5Scene Scene;
+typedef Ovl5Page Ent14;
+#else
 typedef struct Scene Scene;
 
 typedef struct {
@@ -9,6 +14,7 @@ typedef struct {
     void (*unkC)(Scene *);
     void (*unk10)(Scene *);
 } Ent14;
+#endif
 
 typedef struct {
     char pad0[0x254];
@@ -23,6 +29,7 @@ typedef struct {
     u8 unk2AF[0x69];
 } Ent318;
 
+#ifndef TARGET_PC /* on PC, port_decls.h's Ovl5Scene */
 struct Scene {
     s32 unk0;
     char unk4[0x14];
@@ -38,13 +45,16 @@ struct Scene {
     u8 unk4D8;
     char pad4D9[0x7EF];
 };
+#endif
 
 
 void func_8000B354(void);
 void bzero(void *, s32);
 void func_801388E0_ovl5(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8010783C_ovl5 and func_80138FE8_ovl5 */
 void func_8010783C_ovl5(s32);
 void func_80138FE8_ovl5(s32);
+#endif
 void func_801077D8_ovl5(Ent14 *);
 void func_8001A4A4(s32, s32, u8 *, s32);
 void func_80015378(s32);
@@ -60,18 +70,32 @@ s32 func_80108590_ovl5(void);
 void func_801076A0_ovl5(Scene *);
 void func_80146D54_ovl5(void);
 void func_80130F08_ovl5(Scene *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801409D4_ovl5 */
 s32 func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
+#endif
 void func_80138CC0_ovl5(void);
 void func_8000B468(void);
 void func_8000093C(void *);
+#ifdef TARGET_PC
+/* PC: D_801056E0 is overlay 1's four numbers, one for each player, which the scene reaches through unk4C0. */
+extern s32 D_801056E0[4];
+#else
 extern Scene D_8014E100;
 extern s32 D_801056E0;
+#endif
 extern s32 D_801056DC;
 extern Ent318 *D_80106128;
 extern u8 D_80147100;
 extern u8 D_80147101;
 extern void *D_80147104;
+#ifdef TARGET_PC
+/* PC: D_80090B94 is the s32 at +4 of D_80090B90, whose whole 0x10F4 bytes overlay 4 uses (docs/port.md, "Names inside
+ * other objects"). */
+extern u8 D_80090B90[];
+#define D_80090B94 (*(s32 *)(D_80090B90 + 4))
+#else
 extern s32 D_80090B94;
+#endif
 extern u8 D_800A9350;
 extern s16 D_8009EDD4;
 
@@ -81,7 +105,12 @@ s32 func_80107200_ovl5(void) {
 
     if (D_80147100 == 0) {
         func_8000B354();
+#ifdef TARGET_PC
+        /* PC: the scene is an Ovl5Scene, larger than the N64's 0xCC8 bytes; the PC clears all of it. */
+        D_8014E100 = (Ovl5Scene){ 0 };
+#else
         bzero(&D_8014E100, 0xCC8);
+#endif
         func_801388E0_ovl5();
         func_8010783C_ovl5(1);
         func_80138FE8_ovl5(1);
@@ -89,6 +118,24 @@ s32 func_80107200_ovl5(void) {
         D_8014E100.unk0 = 0;
         D_8014E100.unk18 = D_8014E100.unk20;
         D_8014E100.unk1C = NULL;
+#ifdef TARGET_PC
+        /* PC: D_801056E0 is an array (above), and Ovl5Scene keeps the wrestlers' address as a void *: the loop reaches
+         * the records through a pointer of this file's type. */
+        D_8014E100.unk4C0 = D_801056E0;
+        D_8014E100.unk4BC = D_80106128;
+        for (i = 0; i < 4; i++) {
+            Ent318 *wrestlers = D_8014E100.unk4BC;
+            wrestlers[i].unk268 = i + 1;
+            wrestlers[i].unk26E = 0;
+            wrestlers[i].unk254 = 0;
+            wrestlers[i].unk258 = 0;
+            wrestlers[i].unk25C = 0;
+            D_8014E100.unk4C4[i] = 0x80;
+            func_8001A4A4(-1, 0, wrestlers[i].unk2AF, 3);
+            D_8014E100.unk4C0[i] = -0xF;
+            func_80015378(i);
+        }
+#else
         D_8014E100.unk4C0 = &D_801056E0;
         D_8014E100.unk4BC = D_80106128;
         for (i = 0; i < 4; i++) {
@@ -102,6 +149,7 @@ s32 func_80107200_ovl5(void) {
             D_8014E100.unk4C0[i] = -0xF;
             func_80015378(i);
         }
+#endif
         func_801469D0_ovl5(0);
         D_80147100 = 1;
         func_800DA078_ovl1();
@@ -110,7 +158,12 @@ s32 func_80107200_ovl5(void) {
         D_8014E100.unk4D4 = D_80090B94;
         D_8014E100.unk4D8 = D_800A9350;
     }
+#ifdef TARGET_PC
+    /* PC: Ovl5Scene's unk4 is the Ovl5Input record itself, where the N64 view has an array. */
+    func_80146EC0_ovl5(&D_8014E100.unk4);
+#else
     func_80146EC0_ovl5(D_8014E100.unk4);
+#endif
     if (D_8014E100.unk18 != D_8014E100.unk1C) {
         func_800030F4();
         if (D_8014E100.unk1C != NULL && D_8014E100.unk1C->unkC != NULL) {

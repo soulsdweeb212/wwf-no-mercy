@@ -1,4 +1,8 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 3 uses 0x801507E0 for a variable of its own; overlay 5's is D_801507E0_ovl5. */
+#define D_801507E0 D_801507E0_ovl5
+#endif
 
 typedef struct Obj {
     char pad0[0x4C4];
@@ -8,7 +12,9 @@ typedef struct Obj {
 
 extern s32 D_801507E0;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801409D4_ovl5 */
 s32 func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
+#endif
 
 void func_801333C0_ovl5(Obj *obj) {
     s32 i;

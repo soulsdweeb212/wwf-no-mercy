@@ -1,4 +1,8 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 4 uses 0x801506A0 for a variable of its own; overlay 5's is D_801506A0_ovl5. */
+#define D_801506A0 D_801506A0_ovl5
+#endif
 
 typedef struct {
     char pad0[4];
@@ -20,11 +24,15 @@ typedef struct {
 } Rec;
 
 void func_800030F4(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80108548_ovl5 (group A's section) */
 void func_80108548_ovl5(s32, s32);
+#endif
 s32 func_80126FFC_ovl5(s32, s32, s32);
 void func_801272A4_ovl5(Rec *, s32, s16 *);
 void func_8012743C_ovl5(Rec *, s32, u8);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8012865C_ovl5 */
 s32 func_8012865C_ovl5(s32);
+#endif
 void func_8012878C_ovl5(Scene *, s32, Rec *);
 void func_8012ADBC_ovl5(Scene *);
 s32 func_801458A0_ovl5(s32);

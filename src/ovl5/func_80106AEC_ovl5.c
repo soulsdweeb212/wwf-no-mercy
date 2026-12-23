@@ -9,7 +9,9 @@ typedef struct {
     s8 unk30;
 } Arg;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800D9A10_ovl1 */
 void func_800D9A10_ovl1(s32);
+#endif
 void func_800E2C44_ovl1(void);
 
 void func_80106AEC_ovl5(Arg *arg0) {

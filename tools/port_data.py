@@ -103,11 +103,12 @@ PORT_DEFINES = {
                                          # (decided 2026-12-22: as wave C1 made it, for now)
 }
 
-# Names in the port's choices (PORT_DEFINES, SIZES, LAYOUTS, MOVED) that only files beyond the developer match use, so
-# the set "match" does not count them as unused: D_8000030C (overlay 2's func_80106944_ovl2 reads it), D_8012E560
-# (overlay 2's func_8011209C_ovl2 draws it), D_8014FD38 and D_8016B920_ovl3 (overlay 3's func_8012F344_ovl3 and
-# func_8010A19C_ovl3).
-CHOICES_BEYOND_MATCH = frozenset({"D_8000030C", "D_8012E560", "D_8014FD38", "D_8016B920_ovl3"})
+# Names in the port's choices (PORT_DEFINES, SIZES, LAYOUTS, MOVED, NARROW) that only files beyond the developer match
+# use, so the set "match" does not count them as unused: D_8000030C (overlay 2's func_80106944_ovl2 reads it),
+# D_8012E560 (overlay 2's func_8011209C_ovl2 draws it), D_8014FD38 and D_8016B920_ovl3 (overlay 3's func_8012F344_ovl3
+# and func_8010A19C_ovl3), D_80147454 and D_80147464 (overlay 5's func_8011CB7C_ovl5 and func_80141034_ovl5).
+CHOICES_BEYOND_MATCH = frozenset({"D_8000030C", "D_8012E560", "D_8014FD38", "D_8016B920_ovl3", "D_80147454",
+                                  "D_80147464"})
 
 # Variables of the main program's code that lie in the overlays' zeroed memory, where whichever overlay is loaded has
 # its BSS, so that each memory configuration puts them in another overlay's BSS. The port keeps one variable for each
@@ -154,7 +155,15 @@ LAYOUTS: dict = {
 
 # Reads of a value's single bytes or of two values at once that are right on the PC as they are written, so they do not
 # decide the width: (name, file) -> the reason.
-NARROW: dict = {}
+NARROW: dict = {
+    ("D_80147454", "src/ovl5/func_80141034_ovl5.c"): (
+        "func_8011CB7C_ovl5 passes it (eight 16-bit colours, as it declares it) only to operation 0x1E of "
+        "func_80141034_ovl5, which reads 16-bit colours; the 4-byte read is operation 0xE's move record, which the "
+        "tool reaches through the same parameter (wave D1, group D's request)"),
+    ("D_80147464", "src/ovl5/func_80141034_ovl5.c"): (
+        "as D_80147454: func_8011CB7C_ovl5 passes it only to operation 0x1E, which reads 16-bit colours (wave D1, "
+        "group D's request)"),
+}
 
 # The overlay table: five rows of nine numbers, which func_80026888 hands to the function that loads an overlay. They
 # are the N64's addresses, and stay numbers on the PC. Row N - 1 is overlay N's: where it starts and ends in the ROM,
@@ -1301,6 +1310,8 @@ class Data:
         for name, file in NARROW:
             if self.part and (name not in self.address or file not in self.pc):
                 continue                  # (checked over all the memory configurations)
+            if not self.part and name not in self.address and name in CHOICES_BEYOND_MATCH:
+                continue                  # (a choice for files beyond this set)
             if name not in self.address or file not in self.pc or name not in self.pc[file]["uses"] and not any(
                     u.file == file for u in self.uses[self.address[name]]):
                 self.problem(f"NARROW names {name} in {file}, which does not use it")
@@ -1656,7 +1667,7 @@ def run_configurations(a, root: Path, facts: list, tables, configurations: list)
     extra += [f"tools/port_tables.py describes {name}, which is no variable in the ROM's data that the files use"
               for name in [*tables.TABLES, *tables.DISPLAY_LISTS] if name not in used and name not in anywhere]
     extra += [f"NARROW names {name} in {file}, which no file of the program uses" for name, file in NARROW
-              if name not in used]
+              if name not in used and name not in anywhere]
     sections: dict = {}
     for label, d in parts:
         for line in d.section_lines():

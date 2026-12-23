@@ -19,9 +19,21 @@ void func_80138FF4_ovl5(void);
 void func_8011D1A4_ovl5(s32, s32, s32, s32);
 void func_801390A8_ovl5(s32, s32, s32, s32, s32, s32, s16, s16, s32, s32, s32);
 void func_8013AB54_ovl5(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32);
+#ifdef TARGET_PC
+/* PC: the definitions' types of func_8013B0D8_ovl5 (its text is u8 *, its picture and palette ids s16) and
+ * func_801409D4_ovl5 (its two values are pointer-wide integers), which group D's section of port_decls.h declares the
+ * same. port_decls.h declares func_8000A888 (it returns u8 *). The N64 C calls func_80036AD0 (the game's sprintf)
+ * without a declaration; this is its definition's. */
+void func_8013B0D8_ovl5(s32 layer, s32 index, s32 x, s32 y, s32 width, s32 height, u8 *text, u32 flags, s32 pictureX,
+                        s32 pictureY, s32 pictureWidth, s32 pictureHeight, s16 file, s16 palette, s32 parent,
+                        s32 brother);
+s32 func_801409D4_ovl5(s32 layer, s32 n, s32 op, intptr_t value1, intptr_t value2, s32 which);
+s32 func_80036AD0(char *buf, char *fmt, ...);
+#else
 void func_8013B0D8_ovl5(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
 char *func_8000A888(s32, s32);
+#endif
 extern s32 D_801504FC;
 extern s32 D_80150618;
 extern s32 D_8015061C;
@@ -79,6 +91,16 @@ void func_80124AA4_ovl5(Scene *arg0) {
     for (i = 0; i < 12; i++) {
         x = i % 2 * 140 + 90;
         y = i / 2 * 20 + 75;
+#ifdef TARGET_PC
+        /* PC: the definition reads the text as u8 (above); the characters pass as they are. */
+        if (i == 0) {
+            func_8013B0D8_ovl5(1, i + 4, x, y, 10, 10, (u8 *)labels[i / 2], 5, 0, 0, 100, 12,
+                               0x4A10, 0x4A0F, -1, -1);
+        } else {
+            func_8013B0D8_ovl5(1, i + 4, x, y, 10, 10, (u8 *)labels[i / 2], 5, 0, 0, 100, 12,
+                               0x4A10, 0x4A0F, -1, 4);
+        }
+#else
         if (i == 0) {
             func_8013B0D8_ovl5(1, i + 4, x, y, 10, 10, labels[i / 2], 5, 0, 0, 100, 12,
                                0x4A10, 0x4A0F, -1, -1);
@@ -86,12 +108,19 @@ void func_80124AA4_ovl5(Scene *arg0) {
             func_8013B0D8_ovl5(1, i + 4, x, y, 10, 10, labels[i / 2], 5, 0, 0, 100, 12,
                                0x4A10, 0x4A0F, -1, 4);
         }
+#endif
         if (D_8015064C[i / 2] == -1) {
             func_801409D4_ovl5(1, i + 4, 8, 0xFFAFAFAF, 0, 0);
         }
     }
+#ifdef TARGET_PC
+    /* PC: as above. */
+    func_8013B0D8_ovl5(1, 0x16, i % 2 * 140 + 90, i / 2 * 20 + 75, 10, 12, (u8 *)"Decision", 5, 0, 0, 0x40, 0x10,
+                       0x4A24, 0x4A23, -1, -1);
+#else
     func_8013B0D8_ovl5(1, 0x16, i % 2 * 140 + 90, i / 2 * 20 + 75, 10, 12, "Decision", 5, 0, 0, 0x40, 0x10,
                        0x4A24, 0x4A23, -1, -1);
+#endif
     for (i = 0; i < 6; i++) {
         x = 160;
         y = i * 20 + 75;

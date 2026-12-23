@@ -19,7 +19,13 @@ typedef struct { s32 ofs; u8 b[0x17]; } Out;
 typedef struct { Vec v; u8 padC[0xB18]; } EntB24;
 void func_80011BD8(Out *, s16);
 extern s16 D_8015075C[];
+#ifdef TARGET_PC
+/* PC: D_800A1200 is +0xD0 of the first of the four records at D_800A1130 (port_decls.h, WrestlerRecord), as overlay 1
+ * reaches it (func_800E5F64_ovl1); the PC reaches the records from their start. */
+extern WrestlerRecord D_800A1130[];
+#else
 extern EntB24 D_800A1200[];
+#endif
 
 void func_8012D0E8_ovl5(Scene *arg0, s32 arg1, u8 arg2) {
     Vec pos;
@@ -38,7 +44,14 @@ void func_8012D0E8_ovl5(Scene *arg0, s32 arg1, u8 arg2) {
         return;
     }
     for (i = 0; i < arg1; i++) {
+#ifdef TARGET_PC
+        /* PC: wrestler i's position, through his record (above). */
+        pos.x = D_800A1130[i].x;
+        pos.y = D_800A1130[i].y;
+        pos.z = D_800A1130[i].z;
+#else
         pos = D_800A1200[i].v;
+#endif
         dx = dz = 0.0f;
         if (pos.x < -lim) {
             dx = (pos.x + lim) * 0.25f;

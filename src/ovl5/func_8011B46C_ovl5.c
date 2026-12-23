@@ -1,5 +1,10 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the N64 C calls func_80036AD0 without declaring it; this is its definition's type, with the text types this
+ * file passes. */
+s32 func_80036AD0(u8 *buf, char *fmt, ...);
+#endif
 typedef struct {
     char *s[4];
 } Names;

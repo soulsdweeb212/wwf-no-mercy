@@ -5,6 +5,10 @@ typedef struct {
     f32 x, y, unkC, unk10;
 } Arg;
 
+#ifdef TARGET_PC
+/* PC: the list is port_decls.h's ScrollList, which port_decls.h declares D_8016D8A0 with. */
+typedef ScrollList List;
+#else
 typedef struct {
     /* 0x00 */ s32 count;
     /* 0x04 */ s32 rows;
@@ -20,8 +24,11 @@ typedef struct {
     /* 0x2C */ void *arg;
     /* 0x30 */ s32 (*draw)(s32, s32, void *);
 } List;
+#endif
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_8016D8A0 */
 extern List D_8016D8A0;
+#endif
 extern s32 D_8016D8D4;
 extern s32 D_8016D8D8;
 extern s32 D_8016D8DC;
@@ -29,7 +36,9 @@ extern s32 D_8016D8E0;
 extern s32 D_8016D8E4;
 extern u8 D_8016D8E9[];
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801409D4_ovl5 */
 s32 func_801409D4_ovl5();
+#endif
 
 /* One entry up: scrolls the row objects down when the cursor gets to the first row. */
 void func_80145DA8_ovl5(void) {
@@ -75,12 +84,22 @@ void func_80145DA8_ovl5(void) {
             arg.y = (f32)D_8016D8A0.rowHeight * k;
             for (i = D_8016D8E0; i <= D_8016D8A0.rows; i++) {
                 func_801409D4_ovl5(2, i, 0x23, 0, D_8016D8E9[i], 1);
+#ifdef TARGET_PC
+                /* PC: the move's address passes whole (func_801409D4_ovl5 takes pointer-wide values). */
+                func_801409D4_ovl5(2, i, 0xC, (intptr_t)&arg, 0, 1);
+#else
                 func_801409D4_ovl5(2, i, 0xC, &arg, 0, 1);
+#endif
             }
             if (last < D_8016D8E0) {
                 for (i = 0; i <= last; i++) {
                     func_801409D4_ovl5(2, i, 0x23, 0, D_8016D8E9[i], 1);
+#ifdef TARGET_PC
+                    /* PC: the move's address passes whole (func_801409D4_ovl5 takes pointer-wide values). */
+                    func_801409D4_ovl5(2, i, 0xC, (intptr_t)&arg, 0, 1);
+#else
                     func_801409D4_ovl5(2, i, 0xC, &arg, 0, 1);
+#endif
                 }
             }
         }

@@ -23,8 +23,10 @@ typedef struct {
 
 u8 *func_8011B518_ovl5(s32, u8 *, s32, s16 *);
 u8 *func_8011B63C_ovl5(s32, u8 *, s32, s16 *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80108548_ovl5 and func_8011E488_ovl5 */
 void func_80108548_ovl5(s32, s32);
 void func_8011E488_ovl5(s32);
+#endif
 s32 func_801458A0_ovl5(s32);
 extern u8 D_801477CC;
 extern s32 D_8015031C;

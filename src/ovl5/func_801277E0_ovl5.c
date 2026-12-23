@@ -19,7 +19,13 @@ extern char D_8014CDA4[]; /* "%c" */
 extern char D_8014CDA8[]; /* "~" */
 
 void func_8013AB54_ovl5(s32, s32, s32, s32, s32, s32, void *, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801409D4_ovl5 */
 s32 func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
+#endif
+#ifdef TARGET_PC
+/* PC: func_80036AD0 (sprintf) takes variable arguments, which a call reaches only through its prototype. */
+s32 func_80036AD0(char *buf, char *fmt, ...);
+#endif
 
 void func_801277E0_ovl5(MoveRec *arg0, s32 arg1) {
     Grades grades = D_8014CD7C;

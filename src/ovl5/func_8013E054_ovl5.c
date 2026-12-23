@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 typedef struct {
     s16 x, y, z;
@@ -12,6 +14,11 @@ typedef struct {
     u8 r, g, b, a;
 } Vtx;
 
+#ifdef TARGET_PC
+/* PC: the objects are port_decls.h's LayerObjects, and their pictures port.h's SpritePairs. */
+typedef SpritePair Image;
+typedef LayerObject Obj;
+#else
 typedef struct {
     s32 unk0;
     s32 unk4;
@@ -43,6 +50,7 @@ typedef struct Obj {
     u8 unk138;
     u8 pad139[3];
 } Obj;
+#endif
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define GW(pkt, a, b) \
@@ -54,7 +62,13 @@ typedef struct Obj {
 #define gSPEndDisplayList(pkt) GW(pkt, 0xDF000000, 0)
 #define gDPNoParam(pkt, c) GW(pkt, _SHIFTL(c, 24, 8), 0)
 #define gDPPipeSync(pkt) gDPNoParam(pkt, 0xE7)
+#ifdef TARGET_PC
+/* PC: the vertices' address goes into the command whole (port_dl_write_addr); the calls pass a pointer. */
+#define gSPVertex(pkt, v, n, v0) \
+    port_dl_write_addr((Gfx *)(pkt), _SHIFTL(0x01, 24, 8) | _SHIFTL(n, 12, 8) | _SHIFTL((v0) + (n), 1, 7), v)
+#else
 #define gSPVertex(pkt, v, n, v0) GW(pkt, _SHIFTL(0x01, 24, 8) | _SHIFTL(n, 12, 8) | _SHIFTL((v0) + (n), 1, 7), v)
+#endif
 #define TRI(a, b, c) (_SHIFTL((a) * 2, 16, 8) | _SHIFTL((b) * 2, 8, 8) | _SHIFTL((c) * 2, 0, 8))
 #define gSP1Triangle(pkt, a, b, c) GW(pkt, _SHIFTL(0x05, 24, 8) | TRI(a, b, c), 0)
 #define gSP2Triangles(pkt, a, b, c, d, e, f) GW(pkt, _SHIFTL(0x06, 24, 8) | TRI(a, b, c), TRI(d, e, f))
@@ -62,10 +76,14 @@ typedef struct Obj {
 Obj *func_80141D34_ovl5(s32, s32);
 void func_80141E30_ovl5(Obj *, Obj *);
 void func_80141E64_ovl5(Obj *, Obj *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800007D4 */
 void *func_800007D4(s32);
+#endif
 void func_8000093C(void *);
 u32 func_80034AE0(void *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80001E08 */
 void func_80001E08(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
+#endif
 void func_80141E98_ovl5(f32 (*)[4], f32, f32, f32, f32, f32);
 void func_80140918_ovl5(Image *);
 extern f32 D_8016CA38[4][4];
@@ -84,6 +102,62 @@ extern f32 D_8016CA38[4][4];
         (V)->a = 0; \
     }
 
+#ifdef TARGET_PC
+/* PC: a whole version: the object is a LayerObject (port_decls.h), its fields by name, and gSPVertex takes the
+ * vertices' address whole (above). */
+void func_8013E054_ovl5(s32 layer, s32 index, s32 arg2, s32 arg3) {
+    f32 m[4][4];
+    Vtx *v;
+    Gfx *dl;
+    Obj *object;
+
+    object = func_80141D34_ovl5(layer, index);
+    if (object == NULL) {
+        return;
+    }
+    object->node.unk18 = 0x80;
+    dl = object->node.dl;
+    object->unk104 = 0;
+    if (object->node.work != NULL) {
+        object->node.work->unk24 = 0.0f;
+    }
+    gSPEndDisplayList(dl++);
+    if (object->node.unk1B < 4) {
+        if (object->node.vtx != NULL) {
+            func_8000093C(object->node.vtx);
+            object->node.vtx = NULL;
+        }
+        object->node.unk1B = 4;
+        object->node.vtx = func_800007D4(object->node.unk1B * sizeof(Vtx));
+    }
+    object->node.unk19 = 1;
+    object->x = arg2;
+    object->y = arg3;
+    object->angle = 0.0f;
+    object->scaleX = 1.0f;
+    object->scaleY = 1.0f;
+    func_80141E98_ovl5(m, object->x, object->y, object->angle, object->scaleX, object->scaleY);
+    func_80001E08(m, D_8016CA38, object->node.unk9C);
+    func_80140918_ovl5(&object->picture);
+    v = object->node.vtx;
+    VTX(v, -0x23, -4);
+    v++;
+    VTX(v, 0x27, -4);
+    v++;
+    VTX(v, -0x27, 5);
+    v++;
+    VTX(v, 0x23, 5);
+    v++;
+    dl = object->node.dl;
+    GW(dl++, 0xE3000A01, 0);
+    GW(dl++, 0xFCFFFFFF, 0xFFFE793C);
+    GW(dl++, 0xE200001C, 0x00504240);
+    gSPVertex(dl++, object->node.vtx, 4, 0);
+    gSP2Triangles(dl++, 0, 2, 1, 1, 2, 3);
+    gDPPipeSync(dl++);
+    gSPEndDisplayList(dl++);
+}
+#else
 /* Makes object arg1 of a layer a slanted bar of 78 x 9 at (arg2, arg3); alpha 0. */
 void func_8013E054_ovl5(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     f32 m[4][4];
@@ -137,3 +211,4 @@ void func_8013E054_ovl5(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     gDPPipeSync(dl++);
     gSPEndDisplayList(dl++);
 }
+#endif

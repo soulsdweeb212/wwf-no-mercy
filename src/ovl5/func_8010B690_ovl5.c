@@ -48,10 +48,14 @@ s32 func_80036AD0(u8 *, u8 *, ...);
 void func_8011BE74_ovl5(s32, s32, u8 *);
 void func_8011D1A4_ovl5(s32, s32, s32, s32);
 void func_80138FF4_ovl5(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801390A8_ovl5 */
 void func_801390A8_ovl5(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+#endif
 void func_8013AB54_ovl5(s32, s32, s32, s32, s32, s32, u8 *, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8013B0D8_ovl5 and func_801409D4_ovl5 */
 void func_8013B0D8_ovl5(s32, s32, s32, s32, s32, s32, u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_801409D4_ovl5();
+#endif
 extern s32 D_801056DC;
 extern s32 D_80147474[];
 extern u8 D_80147488;

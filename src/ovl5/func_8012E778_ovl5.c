@@ -25,15 +25,21 @@ typedef struct {
 s32 func_80036AD0(u8 *, char *, ...);
 u8 *func_80130DF0_ovl5(s32, u8 *);
 u8 func_80138EF8_ovl5(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8010783C_ovl5 (group A's section) */
 void func_8010783C_ovl5(s32);
+#endif
 void func_8012FF2C_ovl5(s32, void *);
 void func_801390A8_ovl5(s32, s32, s32, s32, s32, s32, s16, s16, s32, s32, s32);
 void func_8013A690_ovl5(s32, s32, s32, s32);
 void func_8013AB54_ovl5(s32, s32, s32, s32, s32, s32, u8 *, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8013B0D8_ovl5 */
 void func_8013B0D8_ovl5(s32, s32, s32, s32, s32, s32, u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+#endif
 void func_8013BB54_ovl5(s32, s32, s32, s32, s32, s32, u32 *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8013DCA4_ovl5 and func_801409D4_ovl5 */
 void func_8013DCA4_ovl5(s32, s32, s32, s32, s32);
 s32 func_801409D4_ovl5();
+#endif
 extern u8 D_801507B2;
 extern u8 D_801507B3;
 extern s32 D_801507B4;
@@ -68,23 +74,56 @@ void func_8012E778_ovl5(Scene *arg0) {
         pos.n = 10;
         pos.x = 0.0f;
         pos.y = 68.0f;
+#ifdef TARGET_PC
+        /* PC: func_801409D4_ovl5 takes its two values as pointer-wide integers (port_decls.h), so
+         * the addresses pass whole. */
+        func_801409D4_ovl5(0, 4, 0xB, (intptr_t)&pos, 0, 0);
+        func_801409D4_ovl5(0, 5, 0xB, (intptr_t)&pos, 0, 0);
+#else
         func_801409D4_ovl5(0, 4, 0xB, &pos, 0, 0);
         func_801409D4_ovl5(0, 5, 0xB, &pos, 0, 0);
+#endif
         pos.y = 208.0f;
+#ifdef TARGET_PC
+        /* PC: as above. */
+        func_801409D4_ovl5(0, 6, 0xB, (intptr_t)&pos, 0, 0);
+#else
         func_801409D4_ovl5(0, 6, 0xB, &pos, 0, 0);
+#endif
         pos.x = 320.0f;
         pos.y = 68.0f;
+#ifdef TARGET_PC
+        /* PC: as above. */
+        func_801409D4_ovl5(0, 7, 0xB, (intptr_t)&pos, 0, 0);
+#else
         func_801409D4_ovl5(0, 7, 0xB, &pos, 0, 0);
+#endif
         pos.x = 320.0f;
         pos.y = 140.0f;
+#ifdef TARGET_PC
+        /* PC: as above. */
+        func_801409D4_ovl5(0, 4, 0xE, (intptr_t)&pos, 0, 0);
+#else
         func_801409D4_ovl5(0, 4, 0xE, &pos, 0, 0);
+#endif
         pos.x = 320.0f;
         pos.y = 1.0f;
+#ifdef TARGET_PC
+        /* PC: as above. */
+        func_801409D4_ovl5(0, 5, 0xE, (intptr_t)&pos, 0, 0);
+        func_801409D4_ovl5(0, 6, 0xE, (intptr_t)&pos, 0, 0);
+#else
         func_801409D4_ovl5(0, 5, 0xE, &pos, 0, 0);
         func_801409D4_ovl5(0, 6, 0xE, &pos, 0, 0);
+#endif
         pos.x = 1.0f;
         pos.y = 140.0f;
+#ifdef TARGET_PC
+        /* PC: as above. */
+        func_801409D4_ovl5(0, 7, 0xE, (intptr_t)&pos, 0, 0);
+#else
         func_801409D4_ovl5(0, 7, 0xE, &pos, 0, 0);
+#endif
         if (func_801409D4_ovl5(0, 0x17, 0x16, 0, 0, 0) == 0) {
             Pt pts[3] = { { -90, -6 }, { -30, -6 }, { 30, -6 } };
 
@@ -94,7 +133,12 @@ void func_8012E778_ovl5(Scene *arg0) {
                 func_8013DCA4_ovl5(0, i + 0x17, pts[i].x + 0xA0, pts[i].y + 0x3B, 1);
                 func_8013DCA4_ovl5(0, i + 0x1D, pts[i].x + 0xA0, pts[i].y + 0x3B, 1);
                 func_801409D4_ovl5(0, i + 0x1D, 8, 0xFF000000, 0, 0);
+#ifdef TARGET_PC
+                /* PC: as above. */
+                func_801409D4_ovl5(0, i + 0x1D, 6, (intptr_t)&sx, (intptr_t)&sy, 0);
+#else
                 func_801409D4_ovl5(0, i + 0x1D, 6, &sx, &sy, 0);
+#endif
                 func_801409D4_ovl5(0, i + 0x17, 0x10, 0xA, 0, 0);
                 func_801409D4_ovl5(0, i + 0x1D, 0x10, 0xA, 0, 0);
             }

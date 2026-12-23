@@ -12,6 +12,7 @@ typedef struct {
     u16 *unk4;
 } Image;
 
+#ifndef TARGET_PC /* on PC, the object is port_decls.h's LayerObject */
 typedef struct {
     u8 pad0[0x14];
     Vtx *vtx;
@@ -40,12 +41,25 @@ typedef struct {
     f32 toScaleY;
     u8 pad130[0xC];
 } Obj;
+#endif
 
 f32 func_80036460(f32);
 f32 func_80034EF0(f32);
 
 #define ABS(x) ((x) < 0.0f ? -(x) : (x))
 
+#ifdef TARGET_PC
+/* PC: the object is a LayerObject (port_decls.h), its fields by name. */
+void func_801424D4_ovl5(LayerObject *object) {
+    object->scaleX += object->unk108[LAYER_DSCALEX];
+    object->scaleY += object->unk108[LAYER_DSCALEY];
+    if (ABS(object->unk108[LAYER_TOSCALEX] - object->scaleX) < ABS(object->unk108[LAYER_DSCALEX]) || ABS(object->unk108[LAYER_TOSCALEY] - object->scaleY) < ABS(object->unk108[LAYER_DSCALEY])) {
+        object->scaleX = object->unk108[LAYER_TOSCALEX];
+        object->scaleY = object->unk108[LAYER_TOSCALEY];
+        object->unk104 &= ~0x20;
+    }
+}
+#else
 void func_801424D4_ovl5(Obj *arg0) {
     arg0->scaleX += arg0->dScaleX;
     arg0->scaleY += arg0->dScaleY;
@@ -55,3 +69,4 @@ void func_801424D4_ovl5(Obj *arg0) {
         arg0->flags &= ~0x20;
     }
 }
+#endif

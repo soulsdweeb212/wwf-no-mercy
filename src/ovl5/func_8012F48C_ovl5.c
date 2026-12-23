@@ -13,8 +13,10 @@ typedef struct {
 } Scene;
 
 u8 func_80138EF8_ovl5(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8010783C_ovl5 and func_801409D4_ovl5 */
 void func_8010783C_ovl5(s32);
 s32 func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
+#endif
 extern s32 D_801507BC;
 
 void func_8012F48C_ovl5(Scene *arg0) {

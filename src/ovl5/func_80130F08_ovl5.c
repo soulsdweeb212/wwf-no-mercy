@@ -5,10 +5,16 @@ typedef struct {
     s32 unk4D4;
 } Scene;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801409D4_ovl5 */
 s32 func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
+#endif
 void func_801390A8_ovl5(s32, s32, s32, s32, s32, s32, s16, s16, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8013B0D8_ovl5 */
 void func_8013B0D8_ovl5(s32, s32, s32, s32, s32, s32, u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+#endif
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80108548_ovl5 (group A's section) */
 void func_80108548_ovl5(s32, s32);
+#endif
 s32 func_80130EB8_ovl5(s32);
 u8 *func_80130DF0_ovl5(s32, u8 *);
 extern u8 D_801507B8;

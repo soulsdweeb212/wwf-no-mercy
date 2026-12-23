@@ -1,21 +1,44 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 3 uses 0x801507E0 for a variable of its own; overlay 5's is D_801507E0_ovl5. Man is one of the scene's
+ * two men (0x318 bytes on the N64); +0x2AF holds his looks, which func_8001A4A4 reads. */
+#define D_801507E0 D_801507E0_ovl5
+
+typedef struct Man {
+    u8 pad0[0x2AF];
+    u8 unk2AF[0x4F]; /* N64 +0x2AF */
+    u8 pad2FE[0x1A];
+} Man;
+#endif
 
 typedef struct Scene {
     s32 unk0;
     char pad4[0x4B8];
+#ifdef TARGET_PC
+    /* PC: the address of the two men's records, a pointer. */
+    Man *unk4BC;
+#else
     s32 unk4BC;
+#endif
     char pad4C0[4];
     s32 unk4C4;
     s32 unk4C8;
 } Scene;
 
 extern s32 D_801507E0;
+#ifdef TARGET_PC
+/* PC: D_801507E4 holds an address (func_800E5AF8_ovl1's Game Boy buffer, func_80131848_ovl5). */
+extern void *D_801507E4;
+#else
 extern s32 D_801507E4;
+#endif
 
 void func_8001A4A4(s32, s32, u8 *, s32);
 s32 func_80135E4C_ovl5(Scene *, u8 *, u8, s32);
 void func_80138FE8_ovl5(s8);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801409D4_ovl5 */
 s32 func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
+#endif
 
 void func_80132F9C_ovl5(Scene *scene) {
     s32 i;
@@ -45,8 +68,14 @@ void func_80132F9C_ovl5(Scene *scene) {
         func_801409D4_ovl5(1, 0x36, 0x12, 5, 0, 0);
     } else {
         func_80135E4C_ovl5(scene, 0, 0xFF, 0);
+#ifdef TARGET_PC
+        /* PC: scene->unk4BC + 0x5C7 is the second man's looks (0x318 + 0x2AF). */
+        func_8001A4A4(-1, 0, scene->unk4BC[1].unk2AF, 3);
+        D_801507E4 = NULL;
+#else
         func_8001A4A4(-1, 0, scene->unk4BC + 0x5C7, 3);
         D_801507E4 = 0;
+#endif
         func_80138FE8_ovl5(1);
     }
     scene->unk4C4 = 0x80;

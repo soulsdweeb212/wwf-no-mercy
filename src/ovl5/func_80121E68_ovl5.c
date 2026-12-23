@@ -1,7 +1,16 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the definitions' types (groups C's and D's sections of port_decls.h declare the same): func_801390A8_ovl5's
+ * picture and palette ids are s16, which it narrows itself on the N64; func_801409D4_ovl5's two values are
+ * pointer-wide integers. */
+void func_801390A8_ovl5(s32 layer, s32 n, s32 x, s32 y, s32 w, s32 h, s16 file, s16 palette, s32 parent, s32 brother,
+                        s32 flags);
+s32 func_801409D4_ovl5(s32 layer, s32 n, s32 op, intptr_t value1, intptr_t value2, s32 which);
+#else
 void func_801390A8_ovl5(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
+#endif
 extern u32 D_8016D9D4;
 
 void func_80121E68_ovl5(u8 arg0) {

@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 typedef struct {
     s16 x, y, z;
@@ -12,6 +14,11 @@ typedef struct {
     u8 r, g, b, a;
 } Vtx;
 
+#ifdef TARGET_PC
+/* PC: the objects are port_decls.h's LayerObjects, and their pictures port.h's SpritePairs. */
+typedef SpritePair Image;
+typedef LayerObject Obj;
+#else
 typedef struct {
     s32 unk0;
     s32 unk4;
@@ -43,6 +50,7 @@ typedef struct Obj {
     u8 unk138;
     u8 pad139[3];
 } Obj;
+#endif
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define GW(pkt, a, b) \
@@ -54,17 +62,27 @@ typedef struct Obj {
 #define gSPEndDisplayList(pkt) GW(pkt, 0xDF000000, 0)
 #define gDPNoParam(pkt, c) GW(pkt, _SHIFTL(c, 24, 8), 0)
 #define gDPPipeSync(pkt) gDPNoParam(pkt, 0xE7)
+#ifdef TARGET_PC
+/* PC: the vertices' address goes into the command whole (port_dl_write_addr); the calls pass a pointer. */
+#define gSPVertex(pkt, v, n, v0) \
+    port_dl_write_addr((Gfx *)(pkt), _SHIFTL(0x01, 24, 8) | _SHIFTL(n, 12, 8) | _SHIFTL((v0) + (n), 1, 7), v)
+#else
 #define gSPVertex(pkt, v, n, v0) GW(pkt, _SHIFTL(0x01, 24, 8) | _SHIFTL(n, 12, 8) | _SHIFTL((v0) + (n), 1, 7), v)
+#endif
 #define TRI(a, b, c) (_SHIFTL((a) * 2, 16, 8) | _SHIFTL((b) * 2, 8, 8) | _SHIFTL((c) * 2, 0, 8))
 #define gSP2Triangles(pkt, a, b, c, d, e, f) GW(pkt, _SHIFTL(0x06, 24, 8) | TRI(a, b, c), TRI(d, e, f))
 
 Obj *func_80141D34_ovl5(s32, s32);
 void func_80141E30_ovl5(Obj *, Obj *);
 void func_80141E64_ovl5(Obj *, Obj *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800007D4 */
 void *func_800007D4(s32);
+#endif
 void func_8000093C(void *);
 u32 func_80034AE0(void *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80001E08 */
 void func_80001E08(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
+#endif
 void func_80141E98_ovl5(f32 (*)[4], f32, f32, f32, f32, f32);
 void func_80140918_ovl5(Image *);
 extern f32 D_8016CA38[4][4];
@@ -83,6 +101,102 @@ extern f32 D_8016CA38[4][4];
         p->unk14[N].a = (colours[N] & 0xFF000000) >> 24; \
     }
 
+#ifdef TARGET_PC
+static void set_coloured_corner(Vtx *corner, s32 x, s32 y, u32 colour) {
+    corner->x = x;
+    corner->y = y;
+    corner->z = 0;
+    corner->flag = 0;
+    corner->s = 0;
+    corner->t = 0;
+    corner->r = (colour & 0xFF0000) >> 16;
+    corner->g = (colour & 0xFF00) >> 8;
+    corner->b = colour % 256;
+    corner->a = (colour & 0xFF000000) >> 24;
+}
+
+/* PC: a whole version: the object is a LayerObject (port_decls.h), its fields by name, and gSPVertex takes the
+ * vertices' address whole (above). */
+void func_8013BB54_ovl5(s32 layer, s32 index, s32 x, s32 y, s32 w, s32 h, u32 *colours, s32 parent, s32 brother) {
+    f32 m[4][4];
+    Gfx *dl;
+    Vtx *corners;
+    Obj *object;
+    Obj *relative;
+
+    object = func_80141D34_ovl5(layer, index);
+    if (object == NULL) {
+        return;
+    }
+    if (parent != -1) {
+        relative = func_80141D34_ovl5(layer, parent);
+        if (relative == NULL) {
+            return;
+        }
+        func_80141E30_ovl5(relative, object);
+    } else if (brother != -1) {
+        relative = func_80141D34_ovl5(layer, brother);
+        if (relative == NULL) {
+            return;
+        }
+        func_80141E64_ovl5(relative, object);
+    }
+    object->node.unk18 = 0x80;
+    object->unk104 = 0;
+    if (object->node.work != NULL) {
+        object->node.work->unk24 = 0.0f;
+    }
+    dl = object->node.dl;
+    gSPEndDisplayList(dl++);
+    if (object->node.unk1B < 4) {
+        if (object->node.vtx != NULL) {
+            func_8000093C(object->node.vtx);
+            object->node.vtx = NULL;
+        }
+        object->node.unk1B = 4;
+        object->node.vtx = func_800007D4(object->node.unk1B * sizeof(Vtx));
+    }
+    object->node.unk19 = 1;
+    object->x = x;
+    object->y = y;
+    object->angle = 0.0f;
+    object->scaleX = 1.0f;
+    object->scaleY = 1.0f;
+    func_80141E98_ovl5(m, object->x, object->y, object->angle, object->scaleX, object->scaleY);
+    func_80001E08(m, D_8016CA38, object->node.unk9C);
+    func_80140918_ovl5(&object->picture);
+    corners = object->node.vtx;
+    if (w == 1 && h == 1) {
+        set_coloured_corner(&corners[0], 0, 0, colours[0]);
+        set_coloured_corner(&corners[1], 1, 0, colours[1]);
+        set_coloured_corner(&corners[2], 0, 1, colours[2]);
+        set_coloured_corner(&corners[3], 1, 1, colours[3]);
+    } else if (w == 1) {
+        set_coloured_corner(&corners[0], 0, -(h >> 1), colours[0]);
+        set_coloured_corner(&corners[1], 1, -(h >> 1), colours[1]);
+        set_coloured_corner(&corners[2], 0, h >> 1, colours[2]);
+        set_coloured_corner(&corners[3], 1, h >> 1, colours[3]);
+    } else if (h == 1) {
+        set_coloured_corner(&corners[0], -(w >> 1), 0, colours[0]);
+        set_coloured_corner(&corners[1], w >> 1, 0, colours[1]);
+        set_coloured_corner(&corners[2], -(w >> 1), 1, colours[2]);
+        set_coloured_corner(&corners[3], w >> 1, 1, colours[3]);
+    } else {
+        set_coloured_corner(&corners[0], -(w >> 1), -(h >> 1), colours[0]);
+        set_coloured_corner(&corners[1], w >> 1, -(h >> 1), colours[1]);
+        set_coloured_corner(&corners[2], -(w >> 1), h >> 1, colours[2]);
+        set_coloured_corner(&corners[3], w >> 1, h >> 1, colours[3]);
+    }
+    dl = object->node.dl;
+    GW(dl++, 0xE3000A01, 0);
+    GW(dl++, 0xFCFFFFFF, 0xFFFE793C);
+    GW(dl++, 0xE200001C, 0x00504240);
+    gSPVertex(dl++, object->node.vtx, 4, 0);
+    gSP2Triangles(dl++, 0, 2, 1, 1, 2, 3);
+    gDPPipeSync(dl++);
+    gSPEndDisplayList(dl++);
+}
+#else
 /* Makes object arg1 of a layer a rectangle of w x h with a colour at each corner. */
 void func_8013BB54_ovl5(s32 arg0, s32 arg1, s32 x, s32 y, s32 w, s32 h, u32 *colours, s32 parent, s32 brother) {
     f32 m[4][4];
@@ -161,3 +275,4 @@ void func_8013BB54_ovl5(s32 arg0, s32 arg1, s32 x, s32 y, s32 w, s32 h, u32 *col
     gDPPipeSync(dl++);
     gSPEndDisplayList(dl++);
 }
+#endif

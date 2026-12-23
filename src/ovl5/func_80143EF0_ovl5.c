@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 typedef struct {
     s16 ob[3];
@@ -17,6 +19,10 @@ typedef struct {
     u16 *palette;
 } Font;
 
+#ifdef TARGET_PC
+/* PC: the drawing part of a 2D object is its node, port.h's SceneNode. */
+typedef SceneNode Part;
+#else
 /* The drawing part of a 2D object (Obj + 8). */
 typedef struct {
     u8 unk0[0xC];
@@ -28,6 +34,7 @@ typedef struct {
     u8 unk1A;
     s8 unk1B;
 } Part;
+#endif
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -43,8 +50,15 @@ typedef struct {
 #define gDPPipeSync(pkt) gDPNoParam(pkt, 0xE7)
 #define gDPLoadSync(pkt) gDPNoParam(pkt, 0xE6)
 #define gDPTileSync(pkt) gDPNoParam(pkt, 0xE8)
+#ifdef TARGET_PC
+/* PC: the image's address goes into the command whole (port.h's port_dl_write_addr); the calls pass a pointer. */
+#define gDPSetTextureImage(pkt, f, s, w, i) \
+    port_dl_write_addr((Gfx *)(pkt), \
+                       _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w)-1, 0, 12), i)
+#else
 #define gDPSetTextureImage(pkt, f, s, w, i) \
     GW(pkt, _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w)-1, 0, 12), i)
+#endif
 #define gDPSetTile(pkt, fmt, siz, line, tmem, tile, palette, cmt, maskt, shiftt, cms, masks, shifts) \
     GW(pkt, _SHIFTL(0xF5, 24, 8) | _SHIFTL(fmt, 21, 3) | _SHIFTL(siz, 19, 2) | _SHIFTL(line, 9, 9) | _SHIFTL(tmem, 0, 9), \
         _SHIFTL(tile, 24, 3) | _SHIFTL(palette, 20, 4) | _SHIFTL(cmt, 18, 2) | _SHIFTL(maskt, 14, 4) | _SHIFTL(shiftt, 10, 4) | \
@@ -77,14 +91,22 @@ typedef struct {
         gDPSetTile(pkt, fmt, 0, ((((width) >> 1) + 7) >> 3), 0, 0, pal, cmt, maskt, shiftt, cms, masks, shifts); \
         gDPSetTileSize(pkt, 0, 0, 0, ((width)-1) << 2, ((height)-1) << 2); \
     }
+#ifdef TARGET_PC
+/* PC: the vertices' address goes into the command whole (port_dl_write_addr); the calls pass a pointer. */
+#define gSPVertex(pkt, v, n, v0) \
+    port_dl_write_addr((Gfx *)(pkt), _SHIFTL(0x01, 24, 8) | _SHIFTL(n, 12, 8) | _SHIFTL((v0) + (n), 1, 7), v)
+#else
 #define gSPVertex(pkt, v, n, v0) GW(pkt, _SHIFTL(0x01, 24, 8) | _SHIFTL(n, 12, 8) | _SHIFTL((v0) + (n), 1, 7), v)
+#endif
 #define TRI(a, b, c) (_SHIFTL((a) * 2, 16, 8) | _SHIFTL((b) * 2, 8, 8) | _SHIFTL((c) * 2, 0, 8))
 #define gSP2Triangles(pkt, a, b, c, d, e, f) GW(pkt, _SHIFTL(0x06, 24, 8) | TRI(a, b, c), TRI(d, e, f))
 #define K0_TO_PHYS(x) ((u32)(x)-0x80000000)
 
 s32 func_8003D7C0(u8 *);
 void func_8000093C(void *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800007D4 */
 void *func_800007D4(s32);
+#endif
 u32 func_80034AE0(void *);
 void func_80143C00_ovl5(Vtx **, u8, s32, f32, u8);
 s32 func_80144FE8_ovl5(u8 *);
@@ -94,6 +116,10 @@ extern Font D_8016D86C, D_8016D874, D_8016D87C, D_8016D884, D_8016D88C, D_8016D8
 /* A line of button pictures: each letter of the text stands for one. */
 void func_80143EF0_ovl5(Part *p, s32 arg1, s32 arg2, u8 *text) {
     Vtx *vtx;
+#ifdef TARGET_PC
+    /* PC: the node's vertices, as an array (SceneNode keeps a void *). */
+    Vtx *vertices;
+#endif
     Gfx *dl;
     Font *font = NULL;
     s32 len, n, i, k;
@@ -108,6 +134,19 @@ void func_80143EF0_ovl5(Part *p, s32 arg1, s32 arg2, u8 *text) {
     if (n > 31) {
         n = 31;
     }
+#ifdef TARGET_PC
+    /* PC: the node's fields by name. */
+    if (p->unk1B < n * 4) {
+        if (p->vtx != NULL) {
+            func_8000093C(p->vtx);
+            p->vtx = NULL;
+        }
+        p->unk1B = n * 4;
+        p->vtx = func_800007D4(p->unk1B * sizeof(Vtx));
+    }
+    dl = p->dl;
+    vtx = p->vtx;
+#else
     if (p->unk1B < n * 4) {
         if (p->unkC != NULL) {
             func_8000093C(p->unkC);
@@ -118,6 +157,7 @@ void func_80143EF0_ovl5(Part *p, s32 arg1, s32 arg2, u8 *text) {
     }
     dl = p->unk10;
     vtx = p->unkC;
+#endif
     GW(dl++, 0xE3000A01, 0);
     GW(dl++, 0xFC40C281, 0xFF87FFFF);
     GW(dl++, 0xE200001C, 0x00504240);
@@ -215,9 +255,17 @@ void func_80143EF0_ovl5(Part *p, s32 arg1, s32 arg2, u8 *text) {
                 text++;
                 continue;
         }
+#ifdef TARGET_PC
+        /* PC: the addresses go into the commands whole (gDPSetTextureImage and gSPVertex above). */
+        vertices = p->vtx;
+        gDPLoadTLUT(dl++, 16, font->palette);
+        gDPLoadTextureBlock_4b(dl++, font->image + 8, 2, w, h, 0, 2, 2, 0, 0, 0, 0);
+        gSPVertex(dl++, &vertices[k * 4], 4, 0);
+#else
         gDPLoadTLUT(dl++, 16, K0_TO_PHYS(font->palette));
         gDPLoadTextureBlock_4b(dl++, K0_TO_PHYS(font->image + 8), 2, w, h, 0, 2, 2, 0, 0, 0, 0);
         gSPVertex(dl++, func_80034AE0(&p->unkC[k * 4]), 4, 0);
+#endif
         gSP2Triangles(dl++, 0, 2, 1, 1, 2, 3);
         text++;
         k++;

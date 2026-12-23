@@ -1,4 +1,8 @@
 #include "common.h"
+#ifdef TARGET_PC
+/* PC: overlay 4 uses 0x80150400 for a variable of its own; overlay 5's is D_80150400_ovl5. */
+#define D_80150400 D_80150400_ovl5
+#endif
 
 typedef struct List {
     s32 unk0;
@@ -25,12 +29,16 @@ typedef struct {
     s32 unk4C4;
 } Scene;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80108548_ovl5 */
 void func_80108548_ovl5(s32, s32);
+#endif
 s16 func_80114568_ovl5(s32);
 u8 *func_8011B38C_ovl5(s32, u8 *);
 u8 *func_8011B46C_ovl5(s32, u8 *);
 void func_8013AB54_ovl5(s32, s32, s32, s32, s32, s32, u8 *, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801409D4_ovl5 */
 s32 func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
+#endif
 extern s32 D_8015031C;
 extern s32 D_80150400;
 

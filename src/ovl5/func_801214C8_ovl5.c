@@ -7,6 +7,12 @@ typedef struct {
     s16 ids[9];
 } Team; /* 0x16 bytes */
 
+#ifdef TARGET_PC
+/* PC: port_decls.h declares Stable (this record, with u16 fields), func_8000A830 (it returns u8 *) and
+ * func_800D9AB0_ovl1 (s32, of which it reads the low 16 bits). func_8003D7C0 counts a text's characters, which it only
+ * compares with the 0 that ends it, so their sign does not matter. */
+s32 func_8003D7C0(u8 *text);
+#else
 typedef struct {
     struct {
         s16 id;
@@ -19,6 +25,7 @@ typedef struct {
 s32 func_8003D7C0(char *);
 char *func_8000A830(s16, s32);
 u8 func_800D9AB0_ovl1(s32, s16, s32);
+#endif
 extern Stable D_800A9990[];
 extern s32 D_80150638;
 extern s32 D_8015063C;

@@ -1,9 +1,11 @@
 #include "common.h"
 
+#ifndef TARGET_PC /* on PC, port.h defines Gfx, a 16-byte command */
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
+#endif
 
 typedef struct {
     s16 x, y, z;
@@ -12,6 +14,11 @@ typedef struct {
     u8 r, g, b, a;
 } Vtx;
 
+#ifdef TARGET_PC
+/* PC: the objects are port_decls.h's LayerObjects, and their pictures port.h's SpritePairs. */
+typedef SpritePair Image;
+typedef LayerObject Obj;
+#else
 typedef struct {
     s32 unk0;
     s32 unk4;
@@ -43,6 +50,7 @@ typedef struct Obj {
     u8 unk138;
     u8 pad139[3];
 } Obj;
+#endif
 
 void func_80140D48_ovl5(Obj *);
 extern Obj *D_8016CA20;

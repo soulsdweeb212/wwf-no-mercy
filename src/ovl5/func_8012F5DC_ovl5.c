@@ -44,7 +44,14 @@ extern s16 D_801507C0;
 extern s16 D_801507C2;
 extern s8 D_801507C4;
 extern s8 D_801507C5;
+#ifdef TARGET_PC
+/* PC: D_80090B94 is the s32 at +4 of D_80090B90, whose whole 0x10F4 bytes overlay 4 uses (docs/port.md, "Names inside
+ * other objects"). */
+extern u8 D_80090B90[];
+#define D_80090B94 (*(s32 *)(D_80090B90 + 4))
+#else
 extern s32 D_80090B94;
+#endif
 extern u8 D_800A9350;
 extern s32 D_801056DC;
 
@@ -57,15 +64,21 @@ void func_80130108_ovl5(s32);
 void func_80130234_ovl5(Scene *, s32);
 u8 func_801310A8_ovl5(Scene *, u8);
 u8 func_80130C6C_ovl5(s16, s32, s32 *, u8 *, u8 *, u8 *, u8 *, s16 *, s16 *);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_800D9A5C_ovl1 */
 u8 func_800D9A5C_ovl1(u8);
+#endif
 void func_800E4540_ovl1(void);
 void func_800DA094_ovl1(void);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_80011A54 and func_80108548_ovl5 (group A's section) */
 s16 func_80011A54(s16);
 void func_80108548_ovl5(s32, s32);
+#endif
 s32 func_801458A0_ovl5(s32);
 void func_8013EC90_ovl5(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_8013AB54_ovl5(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_801409D4_ovl5 */
 s32 func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
+#endif
 
 void func_8012F5DC_ovl5(Scene *arg0) {
     u8 name[0x40];

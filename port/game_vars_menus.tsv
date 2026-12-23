@@ -3651,9 +3651,7 @@ D_801056CC	801056CC	ovl1.bss	4	4	4	zero	-	-
 D_801056D0	801056D0	ovl1.bss	4	4	4	zero	-	-
 D_801056D4	801056D4	ovl1.bss	8	8	4	zero	-	s16[4]
 D_801056DC	801056DC	ovl1.bss	4	4	4	zero	-	-
-D_801056E0	801056E0	ovl1.bss	4	4	4	zero	-	-
-D_801056E8	801056E8	ovl1.bss	1	1	1	zero	-	-
-D_801056EC	801056EC	ovl1.bss	4	4	4	zero	-	-
+D_801056E0	801056E0	ovl1.bss	10	10	10	zero	-	-
 D_801056F0	801056F0	ovl1.bss	120	1b0	10	zero	12:10:18:0.0.n,4.8.p,8.10.4,c.14.4	MenuCacheEntry[18]
 func_801057BC	801057BC	code	0	0	0	func	func_801057BC	-
 D_80105814	80105814	ovl1.bss	4	4	4	zero	-	-

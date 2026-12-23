@@ -5,9 +5,13 @@ typedef struct {
     u16 *palette;
 } Font;
 
+#ifndef TARGET_PC /* on PC, port_decls.h declares func_8000F944 and func_800007D4 */
 void func_8000F944(Font *, s32, s32);
+#endif
 void func_80010120(Font *);
+#ifndef TARGET_PC
 void *func_800007D4(s32);
+#endif
 void bcopy(void *, void *, s32);
 void func_80144994_ovl5(Font *, s32, s32);
 void func_80144BA4_ovl5(u8 *, s32);

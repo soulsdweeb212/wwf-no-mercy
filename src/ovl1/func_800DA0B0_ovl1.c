@@ -32,7 +32,14 @@ extern u8 D_80097FD8;
 extern s32 D_800F2950;
 extern s32 D_80104CD0;
 extern s32 D_80104CE8;
+#ifdef TARGET_PC
+/* PC: overlay 5 writes four s32s from D_801056E0 (its scene's unk4C0, func_80107200_ovl5), so D_801056E0 is one
+ * object of 0x10 bytes and D_801056E8 the byte at +8; no code reads that s32 whole (pc_rules 3.8). */
+extern s32 D_801056E0[4];
+#define D_801056E8 (((u8 *)D_801056E0)[8])
+#else
 extern u8 D_801056E8;
+#endif
 extern s32 D_80105814;
 #ifndef TARGET_PC /* on PC, port_decls.h declares D_801059E0 */
 extern u8 D_801059E0[];
