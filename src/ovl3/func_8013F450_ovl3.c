@@ -65,7 +65,10 @@ typedef struct {
 /* PC: D_80159CF8 is no variable of its own: it is screen 21 of D_80158360; port_decls.h declares D_80150AA0. */
 #define D_80159CF8 (D_80158360[21])
 extern s8 D_80158168;
-extern s8 D_80150CFC[];
+/* PC: D_80150CFC is entry 8 of the table D_80150CF4 (14 numbers, which func_8012412C_ovl3 indexes from 0), the one
+ * variable there (pc_rules 3.8). */
+extern s8 D_80150CF4[];
+#define D_80150CFC (&D_80150CF4[8])
 #else
 extern Menu D_80159CF8;
 extern s8 D_80158168;

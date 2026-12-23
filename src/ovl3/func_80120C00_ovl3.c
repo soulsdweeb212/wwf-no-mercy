@@ -9,6 +9,15 @@ typedef struct {
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
+#ifdef TARGET_PC
+/* PC: x and y are MenuRanges, as the functions declared in port_decls.h take them; the box's points are MenuPoints;
+ * an entry's +0x68 is a row of D_8014BA98, MenuEntryStyle (its box's points at +0x4); the entries are port_decls.h's
+ * MenuEntry (0xA0 bytes on the PC: its addresses from N64 +0x64 on take 8). */
+typedef MenuRange Range;
+typedef MenuPoint Pos;
+typedef MenuEntryStyle Sub;
+typedef MenuEntry Obj;
+#else
 typedef struct {
     s32 min;
     s32 max;
@@ -32,6 +41,7 @@ typedef struct {
     u8 pad62[6];
     Sub *unk68;
 } Obj;
+#endif
 
 typedef struct {
     s8 unk0[4];
@@ -104,7 +114,12 @@ void func_80120C00_ovl3(Gfx **arg0, Obj *arg1) {
     x.max = pos[3].x;
     y.max = pos[3].y;
     func_800DAC40_ovl1(arg1->unk54, &x, &y);
+#ifdef TARGET_PC
+    /* PC: the N64 reads the byte +0x61, the low byte of the u16 at +0x60 */
+    n = arg1->unk60 & 0xFF;
+#else
     n = arg1->unk61;
+#endif
     tex = 0x50;
 #ifdef TARGET_PC
     /* PC: the N64's byte at D_800F612C + n * 4 + 3, the low byte of ovl1_save_word(n), as above. */

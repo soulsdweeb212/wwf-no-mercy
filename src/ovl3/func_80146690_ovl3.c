@@ -19,8 +19,13 @@ typedef struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
+#ifdef TARGET_PC
+    /* PC: an s32, which func_80126624_ovl3 sets to an entry's unk56 (sw); the N64 reads its low byte as byte +0xF. */
+    s32 unkC;
+#else
     u8 padC[3];
     u8 unkF;
+#endif
 } Arg;
 
 typedef struct {
@@ -49,7 +54,12 @@ void func_80146690_ovl3(Gfx **arg0, void **arg1, Arg *arg2) {
     Gfx *g = *arg0;
     void *v = *arg1;
 
+#ifdef TARGET_PC
+    /* PC: unkC's low byte, the byte at +0xF on the big-endian N64 (see Arg). */
+    GW(g++, 0xFA000000, arg2->unkC & 0xFF);
+#else
     GW(g++, 0xFA000000, arg2->unkF);
+#endif
 #ifdef TARGET_PC
     /* PC: D_8009EDA0[3].pressed, as above. */
     if (D_8009EDA0[3].pressed & 0x2000) {

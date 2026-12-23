@@ -737,9 +737,11 @@ void func_8000E538(void *frame, f32 fovy, f32 aspect, f32 near, f32 far, f32 sca
 /* A display list of six commands and the palette of 16 colours (RGBA16, in the N64's byte order, as LibUltraShip reads
  * palettes) in the main program's data, which func_8000A3B8 calls and loads (for the texts its callers draw next,
  * inferred). The N64 code writes their physical addresses and so names them D_45830 and D_45860; on the PC they are named by their
- * addresses in memory, and the port provides them (the list with port.h's 16-byte Gfx). */
+ * addresses in memory, and the port provides them (the list with port.h's 16-byte Gfx). The palette is declared as its
+ * 0x20 bytes: tools/port_data.py gives a u16 array a layout that turns each colour into the PC's byte order, and the
+ * texts then came out in the wrong colours or not at all (step 16 phase C, cport/reports/tex.md). */
 extern Gfx D_80045830[6];
-extern u16 D_80045860[16];
+extern u8 D_80045860[0x20];
 /* Three rows of model parts (port.h's ModelPart) that func_8001D4D4 and func_8001CD34 set up; func_8001CD34, a file of
  * the developer match, declares them the same way in a PC block of its own. */
 extern ModelPart D_8007BBB0[5];
@@ -1020,8 +1022,9 @@ extern Gfx D_80102D38[3];
 extern Gfx D_80102E40[18];
 extern Gfx D_80102ED0[12];
 /* A palette of 16 colours in overlay 1's data (RGBA16, in the N64's byte order, as LibUltraShip reads palettes), which
- * func_800F0EA0_ovl1 loads by its physical address D_1031B4. */
-extern u16 D_801031B4[16];
+ * func_800F0EA0_ovl1 loads by its physical address D_1031B4. Declared as its 0x20 bytes, like D_80045860 above, so that
+ * tools/port_data.py keeps the N64's byte order. */
+extern u8 D_801031B4[0x20];
 
 /* Overlay 1's two frame records (port.h's FrameRecord), one for each frame buffer. func_800DA568_ovl1 hands one a
  * frame to func_80003050 and keeps its buffer's address in D_8010651C, which func_800DE1E0_ovl1 draws as a picture. */

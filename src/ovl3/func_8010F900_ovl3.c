@@ -94,7 +94,7 @@ s32 func_8010F900_ovl3(void) {
             for (i = 0; i < D_800A9478.unk114; i++) {
                 p = &parts[i];
 #ifdef TARGET_PC /* PC: the byte +0x61 that the N64 reads is the low byte of the entry's 16-bit +0x60 */
-                order[(u8)p->unk60] = i;
+                order[p->unk60 & 0xFF] = i;
 #else
                 order[p->unk61] = i;
 #endif
@@ -115,8 +115,8 @@ s32 func_8010F900_ovl3(void) {
             for (i = 0; i < D_800A9478.unk114; i++) {
                 p = &parts[i];
 #ifdef TARGET_PC /* PC: the byte +0x61 that the N64 reads is the low byte of the entry's 16-bit +0x60 */
-                p->unk40 = parts[order[(u8)p->unk60]].unk64->unk0;
-                p->unk44 = parts[order[(u8)p->unk60]].unk64->unk2;
+                p->unk40 = parts[order[p->unk60 & 0xFF]].unk64->unk0;
+                p->unk44 = parts[order[p->unk60 & 0xFF]].unk64->unk2;
 #else
                 p->unk40 = parts[order[p->unk61]].unk64->unk0;
                 p->unk44 = parts[order[p->unk61]].unk64->unk2;

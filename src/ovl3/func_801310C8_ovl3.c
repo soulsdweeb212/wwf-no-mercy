@@ -5,6 +5,10 @@
 #define D_8015B9E0 D_8015B9E0_ovl3
 #endif
 
+#ifdef TARGET_PC
+/* PC: the entries are port_decls.h's MenuEntry (0xA0 bytes on the PC: its addresses from N64 +0x64 on take 8). */
+typedef MenuEntry Part;
+#else
 typedef struct {
     u8 pad0[0x40];
     f32 unk40;
@@ -33,6 +37,7 @@ typedef struct {
     s16 unk7A;
     u8 pad7C[0x88 - 0x7C];
 } Part;
+#endif
 
 typedef struct {
     s16 unk0;

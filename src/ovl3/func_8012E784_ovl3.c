@@ -1,5 +1,12 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: an entry's +0x64 is its definition, MenuEntryDef; the entries are port_decls.h's MenuEntry (0xA0 bytes on the
+ * PC: its addresses from N64 +0x64 on take 8); a screen is MenuScreen (its entries at +0x14 are a pointer, 8 bytes). */
+typedef MenuEntryDef ItemDef;
+typedef MenuEntry Part;
+typedef MenuScreen Menu;
+#else
 typedef struct {
     s16 unk0;
     s16 unk2;
@@ -44,6 +51,7 @@ typedef struct {
     Part *unk14;
     u8 pad18[0x120];
 } Menu;
+#endif
 
 typedef struct {
     u16 unk0;

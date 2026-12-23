@@ -183,7 +183,7 @@ D_800457B0	800457B0	main.data	4	8	8	table	1:4:8:0.0.p	u8 *
 D_800457B4	800457B4	main.data	1	1	1	data	1:1:1:0.0.1	-
 D_800457C0	800457C0	main.data	70	70	10	data	70:1:1:0.0.1	-
 D_80045830	80045830	main.data	30	60	10	gfx	6:8:10:0.0.g	Gfx[6]
-D_80045860	80045860	main.data	20	20	10	data	10:2:2:0.0.2	u16[16]
+D_80045860	80045860	main.data	20	20	10	data	20:1:1:0.0.1	u8[32]
 D_80045880	80045880	main.data	40	40	10	data	40:1:1:0.0.1	-
 D_800458C0	800458C0	main.data	a4	a4	10	data	a4:1:1:0.0.1	-
 D_80045964	80045964	main.data	10	10	10	data	10:1:1:0.0.1	-
@@ -3165,7 +3165,7 @@ D_800F3994	800F3994	ovl1.data	8	8	4	data	8:1:1:0.0.1	-
 D_800F399C	800F399C	ovl1.data	c	c	4	data	c:1:1:0.0.1	-
 D_800F39A8	800F39A8	ovl1.data	c	c	4	data	c:1:1:0.0.1	-
 D_800F39B4	800F39B4	ovl1.data	c	c	4	data	c:1:1:0.0.1	-
-D_800F39C0	800F39C0	ovl1.data	160	160	10	data	b0:2:2:0.0.2	-
+D_800F39C0	800F39C0	ovl1.data	160	160	10	data	160:1:1:0.0.1	-
 D_800F3B20	800F3B20	ovl1.data	1c	1c	10	data	1c:1:1:0.0.1	-
 D_800F3B3C	800F3B3C	ovl1.data	84	84	10	data	21:4:4:0.0.4	-
 D_800F3BC0	800F3BC0	ovl1.data	140	140	10	data	14:10:10:0.0.2,2.2.2,4.4.2,6.6.1,7.7.1,8.8.2,a.a.2,c.c.1,d.d.1,e.e.1,f.f.1	u8[]
@@ -3561,7 +3561,7 @@ func_80103120	80103120	code	0	0	0	func	func_80103120	-
 rom_80103128	80103128	ovl1.data	20	40	10	table	4:8:10:0.0.2,2.2.2,4.8.p	-
 D_80103148	80103148	ovl1.data	1c	38	10	table	7:4:8:0.0.p	Elem *[]
 D_80103164	80103164	ovl1.data	50	50	10	data	50:1:1:0.0.1	-
-D_801031B4	801031B4	ovl1.data	20	20	10	data	10:2:2:0.0.2	u16[16]
+D_801031B4	801031B4	ovl1.data	20	20	10	data	20:1:1:0.0.1	u8[32]
 D_80103240	80103240	ovl1.data	12	12	10	data	9:2:2:0.0.2	-
 D_80103260	80103260	ovl1.data	8	8	8	data	1:8:8:0.0.8	f64
 D_80103280	80103280	ovl1.data	4	4	4	data	4:1:1:0.0.1	-
@@ -7794,8 +7794,7 @@ D_8014F884	8014F884	ovl3.data	e	e	2	data	e:1:1:0.0.1	-
 D_8014F892	8014F892	ovl3.data	8	8	2	data	8:1:1:0.0.1	-
 D_8014F89A	8014F89A	ovl3.data	2e	2e	10	data	2e:1:1:0.0.1	-
 D_8014F8C8	8014F8C8	ovl3.data	144	144	10	data	144:1:1:0.0.1	-
-D_8014FA0C	8014FA0C	ovl3.data	2	2	2	data	2:1:1:0.0.1	-
-D_8014FA0E	8014FA0E	ovl3.data	13e	13e	10	data	13e:1:1:0.0.1	-
+D_8014FA0C	8014FA0C	ovl3.data	140	140	10	data	140:1:1:0.0.1	-
 D_8014FB4C	8014FB4C	ovl3.data	8	8	4	data	4:2:2:0.0.2	-
 D_8014FB54	8014FB54	ovl3.data	4	4	4	data	2:2:2:0.0.2	-
 rom_8014FB58_ovl3	8014FB58	ovl3.data	14	14	10	data	a:2:2:0.0.2	-
@@ -7945,8 +7944,7 @@ D_801502F8	801502F8	ovl4.data	8	8	8	data	1:8:8:0.0.8	-
 D_80150300	80150300	ovl4.data	8	8	8	data	1:8:8:0.0.8	-
 D_80150357	80150357	ovl3.data	31	31	10	data	31:1:1:0.0.1	-
 D_80150388	80150388	ovl3.data	14	14	10	data	a:2:2:0.0.2	-
-D_8015039C	8015039C	ovl3.data	a	a	2	data	5:2:2:0.0.2	-
-D_801503A6	801503A6	ovl3.data	32	32	10	data	4:c:c:0.0.2,2.2.1,3.3.1,4.4.1,5.5.1,6.6.1,7.7.1,8.8.1,9.9.1,a.a.1,b.b.1;1:2:2:0.0.2	-
+D_8015039C	8015039C	ovl3.data	3c	3c	10	data	1e:2:2:0.0.2	-
 D_801503D8	801503D8	ovl3.data	84	84	10	data	84:1:1:0.0.1	-
 D_801503E8	801503E8	ovl4.data	8	8	8	data	1:8:8:0.0.8	-
 D_801503F0	801503F0	ovl4.data	8	8	8	data	1:8:8:0.0.8	-
@@ -8085,8 +8083,7 @@ rom_80150CB4_ovl3	80150CB4	ovl3.data	14	14	10	data	a:2:2:0.0.2	-
 rom_80150CC8_ovl3	80150CC8	ovl3.data	14	14	10	data	a:2:2:0.0.2	-
 rom_80150CDC_ovl3	80150CDC	ovl3.data	10	10	10	data	8:2:2:0.0.2	-
 rom_80150CEC_ovl3	80150CEC	ovl3.data	8	8	4	data	4:2:2:0.0.2	-
-D_80150CF4	80150CF4	ovl3.data	8	8	4	data	8:1:1:0.0.1	-
-D_80150CFC	80150CFC	ovl3.data	10	10	10	data	10:1:1:0.0.1	-
+D_80150CF4	80150CF4	ovl3.data	18	18	10	data	18:1:1:0.0.1	-
 D_80150D0C	80150D0C	ovl3.data	38	70	10	table	e:4:8:0.0.p	u16 *[]
 D_80150D44	80150D44	ovl3.data	ac	ac	10	data	2b:4:4:0.0.4	-
 D_80150DA8	80150DA8	ovl4.data	8	8	8	data	1:8:8:0.0.8	-
@@ -8414,7 +8411,6 @@ D_801581F0	801581F0	ovl3.bss	10	10	10	zero	-	-
 D_80158200	80158200	ovl3.bss	1	1	1	zero	-	-
 D_80158208	80158208	ovl3.bss	4	4	4	zero	-	-
 D_8015820C	8015820C	ovl3.bss	4	4	4	zero	-	-
-D_80158217	80158217	ovl3.bss	1	1	1	zero	-	-
 D_80158218	80158218	ovl3.bss	80	80	10	zero	-	u16[64]
 D_80158298	80158298	ovl3.bss	1	1	1	zero	-	-
 D_8015829C	8015829C	ovl3.bss	4	4	4	zero	-	-

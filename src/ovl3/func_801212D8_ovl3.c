@@ -28,6 +28,12 @@ typedef struct {
     u8 r, g, b, a;
 } Vtx;
 
+#ifdef TARGET_PC
+/* PC: the box's points are MenuPoints; an entry's +0x68 is a row of D_8014BA98, MenuEntryStyle (its box's points at
+ * +0x4); the entries are port_decls.h's MenuEntry (0xA0 bytes on the PC: its addresses from N64 +0x64 on take 8). */
+typedef MenuPoint Pos;
+typedef MenuEntryStyle Sub;
+#else
 typedef struct {
     s16 x, y, z;
     u16 flag;
@@ -37,6 +43,7 @@ typedef struct {
     s32 unk0;
     Pos *unk4;
 } Sub;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
@@ -69,6 +76,10 @@ typedef struct {
 } Img;
 #endif
 
+#ifdef TARGET_PC
+/* PC: as above. */
+typedef MenuEntry Part;
+#else
 typedef struct {
     u8 pad0[0x56];
     u8 unk56;
@@ -83,6 +94,7 @@ typedef struct {
     u8 pad6C[8];
     s16 unk74;
 } Part;
+#endif
 
 extern Vtx *D_80158328;
 extern s32 D_8014FCF8;
@@ -129,7 +141,12 @@ void func_801212D8_ovl3(Gfx **arg0, Part *arg1) {
     GW(g++, 0xFC5196A3, 0x112CFE7F);
     func_8011BD60_ovl3(g++, 0, arg1->unk56 / 2);
     pos = arg1->unk68->unk4;
+#ifdef TARGET_PC
+    /* PC: MenuEntry's +0x60 is one u16; the N64 reads its low byte, +0x61 */
+    kind = arg1->unk60 & 0xFF;
+#else
     kind = arg1->unk60.b[1];
+#endif
     if (kind == 0x45) {
         n = arg1->unk74;
     } else {
@@ -189,7 +206,12 @@ void func_801212D8_ovl3(Gfx **arg0, Part *arg1) {
         D_80158328 += 3;
         func_8011BDC4_ovl3(D_80158328++, x.min - d + 1, y.min - d + 1, x.max + d - 1, y.max + d - 1);
         D_80158328 += 3;
+#ifdef TARGET_PC
+        /* PC: as above */
+        state = (arg1->unk60 & 0x40) ? -1 : 1;
+#else
         state = (arg1->unk60.h & 0x40) ? -1 : 1;
+#endif
     } else {
         state = 0;
     }

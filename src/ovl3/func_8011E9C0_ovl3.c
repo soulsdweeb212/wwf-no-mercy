@@ -9,16 +9,26 @@ typedef struct {
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
+#ifdef TARGET_PC
+/* PC: x and y are MenuRanges, as the functions declared in port_decls.h take them; the entries are port_decls.h's
+ * MenuEntry (0xA0 bytes on the PC: its addresses from N64 +0x64 on take 8). */
+typedef MenuRange Range;
+#else
 typedef struct {
     s32 min;
     s32 max;
 } Range;
+#endif
 
 typedef struct {
     Range y;
     Range x;
 } Box;
 
+#ifdef TARGET_PC
+/* PC: as above. */
+typedef MenuEntry Obj;
+#else
 typedef struct {
     u8 pad0[0x48];
     s16 unk48;
@@ -28,6 +38,7 @@ typedef struct {
     u16 unk60;
     u16 unk62;
 } Obj;
+#endif
 
 #ifdef TARGET_PC
 /* PC: D_80147F76 is entry 0xB of the picture ids D_80147F60 (port_decls.h), the one variable there. */

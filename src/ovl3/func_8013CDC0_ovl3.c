@@ -71,7 +71,9 @@ extern Part *D_8015934C; /* D_80159338.unk14 */
 extern u16 D_80159342; /* D_80159338.unkA */
 #endif
 extern s32 D_800A93C4; /* D_800A9358 + 0x6C */
+#ifndef TARGET_PC /* on PC the file does not read D_800F612C: see the call of func_800E4514_ovl1 */
 extern s32 D_800F612C;
+#endif
 extern s16 D_8015832C;
 extern s32 D_8015B9E0;
 extern s32 D_800BD948; /* D_800BD930 + 0x18 */
@@ -81,7 +83,12 @@ extern s32 D_80147F28;
 void func_800E4BEC_ovl1(void);
 void func_800E91A0_ovl1(s32, s32);
 void func_800E31C4_ovl1(s32);
+#ifdef TARGET_PC
+/* PC: as its definition, func_800E4514_ovl1 takes nothing. */
+void func_800E4514_ovl1(void);
+#else
 void func_800E4514_ovl1(s32);
+#endif
 void func_800E37D4_ovl1(void);
 void func_8013B44C_ovl3(void);
 void func_8013B57C_ovl3(void);
@@ -121,7 +128,12 @@ s32 func_8013CDC0_ovl3(s32 arg0) {
                 for (i = 0xA01; i < 0xA11; i++) {
                     func_800E31C4_ovl1(i);
                 }
+#ifdef TARGET_PC
+                /* PC: func_800E4514_ovl1 is empty; the N64 hands it the address in D_800F612C, which it never reads. */
+                func_800E4514_ovl1();
+#else
                 func_800E4514_ovl1(D_800F612C);
+#endif
             } else {
                 func_800E37D4_ovl1();
             }

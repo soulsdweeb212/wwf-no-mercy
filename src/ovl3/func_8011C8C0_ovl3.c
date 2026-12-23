@@ -10,10 +10,15 @@ typedef struct {
 } Range;
 #endif
 
+#ifdef TARGET_PC
+/* PC: the entries are port_decls.h's MenuEntry (0xA0 bytes on the PC: its addresses from N64 +0x64 on take 8). */
+typedef MenuEntry Obj;
+#else
 typedef struct {
     u8 pad0[0x54];
     s16 unk54;
 } Obj;
+#endif
 
 void func_800DABC0_ovl1(s32, Range *, Range *);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8011C5D4_ovl3 and func_8011C8C0_ovl3 */

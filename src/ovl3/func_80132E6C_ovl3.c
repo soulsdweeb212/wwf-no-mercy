@@ -1,5 +1,9 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the entries are port_decls.h's MenuEntry (0xA0 bytes on the PC: its addresses from N64 +0x64 on take 8). */
+typedef MenuEntry Part;
+#else
 typedef struct {
     u8 pad0[0x4A];
     u16 unk4A;
@@ -11,6 +15,7 @@ typedef struct {
     u8 pad52[0x62 - 0x52];
     u16 unk62;
 } Part;
+#endif
 
 s32 func_80107968_ovl3(Part *, s32);
 

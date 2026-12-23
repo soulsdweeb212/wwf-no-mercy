@@ -99,7 +99,12 @@ extern Menu D_80158D20;
 #else
 extern u16 D_80106640;
 #endif
+#ifdef TARGET_PC
+/* PC: as below, the buttons of each controller are overlay 1's D_80106646 */
+extern u16 D_80106646[];
+#else
 extern u16 D_80106644[];
+#endif
 extern s32 D_8015B9E0;
 
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_8010AD10_ovl3 */
@@ -122,7 +127,13 @@ s32 func_8012E4D0_ovl3(void) {
         if (k == 0 || (k == 1 && m->unk4 != 0)) {
             btn = 0;
         } else {
+#ifdef TARGET_PC
+            /* PC: k is 1 or more here; the N64 reads the u16 at 0x80106644 + 2k, which is entry k - 1 of overlay 1's
+             * D_80106646, the one variable there (pc_rules 3.8) */
+            btn = D_80106646[k - 1];
+#else
             btn = D_80106644[k];
+#endif
         }
         if (i == m->unk4) {
             btn |= D_80106640;

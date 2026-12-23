@@ -7,11 +7,23 @@ typedef struct {
 } Gfx;
 #endif
 
+#ifdef TARGET_PC
+/* PC: x and y are MenuRanges, as the functions declared in port_decls.h take them; an entry's +0x68 is a row of
+ * D_8014BA98, MenuEntryStyle (its box's points at +0x4); the entries are port_decls.h's MenuEntry (0xA0 bytes on the
+ * PC: its addresses from N64 +0x64 on take 8). */
+typedef MenuRange Range;
+#else
 typedef struct {
     s32 min;
     s32 max;
 } Range;
+#endif
 
+#ifdef TARGET_PC
+/* PC: as above. */
+typedef MenuEntryStyle Sub;
+typedef MenuEntry Obj;
+#else
 typedef struct {
     u8 pad0[0x10];
     s16 unk10;
@@ -30,11 +42,31 @@ typedef struct {
     u8 pad0[0x68];
     Sub *unk68;
 } Obj;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
 void func_8000A3B8(Gfx **);
 
+#ifdef TARGET_PC
+/* PC: the entry's box is a list of MenuPoints; the N64 view's Box reads its +0x10 to +0x1A, points 2 and 3. */
+void func_80120D18_ovl3(Gfx **arg0, Obj *arg1) {
+    Range x;
+    Range y;
+    Gfx *g;
+    MenuPoint *box;
+
+    g = *arg0;
+    box = arg1->unk68->unk4;
+    GW(g++, 0xFC5196A3, 0x112CFE7F);
+    x.min = box[2].x;
+    y.min = box[2].y;
+    x.max = box[3].x;
+    y.max = box[3].y;
+    func_8000A3B8(&g);
+    *arg0 = g;
+}
+#else
 void func_80120D18_ovl3(Gfx **arg0, Obj *arg1) {
     Range x;
     Range y;
@@ -51,3 +83,4 @@ void func_80120D18_ovl3(Gfx **arg0, Obj *arg1) {
     func_8000A3B8(&g);
     *arg0 = g;
 }
+#endif

@@ -1,5 +1,9 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the entries are port_decls.h's MenuEntry (0xA0 bytes on the PC: its addresses from N64 +0x64 on take 8). */
+typedef MenuEntry Part;
+#else
 typedef struct {
     u8 pad0[0x4C];
     s8 unk4C;
@@ -8,6 +12,7 @@ typedef struct {
     s16 unk76;
     u8 pad78[0x10];
 } Part;
+#endif
 
 #ifdef TARGET_PC
 /* PC: D_80106640 is no variable of its own: fields of overlay 1's PadRecord D_80106638 (D_80106640 +0x08). */

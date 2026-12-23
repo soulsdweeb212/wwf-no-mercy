@@ -7,6 +7,14 @@ typedef struct {
 } Gfx;
 #endif
 
+#ifdef TARGET_PC
+/* PC: x and y are MenuRanges, as the functions declared in port_decls.h take them; the box's points are MenuPoints;
+ * an entry's +0x68 is a row of D_8014BA98, MenuEntryStyle (its box's points at +0x4); the entries are port_decls.h's
+ * MenuEntry (0xA0 bytes on the PC: its addresses from N64 +0x64 on take 8). */
+typedef MenuRange Range;
+typedef MenuPoint Pos;
+typedef MenuEntryStyle Sub;
+#else
 typedef struct {
     s32 min;
     s32 max;
@@ -21,9 +29,14 @@ typedef struct {
     s32 unk0;
     Pos *unk4;
 } Sub;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
+#ifdef TARGET_PC
+/* PC: as above. */
+typedef MenuEntry Obj;
+#else
 typedef struct {
     u8 pad0[0x48];
     s16 unk48;
@@ -38,6 +51,7 @@ typedef struct {
     u8 pad78[2];
     s16 unk7A;
 } Obj;
+#endif
 
 typedef struct {
     u8 pad0[0x108];
@@ -78,8 +92,14 @@ void func_8011F60C_ovl3(Gfx **arg0, Obj *arg1, s32 arg2) {
         }
         k = 0;
         for (i = 0; i < 2; i++) {
+#ifdef TARGET_PC
+            /* PC: the two counts at +0x74 are MenuEntry's pair74 */
+            for (j = 0; j < arg1->pair74[i]; j++, k++) {
+                if (i * arg1->pair74[0] + j != arg1->unk7A) {
+#else
             for (j = 0; j < arg1->unk74[i]; j++, k++) {
                 if (i * arg1->unk74[0] + j != arg1->unk7A) {
+#endif
                     func_8011BD60_ovl3(g++, 0x80, arg1->unk56);
                     func_800E06D8_ovl1(&g, 0x53);
                     func_8011F4AC_ovl3(&g, arg1, 0, D_8015B8A0[k], i * (n * 131.6) * (1.0 / 127), j * (n * 16.0) * (1.0 / 127));
@@ -87,8 +107,14 @@ void func_8011F60C_ovl3(Gfx **arg0, Obj *arg1, s32 arg2) {
             }
         }
         k = D_8015B8A0[arg1->unk7A];
+#ifdef TARGET_PC
+        /* PC: as above */
+        dx = (arg1->unk7A / arg1->pair74[0]) * (n * 131.6) * (1.0 / 127);
+        dy = (arg1->unk7A % arg1->pair74[0]) * (n * 16.0) * (1.0 / 127);
+#else
         dx = (arg1->unk7A / arg1->unk74[0]) * (n * 131.6) * (1.0 / 127);
         dy = (arg1->unk7A % arg1->unk74[0]) * (n * 16.0) * (1.0 / 127);
+#endif
         if (arg1->unk48 == 0) {
             x.min = pos[1].x + dx;
             x.max = pos[2].x + dx;

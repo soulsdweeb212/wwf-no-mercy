@@ -8,6 +8,10 @@ typedef struct {
     u16 unk8;
 } Row;
 
+#ifdef TARGET_PC
+/* PC: the entries are port_decls.h's MenuEntry (0xA0 bytes on the PC: its addresses from N64 +0x64 on take 8). */
+typedef MenuEntry Part;
+#else
 typedef struct {
     u8 pad0[0x4A];
     u16 unk4A;
@@ -17,6 +21,7 @@ typedef struct {
     u16 unk60;
     u16 unk62;
 } Part;
+#endif
 
 extern Row D_8014FB4C[];
 

@@ -17,6 +17,13 @@ typedef struct {
 } Range;
 #endif
 
+#ifdef TARGET_PC
+/* PC: the box's points are MenuPoints; an entry's +0x68 is a row of D_8014BA98, MenuEntryStyle (its box's points at
+ * +0x4); the entries are port_decls.h's MenuEntry (0xA0 bytes on the PC: its addresses from N64 +0x64 on take 8). */
+typedef MenuPoint Pos;
+typedef MenuEntryStyle Sub;
+typedef MenuEntry Obj;
+#else
 typedef struct {
     s16 x, y, z;
     u16 flag;
@@ -33,6 +40,7 @@ typedef struct {
     u8 pad57[0x11];
     Sub *unk68;
 } Obj;
+#endif
 
 #ifndef TARGET_PC /* on PC, port_decls.h defines Stable, the rows of D_800A9990 */
 typedef struct {

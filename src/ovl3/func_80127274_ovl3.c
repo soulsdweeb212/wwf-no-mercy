@@ -17,13 +17,22 @@ typedef struct {
 } Range;
 #endif
 
+#ifdef TARGET_PC
+/* PC: the points of a menu entry's box are port_decls.h's MenuPoints. */
+typedef MenuPoint Pos;
+#else
 typedef struct {
     s16 x;
     s16 y;
     s16 z;
     u16 flag;
 } Pos;
+#endif
 
+#ifdef TARGET_PC
+/* PC: the entries are port_decls.h's MenuEntry (0xA0 bytes on the PC: its addresses from N64 +0x64 on take 8). */
+typedef MenuEntry Part;
+#else
 typedef struct {
     u8 pad0[0x54];
     s16 unk54;
@@ -32,6 +41,7 @@ typedef struct {
     u8 pad58[8];
     u16 unk60;
 } Part;
+#endif
 
 void func_8000A3B8(Gfx **);
 void func_800DAC40_ovl1(s32, Range *, Range *);

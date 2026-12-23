@@ -17,6 +17,13 @@ typedef struct {
 } Range;
 #endif
 
+#ifdef TARGET_PC
+/* PC: the box's points are MenuPoints; an entry's +0x68 is a row of D_8014BA98, MenuEntryStyle (its box's points at
+ * +0x4); the entries are port_decls.h's MenuEntry (0xA0 bytes on the PC: its addresses from N64 +0x64 on take 8). */
+typedef MenuPoint Pos;
+typedef MenuEntryStyle Sub;
+typedef MenuEntry Part;
+#else
 typedef struct {
     s16 x;
     s16 y;
@@ -40,6 +47,7 @@ typedef struct {
     s32 unk64;
     Sub *unk68;
 } Part;
+#endif
 
 typedef struct {
     u8 unk0;
@@ -142,7 +150,12 @@ void func_8012B4F0_ovl3(Gfx **arg0, Part *arg1) {
                     x.max = arg1->unk68->unk4[i * 2 + 3].x;
                     y.max = arg1->unk68->unk4[i * 2 + 3].y;
                     x.max -= 4;
+#ifdef TARGET_PC
+                    /* PC: the point's +0x4 is MenuPoint's s */
+                    func_8011CE80_ovl3(&g, tex, &x, &y, 0, arg1->unk68->unk4[i * 2 + 3].s);
+#else
                     func_8011CE80_ovl3(&g, tex, &x, &y, 0, arg1->unk68->unk4[i * 2 + 3].z);
+#endif
                 }
             }
         }

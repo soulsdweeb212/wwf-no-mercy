@@ -7,10 +7,16 @@ typedef struct {
 } Gfx;
 #endif
 
+#ifdef TARGET_PC
+/* PC: x and y are MenuRanges, as the functions declared in port_decls.h take them; the entries are port_decls.h's
+ * MenuEntry (0xA0 bytes on the PC: its addresses from N64 +0x64 on take 8). */
+typedef MenuRange Range;
+#else
 typedef struct {
     s32 min;
     s32 max;
 } Range;
+#endif
 
 #ifdef TARGET_PC
 /* PC: Pos is a point of a part's box, port_decls.h's MenuPoint, the type of D_8014BA98's lists (z and flag here are
@@ -32,10 +38,15 @@ typedef struct {
     s16 unk6;
 } Edge;
 
+#ifdef TARGET_PC
+/* PC: as above. */
+typedef MenuEntry Part;
+#else
 typedef struct {
     u8 pad0[0x56];
     u8 unk56;
 } Part;
+#endif
 
 typedef struct {
     u8 pad0[0x116];

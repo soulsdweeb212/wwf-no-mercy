@@ -7,10 +7,16 @@ typedef struct {
 } Gfx;
 #endif
 
+#ifdef TARGET_PC
+/* PC: x and y are MenuRanges, as the functions declared in port_decls.h take them; the entries are port_decls.h's
+ * MenuEntry (0xA0 bytes on the PC: its addresses from N64 +0x64 on take 8). */
+typedef MenuRange Range;
+#else
 typedef struct {
     s32 min;
     s32 max;
 } Range;
+#endif
 
 #ifdef TARGET_PC
 /* PC: Pos is a point of a part's box, port_decls.h's MenuPoint, the type of D_8014BE64's lists (z and flag here are
@@ -43,6 +49,10 @@ typedef struct {
     s8 y;
 } Spot;
 
+#ifdef TARGET_PC
+/* PC: as above. */
+typedef MenuEntry Part;
+#else
 typedef struct {
     u8 pad0[0x4A];
     u16 unk4A;
@@ -53,6 +63,7 @@ typedef struct {
     u8 unk60;
     u8 unk61;
 } Part;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))
@@ -104,7 +115,12 @@ void func_8012AAF8_ovl3(Gfx **arg0, Part *arg1) {
 
     g = *arg0;
     n = 0;
+#ifdef TARGET_PC
+    /* PC: the N64 reads the byte +0x61, the low byte of the u16 at +0x60 */
+    id = arg1->unk60 & 0xFF;
+#else
     id = arg1->unk61;
+#endif
     GW(g++, 0xFC5196A3, 0x112CFE7F);
     if (arg1->unk4A & 8) {
         func_8011BD60_ovl3(g++, 0x80, arg1->unk56 >> 1);

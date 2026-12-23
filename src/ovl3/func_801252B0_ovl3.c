@@ -9,10 +9,16 @@ typedef struct {
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
+#ifdef TARGET_PC
+/* PC: the box's points are MenuPoints; an entry's +0x68 is a row of D_8014BA98, MenuEntryStyle (its box's points at
+ * +0x4); the entries are port_decls.h's MenuEntry (0xA0 bytes on the PC: its addresses from N64 +0x64 on take 8). */
+typedef MenuPoint Pos;
+#else
 typedef struct {
     s16 x, y, z;
     u16 flag;
 } Pos;
+#endif
 
 typedef struct {
     s16 x, y, z;
@@ -21,10 +27,15 @@ typedef struct {
     u8 r, g, b, a;
 } Vtx;
 
+#ifdef TARGET_PC
+/* PC: as above. */
+typedef MenuEntryStyle Sub;
+#else
 typedef struct {
     s32 unk0;
     Pos *unk4;
 } Sub;
+#endif
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define gDPSetPrimColor(pkt, m, l, r, g, b, a) \
     GW(pkt, _SHIFTL(0xFA, 24, 8) | _SHIFTL(m, 8, 8) | _SHIFTL(l, 0, 8), \
@@ -37,6 +48,10 @@ typedef struct {
 
 #define VST(s, t) (((s) << 21) | ((u32)((t) << 21) >> 16))
 
+#ifdef TARGET_PC
+/* PC: as above. */
+typedef MenuEntry Part;
+#else
 typedef struct {
     u8 pad0[0x56];
     u8 unk56;
@@ -45,6 +60,7 @@ typedef struct {
     u8 pad64[4];
     Sub *unk68;
 } Part;
+#endif
 
 typedef struct {
     u8 pad0[0x24];

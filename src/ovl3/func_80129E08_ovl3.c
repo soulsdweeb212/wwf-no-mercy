@@ -9,6 +9,13 @@ typedef struct {
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
+#ifdef TARGET_PC
+/* PC: the box's points are MenuPoints; an entry's +0x68 is a row of D_8014BA98, MenuEntryStyle (its box's points at
+ * +0x4); the entries are port_decls.h's MenuEntry (0xA0 bytes on the PC: its addresses from N64 +0x64 on take 8). */
+typedef MenuPoint Pos;
+typedef MenuEntryStyle Sub;
+typedef MenuEntry Part;
+#else
 typedef struct {
     s16 x, y, z;
     u16 flag;
@@ -35,6 +42,7 @@ typedef struct {
     s16 unk74;
     s16 unk76;
 } Part;
+#endif
 
 extern u8 D_801056B8[];
 extern u8 *D_80105B64;

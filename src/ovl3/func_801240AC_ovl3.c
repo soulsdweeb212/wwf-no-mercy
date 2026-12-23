@@ -9,11 +9,16 @@ typedef struct {
     s32 unk0;
 } Dummy;
 
+#ifdef TARGET_PC
+/* PC: the entries are port_decls.h's MenuEntry (0xA0 bytes on the PC: its addresses from N64 +0x64 on take 8). */
+typedef MenuEntry Obj;
+#else
 typedef struct {
     u8 pad0[0x60];
     u16 unk60;
     u8 pad62[0x26];
 } Obj;
+#endif
 
 typedef struct {
     s16 unk0;

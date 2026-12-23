@@ -9,11 +9,16 @@ typedef struct {
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
+#ifdef TARGET_PC
+/* PC: the entries are port_decls.h's MenuEntry (0xA0 bytes on the PC: its addresses from N64 +0x64 on take 8). */
+typedef MenuEntry Obj;
+#else
 typedef struct {
     u8 pad0[0x60];
     u16 unk60;
     u16 unk62;
 } Obj;
+#endif
 
 extern u16 D_8014E508[];
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800E0AF0_ovl1 */

@@ -161,8 +161,19 @@ extern s8 D_800A9461; /* D_800A945C + 5 */
 #endif
 extern S800A9478 D_800A9478;
 extern Row D_800A9990[];
-#ifdef TARGET_PC /* PC: D_800BD4D0 + 0xDA is the variable D_800BD5A2 (D_800BD4D0 is 0xD0 bytes) */
-extern s16 D_800BD5A2[];
+#ifdef TARGET_PC
+/* PC: D_800BD4D0 + 0xDA (0x800BD5AA) is the s16 at +0x2 of the first of the 15 teams of 0x22 bytes at D_800BD5A8, a
+ * variable of its own behind D_800BD4D0's 0xD0 bytes; Team is the view of func_801390AC_ovl3, which tests the same
+ * field (unk2[0]). */
+typedef struct {
+    s8 unk0;
+    s16 unk2[4];
+    u8 unkA[0x14];
+    u8 unk1E;
+    u8 unk1F;
+    u16 unk20;
+} Team;
+extern Team D_800BD5A8[15];
 #else
 extern S800BD4D0 D_800BD4D0;
 #endif
@@ -916,8 +927,8 @@ void func_80111158_ovl3(void) {
                 }
                 break;
             case 0x25:
-#ifdef TARGET_PC /* PC: D_800BD5A2, as above */
-                if (D_800BD5A2[0] == 0) {
+#ifdef TARGET_PC /* PC: the first team's +0x2, as above */
+                if (D_800BD5A8[0].unk2[0] == 0) {
 #else
                 if (D_800BD4D0.unkDA == 0) {
 #endif

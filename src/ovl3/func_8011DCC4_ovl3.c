@@ -16,6 +16,15 @@ typedef struct {
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
+#ifdef TARGET_PC
+/* PC: x and y are MenuRanges, as the functions declared in port_decls.h take them; the box's points are MenuPoints;
+ * an entry's +0x68 is a row of D_8014BA98, MenuEntryStyle (its box's points at +0x4); the entries are port_decls.h's
+ * MenuEntry (0xA0 bytes on the PC: its addresses from N64 +0x64 on take 8). */
+typedef MenuRange Range;
+typedef MenuPoint Pos;
+typedef MenuEntryStyle Sub;
+typedef MenuEntry Obj;
+#else
 typedef struct {
     s32 min;
     s32 max;
@@ -42,6 +51,7 @@ typedef struct {
     u8 pad64[4];
     Sub *unk68;
 } Obj;
+#endif
 
 typedef struct {
     u8 pad0[4];

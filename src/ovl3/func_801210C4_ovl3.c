@@ -1,5 +1,14 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: x and y are MenuRanges, as the functions declared in port_decls.h take them; the box's points are MenuPoints;
+ * an entry's +0x68 is a row of D_8014BA98, MenuEntryStyle (its box's points at +0x4); the entries are port_decls.h's
+ * MenuEntry (0xA0 bytes on the PC: its addresses from N64 +0x64 on take 8). */
+typedef MenuRange Range;
+typedef MenuPoint Pos;
+typedef MenuEntryStyle Sub;
+typedef MenuEntry Obj;
+#else
 typedef struct {
     s32 min;
     s32 max;
@@ -22,6 +31,7 @@ typedef struct {
     u8 pad64[4];
     Sub *unk68;
 } Obj;
+#endif
 
 extern u8 *D_800F6130;
 #ifdef TARGET_PC
@@ -43,7 +53,12 @@ void func_801210C4_ovl3(Gfx **arg0, Obj *arg1) {
     s32 n;
 
     g = *arg0;
+#ifdef TARGET_PC
+    /* PC: the N64 reads the byte +0x61, the low byte of the u16 at +0x60 */
+    n = arg1->unk60 & 0xFF;
+#else
     n = arg1->unk61;
+#endif
     for (i = 0; i < 8; i++) {
         func_80120D98_ovl3(&g, arg1, D_800F6130[n + i], i * 16 - 16, 1);
     }

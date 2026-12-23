@@ -2,7 +2,12 @@
 
 typedef struct {
     u8 pad0[0x70];
+#ifdef TARGET_PC
+    /* PC: one for each of the four wrestlers; the N64 text's [1] is indexed past its end, which a sanitizer stops */
+    s32 unk70[4];
+#else
     s32 unk70[1];
+#endif
 } Unk800A5FB8;
 
 extern s32 D_800A4038[];

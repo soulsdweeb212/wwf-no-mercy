@@ -43,20 +43,22 @@ void func_80126124_ovl3(s32 *, s32, Edge *, s32, s32);
 
 #ifdef TARGET_PC
 /* PC: the cursor is a Gfx pointer and the part a pointer (an s32 each on the N64). D_800A84F0.unk8 is D_800A84F8
- * (port_decls.h's SaveEntry rows), whose +6 and +7 the N64 reads as unk6[0] and unk6[1]. */
+ * (port_decls.h's SaveEntry rows), whose +6 and +7 the N64 reads as unk6[0] and unk6[1]. func_80147A20_ovl3 writes
+ * three pairs of s16 (12 bytes) from x's address; the N64 keeps y right behind x on the stack (sp+0x18, sp+0x20), so
+ * the third pair lands in y's first four bytes, which func_80126124_ovl3 reads. The PC keeps x and y in one array,
+ * edges[0] and edges[1], so that the same happens. */
 void func_801264E8_ovl3(Gfx **gfx, void *part, s32 current, s32 flags) {
-    Edge x;
-    Edge y;
+    Edge edges[2];
     Gfx *g;
     s32 isCurrent;
 
     g = *gfx;
-    func_80147A20_ovl3(&D_800A10E4.unk14, D_800A9478.unk112 - 4, &x);
+    func_80147A20_ovl3(&D_800A10E4.unk14, D_800A9478.unk112 - 4, &edges[0]);
     isCurrent = current == D_800A9478.unk112 - 2;
-    func_80126124_ovl3(&g, part, &y, D_800A84F8[D_800A9478.unk112 - 2].unk6, flags | (isCurrent << 8));
-    func_80147A20_ovl3(&D_800A10E4.unk14, D_800A9478.unk112 - 3, &x);
+    func_80126124_ovl3(&g, part, &edges[1], D_800A84F8[D_800A9478.unk112 - 2].unk6, flags | (isCurrent << 8));
+    func_80147A20_ovl3(&D_800A10E4.unk14, D_800A9478.unk112 - 3, &edges[0]);
     isCurrent = current == D_800A9478.unk112 - 2;
-    func_80126124_ovl3(&g, part, &y, D_800A84F8[D_800A9478.unk112 - 2].unk7, flags | (isCurrent << 8));
+    func_80126124_ovl3(&g, part, &edges[1], D_800A84F8[D_800A9478.unk112 - 2].unk7, flags | (isCurrent << 8));
     *gfx = g;
 }
 #else

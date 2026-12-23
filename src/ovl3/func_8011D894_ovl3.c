@@ -17,9 +17,18 @@ typedef struct {
     u16 unk6;
 } Tex;
 
+#ifdef TARGET_PC
+/* PC: a palette of overlay 1's table D_800F39C0 as its 0x20 bytes, so that tools/port_data.py keeps the table in the
+ * N64's byte order, as LibUltraShip reads palettes (a u16 view would turn each entry into the PC's order: the IA16
+ * glows then lost their soft edge). */
+typedef struct {
+    u8 unk0[0x20];
+} Pal;
+#else
 typedef struct {
     u16 unk0[16];
 } Pal;
+#endif
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))

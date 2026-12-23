@@ -28,6 +28,12 @@ typedef struct {
 } Pos;
 #endif
 
+#ifdef TARGET_PC
+/* PC: an entry's +0x68 is a row of D_8014BA98, MenuEntryStyle (its box's points at +0x4); the entries are
+ * port_decls.h's MenuEntry (0xA0 bytes on the PC: its addresses from N64 +0x64 on take 8). */
+typedef MenuEntryStyle Sub;
+typedef MenuEntry Part;
+#else
 typedef struct {
     s32 unk0;
     Pos *unk4;
@@ -48,6 +54,7 @@ typedef struct {
     u8 pad6C[8];
     s16 unk74;
 } Part;
+#endif
 
 extern u16 D_80148168[];
 extern u16 D_801487CC[];

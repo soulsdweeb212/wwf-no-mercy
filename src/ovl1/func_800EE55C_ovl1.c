@@ -2,12 +2,22 @@
 
 typedef struct {
     u8 pad0[0xF8];
+#ifdef TARGET_PC
+    /* PC: RunRecord's four RunWrestlerState rows (port_decls.h); the N64 text's [1] is indexed past its end */
+    u8 unkF8[4][8];
+#else
     u8 unkF8[1][8];
+#endif
 } Unk80097EC0;
 
 typedef struct {
     u8 pad0[0x70];
+#ifdef TARGET_PC
+    /* PC: one for each of the four wrestlers; the N64 text's [1] is indexed past its end, which a sanitizer stops */
+    s32 unk70[4];
+#else
     s32 unk70[1];
+#endif
 } Unk800A5FB8;
 
 void bcopy(void *, void *, s32);

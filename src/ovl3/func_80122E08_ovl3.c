@@ -8,19 +8,15 @@ typedef struct {
 #endif
 
 #ifdef TARGET_PC
-/* PC: both fields hold addresses (an s32 each on the N64), so they are pointers; func_80106B14_ovl3 reads +0x0 as a
- * display list. */
-typedef struct {
-    Gfx *unk0;       /* N64 +0x0 */
-    MenuPoint *unk4; /* +0x4: the part's box (port_decls.h, MenuPoint), which func_80122FBC_ovl3, func_80122BF8_ovl3
-                      * and func_80122ABC_ovl3 read */
-} Sub;
+/* PC: the entries are port_decls.h's MenuEntry (0xA0 bytes on the PC: its addresses from N64 +0x64 on take 8); an
+ * entry's +0x64 is its definition, MenuEntryDef, and its +0x68 its look, MenuEntryStyle, whose +0x4 is the box's
+ * MenuPoints. */
+typedef MenuEntry Part;
 #else
 typedef struct {
     s32 unk0;
     s32 unk4;
 } Sub;
-#endif
 
 typedef struct {
     u8 pad0[0xF];
@@ -40,6 +36,7 @@ typedef struct {
     ItemDef *unk64;
     Sub *unk68;
 } Part;
+#endif
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
@@ -83,8 +80,8 @@ void func_80122E08_ovl3(Gfx **arg0, Part *arg1, s32 arg2) {
     }
 #ifdef TARGET_PC
     /* PC: the low byte of the code of row unk61 of D_80148168 (port_decls.h), which the N64 reads as a byte of
-     * D_8014816B. */
-    n = (D_80148168[arg1->unk61 * 2 + 1] & 0xFF) * 2;
+     * D_8014816B; unk61 is the low byte of the entry's u16 at +0x60, which the N64 reads as a byte. */
+    n = (D_80148168[(arg1->unk60 & 0xFF) * 2 + 1] & 0xFF) * 2;
 #else
     n = D_8014816B[arg1->unk61][0] * 2;
 #endif

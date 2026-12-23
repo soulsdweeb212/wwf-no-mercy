@@ -35,6 +35,13 @@ typedef struct {
 } Pos;
 #endif
 
+#ifdef TARGET_PC
+/* PC: an entry's +0x68 is a row of D_8014BA98, MenuEntryStyle (its box's points at +0x4); the entries are
+ * port_decls.h's MenuEntry (0xA0 bytes on the PC: its addresses from N64 +0x64 on take 8); a screen is MenuScreen
+ * (its entries at +0x14 are a pointer, 8 bytes). */
+typedef MenuEntryStyle Sub;
+typedef MenuEntry Part;
+#else
 typedef struct {
     s32 unk0;
     Pos *unk4;
@@ -51,6 +58,7 @@ typedef struct {
     Sub *unk68;
     u8 pad6C[0x1C];
 } Part;
+#endif
 
 #ifdef TARGET_PC
 /* PC: Tex is the header of a picture, port_decls.h's MenuPicture (unk4 is its width, unk6 its height). */
@@ -66,6 +74,10 @@ typedef struct {
 
 #define GW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
+#ifdef TARGET_PC
+/* PC: as above. */
+typedef MenuScreen Menu;
+#else
 typedef struct {
     u8 pad0[4];
     s16 unk4;
@@ -73,6 +85,7 @@ typedef struct {
     Part *unk14;
     u8 pad18[0x120];
 } Menu;
+#endif
 
 extern u16 D_80148044[];
 extern u16 D_80148058[];

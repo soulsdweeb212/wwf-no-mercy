@@ -38,19 +38,28 @@ typedef struct {
     u8 unk245B;
 } S800A1974;
 
+#ifdef TARGET_PC
+/* PC: the entries are port_decls.h's MenuEntry (0xA0 bytes on the PC: its addresses from N64 +0x64 on take 8). */
+typedef MenuEntry Part;
+#else
 typedef struct {
     u8 pad0[0x4C];
     s8 unk4C;
 } Part;
+#endif
 
 extern S800A8458 D_800A8458;
-extern S800A4038 D_800A4038;
-extern S800A8958 D_800A8958;
 #ifdef TARGET_PC
-/* PC: +0x2458 to +0x245B of D_800A1974 are +0xC to +0xF of the first of the four rows at D_800A3DC0 (port_decls.h's
+/* PC: D_800A4038 and D_800A8958 are arrays of s32, an entrant's wrestler and costume (as the other files declare
+ * them); the N64 reads entrant 0's low 16 bits at +0x2 (lhu) and low byte at +0x3 (lb).
+ * +0x2458 to +0x245B of D_800A1974 are +0xC to +0xF of the first of the four rows at D_800A3DC0 (port_decls.h's
  * EntrantRow, as func_800EE084_ovl1 declares it), a variable of its own: that row's unk3[9] to unk3[12]. */
+extern s32 D_800A4038[];
+extern s32 D_800A8958[];
 extern EntrantRow D_800A3DC0[];
 #else
+extern S800A4038 D_800A4038;
+extern S800A8958 D_800A8958;
 extern S800A1974 D_800A1974;
 #endif
 extern char D_8014A6C0[][3];
@@ -94,8 +103,8 @@ void func_8011A250_ovl3(Gfx **arg0) {
     GW(g++, 0xFC5196A3, 0x112CFE7F);
     GW(g++, 0xFA000000, 0xFF);
     func_800DCB14_ovl1(&g, menu_key_text("RESULT"), 0x82, 0x4B, 0xFF, 0x8030, 0x5A, 0x12);
-    id = D_800A4038.unk2;
-    costume = D_800A8958.unk3;
+    id = (u16)D_800A4038[0];
+    costume = (s8)D_800A8958[0];
     time = D_800A8458.unk68;
     min = (s16)(time / 60);
     sec = (s16)(time % 60);
