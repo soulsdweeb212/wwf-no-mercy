@@ -36,10 +36,15 @@ s32 func_80004054(s16 arg0) {
     s32 ret = -1;
     if ((u32)(arg0 & 0xFFFF) < 0x3FE) {
 #ifdef TARGET_PC
-        /* PC: the buffers are records, passed by their addresses (see above). */
-        D_80062EAC = func_8000401C(&D_80062EA8);
-        func_80034440(&D_80062EA8, sizeof(FlashPage));
-        while (func_80030370(D_80062FA8, 0, &D_80062EA8, D_80062FC8) != 0) {
+        /* PC: the chip keeps the N64's bytes, so the page goes to it as n64Page, with its numbers turned
+         * (flash_page_to_n64, port_decls.h), and the checksum is worked out over those bytes. D_80062EAC keeps the
+         * checksum word as the chip has it, which is how func_80004148 hands the page back for the comparison below. */
+        FlashPage n64Page;
+        flash_page_to_n64(&n64Page, &D_80062EA8);
+        n64Page.checksum = func_8000401C(&n64Page);
+        D_80062EAC = n64Page.checksum;
+        func_80034440(&n64Page, sizeof(FlashPage));
+        while (func_80030370(D_80062FA8, 0, &n64Page, D_80062FC8) != 0) {
         }
 #else
         D_80062EAC = func_8000401C(D_80062EA8);

@@ -58,7 +58,9 @@ extern Unk80097EC0 D_80097EC0;
  */
 #ifdef TARGET_PC
 /* PC: the block lies in the save image, which keeps the N64's byte order (see func_800E451C_ovl1), so
- * its 16-bit numbers are read big-endian, by READ_BE16, into named locals. The byte arrays are copied as they are.
+ * its 16-bit numbers are read big-endian, by READ_BE16, into named locals, and so are the codes of the rows of
+ * matches (save_get_run_rows, which func_800ECFFC_ovl1's save_put_run_rows writes). The byte arrays are copied as
+ * they are.
  * savedMatch is the run record's +0x14, the current match (a row of D_800F8FA4); 0 means no run is kept. The N64 keeps
  * func_800ECDCC_ovl1's answer in the loop counter i; the PC names it runAndMatch: bits 4-7 the kind of run (its row
  * of D_800F8E90), bits 0-3 the match's place in that run, counted from 0. */
@@ -80,7 +82,7 @@ u16 func_800ECEF0_ovl1(void) {
             D_80097EC0.unk3C[i] = (code >> 12) & 3;
         }
         D_80097EC0.unk18 = READ_BE16(&src->unk12);
-        bcopy(src->unk14, D_80097EC0.unk58, 0x64);
+        save_get_run_rows((RunMatchLog *)D_80097EC0.unk58, (const RunMatchLog *)src->unk14);
         bcopy(src->unk78, D_80097EC0.unk44, 0x10);
         bcopy(src->unk88, D_80097EC0.unkBC, 0xA);
     }

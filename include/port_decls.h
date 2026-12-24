@@ -894,6 +894,47 @@ _Static_assert(sizeof(FlashPage) == 0x80, "FlashPage keeps the N64's 0x80 bytes"
 extern FlashPage D_80062CA8;
 extern FlashPage D_80062DA8;
 extern FlashPage D_80062EA8;
+
+/* The flash chip holds the N64's bytes, so that a save file is the same on both machines (the port keeps the chip in a
+ * file, as an emulator does). The game's code keeps the three page buffers above in the PC's order; a page's numbers
+ * are turned on the way to the chip (func_80004054) and back (func_80004148). A chunk's 0x78 bytes are the save
+ * image's, which is in the N64's order already (they are not turned); a header page's numbers are, when its number
+ * says it is one. The checksum word is not turned: func_80004054 works it out over the N64's bytes, and the PC's
+ * 32-bit XOR of those bytes, stored in the PC's order, is the N64's checksum stored in the N64's order. */
+static inline void flash_page_to_n64(FlashPage *n64Page, const FlashPage *page) {
+    *n64Page = *page;
+    WRITE_BE16(&n64Page->link, page->link);
+    WRITE_BE16(&n64Page->number, page->number);
+    if (page->number == FLASH_PAGE_HEADER) {
+        const FlashHeader *header = &page->data.header;
+        FlashHeader *n64Header = &n64Page->data.header;
+
+        WRITE_BE32(&n64Header->saveCount.high, header->saveCount.high);
+        WRITE_BE32(&n64Header->saveCount.low, header->saveCount.low);
+        WRITE_BE32(&n64Header->magic, header->magic);
+        WRITE_BE16(&n64Header->firstPage, header->firstPage);
+        WRITE_BE16(&n64Header->headerPage, header->headerPage);
+        WRITE_BE16(&n64Header->chunkCount, header->chunkCount);
+    }
+}
+
+/* flash_page_from_n64: the other way, in place: a page as the chip gave it becomes a page in the PC's order. */
+static inline void flash_page_from_n64(FlashPage *page) {
+    s16 number = (s16)READ_BE16(&page->number);
+
+    page->link = (s16)READ_BE16(&page->link);
+    page->number = number;
+    if (number == FLASH_PAGE_HEADER) {
+        FlashHeader *header = &page->data.header;
+
+        header->saveCount.high = READ_BE32(&header->saveCount.high);
+        header->saveCount.low = READ_BE32(&header->saveCount.low);
+        header->magic = (s32)READ_BE32(&header->magic);
+        header->firstPage = (s16)READ_BE16(&header->firstPage);
+        header->headerPage = (s16)READ_BE16(&header->headerPage);
+        header->chunkCount = (s16)READ_BE16(&header->chunkCount);
+    }
+}
 /* func_80004368: 0 when header holds this game's two marks and its magic number, else -1. */
 s32 func_80004368(FlashHeader *header);  /* PC definition */
 /* The Transfer Pak (the Game Boy pak, src/main): func_80005248 reads size bytes of the Game Boy cartridge at address
@@ -1272,14 +1313,44 @@ typedef struct RunWrestlerState {
  * func_800EE1F0_ovl1 writes the result, or func_800EE084_ovl1 writes the codes again in the order the wrestlers
  * lasted (inferred) and sets the result to 1. func_800EBFDC_ovl1 reads the kind and the result to pick an entrant.
  * Every N64 reader and writer of +0x8 and +0x9 uses single bytes (lbu, sb), so they are two u8 here and not a fifth
- * u16: the PC gives the same numbers. The rows go byte for byte into the save image and back (func_800ECFFC_ovl1,
- * func_800ECEF0_ovl1). */
+ * u16: the PC gives the same numbers. The N64 copies the rows byte for byte into the save image and back
+ * (func_800ECFFC_ovl1, func_800ECEF0_ovl1); the PC turns the codes on the way (save_put_run_rows, save_get_run_rows). */
 typedef struct RunMatchLog {
     u16 entrants[4]; /* N64 +0x0: the four wrestlers' codes (id | costume << 12, func_800EE640_ovl1) */
     u8 kind;         /* +0x8: the kind of match, RunMatch +0x0D (func_800EE640_ovl1) */
     u8 result;       /* +0x9: func_80138360_ovl3's answer (func_800EE1F0_ovl1), or 1 (func_800EE084_ovl1) */
 } RunMatchLog;
 _Static_assert(sizeof(RunMatchLog) == 10, "RunMatchLog keeps the N64's 10 bytes");
+#define RUN_MATCH_ROWS 10 /* the run record's rows at +0x58, 0x64 bytes, which go into the save image whole */
+
+/* The run's rows in the save image (+0x14 of the block at +0x6D5C): the N64's bcopy puts each code there big-endian,
+ * so the PC writes the codes with WRITE_BE16; kind and result are single bytes on both machines. */
+static inline void save_put_run_rows(RunMatchLog *imageRows, const RunMatchLog *runRows) {
+    s32 row;
+    s32 i;
+
+    for (row = 0; row < RUN_MATCH_ROWS; row++) {
+        for (i = 0; i < 4; i++) {
+            WRITE_BE16(&imageRows[row].entrants[i], runRows[row].entrants[i]);
+        }
+        imageRows[row].kind = runRows[row].kind;
+        imageRows[row].result = runRows[row].result;
+    }
+}
+
+/* save_get_run_rows: the other way, the save image's rows into the run record's. */
+static inline void save_get_run_rows(RunMatchLog *runRows, const RunMatchLog *imageRows) {
+    s32 row;
+    s32 i;
+
+    for (row = 0; row < RUN_MATCH_ROWS; row++) {
+        for (i = 0; i < 4; i++) {
+            runRows[row].entrants[i] = READ_BE16(&imageRows[row].entrants[i]);
+        }
+        runRows[row].kind = imageRows[row].kind;
+        runRows[row].result = imageRows[row].result;
+    }
+}
 
 /* The run record D_80097EC0 (0x118 bytes, in the main program's zeroed memory): the settings of the game mode that
  * runs, whose flags overlay 4 tests at +0 (bit 0x2000000: the attract demo), and the state of a run of several matches

@@ -264,6 +264,29 @@ So a file that reads one of those five uses the field's whole width, as the N64 
 or two fields as one word, would be wrong on the PC. The port's `src/res_convert.c` lists the ids of every kind, and
 its `res_convert` test runs these functions beside the ROM's own instructions.
 
+### The save's byte order
+
+The port keeps the flash chip in a file, which must hold the N64's bytes, so that an emulator's save (Project64's
+`.fla`, whose 32-bit words have their bytes reversed) loads and exports, and so that the PC's chip can be compared
+byte for byte with the original's after the same presses. So the save image (`D_800F6134`, 0x7170 bytes, overlay 1)
+holds the N64's bytes, and so do the pages on the chip:
+
+- **Most of the image needs nothing**: it is a bit stream (`func_800082A8` writes it and `func_80008350` reads it,
+  byte by byte), 7-bit texts, single bytes, or the wrestlers' 216-byte records, which are bit streams too. The items at
+  +0x7018 keep their 16-bit number low byte first, by bytes, on both machines.
+- **Its whole numbers are written big-endian on the PC**: the word at +0x6B84 (`func_800E4540_ovl1`, read by
+  `func_800E451C_ovl1`), the 16-bit numbers of the run's block at +0x6D5C (`func_800ECFFC_ovl1`, read by
+  `func_800ECEF0_ovl1`, `func_800ECE78_ovl1` and overlay 5's `func_801362BC_ovl5` and `func_80136508_ovl5`), and the
+  codes of the run's rows of matches, which the N64 copies into the block whole (`save_put_run_rows` and
+  `save_get_run_rows`, port_decls.h).
+- **The pages are turned at the chip** (`flash_page_to_n64` and `flash_page_from_n64`, port_decls.h): the game keeps
+  its three page buffers in the PC's order; `func_80004054` sends the chip a copy with the link, the number and, for a
+  header page, the save counter, magic number, pages and count of chunks big-endian, and works the checksum out over
+  those bytes; `func_80004148` checks a page as the chip gives it and then turns it back. A chunk's 0x78 bytes are the
+  image's and are not turned.
+
+The port's `save_order` test checks these bytes against values worked out from the assembly.
+
 ## The hand-written routines on the PC
 
 Some of the main program's code is Nintendo's SDK (libultra, the audio libraries) or the N64 compiler's runtime:

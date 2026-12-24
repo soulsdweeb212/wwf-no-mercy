@@ -64,9 +64,8 @@ void func_800ECFFC_ovl1(void) {
 
 #ifdef TARGET_PC
     /* PC: the block lies in the save image, which keeps the N64's byte order (see func_800E4540_ovl1),
-     * so its 16-bit numbers are written big-endian, by WRITE_BE16. Overlay 5 reads them too (func_801362BC_ovl5,
-     * func_80136508_ovl5), so its PC text must read them with READ_BE16; the rows at +0x14 are a byte copy of the run
-     * record's and stay in the PC's order. */
+     * so its 16-bit numbers are written big-endian, by WRITE_BE16, and so are the codes of the rows at +0x14 (below).
+     * Overlay 5 reads them too (func_801362BC_ovl5, func_80136508_ovl5), with READ_BE16. */
     WRITE_BE16(&dst->unk0, D_80097EC0.unk14);
 #else
     dst->unk0 = D_80097EC0.unk14;
@@ -82,12 +81,14 @@ void func_800ECFFC_ovl1(void) {
 #endif
     }
 #ifdef TARGET_PC
-    /* PC: big-endian, as above; the N64 stores the low 16 bits of the s32 at +0x18 (sh). */
+    /* PC: big-endian, as above; the N64 stores the low 16 bits of the s32 at +0x18 (sh), and copies the rows
+     * (RunMatchLog, 0x64 bytes) as they are, so their codes go in big-endian too. */
     WRITE_BE16(&dst->unk12, D_80097EC0.unk18);
+    save_put_run_rows((RunMatchLog *)dst->unk14, (const RunMatchLog *)D_80097EC0.unk58);
 #else
     dst->unk12 = D_80097EC0.unk18;
-#endif
     bcopy(D_80097EC0.unk58, dst->unk14, 0x64);
+#endif
     bcopy(D_80097EC0.unk44, dst->unk78, 0x10);
     bcopy(D_80097EC0.unkBC, dst->unk88, 0xA);
     bcopy(D_80097EC0.unkC6, dst->unk92, 0x31);

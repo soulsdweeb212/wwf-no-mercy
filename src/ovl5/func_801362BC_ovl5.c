@@ -70,8 +70,8 @@ u8 func_801362BC_ovl5(s32 id) {
 
 #ifdef TARGET_PC
     /* PC: the block lies in the save image, which keeps the N64's byte order: func_800ECFFC_ovl1 writes its 16-bit
-     * numbers at +0x0 to +0x13 with WRITE_BE16, so they are read with READ_BE16. Its rows at +0x14 are a byte copy of
-     * the run record's (RunMatchLog) and are in the PC's order. */
+     * numbers with WRITE_BE16, at +0x0 to +0x13 and the codes of the rows at +0x14 (save_put_run_rows), so they are
+     * read with READ_BE16. */
     u16 savedMatch = READ_BE16(&p->unk0);
     if (savedMatch != 0) {
         for (i = 0; i < 8; i++) {
@@ -85,7 +85,8 @@ u8 func_801362BC_ovl5(s32 id) {
             Set *set = &p->unk14[i];
 
             for (j = 0; j < 4; j++) {
-                if ((set->id[j] & 0xFFF) == id) {
+                u16 rowCode = READ_BE16(&set->id[j]);
+                if ((rowCode & 0xFFF) == id) {
                     used = 1;
                     break;
                 }

@@ -21,7 +21,10 @@ extern char D_80062FA8[], D_80062FC8[], D_80062FE0[];
  *   page   0x80 bytes of the flash; the game uses pages 0 to 0x3FD (eight sectors of 0x80 pages, func_80003E90).
  */
 #ifdef TARGET_PC
-/* PC: the page read is port_decls.h's FlashPage D_80062DA8; the N64's D_80062DAC is its checksum. */
+/* PC: the page read is port_decls.h's FlashPage D_80062DA8; the N64's D_80062DAC is its checksum. The chip keeps the
+ * N64's bytes (func_80004054), so the checksum is checked over them as they come, and the page's numbers are then
+ * turned into the PC's order (flash_page_from_n64, port_decls.h), also after a failed read, whose bytes the callers
+ * still look at. */
 s32 func_80004148(s32 arg0) {
     s32 ret = -1;
     s16 i;
@@ -36,6 +39,7 @@ s32 func_80004148(s32 arg0) {
                 break;
             }
         }
+        flash_page_from_n64(&D_80062DA8);
     }
     return ret;
 }
