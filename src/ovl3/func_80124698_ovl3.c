@@ -104,6 +104,17 @@ void func_8011C5D4_ovl3(Gfx **, Pos *, Tex *, Range *, Range *, s32, s32);
 #endif
 void func_80122FBC_ovl3(Gfx **, Part *, Pos *);
 
+/* func_80124698_ovl3 - name: drawIconPart(gfx, part, index)
+ *
+ * Draws a part's picture: for code 0x650A, six pictures of row n of D_80148058 (n from the selected part of the menu
+ * D_80158978), one pair of the box's corners each; otherwise the selection pulse when not highlighted and picture
+ * D_80148044[index].
+ *
+ * Terms:
+ *   part  one thing on a menu screen, a 0x88-byte entry that func_80106B14_ovl3 hands to a drawing function by its kind
+ *         (+0x60's high byte): +0x54 its frame count, +0x56 its opacity, +0x57 its highlight, +0x68 the address of a
+ *         record whose +0x4 is the part's box (its points: x, y, s, t, an s16 each).
+ */
 void func_80124698_ovl3(Gfx **arg0, Part *arg1, s32 arg2) {
     Range x;
     Range y;

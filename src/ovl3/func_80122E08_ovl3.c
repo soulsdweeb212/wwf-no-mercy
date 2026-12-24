@@ -58,6 +58,18 @@ s32 func_80122BF8_ovl3(Gfx **, s32, s32, s32);
 void func_80122ABC_ovl3(Gfx **, Part *, s32, s32, s32, s32);
 #endif
 
+/* func_80122E08_ovl3 - name: drawFramedPart(gfx, part, index)
+ *
+ * Draws a framed part: the pulsing selection frame when the part is not highlighted (func_80122FBC_ovl3), the frame
+ * picture of row index (func_80122BF8_ovl3), and the special character of the part's row of D_8014816B in it
+ * (func_80122ABC_ovl3), with flags that its item's bits 0x20 at +0xF and 0x400 at +0x14 change.
+ *
+ * Terms:
+ *   item    the part's description, at its +0x64 (inferred).
+ *   part  one thing on a menu screen, a 0x88-byte entry that func_80106B14_ovl3 hands to a drawing function by its kind
+ *         (+0x60's high byte): +0x54 its frame count, +0x56 its opacity, +0x57 its highlight, +0x68 the address of a
+ *         record whose +0x4 is the part's box (its points: x, y, s, t, an s16 each).
+ */
 void func_80122E08_ovl3(Gfx **arg0, Part *arg1, s32 arg2) {
     Gfx *g;
     s32 n;

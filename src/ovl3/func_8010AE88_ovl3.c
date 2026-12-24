@@ -6,6 +6,13 @@ void func_8000A888(s32, s32);
 #endif
 extern s32 D_800A8958[];
 
+/* func_8010AE88_ovl3 - name: entrantText2(index)
+ *
+ * The same as func_8010AE4C_ovl3 with func_8000A888's text.
+ *
+ * Worth knowing:
+ *   - Defined void; its callers read the text's address in v0, where func_8000A888 left it.
+ */
 #ifdef TARGET_PC
 /* PC: the N64 function is void and leaves func_8000A888's result, the text's address, in v0, where its callers read
  * it; the PC returns it (port_decls.h). */

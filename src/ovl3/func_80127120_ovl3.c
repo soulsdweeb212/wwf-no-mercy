@@ -32,6 +32,16 @@ extern u16 D_801581A2;
 extern u8 D_801581A4;
 #endif
 
+/* func_80127120_ovl3 - name: careerFieldText(id)
+ *
+ * The text that a career screen's field shows (inferred): 0x510D and 0x8800 the first career record's name
+ * (D_80158170), 0x510F and 0x8802 its second text (D_80158186), 0x510E and 0x8801 name func_8000BBF0(D_8015819C)
+ * when that is below 10, 0x5110 and 0x8803 func_80127108_ovl3(D_8015819D), 0x5111 and 0x5113 overlay 1's texts of
+ * D_801581A2 and D_801581A0, any other func_800DDC50_ovl1(D_801581A4). NULL when there is none.
+ *
+ * Worth knowing:
+ *   - The N64 C returns it as an s32 pointer; every caller uses it as a text.
+ */
 #ifdef TARGET_PC
 /* PC: the result is the address of a text, a u8 pointer (the N64 C says s32 *; its callers read it as a text); the
  * career record's first text is its unk0. */

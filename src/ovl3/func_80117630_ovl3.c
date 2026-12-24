@@ -10,6 +10,11 @@ void func_80114294_ovl3(Gfx **, s32, s32, s32, s32, s32, u8);
 extern s32 D_8014A5AC;
 extern s32 D_8014A5B0;
 
+/* func_80117630_ovl3 - name: drawBlinkingPicture(gfx)
+ *
+ * Draws picture 0x458B at a fixed place with an alpha that D_8014A5AC moves up and down between 1 and 0x28 (inferred:
+ * a blinking "press start").
+ */
 void func_80117630_ovl3(Gfx **arg0) {
     Gfx *dl = *arg0;
     s32 a;

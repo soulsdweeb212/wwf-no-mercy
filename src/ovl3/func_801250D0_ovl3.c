@@ -24,6 +24,12 @@ extern Ring D_800A10E4;
 s32 func_8010A070_ovl3(s32, s32);
 void func_8011CA60_ovl3(Gfx **, Range *, Range *, s32, s32, s32, s32);
 
+/* func_801250D0_ovl3 - name: drawGridMarks(gfx, row, col, firstRow, firstCol)
+ *
+ * Draws the two marks of a pair in the round robin grid (inferred): the cells (row, col) and (col, row), each the
+ * picture row func_8010A070_ovl3 gives, if it lies in the 9 by 9 cells shown from (firstRow, firstCol); the marks
+ * grow as D_800A10E4 + 0x28 falls.
+ */
 void func_801250D0_ovl3(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     Range x;
     Range y;

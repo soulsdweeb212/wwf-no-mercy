@@ -76,6 +76,10 @@ Tex *func_800DF3BC_ovl1(s32, s32);
 s32 func_8011CD58_ovl3(Tex *, Range *, s32);
 void func_8011CE80_ovl3(s32 *, Tex *, Range *, Range *, s32, s32);
 
+/* func_8012872C_ovl3 - name: drawItemName(gfx, part, item, offsetY)
+ *
+ * Draws the name of item (func_80112FF4_ovl3 of its +2) between the box's sixth and fifth points, offsetY lower.
+ */
 void func_8012872C_ovl3(s32 *arg0, Obj *arg1, Item *arg2, s32 arg3) {
     Range x;
     Range y;

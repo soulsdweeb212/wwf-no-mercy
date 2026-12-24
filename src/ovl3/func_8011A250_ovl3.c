@@ -80,6 +80,20 @@ void func_80114294_ovl3(Gfx **, u16, s32, s32, s32, s32, u8);
 void func_800DCB14_ovl1();
 #endif
 
+/* func_8011A250_ovl3 - name: drawResultScreen(gfx)
+ *
+ * Draws the result of a match (inferred from its texts): "RESULT", the wrestler's name (func_8000A830 of
+ * D_800A4038's +0x2 and D_800A8958's +0x3) and picture (func_8000AB9C + 0x45B3), the time from D_800A8458 (+0x68 in
+ * seconds, as minutes and seconds, and +0x6A), D_8015829C beside "Marks", the four bytes at D_800A1974 +0x2458 to
+ * +0x245B beside "Pin Fall", "Submit", "TKO" and "LOSE", and a last number (D_80158160, scaled by D_8015A0B4's +0x4C
+ * while that is above 0) beside picture 0x1D9.
+ *
+ * Worth knowing:
+ *   - A number below 10 is drawn from the texts at D_8014A6C0 (three bytes each, inferred: two digits); any other
+ *     key that is not a text's address is drawn by func_800DCB14_ovl1 as a number.
+ *   - The C's local names for the four bytes (marks, pins, submits, kos) are one off from the labels they stand
+ *     beside (+0x2458, "marks", is drawn beside "Pin Fall"); the labels decide.
+ */
 #ifdef TARGET_PC
 /* PC: func_800DCB14_ovl1 takes a MenuKey (port_decls.h): a text by its address through menu_key_text, or a number,
  * which it draws as digits. text holds either, as the N64's s32 does. */

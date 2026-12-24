@@ -108,7 +108,12 @@ s32 func_8012F518_ovl3(s32);
 s32 func_8013ABD0_ovl3(void);
 void func_80139B48_ovl3(void);
 
-/* the text entry is finished: stores the text and returns the next screen (arg0: the screen to stay on) */
+/* func_8013EE04_ovl3 - name: finishTextEntry(stay)
+ *
+ * The text entry is done: stores the text (func_8013ED40_ovl3) when it is not empty (func_8013EDB0_ovl3) and acts on
+ * the text's id (0x5117 a wrestler's name, 0x5112 a number, and others); returns the next menu state (0x200 to go
+ * back, or stay).
+ */
 s32 func_8013EE04_ovl3(s32 arg0) {
     s32 ret = 0x200;
     S800AA050 *g = &D_800AA050;

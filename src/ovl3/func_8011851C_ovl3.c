@@ -73,6 +73,19 @@ extern u8 D_8014A2A0[];
 extern Box D_8014A5DC[];
 extern u16 D_8014A60C[];
 
+/* func_8011851C_ovl3 - name: drawBannerPictures(gfx, first, second, wide)
+ *
+ * Draws up to two 4-bit pictures from the ids in D_8014A60C: entry `first` as 0x80 by 0x20 texels at the box
+ * D_8014A5DC[0], then entry `second` as 0x80 (wide) or 0x60 by 0x10 at D_8014A5DC[1] or [2]. Each is a quadrangle of
+ * the four vertices at D_8014A2A0, whose places and texture coordinates the code sets with G_MODIFYVTX commands.
+ * An id of 0 or a missing picture is skipped.
+ *
+ * Terms:
+ *   box   eight s16s: the top left corner (x, y, s, t), then the bottom right one.
+ *
+ * Worth knowing:
+ *   - It first calls the list D_14A3B8 (0x8014A3B8): the colour combiner and modes for these pictures.
+ */
 void func_8011851C_ovl3(Gfx **arg0, s8 arg1, s8 arg2, s8 arg3) {
 #ifdef TARGET_PC
     /* PC: the picture's texels and palette, as func_800E0680_ovl1 finds them, are pointers. */

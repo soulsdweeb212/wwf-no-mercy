@@ -152,6 +152,26 @@ void func_80001684(void *, s32);
 void func_80035D50(f32 (*)[4], f32, f32, f32, f32, f32, f32, f32);
 void func_8010791C_ovl3(Part *, s32);
 
+/* func_801067B4_ovl3 - name: buildMenuScreens()
+ *
+ * Sets the menus' records up from their definitions: the 0x60 draw nodes at D_80155628 (each a scene node at (0, 0, 0)
+ * drawing overlay 1's list D_800F3930 with the vertices at D_800F38C0, hidden: bit 7 of +0x18), then each of the 0x2B
+ * screens of D_80158360 from its definition in D_8014DFC8 (its entry count at +4, its entry definitions at +0): the
+ * screen's scene node and matrix, and one entry record for each definition, taken in turn from the block at
+ * D_80155624 (D_8015563C counts them). Then clears D_800A945C + 5, D_800A1974 + 0x24BD and D_800BD950.
+ *
+ * Terms:
+ *   draw node   a 0x128-byte record that starts with a scene node; +0x120 says whether it is in use (func_80108664_ovl3
+ *               finds a free one).
+ *   entry      one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0
+ *              hides it), +0x60 what it shows.
+ *
+ * Worth knowing:
+ *   - An entry's place (+0x40, +0x44) comes from its definition's first two s16s, its links: +0x68 a row of
+ *     D_8014BA98 (by the definition's +0xE), +0x70 another entry of the same screen (by +0x10, -1 for none).
+ *   - Screen 0's +0xE and +0x12 are 0, every other screen's 0x88 and 0x10 (inferred: where it slides in from).
+ *   - The C names the word cleared last D_800BD94C + 4; func_80108C54_ovl3 names the same word D_800BD950.
+ */
 void func_801067B4_ovl3(void) {
     s32 i;
     s32 j;

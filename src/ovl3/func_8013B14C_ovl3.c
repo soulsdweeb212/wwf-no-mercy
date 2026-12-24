@@ -34,6 +34,17 @@ extern s32 D_800A4038[];
 extern s32 D_800A8958[];
 extern Unk800A5FB8 D_800A5FB8;
 
+/* func_8013B14C_ovl3 - name: startPresetMatch(code)
+ *
+ * Sets up a match from the preset row of D_8015051C whose code is code (func_8013B0A4_ovl3): clears the match kind in
+ * D_800A9478's flags (+0x104, low 12 bits) and sets bit 0x100000 with kind 2 (row byte 3 low nibble 1) or kind 1,
+ * puts the row's wrestlers into the slots (func_801347B0_ovl3, func_80134800_ovl3; byte 2 for the second wrestler
+ * only in a tag match, flag bit 2), runs the set-up (func_80133FBC_ovl3, func_80135728_ovl3, func_80136784_ovl3) and
+ * returns the next menu state, func_80144FE0_ovl3(0x3E).
+ *
+ * Worth knowing:
+ *   - Bytes 1 and 2 of the row are wrestler numbers that func_8000AE38 turns into ids (inferred).
+ */
 s32 func_8013B14C_ovl3(s32 arg0) {
     Ent *e = func_8013B0A4_ovl3(arg0);
 

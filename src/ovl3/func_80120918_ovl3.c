@@ -20,6 +20,11 @@ typedef struct {
 
 extern Save D_800A3E48;
 
+/* func_80120918_ovl3 - name: drawStars(gfx, part)
+ *
+ * Draws nothing: what is left of a drawing of up to six marks (inferred from n, between 0 and 5 from D_800A3E48's
+ * +0x98 rows) is an empty loop.
+ */
 #ifdef TARGET_PC
 /* PC: the cursor is a Gfx * (pc_rules 3.12), an s32 on the N64. */
 void func_80120918_ovl3(Gfx **arg0, Obj *arg1) {

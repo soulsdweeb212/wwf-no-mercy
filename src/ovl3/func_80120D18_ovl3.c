@@ -48,6 +48,15 @@ typedef struct {
 
 void func_8000A3B8(Gfx **);
 
+/* func_80120D18_ovl3 - name: drawEmptyBox(gfx, part)
+ *
+ * Sets the colour combiner and the text modes (func_8000A3B8); reads the part's box but draws nothing.
+ *
+ * Terms:
+ *   part  one thing on a menu screen, a 0x88-byte entry that func_80106B14_ovl3 hands to a drawing function by its kind
+ *         (+0x60's high byte): +0x54 its frame count, +0x56 its opacity, +0x57 its highlight, +0x68 the address of a
+ *         record whose +0x4 is the part's box (its points: x, y, s, t, an s16 each).
+ */
 #ifdef TARGET_PC
 /* PC: the entry's box is a list of MenuPoints; the N64 view's Box reads its +0x10 to +0x1A, points 2 and 3. */
 void func_80120D18_ovl3(Gfx **arg0, Obj *arg1) {

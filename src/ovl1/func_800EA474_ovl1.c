@@ -8,13 +8,14 @@ s32 func_800DD614_ovl1(s32, s32, s32, s32, s32);
 s32 func_8010AD64_ovl3(s32);
 #endif
 
-/* func_800EA474_ovl1 - name: drawTwoCounts()
+/* func_800EA474_ovl1 - name: drawTwoSideTexts()
  *
- * Draws the texts 0xF664 and 0xF665 and under each a number from overlay 3, func_8010AD64_ovl3(0) and (1)
+ * Draws the texts 0xF664 and 0xF665 and under each the text of a side, func_8010AD64_ovl3(0) and (1)
  * (func_800DD614_ovl1).
  *
  * Worth knowing:
- *   - func_8010AD64_ovl3 is defined void: the numbers are what its last call left in v0.
+ *   - func_8010AD64_ovl3 is defined void on the N64: the texts' addresses are what its last call left in v0
+ *     (func_8000A830's or func_8011298C_ovl3's; inferred: the wrestlers' or teams' names).
  */
 void func_800EA474_ovl1(void) {
     func_800DD5A4_ovl1(0xF664, 0xF0, 0x50, 0x8030, 0xC22);

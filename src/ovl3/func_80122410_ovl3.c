@@ -103,6 +103,12 @@ s32 func_8011CD58_ovl3(Tex *, Range *, s32);
 void func_8011CE80_ovl3(Gfx **, Tex *, Range *, Range *, s32, s32);
 #endif
 
+/* func_80122410_ovl3 - name: drawPlayerSettings(gfx, part)
+ *
+ * Draws player n's (+0x60 & 3) list of ten settings (inferred): its background, its pictures (D_80147F62[n], digit
+ * row n + 1 of 0x3F), a cursor bar at line +0x62 & 0xF, and each line's texts from D_8015B8A0 (kind >> 4, value & 0xF)
+ * by the tables D_8014E40C, D_8014E420 and D_8014E430. A player n at or beyond D_800F2954 gets a dark box only.
+ */
 void func_80122410_ovl3(Gfx **arg0, Part *arg1) {
     Range x;
     Range y;

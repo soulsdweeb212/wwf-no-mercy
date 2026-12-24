@@ -50,6 +50,24 @@ s32 func_8010F0A8_ovl3(s32, Menu *, Part *);
 #endif
 s32 func_80110788_ovl3(Menu *, s32);
 
+/* func_80110C20_ovl3 - name: entryButtons(menu, entry)
+ *
+ * Handles the buttons on menu's selected entry and returns the screen to go to, or -1 to stay. A or Start on an entry
+ * with an action (its record's +0x12 at 0 or more): Start runs func_8010CE74_ovl3, A remembers the count D_8015832C and
+ * calls func_8010B5D4_ovl3; either way func_8010F0A8_ovl3 turns the action into a screen. B runs func_8010D44C_ovl3
+ * (inferred: back), and its answer, when it is a screen, goes through func_8010F0A8_ovl3 too. L and R step with
+ * func_80110788_ovl3.
+ *
+ * Terms:
+ *   screen  one of the menus' 0x2B screens, each with a 0x138-byte menu record in D_80158360; D_800457A4 is the one
+ *           shown.
+ *   entry   one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0 hides
+ *           it), +0x60 what it shows.
+ *
+ * Worth knowing:
+ *   - B and the triggers also count while held (D_80106640, the repeating buttons).
+ *   - D_8015B9E0 gets 0x402 or 0x403 when D_8015832C changes (inferred: a sound request).
+ */
 s32 func_80110C20_ovl3(Menu *menu, Part *part) {
     s32 r = -1;
     s32 buttons;

@@ -127,7 +127,18 @@ extern s32 D_800A4038[];
 extern s32 D_800457AC;
 extern s32 D_800F2954;
 
-/* sets up the four pads' wrestlers for the next match */
+/* func_80135728_ovl3 - name: setupPads(fromMenu)
+ *
+ * Sets up the four wrestlers of the next match and who controls them (its own comment: "sets up the four pads'
+ * wrestlers"), by the game mode: from the menu (func_801345FC_ovl3) when fromMenu, from the slots +0x116 and +0x118 in
+ * mode 14, from the run's four wrestlers otherwise; then the count +0x10A, and per mode the rows of D_800BD5A8, the
+ * slots of a pairing (func_80134760_ovl3) and the like.
+ *
+ * Terms:
+ *   game mode  func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ *   menu       one of overlay 3's 0x138-byte menu records (in D_80158360 and on, one for each screen): +0x4 the entry
+ *              the cursor is on, +0x14 the address of its entries.
+ */
 void func_80135728_ovl3(s32 arg0) {
     s32 mode;
     s32 n;

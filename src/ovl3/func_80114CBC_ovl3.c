@@ -71,6 +71,17 @@ void func_80114294_ovl3(Gfx **, u16, s32, s32, s32, s32, u8);
 void func_800DCB14_ovl1();
 #endif
 
+/* func_80114CBC_ovl3 - name: drawRunSlots(gfx, vtx)
+ *
+ * The slots' panel of game modes 1 and 3: two boxes, the selected entry's wrestler picture (0x45B3 + byte 0x3C of his
+ * looks, func_8000AB9C) with its frame, and "n / count" with D_800BD948 + 1 (no more than D_800A9478 +0x10A) and
+ * D_800A9478 +0x10A (inferred: the match of a run and how many there are).
+ *
+ * Terms:
+ *   game mode  func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ *   entry      one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0
+ *              hides it), +0x60 what it shows.
+ */
 void func_80114CBC_ovl3(Gfx **arg0, Vtx *arg1) {
     Gfx *g = *arg0;
     Menu *m = &D_80158360[D_800457A4];

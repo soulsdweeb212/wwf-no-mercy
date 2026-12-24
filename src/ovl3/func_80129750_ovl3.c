@@ -75,6 +75,10 @@ void func_80129144_ovl3(s32 *, Pos *, s32, s32, s32, s32, s32);
 s32 func_801293BC_ovl3(Info *);
 s32 func_801293F4_ovl3(s32);
 
+/* func_80129750_ovl3 - name: drawMoveRow2(gfx, part, index, offsetY, flags)
+ *
+ * As func_80129438_ovl3 for row index of the lists D_8010642C and D_80106678 (inferred: another list of moves).
+ */
 void func_80129750_ovl3(s32 *arg0, Part *arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 g;
     Pos *p;

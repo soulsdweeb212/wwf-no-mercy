@@ -64,6 +64,14 @@ u8 *func_800DD740_ovl1(s32);
 u8 *func_8000A830(s32, s32);
 void func_8011D5C8_ovl3(s32 *, u8 *, s32, Range *, Range *, s32, s32);
 
+/* func_8012B894_ovl3 - name: drawMatchResult(gfx, box, match)
+ *
+ * Draws the result line of a match on the card (inferred): for result 5 character 0xF1B0, otherwise the winner's
+ * name (func_8000A830 of +0x20 and result - 1) and character 0xF65A.
+ *
+ * Worth knowing:
+ *   - No C file calls it (inferred).
+ */
 void func_8012B894_ovl3(s32 *arg0, Pos *arg1, Rec *arg2) {
     Range x;
     Range y;

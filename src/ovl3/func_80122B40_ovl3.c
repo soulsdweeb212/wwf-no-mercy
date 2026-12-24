@@ -5,6 +5,13 @@ extern u16 D_80148494[];
 void func_80122ABC_ovl3(s32 *, s32, s32, s32, s32, s32);
 #endif
 
+/* func_80122B40_ovl3 - name: drawTableCharInBox(gfx, part, box, index, frame)
+ *
+ * func_80122ABC_ovl3 with the character and the flags of row index of the pairs at D_80148494.
+ *
+ * Terms:
+ *   index   a row of D_80148494, two u16 each: a special character and its flags.
+ */
 #ifdef TARGET_PC
 /* PC: the cursor is a Gfx pointer, and the part and its box are pointers (each an s32 on the N64). */
 void func_80122B40_ovl3(Gfx **gfx, void *part, MenuPoint *box, u8 index, s32 frame) {

@@ -11,6 +11,14 @@ char *func_80007F94(char *, char *);
 char *func_800096D0(char *, s32, s32);
 extern Save D_800A9478;
 
+/* func_80113064_ovl3 - name: writeNumberWord(out, n)
+ *
+ * Writes (n & 0xFF) + 1 as digits at out, then one of two Japanese words chosen by bit 1 of the rule flags (D_800A9478
+ * +0x104) (inferred: "team" or "people"). Returns the end.
+ *
+ * Terms:
+ *   rule flags  the s32 at D_800A9478 + 0x104; bit 1 (2) is read as two slots a side, a team match (inferred).
+ */
 char *func_80113064_ovl3(char *p, s32 arg1) {
     p = func_800096D0(p, (arg1 & 0xFF) + 1, 0);
 #ifdef TARGET_PC

@@ -115,6 +115,28 @@ void func_8011A81C_ovl3(Gfx **, s32);
 void func_80146574_ovl3(void);
 void func_800DF694_ovl1(void);
 
+/* func_80108C54_ovl3 - name: menusFrame()
+ *
+ * One frame of the menus. Steps the pulse D_80158200 (and its brightness D_801581C2), switches to the other of the
+ * two display lists and vertex blocks (D_80155634) and writes 0xDF000000 (G_ENDDL) as the list's first command. Then
+ * runs either a pending change of the background music and screen (D_800A3E31: func_800E1FE0_ovl1 with the pairs of
+ * D_80147F10, D_80147EE0 or D_80147EFC, while D_800457A4 is the waiting screen 0x29) or the menus' input
+ * (func_80111158_ovl3). Draws every screen that is chosen or still visible (func_801089B0_ovl3), entry by entry
+ * (func_80108BF8_ovl3, func_801079B4_ovl3, func_80107498_ovl3), fades the backdrop's D_801056D0 towards 0, and draws
+ * the overlays of the list (func_80117A84_ovl3, func_8011A81C_ovl3). Returns -1 when D_800457A0 asks to leave the
+ * menus (it then sets the next part of the game, D_800A10B0, by D_800457A0's value), else 0 after ageing overlay 1's
+ * cache (func_800DF694_ovl1).
+ *
+ * Terms:
+ *   screen  one of the menus' 0x2B screens, each with a 0x138-byte menu record in D_80158360; D_800457A4 is the one
+ *           shown.
+ *
+ * Worth knowing:
+ *   - Screens 0x26 and 0x27 are always drawn with flag 0x10.
+ *   - D_800A3E31 negative means a change by the pairs of D_80147F10 (index ~D_800A3E31).
+ *   - What D_800A10B0's values (1, 2, 3, 6, 0x12, 0x18, 0x22, 0x40) start is inferred to be the next part of the game
+ *     (a match, create-a-wrestler, ...).
+ */
 s32 func_80108C54_ovl3(void) {
     Place place;
     s32 i;

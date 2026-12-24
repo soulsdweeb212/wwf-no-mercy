@@ -57,6 +57,19 @@ void func_80114294_ovl3(Gfx **, u16, s32, s32, s32, s32, u8);
 void func_800DCB14_ovl1();
 #endif
 
+/* func_80113A30_ovl3 - name: drawWrestlerFacts(gfx, id, costume, alpha)
+ *
+ * Draws the facts of wrestler id in costume at alpha: his name (func_8000A830; in game mode 0xC an empty name is
+ * replaced by D_80145448[id]), a text or picture key from func_8000A958 (0x24 to 0x26 the texts D_80154AB0 to
+ * D_80154AC0, else picture n + 0x3C), one from func_8000AA80 (below 0x1F4 the number key n + 0x64, 0x1F4 to 0x1F6 the
+ * same texts, 0x1F7 key 0x190), the line "$8 $9    Type" with costume + 1, and picture 0x4598 scaled by alpha.
+ *
+ * Terms:
+ *   game mode  func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ *
+ * Worth knowing:
+ *   - Each key goes to func_800DCB14_ovl1; the N64 keeps a text's address and a number in the same char *.
+ */
 #ifdef TARGET_PC
 /* PC: text is a MenuKey (port_decls.h): the N64 keeps either a text's address or a number in a char *, which overlay 1
  * tells apart by the sign; the PC builds each key with menu_key_text or as the number. The list's address goes into its

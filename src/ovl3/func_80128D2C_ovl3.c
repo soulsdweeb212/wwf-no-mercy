@@ -93,6 +93,16 @@ void func_8012872C_ovl3(Gfx **, Part *, Item *, s32);
 void func_80128800_ovl3(Gfx **, Part *, s32, s32);
 Item *func_801288B4_ovl3(ItemList *, s32);
 
+/* func_80128D2C_ovl3 - name: drawChoiceList(gfx, part, index)
+ *
+ * Draws the open list of values of option index (inferred): a scroll bar for more than 8, the rows (as
+ * func_80128A3C_ovl3's value) scrolling in as the part's +0x48 counts.
+ *
+ * Terms:
+ *   part  one thing on a menu screen, a 0x88-byte entry that func_80106B14_ovl3 hands to a drawing function by its kind
+ *         (+0x60's high byte): +0x54 its frame count, +0x56 its opacity, +0x57 its highlight, +0x68 the address of a
+ *         record whose +0x4 is the part's box (its points: x, y, s, t, an s16 each).
+ */
 void func_80128D2C_ovl3(Gfx **arg0, Part *arg1, s32 arg2) {
     Range x, x1, x2;
     Range y, y1;

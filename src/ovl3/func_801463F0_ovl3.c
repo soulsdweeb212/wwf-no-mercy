@@ -31,6 +31,11 @@ void func_80010FC4(f32 (*)[4], f32, f32, f32);
 void func_80002268(Obj *);
 #endif
 
+/* func_801463F0_ovl3 - name: animateMenuModels()
+ *
+ * Each frame: every other frame gives D_80156C60 the next of D_80156D68's versions (order D_801509AC, 49 steps);
+ * while D_8015813C's bits 4-7 are set turns D_80158028 a step (D_8015813E counts down); updates the matrices.
+ */
 #ifdef TARGET_PC
 /* PC: the nodes are port.h's SceneNode (this file's Obj: +0x1C the matrix against the parent). */
 void func_801463F0_ovl3(void) {

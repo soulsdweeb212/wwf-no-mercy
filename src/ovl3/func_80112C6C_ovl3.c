@@ -8,6 +8,16 @@ char *func_800080B8(char *, s32);
 u16 func_80009934(char *, s32, s32);
 char *func_800DD7E8_ovl1(char *, s32);
 
+/* func_80112C6C_ovl3 - name: writeStatLine(out, values, withAll)
+ *
+ * Writes four numbers of values (s16s: [3], [0], [1], [2], or with withAll also [4]) at out as a line: each drawn as
+ * digits (func_800096D0), padded in front to its width (func_800080B8 by func_80009934's measure) and followed by its
+ * unit, a character code 0xF1AA to 0xF1AD; with withAll, character 0xF1AE comes before the last number, which has no
+ * unit. Returns the end of the line.
+ *
+ * Worth knowing:
+ *   - func_80112DD8_ovl3 caches its lines (inferred: a record's values).
+ */
 char *func_80112C6C_ovl3(char *out, s16 *arg1, s32 arg2) {
     char buf[0x10];
     s32 i;

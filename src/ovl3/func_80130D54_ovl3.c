@@ -137,6 +137,19 @@ s32 func_80130124_ovl3(s32);
 #endif
 void func_80130814_ovl3(void);
 
+/* func_80130D54_ovl3 - name: openMatchSidesMenu()
+ *
+ * Opens the menu D_80158F90 by the kind in D_800A10E4 +0x14 (2: func_801303B0_ovl3; 1: func_8012FD9C_ovl3 and
+ * func_80145620_ovl3; else layOutMatchSides and the heading's value from slotRowByte3), hides or marks its 16
+ * entries, takes the two slots of pairing D_800A10E4 +0x30 (D_800A84F0) into +0x116 and +0x118, shows the pair
+ * button (func_80130814_ovl3) and returns 10.
+ *
+ * Terms:
+ *   menu   one of overlay 3's 0x138-byte menu records (in D_80158360 and on, one for each screen): +0x4 the entry the
+ *          cursor is on, +0x14 the address of its entries.
+ *   entry  one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0 hides
+ *          it), +0x60 what it shows.
+ */
 s32 func_80130D54_ovl3(void) {
     Menu *m = &D_80158F90;
     Part *p;

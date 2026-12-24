@@ -1,5 +1,9 @@
 #include "common.h"
 
+/* func_801454E0_ovl3 - name: swapEntries(list, first, second)
+ *
+ * Swaps entries first and second of the s32 array list.
+ */
 #ifdef TARGET_PC
 /* PC: list is the address of an array of s32s, which the N64 version takes in an s32 (port_decls.h declares this
  * function). */

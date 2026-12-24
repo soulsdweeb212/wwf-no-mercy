@@ -128,6 +128,20 @@ extern Menu D_8015A0A0;
 extern s32 D_80158160;
 extern s32 D_8015829C;
 
+/* func_8013977C_ovl3 - name: finishSurvivalRun(won)
+ *
+ * With won: opens the hidden wrestlers of D_80150780 that the run reached (bits of D_800AA050 +0x18 and +0x20 for
+ * wrestlers 20, 30, ... 100; setProgressBit func_800D9A10_ovl1), saves (func_800E2C44_ovl1), counts the result
+ * (func_8013998C_ovl3) into D_80158160 and D_80090B94, and plays sound 0x7D at 100. Without: func_8012D2EC_ovl3 of
+ * D_800A9460. Returns the screen to go to.
+ *
+ * Terms:
+ *   screen  one of the menus' 0x2B screens, each with a 0x138-byte menu record in D_80158360; D_800457A4 is the one
+ *           shown.
+ *
+ * Worth knowing:
+ *   - That this ends a survival run is inferred from the rows of 20 to 100 it shares with orderSurvivalEntrants.
+ */
 s32 func_8013977C_ovl3(s32 arg0) {
     s32 i;
     s32 n;

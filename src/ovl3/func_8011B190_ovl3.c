@@ -29,6 +29,21 @@ void func_8011AD70_ovl3(s32, s32);
 void func_8011AF08_ovl3(s32);
 void func_80012994(s16, s16, s16);
 
+/* func_8011B190_ovl3 - name: stepMenuWrestler(index)
+ *
+ * Chooses menu wrestler `index`'s next animation in a menu with several states (D_801066DC & 0xF, the leader's state
+ * in D_80156950): when its animation ends the state moves on, the others follow the leader (wrestler 0), each one's
+ * wait (D_80106620[index]) counts down, and the animation becomes D_801056A8 + index, D_801056A8 + 1 or
+ * D_801056AC + index + (state - 1) * 2. A new animation restarts it (+0x300); otherwise its frame is shown
+ * (func_80012994).
+ *
+ * Terms:
+ *   menu wrestler  one of the 0x318-byte records at D_80106128 (overlay 1): a wrestler shown in the menus.
+ *
+ * Worth knowing:
+ *   - D_801056A8 and D_801056AC are the first two of overlay 1's four words at D_801056A8.
+ *   - The meanings of the states are inferred.
+ */
 void func_8011B190_ovl3(s32 arg0) {
     Man *man;
     s32 state;

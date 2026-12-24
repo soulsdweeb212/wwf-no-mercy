@@ -16,6 +16,14 @@ Tex *func_800E06D8_ovl1(s32 *, s32);
 void func_8011CA60_ovl3(s32 *, s32 *, s32 *, s32, s32, s32, s32);
 #endif
 
+/* func_80122D88_ovl3 - name: drawPictureInRanges(gfx, id, x, y)
+ *
+ * Loads the picture of resource id (func_800E06D8_ovl1) and draws it whole over the span x by y
+ * (func_8011CA60_ovl3); nothing when the picture is missing.
+ *
+ * Terms:
+ *   x, y    ranges, two s32s each (min, max): the left and right, top and bottom edges on the screen.
+ */
 #ifdef TARGET_PC
 /* PC: the cursor is a Gfx pointer (an s32 on the N64), and the picture's header is a MenuPicture (port_decls.h). */
 void func_80122D88_ovl3(Gfx **gfx, s32 id, s32 *x, s32 *y) {

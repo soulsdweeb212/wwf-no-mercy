@@ -149,6 +149,26 @@ extern S8015B928 *D_8015B928;
 extern s8 D_80158158;
 #endif
 
+/* func_8013B5F8_ovl3 - name: fillModeMenu(state)
+ *
+ * Fills the eight entries of the menu record D_80159200 from the table D_801507E0 (3 u16s a row: key, layout row of
+ * D_8014BA98, unlock item): row 0 always, the others by D_800A9478 +0x104 bit 1 (rows with key 0x8511 only then).
+ * An entry is greyed (+0x4A bit 3) when its item is locked (func_800D9AB0_ovl1(8, item, 0), D_800A3E48 +0x32 flags,
+ * or in game mode 2 a team member of D_800BD4D0). Unused entries are hidden. Puts the cursor on the entry of the
+ * last choice (D_80158158, else D_8015B928 +1) unless it is greyed. Returns 0xC when an entry was filled, else state.
+ *
+ * Terms:
+ *   game mode  func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ *   menu       one of overlay 3's 0x138-byte menu records (in D_80158360 and on, one for each screen): +0x4 the entry
+ *              the cursor is on, +0x14 the address of its entries.
+ *   entry      one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0
+ *              hides it), +0x60 what it shows.
+ *
+ * Worth knowing:
+ *   - Does nothing in game mode 7 (func_801091F0_ovl3).
+ *   - Overlay 4 uses the address 0x80159200 for a variable of its own (inferred: the two overlays are never loaded
+ *     together).
+ */
 s32 func_8013B5F8_ovl3(s32 arg0) {
     Part *p;
     Team *t;

@@ -36,6 +36,14 @@ void func_8011E804_ovl3(s32, Box *);
 #endif
 void func_8011E83C_ovl3(Gfx **, Box *, s32);
 
+/* func_8011EBB0_ovl3 - name: drawFrameAt(gfx, row, count, frame, dx, dy)
+ *
+ * Draws a frame (picture D_80147F76, the nine pieces of list D_14A930) round the box of row `row` of D_8014E224
+ * (rows 0x810E and 0x810F: one that grows over 20 counts, func_8011E748_ovl3), moved by dx and dy.
+ *
+ * Worth knowing:
+ *   - func_8011E748_ovl3 and func_8011E804_ovl3 keep only the row's low byte (andi 0xFF).
+ */
 void func_8011EBB0_ovl3(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     Box b;
     Gfx *g;

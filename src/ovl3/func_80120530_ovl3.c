@@ -25,6 +25,11 @@ extern u16 D_8014E508[];
 s32 func_800E0AF0_ovl1(Gfx **, s32, s32, s32);
 #endif
 
+/* func_80120530_ovl3 - name: drawPartPictureRow(gfx, part)
+ *
+ * Draws row (+0x62 & 3) of 0x40 lines of picture D_8014E508[(+0x62 >> 2) & 3] (func_800E0AF0_ovl1) as the first or
+ * the second quadrangle of the vertices loaded before (+0x60 bit 0).
+ */
 void func_80120530_ovl3(Gfx **arg0, Obj *arg1) {
     Gfx *g;
     s32 n;

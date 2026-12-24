@@ -82,6 +82,15 @@ extern Menu D_80158360[];
 #endif
 extern s32 D_8015B80C;
 
+/* func_80137468_ovl3 - name: fillTeamMembersMenu(menu)
+ *
+ * Fills the 9 entries of menu menu of D_80158360 with the members of team +0x10E of the match settings (or, when
+ * D_8015B80C is 0x83, with ids 0xA01 and up), each with its place (func_8010A908_ovl3) and id (+0x62); hides the rest.
+ *
+ * Terms:
+ *   entry  one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0 hides
+ *          it), +0x60 what it shows.
+ */
 void func_80137468_ovl3(s32 arg0) {
     Part *p = D_80158360[arg0].unk14;
     s32 n = 0;

@@ -117,6 +117,12 @@ void func_80129144_ovl3(s32 *, Pos *, s32, s32, s32, s32, s32);
 s32 func_801293BC_ovl3(Info *);
 s32 func_801293F4_ovl3(s32);
 
+/* func_80129438_ovl3 - name: drawMoveRow(gfx, part, number, index, offsetY, flags)
+ *
+ * Draws one row of a wrestler's move list (inferred) for move slot index (D_801064A8): its number, name
+ * (func_800E83A0_ovl1), the texts of func_801293BC_ovl3 and func_801293F4_ovl3 for its row of func_800E859C_ovl1, two
+ * marks by its bits 0x2000 and 0x4000, its move number and its second name.
+ */
 void func_80129438_ovl3(s32 *arg0, Part *arg1, s32 arg2, u8 arg3, s32 arg4, s32 arg5) {
     s32 g;
     Pos *p;

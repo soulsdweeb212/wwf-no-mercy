@@ -41,6 +41,15 @@ void func_80126124_ovl3(Gfx **gfx, void *part, Edge *edge, s32 index, s32 flags)
 void func_80126124_ovl3(s32 *, s32, Edge *, s32, s32);
 #endif
 
+/* func_801264E8_ovl3 - name: drawFinalBoxes(gfx, part, current, flags)
+ *
+ * Draws the two boxes of the last round of a bracket of 9 or more (inferred): the entrants of D_800A84F0 + 8's row
+ * D_800A9478 + 0x112 - 2, each lit (0x100) when current is that row.
+ *
+ * Worth knowing:
+ *   - It works out a place into x with func_80147A20_ovl3 and passes y, a stack word it never sets (0x20), to
+ *     func_80126124_ovl3.
+ */
 #ifdef TARGET_PC
 /* PC: the cursor is a Gfx pointer and the part a pointer (an s32 each on the N64). D_800A84F0.unk8 is D_800A84F8
  * (port_decls.h's SaveEntry rows), whose +6 and +7 the N64 reads as unk6[0] and unk6[1]. func_80147A20_ovl3 writes

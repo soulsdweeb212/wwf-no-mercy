@@ -16,6 +16,11 @@ typedef struct {
 
 void func_801166BC_ovl3(Gfx **);
 
+/* func_80116774_ovl3 - name: drawArrows(gfx, x, y)
+ *
+ * Draws func_801166BC_ovl3's texture 0x40 pixels left of x and, mirrored (s from 0x200, step -1), 0x30 pixels right of
+ * it (inferred: the two arrows beside a choice).
+ */
 void func_80116774_ovl3(Gfx **arg0, s32 x, s32 y) {
     Gfx *g = *arg0;
     s32 x0;

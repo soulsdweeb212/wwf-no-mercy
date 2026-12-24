@@ -125,7 +125,18 @@ extern u16 D_801064C4;
 extern u8 D_801500BC[];
 extern u8 D_801500CC[];
 
-/* turns the rules chosen in the menus into the match's flags (D_80097EC0, D_800A9950) */
+/* func_80135EE8_ovl3 - name: setMatchFlags()
+ *
+ * Turns the rule flags and the game mode into the match's flags: D_80097EC0 (the run record's +0, the game mode's
+ * flags that overlay 4 tests), D_800A9950, D_800BD929 and D_800A5FB8 +0x2488 (inferred: the kind of match).
+ *
+ * Terms:
+ *   game mode   func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ *   rule flags  the s32 at D_800A9478 + 0x104; bit 1 (2) is read as two slots a side, a team match (inferred).
+ *
+ * Worth knowing:
+ *   - In game mode 3 it reads the s32 after D_80091C84 (D_80091C88), which the C names D_80091C84.unk4.
+ */
 void func_80135EE8_ovl3(void) {
     s32 mode;
 

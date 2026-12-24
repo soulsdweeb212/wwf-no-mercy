@@ -66,7 +66,33 @@ extern s32 D_800A4038[];
 extern u8 D_801500C4[];
 extern u8 D_801500E0[];
 
-/* makes up the result of a match that was not played */
+/* func_8013843C_ovl3 - name: makeUpMatchResult()
+ *
+ * Makes up the result of a match that was not played (the file's own comment) and returns 0. The result's bits go to
+ * D_800A10EC (D_800A10E4 + 8): with rule flag 0x200 or 4, one of the bits 1, 2, 4 and 8 at random (with flag 4 then
+ * 0x10, 0x20, 0x40 or 0xF instead); otherwise seven random draws give 0x201, 0x102 or 0x1000. A result of 0x1000 then
+ * gets 0x8000 or 0x100000 (by D_8009FDEC +0x80 and D_800A945C +6). Any other gets 0x40000, 0x1000000 or 0x2000000 by
+ * rule flags 0x40, 0x100 and 0x10, or else one bit for how it ended: the nine values of D_801500E0 are shuffled,
+ * followed by 6, and the first that D_800A9950's flags allow is taken (values 0 to 5 each need a flag and give 0x800,
+ * 0x2000, 0x10000, 0x80000, 0x4000 or 0x20000; any other value gives 0x800 in game mode 3, else turns the result into
+ * 0x1000). Then it writes a random time (D_801500C4[D_8009FDEC +0x80] minutes in all for a result with 0x8800, else
+ * less) to D_8009FDEC +6 and +7 and the first row of D_800A8458 +0x68, random numbers into D_8009FDEC's tables, and,
+ * with D_800A9950 bit 0x200, bits 0x10000000 and 0x8000000 when entrants 2 and 3 are not the value 0x1F of entrants
+ * 0 and 1 (wrestlerMoveValue, func_8000AD94). With rule flag 0x200 it also calls func_80137E40_ovl3.
+ *
+ * Terms:
+ *   rule flags   the s32 at D_800A9478 + 0x104.
+ *   game mode    func_801091F0_ovl3's answer, the s8 at D_800A9478 + 0x100.
+ *
+ * Worth knowing:
+ *   - What the bits mean is inferred: func_8010B05C_ovl3 reads bits 1, 2, 4, 8, 0x100 and 0x200 of the same word as
+ *     the winning side, so 0x201 and 0x102 look like a win for side 0 or side 1 and 0x1000 like a draw; the other
+ *     bits like the ways a match ends.
+ *   - That value 0x1F is a wrestler's own partner is inferred (func_8013697C_ovl3 reads values 0x1F to 0x22 for
+ *     partners).
+ *   - The last call, func_801091F0_ovl3(), has its answer dropped.
+ *   - Overlay 4 has a variable of its own at 0x801500E0 (inferred: the two overlays are never loaded together).
+ */
 s32 func_8013843C_ovl3(void) {
     s32 tab[10];
     s32 a;

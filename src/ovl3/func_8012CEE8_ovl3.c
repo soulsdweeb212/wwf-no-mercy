@@ -29,6 +29,12 @@ void func_800E1448_ovl1(Gfx **, void *, s32, s32, s32, s32, s32, s32, s32);
 void func_8011BF68_ovl3(Vtx *, s32, s32, s32, s32);
 #endif
 
+/* func_8012CEE8_ovl3 - name: drawFullScreenTiles(gfx)
+ *
+ * Draws picture 0x458A (320 by 240, 8 bits a texel, inferred) over the whole screen: its palette, then 10 bands of 24
+ * rows, each as five tiles of 64 columns (func_800E1448_ovl1) on a strip of 2 by 6 vertices, scaled by 0.9 about the
+ * centre.
+ */
 void func_8012CEE8_ovl3(Gfx **arg0) {
 #ifdef TARGET_PC
     /* PC: the picture's texels and palette, as func_800E0680_ovl1 hands them out (port_decls.h). */

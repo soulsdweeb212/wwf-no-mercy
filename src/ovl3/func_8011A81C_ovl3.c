@@ -68,6 +68,17 @@ void func_801196E8_ovl3(Gfx **);
 void func_80119F1C_ovl3(Gfx **, s32, s32);
 void func_8011A250_ovl3(Gfx **);
 
+/* func_8011A81C_ovl3 - name: drawMenuScreen(gfx, screen)
+ *
+ * Builds the menus' two display lists for a frame: the first (its start kept in D_80105830, camera D_8010583C) draws
+ * the screen's frame and contents by `screen` (func_80119F1C_ovl3 with kinds 0 to 5, func_80114798_ovl3,
+ * func_801196E8_ovl3, func_8011A250_ovl3) and ends with D_800F3840; the second (D_80105A48, camera D_80105A54) draws
+ * the overlay picture that D_800457A4 asks for (func_80117CCC_ovl3) and ends the same way.
+ *
+ * Worth knowing:
+ *   - func_80108C54_ovl3 calls it with D_80155630 and D_800457A4.
+ *   - Cases 5 to 0x1E fall through into case 0xD.
+ */
 void func_8011A81C_ovl3(Gfx **arg0, s32 arg1) {
     Gfx *g;
 

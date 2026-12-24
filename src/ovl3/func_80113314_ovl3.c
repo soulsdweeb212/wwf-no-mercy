@@ -13,6 +13,11 @@ extern u16 D_80148B94[];
 extern u16 D_80148BB8[];
 extern u16 D_80148BC8[];
 
+/* func_80113314_ovl3 - name: titleText(code)
+ *
+ * A character text picked by code's bits 8 to 11: 0x200 the entry of D_80148BC8, 0x400 that of D_80148BB8, both for
+ * D_800AA050 +0x34; any other the entry of D_80148B94 for code itself.
+ */
 u8 *func_80113314_ovl3(s32 arg0) {
     switch (arg0 & 0xF00) {
     case 0x200:

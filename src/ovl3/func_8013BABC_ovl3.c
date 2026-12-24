@@ -157,6 +157,25 @@ s32 func_8014194C_ovl3(s32);
 void func_8010791C_ovl3(Part *, s32);
 void func_8013B584_ovl3(s32);
 
+/* func_8013BABC_ovl3 - name: runWrestlerSlotMenu(choice)
+ *
+ * Acts on a choice in the menu of wrestler slots (D_801590C8, its entries at D_801590DC; inferred) and returns the
+ * next menu state (0xB when it stays): 0x62D and 0x62F leave through func_8012E270_ovl3 or func_8013C91C_ovl3, 0x633
+ * opens screen 0x409 (func_800E91A0_ovl1), 0xD draws the slots with the chosen one marked, 0xB/0x62E/0x642 go back,
+ * 0xC copies the picked wrestler's name into D_80105E18 (func_80007F94 from the character's picture text,
+ * func_800DD740_ovl1) or opens the text entry 0x5116, 0xE closes; any other value is a slot to mark.
+ *
+ * Terms:
+ *   screen  one of the menus' 0x2B screens, each with a 0x138-byte menu record in D_80158360; D_800457A4 is the one
+ *           shown.
+ *   menu    one of overlay 3's 0x138-byte menu records (in D_80158360 and on, one for each screen): +0x4 the entry the
+ *           cursor is on, +0x14 the address of its entries.
+ *   entry   one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0 hides
+ *           it), +0x60 what it shows.
+ *
+ * Worth knowing:
+ *   - D_8015B9E0 gets the sound to play (0x402 most often; inferred).
+ */
 s32 func_8013BABC_ovl3(s32 arg0) {
     Part *p = D_801590DC;
     s32 ret = 0xB;

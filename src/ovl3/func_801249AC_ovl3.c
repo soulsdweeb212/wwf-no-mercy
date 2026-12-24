@@ -109,6 +109,17 @@ s32 func_8011D894_ovl3(Gfx **, Vtx *, u16, s32 *, s32 *, s8, u8, s32);
 void func_80122D88_ovl3(Gfx **, s32, Range *, Range *);
 void func_80124914_ovl3(s32, Range *, Range *);
 
+/* func_801249AC_ovl3 - name: drawBracketEntrant(gfx, part, box, flags, id, palette, dx, dy, mode)
+ *
+ * Draws one entrant's box of a tournament screen (inferred): the selection pulse (bit 0x100), picture id over the
+ * box, a small picture of overlay 1's resource 0x67 (bit 0x40), and the entrant's name: from D_800A8788 for game
+ * mode 0xF, character 0xF15D for mode 0xE, else func_8010AD64_ovl3's (bit 0x400 of the text flags when
+ * func_8010ADF4_ovl3 has bit 0x10).
+ *
+ * Terms:
+ *   flags   low 4 bits the entrant, 0x800 nothing but the picture, 0x100 selected, 0x200 and 0x400 highlights.
+ *   mode    0: draw all; bit 1: the picture from the box's third row.
+ */
 void func_801249AC_ovl3(Gfx **arg0, Part *arg1, Pos *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
     Range x;
     Range y;

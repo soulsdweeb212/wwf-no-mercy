@@ -44,6 +44,19 @@ void func_80109264_ovl3(void);
 void func_80110DF4_ovl3(s32);
 void func_80109324_ovl3(s32);
 
+/* func_80110FD0_ovl3 - name: enterMatchSetup(screen, checkCareer)
+ *
+ * Gets the match settings ready for screen. It moves D_800A9478 +0x10E on (0 to 11) to the first value that
+ * func_801371EC_ovl3 accepts, and points D_800A9478 +0x124 at a row of 0x38 bytes: D_8015B828[screen - 0x1A] in game
+ * mode 0xC (and sets D_8015B80C to 0x83), else D_800A9990[+0x10E]. Then func_80137714_ovl3(screen), and outside screens
+ * 0x1A and 0x1B D_80147F20 = 0. With checkCareer it clears D_800AA050 +0x34 (to -1) when it does not fit the rule
+ * flags, and calls func_80109264_ovl3 when it is -1, func_80110DF4_ovl3(1) when not. Last func_80109324_ovl3
+ * (D_80147F20).
+ *
+ * Worth knowing:
+ *   - Overlay 1's func_800E8F74_ovl1 calls it with (0x1A, 1).
+ *   - D_800A9478 +0x124 holds an address in a 32-bit field.
+ */
 void func_80110FD0_ovl3(s32 arg0, s32 arg1) {
     while (func_801371EC_ovl3(D_800A9478.unk10E) == 0) {
         if (++D_800A9478.unk10E >= 0xC) {

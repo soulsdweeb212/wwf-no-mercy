@@ -61,6 +61,16 @@ s32 func_8011CD58_ovl3(Tex *, Range *, s32);
 void func_8011CE80_ovl3(Gfx **, Tex *, Range *, Range *, s32, s32);
 #endif
 
+/* func_80129144_ovl3 - name: drawMoveCell(gfx, box, last, text, width, offsetY, flags)
+ *
+ * Draws one cell of a list of moves (inferred) from the box's first point to point last, offsetY lower: with bit 0
+ * of flags clear a coloured back (func_8011C244_ovl3); with it set the text, fitted to width (bit 1) or at least
+ * width wide.
+ *
+ * Terms:
+ *   text    0 for none, a text's address, or a number tagged 0x40000000, which the function tags 0xC0000000 (a
+ *           number drawn as digits) by setting bit 0x80000000 of any text that is not negative.
+ */
 #ifdef TARGET_PC
 /* PC: the text is a key (port_decls.h, MenuKey), an s32 on the N64: 0 for none, the address of its characters, or a
  * number tagged 0x40000000. The N64 sets bit 0x80000000 of a key that is not negative, which makes such a number one

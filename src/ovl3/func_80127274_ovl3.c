@@ -52,6 +52,12 @@ void func_8011CE80_ovl3(Gfx **, s32, Range *, Range *, s32, s32);
 void func_8011EBB0_ovl3(Gfx **, s32, s32, s32, s32, s32);
 void func_80122D88_ovl3(Gfx **, s32, Range *, Range *);
 
+/* func_80127274_ovl3 - name: drawListRow(gfx, part, box, offsetX, offsetY, text, right, width, flags)
+ *
+ * Draws one row of a scrolling list (inferred): its back (picture 0x51, unless bit 2 of flags), then text from the
+ * box's fifth point moved by offsetX, offsetY, up to right; bit 1 draws the back unlit, flags 0 adds the arrow
+ * func_8011EBB0_ovl3 0x810F.
+ */
 #ifdef TARGET_PC
 /* PC: the text's entry is a TextSlot (an s32 on the N64). */
 void func_80127274_ovl3(Gfx **gfx, Part *part, Pos *points, s32 offsetX, s32 offsetY, TextSlot *text, s32 right,

@@ -42,6 +42,16 @@ u32 func_80034AE0(void *);
 void func_8011BD60_ovl3(Gfx *, s32, s32);
 void func_8011C128_ovl3(Vtx *, s32, s32, s32, s32, s32, s32);
 
+/* func_8011D694_ovl3 - name: drawDimBar(gfx, part, x, y, firstVertex, restore)
+ *
+ * Draws a dark, shaded bar (func_8011C128_ovl3) over x[0]..x[1] and y[0]..y[1] at 0x60/0x100 of the part's opacity,
+ * and sets the grey back to the part's opacity when restore is set.
+ *
+ * Terms:
+ *   part  one thing on a menu screen, a 0x88-byte entry that func_80106B14_ovl3 hands to a drawing function by its kind
+ *         (+0x60's high byte): +0x54 its frame count, +0x56 its opacity, +0x57 its highlight, +0x68 the address of a
+ *         record whose +0x4 is the part's box (its points: x, y, s, t, an s16 each).
+ */
 void func_8011D694_ovl3(Gfx **arg0, Obj *arg1, s32 *arg2, s32 *arg3, s32 arg4, s32 arg5) {
     Gfx *g;
 

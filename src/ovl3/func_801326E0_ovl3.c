@@ -176,6 +176,22 @@ s32 func_80136784_ovl3(s32);
 s32 func_80138360_ovl3(void);
 s32 func_8013843C_ovl3(void);
 
+/* func_801326E0_ovl3 - name: actOnMatchSidesCode(code)
+ *
+ * Carries out a code of the menu D_80158F90 (0x44B and -0x44B pick and drop a slot, 0x619 to 0x625 and 0x642 to 0x648
+ * set the count, start the match or go back, inferred) and returns the screen to go to, or -1.
+ *
+ * Terms:
+ *   screen  one of the menus' 0x2B screens, each with a 0x138-byte menu record in D_80158360; D_800457A4 is the one
+ *           shown.
+ *   menu    one of overlay 3's 0x138-byte menu records (in D_80158360 and on, one for each screen): +0x4 the entry the
+ *           cursor is on, +0x14 the address of its entries.
+ *
+ * Worth knowing:
+ *   - For 0x642 it calls func_80132430_ovl3(0) with one argument; the definition takes two and reads the second only
+ *     after it has set it (mode 0).
+ *   - The N64 code names D_80091C88 as D_80091C84 + 4 (asm); this file uses D_80091C88.
+ */
 s32 func_801326E0_ovl3(s32 arg0) {
     Menu *m = &D_80158F90;
     s32 r = -1;

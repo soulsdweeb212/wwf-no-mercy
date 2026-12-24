@@ -31,6 +31,12 @@ void func_8011CA60_ovl3(Gfx **, Range *, Range *, s32, s32, s32, s32);
 void func_8011CA60_ovl3(s32 *, Range *, Range *, s32, s32, s32, s32);
 #endif
 
+/* func_8011FAF0_ovl3 - name: drawRecordLine(gfx, value, line, points)
+ *
+ * Draws line `line` of a table of records (12 pixels a line): when value has bit 0x01000000 (and is positive), two
+ * numbers of 18 bits (value & 0x3FFFF and value >> 6 & 0x3FFFF, each & 0x3F unless line is 9) with "/" between them;
+ * otherwise one: value itself, or "#4-#4" when it is below 0. Line 9 draws a number as func_80112BD0_ovl3's text.
+ */
 #ifdef TARGET_PC
 /* PC: the cursor is a Gfx * (pc_rules 3.12), an s32 on the N64. The text is a MenuKey (port_decls.h): a text's
  * address through menu_key_text, or a number drawn as digits through menu_key_number, which the N64 makes with

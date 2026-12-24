@@ -46,6 +46,13 @@ s32 func_8011CD58_ovl3(Tex *, Range *, s32);
 void func_8011CE80_ovl3(Gfx **, Tex *, Range *, Range *, s32, s32);
 #endif
 
+/* func_8012A964_ovl3 - name: drawCentredText(gfx, key, x, y, flags)
+ *
+ * Draws text key in a 48 by 16 box centred on (x, y), fitted to 0x78 or 0x50 pixels (bit 0x8000 of flags).
+ *
+ * Worth knowing:
+ *   - No C file calls it (inferred).
+ */
 void func_8012A964_ovl3(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     Range x;
     Range y;

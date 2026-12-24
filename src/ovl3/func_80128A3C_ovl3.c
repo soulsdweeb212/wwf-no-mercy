@@ -106,6 +106,12 @@ void func_80128800_ovl3(Gfx **, Part *, s32, s32);
 Item *func_801288B4_ovl3(ItemList *, s32);
 void func_801288F8_ovl3(Gfx **, Part *);
 
+/* func_80128A3C_ovl3 - name: drawChoicePart(gfx, part, index)
+ *
+ * Draws an option of row index of D_8014F7AC (inferred: a setting with a list of values in D_8014F664): its back,
+ * its arrows when it has several values, its name (a character), and its value: a character, the name of the item
+ * func_801288B4_ovl3 finds, or a number.
+ */
 void func_80128A3C_ovl3(Gfx **arg0, Part *arg1, s32 arg2) {
     Range x;
     Range y;

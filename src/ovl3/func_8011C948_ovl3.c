@@ -22,6 +22,11 @@ u32 func_80034AE0(void *);
 #endif
 void func_8011BF8C_ovl3(Vtx *, s32, s32, s32, s32, s32, s32, s32, s32);
 
+/* func_8011C948_ovl3 - name: drawQuad(gfx, x0, y0, x1, y1, s0, t0, s1, t1)
+ *
+ * Draws one quadrangle from (x0, y0) to (x1, y1) with texture coordinates (s0, t0) to (s1, t1), from four vertices of
+ * the vertex buffer (func_8011BF8C_ovl3).
+ */
 void func_8011C948_ovl3(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
     Gfx *g = *arg0;
 

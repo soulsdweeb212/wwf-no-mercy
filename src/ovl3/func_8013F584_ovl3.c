@@ -115,6 +115,22 @@ extern Pad D_80106638;
 extern s16 D_800457A4;
 extern s32 D_8015B9E0;
 
+/* func_8013F584_ovl3 - name: runOptionsMenu()
+ *
+ * One frame of the menu D_80159950 (inferred: options): on the entries from 8 on, moves the cursor
+ * (func_8010BE34_ovl3) or acts on A or Start (0x9000: 0x61C back, 0x627 to state 0x15, 0x628 to screen 0x75) or B
+ * (0x4000: back); on the others, Start (0x1000) goes on. Returns the next menu state, 0x12 to stay.
+ *
+ * Terms:
+ *   buttons   D_80106638, overlay 1's record of the controller that drives the menus: pressed (+0x06) and the
+ *             presses with key repeat (+0x08).
+ *   screen   one of the menus' 0x2B screens, each with a 0x138-byte menu record in D_80158360; D_800457A4 is the one
+ *            shown.
+ *   menu     one of overlay 3's 0x138-byte menu records (in D_80158360 and on, one for each screen): +0x4 the entry the
+ *            cursor is on, +0x14 the address of its entries.
+ *   entry    one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0 hides
+ *            it), +0x60 what it shows.
+ */
 s32 func_8013F584_ovl3(void) {
     s32 ret;
     s32 last;

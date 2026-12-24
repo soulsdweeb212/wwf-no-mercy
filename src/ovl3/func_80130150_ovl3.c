@@ -111,6 +111,18 @@ extern Part *D_80158FA4;
 s32 func_801091F0_ovl3(void);
 #endif
 
+/* func_80130150_ovl3 - name: layOutMatchSides(keepX)
+ *
+ * Lays out the menu at D_80158FA4: entry 0 as a heading (text 0x1200) at x = match settings +0x11A (set to 0x168
+ * unless keepX), then two columns of up to 8 entries, D_800A10E4 +0x18 and +0x1C of them (inferred: the two sides),
+ * texts 0x1300 + n (+0x80 for the second column), the rest hidden. Resets +0x116 to 0 and +0x118 to -1.
+ *
+ * Terms:
+ *   menu   one of overlay 3's 0x138-byte menu records (in D_80158360 and on, one for each screen): +0x4 the entry the
+ *          cursor is on, +0x14 the address of its entries.
+ *   entry  one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0 hides
+ *          it), +0x60 what it shows.
+ */
 void func_80130150_ovl3(s32 arg0) {
     Part *p = D_80158FA4;
     s32 count[2];

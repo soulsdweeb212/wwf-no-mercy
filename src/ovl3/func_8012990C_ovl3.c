@@ -52,6 +52,11 @@ s32 func_800DF3BC_ovl1(s32, s32);
 void func_8011BD60_ovl3(Gfx *, s32, s32);
 void func_80122D88_ovl3(Gfx **, s32, Range *, Range *);
 
+/* func_8012990C_ovl3 - name: drawMoveCellBack(gfx, part, kind, offsetY, flags)
+ *
+ * Draws the back of a cell of the move lists by kind 0x5800 to 0x5B00 (pictures 0x4D, 0x4F, 0x50, 0x51 over the
+ * box's points 12 to 15, 0 to 11 or 5 to 11), lit unless bit 1 of flags.
+ */
 void func_8012990C_ovl3(Gfx **arg0, Part *arg1, s32 arg2, s32 arg3, s32 arg4) {
     Range x;
     Range y;

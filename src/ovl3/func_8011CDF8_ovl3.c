@@ -15,6 +15,10 @@ typedef struct {
     s16 unk10;
 } Tex;
 
+/* func_8011CDF8_ovl3 - name: alignTextRangeRight(slot, x, width)
+ *
+ * As func_8011CD58_ovl3, but moves only x's min: the text keeps its right edge.
+ */
 #ifdef TARGET_PC
 /* PC: the text's entry is port_decls.h's TextSlot (Tex on the N64, which reads only the width at +0x10, signed: lh).
  * TextSlot's width is a u16, so the PC reads it as s16 as the N64 does. */

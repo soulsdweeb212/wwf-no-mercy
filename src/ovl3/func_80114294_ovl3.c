@@ -27,6 +27,12 @@ extern u8 D_F3748[];
 extern u8 D_F3780[];
 #endif
 
+/* func_80114294_ovl3 - name: drawPictureRect(gfx, id, x0, y0, x1, y1, alpha)
+ *
+ * Draws picture id (func_800E06D8_ovl1 loads it) stretched over (x0, y0) to (x1, y1) at alpha, with overlay 1's lists
+ * at 0x800F3780 and 0x800F3748 (the C names them by their physical addresses, D_F3780 and D_F3748) and its four
+ * vertices; picture 0x45A0 also gets the colour 0x270055 (inferred: a tint).
+ */
 void func_80114294_ovl3(Gfx **arg0, u16 id, s32 x0, s32 y0, s32 x1, s32 y1, u8 alpha) {
     Gfx *g = *arg0;
     Tex *tex;

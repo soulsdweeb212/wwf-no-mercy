@@ -111,6 +111,17 @@ u16 func_80133B34_ovl3(void);
 s32 func_80133C44_ovl3(void);
 void func_801337A8_ovl3(s32);
 
+/* func_80133DF8_ovl3 - name: openFieldsMenu()
+ *
+ * Decides from the game mode and D_80158157 whether to load the fields (selectFieldsOfRules) or clear them, copies
+ * them to D_80091CA0 + 8, and fills the entries at D_80159D0C from list func_80133B34_ovl3() >> 8 of D_80150D0C
+ * (the rest of the 9 get flag 2). Then sets D_80159CFC to 0 and D_80158168 to fieldsMenuAllowed().
+ *
+ * Terms:
+ *   game mode  func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ *   entry      one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0
+ *              hides it), +0x60 what it shows.
+ */
 void func_80133DF8_ovl3(void) {
     s32 kind = 0;
     s32 i;

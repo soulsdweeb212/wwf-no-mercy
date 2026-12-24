@@ -36,6 +36,15 @@ void func_800DAC40_ovl1(s32, Range *, Range *);
 void func_8011BF68_ovl3(Vtx *, s32, s32, s32, s32);
 #endif
 
+/* func_8011E83C_ovl3 - name: setFrameVertices(gfx, box, frame)
+ *
+ * Grows the box by 4 on each side and by func_800DAC40_ovl1's steps at frame, and writes a G_VTX of 16 vertices: a
+ * 4 by 4 grid whose inner lines lie 12 pixels inside the edges, with texture coordinates from D_8014FCC8 (a frame
+ * drawn in nine pieces).
+ *
+ * Terms:
+ *   box   two ranges, y first, then x.
+ */
 void func_8011E83C_ovl3(Gfx **arg0, Box *arg1, s32 arg2) {
     s32 pos[2][4];
     Gfx *g;

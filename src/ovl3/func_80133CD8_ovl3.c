@@ -78,6 +78,21 @@ s32 func_8003D7C0(s32);
 #endif
 s16 func_8010BE34_ovl3(Menu *, s32);
 
+/* func_80133CD8_ovl3 - name: markPairPickEntries()
+ *
+ * Unpacks the pair picks (func_800E3664_ovl1) and marks the 8 entries of the menu D_80159E30: entries 0 to 6 by
+ * whether group i is set and has bit 1 clear (flag 8), entry 7 hidden when the text of wrestler 0xC00 is empty.
+ * Puts the cursor on entry 0.
+ *
+ * Terms:
+ *   menu   one of overlay 3's 0x138-byte menu records (in D_80158360 and on, one for each screen): +0x4 the entry the
+ *          cursor is on, +0x14 the address of its entries.
+ *   entry  one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0 hides
+ *          it), +0x60 what it shows.
+ *
+ * Worth knowing:
+ *   - func_8003D7C0 counts a text's characters (its definition takes s8 *).
+ */
 #ifdef TARGET_PC
 /* PC: the same steps, with the seven groups of D_800A3E48 in a loop of their own and entry 7's test of the text after
  * it: the N64 loop runs to 8 and takes i == 7 apart inside, so the tools would see unk68[7], one group past the

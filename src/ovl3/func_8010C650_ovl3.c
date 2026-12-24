@@ -14,6 +14,11 @@ s32 func_801373E4_ovl3(s32);
 s32 func_801370FC_ovl3(s32);
 s32 func_8010A908_ovl3(s32);
 
+/* func_8010C650_ovl3 - name: countChoosable(kind)
+ *
+ * How many wrestlers of kind (D_800A99B4[kind]'s count, each by func_8000AEC8(kind, i)) pass func_801373E4_ovl3 and
+ * func_801370FC_ovl3 and have a place (func_8010A908_ovl3 not negative).
+ */
 s32 func_8010C650_ovl3(s32 arg0) {
     s32 i;
     s32 n = 0;

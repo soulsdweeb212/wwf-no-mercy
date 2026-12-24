@@ -31,6 +31,12 @@ Img *func_800DF3BC_ovl1(u8 *, s32);
 extern u8 D_F3748[];
 #endif
 
+/* func_801158A8_ovl3 - name: drawTextSqueezed(gfx, text, x, y, maxWidth, flags)
+ *
+ * Draws text through overlay 1's cache (func_800DF3BC_ovl1) at (x, y), centred, right-aligned (flag 0x10) or
+ * left-aligned (0x20), squeezed to 22 pixels a line of 15 when flag 1 or 2 is set or when it is wider than maxWidth;
+ * flag 0x80 colours it. Returns the width it took, 0 for no text.
+ */
 #ifdef TARGET_PC
 /* PC: overlay 1 takes the text as a MenuKey and hands back its TextSlot, whose numbers are read by their names (the N64
  * loads the width signed, lh; a text's width is far below 0x8000, so the u16 field gives the same number); the list's

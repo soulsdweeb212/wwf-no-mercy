@@ -43,6 +43,16 @@ s32 func_801091F0_ovl3(void);
 #endif
 void func_800E4420_ovl1(void);
 
+/* func_8010D874_ovl3 - name: resetMatchChoices(how)
+ *
+ * how 3 or more: clears the menus' six choices D_80158154 (with how 4, choice 3 becomes 0) and D_800AA050 + 0x34;
+ * how 0: loads the saved defaults (func_800E4420_ovl1); how 1 or 2: picks the row of defaults D_801582C8[i] (into
+ * D_8015B928) for the game mode and rule flags, then goes on as its code does.
+ *
+ * Terms:
+ *   game mode   func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ *   rule flags  the s32 at D_800A9478 + 0x104; bit 1 (2) is read as two slots a side, a team match (inferred).
+ */
 void func_8010D874_ovl3(s32 arg0) {
     s32 i;
     s32 flags;

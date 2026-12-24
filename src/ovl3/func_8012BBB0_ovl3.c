@@ -72,6 +72,12 @@ s32 func_8011D894_ovl3(Gfx **, Vtx *, s32, s32 *, s32 *, s32, u8, s32);
 #endif
 void func_80122D88_ovl3(Gfx **, s32, Range *, Range *);
 
+/* func_8012BBB0_ovl3 - name: drawMatchPictures(gfx, box, match, alpha)
+ *
+ * Draws a match's pictures (inferred): by the kind of match +0xE, its wrestlers' small pictures (func_8000AB9C +
+ * 0x45B3) in the cells of the kind's table, the winner marked by the result +0x1E, and for some kinds the belt or
+ * picture 0x4855 or 0x4857.
+ */
 void func_8012BBB0_ovl3(Gfx **arg0, Pos *arg1, Team *arg2, s32 arg3) {
     Range x;
     Range y;

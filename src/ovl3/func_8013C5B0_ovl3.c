@@ -31,7 +31,13 @@ s32 func_8000AEE8(s32, s32);
 #endif
 s32 func_80137160_ovl3(s32);
 
-/* fills D_800F6130 with the known wrestlers, sorted by the arg0'th key (and the ones before it) */
+/* func_8013C5B0_ovl3 - name: sortKnownWrestlers(key)
+ *
+ * Fills D_800F6130 with the numbers of the wrestlers that func_80137160_ovl3 accepts, from the 12 groups of
+ * D_800A99B4 (func_8000AEC8 and func_8000AEE8 give a member's id and number), and sorts them, largest first, by the
+ * keys of their rows in D_800F612C (0xA bytes a row): key 1 sorts by +6, 2 by +0, 3 by +8, each pass up to key.
+ * Returns how many there are.
+ */
 s32 func_8013C5B0_ovl3(s32 arg0) {
     s32 i;
     s32 j;

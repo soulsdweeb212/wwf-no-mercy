@@ -47,6 +47,16 @@ typedef struct {
 void func_8011BD60_ovl3(Gfx *, s32, s32);
 void func_8011E2B4_ovl3(Gfx **, s32, s32, s32, Range *, Range *);
 
+/* func_8011E624_ovl3 - name: drawPartScrollBar(gfx, part)
+ *
+ * Draws a part's scroll bar (func_8011E2B4_ovl3) in its first two points: first +0x61, shown +0x62's low byte, total
+ * its high byte.
+ *
+ * Terms:
+ *   part  one thing on a menu screen, a 0x88-byte entry that func_80106B14_ovl3 hands to a drawing function by its kind
+ *         (+0x60's high byte): +0x54 its frame count, +0x56 its opacity, +0x57 its highlight, +0x68 the address of a
+ *         record whose +0x4 is the part's box (its points: x, y, s, t, an s16 each).
+ */
 void func_8011E624_ovl3(Gfx **arg0, Obj *arg1) {
     Range x;
     Range y;

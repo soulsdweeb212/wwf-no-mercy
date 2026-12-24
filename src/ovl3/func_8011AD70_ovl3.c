@@ -29,6 +29,18 @@ void func_80035D50(Mtx *, f32, f32, f32, f32, f32, f32, f32);
 void func_80038B20(Mtx *, f32, f32, f32, f32 *, f32 *, f32 *);
 #endif
 
+/* func_8011AD70_ovl3 - name: placeMenuWrestler(index, state)
+ *
+ * When state's low four bits are 0, puts menu wrestler `index` at its first place in D_80105B18 (two places of 8 bytes
+ * for each wrestler: x, y, z, angle), as seen from the camera point (D_80105B48, D_80105B4A, D_80105B4C): its position
+ * (+0x254) and its angle (+0x260, the place's angle less 0x200).
+ *
+ * Terms:
+ *   menu wrestler   one of the 0x318-byte records at D_80106128 (overlay 1).
+ *
+ * Worth knowing:
+ *   - func_8011B47C_ovl3 passes D_801066DC, func_8011B190_ovl3 passes 0.
+ */
 void func_8011AD70_ovl3(s32 arg0, s32 arg1) {
     Man *man = &D_80106128[arg0];
     f32 v[3];

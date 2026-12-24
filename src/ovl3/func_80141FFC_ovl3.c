@@ -24,6 +24,11 @@ extern u8 D_80105A00[];
 extern s8 D_801064E0[];
 extern u8 D_8014E3DC[];
 
+/* func_80141FFC_ovl3 - name: buildFigureParts()
+ *
+ * Fills overlay 1's figure parts (func_800E6DDC_ovl1(0), 0x3F bytes) from the 13 rows of the parts table: each
+ * part's choice (D_80105A00) and its one or two colours (D_801064E0, by D_8014E3DC). Sets D_801064E0[0x1B] to 2.
+ */
 void func_80141FFC_ovl3(void) {
     u8 *parts = func_800E6DDC_ovl1(0);
     s8 colours[2]; // unused; the ROM's frame has these 8 bytes

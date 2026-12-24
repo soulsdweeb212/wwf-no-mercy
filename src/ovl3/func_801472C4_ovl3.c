@@ -66,8 +66,26 @@ extern s32 D_80150EF0[];
 extern s32 D_80150F70[];
 extern Pos *D_80151070[];
 
-/* draws the bracket line of the current match while it grows (0.03125 = 1 / 32); arg4 and arg16 are unused, i and side stay unset when
-   the player has no line left, n for other values of arg10 */
+/* func_801472C4_ovl3 - name: drawBracketStep(gfx, vtx, a, b, unused, leftLines, rightLines, leftPaths, rightPaths,
+ *                                            matches, button, match, leftAcross, leftDown, rightAcross, rightDown,
+ *                                            info, step)
+ *
+ * Draws one step of the bracket line that grows for the current match (inferred; func_80146AF0_ovl3 calls it each
+ * frame while it grows). It takes n, the entrant that moves on, from matches[match] (+0x0 when button is 1, +0x4 when
+ * 2), writes it into the next match (matches[match] +0xC, into its +0x0 or +0x4 by +0x10) and keeps it at +0x8. Then
+ * it finds that entrant's next line, in the left half (leftLines, leftPaths; always when b is at least a, else for n
+ * below b) or in the right half (entrant n - b), and draws it as two quads of four vertices with G_VTX, combine and
+ * G_TRI2 commands, in the colours
+ * D_80150EF0 (kinds 0 and 1) or D_80150F70 (2 and 3), drawn out to (step - 0x20) / 32 (kinds 0 and 1) or step / 32
+ * (kinds 2 and 3) of its length (0.03125 = 1 / 32). The path's first or second line is taken by step below or from
+ * 0x20. Nothing is drawn when matches[match] +0xC is -1 and a is above b.
+ *
+ * Worth knowing:
+ *   - unused and info are not read (the file's older comment).
+ *   - When the entrant has no line left, i and side stay unset, and n stays unset for a button other than 1 or 2: the
+ *     code then reads whatever they held (the file's older comment).
+ *   - The parameters' names are inferred from func_80146AF0_ovl3's call (D_80151558 to D_80151568).
+ */
 void func_801472C4_ovl3(Gfx **arg0, Vtx **arg1, s32 arg2, s32 arg3, s32 arg4, Ent *arg5, Ent *arg6, Count *arg7, Count *arg8, Node *arg9, s32 arg10, s32 arg11, Pos (*arg12)[8], Pos (*arg13)[8], Pos (*arg14)[8], Pos (*arg15)[8], void *arg16, s32 arg17) {
     Gfx *g = *arg0;
     Vtx *v = *arg1;

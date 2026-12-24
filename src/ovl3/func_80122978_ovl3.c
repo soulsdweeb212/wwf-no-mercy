@@ -33,6 +33,21 @@ void func_800DAC40_ovl1(s32, Range *, Range *);
 void func_8011CE80_ovl3(s32 *, s32, Range *, Range *, s32, s32);
 #endif
 
+/* func_80122978_ovl3 - name: drawTextInPartBox(gfx, part, box, text, flags, frame)
+ *
+ * Draws a text (func_800DF3BC_ovl1 with flags & 0xFFF0) in the box of the first two points, grown by func_800DAC40_ovl1
+ * at frame, as wide as the second point's s (the first's when 0; 14/24 of it for flags with 4 and without 0x8000),
+ * centred (flag 1) or right-aligned (flag 2).
+ *
+ * Terms:
+ *   part  one thing on a menu screen, a 0x88-byte entry that func_80106B14_ovl3 hands to a drawing function by its kind
+ *         (+0x60's high byte): +0x54 its frame count, +0x56 its opacity, +0x57 its highlight, +0x68 the address of a
+ *         record whose +0x4 is the part's box (its points: x, y, s, t, an s16 each).
+ *
+ * Worth knowing:
+ *   - The part is not read.
+ *   - func_80122ABC_ovl3 passes a character's text (func_800DD740_ovl1) as the key.
+ */
 #ifdef TARGET_PC
 /* PC: the types of port_decls.h: the cursor is a Gfx **, the box is MenuPoints (Box on the N64: +0x0, +0x2 the first
  * corner, +0x4 its s; +0x8, +0xA the second, +0xC its s), the text a MenuKey and its entry its TextSlot, where the

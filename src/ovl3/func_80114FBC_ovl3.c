@@ -98,6 +98,17 @@ s32 func_801091F0_ovl3(void);
 void func_80113DB4_ovl3(Gfx **, Vtx *, u16, s32, s32, s32, s32, s32, s32, u8);
 void func_80114294_ovl3(Gfx **, u16, s32, s32, s32, s32, u8);
 
+/* func_80114FBC_ovl3 - name: drawSlotBoxes(gfx, vtx, layout, count, boxes, pictures, names, marks)
+ *
+ * Draws count slots of the match (D_800A9478 +0x128): a box each, and for a slot with a wrestler his picture, a mark
+ * when he is the current record's (D_800A3E48), and his name (func_8000A888); an empty slot shows its number or side
+ * mark, and the slot being chosen (D_800BD948) the selected entry's wrestler with a pulsing frame. layout 0 or more
+ * adds its box D_8014A4E4[layout] and the pictures of that layout (0x45AE, 0x45AF, 0x45B0).
+ *
+ * Terms:
+ *   entry  one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0 hides
+ *          it), +0x60 what it shows.
+ */
 void func_80114FBC_ovl3(Gfx **arg0, Vtx *arg1, s8 arg2, s8 arg3, Rect *arg4, Rect *arg5, Rect *arg6, Rect *arg7) {
     Gfx *g = *arg0;
     Menu *m = &D_80158360[D_800457A4];

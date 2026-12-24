@@ -95,6 +95,19 @@ extern s8 D_800A5710;
 extern S800A4480 D_800A4480;
 #endif
 
+/* func_801196E8_ovl3 - name: drawCareerScreen(gfx)
+ *
+ * Draws three lines of a career's names (inferred): for each, a bar of D_F3748 from x - 10 to 480, the picture 0x4846
+ * and the line's label picture (D_8014A694), and the name: D_80158170[0]'s first text (+0), its second (+0x16), or
+ * the name of wrestler D_80158170[0].unk2C (func_8000BBF0). Then the picture 0x4847, two 16 by 16 pictures
+ * (D_8014A69C at D_8014A6A0), and a row of 15 marks (picture 0x4858): the one at D_800A4480's +0x1290 with its name
+ * (func_801131CC_ovl3), those before it small, those after it at half opacity beyond D_80158170[0].unk2D.
+ *
+ * Worth knowing:
+ *   - func_8000BBF0 takes an int; this file declares its parameter a u8.
+ *   - func_801131CC_ovl3 returns the address of a text; this file declares it as returning an s32.
+ *   - "Career" is the file's own name for D_80158170's records; its meaning is inferred.
+ */
 void func_801196E8_ovl3(Gfx **arg0) {
     Gfx *g;
 #ifdef TARGET_PC

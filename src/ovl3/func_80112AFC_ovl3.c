@@ -11,6 +11,20 @@ void func_80112ABC_ovl3(u8 *, s32);
 #endif
 extern u8 D_801488B8[];
 
+/* func_80112AFC_ovl3 - name: cachedName26(name)
+ *
+ * As func_80112A4C_ovl3 with kind 0x1A: the text cache's copy of name, filled by func_80112ABC_ovl3 (D_80148B84 and
+ * the name) when new; a full cache gives D_801488B8.
+ *
+ * Terms:
+ *   text cache  the main program's 40 entries of 0x58 bytes (func_80008184): a text kept under a pair of numbers; a new
+ *               entry starts with the byte 0xFF, so its caller fills it once.
+ *
+ * Worth knowing:
+ *   - The C takes the name as an s32; the asm passes it on (from s1, the saved a0) as func_80112ABC_ovl3's second
+ *     argument, which that function copies as a text. So it is the name's address.
+ *   - No C file of the tree calls it (a table of the ROM's data may) (inferred).
+ */
 #ifdef TARGET_PC
 /* PC: the N64's s32 parameter holds the address of a name: it goes to func_80112ABC_ovl3 as the name to copy (a1, from
  * s1, the saved a0). The PC takes it as a pointer, and gives the cache func_80008184 the address's low 32 bits as its

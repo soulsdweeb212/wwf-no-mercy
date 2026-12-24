@@ -39,6 +39,20 @@ s32 func_8010A908_ovl3(s32);
 s32 func_80137064_ovl3(s32);
 s32 func_80137318_ovl3(s32, s32);
 
+/* func_8010A9E8_ovl3 - name: pickRandomWrestler()
+ *
+ * Picks a wrestler at random (func_80036110() % 65, its id by func_8000AE38) until one of a kind below 0xC passes the
+ * five tests func_801371EC_ovl3, func_801373E4_ovl3, func_801370FC_ovl3, func_8010A908_ovl3 and func_80137064_ovl3
+ * (inferred: the wrestler is open and may be chosen), sets D_800A9478 + 0x10C to his place in his kind's list
+ * (func_80137318_ovl3) and + 0x10E to his kind, and returns the screen to show: the other of 0x1A and 0x1B when the
+ * kind changed (both lists start from the top, the current at entry 0xA), else the current one at his place.
+ *
+ * Terms:
+ *   screen  one of the menus' 0x2B screens, each with a 0x138-byte menu record in D_80158360; D_800457A4 is the one
+ *           shown.
+ *   entry   one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0 hides
+ *           it), +0x60 what it shows.
+ */
 s32 func_8010A9E8_ovl3(void) {
     s32 r = D_800457A4;
     s32 id;

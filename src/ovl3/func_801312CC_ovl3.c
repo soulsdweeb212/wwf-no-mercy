@@ -134,6 +134,18 @@ void func_80130814_ovl3(void);
 s32 func_80130E98_ovl3(s32);
 s32 func_801310C8_ovl3(Part *);
 
+/* func_801312CC_ovl3 - name: updateMatchSidesMenu(buttons)
+ *
+ * One frame of the menu D_80158F90: up (0x800) and down (0x400) step the pairing (stepPairing) or, on the entry
+ * whose item is 0x44B, the chosen slot +0x116 through the two sides; other buttons go to func_801310C8_ovl3. Returns
+ * its result, or -1.
+ *
+ * Terms:
+ *   menu   one of overlay 3's 0x138-byte menu records (in D_80158360 and on, one for each screen): +0x4 the entry the
+ *          cursor is on, +0x14 the address of its entries.
+ *   entry  one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0 hides
+ *          it), +0x60 what it shows.
+ */
 s32 func_801312CC_ovl3(s32 arg0) {
     Menu *m = &D_80158F90;
     Part *part = &m->unk14[m->unk4];

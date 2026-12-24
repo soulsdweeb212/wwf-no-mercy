@@ -18,6 +18,10 @@ extern s32 D_8015B898;
 extern s32 D_8015B924;
 #endif
 
+/* func_80140D08_ovl3 - name: closeWrestlerEditor()
+ *
+ * Frees the five heap blocks of the wrestler editor (func_80140A90_ovl3) and D_80105A18, and clears their pointers.
+ */
 void func_80140D08_ovl3(void) {
     func_8000093C(D_80106618);
     D_80106618 = 0;

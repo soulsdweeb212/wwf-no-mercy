@@ -311,6 +311,28 @@ void func_80146610_ovl3(s32);
 #define SET4(v) D_801064B0[0] = D_801064B0[1] = D_801064B0[2] = D_801064B0[3] = (v)
 #define SETALL(v) D_801056E0 = SET4(v)
 
+/* func_80111158_ovl3 - name: menusInput()
+ *
+ * The menus' logic for one frame (func_80108C54_ovl3 calls it, before func_80117A84_ovl3 builds the picture). It shows
+ * or hides overlay 3's model scenes (func_80146610_ovl3, func_801463F0_ovl3), draws the two counters at the top right
+ * (func_800DD668_ovl1 with D_8015832C and D_800BD930 +0x18), runs the menus' common steps (func_8010F194_ovl3,
+ * func_8010F3FC_ovl3), and hands the frame to overlay 1's save menu while D_800A84F0 +0x23C is set. Then, for the
+ * selected entry of the screen D_800457A4: the screen's own work, the hint and the buttons (func_80110504_ovl3,
+ * func_80110C20_ovl3), the entry's value when it changes with left and right, and, when a new screen is chosen, what
+ * leaving the old screen and entering the new one needs (large switches by screen, which set the rule flags, the
+ * slots of the four wrestlers D_801064B0 and the requests D_8015B9E0).
+ *
+ * Terms:
+ *   rule flags  the s32 at D_800A9478 + 0x104; bit 1 (2) is read as two slots a side, a team match (inferred).
+ *   screen      one of the menus' 0x2B screens, each with a 0x138-byte menu record in D_80158360; D_800457A4 is the one
+ *               shown.
+ *   entry       one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0
+ *               hides it), +0x60 what it shows.
+ *
+ * Worth knowing:
+ *   - Its last step passes D_8015B9E0 to func_800173C0 (inferred: a sound to play).
+ *   - The names are inferred from the calls; the screens' meanings are not shown here.
+ */
 void func_80111158_ovl3(void) {
     Menu *m;
     Menu *q;

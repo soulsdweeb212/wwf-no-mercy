@@ -320,6 +320,24 @@ s32 func_80144BB8_ovl3(void);
 
 #define CLEAR_PICKS() D_801064B0[0] = D_801064B0[1] = D_801064B0[2] = D_801064B0[3] = -1
 
+/* func_8010DAF8_ovl3 - name: runEntryCode(screen, code, entry)
+ *
+ * Runs an entry's code, the 0x4xx codes of the menus (some eighty cases): sets the game mode and rules for a kind of
+ * match, starts overlay 1's run or create-a-wrestler, saves and loads, and so on. Returns the next screen, or another
+ * 0x4xx code to run next (func_8010F0A8_ovl3 runs them until one is not), or 0x200 to go back.
+ *
+ * Terms:
+ *   game mode   func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ *   back stack  D_80158218, up to 0x40 halfwords (a screen in the low byte, its chosen entry in the high byte),
+ *               D_8015832C the number on it; func_8010B5D4_ovl3 pushes, func_8010B66C_ovl3 pops.
+ *   entry       one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0
+ *               hides it), +0x60 what it shows.
+ *
+ * Worth knowing:
+ *   - MENU_BACK takes one screen off the back stack; CLEAR_PICKS empties the four wrestlers on screen.
+ *   - Case 0x438 tests func_80142B48_ovl3's result, which its N64 definition leaves in v0.
+ *   - It calls bcopy without a declaration.
+ */
 s32 func_8010DAF8_ovl3(Menu *menu, s32 id, Part *part) {
     s32 r = D_800457A4;
     s32 code = -1;

@@ -9,6 +9,11 @@ typedef struct Vtx {
     s16 unkA;
 } Vtx;
 
+/* func_8011BF68_ovl3 - name: setVertex(vertex, x, y, s, t)
+ *
+ * Sets one of the menus' vertices: x, y, z 0, and texture coordinates s and t in whole texels (stored << 5, the
+ * vertex's 10.5 fixed point). Its colour is left as it is.
+ */
 #ifdef TARGET_PC
 /* PC: the vertex comes as void *, as port_decls.h declares it: each caller has a view of its own of the menus' 16-byte
  * vertices. */

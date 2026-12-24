@@ -59,6 +59,11 @@ void func_8012C85C_ovl3(s32 *, Obj *, s32, s32);
 void func_8011E2B4_ovl3(s32 *, s32, s32, s32, Range *, Range *);
 #endif
 
+/* func_801211D4_ovl3 - name: drawEntryList(gfx, part)
+ *
+ * Draws up to four entries from +0x61 on (func_8012C85C_ovl3, those whose word in D_800BD4D0's rows at +0xDA is not
+ * 0) and, for five or more (+0x62), a scroll bar.
+ */
 #ifdef TARGET_PC
 /* PC: the cursor is a Gfx * (pc_rules 3.12), an s32 on the N64 (the functions it calls write a whole pointer through &g). */
 void func_801211D4_ovl3(Gfx **arg0, Obj *arg1) {

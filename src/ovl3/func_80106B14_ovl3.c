@@ -86,6 +86,22 @@ void func_80123588_ovl3(Gfx **, Part *, s32);
 void func_8012412C_ovl3(Gfx **, Part *, s32);
 void func_801232A4_ovl3(Gfx **, Part *, s32);
 
+/* func_80106B14_ovl3 - name: drawMenuEntry(gfx, entry, x, y)
+ *
+ * Draws one entry of a screen into the display list at *gfx, by its kind (the high byte of its +0x60): a function of
+ * its own for each of some fifty kinds (texts, pictures, numbers, frames), nothing for a few, and for any other kind
+ * its box (the row at its +0x68, field +4) with the picture D_80147F60[+0x60] (func_8011C8C0_ovl3). Kinds 0xF0 to
+ * 0xF3 draw a character's text in the entry's box (func_80122ABC_ovl3), with the pairs of D_80148494 below code 0xF0CE.
+ * Unless the kind drew its own end, it then calls the entry's display list (the row's field +0), if any.
+ *
+ * Terms:
+ *   entry  one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0 hides
+ *          it), +0x60 what it shows.
+ *
+ * Worth knowing:
+ *   - x and y are passed on only to the kind 0x30 (func_8011DCC4_ovl3).
+ *   - The low byte of +0x60 goes to many of the kinds' functions as a number of their own.
+ */
 void func_80106B14_ovl3(Gfx **arg0, Part *part, s32 arg2, s32 arg3) {
     Gfx *g = *arg0;
     s32 k = part->unk60 & 0xFF;

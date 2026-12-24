@@ -145,6 +145,22 @@ void func_80122D88_ovl3(Gfx **, s32, Range *, Range *);
 void func_80122FBC_ovl3(Gfx **, Part *, Pos *);
 s32 func_801240AC_ovl3(void);
 
+/* func_80123588_ovl3 - name: drawTagTeamPart(gfx, part, index)
+ *
+ * Draws one part of the tag team screens (inferred), by the part's code:
+ *   0x8518, 0x8519  the team's three frames (picture 0x458D), then for 0x8518 its picture (D_801480FC, or 0x4627 and
+ *                   0x4626 for the first team's special cases) and text 0x4629; for 0x8519 a bar of
+ *                   func_800ECCF4_ovl1's length and that length * 10 as a number;
+ *   0x851A          each wrestler's small picture (func_8000AB9C + 0x45B3) on a glow (picture 0x459A);
+ *   0x851B          each wrestler's name (func_8000A830);
+ *   others          the picture of row index of D_80147F82.
+ * The team is func_801240AC_ovl3's index into the seven pairs of D_800A3E48 + 0x68.
+ *
+ * Terms:
+ *   part  one thing on a menu screen, a 0x88-byte entry that func_80106B14_ovl3 hands to a drawing function by its kind
+ *         (+0x60's high byte): +0x54 its frame count, +0x56 its opacity, +0x57 its highlight, +0x68 the address of a
+ *         record whose +0x4 is the part's box (its points: x, y, s, t, an s16 each).
+ */
 void func_80123588_ovl3(Gfx **arg0, Part *arg1, s32 arg2) {
     Range x;
     Range y;

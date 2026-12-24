@@ -45,7 +45,23 @@ extern s32 D_80150EF0[];
 extern s32 D_80150F70[];
 extern Pos *D_80151070[];
 
-/* color, base and kind are not set when unk10 > 3; arg5 and arg7 are unused */
+/* func_80146800_ovl3 - name: drawBracketLines(gfx, vtx, lines, across, down, half, lit, info)
+ *
+ * Writes the lines of one half of a tournament bracket (inferred): for each line record of lines, until one whose
+ * +0x13 is not 1, two quads of four vertices taken from *vtx, each with a G_VTX, a combine mode and a G_TRI2 command.
+ * A line of kind 0 or 1 (+0x10) takes its corners from across[+0x11] and its colours from D_80150DF0; kind 2 or 3
+ * from down[+0x11] and D_80150E70. With bit 0 of lit and the line's +0x12 set it takes the second colours instead
+ * (D_80150EF0, D_80150F70; inferred: the path already played). The corners are moved by D_80151070[kind] and by the
+ * line's own ends (+0x0, +0x4 and +0x8, +0xC).
+ *
+ * Worth knowing:
+ *   - half (0 or 1 from func_80146690_ovl3) and info are not read.
+ *   - A kind above 3 leaves the colours, the corners and the direction unset (the file's older comment): the code
+ *     then reads whatever they held.
+ *   - That kinds 0 and 1 run across and 2 and 3 down is inferred: func_801472C4_ovl3 grows lines of kinds 0 and 1
+ *     along x and of kinds 2 and 3 along y.
+ *   - Overlay 4 uses 0x80150DF0 for a variable of its own (inferred: the two overlays are never loaded together).
+ */
 void func_80146800_ovl3(Gfx **arg0, Vtx **arg1, Ent *arg2, Pos (*arg3)[8], Pos (*arg4)[8], s32 arg5, s32 arg6, void *arg7) {
     Gfx *g = *arg0;
     Vtx *v = *arg1;

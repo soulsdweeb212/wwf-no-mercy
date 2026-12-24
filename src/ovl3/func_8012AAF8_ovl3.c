@@ -98,6 +98,16 @@ void func_8011C004_ovl3(Vtx *, Range *, Range *, s32, s32, s32, s32);
 void func_80122FBC_ovl3(Gfx **, Part *, Pos *);
 void func_8012AA4C_ovl3(Spot *, Range *, Range *, s32);
 
+/* func_8012AAF8_ovl3 - name: drawScoreDigits(gfx, part)
+ *
+ * Draws a row of up to seven picture cells (picture D_80147F78) by the row of D_8014F8C8 that D_8014FA0C names for
+ * the part's +0x61 (inferred: a score in digits); one wide cell when the row's first is 5 or more.
+ *
+ * Terms:
+ *   part  one thing on a menu screen, a 0x88-byte entry that func_80106B14_ovl3 hands to a drawing function by its kind
+ *         (+0x60's high byte): +0x54 its frame count, +0x56 its opacity, +0x57 its highlight, +0x68 the address of a
+ *         record whose +0x4 is the part's box (its points: x, y, s, t, an s16 each).
+ */
 void func_8012AAF8_ovl3(Gfx **arg0, Part *arg1) {
     Range a; /* a and b are not used: 0x10 bytes of the stack frame in the ROM */
     Range b;

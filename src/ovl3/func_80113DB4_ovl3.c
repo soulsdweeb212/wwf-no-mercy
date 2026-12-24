@@ -102,6 +102,16 @@ s32 func_800DE954_ovl1(u16 *, s32, f32);
 void func_800DE8F8_ovl1(Vtx *, s32);
 void func_80113D98_ovl3(Vtx *, u8);
 
+/* func_80113DB4_ovl3 - name: drawPictureQuad(gfx, vtx, id, palette, x0, y0, x1, y1, shade, alpha)
+ *
+ * Draws picture id (4-bit, func_800E0680_ovl1) on the four vertices vtx between (x0, y0) and (x1, y1), with palette
+ * row palette of D_800F39C0 and shade and alpha set into the vertices first (func_800DE8F8_ovl1, func_80113D98_ovl3).
+ * Draws nothing for a missing picture.
+ *
+ * Worth knowing:
+ *   - It calls func_800DE954_ovl1 on the picture's palette with 0 as its second argument, so the palette is not
+ *     changed, and drops the answer: no effect (the scale 1/3, 1/2 for picture 0x45A1, goes unused).
+ */
 void func_80113DB4_ovl3(Gfx **arg0, Vtx *arg1, u16 arg2, s32 arg3, s32 x0, s32 y0, s32 x1, s32 y1, s32 arg8, u8 alpha) {
     s32 x[4]; /* x and y are not used; the ROM keeps their 0x20 bytes of stack */
     s32 y[4];

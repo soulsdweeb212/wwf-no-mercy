@@ -49,6 +49,18 @@ Ent *func_8013B0E4_ovl3(void);
 s32 func_8013B14C_ovl3(s32);
 s32 func_80139D24_ovl3(s32, s32, s32);
 
+/* func_8013B24C_ovl3 - name: chooseNextScreen(mode, screen, a, b, fallback)
+ *
+ * Picks the screen that follows a match or a menu (inferred) and returns it. With mode 0 in a plain game (mode of
+ * func_801091F0_ovl3 not 2, D_800A9478 +0x104 bit 0x200 clear, no slot of D_800A5FB8 +0x70 above 0) it asks
+ * func_80139D24_ovl3(screen, a, b) unless screen is 9. Otherwise, when a preset match is pending (+0x104 bit 0x100000)
+ * it clears it, puts the saved screen and values back and, if func_80138360_ovl3 says 2, starts the next preset
+ * (func_8013B0E4_ovl3, itself with mode 5). The list D_800A9344 is ended with 0xFF at the count it reached.
+ *
+ * Worth knowing:
+ *   - The local k is always 0, so the branch that calls func_8013B14C_ovl3 never runs (the code still tests it).
+ *   - Overlay 1's func_800EA774_ovl1 calls it (the save menu's state, inferred).
+ */
 s32 func_8013B24C_ovl3(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 k = 0; /* always 0, the ROM tests it all the same */
     s32 r;

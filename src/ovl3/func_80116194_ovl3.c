@@ -51,6 +51,13 @@ Tex *func_800E06D8_ovl1(Gfx **, s32);
 #endif
 void func_800DB0D0_ovl1(Gfx **, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
+/* func_80116194_ovl3 - name: drawCardPictures(gfx, y, alpha)
+ *
+ * Draws the pictures of the card D_801497FC[D_800BD4D0 +0xD0] at height y: rows of {id, x, y, width, height} up to an
+ * id of 0; a negative id draws a dark box (overlay 3's list at 0x8014A568, named D_14A568, at half alpha), any other
+ * its picture. Returns
+ * the end row's second number (inferred: the x where the names go).
+ */
 s32 func_80116194_ovl3(Gfx **arg0, s32 arg1, s32 arg2) {
     Gfx *dl = *arg0;
 #ifdef TARGET_PC

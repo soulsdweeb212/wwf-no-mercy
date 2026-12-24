@@ -80,6 +80,12 @@ void func_8012A4E4_ovl3(Gfx **, Part *, s32, s32, s32, s32, s32);
 #endif
 s32 func_80137160_ovl3(s32);
 
+/* func_8012A648_ovl3 - name: drawRecordPage(gfx, part)
+ *
+ * Draws a page of a records screen (inferred) of D_8014E194: for each row its back and its label character, and as
+ * value either the number D_80104D08[i] (pages 0 and 1; its bit 0x8000 sets the 22 bits' top six) or the name of
+ * that wrestler (func_8000A888), characters 0xF316 or 0xF315 when there is none.
+ */
 void func_8012A648_ovl3(Gfx **arg0, Part *arg1) {
     s32 x[4];
     s32 y[4];

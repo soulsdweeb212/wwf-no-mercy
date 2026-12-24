@@ -134,7 +134,19 @@ extern s32 D_80158208;
 extern s32 D_8015820C;
 extern s16 D_8015B9E8;
 
-/* starts the text entry for the text number arg0 */
+/* func_8013DEE4_ovl3 - name: openTextEntry(textId)
+ *
+ * Opens the text entry screen (the menu D_8015A7F0) for the text textId: finds the text (func_8013DC74_ovl3; returns
+ * 0 when there is none), keeps the id in D_801582A0, reads the text's flags (func_8013DDD4_ovl3: 0x80 no title, 0x40 a
+ * title from D_800AA050 +0x34, 0x20 none) and copies the text twice into D_80105538 (the old and the edited one).
+ *
+ * Terms:
+ *   menu  one of overlay 3's 0x138-byte menu records (in D_80158360 and on, one for each screen): +0x4 the entry the
+ *         cursor is on, +0x14 the address of its entries.
+ *
+ * Worth knowing:
+ *   - D_8010555A is the second copy (D_80105538 + 0x22) under a name of its own.
+ */
 s32 func_8013DEE4_ovl3(s32 arg0) {
     Menu *m;
     Part *p;

@@ -27,6 +27,11 @@ void func_80126124_ovl3(Gfx **gfx, void *part, Edge *edge, s32 index, s32 flags)
 void func_80126124_ovl3(s32 *, s32, Edge *, s32, s32);
 #endif
 
+/* func_80126418_ovl3 - name: drawBracketJoin(gfx, part, line, edge, info, flags)
+ *
+ * Draws the box at the join of a bracket line (inferred): edge gets the line's end on the side that it runs to, and
+ * the entrant is the info's +6 or +7 for that side; the join is lit (0x200) when the info's +2 says that side won.
+ */
 #ifdef TARGET_PC
 /* PC: the cursor is a Gfx pointer and the part a pointer (an s32 each on the N64). */
 void func_80126418_ovl3(Gfx **gfx, void *part, Edge *line, Edge *edge, Info *info, s32 flags) {

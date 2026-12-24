@@ -28,7 +28,12 @@ void func_800E7A5C_ovl1(void *, u8 *);
 void func_800E31C4_ovl1(s32);
 void bcopy(void *, void *, s32);
 
-/* saves the edited wrestler; 1 if the name was changed */
+/* func_8014110C_ovl3 - name: saveEditedWrestler()
+ *
+ * Writes the editor's buffers back to the wrestler of the current slot (func_8014056C_ovl3): packs the move values
+ * (func_800E78BC_ovl1, func_800E7A5C_ovl1), copies the four costumes and the record, and refreshes him
+ * (func_800E31C4_ovl1). Returns 1 when his name (the first costume's +0x00 or +0x15) changed, else 0.
+ */
 s32 func_8014110C_ovl3(void) {
     s32 changed = 0;
     Slot *slot = func_8014056C_ovl3();

@@ -87,7 +87,20 @@ void func_801405C8_ovl3(s32, s32, s32, s32);
 void func_801420F0_ovl3(void);
 void func_8010791C_ovl3(Part *, s32);
 
-/* starts editing the wrestler of slot arg0 */
+/* func_80140A90_ovl3 - name: openWrestlerEditor(slot)
+ *
+ * Starts editing the wrestler of match slot slot: takes five heap blocks (D_80106618 the four costumes, D_80106148 his
+ * record, D_80158334 the move values, D_8015B924 their packed form, D_8015B898 the looks), loads him
+ * (func_801405C8_ovl3 twice) and sets up the menu D_8015A928's entries. Returns the next menu state.
+ *
+ * Terms:
+ *   match slots  the 50 rows of 0xC bytes at D_800A9478 + 0x128: +0x0 a wrestler, +0x2 his costume in the low two bits,
+ *                +0x3 a team or side byte (inferred).
+ *   menu         one of overlay 3's 0x138-byte menu records (in D_80158360 and on, one for each screen): +0x4 the entry
+ *                the cursor is on, +0x14 the address of its entries.
+ *   entry        one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0
+ *                hides it), +0x60 what it shows.
+ */
 s32 func_80140A90_ovl3(s32 arg0) {
     Menu *m = &D_8015A928;
     Part *p = m->unk14;

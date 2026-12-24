@@ -74,6 +74,15 @@ void func_80147A20_ovl3(Bracket *, s8, s16 (*)[2]);
 void func_80126124_ovl3(Gfx **, Part *, s16 *, s32, s32);
 void func_80126418_ovl3(Gfx **, Part *, s16 (*)[2], s16 *, Info *, s32);
 
+/* func_80126624_ovl3 - name: drawBracket(gfx, part)
+ *
+ * Draws a whole bracket (inferred): its lines (func_80146690_ovl3, with the bracket's record D_800A10E4 + 0x14), the
+ * last round's boxes (func_801264E8_ovl3, for 9 entrants or more) and the box of the last row's first entrant
+ * (inferred: the winner), then for each match of
+ * D_800A84F0 + 8 from the last to the first its places (func_80147A20_ovl3), the box at its join
+ * (func_80126418_ovl3) and the boxes of both entrants (func_80126124_ovl3, the winner lit). The current match
+ * (D_800A10E4 + 0x30 when + 0x24 is 1) is marked.
+ */
 void func_80126624_ovl3(Gfx **arg0, Part *arg1) {
     s16 pos[3][2];
     s16 edge[4];

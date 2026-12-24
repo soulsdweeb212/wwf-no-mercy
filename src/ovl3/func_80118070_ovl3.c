@@ -32,6 +32,14 @@ s32 func_800E0680_ovl1(s32, s32 *, s32 *);
 #endif
 extern u8 D_8014A2A0[];
 
+/* func_80118070_ovl3 - name: drawQuads(gfx, list)
+ *
+ * Draws picture 0x4483 (func_800E0680_ovl1, 4-bit with a palette) on each quad of list: the four vertices D_8014A2A0
+ * placed at the quad's corners with the corners' texture coordinates.
+ *
+ * Terms:
+ *   quad list   {count, address of the quads}; a quad is four corners {x, y, s, t}, each an s16.
+ */
 #ifdef TARGET_PC
 /* PC: the list is port_decls.h's MenuQuadList (the N64 file's view Ent: unk0 the count, unk4 the quads), whose address
  * of the quads moves to +8 on the PC; the corners are MenuPoints. The picture's texels and palette are

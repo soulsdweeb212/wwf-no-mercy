@@ -25,6 +25,20 @@ void func_800DABC0_ovl1(s32, Range *, Range *);
 void func_8011C5D4_ovl3(s32 *, s32, s32, Range *, Range *, s32, s32);
 #endif
 
+/* func_8011C8C0_ovl3 - name: drawPartBox(gfx, part, box, picture)
+ *
+ * Draws a part's box with func_8011C5D4_ovl3 (its second pair of points, not grown), moved by the offsets that
+ * func_800DABC0_ovl1 gives for the part's frame (+0x54).
+ *
+ * Terms:
+ *   part  one thing on a menu screen, a 0x88-byte entry that func_80106B14_ovl3 hands to a drawing function by its kind
+ *         (+0x60's high byte): +0x54 its frame count, +0x56 its opacity, +0x57 its highlight, +0x68 the address of a
+ *         record whose +0x4 is the part's box (its points: x, y, s, t, an s16 each).
+ *
+ * Worth knowing:
+ *   - func_80106B14_ovl3 calls it with a fifth argument (0), which it never reads.
+ *   - The C keeps the cursor, the box and the picture in s32s.
+ */
 #ifdef TARGET_PC
 /* PC: the cursor is a Gfx **, the box and the picture pointers (port_decls.h), where the N64 keeps all three in s32s.
  * The part comes as void *, as port_decls.h declares it. */

@@ -100,6 +100,19 @@ extern s8 D_80158159[];
 s32 func_801091F0_ovl3(void);
 #endif
 
+/* func_8012E784_ovl3 - name: setCountEntry(entry, count)
+ *
+ * Sets up the entry that chooses a number of wrestlers (inferred): with rule flag 0x200 its value is the saved count
+ * (D_80158159, else D_8015B928's +2, else count) divided by 4, text 0x840; in game mode 2 it is count, text 0x801;
+ * otherwise the saved count less 1 (16 when there is none), which also becomes the match settings' +0x112, text
+ * 0x801. Copies the value to +0x4C, +0x4E and +0x62, and +0x50 to 128 times it.
+ *
+ * Terms:
+ *   game mode   func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ *   rule flags  the s32 at D_800A9478 + 0x104; bit 1 (2) is read as two slots a side, a team match (inferred).
+ *   entry       one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0
+ *               hides it), +0x60 what it shows.
+ */
 void func_8012E784_ovl3(Part *arg0, s32 arg1) {
     s32 ok;
 

@@ -53,6 +53,16 @@ extern S800AA050 D_800AA050;
 s32 func_801091F0_ovl3(void);
 #endif
 
+/* func_8013B478_ovl3 - name: wrestlerLockState(id, strict)
+ *
+ * Whether the wrestler id of the table D_800A3E48 (+0x68, rows of 0x34) may not be picked: returns its flags (+0x32)
+ * when bit 0x10 is set, when bit 0 is set and strict is not 0, or when the flags are exactly 1 outside game mode 3;
+ * in game mode 2 returns (D_800AA050 +0x38) * 16 | 0x10 when the first team row of D_800BD4D0 +0xD8 with a name has
+ * a member (inferred); else 0.
+ *
+ * Terms:
+ *   game mode  func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ */
 s32 func_8013B478_ovl3(s32 arg0, s32 arg1) {
     Src *src = &D_800A3E48.unk68[arg0];
     s32 r = 0;

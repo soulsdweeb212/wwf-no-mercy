@@ -15,6 +15,11 @@ typedef struct {
     s16 unk10;
 } Tex;
 
+/* func_8011CD58_ovl3 - name: centreTextRange(slot, x, width)
+ *
+ * When the text is narrower than width, shrinks the range x by the same share on both sides so that it fits the text,
+ * and returns the text's width; otherwise returns width. width 0 returns 0.
+ */
 #ifdef TARGET_PC
 /* PC: the text's entry is port_decls.h's TextSlot (Tex on the N64, which reads only the width at +0x10, signed: lh).
  * TextSlot's width is a u16, so the PC reads it as s16 as the N64 does. */

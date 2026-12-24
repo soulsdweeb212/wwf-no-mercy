@@ -20,6 +20,11 @@ s32 func_8010AD64_ovl3(s32);
 void func_800DD094_ovl1(Gfx **, s32, s16, s16, s32, u16, u16);
 #endif
 
+/* func_8011750C_ovl3 - name: drawWinsLine(gfx, packed, y, flags)
+ *
+ * Draws a line at height y for slot (packed >> 4) & 0xF: its name (func_8010AD64_ovl3), and unless flags has bits
+ * 0x700, two numbers: packed & 0xF and D_800A9478 +0x380 [slot] (inferred: wins and losses).
+ */
 void func_8011750C_ovl3(Gfx **arg0, s32 arg1, s16 arg2, s32 arg3) {
     Gfx *g = *arg0;
     s32 n = (arg1 >> 4) & 0xF;

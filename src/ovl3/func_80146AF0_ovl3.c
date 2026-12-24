@@ -86,6 +86,12 @@ void func_80147040_ovl3(Node *, Node *, s32);
 void func_80147098_ovl3(s32, s32, s32, Ent *, Ent *, Count *, Count *, Node *, s32, s32, s32);
 void func_801472C4_ovl3(Gfx **, void **, s32, s32, s32, Ent *, Ent *, Count *, Count *, Node *, s32, s32, void *, void *, void *, void *, Arg *, s32);
 
+/* func_80146AF0_ovl3 - name: drawBracketGrowth(gfx, vtx, info)
+ *
+ * Animates the bracket line of the current match: when the match changes, resets the counters; A or B pressed (0x8000
+ * or 0x4000 in the u16 at D_8009EDB0 +0x1A) starts it (D_8015156C 1 or 2); draws the step (func_801472C4_ovl3) and
+ * moves the counters on (D_80151568 up to 0x40).
+ */
 void func_80146AF0_ovl3(Gfx **arg0, void **arg1, Arg *arg2) {
     Gfx *g;
     void *v;

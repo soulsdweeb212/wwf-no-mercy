@@ -70,6 +70,12 @@ void func_8011CA60_ovl3(Gfx **, Range *, Range *, s32, s32, s32, s32);
 void func_8011ECC0_ovl3(Gfx **, s32, Range *, Range *);
 void func_8011F4AC_ovl3(Gfx **, Obj *, s32, s32, s32, s32);
 
+/* func_8011F60C_ovl3 - name: drawNameGrid(gfx, part, flags)
+ *
+ * With flag 0x80, draws a grid of names (func_8011F4AC_ovl3) in two columns of +0x74[0] and +0x74[1] rows from
+ * D_8015B8A0, spreading as +0x48 runs to 0x7F, and a frame (func_8011ECC0_ovl3) round the chosen one (+0x7A) once
+ * spread; otherwise two pictures (0x45AD, 0x45AC) and the name flags & 0x1F.
+ */
 void func_8011F60C_ovl3(Gfx **arg0, Obj *arg1, s32 arg2) {
     Range x;
     Range y;

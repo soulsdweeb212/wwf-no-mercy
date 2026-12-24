@@ -115,6 +115,18 @@ s32 func_801091F0_ovl3(void);
 #endif
 void func_8010791C_ovl3(Part *, s32);
 
+/* func_80131ED8_ovl3 - name: swapSideEntries(a, b)
+ *
+ * Swaps the wrestlers of entries a + 1 and b + 1 of the menu at D_80158FA4 (func_8010B4A0_ovl3 on their slot
+ * numbers, and +0x390 in game mode 15), their +0x4C values and their places, and makes slot a the chosen one.
+ *
+ * Terms:
+ *   game mode  func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ *   menu       one of overlay 3's 0x138-byte menu records (in D_80158360 and on, one for each screen): +0x4 the entry
+ *              the cursor is on, +0x14 the address of its entries.
+ *   entry      one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0
+ *              hides it), +0x60 what it shows.
+ */
 void func_80131ED8_ovl3(s32 arg0, s32 arg1) {
     Part *p = &D_80158FA4[arg0 + 1];
     Part *q = &D_80158FA4[arg1 + 1];

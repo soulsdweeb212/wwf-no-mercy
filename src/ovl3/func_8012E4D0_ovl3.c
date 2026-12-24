@@ -111,6 +111,24 @@ extern s32 D_8015B9E0;
 s32 func_8010AD10_ovl3(s32);
 #endif
 
+/* func_8012E4D0_ovl3 - name: updateHandicapMenu()
+ *
+ * One frame of the menu D_80158D20: entries 0 to 3 hold a value (+0x4C, at least 1) and entry 4 the points left to
+ * share out (inferred). For slot i, the controller that func_8010AD10_ovl3(i) names (none for 0, and none for 1
+ * unless the cursor is on entry 0) moves a point out of entry i with left (0x200) or back into it with right (0x100);
+ * the entry the cursor is on also takes the buttons in D_80106640. Start (0x1000) with no points left puts the cursor
+ * on entry 5. Returns 8 when a value changed, else -1. Clears bit 2 of entry 5's flags when no points are left, and
+ * sets it otherwise.
+ *
+ * Terms:
+ *   menu   one of overlay 3's 0x138-byte menu records (in D_80158360 and on, one for each screen): +0x4 the entry the
+ *          cursor is on, +0x14 the address of its entries.
+ *   entry  one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0 hides
+ *          it), +0x60 what it shows.
+ *
+ * Worth knowing:
+ *   - That the values are a handicap is a guess from the shape of the code (inferred).
+ */
 s32 func_8012E4D0_ovl3(void) {
     Menu *m = &D_80158D20;
     Part *p = m->unk14;

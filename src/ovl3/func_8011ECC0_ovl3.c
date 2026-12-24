@@ -30,6 +30,10 @@ s32 func_800E06D8_ovl1(Gfx **, s32);
 #endif
 void func_8011E83C_ovl3(Gfx **, Box *, s32);
 
+/* func_8011ECC0_ovl3 - name: drawFrameInRanges(gfx, frame, x, y)
+ *
+ * As func_8011EBB0_ovl3, with the box given as ranges.
+ */
 void func_8011ECC0_ovl3(Gfx **arg0, s32 arg1, Range *arg2, Range *arg3) {
     Box b;
     Gfx *g;

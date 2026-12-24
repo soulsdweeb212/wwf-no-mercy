@@ -29,6 +29,18 @@ s32 func_80034AE0(void *);
 #endif
 void func_8011BF8C_ovl3(Vtx *, s32, s32, s32, s32, s32, s32, s32, s32);
 
+/* func_8011C5D4_ovl3 - name: drawBox(gfx, box, picture, x, y, pair, grow)
+ *
+ * Draws a box as one quadrangle of four vertices from the vertex buffer: its corners are the second pair of `box`'s
+ * points (the first when pair is 1), moved by x's and y's min (top left) and max (bottom right), and spread by 6 and
+ * 2 pixels when grow is 1. With a picture its texture coordinates span the picture (0, 0 to width, height); without,
+ * they are the points' own s and t (>> 5). Returns 1 when it was given a picture.
+ *
+ * Worth knowing:
+ *   - It writes the G_VTX command (4 vertices into slots 0 to 3); the caller writes the quadrangle and loads the
+ *     texture.
+ *   - grow other than 0 or 1 leaves the spread unset: the code then reads whatever it held (its callers pass 0 or 1).
+ */
 #ifdef TARGET_PC
 /* PC: the types of port_decls.h: the box's corners are MenuPoints, the picture overlay 1's MenuPicture (+4 its width,
  * +6 its height), x and y MenuRanges (the N64's two s32s each: [0] min, [1] max). The vertices' address goes into the

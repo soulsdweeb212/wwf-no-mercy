@@ -69,6 +69,11 @@ s32 func_800E1024_ovl1(Gfx **, s32, s32);
 void func_8011BD60_ovl3(Gfx *, s32, s32);
 void func_8011C39C_ovl3(Vtx *, s32, s32, s32, s32, s32);
 
+/* func_80125864_ovl3 - name: drawEntrantRows(gfx, part)
+ *
+ * Draws the rows of a list of entrants (inferred): alternate rows in pictures 0x4F and 0x51, the current entrant
+ * (D_800A9478 + 0x116) lit, and each row's number D_800A9478 + 0x380 (func_800E1024_ovl1).
+ */
 void func_80125864_ovl3(Gfx **arg0, Part *arg1) {
     Gfx *g;
     Vtx *base;

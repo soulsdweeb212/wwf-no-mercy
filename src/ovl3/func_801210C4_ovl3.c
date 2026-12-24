@@ -43,6 +43,11 @@ void func_80120D98_ovl3(s32 *, Obj *, s32, s32, s32);
 void func_8011E2B4_ovl3(s32 *, s32, s32, s32, Range *, Range *);
 #endif
 
+/* func_801210C4_ovl3 - name: drawTitleList(gfx, part)
+ *
+ * Draws eight titles from D_800F6130[+0x61] on, 16 pixels apart (func_80120D98_ovl3, wide), and a scroll bar for
+ * them (func_8011E2B4_ovl3, total +0x62).
+ */
 #ifdef TARGET_PC
 /* PC: the cursor is a Gfx * (pc_rules 3.12), an s32 on the N64 (the functions it calls write a whole pointer through &g). */
 void func_801210C4_ovl3(Gfx **arg0, Obj *arg1) {

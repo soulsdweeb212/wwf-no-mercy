@@ -113,6 +113,25 @@ extern s8 D_80158154;
 s32 func_801091F0_ovl3(void);
 #endif
 
+/* func_8012D720_ovl3 - name: fillMatchKindMenu()
+ *
+ * Fills the menu D_80158BE8 with the kinds of match of the game mode: picks a list of numbers (D_8014FE08 and the
+ * lists after it) by the mode, and for each number n gives the next entry the pair n of D_8014FDB0 (+0x60 and +0x5A).
+ * Clears the low 10 bits of the rule flags first, hides the entries after the list (up to 17), and puts the cursor
+ * on D_80158154 (0 when that is negative).
+ *
+ * Terms:
+ *   game mode   func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ *   rule flags  the s32 at D_800A9478 + 0x104; bit 1 (2) is read as two slots a side, a team match (inferred).
+ *   menu        one of overlay 3's 0x138-byte menu records (in D_80158360 and on, one for each screen): +0x4 the entry
+ *               the cursor is on, +0x14 the address of its entries.
+ *   entry       one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0
+ *               hides it), +0x60 what it shows.
+ *
+ * Worth knowing:
+ *   - In game mode 2 the first six entries get +0x40 = -85.0; in the others +0x40 = 0.
+ *   - Overlay 4 has a variable of its own at 0x8014FDB0 (inferred: the two overlays are never loaded together).
+ */
 void func_8012D720_ovl3(void) {
     Menu *m = &D_80158BE8;
     Part *p = m->unk14;

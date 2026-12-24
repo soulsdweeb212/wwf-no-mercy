@@ -28,6 +28,17 @@ extern S800A9478 D_800A9478;
 void func_8010B254_ovl3(s32, s32, s32);
 #endif
 
+/* func_8010B428_ovl3 - name: placeSlotWrestler(slot, index, flags, level)
+ *
+ * func_8010B254_ovl3 for the wrestler of match slot index, with the slot's +2 (costume and flags) ORed with flags.
+ *
+ * Terms:
+ *   match slots  the 50 rows of 0xC bytes at D_800A9478 + 0x128: +0x0 a wrestler, +0x2 his costume in the low two bits,
+ *                +0x3 a team or side byte (inferred).
+ *
+ * Worth knowing:
+ *   - The C declares three parameters: its caller's a3 reaches func_8010B254_ovl3 unchanged as level.
+ */
 #ifdef TARGET_PC
 /* PC: the N64 function takes three parameters and calls func_8010B254_ovl3 with three: its caller's a3 (level)
  * reaches it unchanged as the fourth (no instruction writes a3 before the jal). The PC takes level and passes it on

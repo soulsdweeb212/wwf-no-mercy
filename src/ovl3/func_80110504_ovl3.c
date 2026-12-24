@@ -40,6 +40,25 @@ s32 func_801091F0_ovl3(void);
 s32 func_801104A0_ovl3(s32, s32, s32);
 void func_801450E4_ovl3(Part *, s32, s32);
 
+/* func_80110504_ovl3 - name: entryHint(entry)
+ *
+ * Shows the hint that fits the selected menu entry and the screen. An entry with a value at +0x5A first shows hint
+ * 0xF0CF; when Z is pressed there it calls func_801450E4_ovl3 for the entry and returns 0. An entry whose action
+ * (+0x64's +0x12) is 0x41F shows 0xF0D0 (not in game mode 0xC). Otherwise the screen (D_800457A4) picks 0xF0D1, 0xF0D2
+ * or 0xF0D3 by its own tests (D_801595B2, D_80106644, D_80158168, D_80159F72, the game mode). Returns -1 in those
+ * cases.
+ *
+ * Terms:
+ *   game mode  func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ *   screen     one of the menus' 0x2B screens, each with a 0x138-byte menu record in D_80158360; D_800457A4 is the one
+ *              shown.
+ *   entry      one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0
+ *              hides it), +0x60 what it shows.
+ *
+ * Worth knowing:
+ *   - func_80111158_ovl3 stops its frame when this returns 0 (inferred: the entry has taken the press).
+ *   - Screens 5 and 9 fall through to the hint of 6, 7 and 12 unless the game mode is 2.
+ */
 s32 func_80110504_ovl3(Part *part) {
     s32 up;
 

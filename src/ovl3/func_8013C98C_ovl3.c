@@ -22,6 +22,15 @@ extern s32 D_80106148;
 extern s32 D_80106618;
 #endif
 
+/* func_8013C98C_ovl3 - name: copyWrestlerData(from, to)
+ *
+ * Copies a wrestler's data from one place to another: his four costume records (0x4E bytes each, func_8000B530), his
+ * record of 0xD8 bytes (func_8000B5E8) and his 0xA-byte row of D_800F612C. A negative from or to means the edit
+ * buffers instead: D_80106618 (four costumes), D_80106148 and row 0 of D_800F612C.
+ *
+ * Worth knowing:
+ *   - func_8013CAE4_ovl3 calls it three times to swap two wrestlers through the buffers.
+ */
 void func_8013C98C_ovl3(s32 arg0, s32 arg1) {
 #ifdef TARGET_PC
     /* PC: the records' addresses are pointers (u8 *, as the code adds byte offsets to them), s32s in the N64 version. */

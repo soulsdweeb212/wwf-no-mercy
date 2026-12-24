@@ -25,6 +25,21 @@ extern Unk800A9478 D_800A9478;
 s32 func_801091F0_ovl3(void);
 #endif
 
+/* func_80133308_ovl3 - name: fieldsListOfRules()
+ *
+ * The list of fields entries for the rule flags: (list << 8) | count, list 0 to 0xD and count 2 to 9 (game mode 7 is
+ * treated as rule flag 0x200).
+ *
+ * Terms:
+ *   game mode   func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ *   rule flags  the s32 at D_800A9478 + 0x104; bit 1 (2) is read as two slots a side, a team match (inferred).
+ *   entry       one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0
+ *               hides it), +0x60 what it shows.
+ *
+ * Worth knowing:
+ *   - When none of its tests holds (rule flag 0x80 without bits 0, 2 and 3, or no flag it knows), it returns two
+ *     locals it never set: the registers s1 and s0 as its caller left them.
+ */
 s32 func_80133308_ovl3(void) {
     s32 a;
     s32 b;

@@ -83,6 +83,19 @@ void func_8011C004_ovl3(Vtx *, Range *, Range *, s32, s32, s32, s32);
 s32 func_8011D894_ovl3(Gfx **, Vtx *, u16, s32 *, s32 *, s8, u8, s32);
 #endif
 
+/* func_8011DCC4_ovl3 - name: drawWrestlerCard(gfx, part, row, page)
+ *
+ * Draws a wrestler's card (inferred): the wrestler is the part's +0x62 with costume +0x60 & 3. With +0x57 set: the
+ * wrestler's picture row (func_800E0804_ovl1 of func_8000AB9C + 0x45B3, or 0x45B2 for a wrestler without a name) in
+ * the first pair of points, and picture 0x4599 in the second; otherwise the same picture in the third pair, a tinted
+ * badge (func_8011D894_ovl3 with 0x459D, colour 4 for wrestlers whose row is below 0x41, else 3) and picture 0x459C
+ * in the fourth.
+ *
+ * Terms:
+ *   part  one thing on a menu screen, a 0x88-byte entry that func_80106B14_ovl3 hands to a drawing function by its kind
+ *         (+0x60's high byte): +0x54 its frame count, +0x56 its opacity, +0x57 its highlight, +0x68 the address of a
+ *         record whose +0x4 is the part's box (its points: x, y, s, t, an s16 each).
+ */
 #ifdef TARGET_PC
 /* PC: the pictures are overlay 1's MenuPicture (Tex on the N64: +4 the width, +6 the height); the vertices' address
  * goes into each G_VTX through port.h's port_dl_write_addr, where the N64 writes the physical address

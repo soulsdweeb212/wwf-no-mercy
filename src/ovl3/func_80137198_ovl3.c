@@ -5,6 +5,10 @@ s32 func_8000AE38(s32);
 #endif
 s32 func_8000AF08(s32);
 
+/* func_80137198_ovl3 - name: countWrestlersWithFlag()
+ *
+ * How many of the wrestlers of rows 1 to 64 (func_8000AE38) func_8000AF08 answers non-zero for.
+ */
 s32 func_80137198_ovl3(void) {
     s32 i;
     s32 count;

@@ -31,7 +31,19 @@ extern s32 D_800A8958[];
 extern s32 D_80097EC0;
 extern s32 D_800457AC;
 
-/* loads the data of the wrestlers that take part */
+/* func_80136CC8_ovl3 - name: loadEntrantRecords()
+ *
+ * Loads the records of the wrestlers that take part (its own comment): clears the 0x2B20 bytes at D_80097FE0, then by
+ * the game mode and the rule flags builds a record (func_8000BAD8) for each entrant, marks the rest of the 101 empty
+ * (0xFFFF, 0xFF), and sets the levels (setEntrantLevels).
+ *
+ * Terms:
+ *   game mode   func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ *   rule flags  the s32 at D_800A9478 + 0x104; bit 1 (2) is read as two slots a side, a team match (inferred).
+ *
+ * Worth knowing:
+ *   - Its callers (func_800EF478_ovl1, func_80111158_ovl3) declare it with an s32 parameter, which it does not read.
+ */
 void func_80136CC8_ovl3(void) {
     E80097FE0 *p = D_80097FE0;
     s32 i;

@@ -96,6 +96,11 @@ void func_8012B9E8_ovl3(Gfx **gfx, Pos *points, Team *team) {
 u8 *func_8000A888(s32, s32);
 void func_8011D5C8_ovl3(s32 *, u8 *, s32, Range *, Range *, s32, s32);
 
+/* func_8012B9E8_ovl3 - name: drawCardMatchNames(gfx, box, match)
+ *
+ * Draws the names of a match's wrestlers (func_8000A888 of +2[i] and +0xA[i] & 3), two to four by the kind of match
+ * +0xE, each in the box's cell that the kind's table of four point numbers gives (D_8014E448 to D_8014E498).
+ */
 void func_8012B9E8_ovl3(s32 *arg0, Pos *arg1, Team *arg2) {
     Range x;
     Range y;

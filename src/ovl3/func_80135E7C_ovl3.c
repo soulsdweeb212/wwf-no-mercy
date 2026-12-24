@@ -23,6 +23,14 @@ extern S800A945C D_800A945C;
 extern S800A98C8 D_800A98C8;
 extern u8 D_801500B4[];
 
+/* func_80135E7C_ovl3 - name: setEntrantLevels()
+ *
+ * Outside game mode 8: gives the 40 entrants the level D_801500B4[D_800A945C +0xC] (D_800A98C8 +0x18), and the first
+ * four the same in D_8009ED0C +4.
+ *
+ * Terms:
+ *   game mode  func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ */
 void func_80135E7C_ovl3(void) {
     s32 i;
     s32 n;

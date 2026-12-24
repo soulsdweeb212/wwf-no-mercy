@@ -53,6 +53,21 @@ extern Man *D_80106128;
 extern Unk80106380 D_80106380[];
 extern s32 D_80106620[];
 
+/* func_8011B9E8_ovl3 - name: runMenuWrestler(index, wrestler, costume)
+ *
+ * Updates menu wrestler `index` for a frame: places it (func_8011B47C_ovl3), stores the wrestler (+0x268) and costume
+ * (+0x26E), lets overlay 1 move it (func_800E6AB8_ovl1, repeated while +0x2FC is set when D_800F6350 is), chooses its
+ * animation by the menu (D_801056E0: -2 a taunt every ninth turn, picked at random, -7 a fixed one), and when it is
+ * shown again (+0x308 == 0x80) loads the animation (func_800E609C_ovl1, func_80011A54, func_80012994). A wrestler
+ * below 0 hides it (+0x308 = 0x80).
+ *
+ * Terms:
+ *   menu wrestler  one of the 0x318-byte records at D_80106128 (overlay 1): a wrestler shown in the menus.
+ *
+ * Worth knowing:
+ *   - Overlay 1's func_800E6EBC_ovl1 calls it for each of the four wrestlers with D_801064B0[i] and D_80106660[i].
+ *   - "Taunt" for animations 0xE3 to 0xE5 is inferred.
+ */
 void func_8011B9E8_ovl3(s32 arg0, s32 arg1, s32 arg2) {
     Man *man = &D_80106128[arg0];
 

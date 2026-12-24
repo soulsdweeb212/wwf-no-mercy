@@ -93,6 +93,21 @@ extern Pad D_80106638;
 extern s16 D_800457A4;
 extern s32 D_8015B9E0;
 
+/* func_80143EA0_ovl3 - name: runMoveEditor()
+ *
+ * One frame of the move editor D_8015ACD0: acts on the entry under the cursor (6 the list, 7 a move, 8 back), sets a
+ * move's button (func_800E8754_ovl1 with 0x8000, 0x2000 or 0x4000) and returns the number of rows to scroll or the
+ * next menu state, -1 to stay.
+ *
+ * Terms:
+ *   menu   one of overlay 3's 0x138-byte menu records (in D_80158360 and on, one for each screen): +0x4 the entry the
+ *          cursor is on, +0x14 the address of its entries.
+ *   entry  one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0 hides
+ *          it), +0x60 what it shows.
+ *
+ * Worth knowing:
+ *   - It rewrites the pressed buttons of D_80106638 (bits 0x4000 or 0x8000) so that the menu code after it goes back.
+ */
 s32 func_80143EA0_ovl3(void) {
     s32 rows = 0;
     s32 ret = -1;

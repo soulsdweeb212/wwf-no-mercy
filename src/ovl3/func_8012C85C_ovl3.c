@@ -104,6 +104,12 @@ void func_8011D5C8_ovl3(Gfx **, u8 *, s32, Range *, Range *, s32, s32);
 void func_8012B9E8_ovl3(Gfx **, Pos *, Team *);
 void func_8012BBB0_ovl3(Gfx **, Pos *, Team *, s32);
 
+/* func_8012C85C_ovl3 - name: drawCardMatch(gfx, part, match, flags)
+ *
+ * Draws match number match of the card D_800BD4D0 + 0xD8 (inferred): character 0xF197 when it is empty, else the
+ * picture of its kind (D_80148124), its title pictures (D_801480FC, D_8014810C), picture 0x4854, its wrestlers'
+ * names (func_8012B9E8_ovl3) and pictures (func_8012BBB0_ovl3).
+ */
 void func_8012C85C_ovl3(Gfx **arg0, Part *arg1, s32 arg2, s32 arg3) {
     Range x;
     Range y;

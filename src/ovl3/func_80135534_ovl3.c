@@ -102,6 +102,26 @@ extern s8 D_80150040[];
 extern s8 D_801500A4[];
 extern s8 D_801500AC[];
 
+/* func_80135534_ovl3 - name: openControllerMenu(freeTexts)
+ *
+ * Sets up the menu D_8015A1D8 (text 0x2101): with its cursor on 0 calls func_80135180_ovl3(0) and hides the 8 entries
+ * below; otherwise calls func_80135180_ovl3(1), fills them from a list chosen by the rule flags and the game mode
+ * (func_8012DE88_ovl3) and calls func_8012DD2C_ovl3(0x19, 0).
+ * With freeTexts it frees the drawn texts of the four entrants (func_8010AE4C_ovl3, textFree func_8000A358 with flags
+ * 0x8030).
+ *
+ * Terms:
+ *   game mode   func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ *   rule flags  the s32 at D_800A9478 + 0x104; bit 1 (2) is read as two slots a side, a team match (inferred).
+ *   menu        one of overlay 3's 0x138-byte menu records (in D_80158360 and on, one for each screen): +0x4 the entry
+ *               the cursor is on, +0x14 the address of its entries.
+ *   entry       one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0
+ *               hides it), +0x60 what it shows.
+ *
+ * Worth knowing:
+ *   - func_8010AE4C_ovl3 is defined void and leaves the text's address in v0, where this function reads it.
+ *     func_8000A358 takes the text's address as an integer.
+ */
 void func_80135534_ovl3(s32 arg0) {
     Menu *m = &D_8015A1D8;
     Part *p;

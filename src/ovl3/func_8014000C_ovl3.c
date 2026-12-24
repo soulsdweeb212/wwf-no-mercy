@@ -42,6 +42,19 @@ extern s8 D_80105A30[4];
 s32 func_801091F0_ovl3(void);
 #endif
 
+/* func_8014000C_ovl3 - name: openPlayerSetup()
+ *
+ * Sets up the menu D_8015A6B8 (inferred: the controllers' setup): entry 0 shows text 0x61C in game modes 0, 2, 4, 5
+ * and 6 (entry 1 shown), else 0x61B (entry 1 hidden); cursor to 0; copies the four players' wrestlers and costumes
+ * (D_800A4038, D_800A8958) into D_80105EA0 and D_80105A30. Returns state 0x1D.
+ *
+ * Terms:
+ *   game mode  func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ *   menu       one of overlay 3's 0x138-byte menu records (in D_80158360 and on, one for each screen): +0x4 the entry
+ *              the cursor is on, +0x14 the address of its entries.
+ *   entry      one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0
+ *              hides it), +0x60 what it shows.
+ */
 s32 func_8014000C_ovl3(void) {
     Menu *m = &D_8015A6B8;
     Part *p = m->unk14;

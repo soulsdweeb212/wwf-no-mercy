@@ -26,6 +26,20 @@ void func_80017C64(s32 song, s16 vol, s8 flag);
 void func_80017C64(s16, s32, s32);
 #endif
 
+/* func_8010F3FC_ovl3 - name: playMenuMusic()
+ *
+ * Starts the menus' song for the screen and game mode (0xE on screens 1 to 4, none on screen 0, 0x10, 0xF or 0x11 by
+ * mode, overlay 1's func_800EF24C_ovl1 on 0x17, 8 on 0x18; 0xA or 0x12 for two values of D_800A84F0 + 0x23C) with
+ * func_80017C64(song, fade, 0x50), fade 4 for songs 0xE and 0x12, else 0x20. Remembers it in D_801581B0.
+ *
+ * Terms:
+ *   game mode  func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ *   screen     one of the menus' 0x2B screens, each with a 0x138-byte menu record in D_80158360; D_800457A4 is the one
+ *              shown.
+ *
+ * Worth knowing:
+ *   - That func_80017C64 plays a song is inferred from its arguments.
+ */
 void func_8010F3FC_ovl3(void) {
     s32 song = 0xE;
     s32 fade;

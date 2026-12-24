@@ -111,6 +111,13 @@ s32 func_8013DDB8_ovl3(s32);
 s32 func_8013DDD4_ovl3(s32);
 #endif
 
+/* func_80121BA0_ovl3 - name: drawSettingBar(gfx, part)
+ *
+ * Draws a setting with a bar of marks (inferred): its title (a character text by +0x60's id), a bar as wide as the
+ * setting's count (func_8013DDB8_ovl3, at most 16), the marks in it (or one whole text for bit 0x80), the chosen mark
+ * framed when D_801582A0's column is below 15 and D_801581C2 has bit 0x40 or 0x80 (its width by func_8013DDD4_ovl3's
+ * flags), and the text D_80105538 or D_8010555A over the bar.
+ */
 void func_80121BA0_ovl3(Gfx **arg0, Part *arg1) {
     s32 x[4];
     s32 y[4];
