@@ -9,6 +9,10 @@ typedef struct {
     _g->w0 = _SHIFTL(0xFA, 24, 8) | _SHIFTL(m, 8, 8) | _SHIFTL(l, 0, 8); \
     _g->w1 = _SHIFTL(r, 24, 8) | _SHIFTL(g, 16, 8) | _SHIFTL(b, 8, 8) | _SHIFTL(a, 0, 8); }
 
+/* func_8011BD90_ovl3 - name: setPrimColor(command, r, g, b, a)
+ *
+ * Writes one G_SETPRIMCOLOR command at `command` with the colour (r, g, b, a).
+ */
 void func_8011BD90_ovl3(Gfx *dl, s32 r, s32 g, s32 b, s32 a) {
     gDPSetPrimColor(dl, 0, 0, r, g, b, a);
 }

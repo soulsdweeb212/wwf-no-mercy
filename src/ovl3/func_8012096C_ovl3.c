@@ -9,6 +9,16 @@ extern u16 D_800F612C[][2];
 s32 func_800E0890_ovl1(s32 *, s32, s32, s32, s32, s32);
 void func_8011CA60_ovl3(s32 *, Range *, Range *, s32, s32, s32, s32);
 
+/* func_8012096C_ovl3 - name: drawBeltPictures(gfx, row, x, y)
+ *
+ * Draws one, two or three pictures side by side in the ranges (row 0x15: three of D_800F612C's rows 0 to 2; 0x16:
+ * two; any other: row `row`), each picture's first texel row (func_800E0890_ovl1).
+ *
+ * Worth knowing:
+ *   - D_800F612C is read two ways: here and in func_80120C00_ovl3 as a table of 4-byte rows at its own address
+ *     (D_800F612C + row * 4), while func_80120D98_ovl3 reads the word as the address of 10-byte title rows and
+ *     overlay 1's func_800E44C0_ovl1 frees it as a heap block. Which view these two functions meet is not known.
+ */
 void func_8012096C_ovl3(s32 *arg0, s32 arg1, Range *arg2, Range *arg3) {
     Range x;
     s32 g;

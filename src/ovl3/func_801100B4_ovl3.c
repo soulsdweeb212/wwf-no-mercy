@@ -44,6 +44,17 @@ s32 func_8010AD10_ovl3(s32);
 s32 func_8010ADC4_ovl3(u32);
 s32 func_8010ADF4_ovl3(u32);
 
+/* func_801100B4_ovl3 - name: setEntrantsFromSlot(slot)
+ *
+ * Sets entrant 0 (D_800A4038, D_800A8958, D_800A5FB8 + 0x70) from match slot slot, and entrant 1 to none, unless in a
+ * team match; with bit 19 of the rule flags and two slots it moves entrant 1 (or 2 and 3 in a team match) to the
+ * front instead, when slot is not 0. Copies D_800A945C + 0xC to D_8009ED0C + 4.
+ *
+ * Terms:
+ *   rule flags   the s32 at D_800A9478 + 0x104; bit 1 (2) is read as two slots a side, a team match (inferred).
+ *   match slots  the 50 rows of 0xC bytes at D_800A9478 + 0x128: +0x0 a wrestler, +0x2 his costume in the low two bits,
+ *                +0x3 a team or side byte (inferred).
+ */
 void func_801100B4_ovl3(s32 arg0) {
     if ((D_800A9478.unk104 & 0x80000) && D_800A9478.unk112 == 2) {
         if (arg0 != 0) {

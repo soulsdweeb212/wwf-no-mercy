@@ -60,6 +60,17 @@ s32 func_8011CD58_ovl3(Tex *, Range *, s32);
 void func_8011CE80_ovl3(Gfx **, Tex *, Range *, Range *, s32, s32);
 void func_80122D88_ovl3(Gfx **, s32, Range *, Range *);
 
+/* func_8012AFB0_ovl3 - name: drawRosterPart(gfx, part)
+ *
+ * Draws a team's roster (inferred): with bit 0x80, its header (picture 0x4593, a bar for the part's +0x62 >> 8 and
+ * one cell for each of +0x4C), its character (0xF14F + n, and 0xF18C or 0xF18D by func_8010AD10_ovl3) or "Rest", and
+ * the count; else two passes over up to five columns of cells, the second with the names func_8010ACD4_ovl3 gives.
+ *
+ * Terms:
+ *   part  one thing on a menu screen, a 0x88-byte entry that func_80106B14_ovl3 hands to a drawing function by its kind
+ *         (+0x60's high byte): +0x54 its frame count, +0x56 its opacity, +0x57 its highlight, +0x68 the address of a
+ *         record whose +0x4 is the part's box (its points: x, y, s, t, an s16 each).
+ */
 void func_8012AFB0_ovl3(Gfx **arg0, Part *arg1) {
     Range x;
     Range y;

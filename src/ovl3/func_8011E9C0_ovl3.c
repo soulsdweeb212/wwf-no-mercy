@@ -32,6 +32,17 @@ s32 func_800E06D8_ovl1(Gfx **, s32);
 void func_8011E804_ovl3(s32, Box *);
 void func_8011E83C_ovl3(Gfx **, Box *, s32);
 
+/* func_8011E9C0_ovl3 - name: drawGrowingFrame(gfx, part)
+ *
+ * For a part of kind 0x8126 (+0x60), draws a frame (func_8011E83C_ovl3 with picture D_80147F76) that grows from the
+ * box of row +0x62 of D_8014E224 towards (-132, -12) to (132, 180) as +0x48 runs to 0x7F. Ends the list instead
+ * (G_ENDDL) for other parts or when the picture is missing.
+ *
+ * Terms:
+ *   part  one thing on a menu screen, a 0x88-byte entry that func_80106B14_ovl3 hands to a drawing function by its kind
+ *         (+0x60's high byte): +0x54 its frame count, +0x56 its opacity, +0x57 its highlight, +0x68 the address of a
+ *         record whose +0x4 is the part's box (its points: x, y, s, t, an s16 each).
+ */
 void func_8011E9C0_ovl3(Gfx **arg0, Obj *arg1) {
     Box b;
     Gfx *g;

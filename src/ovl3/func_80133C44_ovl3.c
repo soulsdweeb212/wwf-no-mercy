@@ -10,6 +10,15 @@ extern u16 D_801595B2;
 s32 func_801091F0_ovl3(void);
 s32 func_8010B63C_ovl3(s32);
 
+/* func_80133C44_ovl3 - name: fieldsMenuAllowed()
+ *
+ * 0 in game modes 7 and 8, with rule flag 0x100000, when func_8010B63C_ovl3(0) is 0x11 or 0x12, or in mode 2 when
+ * D_801595B2 is 2; else 1.
+ *
+ * Terms:
+ *   game mode   func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ *   rule flags  the s32 at D_800A9478 + 0x104; bit 1 (2) is read as two slots a side, a team match (inferred).
+ */
 s32 func_80133C44_ovl3(void) {
     s32 n = func_801091F0_ovl3();
 

@@ -14,6 +14,16 @@ void func_8001AC44(u8 *, u8 *);
 u8 *func_800E6DDC_ovl1(s32);
 extern Info *D_80106510;
 
+/* func_801409E0_ovl3 - name: showCostume(slot, code, costume)
+ *
+ * Puts costume (low 2 bits) of wrestler code on overlay 1's figure slot: from the save data (bit 2,
+ * func_8000B834) or from memory (func_8000B530), unpacks the looks (func_8001AC44) and copies them, 0x3F bytes, to
+ * func_800E6DDC_ovl1(slot).
+ *
+ * Worth knowing:
+ *   - The looks unpacked are D_80106510's (+0x31), not those of the costume just read.
+ *   - Overlay 1's func_800EA774_ovl1 calls it.
+ */
 void func_801409E0_ovl3(s32 arg0, s32 arg1, s32 arg2) {
     u8 parts[0x3F];
     Info info;

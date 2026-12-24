@@ -42,6 +42,22 @@ s32 func_8011ABBC_ovl3(s32, s32, s32);
 void func_8011AC58_ovl3(f32 *, f32 *, s32);
 void func_8011AD70_ovl3(s32, s32);
 
+/* func_8011B47C_ovl3 - name: moveMenuWrestler(index)
+ *
+ * Moves menu wrestler `index` for the menu state D_801056E0. In the states where the player turns the wrestlers
+ * (-0x14 and below, -0xF, -2) the stick's x (D_80106642, beyond 4 either way) turns it and its y zooms (D_80105814,
+ * 0 to 0x80); the wrestler goes to the place this gives (a place of D_8014A7C8 for the states below -0x13, else a
+ * fixed path by the zoom), at once while +0x2FC is set, else step by step (func_8011AC58_ovl3, func_8011ABBC_ovl3).
+ * State -7 takes a place of D_8014A6E0, state -0xD calls func_8011AD70_ovl3. When the state has just changed
+ * (D_800F6368) the angle (+0x260) starts at 0x900 (0x700 for the others in state -0xF) and the zoom at 0.
+ *
+ * Terms:
+ *   menu wrestler  one of the 0x318-byte records at D_80106128 (overlay 1): a wrestler shown in the menus.
+ *
+ * Worth knowing:
+ *   - Only for a wrestler that is shown (D_801064B0[index] >= 0).
+ *   - The meanings of the states are inferred.
+ */
 void func_8011B47C_ovl3(s32 arg0) {
     Pos v;
     Mtx m;

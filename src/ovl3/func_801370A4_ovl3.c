@@ -2,6 +2,10 @@
 
 u8 func_800D9AB0_ovl1(s16, s16, s16);
 
+/* func_801370A4_ovl3 - name: anyItemOfKind8Open()
+ *
+ * 1 when any of items 0 to 6 of kind 8 is open (func_800D9AB0_ovl1 non-zero), else 0.
+ */
 s32 func_801370A4_ovl3(void) {
     s32 i;
 

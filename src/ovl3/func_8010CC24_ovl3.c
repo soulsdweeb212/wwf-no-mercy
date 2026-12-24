@@ -45,6 +45,16 @@ void func_8012E670_ovl3(s32);
 void func_80133DF8_ovl3(void);
 void func_80135EE8_ovl3(void);
 
+/* func_8010CC24_ovl3 - name: applyMatchSettings()
+ *
+ * In game modes 0, 1 and 3 to 6, takes the chosen settings into the match: the kind D_80158155 (or the default of
+ * D_8015B928) to func_8012E0A8_ovl3, the pair row D_800AA084 (D_80158158 or D_8015B928's +1; -1 when 7 or more or when
+ * the row is taken), and in modes 1 and 3 a count (D_80158159 or D_8015B928's +2, default 4 or 16): in mode 3 the
+ * number of slots, 3 to 16; in mode 1 D_800A9478 + 0x114, 4 to 40 (func_8012E670_ovl3). Then func_80135EE8_ovl3.
+ *
+ * Terms:
+ *   game mode  func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ */
 void func_8010CC24_ovl3(void) {
     s32 n;
 

@@ -69,7 +69,17 @@ extern Row D_80150520[];
 extern Row D_80150680[];
 extern Rank D_80150780[];
 
-/* the order of the 101 wrestlers of the survival match: two shuffled lists, and the hidden ones at 20, 30 .. 100 */
+/* func_80134C74_ovl3 - name: orderSurvivalEntrants()
+ *
+ * The order of the 101 wrestlers of the survival match: the first wrestler from slot 0, then two lists
+ * (D_80150520, D_80150680) shuffled, each row taken by its flags; then the hidden ones of
+ * D_80150780 put in at 20, 30, ... 100 when not yet open; then each wrestler's record (func_8000BAD8) and level
+ * (D_800A98C8 +0x18).
+ *
+ * Worth knowing:
+ *   - Overlay 4 has variables of its own at 0x80150520 and 0x80150680 (inferred: the two overlays are never loaded
+ *     together).
+ */
 void func_80134C74_ovl3(void) {
     u16 ids[58];
     u8 costumes[58];

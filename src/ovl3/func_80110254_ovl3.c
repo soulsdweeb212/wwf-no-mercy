@@ -99,6 +99,15 @@ void func_800E3960_ovl1(void);
 void func_800E3E64_ovl1(void);
 void func_80130814_ovl3(void);
 
+/* func_80110254_ovl3 - name: stepResultEntry()
+ *
+ * Runs the result entry of the record D_800A84F0 + 8 [D_800A10E4 + 0x30] in game modes 15 and 3 (func_8010FE8C_ovl3,
+ * or func_8010F900_ovl3 with bit 6 of D_800A8788 + 0x1C4), and in game mode 3 acts on its result: a side chosen goes
+ * on to overlay 1's next step or a match (func_8013B24C_ovl3), nothing chosen keeps the record's numbers.
+ *
+ * Terms:
+ *   game mode  func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ */
 void func_80110254_ovl3(void) {
     s32 r = -1;
     Res *res = &D_800A84F0.unk8[D_800A10E4.unk30];

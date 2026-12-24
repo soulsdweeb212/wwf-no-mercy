@@ -42,6 +42,17 @@ void func_8011846C_ovl3(Gfx **, s32);
 void func_80118E4C_ovl3(Gfx **, s32);
 void func_801189A8_ovl3(Gfx **, s32);
 
+/* func_80119F1C_ovl3 - name: drawScreenFrame(gfx, kind, screen)
+ *
+ * Draws the frame of a menu screen of one of six kinds (inferred): the background lists (D_F3780, then D_14A360 for
+ * kind 2 or D_F3748), a dark band (D_149FD8, D_14A010 or D_14A080), the kind's own list (D_14A048, D_14A110,
+ * D_14A1B8, D_14A148 or D_14A180 for kinds 0 to 4) and the kind's quadrangles (func_80118424_ovl3), unless
+ * D_800A3E31 is set or the kind is 5. Then, by kind: the banner (func_8011846C_ovl3, kind 2), the tabs
+ * (func_80118E4C_ovl3, kind 1) or the five choices (func_801189A8_ovl3, kind 5, with screen - 2 as the choice).
+ *
+ * Worth knowing:
+ *   - The lists are in overlay 3's data and named by their physical addresses (D_14A360 is the list at 0x8014A360).
+ */
 void func_80119F1C_ovl3(Gfx **arg0, s32 arg1, s32 arg2) {
     Gfx *g;
 

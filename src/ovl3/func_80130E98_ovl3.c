@@ -85,6 +85,13 @@ extern Unk800A10E4 D_800A10E4;
 extern Part *D_80158FA4;
 s32 func_80130124_ovl3(s32);
 
+/* func_80130E98_ovl3 - name: stepPairing(dir)
+ *
+ * Moves D_800A10E4 +0x30 to the previous (dir < 0) or next pairing of D_800A84F0 whose two slots are both set,
+ * wrapping round at +0x112 - 2; dir 2 starts from the first and also skips pairings whose +2 is set, and copies the
+ * pairing's slots to +0x116 and +0x118. Returns -1 when both slots are on the first side (below D_800A10E4 +0x18),
+ * 1 when both are on the second, else 0 (and 0 at once for dir 0).
+ */
 s32 func_80130E98_ovl3(s32 arg0) {
     s32 n;
 

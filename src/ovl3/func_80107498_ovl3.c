@@ -66,6 +66,24 @@ s32 func_801091F0_ovl3(void);
 void func_80035D50(void *, f32, f32, f32, f32, f32, f32, f32);
 void func_80106B14_ovl3(Gfx **, Part *, s32, s32);
 
+/* func_80107498_ovl3 - name: drawMenuEntryNode(entry, place, flags, x, y)
+ *
+ * Draws an entry that has a draw node (+0x6C) and is visible (alpha +0x56 not 0): points the node's display list at
+ * the menus' list cursor D_80155630, sets its matrix from place (func_80035D50: rotation, scale and position, moved by
+ * D_80150D44[1] in game mode 8 on some screens, or by D_80150D44[n % 3] with n = D_800A945C + 5 when that is not
+ * negative), turns its animation (+0x24 of the node's +0x14) by the entry's +0x5E, then writes the render modes, the
+ * colours (alpha from +0x56) and the entry itself (func_80106B14_ovl3) and an end. An invisible entry's node draws
+ * overlay 1's list D_800F3930 and is hidden instead.
+ *
+ * Terms:
+ *   game mode  func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ *   entry      one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0
+ *              hides it), +0x60 what it shows.
+ *
+ * Worth knowing:
+ *   - flags bit 1 turns the animation back by 2048 more.
+ *   - An entry with alpha 0xFF whose definition lacks flag 0x800 is drawn opaque (the other render mode, inferred).
+ */
 void func_80107498_ovl3(Part *part, Place *place, s32 flags, s32 arg3, s32 arg4) {
     f32 scale;
 

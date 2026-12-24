@@ -31,6 +31,17 @@ extern Spark D_8015B7D0[];
 
 void func_8011CB64_ovl3(Gfx **, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
+/* func_801232A4_ovl3 - name: drawSparks(gfx, part, index)
+ *
+ * Draws the four short lines that fly out from the sides of the part's box while spark index of D_8015B7D0 runs
+ * (inferred: its +0 counts the frames up from 1, its +2 holds four lengths, its +6 flags pick the directions), each a
+ * rectangle through func_8011CB64_ovl3 that fades by 16 a frame.
+ *
+ * Terms:
+ *   part  one thing on a menu screen, a 0x88-byte entry that func_80106B14_ovl3 hands to a drawing function by its kind
+ *         (+0x60's high byte): +0x54 its frame count, +0x56 its opacity, +0x57 its highlight, +0x68 the address of a
+ *         record whose +0x4 is the part's box (its points: x, y, s, t, an s16 each).
+ */
 void func_801232A4_ovl3(Gfx **arg0, Part *arg1, s32 arg2) {
     Gfx *g;
     Pos *p;

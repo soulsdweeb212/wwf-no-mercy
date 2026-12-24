@@ -22,6 +22,18 @@ extern s32 D_8015B930[4][11];
 s32 func_801091F0_ovl3(void);
 void func_80138D10_ovl3(void);
 
+/* func_80140104_ovl3 - name: openSaveMenu(keep)
+ *
+ * Sets up the menu D_8015A580: clears D_8015B930 (4 rows of 11), func_80138D10_ovl3, entry 7 shows 0x61B or (game
+ * mode 0 and keep 0) 0x61C, entry 6 shown only in game mode 0, cursor to 5. Returns state 0x1C. (Name inferred.)
+ *
+ * Terms:
+ *   game mode  func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ *   menu       one of overlay 3's 0x138-byte menu records (in D_80158360 and on, one for each screen): +0x4 the entry
+ *              the cursor is on, +0x14 the address of its entries.
+ *   entry      one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0
+ *              hides it), +0x60 what it shows.
+ */
 s32 func_80140104_ovl3(s32 arg0) {
     Part *p = D_8015A580.unk14;
     s32 i;

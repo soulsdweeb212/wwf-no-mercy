@@ -30,6 +30,25 @@ extern Unk800A9358 D_800A9358;
 void bcopy(void *, void *, s32);
 s32 func_80130ACC_ovl3(void);
 
+/* func_80130B38_ovl3 - name: keepChosenSide(ignored, entries)
+ *
+ * Keeps the match slots of the side chosen in D_800A9358 +0x6C (-1: entries whose first byte is 1; -2: those whose
+ * first byte is 2): entries holds two bytes for each of the +0x112 slots, the side and the slot's number. The kept
+ * slots (two each with rule flag 0 clear) move to the front, +0x112 becomes their count and rule flag 0x80000 is set.
+ * Then sets up the next menu (func_80130ACC_ovl3) and returns its answer, the next state of overlay 1's save menu
+ * (0x19 or 0xA).
+ *
+ * Terms:
+ *   rule flags   the s32 at D_800A9478 + 0x104; bit 1 (2) is read as two slots a side, a team match (inferred).
+ *   match slots  the 50 rows of 0xC bytes at D_800A9478 + 0x128: +0x0 a wrestler, +0x2 his costume in the low two bits,
+ *                +0x3 a team or side byte (inferred).
+ *   entry        one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0
+ *                hides it), +0x60 what it shows.
+ *
+ * Worth knowing:
+ *   - The C defines it void; func_80130ACC_ovl3's answer is left in v0, where func_800EA774_ovl1 reads it.
+ *   - ignored is not read.
+ */
 void func_80130B38_ovl3(s32 arg0, u8 *arg1) {
     Slot buf[24];
     s32 count;

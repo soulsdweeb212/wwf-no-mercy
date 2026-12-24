@@ -33,6 +33,10 @@ s32 func_800E06D8_ovl1(s32 *, s32);
 void func_800DAC40_ovl1(s32, Range *, Range *);
 void func_8011CA60_ovl3(s32 *, Range *, Range *, s32, s32, s32, s32);
 
+/* func_801288F8_ovl3 - name: drawItemArrows(gfx, part)
+ *
+ * Draws the two halves of picture 0x53 at the ends of the box's second span (the arrows of a choice, inferred).
+ */
 void func_801288F8_ovl3(s32 *arg0, Part *arg1) {
     Range x;
     Range y;

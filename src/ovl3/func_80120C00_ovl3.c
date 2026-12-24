@@ -40,6 +40,16 @@ void func_800DAC40_ovl1(s32, Range *, Range *);
 void func_80122D88_ovl3(Gfx **, s32, Range *, Range *);
 void func_8012096C_ovl3(Gfx **, s32, Range *, Range *);
 
+/* func_80120C00_ovl3 - name: drawBeltPart(gfx, part)
+ *
+ * Draws a part's belt (inferred): picture 0x50 (0x4F when byte 3 of D_800F612C's row +0x61 is negative) in the
+ * part's second pair of points grown by its frame, and the belt's pictures (func_8012096C_ovl3).
+ *
+ * Terms:
+ *   part  one thing on a menu screen, a 0x88-byte entry that func_80106B14_ovl3 hands to a drawing function by its kind
+ *         (+0x60's high byte): +0x54 its frame count, +0x56 its opacity, +0x57 its highlight, +0x68 the address of a
+ *         record whose +0x4 is the part's box (its points: x, y, s, t, an s16 each).
+ */
 void func_80120C00_ovl3(Gfx **arg0, Obj *arg1) {
     Range x;
     Range y;

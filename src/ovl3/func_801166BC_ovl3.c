@@ -32,6 +32,10 @@ typedef struct {
 
 extern u8 D_148BEC[]; /* physical address of D_80148BEC */
 
+/* func_801166BC_ovl3 - name: loadArrowTexture(gfx)
+ *
+ * Loads the 16 x 32 4-bit texture D_80148BEC (inferred: an arrow) into the texture memory.
+ */
 void func_801166BC_ovl3(Gfx **arg0) {
     Gfx *dl = *arg0;
 

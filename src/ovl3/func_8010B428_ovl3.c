@@ -26,6 +26,17 @@ extern S800A9478 D_800A9478;
 
 void func_8010B254_ovl3(s32, s32, s32);
 
+/* func_8010B428_ovl3 - name: placeSlotWrestler(slot, index, flags, level)
+ *
+ * func_8010B254_ovl3 for the wrestler of match slot index, with the slot's +2 (costume and flags) ORed with flags.
+ *
+ * Terms:
+ *   match slots  the 50 rows of 0xC bytes at D_800A9478 + 0x128: +0x0 a wrestler, +0x2 his costume in the low two bits,
+ *                +0x3 a team or side byte (inferred).
+ *
+ * Worth knowing:
+ *   - The C declares three parameters: its caller's a3 reaches func_8010B254_ovl3 unchanged as level.
+ */
 void func_8010B428_ovl3(s32 arg0, s32 i, s32 flags) {
     func_8010B254_ovl3(arg0, D_800A9478.unk128[i].id, D_800A9478.unk128[i].unk2 | flags);
 }

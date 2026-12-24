@@ -24,6 +24,18 @@ extern Node D_80105A38;
 extern Node D_80105820;
 extern Node D_80106530;
 
+/* func_8011388C_ovl3 - name: setUpBackNodes(parent, next)
+ *
+ * Sets up three scene nodes in overlay 1's memory, D_80105A38, D_80105820 and D_80106530, chained in that order and
+ * then to next, all under parent: each gets its kind (0, 3, 5) from func_800015B4, overlay 1's four vertices
+ * (0x800F3688) and display list D_800F36C8, a work block (func_80001684, func_8000161C), and 16384 (-16384 for the
+ * last) at +0x24 of its work block. Returns the first node.
+ *
+ * Worth knowing:
+ *   - func_80108574_ovl3 hangs them under overlay 1's root node D_80105900 and before overlay 3's menu nodes
+ *     D_801583B8. The last node's display list is replaced each frame by func_80117A84_ovl3's (D_80106540), so the
+ *     three are the menus' layers (inferred).
+ */
 Node *func_8011388C_ovl3(s32 arg0, Node *arg1) {
     func_800015B4(&D_80105A38, 0, 0.0f, 0.0f, 0.0f);
     D_80105A38.unk8 = &D_80105820;

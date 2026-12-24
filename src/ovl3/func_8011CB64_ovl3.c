@@ -19,6 +19,11 @@ u32 func_80034AE0(void *);
 void func_8011C49C_ovl3(Vtx *, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_8011C524_ovl3(Vtx *, s32, s32, s32, s32, s32, s32, s32, s32);
 
+/* func_8011CB64_ovl3 - name: drawShadedQuad(gfx, x0, y0, x1, y1, r, g, b, a, flip)
+ *
+ * Draws one untextured quadrangle with shaded vertex colours (func_8011C49C_ovl3, or func_8011C524_ovl3 when flip is
+ * set), with the colour combiner set for shading and alpha a, and sets the combiner back for textures after it.
+ */
 void func_8011CB64_ovl3(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
     Gfx *g;
 

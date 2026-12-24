@@ -60,6 +60,18 @@ void func_800E1448_ovl1(Gfx **, u8 *, s32, s32, s32, s32, s32, s32, s32);
 void func_8011BF68_ovl3(Vtx *, s32, s32, s32, s32);
 void func_8011CA60_ovl3(Gfx **, s32 *, s32 *, s32, s32, s32, s32);
 
+/* func_8011CE80_ovl3 - name: drawTextInStrips(gfx, slot, x, y, firstVertex, width)
+ *
+ * Draws a drawn text (its 4-bit image) stretched over the ranges x and y, the image's width mapped onto `width`
+ * (at least the text's own width). A text narrower than its tile (0x80 texels, 0x70 when 0x14 or more high) is one
+ * quadrangle (func_8011CA60_ovl3); a wider one is cut into strips of that many texels, at most 7 cuts (8 returns 0),
+ * each loaded
+ * on its own (func_800E1448_ovl1). Returns the vertices used, from slot firstVertex on, or 0 when there is no text or
+ * too many cuts.
+ *
+ * Worth knowing:
+ *   - Flag 2 of the entry (+0x12) turns the quadrangles' winding.
+ */
 s32 func_8011CE80_ovl3(Gfx **arg0, Tex *arg1, s32 *arg2, s32 *arg3, s32 arg4, s32 arg5) {
     s32 x[8];
     Gfx *g;

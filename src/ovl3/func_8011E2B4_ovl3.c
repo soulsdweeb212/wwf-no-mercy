@@ -27,6 +27,12 @@ s32 func_800E06D8_ovl1(Gfx **, s32);
 void func_800DAC40_ovl1(s32, s32 *, s32 *);
 void func_8011BF8C_ovl3(Vtx *, s32, s32, s32, s32, s32, s32, s32, s32);
 
+/* func_8011E2B4_ovl3 - name: drawScrollBar(gfx, first, shown, total, x, y)
+ *
+ * Draws a scroll bar in the ranges x and y (inferred): its track, its thumb for `shown` of `total` lines from
+ * `first`, and its two end arrows, from 16 vertices and picture 0x4592; the arrows only when there is more to see.
+ * Nothing when total or shown is 0.
+ */
 void func_8011E2B4_ovl3(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s32 *arg5) {
     Gfx *g;
     s32 top;

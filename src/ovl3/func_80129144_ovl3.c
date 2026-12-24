@@ -45,6 +45,16 @@ void func_8011C244_ovl3(Vtx *, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_8011CD58_ovl3(Tex *, Range *, s32);
 void func_8011CE80_ovl3(Gfx **, Tex *, Range *, Range *, s32, s32);
 
+/* func_80129144_ovl3 - name: drawMoveCell(gfx, box, last, text, width, offsetY, flags)
+ *
+ * Draws one cell of a list of moves (inferred) from the box's first point to point last, offsetY lower: with bit 0
+ * of flags clear a coloured back (func_8011C244_ovl3); with it set the text, fitted to width (bit 1) or at least
+ * width wide.
+ *
+ * Terms:
+ *   text    0 for none, a text's address, or a number tagged 0x40000000, which the function tags 0xC0000000 (a
+ *           number drawn as digits) by setting bit 0x80000000 of any text that is not negative.
+ */
 void func_80129144_ovl3(Gfx **arg0, Pos *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     Range x;
     Range y;

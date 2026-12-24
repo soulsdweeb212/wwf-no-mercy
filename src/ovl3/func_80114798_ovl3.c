@@ -71,6 +71,19 @@ void func_80114294_ovl3(Gfx **, u16, s32, s32, s32, s32, u8);
 void func_80114CBC_ovl3(Gfx **, Vtx *);
 void func_80114FBC_ovl3(Gfx **, Vtx *, s8, s8, Rect *, Rect *, Rect *, Rect *);
 
+/* func_80114798_ovl3 - name: drawSlotsPanel(gfx)
+ *
+ * Draws the panel of the match's slots: the frame (pictures 0x45A0 and 0x45A1) and then the slots in the layout that
+ * the game mode and the rule flags choose (func_80114FBC_ovl3 with one of nine sets of boxes D_80149058 to D_80149648,
+ * or func_80114CBC_ovl3 in modes 1 and 3). Moves the pulse D_80149FB4 between -10 and 10. Takes its vertices from the
+ * frame's half of D_80155770.
+ *
+ * Terms:
+ *   game mode    func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ *   rule flags   the s32 at D_800A9478 + 0x104; bit 1 (2) is read as two slots a side, a team match (inferred).
+ *   match slots  the 50 rows of 0xC bytes at D_800A9478 + 0x128: +0x0 a wrestler, +0x2 his costume in the low two bits,
+ *                +0x3 a team or side byte (inferred).
+ */
 void func_80114798_ovl3(Gfx **arg0) {
     Gfx *g = *arg0;
 

@@ -74,6 +74,17 @@ s32 func_8011C5D4_ovl3(Gfx **, Pos *, Tex *, Range *, Range *, s32, s32);
 void func_80122ABC_ovl3(Gfx **, Part *, Pos *, s32, s32, s32);
 void func_80122FBC_ovl3(Gfx **, Part *, Pos *);
 
+/* func_8012412C_ovl3 - name: drawRulePart(gfx, part, index)
+ *
+ * Draws a part of a rules screen (inferred): its frame (picture 0x4582 for row 7), its title character
+ * (D_801480D0[index]), and a row of option boxes from the table D_80150AA0, the chosen one lit (D_80091CA0 + 8 or
+ * D_8015834C, by the screen D_800457A4), each with its character.
+ *
+ * Terms:
+ *   part  one thing on a menu screen, a 0x88-byte entry that func_80106B14_ovl3 hands to a drawing function by its kind
+ *         (+0x60's high byte): +0x54 its frame count, +0x56 its opacity, +0x57 its highlight, +0x68 the address of a
+ *         record whose +0x4 is the part's box (its points: x, y, s, t, an s16 each).
+ */
 void func_8012412C_ovl3(Gfx **arg0, Part *arg1, s32 arg2) {
     Pos pos[2];
     Range x;

@@ -55,6 +55,12 @@ void func_80122D88_ovl3(Gfx **, s32, Range *, Range *);
 char *func_80112DD8_ovl3(Title *, s32);
 void func_8011D5C8_ovl3(Gfx **, char *, s32, Range *, Range *, s32, s32);
 
+/* func_80120D98_ovl3 - name: drawTitleLine(gfx, part, title, dy, wide)
+ *
+ * Draws a title's line (inferred: a championship): a background of six pieces (wide) or one (picture 0x4A), then
+ * texts from the title's row of D_800F612C (10 bytes each): func_80112DD8_ovl3's text 1 (wide) or text 0 and the
+ * holder's name (D_800A99B4, for ids below 0xD00), and the wrestler's name (func_8000A830).
+ */
 void func_80120D98_ovl3(Gfx **arg0, Obj *arg1, s32 arg2, s32 arg3, s32 arg4) {
     Range x;
     Range y;

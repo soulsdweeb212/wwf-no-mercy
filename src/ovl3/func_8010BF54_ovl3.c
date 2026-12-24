@@ -31,6 +31,19 @@ s32 func_801371EC_ovl3(s32);
 /* item k of the 3 by 3 page can be chosen */
 #define CAN_CHOOSE(k) (!(menu->unk14[k].unk4A & 0xF) && func_8010BF14_ovl3(menu->unk14[k].unk62) == 0)
 
+/* func_8010BF54_ovl3 - name: moveInWrestlerGrid(screen, buttons)
+ *
+ * Moves the choice on a wrestler list screen (a grid of three columns, entries 0 to 8, with 10 and 11 beside it) by
+ * the D-pad bits in buttons: up and down by rows, left and right by columns, skipping entries that cannot be chosen
+ * (the file's CAN_CHOOSE: flags +0x4A & 0xF clear and func_8010BF14_ovl3 of the entry's +0x62 is 0), and leaving the
+ * grid to entry 10 on the left or 11 on the right (on the right also turning to the next
+ * kind of wrestlers, D_800A9478 + 0x10E, except in game mode 12). Returns the new entry.
+ *
+ * Terms:
+ *   game mode  func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ *   entry      one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0
+ *              hides it), +0x60 what it shows.
+ */
 s32 func_8010BF54_ovl3(Menu *menu, s32 btn) {
     s32 n = menu->unk4;
     s32 i;

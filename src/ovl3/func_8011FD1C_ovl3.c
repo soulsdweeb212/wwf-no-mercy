@@ -79,6 +79,12 @@ s32 func_8011CD58_ovl3(Tex *, Range *, s32);
 void func_8011CE80_ovl3(Gfx **, Tex *, Range *, Range *, s32, s32);
 void func_8011FAF0_ovl3(Gfx **, s32, s32, Pos *);
 
+/* func_8011FD1C_ovl3 - name: drawPlayerRecords(gfx, part)
+ *
+ * Draws a player's page of records (inferred) for player n = +0x60 & 3: two pictures (D_80147F62[n], 0x59 + n), a
+ * mark by func_8010AED8_ovl3 (character 0xF605 or 0xF606, upright), the player's state (character 0xF602 to 0xF604 by
+ * D_800A1974's bytes), the wrestler's name (func_8000A888) and ten lines of D_8015B930[n] (func_8011FAF0_ovl3).
+ */
 void func_8011FD1C_ovl3(Gfx **arg0, Part *arg1) {
     Range x;
     Range y;

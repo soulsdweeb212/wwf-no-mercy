@@ -24,6 +24,15 @@ u8 *func_80113314_ovl3(s32);
 u8 *func_800DD740_ovl1(s32);
 void func_801158A8_ovl3(Gfx **, u8 *, s32, s32, s32, s32);
 
+/* func_80115C28_ovl3 - name: drawMatchKind(gfx, x, y)
+ *
+ * Draws the name of the kind of match at (x, y): a character text chosen by the rule flags, the game mode and the
+ * current record (func_80113314_ovl3), through func_801158A8_ovl3.
+ *
+ * Terms:
+ *   game mode   func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ *   rule flags  the s32 at D_800A9478 + 0x104; bit 1 (2) is read as two slots a side, a team match (inferred).
+ */
 void func_80115C28_ovl3(Gfx **arg0, s32 x, s32 y) {
     Gfx *g = *arg0;
     u8 *text;

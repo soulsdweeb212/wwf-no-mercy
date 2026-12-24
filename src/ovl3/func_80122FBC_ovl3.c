@@ -38,6 +38,20 @@ void func_800DAC40_ovl1(s32, Range *, Range *);
 s32 func_8011D894_ovl3(Gfx **, Vtx *, s32, s32 *, s32 *, s32, s32, s32);
 void func_8011C004_ovl3(Vtx *, Range *, Range *, s32, s32, s32, s32);
 
+/* func_80122FBC_ovl3 - name: drawSelectionPulse(gfx, part, box)
+ *
+ * Draws the pulsing frame around a selected part (inferred): picture 0x4583 (func_8011D894_ovl3) stretched over the
+ * box's first two corners, widened by 3 + 1.5 * count pixels across and 1 + 0.5 * count down. count is D_8014FCFC,
+ * which goes up to 10 and down to 0 by one each call; D_8014FD00 says which way.
+ *
+ * Terms:
+ *   part  one thing on a menu screen, a 0x88-byte entry that func_80106B14_ovl3 hands to a drawing function by its kind
+ *         (+0x60's high byte): +0x54 its frame count, +0x56 its opacity, +0x57 its highlight, +0x68 the address of a
+ *         record whose +0x4 is the part's box (its points: x, y, s, t, an s16 each).
+ *
+ * Worth knowing:
+ *   - Overlay 4 has a variable of its own at 0x8014FD00 (inferred: the two overlays are never loaded together).
+ */
 void func_80122FBC_ovl3(Gfx **arg0, Part *arg1, Pos *arg2) {
     Pos v[2];
     Range x;

@@ -20,6 +20,16 @@ extern s32 D_8014FC48[];
 void func_8000A3B8(Gfx **);
 void func_8011649C_ovl3(Gfx **, s32, s32, s32);
 
+/* func_8011FA20_ovl3 - name: drawPartPanel(gfx, part)
+ *
+ * Draws a panel with func_8011649C_ovl3 (+0x57, +0x56), its brightness 0xFF, or dimmed by 24 times the step of
+ * D_8014FC48 at the part's frame (+0x54 & 0xF) when +0x60's low four bits are 0.
+ *
+ * Terms:
+ *   part  one thing on a menu screen, a 0x88-byte entry that func_80106B14_ovl3 hands to a drawing function by its kind
+ *         (+0x60's high byte): +0x54 its frame count, +0x56 its opacity, +0x57 its highlight, +0x68 the address of a
+ *         record whose +0x4 is the part's box (its points: x, y, s, t, an s16 each).
+ */
 void func_8011FA20_ovl3(Gfx **arg0, Obj *arg1) {
     Gfx *g;
     s32 c;

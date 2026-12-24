@@ -19,6 +19,12 @@ extern Vtx D_80155668[][8];
 s32 func_8000AE78(s32);
 void func_80113DB4_ovl3(Gfx **, Vtx *, u16, s32, s32, s32, s32, s32, s32, u8);
 
+/* func_801144EC_ovl3 - name: drawWrestlerBackdrop(gfx, alpha, wrestler)
+ *
+ * Draws picture 0x459B as a box that grows with alpha (func_80113DB4_ovl3, shade 4 for a wrestler code below 0x41, else
+ * 3), and while D_8015833C is set lets D_8014A4E0 count up to 16 and draws picture 0x459F over it, widening and fading
+ * out (inferred: a flash). Takes its vertices from the frame's half of D_80155668 (D_80149FB0).
+ */
 void func_801144EC_ovl3(Gfx **arg0, s32 arg1, s32 arg2) {
     Gfx *g = *arg0;
     s32 kind;

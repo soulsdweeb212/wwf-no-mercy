@@ -15,6 +15,10 @@ typedef struct {
 
 s32 func_800E0AF0_ovl1(Gfx **, s32, s32, s32);
 
+/* func_80115B34_ovl3 - name: drawSmallPicture(gfx, index, x, y)
+ *
+ * Draws the 32 x 16 tile index of picture 0x67 (16 rows each, func_800E0AF0_ovl1) centred on (x, y).
+ */
 void func_80115B34_ovl3(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3) {
     Gfx *dl = *arg0;
     s32 x0 = arg2 - 16;

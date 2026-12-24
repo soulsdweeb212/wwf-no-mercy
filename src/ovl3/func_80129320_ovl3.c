@@ -20,6 +20,10 @@ extern u16 D_800F670A[][2];
 s32 func_800DD740_ovl1(s32);
 void func_80129144_ovl3(s32 *, Pos *, s32, s32, s32, s32, s32);
 
+/* func_80129320_ovl3 - name: drawMoveName(gfx, part, index, row, offsetY, flags)
+ *
+ * Draws the move name character D_800F670A[row][0] + index in the box's cell from point 14.
+ */
 void func_80129320_ovl3(s32 *arg0, Obj *arg1, s32 arg2, u8 arg3, s32 arg4, s32 arg5) {
     s32 g;
     Pos *p;

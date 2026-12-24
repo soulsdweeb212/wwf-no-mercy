@@ -43,6 +43,12 @@ void func_80115C28_ovl3(Gfx **, s32, s32);
 void func_80115E0C_ovl3(Gfx **, s32, s32);
 void func_800DC3C0_ovl1(Gfx **, s32, s16, s16, s16, s32, u16);
 
+/* func_8011649C_ovl3 - name: drawMatchCard(gfx, unused, alpha, scale)
+ *
+ * Draws the match's card: its pictures (func_80116194_ovl3), the kind and names (func_80115C28_ovl3,
+ * func_80115E0C_ovl3), picture D_80147F7A scaled by scale, and a mark for the current record (0x458E, from D_80149D68
+ * or D_80149E80).
+ */
 void func_8011649C_ovl3(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3) {
     Gfx *g = *arg0;
     s32 x;

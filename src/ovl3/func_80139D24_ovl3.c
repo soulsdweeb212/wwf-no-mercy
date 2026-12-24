@@ -48,6 +48,15 @@ extern S800A93C8 D_800A93C8;
 extern S800A10CC D_800A10CC;
 extern S800A9358 D_800A9358;
 
+/* func_80139D24_ovl3 - name: startMatchScreen(a, b, side)
+ *
+ * In game mode 2 copies a row's +0x2C of D_80158170 to D_800A10E4 +0xD and D_800BD4D0 +0xD0; clears D_80097EC0,
+ * stores a, b and side in D_800A93C8 +0x50, D_800A10CC +0x8 and D_800A9358 +0x6C, and returns
+ * func_80144FE0_ovl3(0x23).
+ *
+ * Terms:
+ *   game mode  func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ */
 s32 func_80139D24_ovl3(s32 arg0, s32 arg1, s32 arg2) {
     if (func_801091F0_ovl3() == 2) {
         D_800A10E4.unkD = D_800BD4D0.unkD0 = D_80158170[D_800AA050.unk38].unk2C;

@@ -114,6 +114,27 @@ void func_801445CC_ovl3(s32);
 s32 func_8012E2F4_ovl3(s32);
 s32 func_8013BABC_ovl3(s32);
 
+/* func_8010B66C_ovl3 - name: goBack(screen)
+ *
+ * Goes back one screen: pops the back stack (the screen and its chosen entry), does what leaving the current screen
+ * needs (per screen: clears the wrestlers on screen, keeps an edited pair row, saves, ...), then what entering the
+ * popped screen needs (on the wrestler lists 0x1A and 0x1B: empties the last chosen match slot and goes to the list of
+ * the slot before it), and returns the screen to show.
+ *
+ * Terms:
+ *   match slots  the 50 rows of 0xC bytes at D_800A9478 + 0x128: +0x0 a wrestler, +0x2 his costume in the low two bits,
+ *                +0x3 a team or side byte (inferred).
+ *   back stack   D_80158218, up to 0x40 halfwords (a screen in the low byte, its chosen entry in the high byte),
+ *                D_8015832C the number on it; func_8010B5D4_ovl3 pushes, func_8010B66C_ovl3 pops.
+ *   screen       one of the menus' 0x2B screens, each with a 0x138-byte menu record in D_80158360; D_800457A4 is the
+ *                one shown.
+ *   entry        one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0
+ *                hides it), +0x60 what it shows.
+ *
+ * Worth knowing:
+ *   - screen is the current screen's record (its entries 8 and 10 are read).
+ *   - Called from func_8010DAF8_ovl3 (its MENU_BACK macro) and from func_80111158_ovl3, the menus' input.
+ */
 s32 func_8010B66C_ovl3(Menu *arg0) {
     s32 old;
     s32 next;

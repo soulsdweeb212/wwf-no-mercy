@@ -27,6 +27,11 @@ extern u8 *D_800F6130;
 void func_80120D98_ovl3(s32 *, Obj *, s32, s32, s32);
 void func_8011E2B4_ovl3(s32 *, s32, s32, s32, Range *, Range *);
 
+/* func_801210C4_ovl3 - name: drawTitleList(gfx, part)
+ *
+ * Draws eight titles from D_800F6130[+0x61] on, 16 pixels apart (func_80120D98_ovl3, wide), and a scroll bar for
+ * them (func_8011E2B4_ovl3, total +0x62).
+ */
 void func_801210C4_ovl3(s32 *arg0, Obj *arg1) {
     Range x;
     Range y;

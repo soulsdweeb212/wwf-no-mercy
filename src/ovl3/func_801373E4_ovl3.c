@@ -22,6 +22,11 @@ s32 func_8000AE38(s32);
 extern S800A3E48 D_800A3E48;
 extern S800AA050 D_800AA050;
 
+/* func_801373E4_ovl3 - name: notInSavedPair(id)
+ *
+ * 0 when D_800AA050 +0x34 names a group of pair picks and id is one of its two wrestlers (func_8000AE38 of its bytes
+ * +2 and +3), else 1.
+ */
 s32 func_801373E4_ovl3(s32 arg0) {
     Rec *r;
 

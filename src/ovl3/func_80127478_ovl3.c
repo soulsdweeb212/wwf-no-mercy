@@ -50,6 +50,11 @@ void func_80122D88_ovl3(Gfx **, s32, Range *, Range *);
 void func_80127274_ovl3(Gfx **, Part *, Pos *, s32, s32, s32, s32, s32, s32);
 s32 func_80127428_ovl3(s32);
 
+/* func_80127478_ovl3 - name: drawListCell(gfx, part, column, row, scale, width, arg6, flags)
+ *
+ * Draws cell (column, row) of a two-column list (inferred): for column 0 its back and a key of overlay 1's four
+ * (func_80127428_ovl3, D_8014E420), then the text D_80106698[row][column] through func_80127274_ovl3.
+ */
 void func_80127478_ovl3(Gfx **arg0, Part *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     Range x;
     Range y;

@@ -42,6 +42,12 @@ void func_8011CE80_ovl3(Gfx **, Tex *, Range *, Range *, s32, s32);
 void func_8012060C_ovl3(Gfx **, Pos *, Range *, Team *, s32);
 void func_80122D88_ovl3(Gfx **, s32, Range *, Range *);
 
+/* func_8012073C_ovl3 - name: drawTeamLine(gfx, part, points, team, dy, number, background)
+ *
+ * Draws a team's line (inferred): a background (picture 0x4593, or 0x4C when background is not 0; none when it is
+ * below 0), the line's texts (func_8012060C_ovl3) and the team's name: the two wrestlers' names joined
+ * (func_8011298C_ovl3) when it has a second wrestler, else the first one's.
+ */
 void func_8012073C_ovl3(Gfx **arg0, Obj *arg1, Pos *arg2, Team *arg3, s32 arg4, s32 arg5, s32 arg6) {
     Range x;
     Range y;

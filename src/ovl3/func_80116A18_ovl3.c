@@ -84,6 +84,14 @@ void func_80116774_ovl3(Gfx **, s32, s32);
 void func_801168C4_ovl3(Gfx **, s32, s32, s32);
 void func_80116950_ovl3(Out *, s32, s32);
 
+/* func_80116A18_ovl3 - name: drawResultRow(gfx, index, y, alpha)
+ *
+ * Draws one row of results at height y: a dark bar; the names of the two sides, one or two names each, of the
+ * wrestlers and costumes D_80105EA0 and D_80105A30 when index has bit 7 (inferred: the match just played), else of
+ * the result D_800A84F0 +8 [index]; the arrows; and either the marks of the result (func_80116950_ovl3,
+ * func_801168C4_ovl3) with the time and the finish's text, or for no result the picture D_80147F60[13] and the two
+ * slots' small pictures (func_80115B34_ovl3).
+ */
 void func_80116A18_ovl3(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3) {
     Out out;
     Gfx *g = *arg0;

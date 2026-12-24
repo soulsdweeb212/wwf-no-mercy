@@ -34,6 +34,20 @@ void func_80117630_ovl3(Gfx **);
 extern u16 D_80147F60[];
 extern u16 D_80148494[];
 
+/* func_80117714_ovl3 - name: drawPageItems(gfx, page, alpha, flags)
+ *
+ * Overlay 3's twin of overlay 2's func_80107368_ovl2: draws the items of one of overlay 1's menu pages at alpha. A key
+ * that names a text, and the codes 0xF0CF to 0xF952, go to func_800DD094_ovl1; the other codes by their second byte:
+ * 0xF0xx a code and flags from D_80148494, 0x00xx a picture from D_80147F60 (0x000F: func_80117630_ovl3), 0x31xx a
+ * wrestler's facts (func_801144EC_ovl3, func_80113A30_ovl3), 0x22xx a result row (func_80116A18_ovl3), 0x15xx an
+ * animation frame, 0x13xx a wins line, 0x0Axx func_800DE4D4_ovl1; 0x21xx, 0x79xx and 0x70xx draw nothing.
+ *
+ * Terms:
+ *   menu page   a list of items {key, x, y, flags} that overlay 1 keeps in a page slot until it has faded out.
+ *
+ * Worth knowing:
+ *   - The mask 0xEFFFFFFF clears the item tag 0x10000000; a text's key does not have it.
+ */
 void func_80117714_ovl3(Gfx **arg0, Page *arg1, s32 arg2, s32 arg3) {
     Gfx *g = *arg0;
     Ent *e;

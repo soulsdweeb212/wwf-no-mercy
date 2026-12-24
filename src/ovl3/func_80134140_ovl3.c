@@ -36,6 +36,16 @@ extern Unk800A9FD4 D_800A9FD4;
 s32 func_801091F0_ovl3(void);
 void func_800E3568_ovl1(s32);
 
+/* func_80134140_ovl3 - name: storeFields(save)
+ *
+ * Copies the 12 fields from D_80091CA0 + 8 back to the current fields record (D_800AA044, named D_800A9FD4 + 0x70);
+ * with save, and outside game modes 2 and 3, also stores them as record 0 to 13 by the rule flags
+ * (func_800E3568_ovl1).
+ *
+ * Terms:
+ *   game mode   func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ *   rule flags  the s32 at D_800A9478 + 0x104; bit 1 (2) is read as two slots a side, a team match (inferred).
+ */
 void func_80134140_ovl3(s32 arg0) {
     s32 i;
 

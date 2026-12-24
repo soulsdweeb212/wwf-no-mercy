@@ -23,7 +23,12 @@ extern s32 D_800A4038[];
 extern s32 D_800A8958[];
 extern s32 D_800A9950;
 
-/* chooses the partners (slots 2 and 3) of the two wrestlers */
+/* func_8013697C_ovl3 - name: choosePartners()
+ *
+ * Chooses the partners (entrants 2 and 3) of the two wrestlers (its own comment): each wrestler's own partner
+ * (wrestlerMoveValue 0x22 and 0x26) when he is open and allowed (func_80136934_ovl3); with D_800A9950 bit 0x200 a
+ * random one otherwise. Builds each partner's record (func_8000BAD8).
+ */
 void func_8013697C_ovl3(void) {
     s32 i;
     s32 id;

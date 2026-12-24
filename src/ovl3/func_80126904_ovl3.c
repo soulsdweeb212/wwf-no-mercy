@@ -53,6 +53,12 @@ void func_8011BF8C_ovl3(Vtx *, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_8011C1FC_ovl3(Vtx *, s32, s32, s32, s32, s32, s32);
 void func_8011C948_ovl3(Gfx **, s32, s32, s32, s32, s32, s32, s32, s32);
 
+/* func_80126904_ovl3 - name: drawBracketPairs(gfx, part)
+ *
+ * Draws the lines that join the two entrants of each of the ten matches of D_800A84F0 + 8 (inferred: +6 and +7 their
+ * rows, 21 pixels apart), and the current match D_800A10E4 + 0x30 in a brighter colour; while + 0x24 is 3 its line
+ * closes in as + 0x28 grows, and a picture of resource 0x3E or D_80147F60[13] marks it.
+ */
 void func_80126904_ovl3(Gfx **arg0, Part *arg1) {
     Gfx *g;
     Info *p;

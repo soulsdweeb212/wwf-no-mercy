@@ -11,6 +11,10 @@ extern Obj D_80156C60;
 extern Obj D_80156F70;
 extern Obj D_80158028;
 
+/* func_80146610_ovl3 - name: showMenuModels(show)
+ *
+ * Shows (show not 0) or hides the three model nodes D_80156F70, D_80156C60, D_80158028 (bit 7 of +0x18).
+ */
 void func_80146610_ovl3(s16 arg0) {
     if (arg0 != 0) {
         D_80156F70.unk18 &= 0x7F;

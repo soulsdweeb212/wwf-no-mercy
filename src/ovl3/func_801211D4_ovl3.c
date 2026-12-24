@@ -35,6 +35,11 @@ extern Save D_800BD4D0;
 void func_8012C85C_ovl3(s32 *, Obj *, s32, s32);
 void func_8011E2B4_ovl3(s32 *, s32, s32, s32, Range *, Range *);
 
+/* func_801211D4_ovl3 - name: drawEntryList(gfx, part)
+ *
+ * Draws up to four entries from +0x61 on (func_8012C85C_ovl3, those whose word in D_800BD4D0's rows at +0xDA is not
+ * 0) and, for five or more (+0x62), a scroll bar.
+ */
 void func_801211D4_ovl3(s32 *arg0, Obj *arg1) {
     Range x;
     Range y;

@@ -58,6 +58,18 @@ s32 func_80127880_ovl3(s32, s32);
 void func_801278DC_ovl3(Gfx **, Part *, s32, s32, s32, s32);
 s32 func_8013DD9C_ovl3(s32);
 
+/* func_80127DCC_ovl3 - name: drawFieldPart(gfx, part)
+ *
+ * Draws a field of a settings or career screen (inferred): its back of D_801487CC's picture, its character
+ * (func_80122B40_ovl3), and its value: a text (func_80127120_ovl3, a wrestler's name, D_80106510, D_80105E18,
+ * D_80105E3A), a number drawn as digits (the part's +0x74, for 0x5104 and 0x5105), or a list (func_801278DC_ovl3)
+ * while it opens (+0x48, +0x62). Its width grows with func_8013DD9C_ovl3's count (up to 20).
+ *
+ * Terms:
+ *   part  one thing on a menu screen, a 0x88-byte entry that func_80106B14_ovl3 hands to a drawing function by its kind
+ *         (+0x60's high byte): +0x54 its frame count, +0x56 its opacity, +0x57 its highlight, +0x68 the address of a
+ *         record whose +0x4 is the part's box (its points: x, y, s, t, an s16 each).
+ */
 void func_80127DCC_ovl3(Gfx **arg0, Part *arg1) {
     Range x;
     Range y;

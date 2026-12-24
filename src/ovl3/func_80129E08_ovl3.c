@@ -49,6 +49,22 @@ void func_8012990C_ovl3(Gfx **, Part *, s32, s32, s32);
 void func_80129B2C_ovl3(Gfx **, Part *, s32);
 s32 func_80129C90_ovl3(Gfx **, Part *, s32);
 
+/* func_80129E08_ovl3 - name: drawMoveList(gfx, part, index)
+ *
+ * Draws a list of moves by the part's kind 0x5800 to 0x5B00 (inferred): the head (func_8012990C_ovl3 and a
+ * character of D_8014E1AC), the rows (func_80129320_ovl3, func_80129438_ovl3) scrolling in as the part's +0x48
+ * counts, and the scroll bar (func_80129B2C_ovl3).
+ *
+ * Terms:
+ *   part  one thing on a menu screen, a 0x88-byte entry that func_80106B14_ovl3 hands to a drawing function by its kind
+ *         (+0x60's high byte): +0x54 its frame count, +0x56 its opacity, +0x57 its highlight, +0x68 the address of a
+ *         record whose +0x4 is the part's box (its points: x, y, s, t, an s16 each).
+ *
+ * Worth knowing:
+ *   - In kind 0x5900 it reads row without setting it: that is the caller's s2, func_80106B14_ovl3's cursor address,
+ *     which is negative as an s32, so the rows' loop draws nothing. In the rows it also reads color, a stack word it
+ *     never writes.
+ */
 void func_80129E08_ovl3(Gfx **arg0, Part *arg1, s32 arg2) {
     Gfx *g;
     Pos *p;

@@ -28,6 +28,10 @@ typedef struct {
 Tex *func_800DF4D0_ovl1(s32, s32);
 void func_8011CE80_ovl3(s32 *, Tex *, Range *, Range *, s32, s32);
 
+/* func_80128800_ovl3 - name: drawItemNumber(gfx, part, number, offsetY)
+ *
+ * Draws number as digits (func_800DF4D0_ovl1) between the box's fifth and fourth points, offsetY lower.
+ */
 void func_80128800_ovl3(s32 *arg0, Obj *arg1, s32 arg2, s32 arg3) {
     Range x;
     Range y;

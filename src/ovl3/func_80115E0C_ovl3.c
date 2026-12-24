@@ -44,6 +44,16 @@ u8 *func_8011298C_ovl3(s32, s32);
 u8 *func_800DD740_ovl1(s32);
 void func_801158A8_ovl3(Gfx **, u8 *, s32, s32, s32, s32);
 
+/* func_80115E0C_ovl3 - name: drawSideNames(gfx, x, y)
+ *
+ * Draws the names of the match's sides around (x, y): in game mode 0xF the two entrants' names and under them the
+ * wrestlers' or teams' names (func_8010AE4C_ovl3, or func_8011298C_ovl3 of two func_8010AE88_ovl3 names); otherwise up
+ * to five names placed by one of nine tables of spots chosen by the rule flags (D_80148CF8 to D_80148D84).
+ *
+ * Terms:
+ *   game mode   func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ *   rule flags  the s32 at D_800A9478 + 0x104; bit 1 (2) is read as two slots a side, a team match (inferred).
+ */
 void func_80115E0C_ovl3(Gfx **arg0, s32 x, s32 y) {
     Gfx *g = *arg0;
     Spot *p;

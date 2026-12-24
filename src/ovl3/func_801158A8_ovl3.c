@@ -21,6 +21,12 @@ void func_800DB9E8_ovl1(Gfx **, void *, s32, s32, s32, s32, s32, s32, s32, s32);
 Img *func_800DF3BC_ovl1(u8 *, s32);
 extern u8 D_F3748[];
 
+/* func_801158A8_ovl3 - name: drawTextSqueezed(gfx, text, x, y, maxWidth, flags)
+ *
+ * Draws text through overlay 1's cache (func_800DF3BC_ovl1) at (x, y), centred, right-aligned (flag 0x10) or
+ * left-aligned (0x20), squeezed to 22 pixels a line of 15 when flag 1 or 2 is set or when it is wider than maxWidth;
+ * flag 0x80 colours it. Returns the width it took, 0 for no text.
+ */
 s32 func_801158A8_ovl3(Gfx **arg0, u8 *text, s32 x, s32 y, s32 width, s32 flags) {
     Gfx *g = *arg0;
     Img *p;

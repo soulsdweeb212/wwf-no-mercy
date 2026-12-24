@@ -91,6 +91,18 @@ extern Menu D_80158BE8;
 
 s32 func_801091F0_ovl3(void);
 
+/* func_8012D918_ovl3 - name: setRulesFromMatchKind()
+ *
+ * Sets the rule flags (match settings +0x104) and the count at +0x10A from the entry the cursor of D_80158BE8 is on:
+ * its +0x60, a text id from 0x851C to 0x852F, picks the flags, by the game mode (modes 1, 4, 5 and 6 have tables of
+ * their own). Mode 1 and id 0x8521 also set +0x114 to 4.
+ *
+ * Terms:
+ *   game mode   func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ *   rule flags  the s32 at D_800A9478 + 0x104; bit 1 (2) is read as two slots a side, a team match (inferred).
+ *   entry       one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0
+ *               hides it), +0x60 what it shows.
+ */
 void func_8012D918_ovl3(void) {
     Part *p = &D_80158BE8.unk14[D_80158BE8.unk4];
 

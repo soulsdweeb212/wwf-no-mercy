@@ -64,6 +64,18 @@ extern u16 *D_8015B924;
 extern u16 *D_80158334;
 extern u8 *D_80105B64;
 
+/* func_80143390_ovl3 - name: openMoveEditor()
+ *
+ * Sets up the menu D_8015ACD0 (inferred: a wrestler's moves): copies the 0xB0 move values D_8015B924 to D_801064A8,
+ * loads the move set (func_800E76D0_ovl1 with D_80158334[0] and [6]) and shows either the move list at the move
+ * D_8015ACD0 +0x0A names (entry 7) or the six groups.
+ *
+ * Terms:
+ *   menu   one of overlay 3's 0x138-byte menu records (in D_80158360 and on, one for each screen): +0x4 the entry the
+ *          cursor is on, +0x14 the address of its entries.
+ *   entry  one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0 hides
+ *          it), +0x60 what it shows.
+ */
 void func_80143390_ovl3(void) {
     Menu *m = &D_8015ACD0;
     Part *p = D_8015ACD0.unk14;

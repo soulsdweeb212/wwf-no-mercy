@@ -12,6 +12,10 @@ extern Gfx D_F37B0[];
 
 s32 func_800E06D8_ovl1(Gfx **, s32);
 
+/* func_80117344_ovl3 - name: drawAnimationFrame(gfx, frame, y)
+ *
+ * Draws frame frame of picture 0x65 (16 x 16 pixels each, one under another) at x 0x79 to 0x91 and height y.
+ */
 void func_80117344_ovl3(Gfx **arg0, s32 frame, s32 y) {
     Gfx *g = *arg0;
 

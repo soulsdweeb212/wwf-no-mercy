@@ -89,6 +89,13 @@ extern s8 D_80158155;
 s32 func_801091F0_ovl3(void);
 void func_8012E218_ovl3(s32);
 
+/* func_8012E0A8_ovl3 - name: pickSlotRow(choice)
+ *
+ * Takes the same list as openSlotListMenu (func_8012DF98_ovl3) and counts its numbers up to the first negative one,
+ * or the first number n whose row in D_8014FA0C starts with a byte not above D_800F2954. D_80158155 becomes choice
+ * when choice is 0 or more and not below that count, else the count; then copies row tab[D_80158155] to the match
+ * slots (func_8012E218_ovl3).
+ */
 void func_8012E0A8_ovl3(s32 arg0) {
     s8 *tab;
     s8 *p;

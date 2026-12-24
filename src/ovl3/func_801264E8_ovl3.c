@@ -34,6 +34,15 @@ extern Pairs D_800A84F0;
 void func_80147A20_ovl3(s32 *, s8, Edge *);
 void func_80126124_ovl3(s32 *, s32, Edge *, s32, s32);
 
+/* func_801264E8_ovl3 - name: drawFinalBoxes(gfx, part, current, flags)
+ *
+ * Draws the two boxes of the last round of a bracket of 9 or more (inferred): the entrants of D_800A84F0 + 8's row
+ * D_800A9478 + 0x112 - 2, each lit (0x100) when current is that row.
+ *
+ * Worth knowing:
+ *   - It works out a place into x with func_80147A20_ovl3 and passes y, a stack word it never sets (0x20), to
+ *     func_80126124_ovl3.
+ */
 void func_801264E8_ovl3(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     Edge x;
     Edge y;

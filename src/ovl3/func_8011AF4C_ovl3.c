@@ -32,6 +32,19 @@ void func_80035D50(Mtx *, f32, f32, f32, f32, f32, f32, f32);
 void func_80038B20(Mtx *, f32, f32, f32, f32 *, f32 *, f32 *);
 f32 func_80011A78(s32);
 
+/* func_8011AF4C_ovl3 - name: setMenuWrestlerPlace(index, follow)
+ *
+ * Sets menu wrestler `index`'s first place in D_80105B18: with follow 0 a copy of its second place; otherwise x and z
+ * from the match wrestler D_800A11AC[index]'s position (+0x54, +0x5C) less the camera point, turned by the camera's
+ * angle (D_80104CD0 + 0x400, in 4096ths of a turn), and the angle of the second place plus func_80011A78 of its
+ * animation (+0x2F4) in degrees, turned into 4096ths.
+ *
+ * Terms:
+ *   menu wrestler  one of the 0x318-byte records at D_80106128 (overlay 1): a wrestler shown in the menus.
+ *
+ * Worth knowing:
+ *   - That D_800A11AC's records are the match's wrestlers is inferred.
+ */
 void func_8011AF4C_ovl3(s32 arg0, s32 arg1) {
     f32 v[3];
     Mtx m;

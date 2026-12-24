@@ -36,6 +36,14 @@ void func_8011C2CC_ovl3(Vtx *, s32, s32, s32, s32, s32, s32, s32, s32);
     _g->w1 = ((v0) * 2 << 16) | ((v2) * 2 << 8) | ((v3) * 2); \
 }
 
+/* func_801262C4_ovl3 - name: drawBracketLine(gfx, x0, y0, x1, y1)
+ *
+ * Draws a line of the bracket (inferred) from (x0, y0) to (x1, y1) as two quads of six vertices
+ * (func_8011C2CC_ovl3), shortened by 0x30 at each end.
+ *
+ * Worth knowing:
+ *   - No C file calls it (inferred).
+ */
 void func_801262C4_ovl3(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     Gfx *g;
 

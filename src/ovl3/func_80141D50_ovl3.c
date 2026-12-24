@@ -14,6 +14,16 @@ u8 *func_80141A78_ovl3(s32, u8 *);
 extern Row D_8014F7B0[];
 extern u8 D_8014E3DC[];
 
+/* func_80141D50_ovl3 - name: setPartColours(part, which, colours)
+ *
+ * Writes the colours of part (a row of the parts table D_8014F7AC) into overlay 1's figure parts
+ * (func_800E6DDC_ovl1(0)): for each of the row's colour places whose bit is set in which, the colour
+ * D_8014E3DC[colours[j++]]; parts 0x41 and 0x81 use part 0 and 0xD, 0xFF none, and places from 2 on part 0x11.
+ *
+ * Worth knowing:
+ *   - D_8014F7B0 is the parts table seen from its 5th byte (a name inside D_8014F7AC); overlay 4 uses that address
+ *     for a variable of its own (inferred: the two overlays are never loaded together).
+ */
 void func_80141D50_ovl3(s32 arg0, s32 arg1, u8 *arg2) {
     u8 *p;
     s32 j = 0;

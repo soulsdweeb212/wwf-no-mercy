@@ -10,6 +10,10 @@ typedef struct {
     s16 unk10;
 } Tex;
 
+/* func_8011CDF8_ovl3 - name: alignTextRangeRight(slot, x, width)
+ *
+ * As func_8011CD58_ovl3, but moves only x's min: the text keeps its right edge.
+ */
 s32 func_8011CDF8_ovl3(Tex *arg0, Range *arg1, s32 arg2) {
     s32 d;
 

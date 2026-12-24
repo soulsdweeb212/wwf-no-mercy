@@ -20,6 +20,18 @@ extern Info *D_80106618;
 extern Info *D_80106510;
 extern u8 *D_8015B898;
 
+/* func_80140950_ovl3 - name: stepCostume(step)
+ *
+ * Moves the editor to the next or previous costume (step added, modulo 4, to the costume number in entry 10's key of
+ * D_8015B1C4): points D_80106510 at that costume of D_80106618, unpacks its looks into D_8015B898 (func_8001AC44),
+ * copies them to overlay 1's parts and refreshes the menu (func_801420F0_ovl3).
+ *
+ * Terms:
+ *   menu   one of overlay 3's 0x138-byte menu records (in D_80158360 and on, one for each screen): +0x4 the entry the
+ *          cursor is on, +0x14 the address of its entries.
+ *   entry  one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0 hides
+ *          it), +0x60 what it shows.
+ */
 void func_80140950_ovl3(s32 arg0) {
     s32 n = ((D_8015B1C4[10].unk60 & 3) + arg0) & 3;
 

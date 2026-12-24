@@ -60,6 +60,19 @@ void func_80135728_ovl3(s32);
 s32 func_80136784_ovl3(s32);
 s32 func_8013ABD0_ovl3(void);
 
+/* func_8010C928_ovl3 - name: afterSlotChosen()
+ *
+ * After a wrestler is chosen for a match slot: counts the slot (D_800BD948 + 1) and, by game mode, either starts what
+ * comes next when enough slots are filled (overlay 1's run, func_800ED28C_ovl1; a match, 0x19; the run of matches,
+ * func_80130718_ovl3; ...) or, when nothing starts, stays on the wrestler list, turning to the other list (0x1A, 0x1B)
+ * when the next slot is on another side (func_8010B1C8_ovl3). Clears the wrestlers on screen and returns the screen to
+ * show.
+ *
+ * Terms:
+ *   game mode    func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ *   match slots  the 50 rows of 0xC bytes at D_800A9478 + 0x128: +0x0 a wrestler, +0x2 his costume in the low two bits,
+ *                +0x3 a team or side byte (inferred).
+ */
 s32 func_8010C928_ovl3(void) {
     s32 r;
     s32 n;

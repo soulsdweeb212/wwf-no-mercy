@@ -108,6 +108,17 @@ void func_80134698_ovl3(s32, s32, s32);
 void func_80134760_ovl3(s32, s32, s32);
 s32 func_80134830_ovl3(s32);
 
+/* func_8013486C_ovl3 - name: fillEntrants()
+ *
+ * Fills the entrants list (D_800BD4D0 ids, D_800A9358 costumes) from the match slots: 4 wrestlers when +0x114 is 4;
+ * with rule flags 0x50000 all +0x114 of them; otherwise the first 4 and then, team by team (12 teams,
+ * teamMemberId), a random member not yet listed, with a random costume of two, until +0x114 are listed.
+ *
+ * Terms:
+ *   rule flags   the s32 at D_800A9478 + 0x104; bit 1 (2) is read as two slots a side, a team match (inferred).
+ *   match slots  the 50 rows of 0xC bytes at D_800A9478 + 0x128: +0x0 a wrestler, +0x2 his costume in the low two bits,
+ *                +0x3 a team or side byte (inferred).
+ */
 void func_8013486C_ovl3(void) {
     u16 list[44];
     Slot *p = D_800A9478.unk128;

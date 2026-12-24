@@ -45,6 +45,12 @@ void func_8000CA18(Model *, s16, s16);
 void func_8000C4FC(Model *);
 void func_80002268(Obj *);
 
+/* func_80146180_ovl3 - name: setupMenuModels()
+ *
+ * Builds overlay 3's two small model scenes: loads the 0x4E parts of D_80157050 under node D_80156F70, the part
+ * D_80158108 under D_80158028 (texture 0x2D96, palette 0x2D95), and ten versions of D_80156D68 (D_80156D40) of which
+ * the first goes under D_80156C60; places and turns the nodes and updates their matrices (func_80002268).
+ */
 void func_80146180_ovl3(void) {
     f32 mtx[4][4];
     Obj *o;

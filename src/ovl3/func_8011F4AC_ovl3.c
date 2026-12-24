@@ -43,6 +43,22 @@ void func_8011BD60_ovl3(Gfx *, s32, s32);
 s32 func_8011CD58_ovl3(Tex *, Range *, s32);
 void func_8011CE80_ovl3(Gfx **, Tex *, Range *, Range *, s32, s32);
 
+/* func_8011F4AC_ovl3 - name: drawStableName(gfx, part, unused, index, dx, dy)
+ *
+ * Draws a name in the part's third pair of points moved by dx and dy, centred in 0xA0: for game mode 0xC
+ * (func_801091F0_ovl3) the character text 0xF1C9 or 0xF1CA by index's bit 0, otherwise the name of row `index` of
+ * D_800A99B4.
+ *
+ * Terms:
+ *   game mode  func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ *   part       one thing on a menu screen, a 0x88-byte entry that func_80106B14_ovl3 hands to a drawing function by its
+ *              kind (+0x60's high byte): +0x54 its frame count, +0x56 its opacity, +0x57 its highlight, +0x68 the
+ *              address of a record whose +0x4 is the part's box (its points: x, y, s, t, an s16 each).
+ *
+ * Worth knowing:
+ *   - The third parameter is not read.
+ *   - That D_800A99B4's rows are stables or teams is inferred from the file's name for them (Stable).
+ */
 void func_8011F4AC_ovl3(Gfx **arg0, Obj *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     Range x;
     Range y;

@@ -58,6 +58,12 @@ void func_8011CE80_ovl3(Gfx **, Tex *, Range *, Range *, s32, s32);
 void func_80122D88_ovl3(Gfx **, s32, Range *, Range *);
 u8 *func_80127120_ovl3(s32);
 
+/* func_8012B4F0_ovl3 - name: drawCareerSlot(gfx, part)
+ *
+ * Draws one slot of the career files (inferred): with bit 0x80 the first career's name; else the slot's back
+ * (picture 0x43 for an empty slot, D_80158170[n] + 0 being 0, with character 0xF196) or picture 0x40 and the six
+ * fields func_80127120_ovl3 gives for 0x510D to 0x5112.
+ */
 void func_8012B4F0_ovl3(Gfx **arg0, Part *arg1) {
     Range x;
     Range y;

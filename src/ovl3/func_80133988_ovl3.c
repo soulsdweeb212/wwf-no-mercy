@@ -41,6 +41,24 @@ s32 func_80133308_ovl3(void);
 s32 func_80133434_ovl3(Part *, s32);
 s16 func_80107968_ovl3(Part *, s32);
 
+/* func_80133988_ovl3 - name: fillFieldsMenu(hide)
+ *
+ * Fills the entries at D_80159D0C from list fieldsListOfRules() >> 8 of D_8014FC18: each entry gets its item
+ * (func_80133434_ovl3, whose answer indexes the fields D_80091CA0 + 8) and that value at +0x4C to +0x4E and +0x50
+ * (func_80107968_ovl3); hide sets +0x56 to 0xFF. The others of the 12 are hidden. Returns how many were filled.
+ *
+ * Terms:
+ *   game mode   func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ *   rule flags  the s32 at D_800A9478 + 0x104; bit 1 (2) is read as two slots a side, a team match (inferred).
+ *   entry       one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0
+ *               hides it), +0x60 what it shows.
+ *
+ * Worth knowing:
+ *   - func_80133434_ovl3 returns a u16 (it loads it with lhu).
+ *   - D_8014FC18 holds 12 addresses, followed by the word 1. List 0xD (rule flag 0x200 or game mode 7, in
+ *     func_80133308_ovl3) would take that 1 as an address and fault (inferred: never reached in play).
+ *   - Overlay 4 has a variable of its own at 0x8014FC18 (inferred: the two overlays are never loaded together).
+ */
 s32 func_80133988_ovl3(s32 arg0) {
     s32 n = func_80133308_ovl3();
     u16 *list = D_8014FC18[((u32)n >> 8) & 0xFF];

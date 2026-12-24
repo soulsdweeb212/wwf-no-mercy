@@ -94,6 +94,15 @@ void func_8012D2A0_ovl3(Part *, s32, s32, s32);
 void func_8010791C_ovl3(Part *, s32);
 void func_80145030_ovl3(Part *, Part *);
 
+/* func_801450E4_ovl3 - name: openConfirmBox(entry, id, value)
+ *
+ * Opens a yes/no box (entry 15 of D_8015B1C4, key 0x8126) over entry, for the question id (0xF451, 0xF452: entry 14
+ * copies entry and gets 0x6C9 or 0x6CA), and keeps id and value in D_800A10CC and D_800A93C8. (Inferred.)
+ *
+ * Terms:
+ *   entry  one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0 hides
+ *          it), +0x60 what it shows.
+ */
 void func_801450E4_ovl3(Part *part, s32 id, s32 arg2) {
     Part *p = *D_8015B1C4;
     Part *q;

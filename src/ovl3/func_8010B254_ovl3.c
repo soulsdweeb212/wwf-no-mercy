@@ -37,6 +37,22 @@ void func_800DD614_ovl1(s32, s32, s32, s32, s32);
 void func_800E3664_ovl1(void);
 s32 func_801091F0_ovl3(void);
 
+/* func_8010B254_ovl3 - name: placeScreenWrestler(slot, wrestler, costumeFlags, level)
+ *
+ * Empties slot (0 to 3) of the wrestlers on screen (D_801064B0[slot] = -1), and when level is 6 or more and
+ * D_801056E0 is not -1 puts wrestler there with costumeFlags (D_80106660[slot]): with D_801056E0 -2 it first shows
+ * his picture through overlay 1 (func_800DD614_ovl1 with code 0x31 and the costume), and with 0x1F00 in costumeFlags
+ * it clears those bits and the music's pick (func_80025C98(0, 0, -1)) and, in game mode 8, picks the theme of pair
+ * row D_800A9478 + 0x101 when that row is open (func_800D9AB0_ovl1) and holds this wrestler and costume. Returns level,
+ * or 6 when it filled the slot.
+ *
+ * Terms:
+ *   game mode  func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ *
+ * Worth knowing:
+ *   - Every caller passes level 6; what lower values stand for is not known.
+ *   - That func_80025C98 picks music is inferred from its other callers.
+ */
 s32 func_8010B254_ovl3(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 n;
 

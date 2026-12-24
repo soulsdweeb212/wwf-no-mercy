@@ -24,6 +24,11 @@ Tex *func_800DF3BC_ovl1(u8 *, s32);
 Tex *func_800DF4D0_ovl1(s32, s32);
 void func_8011CE80_ovl3(s32 *, Tex *, Range *, Range *, s32, s32);
 
+/* func_8012060C_ovl3 - name: drawTeamTexts(gfx, points, y, team, number)
+ *
+ * Draws three texts of a team's line (inferred) at the height y: func_80112F1C_ovl3's text for number, the team's
+ * name (func_800DDAE4_ovl1 of +0x0), and its count +0x6 as digits (func_800DF4D0_ovl1) when not 0.
+ */
 void func_8012060C_ovl3(s32 *arg0, Pos *arg1, Range *arg2, Team *arg3, s32 arg4) {
     Range x;
     s32 g;

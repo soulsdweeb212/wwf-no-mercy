@@ -13,6 +13,11 @@ s32 func_8010A908_ovl3(s32);
 extern Stable D_800A9990[];
 extern s32 D_8015B80C;
 
+/* func_801371EC_ovl3 - name: teamHasPick(team)
+ *
+ * -1 when a member of team (teamMemberId) is free (func_801373E4_ovl3), selectable (wrestlerSelectable) and has a
+ * place (func_8010A908_ovl3 0 or more), or when D_8015B80C is 0x82 and the team has fewer than 9 members; else 0.
+ */
 s32 func_801371EC_ovl3(s32 arg0) {
     s32 i;
     s32 id;

@@ -42,6 +42,12 @@ extern Game D_800A9478;
 void func_8011BD60_ovl3(Gfx *, s32, s32);
 void func_801249AC_ovl3(Gfx **, Part *, Pos *, s32, s32, s32, s32, s32, s32);
 
+/* func_80126124_ovl3 - name: drawBracketBox(gfx, part, edge, entrant, flags)
+ *
+ * Draws the box of one entrant of the bracket (inferred) at the place edge gives (+0 x, +2 y) from the points at
+ * D_8014BBD4, through func_801249AC_ovl3 with picture 0x4584; marks it selected (0x100) when it is one of the current
+ * pair and not yet out (D_80156960), done (0x80) when entrant >= flags & 0xFF.
+ */
 void func_80126124_ovl3(Gfx **arg0, Part *arg1, Edge *arg2, s32 arg3, s32 arg4) {
     Range x;
     Range y;

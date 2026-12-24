@@ -93,6 +93,21 @@ void func_80135EE8_ovl3(void);
 s32 func_8013A0A4_ovl3(s32);
 s32 func_8013B988_ovl3(s32);
 
+/* func_8010CE74_ovl3 - name: chooseEntry(screen, code)
+ *
+ * What pressing A or Start on the chosen entry of screen does, screen by screen: most screens run the entry's code
+ * (func_8010DAF8_ovl3) and push the screen on the back stack (func_8010B5D4_ovl3); the settings screens take the
+ * chosen value (match kind, ring, rules ...) and go on to the wrestler list 0x1A or to the next step; screen 0 also
+ * stops the music. Returns the screen to show.
+ *
+ * Terms:
+ *   back stack  D_80158218, up to 0x40 halfwords (a screen in the low byte, its chosen entry in the high byte),
+ *               D_8015832C the number on it; func_8010B5D4_ovl3 pushes, func_8010B66C_ovl3 pops.
+ *   screen      one of the menus' 0x2B screens, each with a 0x138-byte menu record in D_80158360; D_800457A4 is the one
+ *               shown.
+ *   entry       one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0
+ *               hides it), +0x60 what it shows.
+ */
 s32 func_8010CE74_ovl3(Menu *menu, s32 arg1) {
     Part *part = &menu->unk14[menu->unk4];
     s32 r = D_800457A4;

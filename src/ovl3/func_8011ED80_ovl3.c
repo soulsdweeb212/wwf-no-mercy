@@ -58,6 +58,21 @@ void func_800E0AF0_ovl1(Gfx **, s32, s32, s32);
 void func_8011BF8C_ovl3(Vtx *, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_8011C004_ovl3(Vtx *, Range *, Range *, s32, s32, s32, s32);
 
+/* func_8011ED80_ovl3 - name: drawPartNumbers(gfx, part)
+ *
+ * Draws two numbers of one or two digits (picture 0x4588, digit rows of 0x30 by func_800E0AF0_ovl1) in a part's first
+ * pair of points: a = +0x4D * n + k and b = +0x4E * n + k (swapped when +0x4D is odd), with n = +0x60 >> 4 & 0xF (1
+ * when 0) and k = +0x60 & 0xF; the second upside down (inferred from its texture coordinates). The box widens by the
+ * frame of D_800A9478 +0x108 (+0x74 == 1), none (2) or the part's own (+0x54).
+ *
+ * Terms:
+ *   part  one thing on a menu screen, a 0x88-byte entry that func_80106B14_ovl3 hands to a drawing function by its kind
+ *         (+0x60's high byte): +0x54 its frame count, +0x56 its opacity, +0x57 its highlight, +0x68 the address of a
+ *         record whose +0x4 is the part's box (its points: x, y, s, t, an s16 each).
+ *
+ * Worth knowing:
+ *   - func_80106B14_ovl3 calls it with a third argument, which it never reads.
+ */
 void func_8011ED80_ovl3(Gfx **arg0, Part *arg1) {
     Range x;
     Range y;

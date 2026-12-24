@@ -60,6 +60,16 @@ s32 func_8012EB48_ovl3(s32);
 s32 func_801326E0_ovl3(s32);
 s32 func_8013A0A4_ovl3(s32);
 
+/* func_8010D44C_ovl3 - name: pressBack(screen, entry)
+ *
+ * What pressing B does, screen by screen: 0x200 (go back a screen) on most; on others back to the screen of
+ * D_800A945C + 4 (func_8012D2EC_ovl3), a step of the run, or the pair pick (func_8010A19C_ovl3); on some it moves the
+ * choice to another entry instead (then sets D_8015B9E0 to 0x401). Returns the screen to show.
+ *
+ * Terms:
+ *   screen  one of the menus' 0x2B screens, each with a 0x138-byte menu record in D_80158360; D_800457A4 is the one
+ *           shown.
+ */
 s32 func_8010D44C_ovl3(Menu *menu, Part *part) {
     s32 r = D_800457A4;
     s32 next = -1;

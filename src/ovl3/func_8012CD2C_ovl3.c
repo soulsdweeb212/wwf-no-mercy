@@ -52,6 +52,16 @@ Tex *func_800E0E04_ovl1(Gfx **, u8 *, s32);
 void func_8011CE80_ovl3(Gfx **, Tex *, Range *, Range *, s32, s32);
 void func_8012C85C_ovl3(Gfx **, Obj *, s32, s32);
 
+/* func_8012CD2C_ovl3 - name: drawCardPart(gfx, part)
+ *
+ * Draws a part of the card screen (inferred): with bit 0x80 its title (picture 0x4C and the text func_801131CC_ovl3
+ * gives); else the current match D_800A4480 + 0x1290 (func_8012C85C_ovl3), lit when the part is highlighted.
+ *
+ * Terms:
+ *   part  one thing on a menu screen, a 0x88-byte entry that func_80106B14_ovl3 hands to a drawing function by its kind
+ *         (+0x60's high byte): +0x54 its frame count, +0x56 its opacity, +0x57 its highlight, +0x68 the address of a
+ *         record whose +0x4 is the part's box (its points: x, y, s, t, an s16 each).
+ */
 void func_8012CD2C_ovl3(Gfx **arg0, Obj *arg1) {
     Range x;
     Range y;

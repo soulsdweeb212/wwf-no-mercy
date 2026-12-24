@@ -72,6 +72,23 @@ extern Tab D_80149B60[];
 extern Tab D_80149BFC[];
 extern Tab D_80149D00[];
 
+/* func_80118F78_ovl3 - name: drawTabs(gfx, selected, set)
+ *
+ * Draws two 16 by 16 pictures (D_8014A690, at the boxes D_8014A670) and then the tabs of a set: D_80149924 (5),
+ * D_80149A28 (6), D_80149BFC (5), D_80149D00 (2) or D_80149B60 (3) for set 0 to 4. Each tab is drawn twice from
+ * overlay 1's list D_F3748, first with its corners at +0x2C, then with those at +0x28: the first lit (0xA0 grey) and
+ * the second dark (0x40) for a tab whose id is not `selected`, the other way round for the selected one; then its
+ * name by func_800DCB14_ovl1 at the tab's x, with flag 0x2430 when selected, 0x2030 otherwise. The tab with id 12 is
+ * dimmed when func_801370A4_ovl3 returns 0.
+ *
+ * Terms:
+ *   tab   0x34 bytes: a name of 0x20 characters, x, id, the addresses of two lists of eight s32s (four corners),
+ *         and the name's width.
+ *
+ * Worth knowing:
+ *   - A set other than 0 to 4 leaves the table and the count unset: the code then reads whatever they held.
+ *   - Each tab holds two addresses (its two lists of corners).
+ */
 void func_80118F78_ovl3(Gfx **arg0, s32 arg1, s32 arg2) {
     s32 tex;
     s32 pal;

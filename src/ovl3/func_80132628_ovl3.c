@@ -15,6 +15,15 @@ s32 func_801091F0_ovl3(void);
 void func_80134140_ovl3(s32);
 void func_800E43DC_ovl1(s32);
 
+/* func_80132628_ovl3 - name: saveMenuChoices()
+ *
+ * When D_80158298 is 0 or more and the game mode is 0, 1, 3, 4, 5 or 6: stores the fields record (func_80134140_ovl3),
+ * copies D_80158155, D_80158159 and D_80158158 (at least -1) into the record at D_8015B928, and saves word D_80158298
+ * of D_801582C8 (saveBlock6BD0Word, func_800E43DC_ovl1).
+ *
+ * Terms:
+ *   game mode  func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ */
 void func_80132628_ovl3(void) {
     if (D_80158298 >= 0) {
         switch (func_801091F0_ovl3()) {

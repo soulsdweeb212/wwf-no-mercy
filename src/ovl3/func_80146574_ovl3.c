@@ -17,6 +17,10 @@ extern Model D_80158108;
 void func_800105B4(Model *, void *, s16);
 void func_8000D3F8(Obj *, Model *);
 
+/* func_80146574_ovl3 - name: freeMenuModels()
+ *
+ * Frees the display lists of the menu models (func_800105B4) and clears them, and the part of D_80158028.
+ */
 void func_80146574_ovl3(void) {
     u32 i;
 

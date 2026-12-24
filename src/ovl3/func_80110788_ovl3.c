@@ -69,6 +69,28 @@ void func_80134140_ovl3(s32);
 void func_80135EE8_ovl3(void);
 s32 func_8013B988_ovl3(s32);
 
+/* func_80110788_ovl3 - name: nextScreenOfStep(menu, forward)
+ *
+ * Works out the screen that follows the current one (D_800457A4) when the player steps forward (forward == 1, the R
+ * trigger) or back (the L trigger) from menu's selected entry, and does what leaving the screen needs: for screens 7,
+ * 9, 6, 5, 0x15 and 0xC it stores the choice (D_80158154 to D_80158157, D_800A946F, the rule flags at +0x104 of
+ * D_800A9478) and asks overlay 3's functions of the game mode which screen comes next. Returns that screen; when it
+ * differs from the current one it sets D_8015B7C8 to 1 and D_8015B9E0 to 0x407.
+ *
+ * Terms:
+ *   game mode   func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ *   rule flags  the s32 at D_800A9478 + 0x104; bit 1 (2) is read as two slots a side, a team match (inferred).
+ *   screen      one of the menus' 0x2B screens, each with a 0x138-byte menu record in D_80158360; D_800457A4 is the one
+ *               shown.
+ *   entry       one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0
+ *               hides it), +0x60 what it shows.
+ *
+ * Worth knowing:
+ *   - Screen 0x15 copies 12 bytes from D_800A9FD4 +0x70 into a team record of D_800BD4D0 (bcopy) in game mode 2
+ *     (inferred: a team's chosen members).
+ *   - D_8015B9E0 = 0x407: a request that func_80111158_ovl3 passes to func_800173C0 at the frame's end (inferred: a
+ *     sound).
+ */
 s32 func_80110788_ovl3(Menu *menu, s32 arg1) {
     Part *part = &menu->unk14[menu->unk4];
     s32 r = D_800457A4;

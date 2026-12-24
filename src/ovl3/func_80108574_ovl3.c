@@ -16,6 +16,22 @@ extern void *D_80105904;
 extern s16 D_8015563C;
 extern Menu D_801583B8[];
 
+/* func_80108574_ovl3 - name: buildMenuScene()
+ *
+ * Builds the menus' scene: sets the menus' records up (func_801067B4_ovl3), makes overlay 1's root node D_80105900 a
+ * plain node at (0, 0, 0) (func_800015B4), hangs the backdrop's three nodes under it with the first screen's node
+ * after them (func_8011388C_ovl3, which returns the first; it becomes the root's child), and links the 0x2B screens'
+ * nodes as siblings under the root, in order. Then clears every screen's +0x6 (func_80108550_ovl3).
+ *
+ * Terms:
+ *   screen  one of the menus' 0x2B screens, each with a 0x138-byte menu record in D_80158360; D_800457A4 is the one
+ *           shown.
+ *
+ * Worth knowing:
+ *   - D_801583B8 is the scene node of screen 0 (+0x58 of D_80158360), so the C steps through the screens' nodes by
+ *     the screen's 0x138 bytes. D_80105904 is the root's child (+4 of D_80105900).
+ *   - The backdrop is inferred: func_8011388C_ovl3's three nodes draw one quad each.
+ */
 void func_80108574_ovl3(void) {
     Menu *p;
     s32 i;

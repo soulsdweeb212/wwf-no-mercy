@@ -13,6 +13,12 @@ extern u16 D_80148DE0[];
 extern u8 D_148E10[];
 extern u8 D_F3780[];
 
+/* func_80117CCC_ovl3 - name: drawTiledPicture(gfx, index, time, out)
+ *
+ * Draws the picture of D_80148DE0[index] as 5 x 8 tiles of 96 x 30 pixels from overlay 1's cache rows
+ * (func_800DF42C_ovl1; the first row holds the palette and then the first tile), each tile fading in by time (or out
+ * when out is set) a little after the one before (inferred: a full-screen picture that appears tile by tile).
+ */
 void func_80117CCC_ovl3(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3) {
     Gfx *g = *arg0;
     s32 tex;

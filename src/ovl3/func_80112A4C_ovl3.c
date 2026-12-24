@@ -4,6 +4,16 @@ u8 *func_80008184(u8 *, s32);
 void func_80112A0C_ovl3(u8 *, u8 *);
 extern u8 D_801488B8[];
 
+/* func_80112A4C_ovl3 - name: cachedName6(name)
+ *
+ * Overlay 3's copy of overlay 2's func_8010CBA0_ovl2: the text cache's copy of name under its address and kind 6,
+ * filled by func_80112A0C_ovl3 (D_80148B8C followed by the name) when new. An empty name, or a full cache, gives the
+ * empty text D_801488B8.
+ *
+ * Terms:
+ *   text cache  the main program's 40 entries of 0x58 bytes (func_80008184): a text kept under a pair of numbers; a new
+ *               entry starts with the byte 0xFF, so its caller fills it once.
+ */
 u8 *func_80112A4C_ovl3(u8 *s) {
     u8 *p;
 

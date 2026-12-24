@@ -120,7 +120,7 @@ extern s32 D_8015B9E0;
  * picks the next state; many call the menus' functions of overlay 3.
  *
  * Worth knowing:
- *   - func_80130B38_ovl3 is defined void, and case 0x31 reads the value its last call left in v0.
+ *   - func_80130B38_ovl3 is defined void, and case 0x32 reads the value its last call left in v0.
  */
 void func_800EA774_ovl1(s32 arg0) {
     s32 r;

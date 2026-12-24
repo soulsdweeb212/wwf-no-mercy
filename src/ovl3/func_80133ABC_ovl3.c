@@ -15,6 +15,14 @@ extern Unk80091CA0 D_80091CA0;
 s32 func_801091F0_ovl3(void);
 s32 func_80133270_ovl3(u8 *);
 
+/* func_80133ABC_ovl3 - name: fieldsChanged()
+ *
+ * 0 in game modes 0 and 1, else func_80133270_ovl3 of the fields (D_80091CA0 + 8); sets or clears bit 2 of
+ * D_80159D0C's +0x6AA by the answer, and returns it.
+ *
+ * Terms:
+ *   game mode  func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ */
 s32 func_80133ABC_ovl3(void) {
     s32 n = func_801091F0_ovl3();
     s32 r;

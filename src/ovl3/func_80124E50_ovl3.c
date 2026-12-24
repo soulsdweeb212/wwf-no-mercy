@@ -56,6 +56,21 @@ void func_8011BD60_ovl3(Gfx *, s32, s32);
 void func_8011EBB0_ovl3(Gfx **, s32, s32, s32, s32, s32);
 void func_801249AC_ovl3(Gfx **, Part *, Pos *, s32, s32, s32, s32, s32, s32);
 
+/* func_80124E50_ovl3 - name: drawBracketSlot(gfx, part)
+ *
+ * Picks the picture and the palette of entrant slot part code & 0xF by the bracket's state D_800A10E4 + 0x14 (1, 2
+ * or other), marks the two entrants of the current match (D_800A9478 + 0x116 and + 0x118), and draws it through
+ * func_801249AC_ovl3, with the arrow func_8011EBB0_ovl3 over a selected one (inferred).
+ *
+ * Terms:
+ *   part  one thing on a menu screen, a 0x88-byte entry that func_80106B14_ovl3 hands to a drawing function by its kind
+ *         (+0x60's high byte): +0x54 its frame count, +0x56 its opacity, +0x57 its highlight, +0x68 the address of a
+ *         record whose +0x4 is the part's box (its points: x, y, s, t, an s16 each).
+ *
+ * Worth knowing:
+ *   - When the bracket's state is 1 and the part's +0x62 is not 0, it returns without writing the cursor back, so the
+ *     commands it wrote are dropped.
+ */
 void func_80124E50_ovl3(Gfx **arg0, Part *arg1) {
     Range x;
     Range y;

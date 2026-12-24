@@ -36,6 +36,15 @@ extern u16 *D_80158334;
 extern void *D_8015B924;
 extern u8 *D_8015B898;
 
+/* func_801405C8_ovl3 - name: loadWrestlerIntoEditor(code, costume, into, parts)
+ *
+ * Loads parts of wrestler code into the editor's buffers: his record and four costumes from the save data
+ * (func_8000B914 / func_8000B834 with bit 0x80 of parts) or from memory (func_8000B5E8 / func_8000B530); bit 0 copies
+ * the costumes' names (+0x00, 0x15 bytes; +0x15, 0xB), bit 1 their looks (+0x31, 0x17), bits 3 and 4 the move values
+ * 0 to 0x28 and 0x29 to 0x35 into D_80158334. Costume -1 means all four; into >= 0 writes them all to buffer into & 3.
+ * Then packs the values back (func_800E7A5C_ovl1, func_800E7904_ovl1), unpacks the current costume's looks
+ * (func_8001AC44) and copies them to overlay 1's parts (func_800E6DDC_ovl1(0), 0x3F bytes).
+ */
 void func_801405C8_ovl3(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     Info info[4];
     Moves moves;

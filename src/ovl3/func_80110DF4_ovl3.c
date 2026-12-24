@@ -44,6 +44,19 @@ s32 func_8000AE38(u32);
 s32 func_801091F0_ovl3(void);
 void func_8010ABD8_ovl3(s32, s32, s32);
 
+/* func_80110DF4_ovl3 - name: placeRecordWrestlers(setCount)
+ *
+ * Puts the wrestlers of the record D_800A3E48 +0x68 [D_800AA050 +0x34] (inferred: the current title or career entry)
+ * into the match's slots with func_8010ABD8_ovl3: in game mode 3 one or two (two when bit 1 of the rule flags is set),
+ * with flag 0x200 one, with bit 1 two into slots 2 and 3, else one into the last slot (D_800A9478 +0x10A - 1). With
+ * setCount it also writes how many it placed to D_800BD930 +0x18 (game mode 3 and flag 0x200 only).
+ *
+ * Terms:
+ *   game mode    func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ *   rule flags   the s32 at D_800A9478 + 0x104; bit 1 (2) is read as two slots a side, a team match (inferred).
+ *   match slots  the 50 rows of 0xC bytes at D_800A9478 + 0x128: +0x0 a wrestler, +0x2 his costume in the low two bits,
+ *                +0x3 a team or side byte (inferred).
+ */
 void func_80110DF4_ovl3(s32 arg0) {
     Rec *p = &D_800A3E48.unk68[D_800AA050.unk34];
 

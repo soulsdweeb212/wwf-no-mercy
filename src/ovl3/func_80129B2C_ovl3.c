@@ -39,6 +39,11 @@ typedef struct {
 void func_8011BD60_ovl3(Gfx *, s32, s32);
 void func_8011E2B4_ovl3(Gfx **, s32, s32, s32, Range *, Range *);
 
+/* func_80129B2C_ovl3 - name: drawMoveScrollBar(gfx, part, height)
+ *
+ * Draws the scroll bar of a move list (func_8011E2B4_ovl3) from the box's points 16 to 19, height high, with 8, 6 or
+ * 9 rows shown by kind 0x5900 to 0x5B00.
+ */
 void func_80129B2C_ovl3(Gfx **arg0, Part *arg1, s32 arg2) {
     Range x;
     Range y;

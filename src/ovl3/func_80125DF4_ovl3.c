@@ -40,6 +40,11 @@ s32 func_800E06D8_ovl1(Gfx **, s32);
 void func_8011BF68_ovl3(Vtx *, s32, s32, s32, s32);
 void func_8011C128_ovl3(Vtx *, s32, s32, s32, s32, s32, s32);
 
+/* func_80125DF4_ovl3 - name: drawGridHeader(gfx, part)
+ *
+ * Draws the head row of the round robin grid (inferred): picture 0x65 over the columns shown, and a lit cell over
+ * column D_800A9478 + 0x118.
+ */
 void func_80125DF4_ovl3(Gfx **arg0, Part *arg1) {
     Gfx *g;
     s32 first;

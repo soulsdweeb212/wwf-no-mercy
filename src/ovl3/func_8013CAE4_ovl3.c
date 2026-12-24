@@ -45,7 +45,17 @@ void *func_800007D4(s32);
 void func_8000093C(void *);
 void func_8013C98C_ovl3(s32, s32);
 
-/* arg2 0x634: swap two wrestlers' edit data, else copy */
+/* func_8013CAE4_ovl3 - name: copyOrSwapWrestlers(a, b, how)
+ *
+ * Takes the two edit buffers from the heap (D_80106618, 0x138 bytes; D_80106148, 0xD8), turns the slot numbers a and
+ * b into wrestler codes (below 0x12: 0xA01 + n, else 0xB01 + (n & 0xF)) and copies b's data over a's
+ * (func_8013C98C_ovl3), or swaps them when how is 0x634. Marks in the menu D_80159338 (+0x0A, 0x20 or 0x40) which
+ * groups changed, and frees the buffers.
+ *
+ * Terms:
+ *   menu  one of overlay 3's 0x138-byte menu records (in D_80158360 and on, one for each screen): +0x4 the entry the
+ *         cursor is on, +0x14 the address of its entries.
+ */
 void func_8013CAE4_ovl3(s32 arg0, s32 arg1, s32 arg2) {
     Menu *m = &D_80159338;
     s32 a;

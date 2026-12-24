@@ -33,6 +33,12 @@ extern s8 *D_8015B898;
 extern Info *D_80106510;
 extern Row D_8014F7B0[];
 
+/* func_801420F0_ovl3 - name: readLooksIntoEditor()
+ *
+ * Unpacks the current costume's looks (D_80106510 +0x31, func_8001AC44) and fills the editor's choices D_80105A00 and
+ * colours D_801064E0 for the 13 parts (func_80141AA0_ovl3, func_80141B58_ovl3), then the extra parts 0xD to 0x13 or,
+ * when D_801064E0[0x1B] is set, a fixed set (inferred: a mask).
+ */
 void func_801420F0_ovl3(void) {
     Part *p = D_8015ABAC;
     s32 i;

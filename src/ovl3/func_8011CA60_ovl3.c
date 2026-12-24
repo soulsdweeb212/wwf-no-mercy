@@ -23,6 +23,10 @@ extern Vtx *D_80158328;
 u32 func_80034AE0(void *);
 void func_8011C004_ovl3(Vtx *, Range *, Range *, s32, s32, s32, s32);
 
+/* func_8011CA60_ovl3 - name: drawQuadInRanges(gfx, x, y, s0, t0, s1, t1)
+ *
+ * As func_8011C948_ovl3, with the corners given as two ranges (func_8011C004_ovl3).
+ */
 void func_8011CA60_ovl3(Gfx **arg0, Range *arg1, Range *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     Gfx *g = *arg0;
 

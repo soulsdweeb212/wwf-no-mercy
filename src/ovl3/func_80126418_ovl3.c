@@ -17,6 +17,11 @@ typedef struct {
 
 void func_80126124_ovl3(s32 *, s32, Edge *, s32, s32);
 
+/* func_80126418_ovl3 - name: drawBracketJoin(gfx, part, line, edge, info, flags)
+ *
+ * Draws the box at the join of a bracket line (inferred): edge gets the line's end on the side that it runs to, and
+ * the entrant is the info's +6 or +7 for that side; the join is lit (0x200) when the info's +2 says that side won.
+ */
 void func_80126418_ovl3(s32 *arg0, s32 arg1, Edge *arg2, Edge *arg3, Info *arg4, s32 arg5) {
     s32 g;
     s32 n;

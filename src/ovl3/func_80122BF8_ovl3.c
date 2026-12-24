@@ -25,6 +25,15 @@ void func_800DABC0_ovl1(s32, Range *, Range *);
 Tex *func_800E06D8_ovl1(Gfx **, s32);
 void func_8011C5D4_ovl3(Gfx **, s32, Tex *, Range *, Range *, s32, s32);
 
+/* func_80122BF8_ovl3 - name: drawPartFrame(gfx, box, index, frame)
+ *
+ * Draws the frame picture of row index of D_80148168 (two u16 a row: a picture id and a character) over the box's
+ * first two corners, through func_8011C5D4_ovl3; with no picture, an untextured box in the colour that the combine
+ * mode 0xFC51FEA3 gives (inferred). Returns the picture id (0 for none).
+ *
+ * Terms:
+ *   frame   the menus' frame count, for func_800DABC0_ovl1 (inferred).
+ */
 s32 func_80122BF8_ovl3(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3) {
     Range x;
     Range y;

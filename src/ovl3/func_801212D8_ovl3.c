@@ -79,6 +79,23 @@ void func_8011CA60_ovl3(Gfx **, Range *, Range *, s32, s32, s32, s32);
 s32 func_8011D894_ovl3(Gfx **, Vtx *, s32, s32 *, s32 *, s32, s32, s32);
 void func_8011E2B4_ovl3(Gfx **, s32, s32, s32, Range *, Range *);
 
+/* func_801212D8_ovl3 - name: drawLetterGrid(gfx, part)
+ *
+ * Draws a grid of characters to pick from (inferred: entering a name): a pulsing frame (D_8014FCF8) round the cell at
+ * D_801582A0 (column, row) whose size depends on the grid's kind (+0x60's high byte: 0x40, 0x44, 0x45, 0x48, 0x49 or
+ * letters), a badge (func_8011D894_ovl3) when the part's bit 0x40 is clear, a scroll bar when D_801581F0[1] is 7 or
+ * more, and six lines of 64 characters of func_80113814_ovl3's text, 14 pixels apart.
+ *
+ * Terms:
+ *   part  one thing on a menu screen, a 0x88-byte entry that func_80106B14_ovl3 hands to a drawing function by its kind
+ *         (+0x60's high byte): +0x54 its frame count, +0x56 its opacity, +0x57 its highlight, +0x68 the address of a
+ *         record whose +0x4 is the part's box (its points: x, y, s, t, an s16 each).
+ *
+ * Worth knowing:
+ *   - It raises D_8014FCF8 by one each time.
+ *   - func_80113814_ovl3 returns the text's address: this file declares it as returning a u8 *, its definition as an
+ *     s32.
+ */
 void func_801212D8_ovl3(Gfx **arg0, Part *arg1) {
     Range x;
     Range y;

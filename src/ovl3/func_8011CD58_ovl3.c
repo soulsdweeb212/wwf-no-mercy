@@ -10,6 +10,11 @@ typedef struct {
     s16 unk10;
 } Tex;
 
+/* func_8011CD58_ovl3 - name: centreTextRange(slot, x, width)
+ *
+ * When the text is narrower than width, shrinks the range x by the same share on both sides so that it fits the text,
+ * and returns the text's width; otherwise returns width. width 0 returns 0.
+ */
 s32 func_8011CD58_ovl3(Tex *arg0, Range *arg1, s32 arg2) {
     s32 d;
 

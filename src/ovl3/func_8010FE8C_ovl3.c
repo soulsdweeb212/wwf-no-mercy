@@ -67,6 +67,13 @@ void func_80130E98_ovl3(s32);
 void func_80109FF4_ovl3(Res *, s32);
 void func_8010FD48_ovl3(s16 (*)[2]);
 
+/* func_8010FE8C_ovl3 - name: stepPairResult(record)
+ *
+ * One step of entering the two sides' numbers of a result record (record +6 and +7, the chosen side first,
+ * func_8010FBE4_ovl3): while the entry is open (D_800A10E4 + 0x24 = 2) it waits for func_8010F558_ovl3 and then stores
+ * them, into the row that func_801300F8_ovl3 names or into D_800A9478 + 0x116 and + 0x118 (and returns the first);
+ * otherwise it opens the entry. Returns -1 when nothing was stored.
+ */
 s32 func_8010FE8C_ovl3(Res *arg0) {
     s16 pos[3][2];
     s32 r;

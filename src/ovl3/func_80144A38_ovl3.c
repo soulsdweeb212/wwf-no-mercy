@@ -27,6 +27,15 @@ s32 func_80137318_ovl3(s32, s32);
 Slot *func_8014056C_ovl3(void);
 void bcopy(void *, void *, s32);
 
+/* func_80144A38_ovl3 - name: startExhibitionWith(choice)
+ *
+ * Builds the match slots of D_800A9478 (+0x128) from the current slot and the other chosen wrestlers of D_80104D08,
+ * keeps the old slots in D_801569A0, picks the arena (func_8000ADFC) and returns state 0x1A. (Name inferred.)
+ *
+ * Terms:
+ *   match slots  the 50 rows of 0xC bytes at D_800A9478 + 0x128: +0x0 a wrestler, +0x2 his costume in the low two bits,
+ *                +0x3 a team or side byte (inferred).
+ */
 s32 func_80144A38_ovl3(s32 arg0) {
     s32 id;
     s32 i;

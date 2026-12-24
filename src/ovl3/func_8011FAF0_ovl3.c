@@ -19,6 +19,12 @@ Tex *func_800E0E04_ovl1(s32 *, u8 *, s32);
 u8 *func_80112BD0_ovl3(s32);
 void func_8011CA60_ovl3(s32 *, Range *, Range *, s32, s32, s32, s32);
 
+/* func_8011FAF0_ovl3 - name: drawRecordLine(gfx, value, line, points)
+ *
+ * Draws line `line` of a table of records (12 pixels a line): when value has bit 0x01000000 (and is positive), two
+ * numbers of 18 bits (value & 0x3FFFF and value >> 6 & 0x3FFFF, each & 0x3F unless line is 9) with "/" between them;
+ * otherwise one: value itself, or "#4-#4" when it is below 0. Line 9 draws a number as func_80112BD0_ovl3's text.
+ */
 void func_8011FAF0_ovl3(s32 *arg0, s32 arg1, s32 arg2, Pos *arg3) {
     Range x;
     Range y;

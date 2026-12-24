@@ -94,6 +94,21 @@ extern Save D_800AA050;
 s32 func_801091F0_ovl3(void);
 s32 func_8012E670_ovl3(s32);
 
+/* func_8012E9F0_ovl3 - name: acceptCountMenu()
+ *
+ * Takes the number chosen in entry 0 of the menu at D_80158E6C: with rule flag 0x200 four times it (4 to 40) goes to
+ * +0x114 and D_80158159, and func_8012E670_ovl3(1) gives the result; in game mode 2 it goes to a row of D_80158170;
+ * otherwise the number plus 1 goes to +0x112 and D_80158159 (and twice that to +0x10A with rule flag 2), and the
+ * result is 0x1A. The default result is 9.
+ *
+ * Terms:
+ *   game mode   func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ *   rule flags  the s32 at D_800A9478 + 0x104; bit 1 (2) is read as two slots a side, a team match (inferred).
+ *   menu        one of overlay 3's 0x138-byte menu records (in D_80158360 and on, one for each screen): +0x4 the entry
+ *               the cursor is on, +0x14 the address of its entries.
+ *   entry       one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0
+ *               hides it), +0x60 what it shows.
+ */
 s32 func_8012E9F0_ovl3(void) {
     Part *p = D_80158E6C;
     s32 r = 9;

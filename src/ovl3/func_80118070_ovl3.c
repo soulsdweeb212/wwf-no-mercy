@@ -28,6 +28,14 @@ typedef struct {
 s32 func_800E0680_ovl1(s32, s32 *, s32 *);
 extern u8 D_8014A2A0[];
 
+/* func_80118070_ovl3 - name: drawQuads(gfx, list)
+ *
+ * Draws picture 0x4483 (func_800E0680_ovl1, 4-bit with a palette) on each quad of list: the four vertices D_8014A2A0
+ * placed at the quad's corners with the corners' texture coordinates.
+ *
+ * Terms:
+ *   quad list   {count, address of the quads}; a quad is four corners {x, y, s, t}, each an s16.
+ */
 void func_80118070_ovl3(Gfx **arg0, Ent *arg1) {
     s32 tex;
     s32 pal;

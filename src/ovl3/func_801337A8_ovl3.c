@@ -55,6 +55,16 @@ void func_800E39C0_ovl1(void);
 void func_800E2BC0_ovl1(s32);
 void bcopy(void *, void *, s32);
 
+/* func_801337A8_ovl3 - name: selectFieldsOfRules(keep)
+ *
+ * Makes the fields record of the match the current one (selectFieldsRecord, func_800E2BC0_ovl1): with rule flag
+ * 0x100000 the one of func_8013B0E4_ovl3's +3; in game mode 3 the saved one (func_800E39C0_ovl1); in mode 2 (unless
+ * keep) 12 bytes from a row of D_800BD5A8; mode 8 none; otherwise record 0x4B to 0x58 or 0xE by the rule flags.
+ *
+ * Terms:
+ *   game mode   func_801091F0_ovl3's answer, the s8 at +0x100 of the match settings D_800A9478.
+ *   rule flags  the s32 at D_800A9478 + 0x104; bit 1 (2) is read as two slots a side, a team match (inferred).
+ */
 void func_801337A8_ovl3(s32 arg0) {
     if (D_800A9478.unk104 & 0x100000) {
         func_800E2BC0_ovl1((func_8013B0E4_ovl3()->unk3 & 0xF) + 0x44);

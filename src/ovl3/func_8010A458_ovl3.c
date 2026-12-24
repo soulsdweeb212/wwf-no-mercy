@@ -123,6 +123,25 @@ void func_80144FF0_ovl3(void);
 void func_80146180_ovl3(void);
 void func_80146610_ovl3(s32);
 
+/* func_8010A458_ovl3 - name: pickFirstScreen()
+ *
+ * Sets the menus' state when they start: clears the back stack and many flags, then, for D_800457A6 0, 2, 3 or 4 (a
+ * fresh start, inferred), resets the match settings D_800A9478 (mode 0, rules 0, 8 slots, every slot empty) and picks
+ * screen D_800457A6 (screen 0 with D_800A945C + 4 = 2 for 0); otherwise (a return, inferred) picks the screen by
+ * D_800A10EC and the rule flags (func_8010A2E8_ovl3, func_80140104_ovl3 or func_8014000C_ovl3 with
+ * func_8010B05C_ovl3's answer). Starts the music for that screen (func_800E1FE0_ovl1) and sets D_800A945C + 5, then
+ * sets up overlay 3's objects once (func_80146180_ovl3, func_80146610_ovl3(0); D_800F2970).
+ *
+ * Terms:
+ *   rule flags  the s32 at D_800A9478 + 0x104; bit 1 (2) is read as two slots a side, a team match (inferred).
+ *   back stack  D_80158218, up to 0x40 halfwords (a screen in the low byte, its chosen entry in the high byte),
+ *               D_8015832C the number on it; func_8010B5D4_ovl3 pushes, func_8010B66C_ovl3 pops.
+ *   screen      one of the menus' 0x2B screens, each with a 0x138-byte menu record in D_80158360; D_800457A4 is the one
+ *               shown.
+ *
+ * Worth knowing:
+ *   - D_800A9478 + 0x124 gets the address of D_800A9990's row D_800A9478 + 0x10E (an address in an s32 field).
+ */
 void func_8010A458_ovl3(void) {
     s32 i;
 

@@ -29,6 +29,16 @@ void func_800DAC40_ovl1(s32, s32 *, s32 *);
 s32 func_8011CD58_ovl3(Tex *, s32 *, s32);
 void func_8011CE80_ovl3(s32 *, Tex *, s32 *, s32 *, s32, s32);
 
+/* func_8012A4E4_ovl3 - name: drawLabelValue(gfx, part, offsetY, label, value, width, flags)
+ *
+ * Draws a label between the box's first two points and a value between its fifth and sixth, offsetY lower; the value
+ * fitted to width & 0xFF, its back moved by the part's frame when bit 0 of flags is set.
+ *
+ * Terms:
+ *   part  one thing on a menu screen, a 0x88-byte entry that func_80106B14_ovl3 hands to a drawing function by its kind
+ *         (+0x60's high byte): +0x54 its frame count, +0x56 its opacity, +0x57 its highlight, +0x68 the address of a
+ *         record whose +0x4 is the part's box (its points: x, y, s, t, an s16 each).
+ */
 void func_8012A4E4_ovl3(s32 *arg0, Part *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     s32 x[4];
     s32 y[4];

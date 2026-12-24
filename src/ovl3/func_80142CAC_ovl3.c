@@ -86,6 +86,25 @@ extern s32 D_801507C8;
 extern s32 D_801507CC;
 extern s32 D_8015B9E0;
 
+/* func_80142CAC_ovl3 - name: runColourMenu()
+ *
+ * One frame of the menu D_8015AB98 (inferred: a part's colours): on entry 10, Up/Down (0x800, 0x400) pick a colour
+ * place, Left/Right (0x200, 0x100) its shade and C-up/C-down (pressed 0x8, 0x4) its colour group, and the part is
+ * repainted (func_801426D8_ovl3); on entry 9 the d-pad steps a value through the row's count.
+ * Refreshes the figure after 7 frames without change. Returns -1, or D_800457A4.
+ *
+ * Terms:
+ *   screen  one of the menus' 0x2B screens, each with a 0x138-byte menu record in D_80158360; D_800457A4 is the one
+ *           shown.
+ *   menu    one of overlay 3's 0x138-byte menu records (in D_80158360 and on, one for each screen): +0x4 the entry the
+ *           cursor is on, +0x14 the address of its entries.
+ *   entry   one of a menu record's 0x88-byte entries (the record's +0x14 points to them): +0x4A its flags (bit 0 hides
+ *           it), +0x60 what it shows.
+ *
+ * Worth knowing:
+ *   - Nothing calls it: no jal, j or address of it in the ROM (inferred: left over).
+ *   - Entry 9's path reads i before setting it: it is whatever the caller left in s1.
+ */
 s32 func_80142CAC_ovl3(void) {
     Menu *m = &D_8015AB98;
     Part *p = &D_8015AB98.unk14[D_8015AB98.unk4];

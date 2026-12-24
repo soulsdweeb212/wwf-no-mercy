@@ -38,6 +38,12 @@ s32 func_8011CD58_ovl3(Tex *, Range *, s32);
 void func_8011CE80_ovl3(s32 *, Tex *, Range *, Range *, s32, s32);
 void func_8011EBB0_ovl3(s32 *, s32, s32, s32, s32, s32);
 
+/* func_8011F304_ovl3 - name: drawPartLabels(gfx, part)
+ *
+ * Draws two characters' texts (func_800DD6C4_ovl1): 0xF108 or 0xF109 (by +0x60 bit 0x80) in the second pair of
+ * points, and 0xF105 + (+0x60 & 0xF) in the first, each centred in 0x40 (func_8011CD58_ovl3). With +0x74 == 1 a frame
+ * (func_8011EBB0_ovl3, row 0x810A) first.
+ */
 void func_8011F304_ovl3(s32 *arg0, Obj *arg1) {
     Range x;
     Range y;

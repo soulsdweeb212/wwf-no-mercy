@@ -33,6 +33,17 @@ extern s32 D_80106614;
 extern s32 D_80149FB0;
 extern u8 D_F36C8[];
 
+/* func_80117A84_ovl3 - name: buildMenuLayer(gfx, fade)
+ *
+ * Builds the frame's display list of the menus and gives it to the scene node D_80106530 (its +0x10, D_80106540; its
+ * matrix at +0x1C from func_800E20C4_ovl1): the fade (func_800DE14C_ovl1), each of the 0x60 page slots D_8010581C that
+ * is still visible (func_80117714_ovl3, fading it by its speed and freeing it once gone), overlay 1's overlays
+ * (func_800DE058_ovl1, func_800F28CC_ovl1), the match card when D_80106260 is set, and the end of the list. Flips the
+ * frame's half D_80149FB0 of the vertex buffers.
+ *
+ * Worth knowing:
+ *   - Overlay 2's func_801075DC_ovl2 does the same for the opening.
+ */
 void func_80117A84_ovl3(Gfx **arg0, s32 arg1) {
     Gfx *g = *arg0;
     Pg *p;

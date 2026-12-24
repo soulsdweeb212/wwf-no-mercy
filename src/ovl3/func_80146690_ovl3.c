@@ -37,6 +37,13 @@ extern void *D_801514DC[];
 void func_80146800_ovl3(Gfx **, void **, Ent *, void *, void *, s32, s32, Arg *);
 void func_80146AF0_ovl3(Gfx **, void **, Arg *);
 
+/* func_80146690_ovl3 - name: drawBracketTree(gfx, vtx, info)
+ *
+ * Draws the lines of a tournament bracket (inferred): sets the colour (SETPRIMCOLOR with info +0x0F), its two halves
+ * (func_80146800_ovl3 for rows info +4 and, when not 0, +8), and while D_80151550 bit 0 is set the growing line
+ * (func_80146AF0_ovl3); Z pressed (bit 0x2000 of the u16 at D_8009EDB0 +0x1A, inferred: a controller's presses)
+ * toggles it.
+ */
 void func_80146690_ovl3(Gfx **arg0, void **arg1, Arg *arg2) {
     Gfx *g = *arg0;
     void *v = *arg1;

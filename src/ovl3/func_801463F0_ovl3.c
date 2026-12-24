@@ -23,6 +23,11 @@ void func_80010E50(f32 (*)[4], f32, f32, f32);
 void func_80010FC4(f32 (*)[4], f32, f32, f32);
 void func_80002268(Obj *);
 
+/* func_801463F0_ovl3 - name: animateMenuModels()
+ *
+ * Each frame: every other frame gives D_80156C60 the next of D_80156D68's versions (order D_801509AC, 49 steps);
+ * while D_8015813C's bits 4-7 are set turns D_80158028 a step (D_8015813E counts down); updates the matrices.
+ */
 void func_801463F0_ovl3(void) {
     Obj *o;
 

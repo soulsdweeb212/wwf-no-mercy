@@ -67,6 +67,16 @@ extern u16 D_8014A62C[];
 extern Box D_8014A638[];
 extern TexBox D_8014A660[];
 
+/* func_801189A8_ovl3 - name: drawFiveChoices(gfx, chosen)
+ *
+ * Draws the five 4-bit pictures of D_8014A62C at the boxes D_8014A638 (texture boxes D_8014A660): the first three
+ * 0x80 by 0x20 texels, the last two 0x10 by 0x10. Pictures 0 to 2 are drawn at full opacity when they are `chosen`,
+ * at half (0x80) otherwise; 3 and 4 always at full. chosen < 0 draws all five at half.
+ *
+ * Worth knowing:
+ *   - It calls the list D_14A3B8 first, as func_8011851C_ovl3 does, and draws with the vertices at D_8014A2A0.
+ *   - That the pictures are choices is inferred from the opacity.
+ */
 void func_801189A8_ovl3(Gfx **arg0, s32 arg1) {
     s32 tex;
     s32 pal;

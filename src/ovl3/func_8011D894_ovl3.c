@@ -64,6 +64,16 @@ Tex *func_800E0680_ovl1(s32, u8 **, u16 **);
 s32 func_800DE954_ovl1(u16 *, s32, f32);
 void func_800DE8F8_ovl1(Vtx *, s32);
 
+/* func_8011D894_ovl3 - name: loadTintedPicture(gfx, vertices, picture, width, height, palette, alpha, colour)
+ *
+ * Loads a 4-bit picture (overlay 1's func_800E0680_ovl1) as a texture with palette `palette` of overlay 1's
+ * D_800F39C0, tints it with one of five colours (by `colour`: 2, 3, 4, 6 or any other) at opacity alpha, colours the
+ * four vertices (func_800DE8F8_ovl1, colour 4 when colour < 0), and gives the picture's width and height. Returns 0
+ * when the picture is missing.
+ *
+ * Worth knowing:
+ *   - func_800DE954_ovl1 is called on the picture's palette with 0.3333 (inferred: it dims it).
+ */
 s32 func_8011D894_ovl3(Gfx **arg0, Vtx *arg1, u16 arg2, s32 *arg3, s32 *arg4, s8 arg5, u8 arg6, s32 arg7) {
     s32 x[4]; /* x and y are unused, like the ones of func_80113DB4 */
     s32 y[4];

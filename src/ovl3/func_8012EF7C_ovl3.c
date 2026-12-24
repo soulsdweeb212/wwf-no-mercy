@@ -106,6 +106,20 @@ s32 func_8000AE38(s32);
 void func_8010ABD8_ovl3(s32, s32, s32);
 void func_8010AC34_ovl3(s32, s32, s32);
 
+/* func_8012EF7C_ovl3 - name: fillSlotsFromSavedTeams()
+ *
+ * Fills the match slots for the kind in D_800A8788 +0x1C4 (low 7 bits): kind 0 resets the team bytes (+0x380, +0x390)
+ * and gives every slot wrestler func_8000AE38(1); kind 0x40 sets the count (+0x112) to 2; kinds 0x11 to 0x15 take the
+ * saved wrestlers of team 2, 4, 6, 8 or 10 (D_800A8788 +0x50) into the slots (func_8010AC34_ovl3). When none is
+ * found, falls back to kind 0x40.
+ *
+ * Terms:
+ *   match slots  the 50 rows of 0xC bytes at D_800A9478 + 0x128: +0x0 a wrestler, +0x2 his costume in the low two bits,
+ *                +0x3 a team or side byte (inferred).
+ *
+ * Worth knowing:
+ *   - That +0x380 holds a team number for each saved wrestler is inferred.
+ */
 void func_8012EF7C_ovl3(void) {
     s32 n = 0;
     s32 kind = D_800A8788.unk1C4 & 0x7F;
