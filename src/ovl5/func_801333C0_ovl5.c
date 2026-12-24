@@ -4,11 +4,24 @@
 #define D_801507E0 D_801507E0_ovl5
 #endif
 
+#ifdef TARGET_PC
+/* PC: the fields of the scene (port_decls.h's Ovl5Scene) that this file uses, where Ovl5Scene has them:
+ * its page rows and pointers are larger on the PC. */
+typedef struct {
+    char pad0[0x708]; /* N64 +0x000 */
+    s32 unk4C4;       /* N64 +0x4C4 */
+    s32 unk4C8;       /* N64 +0x4C8 */
+} Obj;
+_Static_assert(offsetof(Obj, unk4C4) == OVL5_SCENE_PC_OFFSET(0x4C4) &&
+                   offsetof(Obj, unk4C8) == OVL5_SCENE_PC_OFFSET(0x4C8),
+               "Obj follows Ovl5Scene");
+#else
 typedef struct Obj {
     char pad0[0x4C4];
     s32 unk4C4;
     s32 unk4C8;
 } Obj;
+#endif
 
 extern s32 D_801507E0;
 

@@ -6,7 +6,9 @@ typedef struct {
 } Camera;
 
 extern u8 D_8016D8F8;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_8016D8F0, a FrameRecord */
 extern s32 D_8016D8F0;
+#endif
 
 void func_80146E04_ovl5(Camera *camera);
 void func_80146E38_ovl5(Camera *camera);

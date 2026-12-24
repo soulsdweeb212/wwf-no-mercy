@@ -15,6 +15,12 @@ typedef struct {
     void *arg;
     void *draw;
 } List;
+#ifdef TARGET_PC
+/* PC: func_80145060_ovl5 copies the list as port_decls.h's ScrollList. */
+_Static_assert(sizeof(List) == sizeof(ScrollList) && offsetof(List, arg) == offsetof(ScrollList, arg) &&
+                   offsetof(List, draw) == offsetof(ScrollList, draw),
+               "List follows ScrollList");
+#endif
 
 u8 func_80130C6C_ovl5(s16 file, s32 i, s32 *arg2, u8 *arg3, u8 *name, u8 *text, u8 *arg6, s16 *arg7, s16 *arg8);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_801409D4_ovl5 */

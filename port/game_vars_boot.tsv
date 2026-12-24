@@ -3179,7 +3179,6 @@ rom_800F3284	800F3284	ovl1.data	c	c	4	data	c:1:1:0.0.1	-
 D_800F3290	800F3290	ovl1.data	3f4	7e8	10	table	fd:4:8:0.0.p	void *[]
 D_800F3684	800F3684	ovl1.data	4	4	4	data	4:1:1:0.0.1	-
 D_800F3688	800F3688	ovl1.data	40	40	10	data	4:10:10:0.0.2,2.2.2,4.4.2,6.6.2,8.8.2,a.a.2,c.c.1,d.d.1,e.e.1,f.f.1	-
-rom_800F3688	800F3688	ovl1.data	40	40	10	data	4:10:10:0.0.2,2.2.2,4.4.2,6.6.2,8.8.2,a.a.2,c.c.1,d.d.1,e.e.1,f.f.1	-
 D_800F36C8	800F36C8	ovl1.data	80	100	10	gfx	10:8:10:0.0.g	Gfx[16]
 D_800F3748	800F3748	ovl1.data	38	70	10	gfx	7:8:10:0.0.g	Gfx[7]
 D_800F3780	800F3780	ovl1.data	30	60	10	gfx	6:8:10:0.0.g	Gfx[6]
@@ -9099,7 +9098,7 @@ D_8016D8E0	8016D8E0	ovl5.bss	4	4	4	zero	-	-
 D_8016D8E4	8016D8E4	ovl5.bss	4	4	4	zero	-	-
 D_8016D8E8	8016D8E8	ovl5.bss	1	1	1	zero	-	-
 D_8016D8E9	8016D8E9	ovl5.bss	7	7	1	zero	-	-
-D_8016D8F0	8016D8F0	ovl5.bss	8	8	8	zero	-	-
+D_8016D8F0	8016D8F0	ovl5.bss	8	10	10	zero	1:8:10:0.0.p,4.8.2	FrameRecord
 D_8016D8F8	8016D8F8	ovl5.bss	1	1	1	zero	-	-
 D_8016D8FC	8016D8FC	ovl5.bss	4	4	4	zero	-	-
 D_8016D900	8016D900	ovl5.bss	48	48	10	zero	-	-

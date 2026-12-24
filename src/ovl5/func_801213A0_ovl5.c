@@ -16,6 +16,21 @@ typedef CreatePage Page;
 #else
 typedef struct { s32 unk0; s32 unk4; } Page;
 #endif
+#ifdef TARGET_PC
+/* PC: the fields of the scene (port_decls.h's Ovl5Scene) that this file uses, where Ovl5Scene has them:
+ * its page rows and pointers are larger on the PC. */
+typedef struct {
+    s8 pad0[0xE];   /* N64 +0x000 */
+    u16 trig;       /* N64 +0x00E */
+    s8 pad10[0x8];  /* N64 +0x010 */
+    Page *page;     /* N64 +0x018 */
+    s8 pad1C[0x80]; /* N64 +0x01C */
+    s32 unk5C;      /* N64 +0x05C */
+} Work;
+_Static_assert(offsetof(Work, page) == OVL5_SCENE_PC_OFFSET(0x18) &&
+                   offsetof(Work, unk5C) == OVL5_SCENE_PC_OFFSET(0x5C),
+               "Work follows Ovl5Scene");
+#else
 typedef struct {
     s8 pad0[0xE];
     u16 trig;
@@ -24,6 +39,7 @@ typedef struct {
     s8 pad1C[0x40];
     s32 unk5C;
 } Work;
+#endif
 
 void func_80108548_ovl5(s16, u32);
 void func_80113B2C_ovl5(char *, char *, s32, s32, s32);

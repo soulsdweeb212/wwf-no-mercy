@@ -305,7 +305,15 @@ def scalars(t: tuple, word: int, at: int = 0, limit: int = 1 << 16) -> list:
             out += scalars(t[2], word, at + i * step, limit)
         return out
     if t[0] == "r":
-        return [x for offset, f in t[3] for x in scalars(f, word, at + offset, limit)]
+        # The members of a union lie over the same bytes: a value that two of them give alike counts once (Ovl5Page's
+        # unk0 and cursor), else the table's layout would list it twice and final-mutiny's game_vars.py refuses it.
+        out, seen = [], set()
+        for offset, f in t[3]:
+            for x in scalars(f, word, at + offset, limit):
+                if x not in seen:
+                    seen.add(x)
+                    out.append(x)
+        return out
     return [(at, word if t[0] == "p" else t[1], t[0])] if t[0] in "pid" else []
 
 
@@ -524,6 +532,7 @@ class Data:
         self.n64 = {f["file"]: f for f in facts if not f["pc"]}
         self.files = dict(self.pc)        # file -> facts of every file whose uses this object holds (share() adds)
         self.shared_starts: set = set()   # where variables of other configurations start, in memory shared with them
+        self.shared_names: dict = {}      # address -> the name that another configuration's files give it there
         self._names()
         self._solve(facts)
         self._declarations()
@@ -539,12 +548,17 @@ class Data:
         rows. Within one configuration a variable is as large as the largest declaration of any file, at least as far
         as any use reaches, and ends at the next name that a file uses; its widths come from all its reads. share()
         makes that the rule over all the configurations: it adds the other configurations' names (each the start of
-        a variable here too), declarations and uses at addresses in shared memory. Rows that still differ afterwards
-        are real conflicts, which merge_rows() reports. Call it before finish()."""
+        a variable here too), declarations and uses at addresses in shared memory, and data there that only this
+        configuration's tables reach keeps the other configurations' name for it (shared_names), not a rom_ name of
+        its own. Rows that still differ afterwards are real conflicts, which merge_rows() reports. Call it before
+        finish()."""
         for other in others:
             for address in other.starts:
                 if other.shares_memory(self.rom, address):
                     self.shared_starts.add(address)
+            for name, address in other.names.items():
+                if other.shares_memory(self.rom, address):
+                    self.shared_names.setdefault(address, name)
             for name, found in other.types.items():
                 address = other.names.get(name)
                 if address is None or not other.shares_memory(self.rom, address):
@@ -988,7 +1002,11 @@ class Data:
                 continue
             o = self.at(a)
             if o is None:
-                o = Object(rom_name(a, self.rom.section(a)), a, size, where)
+                # In memory shared with another configuration whose files name the variable there, it keeps that name:
+                # one variable, one row (overlay 5's lists draw overlay 1's vertices D_800F3688, which only overlays
+                # 2's and 3's files name).
+                name = self.shared_names.get(a) or rom_name(a, self.rom.section(a))
+                o = Object(name, a, size, where)
                 o.shape = (elem, count)
                 limit = self._limit(a)
                 if o.end > limit:
@@ -1599,10 +1617,15 @@ def merge_rows(parts: list) -> tuple:
     1 in the zeroed memory above it, which lies in the BSS of whichever of overlays 2, 3 and 5 is loaded (D_8015A932);
     the table has one section for each row, so the port must still decide where such a variable goes."""
     rows: dict = defaultdict(lambda: defaultdict(list))
+    names_at: dict = defaultdict(set)     # (address, section) -> the names that rows give it
     for label, lines in parts:
         for address, name, row in lines:
             rows[name][row].append(label)
-    problems = []
+            cells = row.split("\t")
+            names_at[(int(cells[1], 16), cells[2])].add(name)
+    problems = [f"{' and '.join(sorted(names))} name the same address 0x{address:08X} of {section} in different "
+                "memory configurations: one variable must have one name"
+                for (address, section), names in sorted(names_at.items()) if len(names) > 1 and section != "code"]
     for name, texts in sorted(rows.items()):
         if len(texts) < 2:
             continue
@@ -1839,22 +1862,27 @@ def boot_controls(root: Path, build: dict) -> list:
                 f"set boot: the functions at 0x{BOOT_SLOT_CONTROL:08X} as overlay 1 sees memory: three in the whole "
                 "program, overlay 2's alone in the configuration with overlay 2",
                 f"{', '.join(every)}; {', '.join(own)}"))
-    # 6. merge_rows(): one name with two rows is a problem, and one whose section alone differs is told apart
+    # 6. merge_rows(): one name with two rows is a problem, and one whose section alone differs is told apart; so are
+    # two names that two configurations give one address of memory they share
     one = "D_80150810\t80150810\tovl3.data\t4\t4\t4\tdata\t-\t-"
     shared = "D_801594D8\t801594D8\tovl2.bss\t4\t4\t4\tzero\t-\t-"
+    vertices = "D_800F3688\t800F3688\tovl1.data\t40\t40\t10\tdata\t-\t-"
     problems, rows = merge_rows([("a", [(0, "D_80150810", one)]), ("b", [(0, "D_80150810", one)]),
                               ("c", [(0, "D_80150810", one.replace("\t4\t4\t4", "\t8\t8\t4"))]),
-                              ("a", [(0, "D_8015A932", one.replace("D_80150810", "D_8015A932"))]),
+                              ("a", [(0, "D_8015A932", one.replace("80150810", "8015A932"))]),
                               ("c", [(0, "D_8015A932",
-                                      one.replace("D_80150810", "D_8015A932").replace("ovl3", "ovl5"))]),
+                                      one.replace("80150810", "8015A932").replace("ovl3", "ovl5"))]),
                               ("a", [(0, "D_801594D8", shared)]),
-                              ("c", [(0, "D_801594D8", shared.replace("ovl2", "ovl4"))])])
+                              ("c", [(0, "D_801594D8", shared.replace("ovl2", "ovl4"))]),
+                              ("a", [(0, "D_800F3688", vertices)]),
+                              ("c", [(0, "rom_800F3688", vertices.replace("D_", "rom_"))])])
     merged = list(rows.get("D_801594D8", {}))
     good = len(merged) == 1 and merged[0].split("\t")[2] == "overlays.bss" \
-        and len(problems) == 2 and problems[0].startswith("D_80150810: its row differs") \
-        and problems[1].startswith(f"D_8015A932: {SECTION_ONLY}")
+        and len(problems) == 3 and problems[0].startswith("D_800F3688 and rom_800F3688 name the same address") \
+        and problems[1].startswith("D_80150810: its row differs") \
+        and problems[2].startswith(f"D_8015A932: {SECTION_ONLY}")
     out.append((good, "set boot: rows of two configurations merged: a size that differs, a section that differs, "
-                "and D_801594D8 of OVERLAYS_BSS as one row in overlays.bss",
+                "two names for one address, and D_801594D8 of OVERLAYS_BSS as one row in overlays.bss",
                 " | ".join(p.split(": ")[0] + ": " + p.split(": ")[1] for p in problems) or "no problem"))
     # 7. the view of a file of the main program counts the set's overlays, also asked through one configuration's
     # Decomp (as run_configurations() asks)

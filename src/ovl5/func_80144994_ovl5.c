@@ -15,9 +15,17 @@ void func_80144994_ovl5(Font *font, s32 width, s32 height) {
     u16 *dst;
     s32 x, y, i, j, r;
 
+#ifdef TARGET_PC
+    /* PC: the palette keeps the N64's byte order (func_80142C60_ovl5 copies it into D_8016D7DC and D_8016D838, which
+     * func_80143628_ovl5 loads as a TLUT), so its entries are written big-endian. */
+    for (dst = font->palette, y = 0; y < 16; y++, dst++) {
+        WRITE_BE16(dst, palette[y]);
+    }
+#else
     for (dst = font->palette, y = 0; y < 16; y++, dst++) {
         *dst = palette[y];
     }
+#endif
     image = font->image + 8;
     for (y = 0; y < height; y++) {
         for (x = 0; x < width; x++) {

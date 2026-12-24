@@ -1,11 +1,50 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: a page row of the scene is port_decls.h's Ovl5Page. */
+typedef Ovl5Page Entry;
+#else
 typedef struct Entry {
     s32 unk0;
     struct Entry *unk4;
     char pad8[0xC];
 } Entry;
+#endif
 
+#ifdef TARGET_PC
+/* PC: the fields of the scene (port_decls.h's Ovl5Scene) that this file uses, where Ovl5Scene has them:
+ * its page rows and pointers are larger on the PC. */
+typedef struct {
+    s32 unk0;           /* N64 +0x000 */
+    char pad4[0xA];     /* N64 +0x004 */
+    u16 unkE;           /* N64 +0x00E */
+    char pad10[0x6];    /* N64 +0x010 */
+    u16 unk16;          /* N64 +0x016 */
+    Entry *unk18;       /* N64 +0x018 */
+    Entry *unk1C;       /* N64 +0x01C */
+    Entry unk20[0x1C];  /* N64 +0x020 */
+    s16 unk250;         /* N64 +0x250 */
+    char pad252[0x16];  /* N64 +0x252 */
+    char unk268[0x15];  /* N64 +0x268 */
+    char unk27D[0xB];   /* N64 +0x27D */
+    char unk288[0x2B];  /* N64 +0x288 */
+    u8 unk2B3;          /* N64 +0x2B3 */
+    u8 unk2B4;          /* N64 +0x2B4 */
+    char pad2B5[0x21B]; /* N64 +0x2B5 */
+    s32 unk4C4;         /* N64 +0x4C4 */
+} Scene;
+_Static_assert(offsetof(Scene, unk18) == OVL5_SCENE_PC_OFFSET(0x18) &&
+                   offsetof(Scene, unk1C) == OVL5_SCENE_PC_OFFSET(0x1C) &&
+                   offsetof(Scene, unk20) == OVL5_SCENE_PC_OFFSET(0x20) &&
+                   offsetof(Scene, unk250) == OVL5_SCENE_PC_OFFSET(0x250) &&
+                   offsetof(Scene, unk268) == OVL5_SCENE_PC_OFFSET(0x268) &&
+                   offsetof(Scene, unk27D) == OVL5_SCENE_PC_OFFSET(0x27D) &&
+                   offsetof(Scene, unk288) == OVL5_SCENE_PC_OFFSET(0x288) &&
+                   offsetof(Scene, unk2B3) == OVL5_SCENE_PC_OFFSET(0x2B3) &&
+                   offsetof(Scene, unk2B4) == OVL5_SCENE_PC_OFFSET(0x2B4) &&
+                   offsetof(Scene, unk4C4) == OVL5_SCENE_PC_OFFSET(0x4C4),
+               "Scene follows Ovl5Scene");
+#else
 typedef struct {
     s32 unk0;
     char pad4[0xA];
@@ -25,6 +64,7 @@ typedef struct {
     char pad2B5[0x20F];
     s32 unk4C4;
 } Scene;
+#endif
 
 typedef struct { s32 n; f32 x; f32 y; f32 unkC; f32 unk10; } Arg;
 

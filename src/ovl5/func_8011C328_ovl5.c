@@ -5,11 +5,24 @@
  * port_decls.h). */
 #define D_80150418 D_80150418_ovl5
 #endif
+#ifdef TARGET_PC
+/* PC: the fields of the scene (port_decls.h's Ovl5Scene) that this file uses, where Ovl5Scene has them:
+ * its page rows and pointers are larger on the PC. */
+typedef struct {
+    s8 pad0[0x720]; /* N64 +0x000 */
+    s32 unk4DC;     /* N64 +0x4DC */
+    s8 unk4E0[1];   /* N64 +0x4E0 */
+} Work;
+_Static_assert(offsetof(Work, unk4DC) == OVL5_SCENE_PC_OFFSET(0x4DC) &&
+                   offsetof(Work, unk4E0) == OVL5_SCENE_PC_OFFSET(0x4E0),
+               "Work follows Ovl5Scene");
+#else
 typedef struct {
     s8 pad0[0x4DC];
     s32 unk4DC;
     s8 unk4E0[1];
 } Work;
+#endif
 
 s32 func_80036AD0(char *, char *, ...);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800D9AB0_ovl1 (it reads the low 16 bits of each s32) */

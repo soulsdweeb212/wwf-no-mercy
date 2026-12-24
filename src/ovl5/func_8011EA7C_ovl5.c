@@ -34,6 +34,33 @@ typedef struct {
     u16 unk2F0;
 } Sub;
 
+#ifdef TARGET_PC
+/* PC: the fields of the scene (port_decls.h's Ovl5Scene) that this file uses, where Ovl5Scene has them:
+ * its page rows and pointers are larger on the PC. */
+typedef struct {
+    s8 pad0[0x18];    /* N64 +0x000 */
+    Page *page;       /* N64 +0x018 */
+    s8 pad1C[0x470];  /* N64 +0x01C */
+    s32 unk258;       /* N64 +0x258 */
+    s32 unk25C;       /* N64 +0x25C */
+    s32 unk260;       /* N64 +0x260 */
+    s8 pad264[0x25C]; /* N64 +0x264 */
+    Sub *sub;         /* N64 +0x4BC */
+    s32 *unk4C0;      /* N64 +0x4C0 */
+    s8 pad4C4[0x18];  /* N64 +0x4C4 */
+    s32 unk4DC;       /* N64 +0x4DC */
+    s16 unk4E0[1];    /* N64 +0x4E0 */
+} Scene;
+_Static_assert(offsetof(Scene, page) == OVL5_SCENE_PC_OFFSET(0x18) &&
+                   offsetof(Scene, unk258) == OVL5_SCENE_PC_OFFSET(0x258) &&
+                   offsetof(Scene, unk25C) == OVL5_SCENE_PC_OFFSET(0x25C) &&
+                   offsetof(Scene, unk260) == OVL5_SCENE_PC_OFFSET(0x260) &&
+                   offsetof(Scene, sub) == OVL5_SCENE_PC_OFFSET(0x4BC) &&
+                   offsetof(Scene, unk4C0) == OVL5_SCENE_PC_OFFSET(0x4C0) &&
+                   offsetof(Scene, unk4DC) == OVL5_SCENE_PC_OFFSET(0x4DC) &&
+                   offsetof(Scene, unk4E0) == OVL5_SCENE_PC_OFFSET(0x4E0),
+               "Scene follows Ovl5Scene");
+#else
 typedef struct {
     s8 pad0[0x18];
     Page *page;
@@ -48,6 +75,7 @@ typedef struct {
     s32 unk4DC;
     s16 unk4E0[1];
 } Scene;
+#endif
 
 s32 func_800D9DE8_ovl1(s32, s32, s16 *);
 #ifdef TARGET_PC

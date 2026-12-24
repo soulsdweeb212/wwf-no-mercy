@@ -4,12 +4,29 @@
 #define D_80150710 D_80150710_ovl5
 #endif
 
+#ifdef TARGET_PC
+/* PC: the fields of the scene (port_decls.h's Ovl5Scene) that this file uses, where Ovl5Scene has them:
+ * its page rows and pointers are larger on the PC. */
+typedef struct {
+    u8 pad0[0x52E];   /* N64 +0x000 */
+    s16 unk2F6[0x8B]; /* N64 +0x2F6 */
+    u8 pad40C[0x16];  /* N64 +0x40C */
+    /* N64 +0x423: the N64 view's byte there is the low byte of the s16 at +0x422, which func_801244B0_ovl5 writes
+     * (sh) and this file reads at +0x423 (lbu) to pass it on as a u8. The PC view takes the whole s16 at +0x422: the
+     * u8 parameters it goes to take its low byte from the number, as the N64 reads it. */
+    s16 unk423;
+} Scene;
+_Static_assert(offsetof(Scene, unk2F6) == OVL5_SCENE_PC_OFFSET(0x2F6) &&
+                   offsetof(Scene, unk423) == OVL5_SCENE_PC_OFFSET(0x422),
+               "Scene follows Ovl5Scene");
+#else
 typedef struct {
     u8 pad0[0x2F6];
     s16 unk2F6[0x8B];
     u8 pad40C[0x17];
     u8 unk423;
 } Scene;
+#endif
 
 #ifdef TARGET_PC
 /* PC: the move record is port_decls.h's MoveRecord (0x4C bytes), the type of D_80150710_ovl5 there. */

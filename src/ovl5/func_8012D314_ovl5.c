@@ -10,10 +10,21 @@ typedef struct {
     Vec unk254;
     u8 pad260[0xB8];
 } Man;
+#ifdef TARGET_PC
+/* PC: the fields of the scene (port_decls.h's Ovl5Scene) that this file uses, where Ovl5Scene has them:
+ * its page rows and pointers are larger on the PC. */
+typedef struct {
+    u8 pad0[0x6F8]; /* N64 +0x000 */
+    Man *unk4BC;    /* N64 +0x4BC */
+} Scene;
+_Static_assert(offsetof(Scene, unk4BC) == OVL5_SCENE_PC_OFFSET(0x4BC),
+               "Scene follows Ovl5Scene");
+#else
 typedef struct {
     u8 pad0[0x4BC];
     Man *unk4BC;
 } Scene;
+#endif
 #ifdef TARGET_PC
 /* PC: the move record is port_decls.h's MoveRecord (0x4C bytes), the type of D_80150710_ovl5 there. */
 typedef MoveRecord Unk801506C0;

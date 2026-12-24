@@ -1,5 +1,32 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: a page row of the scene is port_decls.h's Ovl5Page (its first two fields are also named cursor and back), and
+ * the view's fields lie where Ovl5Scene has them. The N64 view's unk422 runs up to +0x4C4, over the two addresses at
+ * +0x4BC and +0x4C0; the code reads it at the entry cursor (0 to 12, the rows of ids and counts), so the PC's array
+ * ends before them. */
+typedef Ovl5Page Node;
+typedef struct {
+    s32 unk0;          /* N64 +0x000 */
+    char pad4[0xA];    /* N64 +0x004 */
+    u16 unkE;          /* N64 +0x00E */
+    char pad10[6];     /* N64 +0x010 */
+    u16 unk16;         /* N64 +0x016 */
+    Node *unk18;       /* N64 +0x018 */
+    Node *unk1C;       /* N64 +0x01C */
+    Node nodes[0x1C];  /* N64 +0x020 */
+    char pad250[0x1D2]; /* N64 +0x250 */
+    s16 unk422[0x4D];  /* N64 +0x422 */
+    char pad4BC[0x14]; /* N64 +0x4BC: Ovl5Scene's unk4BC and unk4C0 */
+    s32 unk4C4;        /* N64 +0x4C4 */
+} Scene;
+_Static_assert(offsetof(Scene, unk18) == OVL5_SCENE_PC_OFFSET(0x18) &&
+                   offsetof(Scene, unk1C) == OVL5_SCENE_PC_OFFSET(0x1C) &&
+                   offsetof(Scene, nodes) == OVL5_SCENE_PC_OFFSET(0x20) &&
+                   offsetof(Scene, unk422) == OVL5_SCENE_PC_OFFSET(0x422) &&
+                   offsetof(Scene, unk4C4) == OVL5_SCENE_PC_OFFSET(0x4C4),
+               "Scene follows Ovl5Scene");
+#else
 typedef struct Node {
     s32 cursor;
     struct Node *back;
@@ -19,6 +46,7 @@ typedef struct {
     s16 unk422[0x51];
     s32 unk4C4;
 } Scene;
+#endif
 
 typedef struct {
     s32 n;

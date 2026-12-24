@@ -29,7 +29,18 @@ typedef struct {
     u16 unk28;
 } Colors;
 typedef struct { s8 pad0[0x2B0]; s8 parts[60]; } Sub;
+#ifdef TARGET_PC
+/* PC: the fields of the scene (port_decls.h's Ovl5Scene) that this file uses, where Ovl5Scene has them:
+ * its page rows and pointers are larger on the PC. */
+typedef struct {
+    s8 pad0[0x6F8]; /* N64 +0x000 */
+    Sub *sub;       /* N64 +0x4BC */
+} Work;
+_Static_assert(offsetof(Work, sub) == OVL5_SCENE_PC_OFFSET(0x4BC),
+               "Work follows Ovl5Scene");
+#else
 typedef struct { s8 pad0[0x4BC]; Sub *sub; } Work;
+#endif
 
 void func_8001A5C4(s16, Colors *);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_801084CC_ovl5 (group A's section: it returns its Ovl5Resource) */
@@ -101,16 +112,24 @@ u8 func_8011CFD8_ovl5(Work *arg0, s32 arg1) {
     }
     if (D_80150340[0][1] == 0) {
 #ifdef TARGET_PC
-        /* PC: the resource's bytes start at +8 of the record on the N64, so +0x28 is their byte 0x20. */
+        /* PC: the resource's bytes start at +8 of the record on the N64, so +0x28 is their byte 0x20. 0x10F5 is a
+         * palette, which stays big-endian on the PC (final-mutiny res_convert.c); the colours read here become
+         * numbers, as the others of D_80150340 are, for func_80141034_ovl5's operation 0x1E. */
         p = (u16 *)(func_801084CC_ovl5(0x10F5)->data + 0x20);
+        for (i = 1; i < 32; i++) {
+            u16 colour = READ_BE16(p);
+            D_80150340[0][i] = colour;
+            D_80150340[1][i] = colour;
+            p += 0x10;
+        }
 #else
         p = (u16 *)(func_801084CC_ovl5(0x10F5) + 0x28);
-#endif
         for (i = 1; i < 32; i++) {
             D_80150340[0][i] = *p;
             D_80150340[1][i] = *p;
             p += 0x10;
         }
+#endif
     }
     return r;
 }

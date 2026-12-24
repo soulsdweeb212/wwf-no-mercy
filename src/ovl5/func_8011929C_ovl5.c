@@ -4,11 +4,31 @@
 #define D_8015045C D_8015045C_ovl5
 #endif
 
+#ifdef TARGET_PC
+/* PC: a page row of the scene is port_decls.h's Ovl5Page. */
+typedef Ovl5Page List;
+#else
 typedef struct List {
     s32 unk0;
     struct List *unk4;
 } List;
+#endif
 
+#ifdef TARGET_PC
+/* PC: the fields of the scene (port_decls.h's Ovl5Scene) that this file uses, where Ovl5Scene has them:
+ * its page rows and pointers are larger on the PC. */
+typedef struct {
+    char pad0[0x18];   /* N64 +0x000 */
+    List *unk18;       /* N64 +0x018 */
+    char pad1C[0x6E0]; /* N64 +0x01C */
+    s32 *unk4C0;       /* N64 +0x4C0 */
+    s32 unk4C4;        /* N64 +0x4C4 */
+} Scene;
+_Static_assert(offsetof(Scene, unk18) == OVL5_SCENE_PC_OFFSET(0x18) &&
+                   offsetof(Scene, unk4C0) == OVL5_SCENE_PC_OFFSET(0x4C0) &&
+                   offsetof(Scene, unk4C4) == OVL5_SCENE_PC_OFFSET(0x4C4),
+               "Scene follows Ovl5Scene");
+#else
 typedef struct {
     char pad0[0x18];
     List *unk18;
@@ -16,6 +36,7 @@ typedef struct {
     s32 *unk4C0;
     s32 unk4C4;
 } Scene;
+#endif
 
 typedef struct { s32 n; f32 x; f32 y; f32 unkC; f32 unk10; } Arg;
 typedef struct { s16 unk0; char name[0x36]; } Ent;

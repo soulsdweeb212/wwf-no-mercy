@@ -28,13 +28,15 @@ typedef struct {
 
 #ifdef TARGET_PC
 /* PC: the teams are the variable D_800BD5A8 (15 rows of 0x22 bytes), as overlay 3's files name it; the N64 code
- * reaches them as D_800BD4D0 + 0xD8, but D_800BD4D0 ends at +0xD0. A team's four wrestler ids follow a 16-bit
- * number (the N64 reads D_800BD4D0 + 0xDA + 0x22 * i + 2 * j). port_decls.h declares func_800E3934_ovl1. */
+ * reaches them as D_800BD4D0 + 0xD8, but D_800BD4D0 ends at +0xD0. A team's four wrestler ids follow two bytes
+ * (the N64 reads D_800BD4D0 + 0xDA + 0x22 * i + 2 * j; func_800E40B8_ovl1 reads them at +0x2 too). The type has
+ * another name than the N64's Team, whose ids start at its +0x0. port_decls.h declares func_800E3934_ovl1. */
 typedef struct {
-    s16 unk0;       /* N64 +0x00 */
+    u8 unk0[2];     /* N64 +0x00 */
     s16 id[4];      /* +0x02 */
     u8 padA[0x18];  /* +0x0A */
-} Team;
+} TeamRecord;
+_Static_assert(sizeof(TeamRecord) == 0x22, "TeamRecord keeps the N64's 0x22 bytes");
 #else
 typedef struct {
     s16 id[4];
@@ -54,7 +56,7 @@ s32 func_801409D4_ovl5(s32, s32, s32, s32, s32, s32);
 extern S800A9478 D_800A9478;
 #ifdef TARGET_PC
 /* PC: the teams, as above. */
-extern Team D_800BD5A8[15];
+extern TeamRecord D_800BD5A8[15];
 #else
 extern S800BD4D0 D_800BD4D0;
 #endif
@@ -66,6 +68,31 @@ u8 func_801362BC_ovl5(s32 id) {
     s32 found;
     s32 i, j, n;
 
+#ifdef TARGET_PC
+    /* PC: the block lies in the save image, which keeps the N64's byte order: func_800ECFFC_ovl1 writes its 16-bit
+     * numbers at +0x0 to +0x13 with WRITE_BE16, so they are read with READ_BE16. Its rows at +0x14 are a byte copy of
+     * the run record's (RunMatchLog) and are in the PC's order. */
+    u16 savedMatch = READ_BE16(&p->unk0);
+    if (savedMatch != 0) {
+        for (i = 0; i < 8; i++) {
+            u16 code = READ_BE16(&p->unk2[i]);
+            if ((code & 0xFFF) == id) {
+                used = 1;
+                break;
+            }
+        }
+        for (i = 0; i < 10 && !used; i++) {
+            Set *set = &p->unk14[i];
+
+            for (j = 0; j < 4; j++) {
+                if ((set->id[j] & 0xFFF) == id) {
+                    used = 1;
+                    break;
+                }
+            }
+        }
+    }
+#else
     if (p->unk0 != 0) {
         for (i = 0; i < 8; i++) {
             if ((p->unk2[i] & 0xFFF) == id) {
@@ -84,6 +111,7 @@ u8 func_801362BC_ovl5(s32 id) {
             }
         }
     }
+#endif
     if (used) {
         func_801409D4_ovl5(1, 0x2C, 8, -1, 0, 0);
     } else {

@@ -1,7 +1,18 @@
 #include "common.h"
 
 typedef struct { s8 pad0[0x2B0]; s8 parts[60]; } Sub;
+#ifdef TARGET_PC
+/* PC: the fields of the scene (port_decls.h's Ovl5Scene) that this file uses, where Ovl5Scene has them:
+ * its page rows and pointers are larger on the PC. */
+typedef struct {
+    s8 pad0[0x6F8]; /* N64 +0x000 */
+    Sub *sub;       /* N64 +0x4BC */
+} Work;
+_Static_assert(offsetof(Work, sub) == OVL5_SCENE_PC_OFFSET(0x4BC),
+               "Work follows Ovl5Scene");
+#else
 typedef struct { s8 pad0[0x4BC]; Sub *sub; } Work;
+#endif
 
 typedef struct { s32 v[23]; } PartMap;
 

@@ -2358,9 +2358,17 @@ typedef struct {
 _Static_assert(sizeof(Ovl5PageFunctions) == 0x18, "Ovl5PageFunctions' PC layout");
 extern Ovl5PageFunctions D_80147108[0x1C];
 
+/* Some of the pages' files name the first two fields cursor and back (their views' Node); the unions give the PC
+ * type both names. */
 typedef struct Ovl5Page {
-    s32 unk0;                         /* N64 +0x00: the entry chosen on the page (inferred) */
-    struct Ovl5Page *unk4;            /* N64 +0x04: the page to go back to; on the PC +0x08 */
+    union {
+        s32 unk0;                     /* N64 +0x00: the entry chosen on the page (inferred) */
+        s32 cursor;
+    };
+    union {
+        struct Ovl5Page *unk4;        /* N64 +0x04: the page to go back to; on the PC +0x08 */
+        struct Ovl5Page *back;
+    };
     void (*unk8)(Ovl5Scene *scene);   /* N64 +0x08: D_80147108's open; on the PC +0x10 */
     void (*unkC)(Ovl5Scene *scene);   /* N64 +0x0C: close; on the PC +0x18 */
     void (*unk10)(Ovl5Scene *scene);  /* N64 +0x10: frame; on the PC +0x20 */
@@ -2397,6 +2405,20 @@ _Static_assert(offsetof(Ovl5Scene, unk250) == 0x488 && offsetof(Ovl5Scene, unk4B
                    offsetof(Ovl5Scene, unk4DC) == 0x720 && sizeof(Ovl5Scene) == 0xF10,
                "Ovl5Scene's PC layout");
 extern Ovl5Scene D_8014E100;
+/* Where the byte that lies at N64 offset n64 of the scene lies in Ovl5Scene. The pages' files keep views of the scene
+ * of their own (each names the fields its page uses, some of them in unk2B6 and unk4DC); on the PC a view's page rows
+ * are Ovl5Pages, and it checks each of its fields with this. Behind the pages the scene holds only numbers and texts
+ * but the two pointers at +0x4BC and +0x4C0, so a field there moves by what the pages and those pointers grow. n64 is
+ * 0 to 0x17, +0x18, +0x1C, the start of a page row (+0x20 + 0x14 n), or +0x250 and on. */
+#define OVL5_SCENE_PC_OFFSET(n64)                                                                                     \
+    ((n64) < 0x18     ? (size_t)(n64)                                                                                 \
+     : (n64) == 0x18  ? offsetof(Ovl5Scene, unk18)                                                                    \
+     : (n64) == 0x1C  ? offsetof(Ovl5Scene, unk1C)                                                                    \
+     : (n64) < 0x250  ? offsetof(Ovl5Scene, unk20) + ((n64) - 0x20) / 0x14 * sizeof(Ovl5Page)                         \
+     : (n64) < 0x4BC  ? offsetof(Ovl5Scene, unk250) + ((n64) - 0x250)                                                 \
+     : (n64) == 0x4BC ? offsetof(Ovl5Scene, unk4BC)                                                                   \
+     : (n64) == 0x4C0 ? offsetof(Ovl5Scene, unk4C0)                                                                   \
+                      : offsetof(Ovl5Scene, unk4C4) + ((n64) - 0x4C4))
 
 /* The places of a wrestler's model (x, y, z and an angle) that func_80115A38_ovl5 copies into a wrestler's record, one
  * for each part of a look from the fifth on (inferred), and behind them the texts of the kinds 0x17 to 0x1A that
@@ -2664,5 +2686,9 @@ void func_8013CA58_ovl5(s32 layer, s32 id, s32 id2, s32 x, s32 y, s32 x2, s32 y2
                         s16 palette);
 void func_8013DCA4_ovl5(s32 layer, s32 index, s32 x, s32 y, u8 narrow); /* narrow: 60 wide, else 80 (inferred) */
 void func_8013FAC8_ovl5(s32 layer, s32 index, s16 file);
+
+/* Overlay 5's frame record (port.h's FrameRecord): func_80146D54_ovl5 hands it to the camera's set-up func_8000E538,
+ * which writes the perspective's scale into it (func_800015A4, at +0x8 on the PC). */
+extern FrameRecord D_8016D8F0;
 
 #endif /* PORT_DECLS_H */

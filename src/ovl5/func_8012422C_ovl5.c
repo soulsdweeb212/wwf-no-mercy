@@ -20,12 +20,30 @@ typedef struct {
     s8 unk4;
 } Slot; /* 6 bytes */
 
+#ifdef TARGET_PC
+/* PC: the fields of the scene (port_decls.h's Ovl5Scene) that this file uses, where Ovl5Scene has them: its page rows
+ * and pointers are larger on the PC. The N64 view's unk40E runs up to the moves at +0x580, over the addresses at
+ * +0x4BC and +0x4C0; the code uses its first 20 entries, so the PC's array ends there. unk580 is Ovl5Scene's moves. */
+typedef struct {
+    u8 pad0[0x52E];   /* N64 +0x000 */
+    s16 unk2F6[0x8C]; /* N64 +0x2F6 */
+    s8 unk40E[20];    /* N64 +0x40E */
+    u8 pad422[0x16A]; /* N64 +0x422 */
+    Slot unk580[1];   /* N64 +0x580 */
+} Scene;
+_Static_assert(offsetof(Scene, unk2F6) == OVL5_SCENE_PC_OFFSET(0x2F6) &&
+                   offsetof(Scene, unk40E) == OVL5_SCENE_PC_OFFSET(0x40E) &&
+                   offsetof(Scene, unk580) == OVL5_SCENE_PC_OFFSET(0x580) &&
+                   offsetof(Scene, unk580) == offsetof(Ovl5Scene, moves),
+               "Scene follows Ovl5Scene");
+#else
 typedef struct {
     u8 pad0[0x2F6];
     s16 unk2F6[0x8C];
     s8 unk40E[0x172];
     Slot unk580[1];
 } Scene;
+#endif
 
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_801084CC_ovl5 (group A's section: it returns its Ovl5Resource) */
 u8 *func_801084CC_ovl5(s16);

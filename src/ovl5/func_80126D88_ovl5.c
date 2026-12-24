@@ -12,10 +12,21 @@ typedef struct {
     s16 slot;
 } Move; /* 0x68 bytes */
 
+#ifdef TARGET_PC
+/* PC: the fields of the scene (port_decls.h's Ovl5Scene) that this file uses, where Ovl5Scene has them:
+ * its page rows and pointers are larger on the PC. */
+typedef struct {
+    u8 pad0[0x646]; /* N64 +0x000 */
+    s8 unk40E[20];  /* N64 +0x40E */
+} Scene;
+_Static_assert(offsetof(Scene, unk40E) == OVL5_SCENE_PC_OFFSET(0x40E),
+               "Scene follows Ovl5Scene");
+#else
 typedef struct {
     u8 pad0[0x40E];
     s8 unk40E[20];
 } Scene;
+#endif
 
 extern Move D_80148390[];
 extern s32 D_8016DA28;

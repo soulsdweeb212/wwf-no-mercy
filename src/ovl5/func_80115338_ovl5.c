@@ -1,5 +1,22 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: the fields of the scene (port_decls.h's Ovl5Scene) that this file uses, where Ovl5Scene has them:
+ * its page rows and pointers are larger on the PC. */
+typedef struct {
+    char pad0[0x4EB];   /* N64 +0x000 */
+    u8 unk2B3;          /* N64 +0x2B3 */
+    u8 unk2B4;          /* N64 +0x2B4 */
+    char pad2B5[0x233]; /* N64 +0x2B5 */
+    s32 unk4DC;         /* N64 +0x4DC */
+    s16 unk4E0[1];      /* N64 +0x4E0 */
+} Scene;
+_Static_assert(offsetof(Scene, unk2B3) == OVL5_SCENE_PC_OFFSET(0x2B3) &&
+                   offsetof(Scene, unk2B4) == OVL5_SCENE_PC_OFFSET(0x2B4) &&
+                   offsetof(Scene, unk4DC) == OVL5_SCENE_PC_OFFSET(0x4DC) &&
+                   offsetof(Scene, unk4E0) == OVL5_SCENE_PC_OFFSET(0x4E0),
+               "Scene follows Ovl5Scene");
+#else
 typedef struct {
     char pad0[0x2B3];
     u8 unk2B3;
@@ -8,6 +25,7 @@ typedef struct {
     s32 unk4DC;
     s16 unk4E0[1];
 } Scene;
+#endif
 
 typedef struct { s32 n; f32 x; f32 y; f32 unkC; f32 unk10; } Arg;
 
@@ -26,6 +44,12 @@ typedef struct {
     void *arg;
     s32 (*draw)(s32, s32, Scene *);
 } List;   /* 0x34, copied to D_8016D8A0 by func_80145060_ovl5 */
+#ifdef TARGET_PC
+/* PC: func_80145060_ovl5 copies the list as port_decls.h's ScrollList. */
+_Static_assert(sizeof(List) == sizeof(ScrollList) && offsetof(List, arg) == offsetof(ScrollList, arg) &&
+                   offsetof(List, draw) == offsetof(ScrollList, draw),
+               "List follows ScrollList");
+#endif
 
 void func_8011D1A4_ovl5(s32, s32, s32, s32);
 u8 *func_8011B518_ovl5(s32, u8 *, s32, s16 *);

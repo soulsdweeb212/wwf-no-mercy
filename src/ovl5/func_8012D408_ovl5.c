@@ -6,12 +6,29 @@ typedef struct {
     u8 pad302[0x16];
 } Man; /* 0x318 bytes */
 
+#ifdef TARGET_PC
+/* PC: the fields of the scene (port_decls.h's Ovl5Scene) that this file uses, where Ovl5Scene has them:
+ * its page rows and pointers are larger on the PC. */
+typedef struct {
+    u8 pad0[0x65A];  /* N64 +0x000 */
+    /* N64 +0x423: the N64 view's byte there is the low byte of the s16 at +0x422, which func_801244B0_ovl5 writes
+     * (sh) and this file reads at +0x423 (lbu) to pass it on as a u8. The PC view takes the whole s16 at +0x422: the
+     * u8 parameters it goes to take its low byte from the number, as the N64 reads it. */
+    s16 unk423;
+    u8 pad424[0x9C]; /* N64 +0x424 */
+    Man *unk4BC;     /* N64 +0x4BC */
+} Scene;
+_Static_assert(offsetof(Scene, unk423) == OVL5_SCENE_PC_OFFSET(0x422) &&
+                   offsetof(Scene, unk4BC) == OVL5_SCENE_PC_OFFSET(0x4BC),
+               "Scene follows Ovl5Scene");
+#else
 typedef struct {
     u8 pad0[0x423];
     u8 unk423;
     u8 pad424[0x98];
     Man *unk4BC;
 } Scene;
+#endif
 
 void func_8012AD00_ovl5(Scene *, s32, s16, s32, f32, f32, f32, s16, s16);
 s16 func_8012E550_ovl5(u8);

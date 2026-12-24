@@ -11,6 +11,11 @@ typedef struct {
     u8 *unk0;
     u16 *unk4;
 } Image;
+#ifdef TARGET_PC
+/* PC: Image is the picture's SpritePair (port.h): its texture and its palette. */
+_Static_assert(offsetof(Image, unk4) == offsetof(SpritePair, pal) && sizeof(Image) == sizeof(SpritePair),
+               "Image follows SpritePair");
+#endif
 
 typedef struct {
     u8 pad0[0x14];
@@ -53,13 +58,25 @@ void func_80142098_ovl5(Image *arg0) {
     s16 b;
 
     for (i = 0; i < 0x10; i++, p++) {
+#ifdef TARGET_PC
+        /* PC: the palette keeps the N64's byte order (SpritePair.pal), so its entries are read and written
+         * big-endian. */
+        c = READ_BE16(p);
+#else
         c = *p;
+#endif
         r = (c >> 11) & 0x1F;
         g = (c >> 6) & 0x1F;
         b = (c >> 1) & 0x1F;
         if (c & 1) {
             s32 n = (s32)((r + g * 0.7f + b * 0.4f) * 0.3333333f) & 0x1F;
+#ifdef TARGET_PC
+            /* PC: big-endian, as above. */
+            u16 grey = (n << 11) | (n << 6) | (n << 1) | 1;
+            WRITE_BE16(p, grey);
+#else
             *p = (n << 11) | (n << 6) | (n << 1) | 1;
+#endif
         } else {
             *p = 0;
         }

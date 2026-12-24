@@ -25,12 +25,27 @@ typedef struct {
     Vec3b unk2E8;
 } Man;
 
+#ifdef TARGET_PC
+/* PC: the fields of the scene (port_decls.h's Ovl5Scene) that this file uses, where Ovl5Scene has them: its page rows
+ * and pointers are larger on the PC. The N64 view's s32 at +0x4C0 is Ovl5Scene's address unk4C0, which this file
+ * does not use. */
+typedef struct {
+    char pad0[0x6F8];   /* N64 +0x000 */
+    Man *unk4BC;        /* N64 +0x4BC */
+    char pad4C0[8];     /* N64 +0x4C0 */
+    s32 unk4C4;         /* N64 +0x4C4 */
+} Scene;
+_Static_assert(offsetof(Scene, unk4BC) == OVL5_SCENE_PC_OFFSET(0x4BC) &&
+                   offsetof(Scene, unk4C4) == OVL5_SCENE_PC_OFFSET(0x4C4),
+               "Scene follows Ovl5Scene");
+#else
 typedef struct {
     char pad0[0x4BC];
     Man *unk4BC;
     s32 unk4C0;
     s32 unk4C4;
 } Scene;
+#endif
 
 extern Vec3b D_80150408;
 extern s32 D_801056DC;

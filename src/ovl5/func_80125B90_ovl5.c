@@ -1,16 +1,35 @@
 #include "common.h"
 
+#ifdef TARGET_PC
+/* PC: a page row of the scene is port_decls.h's Ovl5Page. */
+typedef Ovl5Page Entry;
+#else
 typedef struct Entry {
     s32 unk0;
     struct Entry *unk4;
 } Entry;
+#endif
 
+#ifdef TARGET_PC
+/* PC: the fields of the scene (port_decls.h's Ovl5Scene) that this file uses, where Ovl5Scene has them:
+ * its page rows and pointers are larger on the PC. */
+typedef struct {
+    u8 pad0[0x18];   /* N64 +0x000 */
+    Entry *unk18;    /* N64 +0x018 */
+    u8 pad1C[0x6E0]; /* N64 +0x01C */
+    s32 *unk4C0;     /* N64 +0x4C0 */
+} Scene;
+_Static_assert(offsetof(Scene, unk18) == OVL5_SCENE_PC_OFFSET(0x18) &&
+                   offsetof(Scene, unk4C0) == OVL5_SCENE_PC_OFFSET(0x4C0),
+               "Scene follows Ovl5Scene");
+#else
 typedef struct {
     u8 pad0[0x18];
     Entry *unk18;
     u8 pad1C[0x4A4];
     s32 *unk4C0;
 } Scene;
+#endif
 
 typedef struct {
     u8 unk0;

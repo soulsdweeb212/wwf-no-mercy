@@ -14,6 +14,25 @@ typedef struct {
     s16 unk2F0;
 } Man;
 
+#ifdef TARGET_PC
+/* PC: the fields of the scene (port_decls.h's Ovl5Scene) that this file uses, where Ovl5Scene has them:
+ * its page rows and pointers are larger on the PC. */
+typedef struct {
+    char pad0[0x4E8];   /* N64 +0x000 */
+    u16 unk2B0;         /* N64 +0x2B0 */
+    u8 unk2B2;          /* N64 +0x2B2 */
+    char pad2B3[0x20D]; /* N64 +0x2B3 */
+    Man *unk4BC;        /* N64 +0x4BC */
+    s32 *unk4C0;        /* N64 +0x4C0 */
+    s32 unk4C4;         /* N64 +0x4C4 */
+} Scene;
+_Static_assert(offsetof(Scene, unk2B0) == OVL5_SCENE_PC_OFFSET(0x2B0) &&
+                   offsetof(Scene, unk2B2) == OVL5_SCENE_PC_OFFSET(0x2B2) &&
+                   offsetof(Scene, unk4BC) == OVL5_SCENE_PC_OFFSET(0x4BC) &&
+                   offsetof(Scene, unk4C0) == OVL5_SCENE_PC_OFFSET(0x4C0) &&
+                   offsetof(Scene, unk4C4) == OVL5_SCENE_PC_OFFSET(0x4C4),
+               "Scene follows Ovl5Scene");
+#else
 typedef struct {
     char pad0[0x2B0];
     u16 unk2B0;
@@ -23,6 +42,7 @@ typedef struct {
     s32 *unk4C0;
     s32 unk4C4;
 } Scene;
+#endif
 
 typedef struct { s32 n; f32 x; f32 y; f32 unkC; f32 unk10; } Arg;
 typedef struct { s32 x; s32 y; } Point;
