@@ -58,7 +58,13 @@ typedef struct {
 
 typedef struct {
     u8 pad0[8];
+#ifdef TARGET_PC
+    /* PC: the 12 option values, as in func_80133FE0_ovl3; the variable ends at D_80091CB4. The entries 0x8608 to
+     * 0x8615 pick values 1 to 11 through D_80150CFC. */
+    s8 unk8[12];
+#else
     s8 unk8[8];
+#endif
 } S80091CA0;
 
 #ifdef TARGET_PC

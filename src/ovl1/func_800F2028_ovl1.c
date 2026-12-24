@@ -88,6 +88,100 @@ extern s16 D_801064D8;
 extern s16 D_8010660C;
 extern s16 D_801066D8;
 
+#ifdef TARGET_PC
+/* PC: the N64 memory after the 13 parts of D_80104C50, which the second loop of func_800F2028_ovl1 reaches (see
+ * there), by its N64 addresses: parts 13 to 15 are the 24 bytes of D_80104CB8, part 16 is D_80104CD0 and the word at
+ * 0x80104CD4, which no file names, and parts 17 and 18 are the four words of D_80104CD8. */
+#define RUN_PARTS 13          /* the parts of D_80104C50 */
+#define RUN_PARTS_REACHED 19  /* to the end of D_80104CD8: the loop reaches part 18 when case 6 sets i back to 0 */
+#define PART_OF_D_80104CD0 16
+#define FIRST_PART_IN_D_80104CD8 17
+#define RUN_PART_BYTES 8      /* a part's size on the N64 */
+extern s8 D_80104CB8[0x18];
+extern s32 D_80104CD0;
+extern s32 D_80104CD8[4];
+/* The word at 0x80104CD4 (part 16's unk4, unk5 and unk6) is zero: the overlay's load clears it, no file names it (the
+ * digits that func_800F1634_ovl1 writes into D_80104CB8 end before it), and the loop below writes only part 16's unk6
+ * there, which it keeps at zero when it is zero. */
+#define WORD_AFTER_D_80104CD0 0
+
+static u16 bigEndianHalf(const s8 *bytes) {
+    u16 high = (u8)bytes[0];
+    u16 low = (u8)bytes[1];
+
+    return (u16)((high << 8) | low);
+}
+
+/* The two words of part 17 or 18 in D_80104CD8. The N64 reads a part's two words big-endian: unk0 and unk2 are the
+ * halves of the first word, unk4 and unk5 the bytes of the second's high half, and unk6 its low half. */
+static u32 *partWordsInD_80104CD8(s32 index) {
+    if (index >= RUN_PARTS_REACHED) {
+        port_fatal("func_800F2028_ovl1: part %d lies past the memory that the N64 loop reaches (inferred)", index);
+    }
+    return (u32 *)&D_80104CD8[(index - FIRST_PART_IN_D_80104CD8) * 2];
+}
+
+/* Part index of the run screen as the N64 loop reads it: parts 0 to 12 in place; a part after them is copied into
+ * spare from the memory that the N64 has there. */
+static Item *runScreenPart(s32 index, Item *spare) {
+    const s8 *bytes;
+    u32 *words;
+    u32 first;
+    u32 second;
+
+    if (index < RUN_PARTS) {
+        return &D_80104C50[index];
+    }
+    if (index < PART_OF_D_80104CD0) {
+        bytes = &D_80104CB8[(index - RUN_PARTS) * RUN_PART_BYTES];
+        spare->unk0 = bigEndianHalf(&bytes[0]);
+        spare->unk2 = bigEndianHalf(&bytes[2]);
+        spare->unk4 = (u8)bytes[4];
+        spare->unk5 = (u8)bytes[5];
+        spare->unk6 = bigEndianHalf(&bytes[6]);
+        return spare;
+    }
+    if (index == PART_OF_D_80104CD0) {
+        first = (u32)D_80104CD0;
+        second = WORD_AFTER_D_80104CD0;
+    } else {
+        words = partWordsInD_80104CD8(index);
+        first = words[0];
+        second = words[1];
+    }
+    spare->unk0 = (u16)(first >> 16);
+    spare->unk2 = (u16)(first & 0xFFFF);
+    spare->unk4 = (u8)(second >> 24);
+    spare->unk5 = (u8)(second >> 16);
+    spare->unk6 = (u16)(second & 0xFFFF);
+    return spare;
+}
+
+/* Writes back what the loop changes in a part past the 13: its unk6, the only field that the second loop writes. */
+static void storeRunScreenPart(s32 index, const Item *part) {
+    s8 *bytes;
+    u32 *words;
+
+    if (index < RUN_PARTS) {
+        return;
+    }
+    if (index < PART_OF_D_80104CD0) {
+        bytes = &D_80104CB8[(index - RUN_PARTS) * RUN_PART_BYTES];
+        bytes[6] = (s8)(part->unk6 >> 8);
+        bytes[7] = (s8)(part->unk6 & 0xFF);
+        return;
+    }
+    if (index == PART_OF_D_80104CD0) {
+        if (part->unk6 != (WORD_AFTER_D_80104CD0 & 0xFFFF)) {
+            port_fatal("func_800F2028_ovl1: part 16 would write %04X into the word at 0x80104CD4", part->unk6);
+        }
+    } else {
+        words = partWordsInD_80104CD8(index);
+        words[1] = (words[1] & 0xFFFF0000) | part->unk6;
+    }
+}
+
+#endif
 /* func_800F2028_ovl1 - name: drawRunScreen(gfx)
  *
  * Draws the 13 parts of the run's screen (D_80104C50): moves each to the place the layout D_80102BDC[D_8010660C] gives
@@ -106,6 +200,11 @@ void func_800F2028_ovl1(Gfx **arg0) {
     s32 flags;
     s32 n;
     s32 h;
+#ifdef TARGET_PC
+    /* PC: the part that p points to in the second loop, and a copy for a part past the 13 (see there) */
+    s32 partIndex;
+    Item spare;
+#endif
 
     if (D_8010660C > 0) {
         for (e = D_80102BDC[D_8010660C]; e->unk0 < 0xD; e++) {
@@ -130,7 +229,15 @@ void func_800F2028_ovl1(Gfx **arg0) {
             p->unk6 |= 0x800;
         }
     }
+#ifdef TARGET_PC
+    /* PC: case 6 sets i back (the ROM keeps i and that case's line counter in one register, $s6), so p goes on past the
+     * 13 parts into the memory after them, as on the N64: runScreenPart gives that memory's part, and
+     * storeRunScreenPart writes back what the loop changed in it. */
+    for (i = 0, partIndex = 0; i < 0xD; storeRunScreenPart(partIndex, p), i++, partIndex++) {
+        p = runScreenPart(partIndex, &spare);
+#else
     for (i = 0, p = D_80104C50; i < 0xD; i++, p++) {
+#endif
         if (!(p->unk6 & 0x800)) {
             s32 v;
 

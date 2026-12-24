@@ -20,11 +20,13 @@ typedef struct {
 
 extern Part *D_8015A804;
 #endif
-extern s32 D_801582A0;
 #ifdef TARGET_PC
-/* PC: D_801582A4 is no variable of its own: it is the row (+0x4) of the menus' cursor D_801582A0 (four s32). */
-#define D_801582A4 (&D_801582A0)[1]
+/* PC: D_801582A4 is no variable of its own: it is the row (+0x4) of the menus' cursor D_801582A0 (four s32), which is
+ * declared whole so that the row lies inside the declared object (the sanitizers check that); its column is word 0. */
+extern s32 D_801582A0[4];
+#define D_801582A4 D_801582A0[1]
 #else
+extern s32 D_801582A0;
 extern s32 D_801582A4;
 #endif
 u8 *func_80113814_ovl3(s32, s32);
@@ -37,16 +39,31 @@ u8 *func_8013E47C_ovl3(void) {
     if (r == NULL) {
         return NULL;
     }
+#ifdef TARGET_PC
+    /* PC: the column is word 0 of the cursor, as above (also in the two tests below). */
+    s32 column = D_801582A0[0];
+    n = column + (D_801582A4 << 6);
+#else
     n = D_801582A0 + (D_801582A4 << 6);
+#endif
     if (p->unk60 & 0x80) {
         n += 6;
     } else {
+#ifdef TARGET_PC
+        if (column >= 5) {
+            n += 2;
+        }
+        if (column >= 10) {
+            n += 2;
+        }
+#else
         if (D_801582A0 >= 5) {
             n += 2;
         }
         if (D_801582A0 >= 10) {
             n += 2;
         }
+#endif
     }
     return r + n;
 }

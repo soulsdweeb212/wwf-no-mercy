@@ -37,7 +37,9 @@ extern s32 D_800AA050[];
 extern s32 D_800AA084;
 #endif
 extern s32 D_80106260;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80125150, a display list */
 extern u8 D_80125150[];
+#endif
 extern u16 D_801254F0[];
 
 /* func_80107D84_ovl2 - name: drawNamePlate(gfx, x, y, alpha, name, secondName, cacheFlags, flags)

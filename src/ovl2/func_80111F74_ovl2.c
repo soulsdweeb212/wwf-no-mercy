@@ -27,17 +27,22 @@ extern u8 D_8012EB61[0x14D];
  * 0x14B and 0x14C are the first two bytes of the palette D_8012ECAC, which follows the names in the N64's memory. On
  * the PC the palette is a variable of its own, so scrollByte() reads those two bytes there (a palette keeps the N64's
  * byte order, so they are the same bytes).
- * The only caller, func_8011209C_ovl2, also passes starts past 0x14D (0x14D + 0x13 * 11 when its +0xEC is 0). The
- * first loop below does not wrap: the N64 counts back from such a start through the palette and the overlay's data
- * behind it (texts, then the address table D_8012ED20) to the first 0. The PC keeps that data in other variables
- * (D_8012ED20 holds PC addresses), so scrollByte() gives 0 past the palette's 32 bytes: for such a start the count
- * is 0, and the first word on screen may stay plain on frames where the N64 scrambles it (a known difference). */
-#define SCROLL_LENGTH 0x14D /* the N64's sizeof(D_8012EB61) */
+ * The only caller, func_8011209C_ovl2, also passes starts past 0x14D (up to 0x14D + 0x13 * 11 when its +0xEC is 0).
+ * The first loop below does not wrap: the N64 counts back from such a start through the palette and the overlay's
+ * data behind it (texts, the address table D_8012ED20 and the text D_8012ED5C, up to 0x8012ED7E) to the first 0, and
+ * the count decides how many letters draw a random number. The PC keeps that data in other variables, and
+ * D_8012ED20 holds PC addresses there, so scrollByte() reads the bytes past the palette from overlay 2's data in the
+ * ROM: the N64 loads them from there and nothing writes to them, so they are the bytes the N64 counts through. */
+#define SCROLL_LENGTH 0x14D        /* the N64's sizeof(D_8012EB61) */
+#define SCROLL_NAMES 0x8012EB60u   /* D_8012EB60's N64 address */
+#define OVL2_VRAM 0x80106760u      /* where the N64 loads overlay 2 (splat.yaml) */
+#define OVL2_ROM 0x81210u          /* where overlay 2 starts in the ROM */
 
 static u8 scrollByte(s32 index) {
     s32 place = index + 1; /* D_8012EB61[index] is D_8012EB60[index + 1] */
     s32 namesBytes = (s32)sizeof(D_8012EB60);
     s32 paletteBytes = (s32)sizeof(D_8012ECAC);
+    u8 dataByte;
 
     if (place < namesBytes) {
         return D_8012EB60[place];
@@ -45,7 +50,8 @@ static u8 scrollByte(s32 index) {
     if (place < namesBytes + paletteBytes) {
         return ((u8 *)D_8012ECAC)[place - namesBytes];
     }
-    return 0; /* past the palette: see above */
+    port_rom_read(&dataByte, OVL2_ROM + (SCROLL_NAMES + (u32)place - OVL2_VRAM), 1);
+    return dataByte;
 }
 
 void func_80111F74_ovl2(u8 *out, s32 frame, s32 start) {

@@ -80,7 +80,9 @@ Tex *func_800DF3BC_ovl1(s32, s32);
 void func_80107D84_ovl2(Gfx **, s32, s32, s32, s32, s32, s32, s32);
 #endif
 extern u8 D_800BD5A0;
+#ifndef TARGET_PC /* on PC, port_decls.h declares D_80125150, a display list */
 extern u8 D_80125150[];
+#endif
 extern Part *D_801254AC[];
 
 /* func_80108038_ovl2 - name: drawWrestlerScreen(gfx, frameAndFlags, name, secondName)

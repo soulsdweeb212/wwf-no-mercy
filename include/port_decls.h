@@ -1568,6 +1568,10 @@ extern Gfx D_801312F0[4];
 extern Gfx D_80131218[1];
 extern Gfx D_80131360[3];
 extern Gfx D_80131398[14];
+/* The list that func_80107D84_ovl2 and func_80108038_ovl2 call for each name plate and picture piece (by its own
+ * address, D_80125150): a G_VTX of the 12 vertices at 0x80124FF0, then G_MODIFYVTX for each of them. A second list
+ * follows it in the data (0x801251C0 to 0x80125280), which no code or table names. */
+extern Gfx D_80125150[14];
 /* A palette of 16 colours in overlay 2's data (RGBA16, in the N64's byte order, as LibUltraShip reads palettes), which
  * func_80116F40_ovl2 loads by its physical address D_12ECAC. */
 extern u16 D_8012ECAC[16];
@@ -2114,6 +2118,10 @@ extern Gfx D_8014A930[12];
 extern Gfx D_8014E538[7];
 /* The geometry modes, the palette mode and the colour combiner for the digits that func_8011ED80_ovl3 draws. */
 extern Gfx D_8014FCD0[5];
+/* menu_box_row: row `row` of the boxes D_8014E224 (55 rows of four s16) as the N64 reads it, also past the table's
+ * end, where the N64 reads on into overlay 3's data (src/ovl3/func_8011E804_ovl3.c). For func_8011E804_ovl3 and
+ * func_8011E748_ovl3. */
+void menu_box_row(u8 row, s16 box[4]);
 
 /* ---- Overlay 3, the menus: functions 0x80122ABC to 0x8012CEE8 (src/ovl3; wave C1 group 4) ---- */
 

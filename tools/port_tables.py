@@ -294,6 +294,8 @@ BEYOND_MATCH_DISPLAY_LISTS += [
     # Overlay 2's own lists (port_decls.h, "Overlay 2, from 0x80110398 to its end").
     "D_8012E248", "D_8012E2A8", "D_8012E300", "D_8012E360", "D_8012E3A0",
     "D_80131218", "D_801312F0", "D_80131360", "D_80131398",
+    # The name plates' list (func_80107D84_ovl2, func_80108038_ovl2; port_decls.h).
+    "D_80125150",
 ]
 
 # Overlay 3's data and the menus' other tables (wave C2, group A)
