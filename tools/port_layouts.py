@@ -37,6 +37,8 @@ Classes:
      arithmetic, or made or resolved twice
   f  the same bytes are read or written in two widths, which gives other bits on a little-endian PC; or a struct has
      bit-fields
+  w  (--llp64) a long that a file or a header of the game names: 4 bytes on 64-bit Windows, 8 on Linux, where the
+     checks above take it for an address's 8
 
 What it cannot see: docs/port.md, "What this check cannot see".
 
@@ -53,6 +55,8 @@ ROM's data that build.py extracts, asm/data and assets/):
     python3 tools/port_layouts.py --jobs 2 --set boot       the whole game (tools/port_filelist.py --set boot): each
                                                             memory configuration (overlays loaded together) on its
                                                             own, with a summary for each; about 3 minutes, 1.2 GB
+    python3 tools/port_layouts.py --jobs 2 --llp64          also every long the files name, which has 4 bytes on
+                                                            64-bit Windows and 8 on Linux (class w)
 It writes nothing but the --tsv file, which must lie outside the decompilation or in a folder that git ignores.
 
 Exit status: 0 no finding, apart from those the allow file lists; 1 a finding (--self-test: a control failed); 2 the
@@ -1822,6 +1826,7 @@ CLASSES = {
     "d": "differs from the N64 layout that the record keeps",
     "e": "handle stored or used without PTR_TO_SLOT or SLOT_TO_PTR",
     "f": "the same bytes in two widths, or a bit-field",
+    "w": "a long: 4 bytes on 64-bit Windows, 8 on Linux (--llp64)",
 }
 
 
@@ -2712,6 +2717,64 @@ def findings(check: Checker) -> list:
                   key=lambda r: (r["file"], r["what"], r["class"], r["detail"]))
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# 64-bit Windows (--llp64)
+# ---------------------------------------------------------------------------------------------------------------------
+# On 64-bit Windows a long has 4 bytes (LLP64), on 64-bit Linux 8 (LP64); every other type the game's PC code uses has
+# the same size on both. This tool reads the files for Linux and takes a long for an integer as wide as an address,
+# which on Linux is right for every long the files have: those of size_t, uintptr_t (uptr), intptr_t, ptrdiff_t and
+# int64_t, which the C library defines as long. On 64-bit Windows those types have 8 bytes too, so the checks above hold
+# for it unchanged, as long as no file names a long of its own. --llp64 makes sure of that: it reads each file as the
+# preprocessor gives it for 64-bit Windows (clang's own stddef.h and stdint.h, the only headers of the game's), and every
+# long written in the game's text (not long long, not long double), in a declaration, a cast or a sizeof, is a finding
+# of class w. A string or a character constant is no such text.
+WINDOWS_TARGET = "--target=x86_64-pc-windows-msvc"
+_LONG = re.compile(r"(?<![\w])long(?![\w])")
+_LITERAL = re.compile(r'"(?:[^"\\\n]|\\.)*"|\'(?:[^\'\\\n]|\\.)*\'')
+_LINE_MARK = re.compile(r'^# (\d+) "([^"]*)"')
+
+
+def windows_longs(job: tuple) -> list:
+    """The lines of one file, and of the game's headers it includes, that name a long, as (file, line, text)."""
+    clang, root, rel = job
+    proc = subprocess.run([clang, WINDOWS_TARGET, *READ_FLAGS, "-E", rel], cwd=root, capture_output=True)
+    if proc.returncode != 0:
+        return [(rel, 0, "clang cannot preprocess it for 64-bit Windows: "
+                 + proc.stderr.decode("utf-8", "replace")[-300:])]
+    found, where, line = [], rel, 0
+    for text in proc.stdout.decode("utf-8", "replace").splitlines():
+        mark = _LINE_MARK.match(text)
+        if mark:
+            line, where = int(mark.group(1)), mark.group(2)
+            continue
+        code = _LITERAL.sub(" ", text)
+        if not os.path.isabs(where) and not where.startswith("<"):
+            for m in _LONG.finditer(code):
+                after = code[m.end():].lstrip()
+                before = code[:m.start()].rstrip()
+                if not after.startswith(("long", "double")) and not before.endswith("long"):
+                    found.append((where, line, text.strip()[:80]))
+                    break
+        line += 1
+    return found
+
+
+def windows_long_rows(clang: str, root: Path, files: list, jobs: int) -> list:
+    """The findings of class w for the file set (each header line once)."""
+    job = [(clang, str(root), f) for f in files]
+    with ProcessPoolExecutor(max_workers=max(1, jobs)) as pool:
+        lists = list(pool.map(windows_longs, job, chunksize=8))
+    seen = set()
+    rows = []
+    for where, line, text in (x for found in lists for x in found):
+        if (where, line) in seen:
+            continue
+        seen.add((where, line))
+        rows.append({"file": where, "lines": str(line) if line else "", "class": "w", "record": "",
+                     "what": "long", "detail": f"a long, 4 bytes on 64-bit Windows: {text}"})
+    return rows
+
+
 def read_files(clang: str, root: Path, files: list, jobs: int) -> list:
     job = [(clang, str(root), f) for f in files]
     if len(files) < 4:
@@ -2857,6 +2920,8 @@ def main() -> int:
     ap.add_argument("--clang", default="clang", help="the clang to run (default: %(default)s)")
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 1,
                     help="files read at a time (default: the number of CPU threads, %(default)s here)")
+    ap.add_argument("--llp64", action="store_true",
+                    help="also for 64-bit Windows, where a long has 4 bytes (LLP64): every long the files name")
     ap.add_argument("--self-test", action="store_true",
                     help="check the tool itself: planted mistakes in a copy of the files, each of which must be found")
     a = ap.parse_args()
@@ -2934,6 +2999,9 @@ def run(a) -> int:
             for pair, files in summary.together.items():
                 together[pair] |= set(files)
             port_data |= {(name, size, need, tuple(files)) for name, size, need, files in summary.port_data}
+    if a.llp64:
+        rows += windows_long_rows(clang, root, file_set, a.jobs)
+        rows.sort(key=lambda r: (r["file"], r["what"], r["class"], r["detail"]))
     used = set()
     for r in rows:
         key = (r["file"], r["what"], r["class"])
@@ -3337,8 +3405,17 @@ def self_test(a) -> int:
                 path.unlink()
             else:
                 path.write_bytes(old)
-    print(f"port_layouts self-test: {len(CONTROLS)} controls, 5 controls of the set \"boot\"'s paths and an unchanged "
-          f"copy, {plural(bad, 'failure')} "
+        # --llp64: a long of the game's own is found, a long long, a long double and a string are not.
+        path = copy / "src" / "main" / "func_80FFFF00.c"
+        path.write_text('#include "common.h"\nconst char *D_80FFFF10 = "too long";\nlong long D_80FFFF18;\n'
+                        'long double D_80FFFF20;\nunsigned long D_80FFFF28;\n', encoding="utf-8")
+        found = [line for _, line, _ in windows_longs((clang, str(copy), "src/main/func_80FFFF00.c"))]
+        path.unlink()
+        bad += found != [5]
+        print(f"{'ok' if found == [5] else 'FAILED'}: --llp64: of a string, a long long, a long double and an "
+              f"unsigned long, only the unsigned long is found (lines found: {found})", flush=True)
+    print(f"port_layouts self-test: {len(CONTROLS) + 1} controls, 5 controls of the set \"boot\"'s paths and an "
+          f"unchanged copy, {plural(bad, 'failure')} "
           f"({time.monotonic() - start:.0f} s)")
     return 1 if bad else 0
 

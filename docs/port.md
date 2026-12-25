@@ -820,7 +820,9 @@ Crash and wrong value block: they give exit status 1. The classes:
   it. The row stands at the declaration's line, beside the call rows. That file's PC code no longer declares the
   name, so the developer program has no such row today.
 - **O**: another difference in how a value travels (64-bit and 32-bit integers, a float where a double is read, a
-  float passed through a declaration without `...` to a function that takes variable arguments).
+  float passed through a declaration without `...` to a function that takes variable arguments, and an argument that
+  System V's two kinds of registers bring to the place where the function reads it, as on the N64, but 64-bit Windows,
+  which places each argument by its number in the list, does not).
 - **Z**: a difference without effect: a literal 0 for a pointer passed in a register, more arguments than the function
   reads, a parameter the function never reads or never reads before writing it (step 5), an integer cast to a pointer
   and read back as an integer.
@@ -914,6 +916,7 @@ python3 tools/port_layouts.py --jobs 2 --record man           # one record; repe
 python3 tools/port_layouts.py --jobs 2 --only src/ovl4/x.c    # only what these files do
 python3 tools/port_layouts.py --jobs 2 --tsv FILE             # every finding as a table too
 python3 tools/port_layouts.py --jobs 2 --self-test            # the tool's own check, on a copy
+python3 tools/port_layouts.py --jobs 2 --llp64                # also every long the files name (64-bit Windows)
 ```
 
 It needs clang (checked with clang 18), Python 3.8 or later with only its standard library, `tools/port_calls.py`
@@ -954,6 +957,13 @@ An array can go by its overlay's collision name, such as `D_80150640_ovl2`.
 | d | A record that keeps the N64's layout has another offset, width or row size on the PC. |
 | e | A handle field gets an address without `PTR_TO_SLOT`, or a handle is used as an address without `SLOT_TO_PTR`, moved by arithmetic, or converted twice. |
 | f | Two widths: the same bytes are read or written as numbers of different sizes, in one file or in two. Or a struct has bit-fields (below). |
+| w | With `--llp64`: a `long` that a game file or a game header names, in a declaration, a cast or a `sizeof`. It has 4 bytes on 64-bit Windows and 8 on Linux (below). |
+
+64-bit Windows: the tool reads the files for Linux, where `long` has the size of an address, and takes every `long` it
+meets for one. All of them come from the C library's `size_t`, `uintptr_t` (`uptr`), `intptr_t`, `ptrdiff_t` and
+`int64_t`, which keep 8 bytes on 64-bit Windows too; everything else the game's PC code uses has the same size on both.
+So the findings above hold for Windows unchanged as long as no file names a `long` of its own, and `--llp64` checks
+that: it reads each file as the preprocessor gives it for 64-bit Windows and reports every such `long` (class w).
 
 A finding covers one file, one field and one kind of mistake, and lists the lines. The allow file holds findings that
 wait for a later step, one per line, separated by tabs: the file, what the finding names (`man +0x310`, `node row`), the

@@ -21,8 +21,10 @@ the caller and the called function agree on where each argument travels.
   parameter (an s8 -1 where the function reads an s16) arrives with the rest of the register unset: 255, or anything
   (class F3). And there only the first four arguments travel in registers (rcx, rdx, r8 and r9, or xmm0 to xmm3); from
   the fifth on, each one has 8 bytes of the stack, of which the caller writes only its own type's: a literal 0 passed
-  as an s32 where the function reads a pointer leaves the pointer's upper half as it was (class A3). The tool rates
-  those two alone for Windows; the rest it rates for System V.
+  as an s32 where the function reads a pointer leaves the pointer's upper half as it was (class A3). And an argument
+  goes by its number in the list, where System V counts integers and floats apart, so a call whose floats and integers
+  System V brings to the right registers can still bring the function another argument there (class O). The tool
+  rates those three alone for Windows; the rest it rates for System V.
 This tool finds every call in the set whose caller sees the called function differently from its definition, in a way
 that changes what happens on such a PC, and rates the effect. It also finds every name of a function that a file
 declares as a variable (class N): that is not a call, but on the PC such a file would read the bytes of compiled code.
@@ -1275,6 +1277,20 @@ def sysv_places(kinds: list) -> list:
 WIN64_REGISTER_ARGUMENTS = 4
 
 
+def win64_places(kinds: list) -> list:
+    """64-bit Windows: each argument by its place in the list, in a register of its kind for the first four, else in
+    its own stack slot. A struct is not modelled (None)."""
+    places = []
+    for n, (kind, _, _) in enumerate(kinds):
+        if kind in "ipqL":
+            places.append(("gpr", n) if n < WIN64_REGISTER_ARGUMENTS else ("Windows stack", n))
+        elif kind in "fd":
+            places.append(("xmm", n) if n < WIN64_REGISTER_ARGUMENTS else ("Windows stack", n))
+        else:
+            places.append(None)
+    return places
+
+
 def sources(args: list, params: list, model) -> list:
     """For each parameter: the number of the argument the caller wrote where the function reads the parameter, None
     when no argument went there, '?' when that place is not modelled."""
@@ -1285,6 +1301,7 @@ def sources(args: list, params: list, model) -> list:
 def compare(args: list, params: list, constants: list) -> list:
     """The parameters whose value can differ on the PC from the N64, as (parameter number, code, words)."""
     n64, pc = sources(args, params, o32_places), sources(args, params, sysv_places)
+    windows = sources(args, params, win64_places)
     out = []
     for j, p in enumerate(params):
         a64, apc = n64[j], pc[j]
@@ -1323,6 +1340,13 @@ def compare(args: list, params: list, constants: list) -> list:
             elif a[0] != p[0] and kinds not in ("Li", "Lq"):
                 out.append((j, "bits", f"the caller passes {KIND_WORDS[a[0]]}, the function reads {KIND_WORDS[p[0]]} "
                                        "from the same place"))
+    # System V's two kinds of registers can bring an argument to the place where the function reads it, as on the N64,
+    # where 64-bit Windows, which goes by the argument's number in the list, brings it another one.
+    flagged = {j for j, _, _ in out}
+    for j in range(len(params)):
+        if j not in flagged and n64[j] == pc[j] and isinstance(pc[j], int) and windows[j] != pc[j]:
+            other = "a place that no argument was put in" if windows[j] is None else f"argument {windows[j] + 1}"
+            out.append((j, "windows moved", f"on 64-bit Windows the function reads {other}, not argument {pc[j] + 1}"))
     return out
 
 
@@ -1472,6 +1496,8 @@ def call_findings(call: dict, d: dict, float_externs: dict | None = None) -> lis
             out.append(("F1", CLANG_ONLY, f"{what}: {words}"))
         elif code == "wide":
             out.append(("F3", WRONG, f"{what}: {words}; on 64-bit Windows the bytes past the argument's are unset"))
+        elif code == "windows moved":
+            out.append(("O", CRASH if params[j][0] == "p" else WRONG, f"{what}: {words}"))
         else:
             out.append(("O", WRONG, f"{what}: {words}"))
     for i, a in enumerate(call["args"]):
