@@ -466,6 +466,29 @@ names, the headers they include, the data files, `build.json`, `build/game.ld` a
 tool itself. Both files must lie outside the decompilation. They are written only when the list is complete, and only
 when their text changes, so that a build system watching them does not run again for nothing.
 
+### The kept lists, for a machine with no ROM
+
+A clone of this repository has no `asm/data/` and no `assets/` (`build.py` makes them from the ROM, and git ignores
+them), so the tool cannot run there: it stops with `error: asm/data: no data files`. Final Mutiny's CI and its
+releases build on such machines. So the decompilation keeps the lists the tool last worked out, one per set that
+Final Mutiny builds, and the tables of function addresses that the call check needs (below):
+
+| File | What it keeps | Written by |
+|------|---------------|------------|
+| `port/game_files_match.txt` | the files of `final-mutiny-match`, the developer match | `python3 tools/port_filelist.py --set match > port/game_files_match.txt` |
+| `port/game_files_boot.txt` | the files of `final-mutiny`, the whole game | `python3 tools/port_filelist.py --set boot > port/game_files_boot.txt` |
+| `port/call_tables_boot.txt` | the tables of function addresses of the set `boot` | `python3 tools/port_calls.py --set boot --tables > port/call_tables_boot.txt` |
+
+They hold only paths of this repository's C files and names of its labels and functions, nothing of the ROM.
+
+Write them again, in this folder and on a machine with the ROM's data, and commit them with the change, whenever a
+change adds, removes or renames a game file, changes which functions a file calls or which data it uses (a new call
+can pull in a file), changes `tools/port_filelist.py`'s choices (its roots, `REPLACED_GAME_FILES`, the stand-ins), or
+renames a function or label that a table holds. Final Mutiny's configure runs the tool where it can and warns when a
+kept list differs from what the tool works out now, and its tests `game_files_kept_match` and `game_files_kept_boot`
+fail then; `tools/port_calls.py` stops when `port/call_tables_boot.txt` disagrees with the ROM's data. Where the tool
+cannot run, Final Mutiny compiles the kept lists as they are.
+
 ### The self-test
 
 `--self-test` checks that the tool notices the mistakes that would otherwise only make the list shorter or wrong,
@@ -611,9 +634,9 @@ python3 tools/port_calls.py --tables                          # the tables of fu
 
 All the files go after one `--only`: a second `--only` replaces the first. `--files-from LIST` gives the file set as a
 list of paths, one per line, instead of asking `tools/port_filelist.py`. `--set NAME` picks another program of
-`tools/port_filelist.py` (today it has only `match`). `--quiet` prints the summary only. `--decomp DIR` checks the
-decompilation in DIR (a copy, for example) instead of the one the script sits in. `--clang` and `--jobs` choose the
-clang to run and how many files it reads at a time.
+`tools/port_filelist.py` (`match`, `boot`, `devboot`, `menus`). `--quiet` prints the summary only. `--decomp DIR`
+checks the decompilation in DIR (a copy, for example) instead of the one the script sits in. `--clang` and `--jobs`
+choose the clang to run and how many files it reads at a time.
 
 It needs clang (checked with clang 18) and Python 3.8 or later with only its standard library. It writes nothing but
 the files named with `--tsv` and `--externs`, and those must lie outside the decompilation, or in a folder of it that
@@ -625,9 +648,9 @@ Its exit status is 0 when no row is rated crash or wrong value, apart from those
 and 2 when it cannot run: no clang, no file set, an incomplete file set (below), a call that only an overlay outside
 the program can satisfy, a call of a name that is no function (below), a file of such an overlay in the set, a file
 clang gives no syntax tree for, a reported file whose N64 view clang gives no syntax tree for, a malformed allow file,
-`port/call_tables.txt` out of date (or missing where the ROM's data is missing too), `PC_FLAGS` that differ from those
-of `tools/port_check.py`, or a fault in the tool itself. A `--tsv` or `--externs` file inside the decompilation,
-where git does not ignore it, also stops the tool before it writes anything.
+the set's `port/call_tables_SET.txt` out of date (or missing where the ROM's data is missing too), `PC_FLAGS` that
+differ from those of `tools/port_check.py`, or a fault in the tool itself. A `--tsv` or `--externs` file inside the
+decompilation, where git does not ignore it, also stops the tool before it writes anything.
 
 ### Overlays
 
@@ -663,16 +686,19 @@ overlay 4's data are the `build.json` symbols inside it, without those that belo
 `func_80144FE0`, another name of overlay 3's function, lies inside the table `D_80144CF0`.) The words of the overlay
 table (`OVERLAY_TABLE_LABELS` in `tools/port_filelist.py`) are load addresses, not calls, and are not followed.
 
-That data comes from the ROM: the first run of `build.py` extracts it. A file `port/call_tables.txt` can keep the
-functions each table holds, so that the tool can check those calls where there is no ROM (a build server, for
-example). The decompilation has no such file yet. Where the data is there, the tool reads the tables from it; if the
-list is there too, it stops when the list says otherwise, and if the list is missing, the summary says so. Where the
-data is not there, the tool reads the list, and stops when one of its names is no longer in `build.json`. `--tables`
-prints the list: one line per function, with the data it lies in (`main` or `ovl4_data`), the table and the function,
-separated by tabs. The list holds only names of the decompilation's labels and functions. To keep it, write it with
+That data comes from the ROM: the first run of `build.py` extracts it. A file `port/call_tables_SET.txt` (`SET` the
+set's name) keeps the functions each table holds as that set's program sees them, so that the tool can check those
+calls where there is no ROM (Final Mutiny's releases). Each set has its own, because the overlays a program has decide
+which data it holds and which functions a table's words reach. The decompilation keeps `port/call_tables_boot.txt`,
+for the whole game, which Final Mutiny's releases check ("The kept lists, for a machine with no ROM", above). Where the
+data is there, the tool reads the tables from it; if the set's list is there too, it stops when the list says
+otherwise, and if the list is missing, the summary says so. Where the data is not there, the tool reads the list, and
+stops when one of its names is no longer in `build.json`. `--tables` prints the list: one line per function, with the
+data it lies in (`main` or an overlay's data, such as `ovl4_data`), the table and the function, separated by tabs. The
+list holds only names of the decompilation's labels and functions. Write it with
 
 ```
-mkdir -p port && python3 tools/port_calls.py --tables > port/call_tables.txt
+python3 tools/port_calls.py --set boot --tables > port/call_tables_boot.txt
 ```
 
 and write it again after renaming one of those functions or tables.
