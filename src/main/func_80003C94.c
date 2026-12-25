@@ -20,7 +20,9 @@ extern void func_8000093C(void *);
  * 35 functions call it: 19 in main and the rest in overlays 1, 2, 4 and 5. */
 #ifdef TARGET_PC
 /* PC: the same reads and the same heap traffic, with the descriptor as the 16-byte ResDesc of port.h and the
- * destination as a pointer (an s32 on N64). Once a resource is loaded, it tells the port through port_res_loaded, the
+ * destination as a pointer (an s32 on N64). When the port runs from the game's archive instead of the ROM,
+ * port_res_read gives the resource's bytes as they are once unpacked; the packed copy's heap block is still taken and
+ * freed, so the heap sees the same traffic. Once a resource is loaded, it tells the port through port_res_loaded, the
  * one place where every resource this function loads reaches RAM whole. The packed data is a heap block, so it is
  * aligned for the int * that func_80003D64 takes. */
 ResDesc func_80003C94(u16 id, void *dst) {
@@ -37,10 +39,12 @@ ResDesc func_80003C94(u16 id, void *dst) {
             v.packed = 0;
             return v;
         }
-        func_8000062C(v.start, p, v.packed);
-        func_80003D64((int *)p, dst);
+        if (!port_res_read(id, dst, v.size)) {
+            func_8000062C(v.start, p, v.packed);
+            func_80003D64((int *)p, dst);
+        }
         func_8000093C(p);
-    } else {
+    } else if (!port_res_read(id, dst, v.size)) {
         func_8000062C(v.start, dst, v.size);
     }
     port_res_loaded(id, dst, v.size);

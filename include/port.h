@@ -189,9 +189,12 @@ _Static_assert(sizeof(ResDesc) == 16, "ResDesc must stay 16 bytes, like the N64 
 
 /* Implemented by the port. port_rom_read copies size bytes of the checked ROM, starting at src, to dst; a range
  * outside the ROM stops the program. func_80003C94 calls port_res_loaded once a whole resource is in RAM: the one
- * place where every resource it loads can be tracked, and later turned into the PC's byte order. */
+ * place where every resource it loads can be tracked, and later turned into the PC's byte order. It calls
+ * port_res_read first: when the port runs from the game's archive instead of the ROM, port_res_read gives the
+ * resource's size bytes as they are once unpacked and returns 1; otherwise it returns 0 and the loader reads the ROM. */
 void port_rom_read(void *dst, RomAddr src, u32 size);
 void port_res_loaded(u32 id, void *buf, s32 size);
+s32 port_res_read(u32 id, void *buf, s32 size);
 
 /* The game's heap on PC, implemented by the port; func_800007D4 and func_8000093C call them. The N64's heap cannot run
  * on a 64-bit PC as it is: its block header {next, size, magic} is 16 bytes there and 24 here, but func_800007D4 counts
